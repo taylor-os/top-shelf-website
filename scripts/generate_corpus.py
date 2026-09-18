@@ -43,6 +43,10 @@ def extract_shell(base_page=BASE_PAGE):
 def esc(t):
     return _html.escape(t, quote=True)
 
+def title_case(t):
+    """Like .title() but preserves words that are already all-caps (e.g. HVAC)."""
+    return " ".join(w if w.isupper() else w.capitalize() for w in t.split(" "))
+
 # ---------- content-block builders (site CSS classes) ----------
 def hero(spec):
     return f'''<section class="page-hero">
@@ -85,7 +89,7 @@ def faq_block(spec):
         for i, (q, a) in enumerate(spec["faqs"], 1))
     return f'''<section class="section rule-top">
   <div class="container">
-    <span class="eyebrow reveal">Questions {esc(spec["trade_plural"]).title()} Ask</span>
+    <span class="eyebrow reveal">Questions {title_case(spec["trade_plural"])} Ask</span>
     <h2 class="display reveal" style="margin:1rem 0 1.6rem">Common Questions</h2>
     <div class="qa-list">
 {rows}
@@ -97,7 +101,7 @@ def related_block(spec):
     links = "\n".join(f'      <li><a href="{href}">{esc(txt)}</a></li>' for href, txt in spec["related"])
     return f'''<section class="section rule-top">
   <div class="container">
-    <h2 class="display reveal" style="margin-bottom:1.2rem">Related for {esc(spec["trade_plural"]).title()}</h2>
+    <h2 class="display reveal" style="margin-bottom:1.2rem">Related for {title_case(spec["trade_plural"])}</h2>
     <ul class="reveal" style="line-height:2.1;font-size:1.02rem">
 {links}
     </ul>

@@ -712,7 +712,7 @@ SPECS = [
     "service_schema_name": "Review Software for HVAC Companies",
     "eyebrow": "For HVAC Companies",
     "h1_html": "Review Software <em>for HVAC Companies</em>",
-    "answer_block": "Review software for HVAC companies asks a customer for a Google review at the moment they are happiest, right after a new system is running and the house is finally cool or warm again, and makes leaving one a single tap, so the reviews that convince the next homeowner to call you keep coming in instead of depending on who remembers to post.",
+    "answer_block": "Review software for HVAC companies asks a customer for a Google review right after a new system is running and the house is finally the right temperature again, and makes leaving one a single tap, so the reviews that convince the next homeowner keep coming in.",
     "sections": [
         {"h2_html": "A system replacement is the biggest purchase most homeowners make on your word",
          "body_html": '<p style="color:var(--ink-2);line-height:1.85;max-width:64ch">Spending eight to fifteen thousand dollars on a new furnace and AC system is not a casual decision, and a homeowner facing that number is going to check your reviews before they sign anything. If your profile has a handful of reviews from three years ago, you look like a risk next to a competitor with a wall of recent five-star ratings, even if your work is better. The quote itself is rarely what loses a system-replacement job, the reputation behind the quote is.</p>'},
@@ -754,11 +754,11 @@ SPECS = [
     "breadcrumb_leaf": "Websites & SEO for HVAC Companies",
     "title": "Websites & SEO for HVAC Companies | Top Shelf Business Solutions",
     "og_title": "Websites & SEO for HVAC Companies",
-    "meta_desc": "A HVAC website built for SEO ranks for AC repair near me during the exact week demand peaks, so a dying system finds your number first, not a competitor's.",
+    "meta_desc": "An HVAC website built for SEO ranks for AC repair near me during the exact week demand peaks, so a dying system finds your number first, not a competitor's.",
     "service_schema_name": "Websites & SEO for HVAC Companies",
     "eyebrow": "For HVAC Companies",
     "h1_html": "Websites &amp; SEO <em>for HVAC Companies</em>",
-    "answer_block": "A HVAC website built for SEO ranks your company for searches like AC repair near me and furnace not working in your specific service area, right in the exact week a heat wave or cold snap sends demand through the roof, so a homeowner with a dying system finds your number first instead of scrolling past you to a competitor with a stronger local presence.",
+    "answer_block": "An HVAC website built for SEO ranks your company for searches like AC repair near me in your service area, right in the week a heat wave sends demand through the roof, so a homeowner with a dying system finds your number first, not a competitor's.",
     "sections": [
         {"h2_html": "Demand does not build slowly, it <em>spikes</em>, and your ranking has to already be there",
          "body_html": '<p style="color:var(--ink-2);line-height:1.85;max-width:64ch">HVAC demand is not steady through the year, it comes in a handful of brutal weeks: the first real heat wave, the first hard freeze. That is exactly when every homeowner whose system is marginal finally fails, and every one of them is searching "AC repair near me" or "furnace not working" at the same time. If your site is not already ranking when that surge hits, there is no fixing it mid-heat-wave, you missed the window and a competitor who was already visible got the call instead.</p>'},
@@ -804,7 +804,7 @@ SPECS = [
     "service_schema_name": "Marketing for HVAC Companies",
     "eyebrow": "For HVAC Companies",
     "h1_html": "Marketing <em>for HVAC Companies</em>",
-    "answer_block": "Marketing for HVAC companies keeps your name visible through spring and fall, the slow months between emergency seasons, through an active Google Business Profile and steady local content, so when the first heat wave or hard freeze hits and a homeowner's system fails, you are already the name they recognize instead of one of six unfamiliar options in a panicked search.",
+    "answer_block": "Marketing for HVAC companies keeps your name visible through the slow months between emergency seasons, through an active Google Business Profile and steady local content, so when the first heat wave or hard freeze hits, you are already the name a homeowner recognizes in a panicked search.",
     "sections": [
         {"h2_html": "The off-season is when next season's customers <em>decide who to call</em>",
          "body_html": '<p style="color:var(--ink-2);line-height:1.85;max-width:64ch">Most HVAC companies go quiet between the summer and winter surges, no posts, no content, nothing, because there is less urgent work to advertise. That is backwards. The homeowners who will call you in July are forming an impression of your company right now, in the mild months, based on whether your online presence looks active or abandoned. A company that stays visible year round is the one that gets remembered when it actually matters.</p>'},
