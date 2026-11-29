@@ -4,6 +4,7 @@
    links carry the choice in their #hash so it survives where storage is blocked. */
 (function () {
   var root = document.documentElement;
+  var HEROS = [["0", "None"], ["1", "Reception"], ["2", "Shop counter"], ["3", "Owner's desk"], ["4", "Dusk, full photo"], ["5", "Framed print"]];
   var BGS = [["0", "Plain"], ["1", "Grain"], ["2", "Aurora"], ["3", "Photo"], ["4", "Contours"], ["5", "Spotlight"], ["6", "Monogram"]];
   function fromUrl(k, re) {
     var m = (location.hash + "&" + location.search).match(new RegExp(k + "=(" + re + ")"));
@@ -15,25 +16,32 @@
     if (t === "light") root.setAttribute("data-theme", "light");
     else root.removeAttribute("data-theme");
   }
+  function applyHero(v) {
+    if (v && v !== "0") root.setAttribute("data-hero", v);
+    else root.removeAttribute("data-hero");
+  }
   function applyBg(b) {
     if (b && b !== "0") root.setAttribute("data-bg", b);
     else root.removeAttribute("data-bg");
   }
   var t = fromUrl("theme", "light|dark"); if (t) save("ts-theme", t); else t = load("ts-theme");
   var b = fromUrl("bg", "[0-6]"); if (b) save("ts-bg", b); else b = load("ts-bg");
-  applyTheme(t); applyBg(b);
+  var hv = fromUrl("hero", "[0-5]"); if (hv) save("ts-hero", hv); else hv = load("ts-hero");
+  applyTheme(t); applyBg(b); applyHero(hv);
 
   function isLight() { return root.getAttribute("data-theme") === "light"; }
   function bg() { return root.getAttribute("data-bg") || "0"; }
+  function hero() { return root.getAttribute("data-hero") || "0"; }
   function tagLinks() {
     var parts = [];
     if (isLight()) parts.push("theme=light");
     if (bg() !== "0") parts.push("bg=" + bg());
+    if (hero() !== "0") parts.push("hero=" + hero());
     var tag = parts.length ? "#" + parts.join("&") : "";
     document.querySelectorAll("a[href]").forEach(function (a) {
       var h = a.getAttribute("href");
       if (/^(https?:|mailto:|tel:|sms:|#|\/\/)/.test(h)) return;
-      var base = h.replace(/#(theme|bg)=.*$/, "");
+      var base = h.replace(/#(theme|bg|hero)=.*$/, "");
       if (!/\.html$/.test(base)) return;
       a.setAttribute("href", base + tag);
     });
@@ -55,16 +63,25 @@
     // background picker: a design-preview control, not part of the site
     var pick = document.createElement("div");
     pick.className = "bg-pick"; pick.setAttribute("role", "group"); pick.setAttribute("aria-label", "Background options (preview)");
-    pick.innerHTML = "<span>Background</span>" + BGS.map(function (o) {
+    pick.innerHTML = '<div class="pick-row" data-k="bg"><span>Background</span>' + BGS.map(function (o) {
       return '<button type="button" data-v="' + o[0] + '">' + (o[0] === "0" ? "" : o[0] + " ") + o[1] + "</button>";
-    }).join("");
+    }).join("") + "</div>";
+    if (document.querySelector(".hero:not(.hero-page)")) {  // photo hero options: homepage only
+      pick.insertAdjacentHTML("afterbegin", '<div class="pick-row" data-k="hero"><span>Photo hero</span>' + HEROS.map(function (o) {
+        return '<button type="button" data-v="' + o[0] + '">' + (o[0] === "0" ? "" : o[0] + " ") + o[1] + "</button>";
+      }).join("") + "</div>");
+    }
     document.body.appendChild(pick);
     var syncPick = function () {
-      pick.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === bg()); });
+      pick.querySelectorAll("button").forEach(function (x) {
+        x.setAttribute("aria-pressed", x.dataset.v === (x.closest('[data-k="hero"]') ? hero() : bg()));
+      });
     };
     pick.addEventListener("click", function (ev) {
       var x = ev.target.closest("button"); if (!x) return;
-      applyBg(x.dataset.v); save("ts-bg", x.dataset.v); syncPick(); tagLinks();
+      if (x.closest('[data-k="hero"]')) { applyHero(x.dataset.v); save("ts-hero", x.dataset.v); }
+      else { applyBg(x.dataset.v); save("ts-bg", x.dataset.v); }
+      syncPick(); tagLinks();
     });
     syncPick(); tagLinks();
     // spotlight follows the pointer (background 5)

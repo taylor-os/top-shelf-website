@@ -409,3 +409,54 @@ main,.top,.foot{position:relative}
   :root[data-bg="6"] body::after{inset:calc(18vh - 30px) calc(-30vw - 30px) auto auto;width:calc(110vw + 60px);height:calc(110vw + 60px)}
   :root[data-bg="4"] body::before{background-size:420px 420px;-webkit-mask-image:none;mask-image:none;opacity:1}
 }
+
+/* ===== Homepage photo hero options (preview): html[data-hero=1..5], picked from the corner picker or #hero=N ===== */
+:root[data-hero="1"]{--hero-img:url("../../../../assets/img/hero/hero-c-reception.webp");--hero-pos:72% 30%}
+:root[data-hero="2"]{--hero-img:url("../../../../assets/img/hero/hero-a-pos-counter.webp");--hero-pos:80% 40%}
+:root[data-hero="3"]{--hero-img:url("../../../../assets/img/hero/hero-d-desk.webp");--hero-pos:75% 45%}
+:root[data-hero="4"]{--hero-img:url("../../../../assets/img/hero/hero-e-shop-dusk.webp");--hero-pos:62% 50%}
+:root[data-hero="5"]{--hero-img:url("../../../../assets/img/hero/hero-d-desk.webp");--hero-pos:38% 50%}
+:root[data-hero] .hero:not(.hero-page) .hero-bg{background:none;-webkit-mask-image:none;mask-image:none}
+:root[data-hero] .hero:not(.hero-page) .hero-bg::before,
+:root[data-hero] .hero:not(.hero-page) .hero-bg::after{content:"";position:absolute;left:0;right:0;top:0;height:min(100%,max(700px,84vh))}
+:root[data-hero] .hero:not(.hero-page) .hero-bg::before{background:var(--hero-img) var(--hero-pos)/cover no-repeat;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+/* 1-3: the photo sits on the right, washed into the page on the left, like the live site's photo hero */
+:root[data-hero] .hero:not(.hero-page) .hero-bg::after{background:
+  linear-gradient(90deg,rgb(var(--bg-rgb) / .97) 0%,rgb(var(--bg-rgb) / .93) 40%,rgb(var(--bg-rgb) / .55) 62%,rgb(var(--bg-rgb) / .1) 100%),
+  linear-gradient(180deg,rgb(var(--bg-rgb) / .35) 0%,transparent 22%)}
+/* 4: full-bleed photo at dusk, the hero turns espresso with light type */
+:root[data-hero="4"] .hero:not(.hero-page){
+  --bg:#1a120b; --bg2:#22170f; --surf:#3a281a; --surf2:#443020;
+  --fg-rgb:247 235 214; --bg-rgb:26 18 11; --surf-rgb:58 40 26; --acc-rgb:201 168 106; --hi-rgb:228 201 138;
+  --line:rgb(var(--fg-rgb) / .1); --line2:rgb(var(--fg-rgb) / .2);
+  --text:#f7ebd6; --text2:#e3d2b6; --muted:#c2ad8e;
+  --acc:#C9A86A; --acc-hi:#E4C98A; --acc-ink:#1a120b; --btn:#C9A86A; --btn-hi:#E4C98A; --btn-ink:#1a120b;
+  background:var(--bg); color:var(--text2)}
+:root[data-hero="4"] .hero:not(.hero-page) .hero-bg::before{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+:root[data-hero="4"] .hero:not(.hero-page) .hero-bg::after{background:
+  linear-gradient(90deg,rgb(26 18 11 / .92) 0%,rgb(26 18 11 / .78) 38%,rgb(26 18 11 / .4) 72%,rgb(26 18 11 / .28) 100%),
+  radial-gradient(60% 50% at 75% 30%,rgb(201 168 106 / .18),transparent 70%)}
+/* 5: the photo as a framed print beside the headline, on the plain caramel page */
+@media (min-width:1000px){
+  :root[data-hero="5"] .hero:not(.hero-page) .hero-bg::after{display:none}
+  :root[data-hero="5"] .hero:not(.hero-page) .hero-bg::before{left:auto;right:max(24px,calc((100vw - var(--wrap))/2 + 20px));top:clamp(70px,7vw,110px);
+    width:min(34vw,440px);height:auto;aspect-ratio:4/5;border-radius:22px;-webkit-mask-image:none;mask-image:none;transform:rotate(2deg);
+    box-shadow:0 0 0 1px rgb(201 168 106 / .7),0 0 0 9px rgb(var(--surf-rgb) / .9),0 0 0 10px rgb(201 168 106 / .45),0 40px 80px -30px rgb(42 28 18 / .55)}
+  :root[data-hero="5"] .hero:not(.hero-page) .h1{max-width:11ch}
+  :root[data-hero="5"] .hero:not(.hero-page) .hero-sub{max-width:44ch}
+}
+/* phones: one wash from the top so the type always sits on the calm part */
+@media (max-width:759px){
+  :root[data-hero] .hero:not(.hero-page) .hero-bg::after{background:linear-gradient(180deg,rgb(var(--bg-rgb) / .86) 0%,rgb(var(--bg-rgb) / .86) 60%,rgb(var(--bg-rgb) / .93) 100%)}
+  :root[data-hero="4"] .hero:not(.hero-page) .hero-bg::after{background:linear-gradient(180deg,rgb(26 18 11 / .8) 0%,rgb(26 18 11 / .72) 60%,rgb(26 18 11 / .9) 100%)}
+}
+.bg-pick{flex-direction:column;align-items:stretch}
+.pick-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.pick-row + .pick-row{border-top:1px solid var(--line);padding-top:4px}
+@media (max-width:759px){.pick-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.pick-row::-webkit-scrollbar{display:none}.pick-row span{width:auto;flex:none;padding:0 4px}.pick-row button{flex:none}.concept-tag{bottom:104px}.foot{padding-bottom:160px}}
+@media (min-width:1000px){
+  /* keep the type in the calm left half so the photo reads on the right */
+  :root[data-hero] .hero:not(.hero-page) .h1{max-width:11ch}
+  :root[data-hero] .hero:not(.hero-page) .hero-sub{max-width:44ch}
+}
+:root[data-hero] .hero:not(.hero-page) .cta-note{color:var(--text2)}
