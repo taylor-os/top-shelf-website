@@ -325,3 +325,4 @@ ul,ol{margin:0;padding:0;list-style:none}
 .theme-btn:focus-visible{outline:2px solid var(--acc-hi);outline-offset:3px}
 .theme-dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,#0B0906 50%,#f1e3c8 50%);box-shadow:0 0 0 1px var(--line2)}
 @media (max-width:759px){.theme-btn{min-height:38px;padding:0 10px}}
+:root[data-theme=light] .top .logo img{padding:4px;border-radius:9px;background:radial-gradient(120% 120% at 30% 10%,#2c2318,#0b0906 60%)}

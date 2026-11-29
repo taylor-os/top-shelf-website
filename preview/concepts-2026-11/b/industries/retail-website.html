@@ -21,7 +21,7 @@ if(t==="light")document.documentElement.setAttribute("data-theme","light")})();<
   <div class="wrap top-in">
     <a class="logo" href="../index.html"><img src="../../../../assets/logo-mark.png" alt="" width="34" height="34"><span>Top Shelf</span></a>
     <nav class="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../crm.html">CRM</a><a href="../websites.html">Websites</a><a href="../industries.html" aria-current="page">Industries</a></nav>
-    <button class="theme-btn" type="button" aria-pressed="false"><span class="theme-dot" aria-hidden="true"></span><span class="theme-l">Light</span></button>
+    <button class="theme-btn" type="button"><span class="theme-dot" aria-hidden="true"></span><span class="theme-l">Light</span></button>
     <a class="btn btn-main btn-sm" href="../../../../contact.html">Try the CRM</a>
   </div>
 </header>
@@ -60,7 +60,7 @@ if(t==="light")document.documentElement.setAttribute("data-theme","light")})();<
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
 <script src="../assets/site.js" defer></script>
 <script>(function(){var r=document.documentElement,b=document.querySelector(".theme-btn"),l=b.querySelector(".theme-l");
-function sync(){var on=r.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",on);l.textContent=on?"Dark":"Light";b.setAttribute("aria-label",on?"Switch to the dark theme":"Switch to the light theme")}
+function sync(){var on=r.getAttribute("data-theme")==="light";l.textContent=on?"Dark":"Light";b.setAttribute("aria-label",on?"Switch to the dark theme":"Switch to the light theme")}
 b.addEventListener("click",function(){var on=r.getAttribute("data-theme")!=="light";if(on)r.setAttribute("data-theme","light");else r.removeAttribute("data-theme");try{localStorage.setItem("ts-theme",on?"light":"dark")}catch(_){}sync()});sync()})();</script>
 </body>
 </html>

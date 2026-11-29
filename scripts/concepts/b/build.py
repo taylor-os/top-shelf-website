@@ -187,7 +187,7 @@ if(t==="light")document.documentElement.setAttribute("data-theme","light")}})();
   <div class="wrap top-in">
     <a class="logo" href="{cx.pre}index.html"><img src="{cx.repo}assets/logo-mark.png" alt="" width="34" height="34"><span>Top Shelf</span></a>
     <nav class="nav" aria-label="Main">{nav}</nav>
-    <button class="theme-btn" type="button" aria-pressed="false"><span class="theme-dot" aria-hidden="true"></span><span class="theme-l">Light</span></button>
+    <button class="theme-btn" type="button"><span class="theme-dot" aria-hidden="true"></span><span class="theme-l">Light</span></button>
     <a class="btn btn-main btn-sm" href="{cx.repo}{B["cta_primary_href"]}">{e(B["cta_primary"])}</a>
   </div>
 </header>
@@ -209,7 +209,7 @@ if(t==="light")document.documentElement.setAttribute("data-theme","light")}})();
 <script src="{LENIS}" defer></script>
 <script src="{cx.pre}assets/site.js" defer></script>
 <script>(function(){{var r=document.documentElement,b=document.querySelector(".theme-btn"),l=b.querySelector(".theme-l");
-function sync(){{var on=r.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",on);l.textContent=on?"Dark":"Light";b.setAttribute("aria-label",on?"Switch to the dark theme":"Switch to the light theme")}}
+function sync(){{var on=r.getAttribute("data-theme")==="light";l.textContent=on?"Dark":"Light";b.setAttribute("aria-label",on?"Switch to the dark theme":"Switch to the light theme")}}
 b.addEventListener("click",function(){{var on=r.getAttribute("data-theme")!=="light";if(on)r.setAttribute("data-theme","light");else r.removeAttribute("data-theme");try{{localStorage.setItem("ts-theme",on?"light":"dark")}}catch(_){{}}sync()}});sync()}})();</script>
 </body>
 </html>
