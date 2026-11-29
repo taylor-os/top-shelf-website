@@ -403,3 +403,9 @@ main,.top,.foot{position:relative}
     radial-gradient(30% 34% at 78% 22%,rgb(228 201 138 / .24),transparent 70%),
     radial-gradient(34% 30% at 60% 78%,rgb(169 138 78 / .26),transparent 70%),
     radial-gradient(26% 26% at 18% 82%,rgb(201 168 106 / .16),transparent 70%)}
+/* phones: lift the monogram above the picker and make the contours a little stronger */
+@media (max-width:759px){
+  :root[data-bg="6"] body::before{inset:18vh -30vw auto auto;width:110vw;height:110vw;opacity:.16}
+  :root[data-bg="6"] body::after{inset:calc(18vh - 30px) calc(-30vw - 30px) auto auto;width:calc(110vw + 60px);height:calc(110vw + 60px)}
+  :root[data-bg="4"] body::before{background-size:420px 420px;-webkit-mask-image:none;mask-image:none;opacity:1}
+}
