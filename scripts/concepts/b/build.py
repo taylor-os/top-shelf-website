@@ -175,9 +175,7 @@ def shell(cx, title, desc, body, active):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
-<script>/* theme before paint: ?theme= wins, then the visitor's last pick, else dark */
-(function(){{var t=null;try{{t=new URLSearchParams(location.search).get("theme");if(t)localStorage.setItem("ts-theme",t);else t=localStorage.getItem("ts-theme")}}catch(_){{}}
-if(t==="light")document.documentElement.setAttribute("data-theme","light")}})();</script>
+<script src="{cx.pre}assets/theme.js"></script>
 <link rel="stylesheet" href="{cx.pre}assets/style.css">
 <link rel="icon" href="{cx.repo}assets/logo-mark.png">
 </head>
@@ -208,9 +206,6 @@ if(t==="light")document.documentElement.setAttribute("data-theme","light")}})();
 <script src="{ST}" defer></script>
 <script src="{LENIS}" defer></script>
 <script src="{cx.pre}assets/site.js" defer></script>
-<script>(function(){{var r=document.documentElement,b=document.querySelector(".theme-btn"),l=b.querySelector(".theme-l");
-function sync(){{var on=r.getAttribute("data-theme")==="light";l.textContent=on?"Dark":"Light";b.setAttribute("aria-label",on?"Switch to the dark theme":"Switch to the light theme")}}
-b.addEventListener("click",function(){{var on=r.getAttribute("data-theme")!=="light";if(on)r.setAttribute("data-theme","light");else r.removeAttribute("data-theme");try{{localStorage.setItem("ts-theme",on?"light":"dark")}}catch(_){{}}sync()}});sync()}})();</script>
 </body>
 </html>
 '''
@@ -498,7 +493,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
     (OUT / "industries").mkdir()
-    for f in ("style.css", "site.js"):
+    for f in ("style.css", "site.js", "theme.js"):
         shutil.copyfile(HERE / f, OUT / "assets" / f)
     out = {"index.html": home(), "crm.html": crm(), "websites.html": websites(), "industries.html": industries()}
     for p in PAIRS:
