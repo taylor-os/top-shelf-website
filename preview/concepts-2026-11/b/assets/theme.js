@@ -27,6 +27,8 @@
   var t = fromUrl("theme", "light|dark"); if (t) save("ts-theme", t); else t = load("ts-theme");
   var b = fromUrl("bg", "[0-6]"); if (b) save("ts-bg", b); else b = load("ts-bg");
   var hv = fromUrl("hero", "[0-5]"); if (hv) save("ts-hero", hv); else hv = load("ts-hero");
+  var pure = fromUrl("pure", "1");  // Concept B Light: from the link only, never saved
+  if (pure) { t = "light"; b = fromUrl("bg", "[0-6]"); hv = fromUrl("hero", "[0-5]"); root.setAttribute("data-pure", ""); }
   applyTheme(t); applyBg(b); applyHero(hv);
 
   function isLight() { return root.getAttribute("data-theme") === "light"; }
@@ -35,13 +37,14 @@
   function tagLinks() {
     var parts = [];
     if (isLight()) parts.push("theme=light");
+    if (root.hasAttribute("data-pure")) parts.push("pure=1");
     if (bg() !== "0") parts.push("bg=" + bg());
     if (hero() !== "0") parts.push("hero=" + hero());
     var tag = parts.length ? "#" + parts.join("&") : "";
     document.querySelectorAll("a[href]").forEach(function (a) {
       var h = a.getAttribute("href");
       if (/^(https?:|mailto:|tel:|sms:|#|\/\/)/.test(h)) return;
-      var base = h.replace(/#(theme|bg|hero)=.*$/, "");
+      var base = h.replace(/#(theme|bg|hero|pure)=.*$/, "");
       if (!/\.html$/.test(base)) return;
       a.setAttribute("href", base + tag);
     });

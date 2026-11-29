@@ -21,7 +21,7 @@
   color-scheme:light;
 }
 /* espresso sections inside the light theme: they take the dark values */
-:root[data-theme=light] :is(.price,.closing,.foot,.stage){
+:root[data-theme=light]:not([data-pure]) :is(.price,.closing,.foot,.stage){
   --bg:#2a1c12; --bg2:#22170f; --surf:#3a281a; --surf2:#443020;
   --fg-rgb:247 235 214; --bg-rgb:42 28 18; --surf-rgb:58 40 26; --acc-rgb:201 168 106; --hi-rgb:228 201 138;
   --line:rgb(var(--fg-rgb) / .1); --line2:rgb(var(--fg-rgb) / .18);
@@ -462,3 +462,8 @@ main,.top,.foot{position:relative}
   :root[data-hero] .hero:not(.hero-page) .hero-sub{max-width:44ch}
 }
 :root[data-hero] .hero:not(.hero-page) .cta-note{color:var(--text2)}
+/* Concept B Light (#theme=light&pure=1): every section light, no switch or preview pickers */
+:root[data-pure] .theme-btn,:root[data-pure] .bg-pick{display:none}
+:root[data-pure] .foot{background:var(--bg2)}
+:root[data-pure] .foot .logo img{padding:4px;border-radius:9px;background:radial-gradient(120% 120% at 30% 10%,#2c2318,#0b0906 60%)}
+@media (max-width:759px){:root[data-pure] .concept-tag{bottom:12px}:root[data-pure] .foot{padding-bottom:90px}}
