@@ -445,10 +445,12 @@ main,.top,.foot{position:relative}
   :root[data-hero="5"] .hero:not(.hero-page) .h1{max-width:11ch}
   :root[data-hero="5"] .hero:not(.hero-page) .hero-sub{max-width:44ch}
 }
-/* phones: one wash from the top so the type always sits on the calm part */
-@media (max-width:759px){
-  :root[data-hero] .hero:not(.hero-page) .hero-bg::after{background:linear-gradient(180deg,rgb(var(--bg-rgb) / .86) 0%,rgb(var(--bg-rgb) / .86) 60%,rgb(var(--bg-rgb) / .93) 100%)}
-  :root[data-hero="4"] .hero:not(.hero-page) .hero-bg::after{background:linear-gradient(180deg,rgb(26 18 11 / .8) 0%,rgb(26 18 11 / .72) 60%,rgb(26 18 11 / .9) 100%)}
+/* phones and tablets: the photo shows as a band at the top, the type sits on an even wash below it */
+@media (max-width:999px){
+  :root[data-hero] .hero:not(.hero-page) .hero-in{padding-top:min(52vw,320px)}
+  :root[data-hero] .hero:not(.hero-page) .hero-bg::before{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+  :root[data-hero] .hero:not(.hero-page) .hero-bg::after{background:linear-gradient(180deg,rgb(var(--bg-rgb) / .1) 0,rgb(var(--bg-rgb) / .12) calc(min(52vw,320px) - 40px),rgb(var(--bg-rgb) / .88) calc(min(52vw,320px) + 40px),rgb(var(--bg-rgb) / .88) 75%,rgb(var(--bg-rgb) / .94) 100%)}
+  :root[data-hero="4"] .hero:not(.hero-page) .hero-bg::after{background:linear-gradient(180deg,rgb(26 18 11 / .1) 0,rgb(26 18 11 / .15) calc(min(52vw,320px) - 40px),rgb(26 18 11 / .84) calc(min(52vw,320px) + 40px),rgb(26 18 11 / .84) 75%,rgb(26 18 11 / .94) 100%)}
 }
 .bg-pick{flex-direction:column;align-items:stretch}
 .pick-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
