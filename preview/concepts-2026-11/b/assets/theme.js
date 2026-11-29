@@ -1,46 +1,76 @@
-/* Light / dark theme for Concept B. Loaded in <head> (not deferred) so the
-   theme is set before the page paints. Picks, in order: #theme=light|dark or
-   ?theme= in the link, then the visitor's saved choice, else dark. Internal
-   links carry #theme=light so the choice survives where storage is blocked. */
+/* Light / dark theme and background options for Concept B. Loaded in <head>
+   (not deferred) so both are set before the page paints. Order: #theme= /
+   #bg= (or ?theme=) in the link, then the visitor's saved choice. Internal
+   links carry the choice in their #hash so it survives where storage is blocked. */
 (function () {
   var root = document.documentElement;
-  function fromUrl() {
-    var m = (location.hash + "&" + location.search).match(/theme=(light|dark)/);
+  var BGS = [["0", "Plain"], ["1", "Grain"], ["2", "Aurora"], ["3", "Photo"], ["4", "Contours"], ["5", "Spotlight"], ["6", "Monogram"]];
+  function fromUrl(k, re) {
+    var m = (location.hash + "&" + location.search).match(new RegExp(k + "=(" + re + ")"));
     return m && m[1];
   }
-  function saved() { try { return localStorage.getItem("ts-theme"); } catch (_) { return null; } }
-  function save(t) { try { localStorage.setItem("ts-theme", t); } catch (_) {} }
-  function apply(t) {
+  function load(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+  function applyTheme(t) {
     if (t === "light") root.setAttribute("data-theme", "light");
     else root.removeAttribute("data-theme");
   }
-  var t = fromUrl();
-  if (t) save(t); else t = saved();
-  apply(t);
+  function applyBg(b) {
+    if (b && b !== "0") root.setAttribute("data-bg", b);
+    else root.removeAttribute("data-bg");
+  }
+  var t = fromUrl("theme", "light|dark"); if (t) save("ts-theme", t); else t = load("ts-theme");
+  var b = fromUrl("bg", "[0-6]"); if (b) save("ts-bg", b); else b = load("ts-bg");
+  applyTheme(t); applyBg(b);
 
   function isLight() { return root.getAttribute("data-theme") === "light"; }
+  function bg() { return root.getAttribute("data-bg") || "0"; }
   function tagLinks() {
-    document.querySelectorAll('a[href]').forEach(function (a) {
+    var parts = [];
+    if (isLight()) parts.push("theme=light");
+    if (bg() !== "0") parts.push("bg=" + bg());
+    var tag = parts.length ? "#" + parts.join("&") : "";
+    document.querySelectorAll("a[href]").forEach(function (a) {
       var h = a.getAttribute("href");
-      if (/^(https?:|mailto:|tel:|sms:|#|\/\/)/.test(h) || !/\.html(#theme=light)?$/.test(h)) return;
-      h = h.replace(/#theme=light$/, "");
-      a.setAttribute("href", isLight() ? h + "#theme=light" : h);
+      if (/^(https?:|mailto:|tel:|sms:|#|\/\/)/.test(h)) return;
+      var base = h.replace(/#(theme|bg)=.*$/, "");
+      if (!/\.html$/.test(base)) return;
+      a.setAttribute("href", base + tag);
     });
   }
   document.addEventListener("DOMContentLoaded", function () {
-    var b = document.querySelector(".theme-btn");
-    if (!b) return;
-    var l = b.querySelector(".theme-l");
-    function sync() {
-      var on = isLight();
-      l.textContent = on ? "Dark" : "Light";
-      b.setAttribute("aria-label", on ? "Switch to the dark theme" : "Switch to the light theme");
-      tagLinks();
+    var btn = document.querySelector(".theme-btn");
+    if (btn) {
+      var l = btn.querySelector(".theme-l");
+      var syncBtn = function () {
+        l.textContent = isLight() ? "Dark" : "Light";
+        btn.setAttribute("aria-label", isLight() ? "Switch to the dark theme" : "Switch to the light theme");
+      };
+      btn.addEventListener("click", function () {
+        var next = isLight() ? "dark" : "light";
+        applyTheme(next); save("ts-theme", next); syncBtn(); tagLinks();
+      });
+      syncBtn();
     }
-    b.addEventListener("click", function () {
-      var next = isLight() ? "dark" : "light";
-      apply(next); save(next); sync();
+    // background picker: a design-preview control, not part of the site
+    var pick = document.createElement("div");
+    pick.className = "bg-pick"; pick.setAttribute("role", "group"); pick.setAttribute("aria-label", "Background options (preview)");
+    pick.innerHTML = "<span>Background</span>" + BGS.map(function (o) {
+      return '<button type="button" data-v="' + o[0] + '">' + (o[0] === "0" ? "" : o[0] + " ") + o[1] + "</button>";
+    }).join("");
+    document.body.appendChild(pick);
+    var syncPick = function () {
+      pick.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === bg()); });
+    };
+    pick.addEventListener("click", function (ev) {
+      var x = ev.target.closest("button"); if (!x) return;
+      applyBg(x.dataset.v); save("ts-bg", x.dataset.v); syncPick(); tagLinks();
     });
-    sync();
+    syncPick(); tagLinks();
+    // spotlight follows the pointer (background 5)
+    window.addEventListener("pointermove", function (e) {
+      if (bg() !== "5") return;
+      root.style.setProperty("--mx", e.clientX + "px"); root.style.setProperty("--my", e.clientY + "px");
+    }, { passive: true });
   });
 })();
