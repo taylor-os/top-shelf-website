@@ -63,6 +63,21 @@
       var target = document.getElementById(decodeURIComponent(first));
       if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
     }
+    // B Light saves nothing, so after a same-page jump (#fitness, #main) put the state back
+    // into the URL; otherwise a reload or Back would open the regular page
+    var keepState = function () {
+      if (!root.hasAttribute("data-pure")) return;
+      var h = location.hash.slice(1);
+      if (/(^|&)pure=1/.test(h)) return;
+      var st = ["theme=light", "pure=1"];
+      if (bg() !== "0") st.push("bg=" + bg());
+      if (hero() !== "0") st.push("hero=" + hero());
+      try { history.replaceState(history.state, "", location.pathname + location.search + "#" + (h ? h + "&" : "") + st.join("&")); } catch (_) {}
+    };
+    window.addEventListener("hashchange", keepState);
+    document.addEventListener("click", function (ev) {
+      if (ev.target.closest && ev.target.closest('a[href^="#"]')) setTimeout(keepState, 0);
+    });
     var btn = document.querySelector(".theme-btn");
     if (btn) {
       var l = btn.querySelector(".theme-l");
