@@ -24,11 +24,16 @@
     if (b && b !== "0") root.setAttribute("data-bg", b);
     else root.removeAttribute("data-bg");
   }
-  var t = fromUrl("theme", "light|dark"); if (t) save("ts-theme", t); else t = load("ts-theme");
-  var b = fromUrl("bg", "[0-6]"); if (b) save("ts-bg", b); else b = load("ts-bg");
-  var hv = fromUrl("hero", "[0-5]"); if (hv) save("ts-hero", hv); else hv = load("ts-hero");
-  var pure = fromUrl("pure", "1");  // Concept B Light: from the link only, never saved
-  if (pure) { t = "light"; b = fromUrl("bg", "[0-6]"); hv = fromUrl("hero", "[0-5]"); root.setAttribute("data-pure", ""); }
+  var pure = fromUrl("pure", "1");  // Concept B Light: from the link only, saves nothing
+  var t, b, hv;
+  if (pure) {
+    t = "light"; b = fromUrl("bg", "[0-6]"); hv = fromUrl("hero", "[0-5]");
+    root.setAttribute("data-pure", "");
+  } else {
+    t = fromUrl("theme", "light|dark"); if (t) save("ts-theme", t); else t = load("ts-theme");
+    b = fromUrl("bg", "[0-6]"); if (b) save("ts-bg", b); else b = load("ts-bg");
+    hv = fromUrl("hero", "[0-5]"); if (hv) save("ts-hero", hv); else hv = load("ts-hero");
+  }
   applyTheme(t); applyBg(b); applyHero(hv);
 
   function isLight() { return root.getAttribute("data-theme") === "light"; }
@@ -40,16 +45,24 @@
     if (root.hasAttribute("data-pure")) parts.push("pure=1");
     if (bg() !== "0") parts.push("bg=" + bg());
     if (hero() !== "0") parts.push("hero=" + hero());
-    var tag = parts.length ? "#" + parts.join("&") : "";
     document.querySelectorAll("a[href]").forEach(function (a) {
       var h = a.getAttribute("href");
       if (/^(https?:|mailto:|tel:|sms:|#|\/\/)/.test(h)) return;
-      var base = h.replace(/#(theme|bg|hero|pure)=.*$/, "");
-      if (!/\.html$/.test(base)) return;
-      a.setAttribute("href", base + tag);
+      var i = h.indexOf("#"), path = i < 0 ? h : h.slice(0, i);
+      if (!/\.html$/.test(path)) return;
+      // keep a real in-page anchor (e.g. industries.html#home-services) in front of the state
+      var anchor = i < 0 ? [] : h.slice(i + 1).split("&").filter(function (x) { return x && x.indexOf("=") < 0; });
+      var frag = anchor.concat(parts);
+      a.setAttribute("href", path + (frag.length ? "#" + frag.join("&") : ""));
     });
   }
   document.addEventListener("DOMContentLoaded", function () {
+    // a hash like #home-services&theme=light matches no id, so scroll to the anchor ourselves
+    var first = location.hash.slice(1).split("&")[0];
+    if (first && first.indexOf("=") < 0 && location.hash.indexOf("&") > 0) {
+      var target = document.getElementById(decodeURIComponent(first));
+      if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
+    }
     var btn = document.querySelector(".theme-btn");
     if (btn) {
       var l = btn.querySelector(".theme-l");

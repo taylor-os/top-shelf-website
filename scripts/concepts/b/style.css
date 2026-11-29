@@ -467,3 +467,4 @@ main,.top,.foot{position:relative}
 :root[data-pure] .foot{background:var(--bg2)}
 :root[data-pure] .foot .logo img{padding:4px;border-radius:9px;background:radial-gradient(120% 120% at 30% 10%,#2c2318,#0b0906 60%)}
 @media (max-width:759px){:root[data-pure] .concept-tag{bottom:12px}:root[data-pure] .foot{padding-bottom:90px}}
+:root[data-pure] .price .cta-note{color:var(--text2)}
