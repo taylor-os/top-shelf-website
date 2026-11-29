@@ -388,4 +388,18 @@ main,.top,.foot{position:relative}
 .bg-pick button:hover{border-color:var(--line2)}
 .bg-pick button[aria-pressed=true]{background:var(--btn);color:var(--btn-ink)}
 .bg-pick button:focus-visible{outline:2px solid var(--acc-hi);outline-offset:2px}
-@media (max-width:759px){.bg-pick{left:12px;right:12px;bottom:10px;justify-content:center}.bg-pick span{width:100%;text-align:center;padding:2px 0 4px}.concept-tag{display:none}}
+@media (max-width:759px){.bg-pick{left:12px;right:12px;bottom:10px;justify-content:center}.bg-pick span{width:100%;text-align:center;padding:2px 0 4px}.concept-tag{bottom:124px}.foot{padding-bottom:180px}}
+
+/* dark theme versions: keep the black and gold, grain sits on top in gold */
+:root:not([data-theme=light])[data-bg="1"] body::before{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .79  0 0 0 0 .66  0 0 0 0 .42  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 50% -10%,rgb(201 168 106 / .07),transparent 55%),
+    radial-gradient(100% 100% at 50% 120%,rgb(0 0 0 / .5),transparent 60%);
+  opacity:1}
+:root:not([data-theme=light])[data-bg="2"] body::before{
+  background:
+    radial-gradient(28% 32% at 22% 28%,rgb(201 168 106 / .3),transparent 70%),
+    radial-gradient(30% 34% at 78% 22%,rgb(228 201 138 / .24),transparent 70%),
+    radial-gradient(34% 30% at 60% 78%,rgb(169 138 78 / .26),transparent 70%),
+    radial-gradient(26% 26% at 18% 82%,rgb(201 168 106 / .16),transparent 70%)}
