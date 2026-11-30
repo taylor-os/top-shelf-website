@@ -57,6 +57,7 @@
       // keep a real in-page anchor (e.g. industries.html#home-services) in front of the state
       var anchor = i < 0 ? [] : h.slice(i + 1).split("&").filter(function (x) { return x && x.indexOf("=") < 0; });
       var frag = anchor.concat(parts);
+      if (path === "index.html" && root.hasAttribute("data-lv")) frag.push("lv=" + root.getAttribute("data-lv"));  // stay on the sample
       a.setAttribute("href", path + (frag.length ? "#" + frag.join("&") : ""));
     });
   }
