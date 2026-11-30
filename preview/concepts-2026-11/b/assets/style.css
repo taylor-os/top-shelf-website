@@ -545,6 +545,9 @@ main,.top,.foot{position:relative}
 
 /* 5 Photo welcome: the reception photo hero, a page that warms slowly from cream to caramel, espresso closing */
 :root[data-lv="5"] body{background:linear-gradient(180deg,#f8f0e2 0%,#f1e3c8 45%,#e9d5b0 100%)}
-:root[data-lv="5"] main > section.sec:not(.closing):not(.stage){background:transparent}
+:root[data-lv="5"] main > section.sec:not(.closing){background:transparent}
 :root[data-lv="5"] .price{background:rgb(255 250 240 / .45)}
 :root[data-lv="5"] .hero:not(.hero-page){--bg:#f8f0e2;--bg-rgb:248 240 226}
+:root[data-lv="5"] .hero:not(.hero-page)::after{display:none}
+:root[data-lv="5"] .hero:not(.hero-page) .hero-bg::after{-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+:root[data-lv="5"] .hero:not(.hero-page){overflow:visible;overflow-x:clip}
