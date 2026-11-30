@@ -583,11 +583,12 @@ main,.top,.foot{position:relative}
 :root[data-lv="4"][data-st="3"] .stage-pin::before{
   background:
     radial-gradient(42% 50% at 70% 50%,rgb(240 205 140 / .55),rgb(201 168 106 / .2) 45%,transparent 74%)}
-@media (max-width:959px){:root[data-lv="4"][data-st="3"] .stage-pin::before{display:none}:root[data-lv="4"][data-st="3"] .beat-shot{background:radial-gradient(50% 50% at 50% 50%,rgb(240 205 140 / .5),transparent 72%)}}
+@media (max-width:959px){:root[data-lv="4"][data-st="3"] .stage-pin::before{display:none}:root[data-lv="4"][data-st="3"] .beat{isolation:isolate}:root[data-lv="4"][data-st="3"] .beat-shot{position:relative}:root[data-lv="4"][data-st="3"] .beat-shot::before{content:"";position:absolute;inset:-14% -8%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgb(240 205 140 / .45),rgb(201 168 106 / .14) 60%,transparent)}}
 
 /* 4 Grain and sheen: a fine gold grain with one slow diagonal sheen, like brushed leather */
 :root[data-lv="4"][data-st="4"] .stage{background:linear-gradient(180deg,#2a1c12,#1f140c)}
-:root[data-lv="4"][data-st="4"] .stage-pin::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .89  0 0 0 0 .79  0 0 0 0 .54  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(115deg,transparent 26%,rgb(228 201 138 / .07) 45%,rgb(255 230 180 / .1) 50%,rgb(228 201 138 / .07) 55%,transparent 74%)}
+:root[data-lv="4"][data-st="4"] .stage-pin::before{background:linear-gradient(115deg,transparent 26%,rgb(228 201 138 / .07) 45%,rgb(255 230 180 / .1) 50%,rgb(228 201 138 / .07) 55%,transparent 74%);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
 :root[data-lv="4"][data-st="4"] .stage::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .89  0 0 0 0 .79  0 0 0 0 .54  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root[data-lv="4"][data-st] .stage .sample-tag{background:rgb(24 15 9 / .6);color:var(--text2)}
 :root[data-lv="4"][data-st] .stage .rail{color:#efe2cb}
+:root[data-lv="4"][data-st] .stage .rail li.is-on{color:var(--text)}
