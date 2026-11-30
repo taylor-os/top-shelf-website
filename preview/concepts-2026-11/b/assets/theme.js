@@ -27,6 +27,7 @@
   var pure = fromUrl("pure", "1");  // Concept B Light: from the link only, saves nothing
   var lv = fromUrl("lv", "[1-5]");    // light homepage samples 1-5: from the link only, saves nothing
   if (fromUrl("sh", "1")) root.setAttribute("data-sh", "");  // story heading stays on screen (preview option)
+  var ly = fromUrl("ly", "[1-3]"); if (ly) { root.setAttribute("data-sh", ""); root.setAttribute("data-ly", ly); }  // story layouts 1-3
   var fx = fromUrl("fx", "1");        // Top Shelf homepage effects: from the link only, saves nothing
   var t, b, hv;
   if (fx) {
@@ -55,6 +56,7 @@
     if (root.hasAttribute("data-fx")) parts.push("fx=1");
     if (root.hasAttribute("data-pure")) parts.push("pure=1");
     if (root.hasAttribute("data-sh")) parts.push("sh=1");
+    if (root.hasAttribute("data-ly")) parts.push("ly=" + root.getAttribute("data-ly"));
     if (bg() !== "0") parts.push("bg=" + bg());
     if (hero() !== "0") parts.push("hero=" + hero());
     return parts;
@@ -77,6 +79,7 @@
       if (path === "index.html" && root.hasAttribute("data-lv")) frag.push("lv=" + root.getAttribute("data-lv"));  // stay on the sample
       if (path === "index.html" && root.hasAttribute("data-st")) frag.push("st=" + root.getAttribute("data-st"));
       if (path === "index.html" && root.hasAttribute("data-sh")) frag.push("sh=1");
+      if (path === "index.html" && root.hasAttribute("data-ly")) frag.push("ly=" + root.getAttribute("data-ly"));
       a.setAttribute("href", path + (frag.length ? "#" + frag.join("&") : ""));
     });
   }

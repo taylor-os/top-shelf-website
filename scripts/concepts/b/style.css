@@ -641,3 +641,43 @@ main,.foot{position:relative}
 :root[data-sh] .stage.is-live .rail li.is-on::before{transform:none}
 @media (max-height:760px){:root[data-sh] .stage.is-live .beat-h{font-size:clamp(1.6rem,3vw,2.5rem)}:root[data-sh] .stage.is-live .beat-sub{margin-top:10px}}
 .stage{overflow-x:clip}
+
+/* ===== Story section layouts (#ly=1..3, desktop pinned story; phones keep the stacked cards + title bar) ===== */
+:root[data-ly] .stage.is-live .stage-head .lede{display:none}
+:root[data-ly] .stage.is-live .stage-pin{padding-top:80px;padding-bottom:2vh}
+:root[data-ly] .stage.is-live .beats{max-width:1400px;max-height:none;margin-top:1.5vh}
+:root[data-ly] .stage.is-live .rail{max-width:1400px}
+:root[data-ly] .stage.is-live .stage-head{max-width:1400px}
+:root[data-ly] .stage.is-live .beat-shot .chip{max-width:none;white-space:nowrap}
+:root[data-ly] .stage.is-live .more{display:none}
+
+/* 1 Bigger screens: a narrow text column and screenshots that take the rest of the room */
+:root[data-ly="1"] .stage.is-live .beat{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,3vw,56px)}
+:root[data-ly="1"] .stage.is-live .beat-shot .dev-phone{width:calc((100vh - 270px) * .462);max-width:none}
+:root[data-ly="1"] .stage.is-live .beat-shot .dev-desk{width:100%;max-width:calc((100vh - 290px) * 1.62)}
+:root[data-ly="1"] .stage.is-live .beat-h{font-size:clamp(1.8rem,3vw,3rem)}
+
+/* 2 Framed stage: the cards sit on one large framed panel, the screens rise from its bottom edge */
+:root[data-ly="2"] .stage.is-live .beats{border-radius:28px;overflow:hidden;
+  background:radial-gradient(60% 80% at 75% 100%,rgb(201 168 106 / .22),transparent 70%),linear-gradient(160deg,rgb(var(--fg-rgb) / .07),rgb(var(--fg-rgb) / .02));
+  box-shadow:inset 0 0 0 1px rgb(var(--fg-rgb) / .12),0 40px 80px -50px rgb(0 0 0 / .6)}
+:root[data-ly="2"] .stage.is-live .beat{inset:0;padding:0 0 0 clamp(28px,3.5vw,56px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,48px)}
+:root[data-ly="2"] .stage.is-live .beat-shot{align-self:stretch;align-items:flex-end;justify-content:center;padding-top:5%}
+:root[data-ly="2"] .stage.is-live .beat-shot .dev-phone{width:calc((100vh - 250px) * .52);max-width:none;margin-bottom:-14%}
+:root[data-ly="2"] .stage.is-live .beat-shot .dev-desk{width:112%;max-width:none;margin-right:-12%;margin-bottom:-6%;align-self:flex-end}
+:root[data-ly="2"] .stage.is-live .beat-shot .chip{display:none}
+:root[data-ly="2"] .stage.is-live .beat-copy::after{content:"Sample screens";display:inline-block;margin-top:18px;font:500 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:99px;padding:7px 11px}
+
+/* 3 Center stage: the screen sits big in the middle, the words run in a strip underneath */
+:root[data-ly="3"] .stage.is-live .beat{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:clamp(12px,2vh,24px);align-items:stretch}
+:root[data-ly="3"] .stage.is-live .beat-shot{order:-1;min-height:0;align-items:center;justify-content:center;flex-direction:column}
+:root[data-ly="3"] .stage.is-live .beat-shot .dev-phone{width:calc((100vh - 420px) * .462);max-width:none}
+:root[data-ly="3"] .stage.is-live .beat-shot .dev-desk{width:min(100%,calc((100vh - 385px) * 1.6));max-width:none}
+:root[data-ly="3"] .stage.is-live .beat-copy{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,4vw,64px);align-items:end;
+  max-width:1100px;margin:0 auto;width:100%;padding-top:clamp(10px,1.6vh,18px);border-top:1px solid var(--line2)}
+:root[data-ly="3"] .stage.is-live .beat-n{grid-column:1;grid-row:1;margin:0}
+:root[data-ly="3"] .stage.is-live .beat-h{grid-column:1;grid-row:2;font-size:clamp(1.5rem,2.4vw,2.3rem)}
+:root[data-ly="3"] .stage.is-live .beat-sub{grid-column:2;grid-row:1;margin:0}
+:root[data-ly="3"] .stage.is-live .beat-copy p:last-child{grid-column:2;grid-row:2;max-width:none;align-self:end}
+:root[data-ly="3"] .stage.is-live .beats{margin-bottom:46px}
+:root[data-ly="3"] .stage.is-live .beat-h{font-size:clamp(1.4rem,2.2vw,2.1rem)}
