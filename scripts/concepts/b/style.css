@@ -702,3 +702,4 @@ main,.foot{position:relative}
 }
 @media (min-width:1600px){:root[data-ly="1"] .stage.is-live .beat{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}}
 :root[data-ly="2"] .stage.is-live .beats{margin-bottom:44px}
+:root[data-ly="2"] .stage.is-live .beats{width:calc(100% - 40px)}
