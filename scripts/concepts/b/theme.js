@@ -30,6 +30,7 @@
   if (lv && !pure) {
     t = "light"; b = null; hv = lv === "5" ? "1" : null;
     root.setAttribute("data-lv", lv);
+    var st = fromUrl("st", "[1-4]"); if (st) root.setAttribute("data-st", st);  // story-section background options
   } else if (pure) {
     t = "light"; b = fromUrl("bg", "[0-6]"); hv = fromUrl("hero", "[0-5]");
     root.setAttribute("data-pure", "");
@@ -58,6 +59,7 @@
       var anchor = i < 0 ? [] : h.slice(i + 1).split("&").filter(function (x) { return x && x.indexOf("=") < 0; });
       var frag = anchor.concat(parts);
       if (path === "index.html" && root.hasAttribute("data-lv")) frag.push("lv=" + root.getAttribute("data-lv"));  // stay on the sample
+      if (path === "index.html" && root.hasAttribute("data-st")) frag.push("st=" + root.getAttribute("data-st"));
       a.setAttribute("href", path + (frag.length ? "#" + frag.join("&") : ""));
     });
   }
