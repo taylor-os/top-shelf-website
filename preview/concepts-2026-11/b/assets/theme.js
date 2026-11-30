@@ -107,6 +107,7 @@
       btn.addEventListener("click", function () {
         var next = isLight() ? "dark" : "light";
         applyTheme(next); if (!root.hasAttribute("data-fx")) save("ts-theme", next); syncBtn(); tagLinks();
+        document.dispatchEvent(new Event("ts-theme-change"));
         if (root.hasAttribute("data-fx")) { try { history.replaceState(history.state, "", location.pathname + location.search + "#" + stateParts().join("&")); } catch (_) {} }
       });
       syncBtn();
@@ -151,7 +152,7 @@
     layer.appendChild(canvas); document.body.insertBefore(layer, document.body.firstChild);
     var ctx = canvas.getContext("2d");
     var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-    var W = 0, H = 0, particles = [], running = false, scrollY = 0;
+    var W = 0, H = 0, particles = [], running = false, rafId = null, scrollY = 0;
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var DARK = [{ r: 201, g: 168, b: 106 }, { r: 228, g: 201, b: 138 }];
     var LIGHT = [{ r: 150, g: 104, b: 46 }, { r: 120, g: 76, b: 30 }];  // deeper golds so the dust reads on caramel
@@ -191,12 +192,14 @@
         if (p.y < -12 * DPR) { particles[i] = make(false); particles[i].x = Math.random() * W; }
         else if (p.x < -12 * DPR) p.x = W + 10 * DPR; else if (p.x > W + 12 * DPR) p.x = -10 * DPR;
       }
-      draw(t); if (running) requestAnimationFrame(step);
+      draw(t); if (running) rafId = requestAnimationFrame(step);
     }
-    function start() { if (running || reduceMotion) return; running = true; requestAnimationFrame(step); }
+    function start() { if (running || reduceMotion) return; running = true; rafId = requestAnimationFrame(step); }
+    function stop() { running = false; if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("scroll", function () { scrollY = window.scrollY || 0; if (reduceMotion) draw(0); }, { passive: true });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) running = false; else start(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+    document.addEventListener("ts-theme-change", function () { if (!running) draw(0); });
     resize(); start();
   });
 })();
