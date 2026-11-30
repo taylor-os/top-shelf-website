@@ -703,3 +703,54 @@ main,.foot{position:relative}
 @media (min-width:1600px){:root[data-ly="1"] .stage.is-live .beat{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}}
 :root[data-ly="2"] .stage.is-live .beats{margin-bottom:44px}
 :root[data-ly="2"] .stage.is-live .beats{width:calc(100% - 40px)}
+
+/* ===================================================================
+   The chosen look carried across the site (2026-11-30): screens big and
+   centered, industry names bold and easy to read. Scoped to the default
+   look (data-fx), so the older preview modes are untouched.
+   =================================================================== */
+/* industry names: bold, larger, gold */
+:root[data-fx] .pair-ind{font:700 clamp(.9rem,1.05vw,1.02rem)/1.3 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--acc-hi)}
+:root[data-fx] .pair-biz{font-size:clamp(1.2rem,1.5vw,1.4rem);font-weight:700}
+:root[data-fx] .ind .pair-ind{font-size:clamp(1rem,1.5vw,1.3rem);margin-bottom:6px}
+:root[data-fx] .picker a{font:600 1rem/1.2 var(--body);padding:10px 18px;color:var(--text);border-color:rgb(var(--hi-rgb) / .35)}
+:root[data-fx] .picker a:hover,:root[data-fx] .picker a:focus-visible{background:rgb(var(--acc-rgb) / .16);border-color:var(--acc-hi)}
+:root[data-fx] .picker-l{font:700 .8rem/1 var(--mono);color:var(--acc-hi)}
+:root[data-fx] .hero-page .eyebrow{font:700 clamp(.85rem,1.1vw,1rem)/1.3 var(--body);letter-spacing:.08em}
+:root[data-fx] .hero-page .eyebrow a{color:var(--acc-hi);border-bottom-color:rgb(var(--hi-rgb) / .6)}
+
+@media (min-width:1100px){
+  /* CRM page, phone features: center stage, the phone between the story and the feature list */
+  :root[data-fx] .group:has(.group-vis .dev-phone):not(:has(.group-vis .dev-desk)){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:clamp(36px,4vw,80px);align-items:center}
+  :root[data-fx] .group:has(.group-vis .dev-phone):not(:has(.group-vis .dev-desk)) .group-copy{display:contents}
+  :root[data-fx] .group:has(.group-vis .dev-phone):not(:has(.group-vis .dev-desk)) .group-lead{grid-column:1;grid-row:1}
+  :root[data-fx] .group:has(.group-vis .dev-phone):not(:has(.group-vis .dev-desk)) .bens{grid-column:3;grid-row:1}
+  :root[data-fx] .group:has(.group-vis .dev-phone):not(:has(.group-vis .dev-desk)) .group-vis{grid-column:2;grid-row:1;position:static}
+  :root[data-fx] .group:has(.group-vis .dev-phone):not(:has(.group-vis .dev-desk)) .group-vis .dev-phone{width:min(330px,calc((100vh - 160px) * .462))}
+  /* CRM page, computer-screen features: the screens big on top, the story and the features underneath */
+  :root[data-fx] .group:has(.group-vis .dev-desk){grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(36px,4vw,80px);row-gap:32px;align-items:start}
+  :root[data-fx] .group:has(.group-vis .dev-desk) .group-copy{display:contents}
+  :root[data-fx] .group:has(.group-vis .dev-desk) .group-vis{grid-column:1 / -1;grid-row:1;position:static;width:100%;max-width:1180px;justify-self:center}
+  :root[data-fx] .group:has(.group-vis .dev-desk) .group-lead{grid-column:1;grid-row:2}
+  :root[data-fx] .group:has(.group-vis .dev-desk) .bens{grid-column:2;grid-row:2}
+  :root[data-fx] .groups > .wrap{max-width:1400px}
+
+  /* Industries: wider rows, so the website and CRM screens sit big side by side */
+  :root[data-fx] .inds > .wrap{max-width:1400px}
+  :root[data-fx] .ind-head{max-width:none;text-align:center;margin:0 auto}
+  :root[data-fx] .ind-head h2{max-width:28ch;margin-left:auto;margin-right:auto}
+  :root[data-fx] .ind-links{justify-content:center}
+
+  /* industry CRM pages: each computer screen centered and large, its caption underneath */
+  :root[data-fx] .shots-d{justify-items:center;gap:clamp(48px,6vw,88px)}
+  :root[data-fx] .shots-d > li{width:100%;max-width:1180px;display:grid;justify-items:center;text-align:center}
+  :root[data-fx] .shots-d .dev{width:100%}
+  :root[data-fx] .shots-d .cap{margin-left:auto;margin-right:auto;font-size:1rem}
+  :root[data-fx] .shots-m .dev-phone{width:min(300px,26vw)}
+
+  /* Websites: two sample sites per row, so each screen is bigger */
+  :root[data-fx] .site-grid{grid-template-columns:repeat(2,1fr);gap:40px 36px}
+  /* industry website pages: the desktop site big and centered, the phone beside it */
+  :root[data-fx] .web-pair{grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:40px;max-width:1300px;margin-left:auto;margin-right:auto}
+}
+:root[data-fx] main{overflow-x:clip}

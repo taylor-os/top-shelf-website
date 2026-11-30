@@ -26,9 +26,14 @@
   }
   var pure = fromUrl("pure", "1");  // Concept B Light: from the link only, saves nothing
   var lv = fromUrl("lv", "[1-5]");    // light homepage samples 1-5: from the link only, saves nothing
-  if (fromUrl("sh", "1")) root.setAttribute("data-sh", "");  // story heading stays on screen (preview option)
-  var ly = fromUrl("ly", "[1-3]"); if (ly) { root.setAttribute("data-sh", ""); root.setAttribute("data-ly", ly); }  // story layouts 1-3
-  var fx = fromUrl("fx", "1");        // Top Shelf homepage effects: from the link only, saves nothing
+  // Default look (Taylor's pick 2026-11-30): dark, Top Shelf homepage effects, story heading held, Center stage layout.
+  // The older preview modes (pure=1, lv=N) still opt out of it.
+  var optOut = fromUrl("pure", "1") || fromUrl("lv", "[1-5]");
+  var fx = optOut ? null : "1";
+  if (!optOut) {
+    root.setAttribute("data-sh", "");
+    root.setAttribute("data-ly", fromUrl("ly", "[1-3]") || "3");
+  }
   var t, b, hv;
   if (fx) {
     t = fromUrl("theme", "light|dark") || "dark"; b = null; hv = null;
@@ -53,10 +58,7 @@
   function stateParts() {
     var parts = [];
     if (isLight()) parts.push("theme=light");
-    if (root.hasAttribute("data-fx")) parts.push("fx=1");
     if (root.hasAttribute("data-pure")) parts.push("pure=1");
-    if (root.hasAttribute("data-sh")) parts.push("sh=1");
-    if (root.hasAttribute("data-ly")) parts.push("ly=" + root.getAttribute("data-ly"));
     if (bg() !== "0") parts.push("bg=" + bg());
     if (hero() !== "0") parts.push("hero=" + hero());
     return parts;
@@ -64,7 +66,6 @@
   function tagLinks() {
     var parts = [];
     if (isLight()) parts.push("theme=light");
-    if (root.hasAttribute("data-fx")) parts.push("fx=1");
     if (root.hasAttribute("data-pure")) parts.push("pure=1");
     if (bg() !== "0") parts.push("bg=" + bg());
     if (hero() !== "0") parts.push("hero=" + hero());
@@ -78,8 +79,7 @@
       var frag = anchor.concat(parts);
       if (path === "index.html" && root.hasAttribute("data-lv")) frag.push("lv=" + root.getAttribute("data-lv"));  // stay on the sample
       if (path === "index.html" && root.hasAttribute("data-st")) frag.push("st=" + root.getAttribute("data-st"));
-      if (path === "index.html" && root.hasAttribute("data-sh")) frag.push("sh=1");
-      if (path === "index.html" && root.hasAttribute("data-ly")) frag.push("ly=" + root.getAttribute("data-ly"));
+
       a.setAttribute("href", path + (frag.length ? "#" + frag.join("&") : ""));
     });
   }
@@ -95,8 +95,8 @@
     var keepState = function () {
       if (!root.hasAttribute("data-pure") && !root.hasAttribute("data-fx")) return;
       var h = location.hash.slice(1);
-      if (/(^|&)(pure|fx)=1/.test(h)) return;
       var st = stateParts();
+      if (!st.length || st.every(function (x) { return h.split("&").indexOf(x) >= 0; })) return;
       try { history.replaceState(history.state, "", location.pathname + location.search + "#" + (h ? h + "&" : "") + st.join("&")); } catch (_) {}
     };
     window.addEventListener("hashchange", keepState);
@@ -235,5 +235,16 @@
     };
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
     check();
+  });
+
+  // ---- CRM page: keep each feature's number, title and intro together so it can sit beside the centered phone ----
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!root.hasAttribute("data-fx")) return;
+    document.querySelectorAll(".group-copy").forEach(function (gc) {
+      if (gc.querySelector(".group-lead")) return;
+      var lead = document.createElement("div"); lead.className = "group-lead";
+      gc.querySelectorAll(":scope > .beat-n, :scope > .h3, :scope > .lede").forEach(function (el) { lead.appendChild(el); });
+      gc.insertBefore(lead, gc.firstChild);
+    });
   });
 })();
