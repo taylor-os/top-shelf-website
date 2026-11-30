@@ -26,6 +26,7 @@
   }
   var pure = fromUrl("pure", "1");  // Concept B Light: from the link only, saves nothing
   var lv = fromUrl("lv", "[1-5]");    // light homepage samples 1-5: from the link only, saves nothing
+  if (fromUrl("sh", "1")) root.setAttribute("data-sh", "");  // story heading stays on screen (preview option)
   var fx = fromUrl("fx", "1");        // Top Shelf homepage effects: from the link only, saves nothing
   var t, b, hv;
   if (fx) {
@@ -53,6 +54,7 @@
     if (isLight()) parts.push("theme=light");
     if (root.hasAttribute("data-fx")) parts.push("fx=1");
     if (root.hasAttribute("data-pure")) parts.push("pure=1");
+    if (root.hasAttribute("data-sh")) parts.push("sh=1");
     if (bg() !== "0") parts.push("bg=" + bg());
     if (hero() !== "0") parts.push("hero=" + hero());
     return parts;
@@ -74,6 +76,7 @@
       var frag = anchor.concat(parts);
       if (path === "index.html" && root.hasAttribute("data-lv")) frag.push("lv=" + root.getAttribute("data-lv"));  // stay on the sample
       if (path === "index.html" && root.hasAttribute("data-st")) frag.push("st=" + root.getAttribute("data-st"));
+      if (path === "index.html" && root.hasAttribute("data-sh")) frag.push("sh=1");
       a.setAttribute("href", path + (frag.length ? "#" + frag.join("&") : ""));
     });
   }
@@ -201,5 +204,33 @@
     document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
     document.addEventListener("ts-theme-change", function () { if (!running) draw(0); });
     resize(); start();
+  });
+
+  // ---- Story heading stays on screen while the cards scroll (#sh=1) ----
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!root.hasAttribute("data-sh")) return;
+    var sec = document.querySelector(".stage"), pin = sec && sec.querySelector(".stage-pin");
+    var head = sec && sec.querySelector(":scope > .wrap");
+    if (!pin || !head) return;
+    var big = window.matchMedia("(min-width: 960px) and (min-height: 620px)");
+    if (big.matches && sec.classList.contains("is-live")) {
+      // desktop: the heading rides inside the pinned frame, above the cards
+      head.classList.add("stage-head"); pin.insertBefore(head, pin.firstChild);
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      return;
+    }
+    // phones and smaller screens: a slim bar with the title sticks under the header once the heading scrolls away
+    var bar = document.createElement("div");
+    bar.className = "stage-stick"; bar.setAttribute("aria-hidden", "true");
+    bar.innerHTML = '<span class="wrap">' + (head.querySelector("h2") || head).textContent + "</span>";
+    sec.insertBefore(bar, pin);
+    var h2 = head.querySelector("h2") || head, ticking = false;
+    var check = function () {
+      ticking = false;
+      var top = parseFloat(getComputedStyle(bar).top) || 0;  // the line the bar sticks to, under the header
+      bar.classList.toggle("on", h2.getBoundingClientRect().bottom < top + 4 && sec.getBoundingClientRect().bottom > top + 60);
+    };
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+    check();
   });
 })();
