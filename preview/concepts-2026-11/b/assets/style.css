@@ -592,3 +592,29 @@ main,.top,.foot{position:relative}
 :root[data-lv="4"][data-st] .stage .sample-tag{background:rgb(24 15 9 / .6);color:var(--text2)}
 :root[data-lv="4"][data-st] .stage .rail{color:#efe2cb}
 :root[data-lv="4"][data-st] .stage .rail li.is-on{color:var(--text)}
+
+/* ===== Top Shelf homepage effects (#fx=1, dark or #theme=light&fx=1): the live homepage's gold dust,
+   grain and vignette, hero corner glows, alternating bands, gold-lit closing and the sweeping
+   border on the Signature plan. ===== */
+:root[data-fx] .bg-pick{display:none}
+#fx-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#fx-layer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fx-layer::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% -10%,rgb(201 168 106 / .06),transparent 55%),radial-gradient(100% 100% at 50% 120%,rgb(0 0 0 / .5),transparent 60%)}
+:root[data-fx][data-theme=light] #fx-layer::after{
+  background:radial-gradient(120% 90% at 50% -10%,rgb(255 248 232 / .55),transparent 55%),radial-gradient(100% 100% at 50% 120%,rgb(120 80 40 / .14),transparent 60%)}
+:root[data-fx] .hero:not(.hero-page) .hero-bg,:root[data-fx] .hero:not(.hero-page)::after{display:none}
+:root[data-fx] .hero{background:radial-gradient(70% 90% at 85% 10%,rgb(201 168 106 / .22),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgb(201 168 106 / .18),transparent 60%)}
+:root[data-fx] :is(.pairs,.faq,.groups){background:var(--bg2)}
+:root[data-fx] .line-sec{background:linear-gradient(180deg,transparent 0,var(--bg2) 20%,var(--bg2) 80%,transparent 100%)}
+:root[data-fx]:not([data-theme=light]) .closing{background:radial-gradient(70% 120% at 100% 0%,rgb(201 168 106 / .22),transparent 60%),#070504}
+:root[data-fx][data-theme=light] .closing{background:radial-gradient(70% 120% at 100% 0%,rgb(201 168 106 / .26),transparent 60%),#2a1c12}
+@property --ts-sweep{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root[data-fx] .pcard-plan{position:relative}
+:root[data-fx] .pcard-plan::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:1;
+  background:conic-gradient(from var(--ts-sweep),transparent 0deg 232deg,#A98A4E 272deg,#E4C98A 300deg,#fff6dc 312deg,#E4C98A 324deg,#A98A4E 352deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:ts-border-sweep 5s linear infinite}
+@keyframes ts-border-sweep{to{--ts-sweep:360deg}}
+@media (prefers-reduced-motion:reduce){:root[data-fx] .pcard-plan::after{animation:none;background:#C9A86A;opacity:.55}}

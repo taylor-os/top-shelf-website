@@ -26,8 +26,12 @@
   }
   var pure = fromUrl("pure", "1");  // Concept B Light: from the link only, saves nothing
   var lv = fromUrl("lv", "[1-5]");    // light homepage samples 1-5: from the link only, saves nothing
+  var fx = fromUrl("fx", "1");        // Top Shelf homepage effects: from the link only, saves nothing
   var t, b, hv;
-  if (lv && !pure) {
+  if (fx) {
+    t = fromUrl("theme", "light|dark") || "dark"; b = null; hv = null;
+    root.setAttribute("data-fx", "");
+  } else if (lv && !pure) {
     t = "light"; b = null; hv = lv === "5" ? "1" : null;
     root.setAttribute("data-lv", lv);
     var st = fromUrl("st", "[1-4]"); if (st) root.setAttribute("data-st", st);  // story-section background options
@@ -44,9 +48,19 @@
   function isLight() { return root.getAttribute("data-theme") === "light"; }
   function bg() { return root.getAttribute("data-bg") || "0"; }
   function hero() { return root.getAttribute("data-hero") || "0"; }
+  function stateParts() {
+    var parts = [];
+    if (isLight()) parts.push("theme=light");
+    if (root.hasAttribute("data-fx")) parts.push("fx=1");
+    if (root.hasAttribute("data-pure")) parts.push("pure=1");
+    if (bg() !== "0") parts.push("bg=" + bg());
+    if (hero() !== "0") parts.push("hero=" + hero());
+    return parts;
+  }
   function tagLinks() {
     var parts = [];
     if (isLight()) parts.push("theme=light");
+    if (root.hasAttribute("data-fx")) parts.push("fx=1");
     if (root.hasAttribute("data-pure")) parts.push("pure=1");
     if (bg() !== "0") parts.push("bg=" + bg());
     if (hero() !== "0") parts.push("hero=" + hero());
@@ -73,12 +87,10 @@
     // B Light saves nothing, so after a same-page jump (#fitness, #main) put the state back
     // into the URL; otherwise a reload or Back would open the regular page
     var keepState = function () {
-      if (!root.hasAttribute("data-pure")) return;
+      if (!root.hasAttribute("data-pure") && !root.hasAttribute("data-fx")) return;
       var h = location.hash.slice(1);
-      if (/(^|&)pure=1/.test(h)) return;
-      var st = ["theme=light", "pure=1"];
-      if (bg() !== "0") st.push("bg=" + bg());
-      if (hero() !== "0") st.push("hero=" + hero());
+      if (/(^|&)(pure|fx)=1/.test(h)) return;
+      var st = stateParts();
       try { history.replaceState(history.state, "", location.pathname + location.search + "#" + (h ? h + "&" : "") + st.join("&")); } catch (_) {}
     };
     window.addEventListener("hashchange", keepState);
@@ -94,7 +106,8 @@
       };
       btn.addEventListener("click", function () {
         var next = isLight() ? "dark" : "light";
-        applyTheme(next); save("ts-theme", next); syncBtn(); tagLinks();
+        applyTheme(next); if (!root.hasAttribute("data-fx")) save("ts-theme", next); syncBtn(); tagLinks();
+        if (root.hasAttribute("data-fx")) { try { history.replaceState(history.state, "", location.pathname + location.search + "#" + stateParts().join("&")); } catch (_) {} }
       });
       syncBtn();
     }
@@ -127,5 +140,63 @@
       if (bg() !== "5") return;
       root.style.setProperty("--mx", e.clientX + "px"); root.style.setProperty("--my", e.clientY + "px");
     }, { passive: true });
+  });
+
+  // ---- Top Shelf homepage effects: drifting gold dust (ported from the live site's assets/site.js) ----
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!root.hasAttribute("data-fx")) return;
+    var layer = document.createElement("div");
+    layer.id = "fx-layer"; layer.setAttribute("aria-hidden", "true");
+    var canvas = document.createElement("canvas");
+    layer.appendChild(canvas); document.body.insertBefore(layer, document.body.firstChild);
+    var ctx = canvas.getContext("2d");
+    var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    var W = 0, H = 0, particles = [], running = false, scrollY = 0;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var DARK = [{ r: 201, g: 168, b: 106 }, { r: 228, g: 201, b: 138 }];
+    var LIGHT = [{ r: 150, g: 104, b: 46 }, { r: 120, g: 76, b: 30 }];  // deeper golds so the dust reads on caramel
+    function count() { return Math.max(40, Math.min(80, Math.round(window.innerWidth * window.innerHeight / (2560 * 1440) * 100))); }
+    function make(randomY) {
+      var depth = Math.pow(Math.random(), 1.6), glow = depth > 0.82 && Math.random() < 0.5;
+      return { x: Math.random() * W, y: randomY ? Math.random() * H : H + 10 * DPR, depth: depth, layer: depth > 0.5 ? 1 : 0,
+        r: (glow ? (1.6 + Math.random() * 0.9) : (0.5 + depth * 1.3)) * DPR, glow: glow, ci: Math.random() < 0.65 ? 0 : 1,
+        vy: -(0.04 + depth * 0.10) * DPR, vx: (0.008 + depth * 0.028) * DPR * (Math.random() < 0.75 ? 1 : -1),
+        wp: Math.random() * Math.PI * 2, ws: 0.0018 + Math.random() * 0.0022, wa: (0.015 + Math.random() * 0.03) * DPR,
+        a0: 0.10 + Math.random() * 0.13, aa: 0.05 + Math.random() * 0.09, tp: Math.random() * Math.PI * 2, ts: 0.0035 + Math.random() * 0.0055 };
+    }
+    function seed() { particles = []; for (var i = 0, n = count(); i < n; i++) particles.push(make(true)); }
+    function resize() { W = Math.round(window.innerWidth * DPR); H = Math.round(window.innerHeight * DPR); canvas.width = W; canvas.height = H; seed(); draw(0); }
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      var light = isLight(), pal = light ? LIGHT : DARK, boost = light ? 1.5 : 1;
+      var p0 = -(scrollY * 0.012) * DPR, p1 = -(scrollY * 0.028) * DPR;
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i], a = (p.a0 + p.aa * Math.sin(t * p.ts + p.tp)) * boost;
+        if (a < 0.03) continue; a = Math.min(a, light ? 0.5 : 0.35);
+        var py = p.y + (p.layer ? p1 : p0); py = ((py % H) + H) % H;
+        var c = pal[p.ci], rgb = c.r + "," + c.g + "," + c.b;
+        if (p.glow) {
+          var g = ctx.createRadialGradient(p.x, py, 0, p.x, py, p.r * 3.2);
+          g.addColorStop(0, "rgba(" + rgb + "," + a.toFixed(3) + ")");
+          g.addColorStop(0.45, "rgba(" + rgb + "," + (a * 0.35).toFixed(3) + ")");
+          g.addColorStop(1, "rgba(" + rgb + ",0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, py, p.r * 3.2, 0, Math.PI * 2); ctx.fill();
+        } else { ctx.fillStyle = "rgba(" + rgb + "," + a.toFixed(3) + ")"; ctx.beginPath(); ctx.arc(p.x, py, p.r, 0, Math.PI * 2); ctx.fill(); }
+      }
+    }
+    function step(t) {
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.y += p.vy; p.x += p.vx + Math.sin(t * p.ws + p.wp) * p.wa;
+        if (p.y < -12 * DPR) { particles[i] = make(false); particles[i].x = Math.random() * W; }
+        else if (p.x < -12 * DPR) p.x = W + 10 * DPR; else if (p.x > W + 12 * DPR) p.x = -10 * DPR;
+      }
+      draw(t); if (running) requestAnimationFrame(step);
+    }
+    function start() { if (running || reduceMotion) return; running = true; requestAnimationFrame(step); }
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("scroll", function () { scrollY = window.scrollY || 0; if (reduceMotion) draw(0); }, { passive: true });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) running = false; else start(); });
+    resize(); start();
   });
 })();
