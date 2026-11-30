@@ -21,7 +21,10 @@
   color-scheme:light;
 }
 /* espresso sections inside the light theme: they take the dark values */
-:root[data-theme=light]:not([data-pure]) :is(.price,.closing,.foot,.stage),
+:root[data-theme=light]:not([data-pure]):not([data-lv]) :is(.price,.closing,.foot,.stage),
+:root[data-lv] :is(.foot),
+:root[data-lv="4"] .stage,
+:root[data-lv="5"] :is(.closing),
 :root[data-pure] :is(.hero-page,.stage,.split,.price,.closing,.foot,.group:nth-of-type(even),.ind:nth-of-type(even),.sec[class="sec"] + .sec[class="sec"]:has(+ .sec[class="sec"])){
   --bg:#2a1c12; --bg2:#22170f; --surf:#3a281a; --surf2:#443020;
   --fg-rgb:247 235 214; --bg-rgb:42 28 18; --surf-rgb:58 40 26; --acc-rgb:201 168 106; --hi-rgb:228 201 138;
@@ -511,3 +514,36 @@ main,.top,.foot{position:relative}
   color:var(--text2)}
 :root[data-pure] .site:nth-child(even){background:var(--bg);border-radius:var(--r);padding:18px}
 :root[data-pure] .shots-d > li:nth-child(even){background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding:28px 0}
+
+/* ===== Light homepage samples (#theme=light&lv=1..5). Calm on purpose: no moving backgrounds,
+   at most one or two espresso moments, everything else soft light. ===== */
+:root[data-lv] .theme-btn,:root[data-lv] .bg-pick{display:none}
+:root[data-lv] .foot .logo img{padding:4px;border-radius:9px;background:radial-gradient(120% 120% at 30% 10%,#2c2318,#0b0906 60%)}
+:root[data-lv] .hero .hero-bg{opacity:.55}
+
+/* 1 Ivory: the lightest, cleanest page; warm ivory with white cards, espresso only in the footer */
+:root[data-lv="1"]{--bg:#faf6ef; --bg2:#f3ece1; --surf:#ffffff; --surf2:#fbf8f2;
+  --bg-rgb:250 246 239; --surf-rgb:255 255 255; --line:rgb(42 28 18 / .09); --line2:rgb(42 28 18 / .16);
+  --text:#2a1c12; --text2:#4a3727; --muted:#5f4a37}
+:root[data-lv="1"] .price{background:#f3ece1}
+
+/* 2 Latte two-tone: sections alternate cream and latte, a gentle rhythm with no dark jumps */
+:root[data-lv="2"]{--bg:#f6eddc; --bg-rgb:246 237 220; --bg2:#ecdcc0}
+:root[data-lv="2"] main > section.sec:nth-of-type(odd){background:#e8d5b5}
+:root[data-lv="2"] main > section.sec:nth-of-type(even){background:#f6eddc}
+:root[data-lv="2"] main > section.sec:nth-of-type(odd) .muted,:root[data-lv="2"] main > section.sec:nth-of-type(odd) .cta-note{color:#4f3b2a}
+
+/* 3 Floating panels: each section sits on a cream panel lifted off a linen page */
+:root[data-lv="3"]{--bg:#ece2d0; --bg-rgb:236 226 208; --bg2:#ece2d0}
+:root[data-lv="3"] main > section.sec:not(.stage) > .wrap{background:#fbf6ec;border-radius:28px;padding:clamp(28px,4.5vw,64px);
+  box-shadow:0 0 0 1px rgb(42 28 18 / .06),0 36px 70px -46px rgb(42 28 18 / .45)}
+:root[data-lv="3"] main > section.sec:not(.stage){padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px);background:none}
+:root[data-lv="3"] .price-glow{display:none}
+
+/* 4 One espresso story: the caramel page stays light except the scroll story and the footer */
+:root[data-lv="4"] .price{background:var(--bg2)}
+
+/* 5 Photo welcome: the reception photo hero, a page that warms slowly from cream to caramel, espresso closing */
+:root[data-lv="5"] body{background:linear-gradient(180deg,#f8f0e2 0%,#f1e3c8 45%,#e9d5b0 100%)}
+:root[data-lv="5"] main > section.sec:not(.closing):not(.stage){background:transparent}
+:root[data-lv="5"] .price{background:rgb(255 250 240 / .45)}

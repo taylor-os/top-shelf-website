@@ -25,8 +25,12 @@
     else root.removeAttribute("data-bg");
   }
   var pure = fromUrl("pure", "1");  // Concept B Light: from the link only, saves nothing
+  var lv = fromUrl("lv", "[1-5]");    // light homepage samples 1-5: from the link only, saves nothing
   var t, b, hv;
-  if (pure) {
+  if (lv && !pure) {
+    t = "light"; b = null; hv = lv === "5" ? "1" : null;
+    root.setAttribute("data-lv", lv);
+  } else if (pure) {
     t = "light"; b = fromUrl("bg", "[0-6]"); hv = fromUrl("hero", "[0-5]");
     root.setAttribute("data-pure", "");
   } else {
