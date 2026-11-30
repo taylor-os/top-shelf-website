@@ -565,7 +565,7 @@ main,.top,.foot{position:relative}
     radial-gradient(26% 30% at 20% 58%,rgb(214 160 90 / .6),transparent 70%),
     radial-gradient(34% 30% at 48% 10%,rgb(176 112 52 / .55),transparent 70%);
   filter:blur(36px)}
-:root[data-lv="4"][data-st="1"] .beat-copy{background:rgb(30 19 11 / .5);border:1px solid rgb(255 236 205 / .22);border-radius:24px;padding:clamp(22px,2.6vw,34px);
+:root[data-lv="4"][data-st="1"] .beat-copy{background:rgb(28 18 10 / .64);border:1px solid rgb(255 236 205 / .22);border-radius:24px;padding:clamp(22px,2.6vw,34px);
   -webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);
   box-shadow:inset 0 1px 0 rgb(255 245 225 / .1),0 30px 60px -32px rgb(0 0 0 / .7)}
 :root[data-lv="4"][data-st="1"] .stage .sample-tag{background:rgb(24 15 9 / .35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -579,17 +579,15 @@ main,.top,.foot{position:relative}
   box-shadow:inset 0 1px 0 rgb(201 168 106 / .45),inset 0 -1px 0 rgb(201 168 106 / .45)}
 
 /* 3 Gold spotlight: a soft pool of gold light behind the screens, darker toward the edges */
-:root[data-lv="4"][data-st="3"] .stage{background:#22160e}
+:root[data-lv="4"][data-st="3"] .stage{background:radial-gradient(130% 100% at 50% 50%,#2a1b11 40%,#160e08 100%)}
 :root[data-lv="4"][data-st="3"] .stage-pin::before{
   background:
-    radial-gradient(42% 50% at 70% 50%,rgb(240 205 140 / .55),rgb(201 168 106 / .2) 45%,transparent 74%),
-    radial-gradient(120% 90% at 50% 50%,transparent 50%,rgb(0 0 0 / .55) 100%)}
-@media (max-width:959px){:root[data-lv="4"][data-st="3"] .beat-shot{background:radial-gradient(50% 50% at 50% 50%,rgb(240 205 140 / .5),transparent 72%)}}
+    radial-gradient(42% 50% at 70% 50%,rgb(240 205 140 / .55),rgb(201 168 106 / .2) 45%,transparent 74%)}
+@media (max-width:959px){:root[data-lv="4"][data-st="3"] .stage-pin::before{display:none}:root[data-lv="4"][data-st="3"] .beat-shot{background:radial-gradient(50% 50% at 50% 50%,rgb(240 205 140 / .5),transparent 72%)}}
 
 /* 4 Grain and sheen: a fine gold grain with one slow diagonal sheen, like brushed leather */
-:root[data-lv="4"][data-st="4"] .stage{
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .89  0 0 0 0 .79  0 0 0 0 .54  0 0 0 .26 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(115deg,transparent 22%,rgb(228 201 138 / .16) 44%,rgb(255 230 180 / .2) 50%,rgb(228 201 138 / .16) 56%,transparent 78%),
-    linear-gradient(180deg,#2e1f14,#23170e)}
+:root[data-lv="4"][data-st="4"] .stage{background:linear-gradient(180deg,#2a1c12,#1f140c)}
+:root[data-lv="4"][data-st="4"] .stage-pin::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .89  0 0 0 0 .79  0 0 0 0 .54  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(115deg,transparent 26%,rgb(228 201 138 / .07) 45%,rgb(255 230 180 / .1) 50%,rgb(228 201 138 / .07) 55%,transparent 74%)}
+:root[data-lv="4"][data-st="4"] .stage::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .89  0 0 0 0 .79  0 0 0 0 .54  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root[data-lv="4"][data-st] .stage .sample-tag{background:rgb(24 15 9 / .6);color:var(--text2)}
+:root[data-lv="4"][data-st] .stage .rail{color:#efe2cb}
