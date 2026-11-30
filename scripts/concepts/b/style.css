@@ -649,7 +649,6 @@ main,.foot{position:relative}
 :root[data-ly] .stage.is-live .rail{max-width:1400px}
 :root[data-ly] .stage.is-live .stage-head{max-width:1400px}
 :root[data-ly] .stage.is-live .beat-shot .chip{max-width:none;white-space:nowrap}
-:root[data-ly] .stage.is-live .more{display:none}
 
 /* 1 Bigger screens: a narrow text column and screenshots that take the rest of the room */
 :root[data-ly="1"] .stage.is-live .beat{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,3vw,56px)}
@@ -671,13 +670,35 @@ main,.foot{position:relative}
 /* 3 Center stage: the screen sits big in the middle, the words run in a strip underneath */
 :root[data-ly="3"] .stage.is-live .beat{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:clamp(12px,2vh,24px);align-items:stretch}
 :root[data-ly="3"] .stage.is-live .beat-shot{order:-1;min-height:0;align-items:center;justify-content:center;flex-direction:column}
-:root[data-ly="3"] .stage.is-live .beat-shot .dev-phone{width:calc((100vh - 420px) * .462);max-width:none}
-:root[data-ly="3"] .stage.is-live .beat-shot .dev-desk{width:min(100%,calc((100vh - 385px) * 1.6));max-width:none}
+:root[data-ly="3"] .stage.is-live .beat-shot .dev-phone{width:calc((100vh - 440px) * .462);max-width:none}
+:root[data-ly="3"] .stage.is-live .beat-shot .dev-desk{width:min(100%,calc((100vh - 365px) * 1.6));max-width:none}
 :root[data-ly="3"] .stage.is-live .beat-copy{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,4vw,64px);align-items:end;
   max-width:1100px;margin:0 auto;width:100%;padding-top:clamp(10px,1.6vh,18px);border-top:1px solid var(--line2)}
 :root[data-ly="3"] .stage.is-live .beat-n{grid-column:1;grid-row:1;margin:0}
 :root[data-ly="3"] .stage.is-live .beat-h{grid-column:1;grid-row:2;font-size:clamp(1.5rem,2.4vw,2.3rem)}
 :root[data-ly="3"] .stage.is-live .beat-sub{grid-column:2;grid-row:1;margin:0}
 :root[data-ly="3"] .stage.is-live .beat-copy p:last-child{grid-column:2;grid-row:2;max-width:none;align-self:end}
-:root[data-ly="3"] .stage.is-live .beats{margin-bottom:46px}
+:root[data-ly="3"] .stage.is-live .beats{margin-bottom:40px}
 :root[data-ly="3"] .stage.is-live .beat-h{font-size:clamp(1.4rem,2.2vw,2.1rem)}
+/* layout 3: phone screens are tall and narrow, so those beats sit side by side; the wide screens take center stage */
+  :root[data-ly="3"] .stage.is-live .beat:has(.dev-phone){grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:none;gap:clamp(24px,3vw,56px);align-items:center}
+  :root[data-ly="3"] .stage.is-live .beat:has(.dev-phone) .beat-shot{order:0}
+  :root[data-ly="3"] .stage.is-live .beat:has(.dev-phone) .beat-copy{display:block;max-width:none;margin:0;padding-top:0;border-top:0}
+  :root[data-ly="3"] .stage.is-live .beat:has(.dev-phone) .beat-n{margin-bottom:14px}
+  :root[data-ly="3"] .stage.is-live .beat:has(.dev-phone) .beat-h{font-size:clamp(1.6rem,3vw,2.5rem)}
+  :root[data-ly="3"] .stage.is-live .beat:has(.dev-phone) .beat-sub{margin:16px 0 6px}
+  :root[data-ly="3"] .stage.is-live .beat:has(.dev-phone) .beat-shot .dev-phone{width:calc((100vh - 310px) * .462)}
+  :root[data-ly="3"] .stage.is-live .beat:has(.dev-phone) .beat-shot .dev-desk{width:100%;max-width:calc((100vh - 290px) * 1.62)}
+/* on short laptop screens every beat sits side by side, so the screens stay large */
+@media (max-height:760px){
+  :root[data-ly="3"] .stage.is-live .beat{grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:none;gap:clamp(24px,3vw,56px);align-items:center}
+  :root[data-ly="3"] .stage.is-live .beat .beat-shot{order:0}
+  :root[data-ly="3"] .stage.is-live .beat .beat-copy{display:block;max-width:none;margin:0;padding-top:0;border-top:0}
+  :root[data-ly="3"] .stage.is-live .beat .beat-n{margin-bottom:14px}
+  :root[data-ly="3"] .stage.is-live .beat .beat-h{font-size:clamp(1.6rem,3vw,2.5rem)}
+  :root[data-ly="3"] .stage.is-live .beat .beat-sub{margin:16px 0 6px}
+  :root[data-ly="3"] .stage.is-live .beat .beat-shot .dev-phone{width:calc((100vh - 270px) * .462)}
+  :root[data-ly="3"] .stage.is-live .beat .beat-shot .dev-desk{width:100%;max-width:calc((100vh - 290px) * 1.62)}
+  :root[data-ly="3"] .stage.is-live .beats{margin-bottom:0}
+}
+@media (min-width:1600px){:root[data-ly="1"] .stage.is-live .beat{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}}
