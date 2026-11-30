@@ -763,3 +763,6 @@ main,.foot{position:relative}
   :root[data-fx] .sec:has(.shots-d) > .wrap{text-align:center}
   :root[data-fx] .sec:has(.shots-d) > .wrap > .lede{margin-left:auto;margin-right:auto}
 }
+/* the odd last sample site sits centered on tablets too, and its note sits under it */
+@media (min-width:760px) and (max-width:1099px){:root[data-fx] .site-grid > .site:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 14px)}}
+@media (min-width:760px){:root[data-fx] .site-grid + .fine{text-align:center;margin-left:auto;margin-right:auto}}
