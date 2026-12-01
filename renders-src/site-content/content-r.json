@@ -1,0 +1,695 @@
+{
+  "_note": "Copy for Concept B, research edition (scripts/concepts/r). Built 2026-11-30 from docs/crm-buyer-research (the CRM buyer research report, Taylor's 2026-11-30 answers, the rebuilt hire-it-out comparison). Every Top Shelf claim traces to the facts file (vault/platter/facts/top-shelf-business-solutions.json, _note). Market numbers are limited to CallRail 2025 (78%), BrightLocal 2026 (68%, 74%), BMJ Open 2016 (medical and vet pages only) and the dated comparison estimates; each shows its source and year on the page. Named vendors appear only in the compare.html tables. No support details, testimonials, tracking claims or processing rates. Prose went through the humanizer pass.",
+  "brand": {
+    "name": "Top Shelf Business Solutions",
+    "short_name": "Top Shelf",
+    "product": "Top Shelf CRM",
+    "phone": "(469) 833-3033",
+    "phone_href": "tel:+14698333033",
+    "email": "contact@topshelfsolutions.io",
+    "cta_primary": "Try the CRM",
+    "cta_primary_href": "contact.html",
+    "cta_primary_note": "Fill out a short form. We call you, then send you a demo.",
+    "cta_secondary": "Call or text (469) 833-3033",
+    "cta_secondary_href": "sms:+14698333033",
+    "based_in": "Based in DFW, Texas."
+  },
+
+  "home": {
+    "eyebrow": "The Top Shelf CRM, built in DFW",
+    "h1": "One flat price. No contract. An app your whole team can use.",
+    "sub": "The Top Shelf CRM answers your calls, books the job, texts the estimate and the invoice, and asks for the review. $99 a month covers up to 10 people. There's no contract, and we set it up and bring your customer list over for free.",
+    "proof_points": [
+      "$99 a month for up to 10 people",
+      "Month to month, no contract",
+      "Free setup",
+      "We bring your customer list over"
+    ],
+    "sections": {
+      "crm": {
+        "eyebrow": "The CRM",
+        "h": "What the CRM handles for you",
+        "body": "One plan runs the front office, from the first ring to the review request. Here's one job, start to finish.",
+        "cards": [
+          {"title": "The call gets answered", "body": "The AI receptionist picks up day or night and books the job. If a call still slips past, the caller gets a text back right away."},
+          {"title": "Paid before you leave", "body": "Text the invoice when the work is done. The customer taps the link and pays by card on the spot."},
+          {"title": "The estimate is in their texts", "body": "Send it before you leave the driveway. If they don't answer, a follow-up goes out on its own."},
+          {"title": "Nobody calls around for the schedule", "body": "Customers book online, every job sits on one board, and your tech sends an on-my-way text with one tap."},
+          {"title": "The review request goes out while the job is fresh", "body": "When a job is finalized, your review link goes out by text on its own. You can see who's been asked and who left one."}
+        ],
+        "link_label": "See everything the CRM does"
+      },
+      "switch": {
+        "eyebrow": "Why owners switch",
+        "h": "The three reasons owners leave their software, answered.",
+        "body": "Owners who drop their CRM usually name the bill, the contract or the add-ons, well before any missing feature. Here's how each one works with us.",
+        "items": [
+          {
+            "label": "Price creep",
+            "problem": "A low price to start, then a charge for every person you add, and the bill keeps climbing.",
+            "answer": "$99 a month covers 1 to 10 people. Hiring number six doesn't change the bill. 11 to 25 people is $199."
+          },
+          {
+            "label": "Contracts",
+            "problem": "A yearlong term that renews on its own, and a fight when you try to cancel.",
+            "answer": "Month to month, with no contract. If you leave, give us 30 days notice. Exporting your data costs nothing."
+          },
+          {
+            "label": "Paid add-ons",
+            "problem": "The AI phone answering costs extra. So do the review tool, the texting and the website chat.",
+            "answer": "The AI receptionist, missed-call text back, booking, invoices by text, card payments, review requests and the website chatbot are all in the plan. The one extra is the phone line, $50 a month per line."
+          }
+        ],
+        "fine": "Card processing runs through Helcim, with rates on request. Phone usage above normal is billed."
+      },
+      "costs": {
+        "eyebrow": "The math",
+        "h": "What it costs to do this another way",
+        "body": "We priced the same jobs for a 5-person local service business that takes about 150 calls a month: answered calls, booking, estimates, invoices, card payments, review requests and follow-up texts.",
+        "rows": [
+          {"name": "Buy the pieces separately", "price": "About $274 to $764 a month", "note": "Phone, AI answering, reviews, booking, invoices and a chatbot from different companies, each with its own login and bill."},
+          {"name": "Pay an answering service", "price": "About $395 to $1,635 a month", "note": "People answer and take messages. You still buy the software for scheduling, invoices and reviews."},
+          {"name": "Top Shelf", "price": "$99 plan + $50 phone line", "note": "Calls, booking, invoices, payments, reviews and the website chatbot in one app. Phone usage above normal is billed.", "ours": true}
+        ],
+        "fine": "Estimates. Prices read November 30, 2026. Card processing is left out of every row, ours included.",
+        "link_label": "See the math"
+      },
+      "pairs": {
+        "eyebrow": "See your business",
+        "h": "A website and a CRM that go together",
+        "body": "Each industry below is one sample business. Its website and its CRM share a name and a look, so you can follow a customer from the booking form to the job.",
+        "card_website_label": "Sample website",
+        "card_crm_label": "Sample CRM",
+        "card_link_label": "See this industry"
+      },
+      "websites": {
+        "eyebrow": "Websites",
+        "h": "A professional website, built by us",
+        "body": "A custom site for your business that works on a phone. Every request someone sends from it lands in your CRM.",
+        "link_label": "See website details"
+      },
+      "phone": {
+        "eyebrow": "The phone",
+        "h": "One number for every call",
+        "body": "Plenty of callers who get no answer move on to the next business. The CRM sends every call somewhere useful: the AI receptionist, a person on your team or the right voicemail.",
+        "stat": {
+          "n": "78%",
+          "text": "of US consumers say they've given up on a business after an unanswered call.",
+          "src": "CallRail survey of 1,000 US consumers, 2025",
+          "href": "https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever"
+        },
+        "items": [
+          "The AI receptionist answers 24/7 and books the job.",
+          "It tells callers it's an AI, and it can hand the call to a person.",
+          "Rather skip the AI? Calls can go to voicemail for one person or a general mailbox.",
+          "Keep the number you have now or get a new one. We handle the text registration (10DLC).",
+          "Your team calls and texts customers from the app, on the business number."
+        ],
+        "fine": "Each line is $50 a month and covers normal use. Usage above that is billed."
+      },
+      "team": {
+        "eyebrow": "Your team",
+        "h": "Built for the people who use it",
+        "body": "Your techs and your front desk are the ones in the app all day. It's built to take work off their plate."
+      },
+      "pricing": {
+        "h": "One flat plan price. No contract.",
+        "body": "Month to month, with no setup fee. We set it up and bring your customer list over for free. You pay by team size, and everyone gets the whole CRM.",
+        "example": "A crew of 6 with one business number pays $99 a month for the plan, plus $50 a month for the line.",
+        "addons": "Optional: LedgerPro bookkeeping, $50 a month. Card processing runs through Helcim, or your own processor if it can be ported in. Rates on request."
+      },
+      "faq": {
+        "h": "Straight answers",
+        "body": "The questions owners ask before they switch.",
+        "pick": [
+          "What's the true total? Are there other charges?",
+          "Will my price go up when I add people?",
+          "What happens if I cancel?",
+          "Who sets it up, and is there a setup fee?",
+          "Will my callers know it's an AI?",
+          "Can I see it working before I pay?"
+        ]
+      },
+      "closing": {
+        "h": "See it running on your business.",
+        "body": "Tell us a little about what you do. We call you, then send you a demo."
+      }
+    }
+  },
+
+  "team": {
+    "crm_h": "For your team",
+    "crm_body": "What the app does for the people who use it every day.",
+    "cards": [
+      {"title": "In the field", "body": "One tap sends the customer an on-my-way text. When the job is done, the invoice goes out by text and the customer pays from it. That means fewer \"where are you?\" calls and less chasing payments."},
+      {"title": "At the front desk", "body": "Missed callers get a text back. Appointment reminders, estimate follow-ups and unpaid-invoice reminders go out on their own, so there are fewer calls to make."},
+      {"title": "On their own phone", "body": "Employees call and text customers through the phone and tablet app or the web app, on the business number. Nobody has to hand out a personal cell."},
+      {"title": "Everyone gets a login", "body": "Up to 10 people for $99 a month, so nobody shares a password. You choose what each person can see and do."}
+    ]
+  },
+
+  "crm": {
+    "eyebrow": "The Top Shelf CRM",
+    "h1": "Everything your customers need from you, done from one app.",
+    "sub": "Answer the call, send the estimate, text the invoice, get paid on the customer's phone and ask for the review. It all happens in one place for one flat plan price, month to month.",
+    "benefit_groups": [
+      {
+        "title": "Never miss a job",
+        "intro": "Most work starts with a phone call. The CRM makes sure that call goes somewhere, even when your hands are full or the shop is closed.",
+        "benefits": [
+          {"title": "An AI receptionist that answers and books", "body": "It answers 24/7, takes the caller's details and puts the job on your calendar. It tells callers it's an AI, and it can hand the call to a person.", "screen_hint": "ai-call-texts"},
+          {"title": "Or a voicemail, if you prefer", "body": "Not ready for AI? Calls can go to voicemail for a specific person or to a general mailbox.", "screen_hint": "ai-call-texts"},
+          {"title": "Missed calls get a text back", "body": "If a call still slips by, the caller gets a text from your business right away, before they try the next company on the list.", "screen_hint": "ai-call-texts"},
+          {"title": "Calls and texts on your own number", "body": "Port the number you have now or get a new one. We handle the text registration (10DLC). Each line is $50 a month and covers normal use, and usage above that is billed.", "screen_hint": "text-thread"},
+          {"title": "A chatbot on your website", "body": "We add an AI chatbot to the website you have now, so visitors get answers after hours too.", "screen_hint": "website"}
+        ]
+      },
+      {
+        "title": "Get paid from the customer's phone",
+        "intro": "Paper invoices and \"I'll mail a check\" slow everything down. Here the invoice goes out by text and the customer pays from the same link.",
+        "benefits": [
+          {"title": "Invoices by text", "body": "Send the invoice the minute the work is done. It reaches the customer's phone as a text with a link.", "screen_hint": "tech-get-paid"},
+          {"title": "Customers pay by card from their phone", "body": "They tap the link, enter a card and they're done. Nobody has to call the office or find a stamp.", "screen_hint": "customer-pay"},
+          {"title": "Unpaid invoices get a reminder", "body": "If an invoice sits, a reminder goes out on its own, so nobody on your team has to make that call.", "screen_hint": "owner-home"},
+          {"title": "Payments next to the job", "body": "Card payments run through Helcim, or through your own processor if it can be ported in. Rates on request. Each payment lands next to the job and the customer record.", "screen_hint": "owner-home"}
+        ]
+      },
+      {
+        "title": "Estimates people can read",
+        "intro": "A quote on the back of a business card gets lost. A clear estimate in the customer's texts doesn't.",
+        "benefits": [
+          {"title": "Send estimates by text", "body": "Build the estimate from the customer's record and text it before you leave. They read it on their phone, line by line.", "screen_hint": "customer-estimate"},
+          {"title": "A customer hub for every customer", "body": "Each customer gets one link where they can see their estimates and invoices, so they don't have to call and ask.", "screen_hint": "customer-estimate"},
+          {"title": "Estimate follow-ups that send themselves", "body": "An open estimate gets a follow-up text on its own, so a big quote doesn't sit for a week while everyone forgets about it.", "screen_hint": "estimates-awaiting"}
+        ]
+      },
+      {
+        "title": "Everything in one place",
+        "intro": "Customer details, open quotes and who to call back usually live in five places. The CRM puts them in one.",
+        "benefits": [
+          {"title": "One customer list the business keeps", "body": "Names, numbers, notes and past jobs sit in one list. When someone calls back a year later, you know who they are and what you did for them. We bring your current list over when we set you up.", "screen_hint": "owner-home"},
+          {"title": "A pipeline you can see", "body": "Every new lead and open quote sits on one board, from the first call to the booked job. You can see what's waiting on you and what's waiting on the customer.", "screen_hint": "owner-home"},
+          {"title": "Automations you set", "body": "Appointment reminders, estimate follow-ups, follow-up texts and unpaid-invoice reminders all go out on their own. Change any of them: what sets it off, when it sends and who gets it.", "screen_hint": "estimates-awaiting"},
+          {"title": "Your whole team on the same page", "body": "Up to 10 people use it for $99 a month. Everyone works from the same list, the same pipeline and the same schedule, and you choose what each person sees.", "screen_hint": "owner-home"}
+        ]
+      },
+      {
+        "title": "One schedule board",
+        "intro": "When the office and the crew look at the same schedule, nobody has to call around to find out who's where.",
+        "benefits": [
+          {"title": "A dispatch board for the day", "body": "See which job goes to which person, and when, on one board. Move a job and everyone sees the change.", "screen_hint": "dispatch-board"},
+          {"title": "On-my-way texts in one tap", "body": "Your tech taps once and the customer gets a text that someone is on the way. That's one less \"when are you coming?\" call to the office.", "screen_hint": "dispatch-board"}
+        ]
+      },
+      {
+        "title": "Customers book themselves",
+        "intro": "Plenty of people would rather book at 10pm than call at 10am. Let them.",
+        "benefits": [
+          {"title": "Online booking", "body": "Customers pick a time from your real calendar, day or night, and the booking shows up in the CRM.", "screen_hint": "booking-page"},
+          {"title": "Reminders before the appointment", "body": "Appointment reminders go out by text on their own, at the time you choose.", "screen_hint": "booking-page"},
+          {"title": "Website forms that feed the CRM", "body": "Every request sent from a Top Shelf website goes straight into your CRM, so it's waiting for you instead of sitting in an inbox.", "screen_hint": "website"}
+        ]
+      },
+      {
+        "title": "More reviews",
+        "intro": "Customers check how recent your reviews are as well as how many you have. Asking after every job keeps them recent.",
+        "stats": [
+          {"n": "68%", "text": "of US consumers will only use a business rated 4 stars or higher.", "src": "BrightLocal Local Consumer Review Survey, 2026", "href": "https://www.brightlocal.com/research/local-consumer-review-survey/"},
+          {"n": "74%", "text": "look for reviews from the last three months.", "src": "BrightLocal Local Consumer Review Survey, 2026", "href": "https://www.brightlocal.com/research/local-consumer-review-survey/"}
+        ],
+        "benefits": [
+          {"title": "Asked when the job is done", "body": "Set it up once and the CRM texts your review link as soon as a job is finalized, so nobody has to remember. You can still send one by hand with a tap.", "screen_hint": "owner-home"},
+          {"title": "See who has been asked", "body": "You can see who got a request and who left a review, and write your replies in the app.", "screen_hint": "owner-home"}
+        ]
+      },
+      {
+        "title": "Built around your trade",
+        "intro": "A dentist's day and a roofer's day look nothing alike, so the CRM shouldn't look the same for both.",
+        "benefits": [
+          {"title": "Layouts that fit how you work", "body": "We can change the layout and screens to match your business, or build a custom CRM for your industry. Either way it's the same $99 a month for up to 10 users.", "screen_hint": "industry"},
+          {"title": "Features some trades need", "body": "Buy-here-pay-here loans with credit reporting for car lots. Deposits and memberships for salons and gyms. Digital inspections for auto repair. A BAA on request for medical and dental offices. Need something else? We build it for your business at the same price.", "screen_hint": "industry"}
+        ]
+      }
+    ],
+    "phone_moments": {
+      "h": "Done from a phone",
+      "items": [
+        "Use the App Store app or the web app, on a phone or a tablet.",
+        "Your tech taps once and the customer gets an on-my-way text.",
+        "The job is done, and the invoice goes out by text before the truck leaves.",
+        "The customer pays by card from that same text.",
+        "The job is closed out and your review link goes to the customer on its own."
+      ]
+    },
+    "how_it_works": [
+      {"step": "1", "title": "Tap Try the CRM", "body": "Fill out a short form about your business and how you keep track of customers today."},
+      {"step": "2", "title": "We call you, then send a demo", "body": "We talk through how your business runs, then send you a demo of the CRM."},
+      {"step": "3", "title": "We set it up for free", "body": "We set up the CRM, bring your customer list over and get your phone line on. Then you text your first estimate or invoice."}
+    ],
+    "day_one": {
+      "h": "Your setup checklist",
+      "body": "We do the setup for free. Here's what's done before you send your first invoice.",
+      "items": [
+        "Your customer list is brought over from what you use now",
+        "Your phone line is on, with your number ported over or a new one",
+        "Your number is registered for business texting (10DLC)",
+        "Your team has their logins, and you've chosen what each person sees",
+        "Your online booking page is taking appointments",
+        "Review requests are set to go out when a job is finalized",
+        "Your first estimate or invoice has gone out by text"
+      ]
+    },
+    "anti_trap": {
+      "h": "The terms, plainly",
+      "items": [
+        "No contract. The plan is month to month.",
+        "No setup fee. We set it up and bring your customer list over for free.",
+        "If you leave, give us 30 days notice.",
+        "No fee to export your data.",
+        "One flat plan price for up to 10 users, with no surprise add-ons.",
+        "A website that's $499 one time, not another monthly bill."
+      ],
+      "fine_print": "Each phone line is $50 a month and covers normal use. Usage above that is billed. Card processing runs through Helcim, or your own processor if it can be ported in, with rates on request. LedgerPro bookkeeping is an optional add-on at $50 a month."
+    },
+    "security": {
+      "eyebrow": "Your data",
+      "h": "Your data and security",
+      "body": "Your customer list is the most valuable thing in the app. Here's how it's kept safe, and how you take it with you.",
+      "items": [
+        {"title": "Two-step login", "body": "Signing in takes a second step beyond the password."},
+        {"title": "You decide who sees what", "body": "Role-based access: you choose what each employee can see and what they can do."},
+        {"title": "Walled off from every other business", "body": "Each business's data is kept separate from every other business on the system."},
+        {"title": "Yours to take with you", "body": "If you leave, you can export your data, and there's no fee for it."}
+      ]
+    },
+    "faq": [
+      {"q": "How much does it cost?", "a": "The Signature plan is $99 a month for 1 to 10 users and $199 a month for 11 to 25 users. For 26 users or more, or more than one location, call us for pricing."},
+      {"q": "What's the true total? Are there other charges?", "a": "The plan, plus $50 a month for each phone line. A line covers normal use, and usage above that is billed. Card processing runs through Helcim, with rates on request. A website ($499 one time) and LedgerPro bookkeeping ($50 a month) are optional."},
+      {"q": "Will my price go up when I add people?", "a": "Not until you pass 10 people. $99 a month covers 1 to 10 users. From 11 to 25 users it's $199 a month."},
+      {"q": "Is there a contract?", "a": "No. The plan is month to month. If you want to leave, give us 30 days notice."},
+      {"q": "What happens if I cancel?", "a": "Give us 30 days notice. You can export your data on the way out, and there's no fee to do it."},
+      {"q": "Who sets it up, and is there a setup fee?", "a": "We do, and there's no setup fee. We set up the CRM for you and bring your existing customer list over."},
+      {"q": "How long does setup take?", "a": "It depends on your business and what you need set up. We go over that on your demo call."},
+      {"q": "Can I keep my business number?", "a": "Yes. You can port the number you have now, or we set you up with a new one. We handle the text registration (10DLC). Each line is $50 a month."},
+      {"q": "Will my callers know it's an AI?", "a": "Yes. The AI receptionist tells callers it's an AI, and it can hand the call to a person. If you'd rather not use AI, calls can go to voicemail for a specific person or a general mailbox."},
+      {"q": "Does it answer the phone when I'm busy or closed?", "a": "Yes. The AI receptionist answers 24/7 and books the job. If a call still slips by, the caller gets a text back right away."},
+      {"q": "What does it cost to take cards?", "a": "Card payments run through Helcim. If your current processor can be ported in, you can keep using it. Ask us and we'll give you the rates."},
+      {"q": "Can customers pay from their phone?", "a": "Yes. You text the invoice, and they pay by card from the link."},
+      {"q": "Does it send reminders and follow-ups on its own?", "a": "Yes. Appointment reminders, estimate follow-ups, follow-up texts and unpaid-invoice reminders all go out automatically. You can change what sets each one off, when it sends and who gets it."},
+      {"q": "Does it get me more reviews?", "a": "It makes sure every customer gets asked. Once it's set up, the CRM texts your review link as soon as a job is finalized, and you can also send one by hand with a tap. You can see who's been asked and who left a review."},
+      {"q": "Will my team actually use it?", "a": "It's built around work they already do: on-my-way texts in one tap, invoices by text, and a text back to missed callers that goes out on its own. They can use the phone and tablet app or the web app."},
+      {"q": "Can my team text customers without using their personal cell?", "a": "Yes. Employees with access call and text customers through the web app or the phone and tablet app, on the business line."},
+      {"q": "Do my techs only see their own jobs?", "a": "You decide. With role-based access, you choose what each employee can see and do."},
+      {"q": "Does it work on my phone?", "a": "Yes. There's an App Store app and a web app, so it works on a phone, a tablet or a computer."},
+      {"q": "Is my data safe?", "a": "Sign-in uses a two-step login, you choose what each employee can see and do, and each business's data is walled off from every other business."},
+      {"q": "Can I get my data out?", "a": "Yes. You can export your data, and there's no fee for it."},
+      {"q": "Will it fit my industry?", "a": "We can change the layout and screens to fit how you work, or build a custom CRM for your industry, for the same $99 a month. Some trade features are already built: buy-here-pay-here loans with credit reporting for car lots, deposits and memberships for salons and gyms, and digital inspections for auto repair."},
+      {"q": "Does it connect to QuickBooks?", "a": "No, it doesn't sync with QuickBooks. If you want bookkeeping, LedgerPro is an optional add-on at $50 a month."},
+      {"q": "Can I see it working before I pay?", "a": "Yes. Tap Try the CRM and fill out a short form. We call you, then send you a demo."},
+      {"q": "Do I need a new website to use the CRM?", "a": "No. The CRM works with the website you have now, and the plan adds an AI chatbot to it. If you want a new site, it's $499 one time."},
+      {"q": "Can you add a chatbot to the website I already have?", "a": "Yes. An AI chatbot for your current website is part of the Signature plan."}
+    ],
+    "closing": {
+      "h": "See it running on your business.",
+      "body": "Tell us a little about what you do and how big your team is. We call you, walk through it, then send you a demo.",
+      "note": "No contract. No setup fee. Free setup and import."
+    }
+  },
+
+  "compare": {
+    "eyebrow": "Compare",
+    "h1": "What it costs to do this another way.",
+    "sub": "We priced the same jobs three ways for a small local service business. Every vendor price below comes from that vendor's own pricing page, read on November 30, 2026. Every total is an estimate, and the math is shown.",
+    "business": {
+      "h": "The business we priced",
+      "body": "A 5-person local service business that takes about 150 calls a month, 2 to 3 minutes each. It wants calls answered, missed-call text back, online booking, scheduling, estimates, invoices by text, card payments, review requests with replies, automatic follow-up and reminder texts, and a chatbot on its website."
+    },
+    "ours": {
+      "name": "Top Shelf",
+      "price": "$149 a month",
+      "math": "$99 plan (1 to 10 users) + $50 for one phone line",
+      "items": [
+        "Month to month, no contract, no setup fee",
+        "Free setup, and we bring your customer list over",
+        "30 days notice to leave, and free data export",
+        "Phone usage above normal is billed"
+      ]
+    },
+    "option1": {
+      "h": "Option 1: buy the pieces separately",
+      "body": "Most of these jobs can be bought one tool at a time. Here's a typical stack and the cheapest one we could put together.",
+      "typical": {
+        "h": "A typical stack",
+        "total": "About $764 a month",
+        "math": "299 + 99 + 165 + 3 + 135 + 63",
+        "rows": [
+          ["Scheduling, estimates, invoices, booking, follow-ups", "Jobber Grow, 5 users", "$299", "getjobber.com/pricing", "https://www.getjobber.com/pricing/"],
+          ["AI receptionist", "Jobber Receptionist add-on", "$99", "getjobber.com/pricing", "https://www.getjobber.com/pricing/"],
+          ["Business phone and texting", "Quo Business, 5 users at $33", "$165", "quo.com/pricing", "https://www.quo.com/pricing"],
+          ["Text registration (10DLC)", "Quo pass-through, up to $3 a month (+ $19.50 one time)", "$3", "quo.com/pricing", "https://www.quo.com/pricing"],
+          ["Review requests and AI replies", "NiceJob Pro", "$135", "get.nicejob.com/pricing", "https://get.nicejob.com/pricing"],
+          ["Website chatbot", "Tidio Growth", "$63", "tidio.com/pricing", "https://www.tidio.com/pricing/"]
+        ]
+      },
+      "cheapest": {
+        "h": "The cheapest stack",
+        "total": "About $274 a month",
+        "math": "95 + 3 + 25 + 99 + 0 + 19 + 33",
+        "rows": [
+          ["Phone, texting, missed-call auto-reply", "Quo Starter, 5 users at $19", "$95", "quo.com/pricing", "https://www.quo.com/pricing"],
+          ["Text registration", "Quo pass-through", "$3", "quo.com/pricing", "https://www.quo.com/pricing"],
+          ["AI receptionist", "Quo Sona, 40 calls tier", "$25", "quo.com/sona", "https://www.quo.com/sona"],
+          ["Review requests", "GatherUp (annual-billed rate)", "$99", "gatherup.com/pricing", "https://gatherup.com/pricing/"],
+          ["Online booking", "Square Appointments Free", "$0", "squareup.com appointments pricing", "https://squareup.com/us/en/appointments/pricing"],
+          ["Estimates and invoices", "Wave Pro", "$19", "waveapps.com pricing", "https://www.waveapps.com/pricing"],
+          ["Website chatbot", "Tidio Starter", "$33", "tidio.com/pricing", "https://www.tidio.com/pricing/"]
+        ],
+        "note": "The cheapest stack still has no dispatch board, on-my-way texts, customer portal or estimate follow-ups. Its $25 AI tier covers 40 AI-answered calls, fewer than the 150 calls in our example, so the real cost runs higher. That's seven logins and seven bills."
+      }
+    },
+    "option2": {
+      "h": "Option 2: pay people to answer",
+      "body": "A person on the phone is the other way to make sure calls get answered.",
+      "rows": [
+        ["Live answering service, cheapest found", "About $395 (AnswerConnect Growth, 300 minutes) to $1,635 (Ruby, about 450 minutes)", "Answers and takes messages 24/7. Booking and follow-up are extra or need setup.", [["answerconnect.com", "https://www.answerconnect.com/plans-direct"], ["ruby.com", "https://www.ruby.com/pricing/"]]],
+        ["Part-time receptionist, 20 hours a week, DFW", "About $1,931 with employer costs ($17.82 an hour median x 86.67 hours / 0.80)", "Answers during the 20 hours they work.", [["BLS OEWS, May 2025 (SOC 43-4171, Dallas-Fort Worth-Arlington)", "https://www.bls.gov/oes/current/oes434171.htm"], ["BLS ECEC, June 2026", "https://www.bls.gov/news.release/ecec.t05.htm"]]]
+      ],
+      "note": "Neither option includes the software for scheduling, invoices, reviews and texting. You'd still buy that on top."
+    },
+    "caveats": {
+      "h": "Read these next to the tables",
+      "items": [
+        "Features differ. Some of the field-service tools in these tables go deeper than we do in certain areas. The tables compare the jobs this business wants done, not every feature.",
+        "Card processing is a separate cost for every option, Top Shelf included. Ours runs through Helcim, with rates on request.",
+        "Vendor prices change. Every price here was read on November 30, 2026, and each source is linked.",
+        "Phone usage above normal is billed on Top Shelf's $50 line. AI and answering services also bill overage, by the call or by the minute."
+      ]
+    },
+    "switching": {
+      "h": "Switching to Top Shelf",
+      "body": "Moving off another CRM is the part owners dread. Here's what we handle.",
+      "items": [
+        "We bring your customer list over, for free.",
+        "You can port your business number, or get a new one.",
+        "We handle the business texting registration (10DLC).",
+        "No contract with us. If you ever leave, give 30 days notice and export your data for free."
+      ]
+    },
+    "closing": {
+      "h": "Want to see what yours would cost?",
+      "body": "Tell us how many people and phone lines you have. We call you, go through the numbers, then send you a demo."
+    }
+  },
+
+  "websites": {
+    "eyebrow": "Professional websites",
+    "h1": "A website that works on a phone and sends every lead to your CRM.",
+    "sub": "We design and build a custom site for your business for $499, one time. It's built so Google can read it, and every request someone sends from it goes straight into the Top Shelf CRM.",
+    "includes": [
+      {"title": "A custom design, built by us", "body": "We design the site around your business, and it works on any phone."},
+      {"title": "Built so Google can read it", "body": "Clear page titles, descriptions, headings and structure, so Google can tell what you do. This is part of the build. It isn't an ongoing SEO service."},
+      {"title": "A contact and booking form that feeds the CRM", "body": "Every request lands in your CRM, so it's waiting for you in the morning instead of sitting in an inbox."},
+      {"title": "A logo, if you need one", "body": "No logo yet, or one you've outgrown? We make one as part of the build."},
+      {"title": "One price, one time", "body": "$499, paid once. There's no monthly bill for the website, and you can buy it with the Signature plan or on its own."}
+    ],
+    "how_it_works": [
+      {"step": "1", "title": "Tell us about your business", "body": "Tap Try the CRM or call or text (469) 833-3033 and tell us you want a website."},
+      {"step": "2", "title": "We design and build it", "body": "We build a custom site around your business, your services and how customers reach you."},
+      {"step": "3", "title": "Requests land in your CRM", "body": "Once the site is live, every form someone sends shows up in your CRM, ready for a call back."}
+    ],
+    "samples": {
+      "h": "Sample sites we've built",
+      "body": "Every sample is a made-up business, built to show what your site could look like. Each one pairs with a sample CRM in the same look.",
+      "extra_note": "Linewright Mobile Dent Co. is one more auto sample, for a mobile repair business."
+    },
+    "faq": [
+      {"q": "How much does a website cost, and what's included?", "a": "$499 one time. That covers a custom design built by us that works on any phone, a site built so Google can read it, a contact and booking form that feeds the CRM, and a logo if you need one."},
+      {"q": "Is the website part of the Signature plan?", "a": "No. It's a separate one-time purchase, and you don't need the plan to buy it."},
+      {"q": "Do I need a new website to use the CRM?", "a": "No. The plan adds an AI chatbot to the website you have now. The $499 site is there if you want a new one."},
+      {"q": "Is there a monthly fee for the website?", "a": "No. The website is $499, paid once."},
+      {"q": "Do you do ongoing SEO?", "a": "No. The site is built so Google can read it: clear titles, descriptions, headings and structure. That's part of the build, not an ongoing service."},
+      {"q": "How long does it take to build?", "a": "It depends on the site. We go over that on your call."},
+      {"q": "Who handles the domain and hosting?", "a": "We go over the domain and hosting for your site on your call."},
+      {"q": "Can I see examples?", "a": "Yes. The sample sites on this page are made-up businesses we built to show the kind of work we do, each paired with a sample CRM."},
+      {"q": "How do I get started?", "a": "Tap Try the CRM or call or text (469) 833-3033 and tell us you want a website. We call you to talk it through."}
+    ],
+    "closing": {
+      "h": "Let's talk about your website.",
+      "body": "Tell us about your business and what you want the site to do. We call you to talk it through, and we can show you the CRM while we're at it."
+    }
+  },
+
+  "pricing": {
+    "plan": {
+      "name": "Signature plan",
+      "summary": "The full CRM: calls, booking, dispatch, automatic follow-ups, estimates, invoices, payments and reviews.",
+      "tiers": [
+        {"users": "1 to 10 users", "price": "$99", "period": "a month"},
+        {"users": "11 to 25 users", "price": "$199", "period": "a month"},
+        {"users": "26+ users or more than one location", "price": "Call for pricing", "period": ""}
+      ],
+      "includes": [
+        "The CRM: contacts, pipeline and customer hub",
+        "An AI receptionist that answers 24/7 and books jobs",
+        "Missed-call text back",
+        "Online booking and a dispatch board",
+        "Estimates, invoice by text and card payments",
+        "On-my-way texts",
+        "Appointment reminders, estimate follow-ups, follow-up texts and unpaid-invoice reminders, all customizable",
+        "Review requests and review replies",
+        "An AI chatbot added to your current website",
+        "Free setup, and your customer list brought over",
+        "A custom layout or a custom CRM for your industry, at the same price"
+      ]
+    },
+    "phone_line": {
+      "name": "Phone line",
+      "price": "$50",
+      "period": "a month per line",
+      "body": "Call and text customers from the app. Keep your number or get a new one, and we handle the text registration. It covers normal use, and usage above that is billed."
+    },
+    "website": {
+      "name": "Professional website",
+      "price": "$499",
+      "period": "one time",
+      "body": "A custom design that works on any phone, built so Google can read it, with a contact and booking form that feeds the CRM, and a logo if you need one. Not part of the Signature plan."
+    },
+    "terms": [
+      "No setup fee",
+      "Free setup and import",
+      "Month to month",
+      "No contract",
+      "30 days notice to leave",
+      "Free data export",
+      "One price for up to 10 users"
+    ]
+  },
+
+  "industries": {
+    "h1": "One business, one website, one CRM.",
+    "sub": "Pick your industry to see a sample business with its website and its CRM side by side. They share a name and a look, the way yours would.",
+    "picker_label": "Pick your industry",
+    "owners_ask_h": "What owners in this business ask",
+    "per_industry": {
+      "home-services": {
+        "headline": "Home services: from the 2 AM call to the paid invoice",
+        "crm_intro": "Everline's CRM starts the day with what came in overnight: a no-heat call the AI receptionist answered and booked, with an address and a time window. The dispatch board shows every tech's day on one screen, the tech texts \"on my way\" with a tap, and the homeowner gets the estimate and the invoice on their phone.",
+        "website_intro": "Everline's sample site makes one promise: one local team for heating, cooling, plumbing and electrical. It puts the phone number and the booking button up front, and every request goes into the same CRM.",
+        "what_owners_get": [
+          "Overnight calls answered and booked before you're up",
+          "A dispatch board with every tech's day on one screen",
+          "On-my-way texts in one tap",
+          "Estimates and invoices the homeowner opens on their phone"
+        ],
+        "owners_ask": [
+          {"q": "Will calls get answered while we're all out on jobs?", "a": "Yes. The AI receptionist answers 24/7, books the job and tells callers it's an AI. If you'd rather call people back yourself, calls can go to voicemail for one person or a general mailbox."},
+          {"q": "Can my techs get paid before they leave?", "a": "Yes. The tech texts the invoice when the job is done, and the customer pays by card from that text. Card processing runs through Helcim, with rates on request."},
+          {"q": "Do open estimates get followed up?", "a": "Yes. Estimate follow-ups go out on their own, and you choose when they send and who gets them."}
+        ]
+      },
+      "car-lots": {
+        "headline": "Car lots: every lead, deal and payment in one place",
+        "crm_intro": "Bramlett Motor Co.'s CRM opens on the lot's day: money in, deals that still need finishing, and leads nobody has called back yet. Each sale has its own deal page, buyers can pay from a texted link, and the after-hours call becomes a booked appointment instead of a voicemail.",
+        "website_intro": "Bramlett's sample site is built for shoppers on their phone. They see the cars, then call or send a request, and that request lands in the CRM with the salesperson.",
+        "what_owners_get": [
+          "Leads that haven't been called back, right on the home screen",
+          "A deal page for every sale",
+          "Payments by text link from the buyer's phone",
+          "After-hours calls turned into appointments"
+        ],
+        "owners_ask": [
+          {"q": "Can it handle buy-here-pay-here loans?", "a": "Yes. The car lot CRM handles buy-here-pay-here loans, with credit reporting."},
+          {"q": "Will a lead hear back after we close?", "a": "Yes. The AI receptionist answers 24/7 and books the appointment. If a call slips by, the caller gets a text back right away."},
+          {"q": "Can buyers pay from their phone?", "a": "Yes. Send a payment link by text and the buyer pays by card from it."}
+        ]
+      },
+      "auto-repair": {
+        "headline": "Auto repair: every car on one board, every estimate by text",
+        "crm_intro": "Apex Auto Werks' CRM puts every car on one shop board, so you can see what's waiting, what's in a bay and what's ready. The service advisor texts the estimate, the customer reads it line by line on their phone, and the invoice and card payment go out the same way.",
+        "website_intro": "Apex's sample site speaks to people who care about their European cars, with service and performance work laid out clearly. Booking requests go straight into the shop's CRM.",
+        "what_owners_get": [
+          "A shop board with every car by stage",
+          "Estimates the customer reads line by line on their phone",
+          "Invoices by text and card payments at pickup",
+          "Calls answered and booked while everyone's under a hood"
+        ],
+        "owners_ask": [
+          {"q": "Does it do digital inspections?", "a": "Yes. Digital inspections are part of the auto repair CRM."},
+          {"q": "Can customers read the estimate and pay from their phone?", "a": "Yes. The estimate goes out by text, and so does the invoice. The customer pays by card from the link."},
+          {"q": "Will calls get answered while everyone's under a hood?", "a": "Yes. The AI receptionist answers 24/7 and books the appointment, and missed callers get a text back."}
+        ]
+      },
+      "auto-detailing": {
+        "headline": "Auto detailing: booked by size, ready on time",
+        "crm_intro": "Kestrel Lane Detail Co.'s CRM shows the day by bay, with each car's package and when it's promised back. Customers book online at any hour, the front desk texts when a car is ready, and the customer pays from that text.",
+        "website_intro": "Kestrel Lane's sample site lists the packages and prices by vehicle size, so a customer can choose and book in a few taps. Each booking shows up in the CRM.",
+        "what_owners_get": [
+          "A calendar that shows each bay's day",
+          "Online booking for any hour",
+          "A ready-for-pickup text that the customer can pay from",
+          "Calls answered and booked while you're closed"
+        ],
+        "owners_ask": [
+          {"q": "Can customers book at night?", "a": "Yes. Online booking takes appointments any time, and an appointment reminder goes out on its own before they come in."},
+          {"q": "Can I text when a car is ready and get paid from that text?", "a": "Yes. Send the invoice by text and the customer pays by card from the link."},
+          {"q": "What if I need something built just for detailing?", "a": "We build it for your business, at the same $99 a month for up to 10 users."}
+        ]
+      },
+      "real-estate": {
+        "headline": "Real estate: deadlines, showings and leads on one screen",
+        "crm_intro": "Elena Marsh's CRM leads with what can't wait: contract deadlines in the next 48 hours, who to call today and new leads still waiting. Listings show whether they're up to date on her website, and the AI receptionist books a listing appointment when she can't pick up.",
+        "website_intro": "Elena Marsh's sample site is personal and local: her listings in plain words, her name and number big, and a way to book a time without phone tag. Every request lands in her CRM.",
+        "what_owners_get": [
+          "Contract deadlines up top, before anything else",
+          "A call list for today with the number on every row",
+          "Listings tied to what shows on your website",
+          "Showings and listing appointments booked when you can't answer"
+        ],
+        "owners_ask": [
+          {"q": "Will a new lead hear back while I'm in a showing?", "a": "Yes. The AI receptionist answers 24/7 and books the appointment. If a call slips by, the caller gets a text back right away."},
+          {"q": "Can follow-ups go out without me?", "a": "Yes. Follow-up texts go out on their own, and you set what sends them, when and to whom."},
+          {"q": "Can it fit the way I work?", "a": "Yes. We can change the layout and screens, or build a custom CRM for you, at the same $99 a month."}
+        ]
+      },
+      "fitness": {
+        "headline": "Gyms and fitness: every class and every member in view",
+        "crm_intro": "Larkspur Strength Club's CRM shows the week's classes and how full each one is. A list of members who haven't been in lately reminds someone to reach out, and the AI receptionist books a newcomer into an intro class at 9:48 at night.",
+        "website_intro": "Larkspur's sample site shows the classes and plans plainly, so a new member knows where to start. Intro class requests go into the CRM.",
+        "what_owners_get": [
+          "A class week with how full each class is",
+          "A list of members who haven't been in lately",
+          "Intro classes booked after hours by the AI receptionist",
+          "Texts and payments by link for members who owe"
+        ],
+        "owners_ask": [
+          {"q": "Can it handle memberships?", "a": "Yes. Memberships and deposits are part of the gym CRM."},
+          {"q": "Can someone book an intro class after we close?", "a": "Yes. The AI receptionist answers 24/7 and books it, and online booking works any time."},
+          {"q": "Can members who owe pay by text?", "a": "Yes. Send the invoice by text and they pay by card from the link. An unpaid-invoice reminder goes out on its own if it sits."}
+        ]
+      },
+      "salon-spa": {
+        "headline": "Salon and spa: the whole book at a glance",
+        "crm_intro": "Lumen Wellness's CRM lays out the day chair by chair, with the open gaps easy to spot. Clients book online at 9 PM, texts with the salon stay in one thread, and a follow-up reminder shows who's due to come back.",
+        "website_intro": "Lumen's sample site feels calm, with hair, skin and studio services under one roof. It makes booking the obvious next step, and each booking lands in the CRM.",
+        "what_owners_get": [
+          "A calendar by chair with the gaps easy to spot",
+          "Online booking any time of day",
+          "Client texts in one thread",
+          "Follow-up reminders for clients who are due back"
+        ],
+        "owners_ask": [
+          {"q": "Can I take deposits?", "a": "Yes. Deposits and memberships are part of the salon CRM."},
+          {"q": "Do clients get appointment reminders?", "a": "Yes. Appointment reminders go out by text on their own, at the time you choose."},
+          {"q": "Can clients book online?", "a": "Yes, any time of day, and the booking lands on your calendar."}
+        ]
+      },
+      "restaurants": {
+        "headline": "Restaurants and bars: tonight's book and private events, handled",
+        "crm_intro": "Ember & Oak's CRM opens on tonight: covers, big parties and the guests who matter. The host stand sees the floor plan, the events board tracks every private party from inquiry to done, and the AI receptionist books the table for 6 at 7 while the host is seating someone.",
+        "website_intro": "Ember & Oak's sample site is moody and warm, with the menu, the bar and private events a tap apart. Reservation and event requests go to the CRM.",
+        "what_owners_get": [
+          "Tonight's covers and big parties at a glance",
+          "A floor plan view for the host stand",
+          "An events board from first inquiry to the final bill",
+          "Reservation calls answered and booked during the rush"
+        ],
+        "owners_ask": [
+          {"q": "Is there a long contract?", "a": "No. It's month to month with no contract. If you leave, give us 30 days notice."},
+          {"q": "Can I take my guest list with me if I leave?", "a": "Yes. You can export your data, and there's no fee for it."},
+          {"q": "Will reservation calls get answered during the rush?", "a": "Yes. The AI receptionist answers 24/7 and books the table while your host is busy."}
+        ]
+      },
+      "medical-dental": {
+        "headline": "Medical and dental: the whole day by chair",
+        "crm_intro": "Brightwater Dental's CRM shows the day chair by chair, with the open hour and who could fill it. Patient texts land in one place, lunch-hour calls get answered and booked, and balances go out by text so patients can pay from their phone.",
+        "website_intro": "Brightwater's sample site is calm and friendly for nervous patients, with new-patient info and booking up front. New-patient requests land in the CRM.",
+        "what_owners_get": [
+          "A schedule by chair with the open time shown",
+          "Patient texts and calls in one place",
+          "Lunch and after-hours calls answered and booked",
+          "Balances patients can pay by text link"
+        ],
+        "owners_ask": [
+          {"q": "Will you sign a BAA?", "a": "Yes. A BAA is available on request."},
+          {"q": "Do appointment reminders cut no-shows?", "a": "Appointment reminders go out by text on their own, at the time you choose. In medical studies, text reminders cut missed appointments by about a quarter (BMJ Open review, 2016)."},
+          {"q": "Will lunch-hour calls get answered?", "a": "Yes. The AI receptionist answers 24/7 and books the appointment. It can also hand the call to someone at the front desk."}
+        ]
+      },
+      "legal": {
+        "headline": "Law firms: every inquiry answered, every consult booked",
+        "crm_intro": "Halcourt & Vale's CRM opens on who called while the office was closed, and whether each one got answered and booked. Intake works new inquiries in order, books the consult and texts the pay link, and every matter sits on one board.",
+        "website_intro": "Halcourt & Vale's sample site reads as senior and steady, with family law, criminal defense and estate planning laid out plainly. Consult requests go straight into the firm's CRM.",
+        "what_owners_get": [
+          "After-hours calls answered, booked and on the right calendar",
+          "An intake desk with new inquiries in order",
+          "Consult and retainer payments by text link",
+          "A matters board for the whole firm"
+        ],
+        "owners_ask": [
+          {"q": "Will intake calls get answered after hours?", "a": "Yes. The AI receptionist answers 24/7, tells callers it's an AI and can hand the call to a person. Or calls can go to voicemail for a specific attorney or a general mailbox."},
+          {"q": "Who on my staff sees what?", "a": "You decide. With role-based access, you choose what each person can see and do."},
+          {"q": "Can it fit how my firm works?", "a": "We can change the layout and screens, or build a custom CRM for your firm, at the same $99 a month."}
+        ]
+      },
+      "retail": {
+        "headline": "Retail and local shops: the notebook under the counter, on a screen",
+        "crm_intro": "Field & Fawn's CRM keeps track of what's on the hold shelf, who asked for what and which regulars deserve a personal text. One tap tells a customer their order is in, and \"do you have it?\" calls get answered after hours.",
+        "website_intro": "Field & Fawn's sample site feels like walking into the shop, with makers, collections and visiting info easy to find. Questions and requests from the site land in the CRM.",
+        "what_owners_get": [
+          "A hold shelf you can see at a glance",
+          "Customer notes on what people like and asked for",
+          "\"It's in\" texts in one tap",
+          "After-hours calls answered"
+        ],
+        "owners_ask": [
+          {"q": "Can I text a customer when their order comes in?", "a": "Yes. Send it with a tap, or set up a text that goes out on its own when you mark the order in."},
+          {"q": "Will \"do you have it?\" calls get answered after hours?", "a": "Yes. The AI receptionist answers 24/7, and missed callers get a text back."},
+          {"q": "Can it fit how my shop works?", "a": "We can change the layout and screens, or build a custom CRM for your shop, at the same $99 a month."}
+        ]
+      },
+      "vet": {
+        "headline": "Vet clinics: every pet owner and follow-up in one place",
+        "crm_intro": "Wellspring Animal Hospital's CRM keeps every pet owner, visit and follow-up in one place. Owners book online, worried after-hours callers get answered and booked, and invoices go out by text so they can pay from their phone.",
+        "website_intro": "Wellspring's sample site talks to worried pet parents like a calm friend, with services, new-client info and booking easy to find. Appointment requests land in the CRM.",
+        "what_owners_get": [
+          "Online booking for pet owners",
+          "After-hours calls answered and booked",
+          "Follow-up reminders for pets who are due back",
+          "Invoices by text, paid from the owner's phone"
+        ],
+        "owners_ask": [
+          {"q": "Do appointment reminders cut no-shows?", "a": "Appointment reminders go out by text on their own, at the time you choose. In medical studies, text reminders cut missed appointments by about a quarter (BMJ Open review, 2016)."},
+          {"q": "Will worried callers reach someone after hours?", "a": "The AI receptionist answers 24/7, books the visit and can hand the call to a person on your team."},
+          {"q": "Can pet owners pay from their phone?", "a": "Yes. The invoice goes out by text, and they pay by card from the link."}
+        ]
+      }
+    }
+  },
+
+  "custom": {
+    "h": "Don't see your business? We'll build it around you.",
+    "body": "Every screen you see here can change. We can rework the layout and screens to fit how you work, or build a custom CRM for your industry. It's still $99 a month for up to 10 users."
+  },
+
+  "sample_note": "Every business, person and number shown here is a made-up sample. The screens show the kind of setup we build for each industry."
+}
