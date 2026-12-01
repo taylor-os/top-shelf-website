@@ -26,11 +26,25 @@ B = C["brand"]
 # Shared captions that claim things the facts file doesn't cover (tips). Fixed here, not in
 # captions.json, so Concept B's output stays byte-identical.
 CAP_FIX = {
-    ("home-services", "3-tech-get-paid-m.webp"): "At the front door, the customer pays by card before the tech leaves.",
     ("salon-spa", "3-checkout-d.webp"): "The ticket by person, deposit taken off, book the next visit.",
 }
 for (_slug, _file), _cap in CAP_FIX.items():
     next(s for s in CAPS[_slug]["screens"] if s["file"] == _file)["caption"] = _cap
+
+# Research-edition copies of Everline's screens (2026-12-01): no tip lines, no in-person
+# Cash App / Zelle / Venmo buttons, and a review-request screen for beat 05. Concept B keeps the originals.
+SCREEN_SWAP = {
+    "1-today-d.webp": ("1-today-r-d.webp", None),
+    "3-tech-get-paid-m.webp": ("3-pay-link-m.webp", "When the work is done, the tech texts the invoice and the customer pays by card from the link."),
+}
+for _s in CAPS["home-services"]["screens"]:
+    if _s["file"] in SCREEN_SWAP:
+        _s["file"], _cap = SCREEN_SWAP[_s["file"]]
+        if _cap:
+            _s["caption"] = _cap
+CAPS["home-services"]["screens"].append({
+    "file": "7-review-request-m.webp", "device": "phone", "role": "Inbox · Review request",
+    "caption": "The job is paid and finished, and the review request goes out by text on its own."})
 CAPS["salon-spa"]["built_around"] = "Built around each person's chair, color processing time, the ticket and rebooking."
 
 GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
@@ -266,8 +280,8 @@ STAGE = [  # the five beats of one job, told with Everline's screens
     ("A call comes in", 0, "6-ai-call-texts-m.webp"),
     ("It's booked", 3, "2-dispatch-board-d.webp"),
     ("The estimate goes out", 2, "5-customer-estimate-m.webp"),
-    ("Paid before the truck leaves", 1, "3-tech-get-paid-m.webp"),
-    ("The job closes out", 4, "1-today-d.webp"),
+    ("Paid before the truck leaves", 1, "3-pay-link-m.webp"),
+    ("The job closes out", 4, "7-review-request-m.webp"),
 ]
 
 
@@ -278,7 +292,7 @@ def home():
     hs = "home-services"
     caps = {x["file"]: x for x in screens(hs)}
     proof = "".join(f"<li>{e(p)}</li>" for p in h["proof_points"])
-    d1, p1 = caps.get("1-today-d.webp"), caps.get("6-ai-call-texts-m.webp")
+    d1, p1 = caps.get("1-today-r-d.webp"), caps.get("6-ai-call-texts-m.webp")
     hero_vis = ""
     if d1 and p1:
         hero_vis = (f'<div class="hero-stage" aria-label="Sample screens">{shot(cx, hs, d1, False, "hero-desk")}'

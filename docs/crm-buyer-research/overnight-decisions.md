@@ -34,3 +34,13 @@ Taylor said: "go ahead and get as much done as you can, answer any smaller quest
 3. Website FAQ lines carried over from Concept B that aren't in the facts file: "you don't need the plan to buy it", "Do you do ongoing SEO? No.", "Is there a monthly fee for the website? No." Please confirm, especially the SEO answer.
 4. "Owners who drop their CRM usually name the bill, the contract or the add-ons" is a summary of the research ranking, not a survey number. Keep or soften.
 5. "Nobody has to hand out a personal cell" was removed because the facts file doesn't say it outright. If calls from the app always show the business number, tell me and it can come back (it's a strong line for employees).
+
+## 2026-12-01 follow-up: sample screens swapped (Taylor: "Yes, swap them")
+
+- Research edition now uses new copies of Everline's screens; Concept B keeps the originals.
+  - `1-today-r-d`: "+ $15.00 tips" became "1 invoice paid by card".
+  - `3-pay-link-m` (beat 04): "Get paid" sheet with Text pay link / Card here and a preview of the pay-link text. No Cash App, Zelle, Venmo or tip picker.
+  - `7-review-request-m` (beat 05): Gloria's text thread: invoice, paid by card, then the review request sent on its own.
+- Fact gate 0 on the changed pages. Judge: PASS (1st).
+- Still showing tips in other industries' screens (Judge note): auto detailing owner home and work order ("The customer can add a tip on the pay link"), salon owner today and checkout (tips, tip split). Needs Taylor: is taking tips a real CRM feature? If yes, add it to the facts file; if no, swap those screens too.
+- Small carry-over from Concept B: the home-services Today screen lists Gloria Banks as unassigned while the board and texts have her with Kyle.
