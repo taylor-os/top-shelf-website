@@ -10,6 +10,8 @@
     "cta_primary": "Try the CRM",
     "cta_primary_href": "contact.html",
     "cta_primary_note": "Fill out a short form. We call you, then send you a demo.",
+    "cta_website": "Get a website, $499",
+    "cta_website_note": "Fill out a short form and say you want a website. We call you to talk it through.",
     "cta_secondary": "Call or text (469) 833-3033",
     "cta_secondary_href": "sms:+14698333033",
     "based_in": "Based in DFW, Texas."
@@ -17,13 +19,14 @@
 
   "home": {
     "eyebrow": "The Top Shelf CRM, built in DFW",
-    "h1": "One flat price. No contract. An app your whole team can use.",
-    "sub": "The Top Shelf CRM answers your calls, books the job, texts the estimate and the invoice, and asks for the review. $99 a month covers up to 10 people. There's no contract, and we set it up and bring your customer list over for free.",
+    "h1": "One flat plan price. No contract. An app your whole team can use.",
+    "sub": "The Top Shelf CRM answers your calls, books the job, texts the estimate and the invoice, and asks for the review. $99 a month covers up to 10 people, with no contract and free setup. And we can build the website that feeds it.",
     "proof_points": [
       "$99 a month for up to 10 people",
       "Month to month, no contract",
       "Free setup",
-      "We bring your customer list over"
+      "We bring your customer list over",
+      "Websites $499, one time"
     ],
     "sections": {
       "crm": {
@@ -35,7 +38,7 @@
           {"title": "Paid before you leave", "body": "Text the invoice when the work is done. The customer taps the link and pays by card on the spot."},
           {"title": "The estimate is in their texts", "body": "Send it before you leave the driveway. If they don't answer, a follow-up goes out on its own."},
           {"title": "Nobody calls around for the schedule", "body": "Customers book online, every job sits on one board, and your tech sends an on-my-way text with one tap."},
-          {"title": "The review request goes out while the job is fresh", "body": "When a job is finalized, your review link goes out by text on its own. You can see who's been asked and who left one."}
+          {"title": "The review request goes out while the job is fresh", "body": "When a job is finalized, your review link goes out by text on its own. You can also send one with a tap, and reply to your reviews from the app."}
         ],
         "link_label": "See everything the CRM does"
       },
@@ -85,7 +88,7 @@
       "websites": {
         "eyebrow": "Websites",
         "h": "A professional website, built by us",
-        "body": "A custom site for your business that works on a phone. Every request someone sends from it lands in your CRM.",
+        "body": "A custom site for your business that works on a phone, for $499, one time. Every request someone sends from it lands in your CRM.",
         "link_label": "See website details"
       },
       "phone": {
@@ -103,7 +106,7 @@
           "It tells callers it's an AI, and it can hand the call to a person.",
           "Rather skip the AI? Calls can go to voicemail for one person or a general mailbox.",
           "Keep the number you have now or get a new one. We handle the text registration (10DLC).",
-          "Your team calls and texts customers from the app, on the business number."
+          "Anyone on your team with access can call and text customers from the app."
         ],
         "fine": "Each line is $50 a month and covers normal use. Usage above that is billed."
       },
@@ -143,7 +146,7 @@
     "cards": [
       {"title": "In the field", "body": "One tap sends the customer an on-my-way text. When the job is done, the invoice goes out by text and the customer pays from it. That means fewer \"where are you?\" calls and less chasing payments."},
       {"title": "At the front desk", "body": "Missed callers get a text back. Appointment reminders, estimate follow-ups and unpaid-invoice reminders go out on their own, so there are fewer calls to make."},
-      {"title": "On their own phone", "body": "Employees call and text customers through the phone and tablet app or the web app, on the business number. Nobody has to hand out a personal cell."},
+      {"title": "On their own phone", "body": "Employees with access call and text customers through the phone and tablet app or the web app."},
       {"title": "Everyone gets a login", "body": "Up to 10 people for $99 a month, so nobody shares a password. You choose what each person can see and do."}
     ]
   },
@@ -219,7 +222,7 @@
         ],
         "benefits": [
           {"title": "Asked when the job is done", "body": "Set it up once and the CRM texts your review link as soon as a job is finalized, so nobody has to remember. You can still send one by hand with a tap.", "screen_hint": "owner-home"},
-          {"title": "See who has been asked", "body": "You can see who got a request and who left a review, and write your replies in the app.", "screen_hint": "owner-home"}
+          {"title": "Reply to your reviews", "body": "Write your review replies right in the app.", "screen_hint": "owner-home"}
         ]
       },
       {
@@ -296,9 +299,9 @@
       {"q": "What does it cost to take cards?", "a": "Card payments run through Helcim. If your current processor can be ported in, you can keep using it. Ask us and we'll give you the rates."},
       {"q": "Can customers pay from their phone?", "a": "Yes. You text the invoice, and they pay by card from the link."},
       {"q": "Does it send reminders and follow-ups on its own?", "a": "Yes. Appointment reminders, estimate follow-ups, follow-up texts and unpaid-invoice reminders all go out automatically. You can change what sets each one off, when it sends and who gets it."},
-      {"q": "Does it get me more reviews?", "a": "It makes sure every customer gets asked. Once it's set up, the CRM texts your review link as soon as a job is finalized, and you can also send one by hand with a tap. You can see who's been asked and who left a review."},
+      {"q": "Does it get me more reviews?", "a": "It makes sure every customer gets asked. Once it's set up, the CRM texts your review link as soon as a job is finalized, and you can also send one by hand with a tap. You can reply to your reviews in the app too."},
       {"q": "Will my team actually use it?", "a": "It's built around work they already do: on-my-way texts in one tap, invoices by text, and a text back to missed callers that goes out on its own. They can use the phone and tablet app or the web app."},
-      {"q": "Can my team text customers without using their personal cell?", "a": "Yes. Employees with access call and text customers through the web app or the phone and tablet app, on the business line."},
+      {"q": "Can my team call and text customers from the app?", "a": "Yes. Employees with access call and text customers through the web app or the phone and tablet app."},
       {"q": "Do my techs only see their own jobs?", "a": "You decide. With role-based access, you choose what each employee can see and do."},
       {"q": "Does it work on my phone?", "a": "Yes. There's an App Store app and a web app, so it works on a phone, a tablet or a computer."},
       {"q": "Is my data safe?", "a": "Sign-in uses a two-step login, you choose what each employee can see and do, and each business's data is walled off from every other business."},
@@ -371,7 +374,7 @@
       "h": "Option 2: pay people to answer",
       "body": "A person on the phone is the other way to make sure calls get answered.",
       "rows": [
-        ["Live answering service, cheapest found", "About $395 (AnswerConnect Growth, 300 minutes) to $1,635 (Ruby, about 450 minutes)", "Answers and takes messages 24/7. Booking and follow-up are extra or need setup.", [["answerconnect.com", "https://www.answerconnect.com/plans-direct"], ["ruby.com", "https://www.ruby.com/pricing/"]]],
+        ["Live answering service", "About $395 (AnswerConnect Growth, 300 minutes) to $1,635 (Ruby, about 450 minutes)", "Answers and takes messages 24/7. Booking and follow-up are extra or need setup.", [["answerconnect.com", "https://www.answerconnect.com/plans-direct"], ["ruby.com", "https://www.ruby.com/pricing/"]]],
         ["Part-time receptionist, 20 hours a week, DFW", "About $1,931 with employer costs ($17.82 an hour median x 86.67 hours / 0.80)", "Answers during the 20 hours they work.", [["BLS OEWS, May 2025 (SOC 43-4171, Dallas-Fort Worth-Arlington)", "https://www.bls.gov/oes/current/oes434171.htm"], ["BLS ECEC, June 2026", "https://www.bls.gov/news.release/ecec.t05.htm"]]]
       ],
       "note": "Neither option includes the software for scheduling, invoices, reviews and texting. You'd still buy that on top."
@@ -413,7 +416,7 @@
       {"title": "One price, one time", "body": "$499, paid once. There's no monthly bill for the website, and you can buy it with the Signature plan or on its own."}
     ],
     "how_it_works": [
-      {"step": "1", "title": "Tell us about your business", "body": "Tap Try the CRM or call or text (469) 833-3033 and tell us you want a website."},
+      {"step": "1", "title": "Tell us about your business", "body": "Tap Get a website and fill out the short form, or call or text (469) 833-3033."},
       {"step": "2", "title": "We design and build it", "body": "We build a custom site around your business, your services and how customers reach you."},
       {"step": "3", "title": "Requests land in your CRM", "body": "Once the site is live, every form someone sends shows up in your CRM, ready for a call back."}
     ],
@@ -431,7 +434,7 @@
       {"q": "How long does it take to build?", "a": "It depends on the site. We go over that on your call."},
       {"q": "Who handles the domain and hosting?", "a": "We go over the domain and hosting for your site on your call."},
       {"q": "Can I see examples?", "a": "Yes. The sample sites on this page are made-up businesses we built to show the kind of work we do, each paired with a sample CRM."},
-      {"q": "How do I get started?", "a": "Tap Try the CRM or call or text (469) 833-3033 and tell us you want a website. We call you to talk it through."}
+      {"q": "How do I get started?", "a": "Tap Get a website and fill out the short form, or call or text (469) 833-3033. We call you to talk it through."}
     ],
     "closing": {
       "h": "Let's talk about your website.",

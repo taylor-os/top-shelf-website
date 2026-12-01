@@ -23,6 +23,16 @@ PAIRS = json.loads((ROOT / "renders-src/industry-crm/pairs.json").read_text(enco
 CAPS = json.loads((ROOT / "renders-src/industry-crm/captions.json").read_text(encoding="utf-8"))
 B = C["brand"]
 
+# Shared captions that claim things the facts file doesn't cover (tips). Fixed here, not in
+# captions.json, so Concept B's output stays byte-identical.
+CAP_FIX = {
+    ("home-services", "3-tech-get-paid-m.webp"): "At the front door, the customer pays by card before the tech leaves.",
+    ("salon-spa", "3-checkout-d.webp"): "The ticket by person, deposit taken off, book the next visit.",
+}
+for (_slug, _file), _cap in CAP_FIX.items():
+    next(s for s in CAPS[_slug]["screens"] if s["file"] == _file)["caption"] = _cap
+CAPS["salon-spa"]["built_around"] = "Built around each person's chair, color processing time, the ticket and rebooking."
+
 GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
 ST = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
 LENIS = "https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"
@@ -101,10 +111,16 @@ def shot(cx, slug, s, lazy=True, cls=""):
     return f(cx.crm_img(slug, s["file"]), alt, "Sample screens · " + s["role"], lazy, cls)
 
 
-def ctas(cx, note=True):
-    n = f'<p class="cta-note">{e(B["cta_primary_note"])}</p>' if note else ""
-    return (f'<div class="ctas"><a class="btn btn-main" href="{cx.repo}{B["cta_primary_href"]}">{e(B["cta_primary"])}</a>'
-            f'<a class="btn btn-ghost" href="{B["phone_href"]}">{e(B["cta_secondary"])}</a></div>{n}')
+def ctas(cx, note=True, site=False):
+    """site=True is for website buyers: the website button leads, Try the CRM comes second. Same form."""
+    form = cx.repo + B["cta_primary_href"]
+    if site:
+        main, ghost, ghost_href, msg = B["cta_website"], B["cta_primary"], form, B["cta_website_note"]
+    else:
+        main, ghost, ghost_href, msg = B["cta_primary"], B["cta_secondary"], B["phone_href"], B["cta_primary_note"]
+    n = f'<p class="cta-note">{e(msg)}</p>' if note else ""
+    return (f'<div class="ctas"><a class="btn btn-main" href="{form}">{e(main)}</a>'
+            f'<a class="btn btn-ghost" href="{ghost_href}">{e(ghost)}</a></div>{n}')
 
 
 def eyebrow(t):
@@ -148,15 +164,15 @@ def pricing(cx, h=None, body=None, focus="plan"):
   <ul class="terms reveal">{terms}</ul>
   <p class="example center reveal">{e(C["home"]["sections"]["pricing"]["example"])}</p>
   <p class="example addons center reveal">{e(C["home"]["sections"]["pricing"]["addons"])}</p>
-  <div class="center reveal">{ctas(cx, note=False)}</div>
+  <div class="center reveal">{ctas(cx, note=False, site=focus == "website")}</div>
 </div></section>'''
 
 
-def closing(cx, blk):
+def closing(cx, blk, site=False):
     note = f'<p class="cta-note">{e(blk["note"])}</p>' if blk.get("note") else ""
     return f'''<section class="sec closing"><div class="wrap narrow center">
 <h2 class="h2 reveal">{e(blk["h"])}</h2><p class="lede reveal">{e(blk["body"])}</p>
-<div class="reveal">{ctas(cx)}</div>{note}</div></section>'''
+<div class="reveal">{ctas(cx, site=site)}</div>{note}</div></section>'''
 
 
 def ticks(items):
@@ -250,8 +266,8 @@ STAGE = [  # the five beats of one job, told with Everline's screens
     ("A call comes in", 0, "6-ai-call-texts-m.webp"),
     ("It's booked", 3, "2-dispatch-board-d.webp"),
     ("The estimate goes out", 2, "5-customer-estimate-m.webp"),
-    ("Paid before the truck leaves", None, "3-tech-get-paid-m.webp"),
-    ("Your morning, all in one place", None, "1-today-d.webp"),
+    ("Paid before the truck leaves", 1, "3-tech-get-paid-m.webp"),
+    ("The job closes out", 4, "1-today-d.webp"),
 ]
 
 
@@ -271,8 +287,7 @@ def home():
     beats, rail = [], []
     for i, (title, card, file) in enumerate(STAGE):
         sc = caps.get(file)
-        # beats with no matching card use the screen's own caption, so copy and screen always agree
-        cd = s["crm"]["cards"][card] if card is not None else {"title": sc["role"] if sc else "", "body": sc["caption"] if sc else ""}
+        cd = s["crm"]["cards"][card]
         fig = shot(cx, hs, sc, True, "beat-dev") if sc else ""
         beats.append(f'''<li class="beat"><div class="beat-copy"><p class="beat-n">0{i + 1}</p>
 <h3 class="beat-h">{e(title)}</h3><p class="beat-sub">{e(cd["title"])}</p><p>{e(cd["body"])}</p></div>
@@ -327,6 +342,24 @@ def home():
   <div class="wrap"><a class="more" href="crm.html">{e(s["crm"]["link_label"])} →</a></div>
 </section>
 
+<section class="sec pairs" id="pairs">
+  <div class="wrap">
+    {eyebrow(s["pairs"]["eyebrow"])}
+    <h2 class="h2 reveal">{e(s["pairs"]["h"])}</h2>
+    <p class="lede reveal">{e(s["pairs"]["body"])}</p>
+    <ul class="pair-grid">{"".join(cards)}</ul>
+  </div>
+</section>
+
+<section class="sec split">
+  <div class="wrap split-in">
+    <div>{eyebrow(s["websites"]["eyebrow"])}<h2 class="h2 reveal">{e(s["websites"]["h"])}</h2>
+      <p class="lede reveal">{e(s["websites"]["body"])}</p>
+      <a class="more" href="websites.html">{e(s["websites"]["link_label"])} →</a></div>
+    <div class="fan" aria-label="Sample websites">{fan}</div>
+  </div>
+</section>
+
 <section class="sec switch" id="switch">
   <div class="wrap">
     {eyebrow(s["switch"]["eyebrow"])}
@@ -358,29 +391,11 @@ def home():
 
 {team(s["team"]["h"], s["team"]["body"], s["team"]["eyebrow"])}
 
-<section class="sec pairs" id="pairs">
-  <div class="wrap">
-    {eyebrow(s["pairs"]["eyebrow"])}
-    <h2 class="h2 reveal">{e(s["pairs"]["h"])}</h2>
-    <p class="lede reveal">{e(s["pairs"]["body"])}</p>
-    <ul class="pair-grid">{"".join(cards)}</ul>
-  </div>
-</section>
-
-<section class="sec split">
-  <div class="wrap split-in">
-    <div>{eyebrow(s["websites"]["eyebrow"])}<h2 class="h2 reveal">{e(s["websites"]["h"])}</h2>
-      <p class="lede reveal">{e(s["websites"]["body"])}</p>
-      <a class="more" href="websites.html">{e(s["websites"]["link_label"])} →</a></div>
-    <div class="fan" aria-label="Sample websites">{fan}</div>
-  </div>
-</section>
-
 {pricing(cx)}
 {faq(picks, s["faq"]["h"], s["faq"]["body"])}
 {closing(cx, s["closing"])}
 '''
-    return shell(cx, f"Top Shelf CRM: one flat price, no contract, built for your team {TAG}", h["sub"], body, "index.html")
+    return shell(cx, f"Top Shelf CRM: one flat plan price, no contract, built for your team {TAG}", h["sub"], body, "index.html")
 
 
 HINT = {"ai-call-texts": "6", "text-thread": "6", "tech-get-paid": "3", "customer-pay": "3",
@@ -498,7 +513,7 @@ def websites():
 <section class="hero hero-page">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(w["eyebrow"])}<h1 class="h1 h-split">{split_words(w["h1"])}</h1>
-  <p class="lede hero-sub">{e(w["sub"])}</p>{ctas(cx)}</div>
+  <p class="lede hero-sub">{e(w["sub"])}</p>{ctas(cx, site=True)}</div>
 </section>
 <section class="sec"><div class="wrap"><h2 class="h2 reveal">What the $499 site includes</h2><ul class="incs">{inc}</ul></div></section>
 {steps(w["how_it_works"], "How it works")}
@@ -508,7 +523,7 @@ def websites():
 </div></section>
 {pricing(cx, "One price, one time.", C["pricing"]["website"]["body"], focus="website")}
 {faq(w["faq"])}
-{closing(cx, w["closing"])}
+{closing(cx, w["closing"], site=True)}
 '''
     return shell(cx, f"Top Shelf websites: $499 one time, every lead into your CRM {TAG}", w["sub"], body, "websites.html")
 
@@ -585,7 +600,8 @@ def ind_web(p):
   <div class="wrap hero-in"><p class="eyebrow"><a href="../industries.html#{p["slug"]}">{e(p["industry_label"])}</a> · Sample website</p>
   <h1 class="h1 h1-s h-split">{split_words(p["business"])}</h1>
   <p class="lede hero-sub">{e(pi["website_intro"])}</p>
-  <div class="ctas"><a class="btn btn-main" href="{cx.live(p)}">Open the live sample site</a><a class="btn btn-ghost" href="{p["slug"]}-crm.html">See its CRM</a></div></div>
+  {ctas(cx, site=True)}
+  <p class="ind-links"><a class="btn btn-ghost btn-sm" href="{cx.live(p)}">Open the live sample site</a><a class="btn btn-ghost btn-sm" href="{p["slug"]}-crm.html">See its CRM</a></p></div>
 </section>
 <section class="sec"><div class="wrap web-pair">
   {browser(cx.web_img(p, "d"), f'Sample website: {p["business"]}, home page on a computer', "Sample website · desktop", cls="web-d")}
@@ -594,7 +610,7 @@ def ind_web(p):
 <section class="sec"><div class="wrap"><h2 class="h2 reveal">What your {e(web["price"])} site includes</h2><ul class="incs">{inc}</ul></div></section>
 <section class="sec price price-s"><div class="price-glow" aria-hidden="true"></div><div class="wrap narrow center">
   <p class="mega" aria-hidden="true"><span class="mega-n">{e(web["price"])}</span></p>
-  <h2 class="h2">{e(web["name"])}, {e(web["period"])}</h2><p class="lede">{e(web["body"])}</p>{ctas(cx)}
+  <h2 class="h2">{e(web["name"])}, {e(web["period"])}</h2><p class="lede">{e(web["body"])}</p>{ctas(cx, site=True)}
 </div></section>
 '''
     return shell(cx, f'{p["business"]} sample website, {p["industry_label"]} {TAG}', pi["website_intro"], body, "industries.html")
