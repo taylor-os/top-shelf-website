@@ -35,7 +35,7 @@
         "body": "One plan runs the front office, from the first ring to the review request. Here's one job, start to finish.",
         "cards": [
           {"title": "The call gets answered", "body": "The AI receptionist picks up day or night and books the job. If a call still slips past, the caller gets a text back right away."},
-          {"title": "Paid before you leave", "body": "Text the invoice when the work is done. The customer taps the link and pays by card on the spot."},
+          {"title": "Paid before you leave", "body": "Take the card at the door, or text the invoice and let them pay from the link. The customer can add a tip before paying."},
           {"title": "The estimate is in their texts", "body": "Send it before you leave the driveway. If they don't answer, a follow-up goes out on its own."},
           {"title": "Nobody calls around for the schedule", "body": "Customers book online, every job sits on one board, and your tech sends an on-my-way text with one tap."},
           {"title": "The review request goes out while the job is fresh", "body": "When a job is finalized, your review link goes out by text on its own. You can also send one with a tap, and reply to your reviews from the app."}
@@ -171,7 +171,7 @@
         "title": "Get paid from the customer's phone",
         "intro": "Paper invoices and \"I'll mail a check\" slow everything down. Here the invoice goes out by text and the customer pays from the same link.",
         "benefits": [
-          {"title": "Invoices by text", "body": "Send the invoice the minute the work is done. It reaches the customer's phone as a text with a link.", "screen_hint": "tech-get-paid"},
+          {"title": "Invoices by text", "body": "Send the invoice the minute the work is done. It reaches the customer's phone as a text with a link.", "screen_hint": "text-thread"},
           {"title": "Customers pay by card from their phone", "body": "They tap the link, enter a card and they're done. Nobody has to call the office or find a stamp.", "screen_hint": "customer-pay"},
           {"title": "Unpaid invoices get a reminder", "body": "If an invoice sits, a reminder goes out on its own, so nobody on your team has to make that call.", "screen_hint": "owner-home"},
           {"title": "Payments next to the job", "body": "Card payments run through Helcim, or through your own processor if it can be ported in. Rates on request. Each payment lands next to the job and the customer record.", "screen_hint": "owner-home"}
@@ -221,7 +221,7 @@
           {"n": "74%", "text": "look for reviews from the last three months.", "src": "BrightLocal Local Consumer Review Survey, 2026", "href": "https://www.brightlocal.com/research/local-consumer-review-survey/"}
         ],
         "benefits": [
-          {"title": "Asked when the job is done", "body": "Set it up once and the CRM texts your review link as soon as a job is finalized, so nobody has to remember. You can still send one by hand with a tap.", "screen_hint": "owner-home"},
+          {"title": "Asked when the job is done", "body": "Set it up once and the CRM texts your review link as soon as a job is finalized, so nobody has to remember. You can still send one by hand with a tap.", "screen_hint": "reviews"},
           {"title": "Reply to your reviews", "body": "Write your review replies right in the app.", "screen_hint": "owner-home"}
         ]
       },
@@ -496,7 +496,7 @@
     "per_industry": {
       "home-services": {
         "headline": "Home services: from the 2 AM call to the paid invoice",
-        "crm_intro": "Everline's CRM starts the day with what came in overnight: a no-heat call the AI receptionist answered and booked, with an address and a time window. The dispatch board shows every tech's day on one screen, the tech texts \"on my way\" with a tap, and the homeowner gets the estimate and the invoice on their phone.",
+        "crm_intro": "Everline's CRM opens on the day at a glance: jobs done, money in, tips, and who still needs a reply. The inbox keeps the overnight call next to every text, the schedule shows each tech's day, and the homeowner gets the estimate and the invoice on their phone.",
         "website_intro": "Everline's sample site makes one promise: one local team for heating, cooling, plumbing and electrical. It puts the phone number and the booking button up front, and every request goes into the same CRM.",
         "what_owners_get": [
           "Overnight calls answered and booked before you're up",

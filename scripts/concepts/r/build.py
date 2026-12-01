@@ -31,20 +31,29 @@ CAP_FIX = {
 for (_slug, _file), _cap in CAP_FIX.items():
     next(s for s in CAPS[_slug]["screens"] if s["file"] == _file)["caption"] = _cap
 
-# Research-edition copies of Everline's screens (2026-12-01): no tip lines, no in-person
-# Cash App / Zelle / Venmo buttons, and a review-request screen for beat 05. Concept B keeps the originals.
-SCREEN_SWAP = {
-    "1-today-d.webp": ("1-today-r-d.webp", None),
-    "3-tech-get-paid-m.webp": ("3-pay-link-m.webp", "When the work is done, the tech texts the invoice and the customer pays by card from the link."),
-}
-for _s in CAPS["home-services"]["screens"]:
-    if _s["file"] in SCREEN_SWAP:
-        _s["file"], _cap = SCREEN_SWAP[_s["file"]]
-        if _cap:
-            _s["caption"] = _cap
-CAPS["home-services"]["screens"].append({
-    "file": "7-review-request-m.webp", "device": "phone", "role": "Inbox · Review request",
-    "caption": "The job is paid and finished, and the review request goes out by text on its own."})
+# Home services uses real Top Shelf CRM (FieldPro) captures from a local sandbox with one sample
+# customer (2026-12-01, Taylor: "use field pro for a lot of these renders"). Concept B keeps the kit screens.
+CAPS["home-services"]["screens"] = [
+    {"file": "fp-today-d.webp", "device": "desktop", "role": "Owner · Today",
+     "caption": "The owner's day at a glance: the job done, what came in, the tips, and who still needs a reply."},
+    {"file": "fp-inbox-open-d.webp", "device": "desktop", "role": "Owner · Inbox",
+     "caption": "The 2:14 AM call, then the confirmation text and the customer's reply, all in one thread."},
+    {"file": "fp-schedule-d.webp", "device": "desktop", "role": "Office · Day schedule",
+     "caption": "One row per tech. Drag a visit to change the time or hand it to someone else."},
+    {"file": "fp-get-paid-m.webp", "device": "phone", "role": "Technician · Record payment",
+     "caption": "Paid at the door: the tech records the card payment, and the customer can add a tip."},
+    {"file": "fp-estimates-m.webp", "device": "phone", "role": "Owner · Estimates",
+     "caption": "Estimates waiting on an answer, with a call or text one tap away."},
+    {"file": "fp-estimate-hub-m.webp", "device": "phone", "role": "Homeowner · Estimate",
+     "caption": "The company's own estimate page, with options to choose from and a signature to approve."},
+    {"file": "fp-texts-m.webp", "device": "phone", "role": "Owner · Customer texts",
+     "caption": "The invoice, the payment confirmation and the review request, all by text, and the customer's reply."},
+    {"file": "fp-reviews-d.webp", "device": "desktop", "role": "Owner · Reviews",
+     "caption": "Finished jobs and whether each review request went out, with your Google review link saved once."},
+    {"file": "fp-receipt-m.webp", "device": "phone", "role": "Homeowner · Receipt",
+     "caption": "The receipt the customer sees, with the company's name and number on it."},
+]
+CAPS["home-services"]["built_around"] = "Built around the day schedule, getting paid at the door, and estimates the homeowner picks from."
 CAPS["salon-spa"]["built_around"] = "Built around each person's chair, color processing time, the ticket and rebooking."
 
 GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
@@ -277,11 +286,11 @@ def shell(cx, title, desc, body, active):
 # ---------- pages ----------
 
 STAGE = [  # the five beats of one job, told with Everline's screens
-    ("A call comes in", 0, "6-ai-call-texts-m.webp"),
-    ("It's booked", 3, "2-dispatch-board-d.webp"),
-    ("The estimate goes out", 2, "5-customer-estimate-m.webp"),
-    ("Paid before the truck leaves", 1, "3-pay-link-m.webp"),
-    ("The job closes out", 4, "7-review-request-m.webp"),
+    ("A call comes in", 0, "fp-inbox-open-d.webp"),
+    ("It's booked", 3, "fp-schedule-d.webp"),
+    ("The estimate goes out", 2, "fp-estimate-hub-m.webp"),
+    ("Paid before the truck leaves", 1, "fp-get-paid-m.webp"),
+    ("The job closes out", 4, "fp-texts-m.webp"),
 ]
 
 
@@ -292,7 +301,7 @@ def home():
     hs = "home-services"
     caps = {x["file"]: x for x in screens(hs)}
     proof = "".join(f"<li>{e(p)}</li>" for p in h["proof_points"])
-    d1, p1 = caps.get("1-today-r-d.webp"), caps.get("6-ai-call-texts-m.webp")
+    d1, p1 = caps.get("fp-today-d.webp"), caps.get("fp-estimates-m.webp")
     hero_vis = ""
     if d1 and p1:
         hero_vis = (f'<div class="hero-stage" aria-label="Sample screens">{shot(cx, hs, d1, False, "hero-desk")}'
@@ -413,15 +422,17 @@ def home():
     return shell(cx, f"Top Shelf CRM: one flat plan price, no contract, built for your team {TAG}", h["sub"], body, "index.html")
 
 
-HINT = {"ai-call-texts": "6", "text-thread": "6", "tech-get-paid": "3", "customer-pay": "3",
-        "customer-estimate": "5", "estimates-awaiting": "4", "owner-home": "1", "dispatch-board": "2"}
+HINT = {"ai-call-texts": "fp-inbox-open-d.webp", "text-thread": "fp-texts-m.webp", "tech-get-paid": "fp-get-paid-m.webp",
+        "customer-pay": "fp-get-paid-m.webp", "customer-estimate": "fp-estimate-hub-m.webp",
+        "estimates-awaiting": "fp-estimates-m.webp", "owner-home": "fp-today-d.webp", "dispatch-board": "fp-schedule-d.webp",
+        "reviews": "fp-reviews-d.webp"}
 
 
 def crm():
     cx = Ctx(0)
     c = C["crm"]
     hs = "home-services"
-    by_n = {x["file"].split("-")[0]: x for x in screens(hs)}
+    by_n = {x["file"]: x for x in screens(hs)}
     groups = []
     for gi, g in enumerate(c["benefit_groups"]):
         hint = g["benefits"][0]["screen_hint"]

@@ -44,3 +44,14 @@ Taylor said: "go ahead and get as much done as you can, answer any smaller quest
 - Fact gate 0 on the changed pages. Judge: PASS (1st).
 - Still showing tips in other industries' screens (Judge note): auto detailing owner home and work order ("The customer can add a tip on the pay link"), salon owner today and checkout (tips, tip split). Needs Taylor: is taking tips a real CRM feature? If yes, add it to the facts file; if no, swap those screens too.
 - Small carry-over from Concept B: the home-services Today screen lists Gloria Banks as unassigned while the board and texts have her with Kyle.
+
+## 2026-12-01 follow-up 2: real FieldPro screens for home services (Taylor: "use field pro for a lot of these renders")
+
+- Supersedes follow-up 1: the hand-built pay-link, Today and review-request screens are removed. Home services in the research edition now uses 9 real captures (`fp-*`) from a LOCAL FieldPro sandbox: a fresh SQLite database in a temp folder at 127.0.0.1:8120, no production access, nothing sent (no phone or mail credentials, queue never run).
+- One sample company, Everline Home Services (owner Ray, office Gabriela, tech Kyle), and one sample customer, Gloria Banks, created through the app. Her job was walked through the real flow: on my way, start, invoice, card payment with a 15% tip, inspection, finish.
+- To keep real brands out: the GDR logo is swapped for Everline's in the capture browser only, the "Ask FieldPro" button is hidden in captures, the app name is set to "Top Shelf CRM", sandbox text templates say Everline, and Payroll, Cash, Mail and Inventory are hidden from the sidebar (not in the facts file). FieldPro's code is unchanged.
+- Payment sheet: FieldPro has no setting to turn methods off, so Cash App, Zelle and Venmo are hidden in that one capture. It shows Cash, Check, Card, Other and the real tip picker.
+- Beat 04 copy is now "Take the card at the door, or text the invoice and let them pay from the link. The customer can add a tip before paying."
+- Judge: REVISE x3 (crm.html screen lookup broke; then captions that claimed more than the screens show). The last fix, the inbox caption no longer saying the AI answered because the screen doesn't mark it, went in after the third round and was not re-judged. Fact gate 0 on every page.
+- FieldPro bugs found along the way (not fixed): (1) a tech opening "Send invoice" sees "403 No access" in the invoice preview; (2) the customer page Comms tab throws a lazy-loading error in local dev (comms/row.blade.php:90).
+- Next: other industries, based on these screens and FieldPro's 16 themes.
