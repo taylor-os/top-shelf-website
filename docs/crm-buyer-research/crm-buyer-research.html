@@ -1,0 +1,698 @@
+<title>CRM Buyer Research</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column with a sticky contents rail on wide screens; Top Shelf black and gold. */
+:root { --bg:#FBF8F2; --panel:#FFFFFF; --fg:#1C1813; --muted:#6B6153; --rule:#E6DDCC; --gold:#8A6A2E; --gold-soft:#F3EBDB;
+  --display:"Archivo",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0B0906; --panel:#15110C; --fg:#EDE6D8; --muted:#A99C86; --rule:#2C251B; --gold:#C9A86A; --gold-soft:#221B11; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0B0906; --panel:#15110C; --fg:#EDE6D8; --muted:#A99C86; --rule:#2C251B; --gold:#C9A86A; --gold-soft:#221B11; color-scheme:dark; }
+body { background:var(--bg); color:var(--fg); font:17px/1.62 var(--body); }
+.wrap { max-width:1180px; margin:0 auto; padding-block:40px 80px; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); display:grid; grid-template-columns:240px minmax(0,1fr); gap:56px; }
+header.top { grid-column:1/-1; border-bottom:1px solid var(--rule); padding-bottom:24px; }
+.eyebrow { font:500 12px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
+h1 { font:800 clamp(30px,4.4vw,48px)/1.08 var(--display); margin:12px 0 10px; text-wrap:balance; letter-spacing:-.01em; }
+.meta { color:var(--muted); font-size:15px; }
+nav.toc { position:sticky; top:calc(env(safe-area-inset-top,0px) + 20px); align-self:start; font-size:14px; }
+nav.toc ol { list-style:none; padding:0; margin:10px 0 0; display:grid; gap:6px; }
+nav.toc a { color:var(--muted); text-decoration:none; } nav.toc a:hover, nav.toc a:focus-visible { color:var(--gold); }
+article { min-width:0; max-width:72ch; }
+article h2 { font:700 26px/1.2 var(--display); margin:56px 0 14px; padding-top:14px; border-top:2px solid var(--gold); text-wrap:balance; scroll-margin-top:16px; }
+article h3 { font:700 19px/1.3 var(--display); margin:34px 0 8px; color:var(--fg); text-wrap:balance; scroll-margin-top:16px; }
+article p, article li { margin:0 0 12px; }
+article a { color:var(--gold); text-underline-offset:2px; word-break:break-word; }
+strong { font-weight:700; }
+code { font:500 .85em var(--mono); background:var(--gold-soft); padding:1px 5px; border-radius:3px; }
+.tw { overflow-x:auto; margin:18px 0 22px; border:1px solid var(--rule); border-radius:6px; background:var(--panel); max-width:calc(100vw - 32px); }
+article:has(.tw) { max-width:none; }
+article > p, article > ul, article > ol, article > h2, article > h3 { max-width:72ch; }
+table { border-collapse:collapse; font-size:14.5px; line-height:1.45; min-width:640px; width:100%; font-variant-numeric:tabular-nums; }
+th { text-align:left; font:700 13px/1.3 var(--display); background:var(--gold-soft); color:var(--fg); }
+th, td { padding:9px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+tr:last-child td { border-bottom:0; }
+@media (max-width:900px) { .wrap { grid-template-columns:minmax(0,1fr); gap:24px; } nav.toc { position:static; border:1px solid var(--rule); border-radius:6px; padding:14px 16px; background:var(--panel); } }
+</style>
+<div class="wrap">
+<header class="top"><div class="eyebrow">Top Shelf · Concept B research · 2026-11-30</div><h1>Win Owners by Answering Their Twelve Questions</h1>
+<div class="meta">What owners and employees want from an all-in-one CRM with payments, phone and automations, why they switch, and where each answer belongs on the Concept B site. Market findings are cited; Top Shelf claims come only from the facts file. Internal: not public copy.</div></header>
+<nav class="toc" aria-label="Contents"><div class="eyebrow">Contents</div><ol><li><a href="#how-to-read-this-report">How to read this report</a></li><li><a href="#executive-summary-seven-findings">Executive summary: seven findings</a></li><li><a href="#why-owners-leave-the-ranked-switching-triggers">Why owners leave: the ranked switching triggers</a></li><li><a href="#what-owners-really-pay-competitor-prices-next-to-top-shelf">What owners really pay: competitor prices next to Top Shelf</a></li><li><a href="#the-twelve-questions-buyers-ask-answered">The twelve questions buyers ask, answered</a></li><li><a href="#owner-value-versus-employee-value-feature-by-feature">Owner value versus employee value, feature by feature</a></li><li><a href="#industry-by-industry-what-each-vertical-weighs">Industry by industry: what each vertical weighs</a></li><li><a href="#stats-to-use-and-stats-to-avoid">Stats to use, and stats to avoid</a></li><li><a href="#compliance-cautions-for-copy">Compliance cautions for copy</a></li><li><a href="#recommended-changes-to-the-concept-b-site">Recommended changes to the Concept B site</a></li><li><a href="#open-questions-for-taylor">Open questions for Taylor</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+<article><p>Small local business owners do not buy an all-in-one CRM for its feature list. They buy the one that removes three fears: the bill will grow, they will be trapped, and their staff will not use it. The best buyer data available says the top product-related cause of software regret is a total cost higher than expected, and "increased costs" is the most-cited regret impact for businesses under 1,000 employees (<a href="https://cdn-static.bizzabo.com/bizzabo.file.upload/yVkIqwmWRDKbEhqeE3aQ_Gartner-Digital-Markets_2025-Report_Making-The-List.pdf" target="_blank" rel="noopener">Gartner Digital Markets, 2025 Tech Trends, n=3,500</a>). Across Jobber, Housecall Pro, ServiceTitan, GoHighLevel, HubSpot, Podium, Square and others, owners leave because of price increases, contracts they cannot exit, and paid add-ons, much more often than because a rival has a better feature. On features, the strongest evidence supports four outcomes owners can feel in their bank account: answered calls, faster payment, more recent reviews, and fewer no-shows. Employees care about a different, overlapping set: fewer clicks, fewer awkward calls, and not handing customers their personal cell number. Top Shelf's owner-confirmed offer (Signature plan $99 a month for 1 to 10 users, month to month, no setup fee, AI receptionist and review automation included) lines up directly against the top three switching triggers. The website should be built as a set of plain answers to the questions below, with every market number cited and every Top Shelf claim traced to the facts file. Several questions buyers ask most (processing rates, who does setup, data export, free trial) cannot yet be answered from the facts file, and those are listed at the end for Taylor.</p>
+<h2 id="how-to-read-this-report">How to read this report</h2>
+<p><strong>Two kinds of statements, kept apart.</strong> "Market findings" come from the research notes and carry a citation. "Top Shelf can say" lines come only from the facts file (<code>vault/platter/facts/top-shelf-business-solutions.json</code>, <code>_note</code> field). Nothing in a "Top Shelf can say" line is a market claim, and no market number is ever presented as a Top Shelf result.</p>
+<p><strong>Evidence grades.</strong> Where the notes assign a grade, it is shown:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Grade</th>
+<th>Meaning (from the notes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Independent study: peer-reviewed, academic, or independent research center with stated method</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Survey with stated method (sample, country, date disclosed), may be vendor-fielded</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Vendor operational data or vendor survey with thin method; directional only</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Recycled or untraceable stat; do not cite as fact</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where a note did not grade a source, this report labels it plainly (vendor survey, vendor claim, competitor source, reviewer anecdote). Competitor statements about each other are labelled as such. Review-site figures were mostly read from search snippets because G2 and Capterra blocked direct fetches, so treat ratings as directional.</p>
+<h2 id="executive-summary-seven-findings">Executive summary: seven findings</h2>
+<ol>
+<li><strong>Cost surprise is the number one fear, and incumbents feed it.</strong> Hidden or higher-than-expected total cost is the top product-related regret factor (<a href="https://cdn-static.bizzabo.com/bizzabo.file.upload/yVkIqwmWRDKbEhqeE3aQ_Gartner-Digital-Markets_2025-Report_Making-The-List.pdf" target="_blank" rel="noopener">Gartner 2025</a>). For a 5-person team that needs payments, two-way texting and review automation, list prices on Jobber and Housecall Pro land at roughly 2x (Housecall Pro) to 8x (Jobber) their "starting at" price (ESTIMATES built from vendor pricing pages read 2026-11-30).</li>
+<li><strong>Owners switch at a commercial trigger, not a feature gap.</strong> Ranked by how often they appear: price increases and tier cliffs, contracts and cancellation fights, add-on fees, support, complexity, then processing fees and fund holds (qualitative ranking from review, BBB and forum evidence in the notes).</li>
+<li><strong>Missed calls are the most concrete lost-revenue story.</strong> 78% of 1,000 US consumers say they have abandoned a business after an unanswered call (CallRail, Sept 2025, Grade B), and large call datasets put calls not reaching a person at about 44% overall and about 48% in home services (Invoca 2026, Grade C).</li>
+<li><strong>Reviews now need to be recent, not just numerous.</strong> 68% of US consumers will only use a business rated 4 stars or higher, up from 55% a year earlier, and 74% look for reviews from the last three months (BrightLocal, Feb 2026, Grade B). Automatic review requests after every finished job fit this exactly.</li>
+<li><strong>Reminders have the strongest science of any automation</strong>, but it is medical: text reminders cut missed appointments by about a quarter in a 2016 meta-analysis (BMJ Open, Grade A). Use it as analogy, not as proof for salons or trades.</li>
+<li><strong>Staff adoption is decided by usefulness to the person entering data and by visible owner support</strong>, not by training videos (academic acceptance studies, 2005 to 2025). "Adoption difficulties" is a regret impact for 39% of regretful buyers (Gartner 2025). Features that save the employee a step (on-my-way texts, text-to-pay, a business number on their phone) win; features that mainly watch them (GPS, mandatory fields) breed resistance.</li>
+<li><strong>Top Shelf's confirmed terms answer the top three triggers directly</strong> (one published price per team-size band, month to month, no setup fee, AI receptionist and review requests included), but the site cannot yet answer processing rates, who does setup, data export, free trial, or HIPAA BAA from the facts file.</li>
+</ol>
+<h2 id="why-owners-leave-the-ranked-switching-triggers">Why owners leave: the ranked switching triggers</h2>
+<p>The ranking below is the notes' qualitative judgment of how often and how widely each trigger appears across the competitors reviewed. It is not a statistical count, and no 2024 to 2026 US survey of 1 to 25 person service businesses with switching percentages was found. The closest survey context is older: a Capterra buyer analysis (undated) lists inefficiency (30%), lack of functionality (20%) and difficulty of use (20%) as switching reasons (<a href="https://www.capterra.com/resources/crm-software-buyer-insight" target="_blank" rel="noopener">Capterra CRM buyer insight</a>), and a Capterra finance-leader survey reported that 81% said price increases made them switch to cheaper alternatives, with sample and date not visible (<a href="https://www.accountingtoday.com/news/finance-cpas-see-hidden-fees-price-hikes-in-software" target="_blank" rel="noopener">Accounting Today</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Trigger</th>
+<th>Where it shows up (market findings)</th>
+<th>Top Shelf answer (facts file only)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Price increases and tier cliffs</td>
+<td>Jobber issued an official Connect price-increase notice citing operating costs (<a href="https://www.getjobber.com/connect-price-increase-2024/" target="_blank" rel="noopener">Jobber notice</a>); a tracker logged April 2026 list increases such as Grow $149 to $199 (<a href="https://pricingsaas.com/companies/jobber/diffs/2026W15" target="_blank" rel="noopener">PricingSaaS, tracker capture</a>). HubSpot moved to seat pricing March 5, 2024 (<a href="https://www.hubspot.com/company-news/announcing-upcoming-changes-to-hubspots-pricing" target="_blank" rel="noopener">HubSpot</a>); one forum user on Starter at about $250 a year was quoted $17,500 a year for Pro (May 2025, <a href="https://community.latenode.com/t/is-anyone-else-shocked-by-the-massive-price-gap-between-hubspots-starter-and-pro-plans/18707" target="_blank" rel="noopener">Latenode thread</a>). GetApp reviewers mention frequent Housecall Pro price increases (<a href="https://www.getapp.com/operations-management-software/a/housecall/" target="_blank" rel="noopener">GetApp</a>).</td>
+<td>$99 a month for 1 to 10 users, $199 for 11 to 25, call for 26+. Price lock is NOT in the facts file (see open questions).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Contracts, auto-renewal, cancellation fights</td>
+<td>Reviewers describe ServiceTitan two-year terms they say they were not told about (<a href="https://capterra.com/p/150053/ServiceTitan/reviews/?page=7" target="_blank" rel="noopener">Capterra, reviewer accounts</a>); Podium's ToS (as summarized by eesel.ai) sets a 12-month auto-renewing term with annual prepay (<a href="https://www.eesel.ai/blog/podium-pricing" target="_blank" rel="noopener">eesel.ai, 16 Nov 2026</a>); Thryv has 354 BBB complaints in 3 years with cancellation themes (<a href="https://prod.bbb.org/us/tx/dallas/profile/marketing-software/thryv-0875-90044496/complaints" target="_blank" rel="noopener">BBB</a>); Birdeye, Weave and Keap draw similar stories.</td>
+<td>Month to month. No contract.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Add-on fees and feature gating</td>
+<td>Housecall Pro lists Voice, Pipeline, CSR AI and Campaigns as unpriced add-ons (<a href="https://www.housecallpro.com/pricing/" target="_blank" rel="noopener">HCP pricing</a>); Jobber sells AI Receptionist ($99) and Marketing Suite ($99) as add-ons and puts two-way SMS in Grow (<a href="https://www.getjobber.com/pricing/" target="_blank" rel="noopener">Jobber pricing</a>); Vagaro reviewers complain about the gap between advertised and actual cost (<a href="https://www.trustpilot.com/review/vagaro.com?page=7" target="_blank" rel="noopener">Trustpilot Vagaro</a>).</td>
+<td>AI receptionist, missed-call text back, online booking, dispatch, customer hub, estimates, invoice by text, card payments, review requests and replies, on-my-way and follow-up texts, and a website chatbot are all part of Signature. Phone line is $50 a month per line, with usage above normal billed.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Support quality</td>
+<td>ServiceTitan support called "slow to respond" with group-only onboarding (<a href="https://www.getonecrew.com/post/servicetitan-reviews" target="_blank" rel="noopener">OneCrew, a competitor</a>); ServiceM8 support called "a disaster" by a reviewer (<a href="https://capterra.com/p/110711/ServiceM8/reviews/" target="_blank" rel="noopener">Capterra</a>).</td>
+<td>Office phone (469) 833-3033. Support hours and channels are not in the facts file.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Complexity, learning curve, overkill</td>
+<td>GoHighLevel's learning curve is tied to its breadth (<a href="https://www.capterra.com/p/177156/HighLevel/reviews/" target="_blank" rel="noopener">Capterra</a>); a third-party guide calls ServiceTitan "usually overkill" below 15 to 20 techs (<a href="https://hostmerchantservices.com/2026/05/total-cost-of-ownership/" target="_blank" rel="noopener">Host Merchant Services, May 2026</a>).</td>
+<td>Layout and screens can be changed, or a custom CRM for the industry built, still $99 a month.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Processing fees and fund holds (rarer, most acute)</td>
+<td>Square has 3,132 BBB complaints in 3 years, including reports of funds held about 90 days; these are self-selected complaints, not a measured rate (<a href="https://prod.bbb.org/us/ca/san-francisco/profile/credit-card-merchant-services/square-inc-1116-370609/complaints" target="_blank" rel="noopener">BBB Square</a>). G2 lists "difficult to manage payment fees" as a Jobber con theme (<a href="https://g2.com/products/jobber/reviews?page=1" target="_blank" rel="noopener">G2</a>).</td>
+<td>Card payments are included. Rates, payout speed and hold policy are NOT in the facts file.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Outgrowing a simple tool</td>
+<td>Jobber to Housecall Pro for marketing and phone (vendor framing, <a href="https://www.housecallpro.com/compare/housecall-pro-jobber" target="_blank" rel="noopener">HCP</a>); Housecall Pro to FieldEdge for QuickBooks (<a href="https://www.capterra.com/p/111740/FieldEdge/reviews/?page=2" target="_blank" rel="noopener">Capterra</a>).</td>
+<td>11 to 25 users at $199; custom industry CRM at the same price. Integrations are not in the facts file.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Bugs and reliability</td>
+<td>Housecall Pro lag and bugs (<a href="https://www.softwareadvice.com/ca/fleet-management/housecall-profile/reviews/" target="_blank" rel="noopener">Software Advice</a>); ServiceTitan Field app reviewers describe slowness and battery drain (<a href="https://apps.apple.com/us/app/servicetitan-field/id1629928933" target="_blank" rel="noopener">App Store</a>).</td>
+<td>Nothing in the facts file; do not claim reliability figures.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pattern matters for positioning. Contract-based, custom-quoted sellers (Podium, Birdeye, Thryv, Weave, Keap, ServiceTitan) generate "trapped" stories, while month-to-month self-serve tools (Jobber, Housecall Pro, Square, Vagaro) generate "nickel-and-dimed" stories (inference in the notes). Top Shelf's terms speak to both camps at once, which is the open position the notes identify: all-in-one at a transparent flat price, month to month.</p>
+<h2 id="what-owners-really-pay-competitor-prices-next-to-top-shelf">What owners really pay: competitor prices next to Top Shelf</h2>
+<p>All competitor figures are US list prices read 2026-11-30 unless another date is shown. Totals marked ESTIMATE are arithmetic from the notes, exclude tax, promos and card processing, and assume a profile of payments, two-way texting, a phone line where sold, and review or follow-up automation. Third-party figures are reported, not vendor-confirmed.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Published entry price</th>
+<th>5-person ESTIMATE</th>
+<th>15-person ESTIMATE</th>
+<th>Phone and texting</th>
+<th>Contract and setup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jobber (<a href="https://www.getjobber.com/pricing/" target="_blank" rel="noopener">pricing</a>)</td>
+<td>Core $49 monthly, 1 user ($29 billed annually)</td>
+<td>$398/mo monthly, $328 annual (Grow 5-user $299 plus Marketing Suite $99); $497 with AI Receptionist</td>
+<td>$598/mo monthly, $498 annual; $697 with AI Receptionist</td>
+<td>Two-way SMS from Grow; no VoIP listed; AI Receptionist $99 add-on</td>
+<td>No-commitment option; no setup fee listed</td>
+</tr>
+<tr>
+<td>Housecall Pro (<a href="https://www.housecallpro.com/pricing/" target="_blank" rel="noopener">pricing</a>)</td>
+<td>Basic $79 monthly, $59 annual, 1 user</td>
+<td>$189/mo monthly ($149 annual) plus quote-only add-ons; about $239 if Voice is about $50 (competitor estimate, unverified, <a href="https://intercom.help/quoteiq/en/articles/13834896-quoteiq-vs-housecall-pro" target="_blank" rel="noopener">QuoteIQ</a>)</td>
+<td>$574/mo monthly ($544 annual) plus add-ons</td>
+<td>Voice, CSR AI, Pipeline are unpriced add-ons</td>
+<td>"No long-term contract required"; 14-day trial</td>
+</tr>
+<tr>
+<td>ServiceTitan (<a href="https://www.servicetitan.com/pricing-new" target="_blank" rel="noopener">packages</a>)</td>
+<td>Quote only, per technician</td>
+<td>$1,225 to $2,500/mo if 5 techs (third-party $245 to $500 per tech; very low confidence)</td>
+<td>$3,675 to $7,500/mo if 15 techs</td>
+<td>Phones Pro reported as extra-cost module</td>
+<td>Reported 12-month minimum; onboarding commonly cited at $5,000 to $50,000, itself flagged unverified (<a href="https://projul.com/blog/servicetitan-pricing-analysis-2026/" target="_blank" rel="noopener">Projul, a competitor</a>)</td>
+</tr>
+<tr>
+<td>GoHighLevel (<a href="https://www.gohighlevel.com/pricing" target="_blank" rel="noopener">pricing</a>)</td>
+<td>Starter $97/mo, unlimited users</td>
+<td>About $137/mo at hypothetical usage (1 number, 1,000 texts, 1,000 minutes, A2P campaign)</td>
+<td>About $97 plus higher usage</td>
+<td>Usage-billed phone and SMS; A2P registration $22.50 one time (<a href="https://help.gohighlevel.com/en/support/solutions/articles/48001223556" target="_blank" rel="noopener">LC Phone guide</a>)</td>
+<td>Month to month; payments via third-party processors</td>
+</tr>
+<tr>
+<td>HubSpot (<a href="https://www.hubspot.com/pricing/crm?products=crm-hub-starter_1&amp;term=annual" target="_blank" rel="noopener">CRM pricing</a>, <a href="https://www.hubspot.com/pricing/sales" target="_blank" rel="noopener">Sales pricing</a>)</td>
+<td>Starter $20/seat standard (new-customer promos $10 or $7)</td>
+<td>Starter $100/mo; Sales Pro $450/mo annual plus $1,500 one-time onboarding</td>
+<td>Starter $300/mo; Sales Pro $1,350/mo plus $1,500</td>
+<td>Starter SMS, calling and payments coverage not verified</td>
+<td>Pro onboarding fee required</td>
+</tr>
+<tr>
+<td>Podium (via <a href="https://www.eesel.ai/blog/podium-pricing" target="_blank" rel="noopener">eesel.ai</a>, 16 Nov 2026)</td>
+<td>Core $399/mo</td>
+<td>About $544/mo plus $500 one time</td>
+<td>About $794/mo plus $500 one time</td>
+<td>Phone seats $25 to $30 per user; $5/mo 10DLC fee; $500 per-location network fee</td>
+<td>12-month auto-renewing term, annual prepay, non-refundable (ToS as summarized)</td>
+</tr>
+<tr>
+<td>Square Appointments (<a href="https://squareup.com/us/en/appointments/pricing" target="_blank" rel="noopener">pricing</a>)</td>
+<td>Free; Plus $49; Premium $149 per location</td>
+<td>$49 or $149/mo</td>
+<td>$49 or $149/mo</td>
+<td>No phone line or two-way inbox found</td>
+<td>Not surfaced</td>
+</tr>
+<tr>
+<td>Thryv (<a href="https://www.thryv.com/pricing/" target="_blank" rel="noopener">pricing</a>)</td>
+<td>Starter $99 (1 user); Signature $399 (5 users)</td>
+<td>$399/mo; payments appear to be a separate product at a reported $185 to $244</td>
+<td>Unknown</td>
+<td>Trackable numbers; AI call assistant on Signature</td>
+<td>"$250 onboarding fee waived" shown on Signature</td>
+</tr>
+<tr>
+<td>Workiz (<a href="https://www.workiz.com/llms.txt" target="_blank" rel="noopener">llms.txt</a>)</td>
+<td>Pricing page says "Request pricing"</td>
+<td>$275/mo annual plus phone add-on (quote)</td>
+<td>$575 to $735/mo plus phone (conflicting extra-user prices)</td>
+<td>Phone and Workiz Pay sold separately</td>
+<td>Current promo applies only to a 12-month plan</td>
+</tr>
+<tr>
+<td>Vagaro (<a href="https://www.vagaro.com/pricing" target="_blank" rel="noopener">pricing</a>)</td>
+<td>$30/mo base ($23.99 promo)</td>
+<td>About $50+/mo (base plus Text Marketing from $20)</td>
+<td>Not captured</td>
+<td>Text marketing add-on; no phone line</td>
+<td>Free reader ties you to 12 months of processing or a $150 fee</td>
+</tr>
+<tr>
+<td><strong>Top Shelf (facts file)</strong></td>
+<td><strong>Signature $99/mo, 1 to 10 users</strong></td>
+<td><strong>$99/mo plus $50/mo per phone line</strong></td>
+<td><strong>$199/mo (11 to 25 users) plus $50/mo per phone line</strong></td>
+<td><strong>AI receptionist and missed-call text back included; phone line $50/mo per line covers normal use, usage above billed</strong></td>
+<td><strong>Month to month, no contract, no setup fee; website $499 one time, optional</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Processing is a second bill as large as the first.</strong> On cards, the field-service tools converge near 2.9% + 30 cents online, about 2.6% to 2.7% in person, and 1% ACH, with instant payout adding about 1% to 1.75% (<a href="https://www.getjobber.com/pricing/" target="_blank" rel="noopener">Jobber</a>; <a href="https://squareup.com/help/us/en/article/5068-fees-and-pricing" target="_blank" rel="noopener">Square help</a>; <a href="https://www.vagaro.com/pro/card-processing" target="_blank" rel="noopener">Vagaro</a>). The notes estimate that a business doing $50,000 a month all online on Jobber pays about $1,510 a month in fees, far more than its subscription (ESTIMATE: $50,000 x 2.9% + 200 transactions x 30 cents). Podium, Thryv, Workiz and ServiceTitan do not publish rates. <strong>This is the biggest hole in a Top Shelf price comparison</strong>: until Taylor supplies Top Shelf's processing rate, the site can compare subscriptions honestly but cannot claim a lower total cost.</p>
+<p><strong>How to use the table on the site.</strong> Compare only what is published, show the read date, link the source, and label every total as an estimate. Never say a competitor "charges per user" or "requires a contract" more strongly than the table supports. For example, Housecall Pro's page itself says no long-term contract is required, so a comparison must not imply otherwise.</p>
+<h2 id="the-twelve-questions-buyers-ask-answered">The twelve questions buyers ask, answered</h2>
+<p>Each question below has four parts: (a) market findings with citations, (b) owner value versus employee value, (c) what Top Shelf can truthfully say, using only the facts file, and (d) where it belongs on the Concept B site.</p>
+<h3 id="q1-will-it-actually-save-me-money-compared-with-what-i-pay-now">Q1. "Will it actually save me money compared with what I pay now?"</h3>
+<p><strong>(a) Market findings.</strong> Owners rank cost first and fear surprise totals most. In Gartner Digital Markets' 2025 survey (n=3,500, 9 countries, businesses with 5+ employees, fielded Aug 2024), 59% regret at least one software purchase from the past 18 months, increased costs are the most-cited regret impact (49%), and a total investment higher than expected is the top product-related regret factor (<a href="https://cdn-static.bizzabo.com/bizzabo.file.upload/yVkIqwmWRDKbEhqeE3aQ_Gartner-Digital-Markets_2025-Report_Making-The-List.pdf" target="_blank" rel="noopener">Gartner 2025</a>). Capterra's 2024 Tech Trends reaches the same conclusion for small businesses (<a href="https://www.capterra.com/resources/tech-trends-purchase-regret-by-business-size" target="_blank" rel="noopener">Capterra</a>). The case for one system over many is real but dated and retail-focused: Capterra's 2023 retail survey found about 36% of the software small retailers use is redundant, only 28% formally cancel apps they no longer use, and sprawl impact rises from 43% of retailers under $1M revenue to 67% over $5M (<a href="https://www.capterra.com/resources/retail-app-sprawl/" target="_blank" rel="noopener">Capterra, May 2023</a>). No 2024 to 2026 study quantifies the stitched-tool cost for service businesses. The pricing table above shows the realistic 5-person total on mainstream tools is several times the headline price.</p>
+<p><strong>(b) Owner vs employee.</strong> The owner sees one bill instead of stacked subscriptions and one customer record instead of double entry. Employees feel the same change as fewer apps to switch between; dental vendor content describes front desks juggling platforms "that barely talk to each other" (<a href="https://adit.com/front-desk-overwhelmed-here-s-how-practice-management-software-transforms-dental-office-operations" target="_blank" rel="noopener">Adit, vendor</a>).</p>
+<p><strong>(c) Top Shelf can say.</strong> "Signature plan: $99 a month for 1 to 10 users, $199 a month for 11 to 25. Month to month, no contract, no setup fee." "The AI receptionist, missed-call text back, online booking, dispatch board, customer hub, estimates, invoice by text, card payments, review requests, review replies, on-my-way texts and follow-up texts are part of Signature." "A phone line is $50 a month per line and covers normal use; usage above that is billed." The facts file also authorizes the hire-it-out comparison figure of $4,520+ a month versus $99 a month; reuse it only with its existing breakdown and source, because the notes for this report do not cover how it was built. Do not claim a lower total cost than any named competitor until the processing rate is known.</p>
+<p><strong>(d) Placement.</strong> Home: "Simple pricing. No contract." CRM page: "Signature plan" and pricing. <strong>Recommended new block</strong> on crm.html, directly under pricing: "What the same setup costs elsewhere", a dated, cited version of the comparison table.</p>
+<h3 id="q2-will-the-price-stay-the-same-or-creep-up-with-seats-and-add-ons">Q2. "Will the price stay the same, or creep up with seats and add-ons?"</h3>
+<p><strong>(a) Market findings.</strong> Promotional first periods build a price step into year one: Jobber discounts the first 3 or 12 months, Housecall Pro offers 50% off for 3 months, Vagaro a 6-month promo, HubSpot a new-customer seat price, Workiz 90% off 3 months on a 12-month plan (pricing pages read 2026-11-30, <a href="https://www.getjobber.com/pricing/" target="_blank" rel="noopener">Jobber</a>, <a href="https://www.housecallpro.com/pricing/" target="_blank" rel="noopener">HCP</a>, <a href="https://www.vagaro.com/pricing" target="_blank" rel="noopener">Vagaro</a>, <a href="https://www.workiz.com/pricing/" target="_blank" rel="noopener">Workiz</a>). Per-seat pricing means a jump from 5 to 15 people adds roughly $200 (Jobber) to $400 (Housecall Pro) a month on list prices (ESTIMATE from the notes). A competitor claims Housecall Pro raised Basic from $49 to $79 in 2025, which matches the current list but is unverified (<a href="https://crewroute.pages.dev/compare/pricing/housecall-pro" target="_blank" rel="noopener">CrewRoute, competitor</a>). HubSpot told existing customers to expect a migration-related renewal increase of "approximately 5% or less" (<a href="https://www.hubspot.com/company-news/announcing-upcoming-changes-to-hubspots-pricing" target="_blank" rel="noopener">HubSpot</a>).</p>
+<p><strong>(b) Owner vs employee.</strong> Pure owner concern. Indirectly, per-seat pricing pushes owners to share logins or leave staff off the system, which hurts adoption.</p>
+<p><strong>(c) Top Shelf can say.</strong> "One price covers 1 to 10 users: $99 a month. 11 to 25 users is $199." (The facts file confirms the bands, not a guarantee against future increases.) "Each phone line is $50 a month and covers normal use; usage above that is billed." <strong>Do not say "the same price every month"</strong>: Concept B's crm.html "The terms, plainly" currently says this, but phone usage above normal is billed and no price lock is in the facts file.</p>
+<p><strong>(d) Placement.</strong> CRM page: "The terms, plainly" (edit the "same price every month" line). Home FAQ "Straight answers": add "Will my price go up when I add people?"</p>
+<h3 id="q3-am-i-locked-in-and-can-i-get-my-data-out">Q3. "Am I locked in, and can I get my data out?"</h3>
+<p><strong>(a) Market findings.</strong> Contract fear is the mirror image of well-documented lock-in. ServiceTitan reviewers describe a reported 12-month minimum, two-year terms they say were not disclosed, and an Aug 5, 2026 G2 reviewer still paying with "no reasonable way out" (<a href="https://www.g2.com/products/ServiceTitan/reviews" target="_blank" rel="noopener">G2</a>; <a href="https://www.getonecrew.com/post/servicetitan-reviews" target="_blank" rel="noopener">OneCrew, a competitor</a>); these are reviewer accounts, and ServiceTitan's actual terms are not public. Podium's ToS, as summarized by eesel.ai, sets a 12-month initial term that auto-renews, requires written notice 30 days before term end, and bills annually in advance, non-refundable (<a href="https://www.eesel.ai/blog/podium-pricing" target="_blank" rel="noopener">eesel.ai</a>). Thryv's BBB page shows 354 complaints in 3 years with cancellation and auto-renewal themes (<a href="https://prod.bbb.org/us/tx/dallas/profile/marketing-software/thryv-0875-90044496/complaints" target="_blank" rel="noopener">BBB</a>). Lock-in also hides in side agreements, such as Vagaro's free reader tied to 12 months of processing or a $150 fee (<a href="https://www.vagaro.com/pricing" target="_blank" rel="noopener">Vagaro</a>). Competitors already sell against this: Simpro runs a "Stuck in a ServiceTitan contract?" campaign (<a href="https://www.simprogroup.com/campaigns/servicetitan-alternative" target="_blank" rel="noopener">Simpro</a>). On data, the only evidence is a competitor's account of Mindbody switchers facing a $499 data fee (<a href="https://www.wellnessliving.com/blog/mindbody-pricing-driving-clients-change-software" target="_blank" rel="noopener">WellnessLiving, competitor</a>); no survey measures how much data export sways buyers.</p>
+<p><strong>(b) Owner vs employee.</strong> Owner concern first. Employees care only if a forced switch later means relearning everything.</p>
+<p><strong>(c) Top Shelf can say.</strong> "No contract. The plan is month to month." "No setup fee." Data export, cancellation steps and notice period are not in the facts file; leave them off until Taylor confirms.</p>
+<p><strong>(d) Placement.</strong> Home hero support line and "Simple pricing. No contract." CRM page: "The terms, plainly". <strong>Recommended new page:</strong> "Switching from Jobber, Housecall Pro, ServiceTitan, Podium or GoHighLevel" (see the site recommendations below).</p>
+<h3 id="q4-will-it-stop-me-missing-calls-and-will-my-callers-accept-an-ai">Q4. "Will it stop me missing calls, and will my callers accept an AI?"</h3>
+<p><strong>(a) Market findings.</strong> In CallRail's survey of 1,000 US consumers (published Sept 25, 2025, Grade B), 78% have abandoned a business after an unanswered call; after no answer, 42% leave a voicemail, 24% switch to chat and 21% immediately call another business; 41% hang up after 1 to 2 minutes on hold (<a href="https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever" target="_blank" rel="noopener">CallRail</a>). Invoca's 2026 benchmarks (70M+ calls) show about 56% of calls answered by a person, so roughly 44% are not, and about 48% are not in home services (Grade C, read via <a href="https://mylocalvoice.io/missed-call-statistics/" target="_blank" rel="noopener">Local Voice's summary</a>; <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026" target="_blank" rel="noopener">Invoca home services report</a>). Quo's platform data on 16.7M missed calls found 69% got no callback within 48 hours (Aug 2026, Grade C, <a href="https://www.quo.com/blog/small-business-callback-statistics/" target="_blank" rel="noopener">Quo</a>). On speed, only 20% of home service owners reply to leads within an hour, while 56% of customers expect a reply within an hour (Jobber Home Service Trends Report, 1,050 US owners, fielded Dec 2025, vendor survey, <a href="https://www.getjobber.com/home-service-trends-report" target="_blank" rel="noopener">Jobber</a>). The academic anchor is still the 2011 HBR audit of 2,241 firms: those replying within an hour were nearly 7x as likely to qualify a lead (Grade A-, older and B2B-heavy, <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener">HBR</a>). AI acceptance is real but conditional: 50% of CallRail's respondents would book an appointment through AI and 52% say after-hours AI signals better service (Grade B), while an Upfirst panel found 43% comfortable with a small business AI receptionist, only 16% comfortable with AI taking payments, and a clear wish for disclosure (Grade C, <a href="https://startupbeat.com/consumers-want-ai-receptionists-to-disclose-their-identity-upfirst-report-finds/39760/" target="_blank" rel="noopener">StartUp Beat on Upfirst</a>).</p>
+<p><strong>(b) Owner vs employee.</strong> The owner protects revenue: every unanswered call is a job that may go to a competitor. Employees (techs on a roof, a stylist mid-cut, a front desk on another line) stop being interrupted or blamed for missed calls, and overflow and after-hours calls get handled without them.</p>
+<p><strong>(c) Top Shelf can say.</strong> "An AI receptionist answers and books jobs." "Missed-call text back." "Online booking." "An AI chatbot added to your current website is part of Signature." "A phone line is $50 a month per line." Do not claim the AI identifies itself as AI, hands off to a human, or works around the clock unless Taylor confirms; "24/7" appears in the facts file's legacy stat list but is not tied to the AI receptionist in the confirmed notes.</p>
+<p><strong>(d) Placement.</strong> Home: "One number for every call" (lead with the CallRail 78% and the AI receptionist) and the "What the CRM handles for you" story. CRM page: the "Never miss a job" group. Industry CRM pages for trades, salons, law and medical, where calls arrive while hands are busy.</p>
+<h3 id="q5-how-fast-do-i-get-paid-and-what-does-taking-cards-cost-me">Q5. "How fast do I get paid, and what does taking cards cost me?"</h3>
+<p><strong>(a) Market findings.</strong> Collections pain is common and persistent: in QuickBooks' 2025 Late Payments Report (n=2,487 small businesses), 56% had outstanding invoices averaging about $17,500, and the 2026 edition reports 59% with invoices overdue 30+ days and $17.7K average owed (vendor survey, <a href="https://quickbooks.intuit.com/r/small-business-data/small-business-late-payments-report-2025/" target="_blank" rel="noopener">QuickBooks 2025</a>, <a href="https://quickbooks.intuit.com/r/small-business-data/small-business-late-payments-report-2026/" target="_blank" rel="noopener">2026</a>). Jobber's survey found 48% of home service owners are paid the same day and 11% wait more than a week, and its platform data says businesses taking online payments get paid 4x faster (vendor survey and vendor data, <a href="https://www.getjobber.com/home-service-trends-report" target="_blank" rel="noopener">Jobber</a>). Housecall Pro's "2X faster" claim is footnoted to a self-selected group of heavy payment users (vendor claim, <a href="https://help.housecallpro.com/en/articles/2046930" target="_blank" rel="noopener">HCP help</a>). No independent study isolates text-to-pay's effect on days to paid; the automation notes say to sell the mechanism, not a number. Processing rates and fund holds are covered in the pricing section; Square's hold complaints are self-selected, not a rate.</p>
+<p><strong>(b) Owner vs employee.</strong> The owner gets cash flow and less money owed. Techs and front desk stop chasing payments by phone and stop handling paper checks, which is one of the most clearly aligned features in the employee notes.</p>
+<p><strong>(c) Top Shelf can say.</strong> "Invoice by text." "Card payments." "Estimates." Processing rates, payout timing, deposits, card on file and tap to pay are not in the facts file, so do not state or imply them.</p>
+<p><strong>(d) Placement.</strong> Home: "What the CRM handles for you" (invoice-by-text screen). CRM page: the "Get paid from the customer's phone" group and FAQ. Industry pages for auto repair and home services, where the job-to-payment chain is the defining workflow.</p>
+<h3 id="q6-does-it-get-me-more-reviews">Q6. "Does it get me more reviews?"</h3>
+<p><strong>(a) Market findings.</strong> BrightLocal's 2026 Local Consumer Review Survey (1,002 US adults, Feb 11, 2026, Grade B) is the anchor: 97% read reviews for local businesses; 68% will only use a business rated 4+ stars (55% in 2025); 47% will not use a business with fewer than 20 reviews; 74% look for reviews from the last three months; 78% were asked for a review in the past year and 28% say they always leave one when asked (16% in 2025); 89% expect owners to respond and 50% are put off by templated replies (<a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener">BrightLocal</a>). The causal evidence is older: a one-star Yelp increase raised independent restaurant revenue 5% to 9% (Luca, HBS, Grade A, <a href="https://www.library.hbs.edu/working-knowledge/the-yelp-factor-are-consumer-reviews-good-for-business" target="_blank" rel="noopener">HBS</a>), and five reviews lifted purchase likelihood 270% over none on e-commerce product pages (Spiegel Research Center 2017, Grade A-, <a href="https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales" target="_blank" rel="noopener">Spiegel</a>). In Jobber's owner survey, reviews were the second factor in how customers choose a provider (51%, after price), though that may reflect owner perception (<a href="https://www.getjobber.com/home-service-trends-report" target="_blank" rel="noopener">Jobber</a>). No independent figure exists for what share of customers leave a review when an automated request is sent.</p>
+<p><strong>(b) Owner vs employee.</strong> The owner gets lead flow and protection against one bad review dominating. Employees no longer have to ask customers face to face, and good work gets credited by name, which techs and stylists value (inference; no direct evidence).</p>
+<p><strong>(c) Top Shelf can say.</strong> "Review requests can go out automatically when a job is finalized." "One-tap manual sending is also available." "Review replies." Do not promise a number of reviews or a rating.</p>
+<p><strong>(d) Placement.</strong> Home: "What the CRM handles for you" (review request screen) and FAQ. CRM page: the "More reviews" group. Every industry CRM page, since all 12 verticals depend on local reviews.</p>
+<h3 id="q7-will-it-cut-no-shows-and-the-chasing-my-staff-does-by-phone">Q7. "Will it cut no-shows and the chasing my staff does by phone?"</h3>
+<p><strong>(a) Market findings.</strong> This is the strongest science of any feature, but it is medical. Cochrane (2013, 8 RCTs, 6,615 participants) found text reminders raised attendance from 67.8% to 78.6%, matched phone-call reminders, and cost 55% to 65% less per attendance (Grade A, <a href="https://pubmed.ncbi.nlm.nih.gov/24310741/" target="_blank" rel="noopener">PubMed</a>); BMJ Open (2016) found no-shows 25% lower (15% vs 21%) and multiple reminders beat one (Grade A, <a href="https://pubmed.ncbi.nlm.nih.gov/27798006/" target="_blank" rel="noopener">PubMed</a>). No independent study covers salons, gyms or trades; vendor figures there (for example GlossGenius' self-reported 32%) are unverified. No credible study measures on-my-way texts. Owners name customer communication as a daily time drain (40%) and no-shows as a growth challenge (12%) (Jobber survey). About 41% of home-services online bookings arrive after business hours (CallRail March 2026, Grade C, secondary via <a href="https://schedulingkit.com/statistics/home-services-statistics" target="_blank" rel="noopener">SchedulingKit</a>), while other vendor data says many customers still prefer the phone, so online booking supplements answering rather than replacing it.</p>
+<p><strong>(b) Owner vs employee.</strong> The owner recovers empty slots and wasted drive time. The front desk makes fewer confirmation calls and techs field fewer "where are you" calls, which the employee notes rate as fully aligned.</p>
+<p><strong>(c) Top Shelf can say.</strong> "On-my-way texts." "Follow-up texts." "Online booking." Automatic appointment reminders are not listed in the facts file (Concept B's "follow-up reminders" line is site copy, not a confirmed fact), so confirm before using the reminder research to sell a reminder feature.</p>
+<p><strong>(d) Placement.</strong> Home: "What the CRM handles for you". CRM page: the "Customers book themselves" and "One schedule board" groups. Industry pages for salon/spa, fitness, medical/dental, vet, auto detailing and auto repair, where appointments drive revenue.</p>
+<h3 id="q8-will-my-techs-and-front-desk-actually-use-it">Q8. "Will my techs and front desk actually use it?"</h3>
+<p><strong>(a) Market findings.</strong> "Adoption difficulties" is a regret impact for 39% of regretful buyers (Gartner 2025). Academic acceptance studies agree that perceived usefulness to the person using the system is the strongest driver, with supervisor support close behind (Industrial Marketing Management 2005, 240 salespeople, <a href="https://doi.org/10.1016/j.indmarman.2004.09.021" target="_blank" rel="noopener">DOI</a>; Int. J. Electronic CRM 2018, <a href="https://www.inderscience.com/offer.php?id=90206" target="_blank" rel="noopener">Inderscience</a>; Administrative Sciences 2024 to 2025, <a href="https://mdpi-res.com/d_attachment/admsci/admsci-16-00368/article_deploy/admsci-16-00368.pdf" target="_blank" rel="noopener">MDPI</a>). A practitioner analysis says systems that "took time from users and gave it to managers" get abandoned (<a href="https://www.pavadotech.com/blog/why-do-crm-implementations-fail" target="_blank" rel="noopener">Pavado</a>). Tech-side evidence: the ServiceTitan Field app rated 3.5/5 on 5.8K iOS ratings on 2026-11-30, with reviewers complaining of buried features, extra clicks, slowness and battery drain, mostly after a redesign (<a href="https://apps.apple.com/us/app/servicetitan-field/id1629928933" target="_blank" rel="noopener">App Store</a>); Housecall Pro had 96% positive ease-of-use mentions out of 524 on Capterra, with techs praising next-job visibility and one-tap on-my-way texts (<a href="https://www.capterra.com/p/140363/HouseCall-Pro/" target="_blank" rel="noopener">Capterra</a>). A secondhand owner account (on a competing vendor's site) says CSRs picked up Housecall Pro faster than Jobber (<a href="https://www.everydial.ai/guides/jobber-vs-housecall-pro" target="_blank" rel="noopener">EveryDial, unverified</a>). Monitoring has a cost: 56% of monitored US workers report feeling tense or stressed versus 40% of unmonitored (APA Work in America 2023, n=2,515, correlational, <a href="https://www.apa.org/pubs/reports/work-in-america/2023-work-america-ai-monitoring" target="_blank" rel="noopener">APA</a>). Employee resistance to learning new software is a named barrier to switching (SMB Group/Zoho 2023, <a href="https://www.smb-gr.com/?p=10172" target="_blank" rel="noopener">SMB Group</a>).</p>
+<p><strong>(b) Owner vs employee.</strong> The owner wants data and accountability. Employees want fewer steps. The features both want are the ones that remove a step the employee already does: on-my-way texts, text-to-pay, missed-call text back, one-screen customer history. The ones that breed resistance are GPS tracking, mandatory fields and forced redesigns.</p>
+<p><strong>(c) Top Shelf can say.</strong> "The $99 plan covers 1 to 10 users, so the whole team can be on it." "Layout and screens can be changed to fit how your business works, at the same price." "On-my-way texts, invoice by text, missed-call text back." Do not claim a mobile app, offline mode, or adoption results; none are in the facts file.</p>
+<p><strong>(d) Placement.</strong> CRM page: "Done from a phone" (only once mobile use is confirmed). <strong>Recommended new section</strong> on crm.html: "What your team gets out of it", an employee-focused block written to techs, front desk and stylists, placed as its own section right after the section that holds "Done from a phone" and "Your setup checklist" (they sit side by side).</p>
+<h3 id="q9-can-my-team-call-and-text-customers-without-giving-out-their-personal-cell">Q9. "Can my team call and text customers without giving out their personal cell?"</h3>
+<p><strong>(a) Market findings.</strong> Hard survey data is thin. The evidence is qualitative and legal: a California field technician told to install an always-on tracking app on a personal phone drew advice to use a work device and a reference to reimbursement case law (Cochran v. Schwan's, 2014), as reported from a Reddit thread (<a href="https://www.thecooldown.com/green-business/california-field-technician-tracking-app/" target="_blank" rel="noopener">The Cool Down, Oct 2026</a>). BYOD policies rose to 67% of companies in 2024 from 51% (Global Relay, not SMB-specific, <a href="https://www.irishtimes.com/business/work/2024/11/28/no-work-phone-companies-that-tell-staff-to-bring-their-own-could-be-walking-in-to-danger/" target="_blank" rel="noopener">Irish Times</a>). Vendors pitch shared business-number texting as keeping customer threads in the business record instead of on staff phones (<a href="https://learn.flex.dental/flex-dental-seo-blogs/dental-practice-efficiency-with-voip-texting-solutions" target="_blank" rel="noopener">Flex Dental, vendor</a>). For car dealers, employee CRM access from personal devices may raise FTC Safeguards Rule issues (<a href="https://www.bernsteinshur.com/?p=13960" target="_blank" rel="noopener">Bernstein Shur</a>).</p>
+<p><strong>(b) Owner vs employee.</strong> One of the few features where interests line up completely: employees keep their personal number private and their evenings quiet; the owner keeps the customer history and phone number when someone leaves.</p>
+<p><strong>(c) Top Shelf can say.</strong> "A business phone line is $50 a month per line." Whether staff use that line from their own phones, whether personal numbers stay hidden, and whether customers can keep their existing number (Concept B says "the number you have now or a new one") are not in the facts file.</p>
+<p><strong>(d) Placement.</strong> Home: "One number for every call". CRM page: the "Never miss a job" group. The recommended employee section from Q8.</p>
+<h3 id="q10-does-it-fit-my-industry">Q10. "Does it fit my industry?"</h3>
+<p><strong>(a) Market findings.</strong> Every vertical wants the same core (booking, texting, payments, reminders), but the deciding feature is vertical-specific: digital inspections and text approval for auto repair, BHPH portfolio and lender links for used-car lots, speed-to-lead for real estate, deposits and no-show fees for salons, PMS or PIMS sync for dental and vet, trust-account separation for law, guest data and fee transparency for restaurants (industry notes; see the per-industry table). Buyers prefer reviews from peers in a similar industry and business size (Gartner 2025). "Custom" in practice means the software's core record and vocabulary match the business (a repair order, a deal, a matter, a membership, a pet and owner).</p>
+<p><strong>(b) Owner vs employee.</strong> The owner wants the workflow that makes money in that trade. Employees want screens that use their words and match their day, which the 2024 to 2025 MDPI study ties to ease of use more than interface simplicity.</p>
+<p><strong>(c) Top Shelf can say.</strong> "The layout and screens can change to fit your business, or we can build a custom CRM for your specific industry, still $99 a month." Do not claim vertical-specific features (DVI, BHPH, PIMS sync, trust accounting, recurring memberships, deposits) unless Taylor confirms they exist.</p>
+<p><strong>(d) Placement.</strong> Industries page and the 12 industry CRM pages; the industries page's closing "Don't see your business? We'll build it around you." Each industry page should lead with its one defining workflow and its main incumbent complaint (table below).</p>
+<h3 id="q11-who-sets-it-up-and-how-long-until-its-running">Q11. "Who sets it up, and how long until it's running?"</h3>
+<p><strong>(a) Market findings.</strong> A problematic handoff between sales and implementation is the top vendor-related regret factor, and vendor customer support is a key final-decision factor for 57% (Gartner 2025). Incumbents charge for onboarding or take months: HubSpot Sales Pro requires a $1,500 one-time onboarding fee (<a href="https://www.hubspot.com/pricing/sales" target="_blank" rel="noopener">HubSpot</a>); ServiceTitan's average implementation is about 3 months with group onboarding and no one-on-one help, per a competitor's roundup of G2 data (<a href="https://www.getonecrew.com/post/servicetitan-reviews" target="_blank" rel="noopener">OneCrew</a>); an agency reviewer says GoHighLevel works best when paired with done-for-you services (<a href="https://dev.to/robert_denim/gohighlevel-review-2026-the-brutal-truth-after-5-years-of-real-agency-use-n1m" target="_blank" rel="noopener">DEV Community</a>). Housecall Pro markets migration help (vendor claim). Texting setup has its own friction: A2P 10DLC registration is mandatory, and registration delays and rejections are common enough that freelancers sell fixes (inference from supply, <a href="https://help.gohighlevel.com/en/support/solutions/articles/48001223556" target="_blank" rel="noopener">notes</a>).</p>
+<p><strong>(b) Owner vs employee.</strong> The owner wants it done without losing a week. Employees want to arrive on day one with logins working and the old customer list already loaded.</p>
+<p><strong>(c) Top Shelf can say.</strong> "No setup fee." "A professional website is $499 one time, with a contact and booking form that feeds the CRM." Who performs setup, whether existing customer data is imported, how long it takes, and who handles 10DLC registration are not in the facts file. Concept B's "How it works" ("We call you... then send you a demo") and the setup checklist describe a process that should be confirmed against the facts file before launch.</p>
+<p><strong>(d) Placement.</strong> CRM page: "Your setup checklist" and "How it works". Home FAQ. Answer here first once Taylor confirms, because it is the top vendor-related regret.</p>
+<h3 id="q12-can-i-see-it-working-before-i-commit">Q12. "Can I see it working before I commit?"</h3>
+<p><strong>(a) Market findings.</strong> In Gartner's 2025 survey, 62% say a product trial plays a key role in the final decision, 54% a demo, and 59% of US respondents said demos matter; buyers engage with 2.5 vendors on average and many buy one of the first products that fits (<a href="https://cdn-static.bizzabo.com/bizzabo.file.upload/yVkIqwmWRDKbEhqeE3aQ_Gartner-Digital-Markets_2025-Report_Making-The-List.pdf" target="_blank" rel="noopener">Gartner 2025</a>). Customer reviews are the top source for narrowing a shortlist (41%), and buyers who rely only on vendor information have a 67% regret rate versus 34% for those who do not. Housecall Pro and GoHighLevel both offer 14-day trials (<a href="https://www.housecallpro.com/pricing/" target="_blank" rel="noopener">HCP</a>; <a href="https://www.gohighlevel.com/pricing" target="_blank" rel="noopener">HighLevel</a>).</p>
+<p><strong>(b) Owner vs employee.</strong> The owner tests whether it fits; the employee test matters as much, because the trial is how owners check whether staff will use it (owner notes inference).</p>
+<p><strong>(c) Top Shelf can say.</strong> "Try the CRM" opens a request form (it is not a login). Whether there is a free trial, and how long, is not in the facts file. Top Shelf has no testimonials, ratings or customer counts in the facts file, so do not imply third-party proof.</p>
+<p><strong>(d) Placement.</strong> Home: "See it running on your business." CTA and the "Try the CRM" form. CRM page CTA. Because peer reviews narrow shortlists, collecting real customer reviews is a priority Taylor should weigh (open questions).</p>
+<h2 id="owner-value-versus-employee-value-feature-by-feature">Owner value versus employee value, feature by feature</h2>
+<p>Top Shelf features below are from the facts file. The two market features at the bottom are not in the facts file and are included because the evidence says how to handle them if they exist.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Feature (Top Shelf, facts file)</th>
+<th>Owner value</th>
+<th>Employee value (who)</th>
+<th>Aligned?</th>
+<th>Evidence behind the read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI receptionist answers and books jobs</td>
+<td>Fewer lost callers; after-hours coverage</td>
+<td>Fewer interruptions mid-job (tech, stylist, front desk)</td>
+<td>Aligned</td>
+<td>CallRail 2025 (B); Upfirst 2026 (C)</td>
+</tr>
+<tr>
+<td>Missed-call text back</td>
+<td>Catches callers who would try a competitor</td>
+<td>No callback list to work through (front desk)</td>
+<td>Aligned</td>
+<td>CallRail 2025: 24% switch to chat after no answer (B)</td>
+</tr>
+<tr>
+<td>Online booking</td>
+<td>Captures after-hours demand</td>
+<td>Fewer booking calls (front desk)</td>
+<td>Aligned</td>
+<td>CallRail March 2026, 41% after hours (C, secondary)</td>
+</tr>
+<tr>
+<td>Dispatch board</td>
+<td>Utilization, fewer gaps</td>
+<td>Less juggling (dispatcher); techs may dislike late reshuffles</td>
+<td>Mostly aligned</td>
+<td>No direct evidence on tech reaction</td>
+</tr>
+<tr>
+<td>Customer hub</td>
+<td>One record, no double entry</td>
+<td>No re-asking the customer (front desk, CSR)</td>
+<td>Aligned</td>
+<td>Vendor claims only on call-pop time saved</td>
+</tr>
+<tr>
+<td>Estimates and follow-up texts</td>
+<td>More estimates closed</td>
+<td>No manual chasing (sales, office)</td>
+<td>Aligned</td>
+<td>Jobber: quoting a daily drain for 37% (vendor survey)</td>
+</tr>
+<tr>
+<td>Invoice by text and card payments</td>
+<td>Faster cash, less owed</td>
+<td>No chasing by phone, no checks (tech, front desk)</td>
+<td>Aligned</td>
+<td>QuickBooks 2025/2026 (vendor survey); no independent text-to-pay study</td>
+</tr>
+<tr>
+<td>Review requests (automatic on job finalized) and review replies</td>
+<td>Recent reviews, lead flow</td>
+<td>No face-to-face asking (tech, stylist)</td>
+<td>Aligned</td>
+<td>BrightLocal 2026 (B); Luca (A)</td>
+</tr>
+<tr>
+<td>On-my-way texts</td>
+<td>Better experience, fewer complaints</td>
+<td>Fewer "where are you" calls (tech)</td>
+<td>Aligned</td>
+<td>Praised in Housecall Pro tech reviews; no impact study (Grade gap)</td>
+</tr>
+<tr>
+<td>Business phone line ($50/line)</td>
+<td>Keeps number and history when staff leave</td>
+<td>Personal number stays private (all)</td>
+<td>Aligned if no off-hours intrusion</td>
+<td>Qualitative and legal only</td>
+</tr>
+<tr>
+<td>AI chatbot on current website</td>
+<td>Captures site visitors</td>
+<td>Fewer repetitive questions (front desk)</td>
+<td>Aligned</td>
+<td>No evidence in notes</td>
+</tr>
+<tr>
+<td>Custom layout or custom industry CRM</td>
+<td>Fits the money-making workflow</td>
+<td>Screens use their words</td>
+<td>Aligned</td>
+<td>MDPI 2024 to 2025: fit with existing work drives ease of use</td>
+</tr>
+<tr>
+<td>GPS tracking (market feature, NOT in facts file)</td>
+<td>Time verification, ETAs</td>
+<td>Feels watched; personal-phone privacy</td>
+<td><strong>Conflict</strong></td>
+<td>APA 2023: 56% vs 40% stressed (survey)</td>
+</tr>
+<tr>
+<td>Mandatory fields and activity logging (market feature)</td>
+<td>Reporting</td>
+<td>Extra clicks, little benefit</td>
+<td><strong>Conflict</strong></td>
+<td>Pavado analysis; acceptance studies</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Site implication.</strong> Lead every feature story with the aligned set, written so a tech or front-desk employee would nod along. Do not add GPS or mandatory logging to copy; if Taylor confirms the CRM has them, present them as optional controls with clear limits.</p>
+<h2 id="industry-by-industry-what-each-vertical-weighs">Industry by industry: what each vertical weighs</h2>
+<p>Incumbent complaints are cited from the notes; competitor-authored content is labelled. The last column names what the facts file does not yet confirm, which decides how far each industry page can go.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vertical (Top Shelf page)</th>
+<th>What it cares about most</th>
+<th>Incumbent complaints (cited)</th>
+<th>Facts-file gap to resolve before claiming</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home services (industries/home-services-crm.html)</td>
+<td>Answered calls, on-site payment, estimate follow-up, reviews</td>
+<td>Jobber cost climbs with users, add-ons and processing (<a href="https://www.capterra.com/p/127994/Jobber/reviews/?page=5" target="_blank" rel="noopener">Capterra</a>); ServiceTitan contract and onboarding stories (<a href="https://www.getonecrew.com/post/servicetitan-reviews" target="_blank" rel="noopener">OneCrew, competitor</a>)</td>
+<td>Processing rates; tech mobile/offline use</td>
+</tr>
+<tr>
+<td>Car lots (car-lots-crm.html)</td>
+<td>Lead texting, lender links, BHPH payment collection</td>
+<td>A G2 reviewer wanted more integrated lenders for DealerCenter (<a href="https://www.g2.com/products/dealercenter" target="_blank" rel="noopener">G2</a>); little complaint data found</td>
+<td>BHPH and lender features; Safeguards Rule controls</td>
+</tr>
+<tr>
+<td>Auto repair (auto-repair-crm.html)</td>
+<td>Digital inspection, text approval, text-to-pay on the repair order</td>
+<td>Recent Capterra ratings lower than all-time for Tekmetric (3.1 on 8 recent) and Shopmonkey (3.8 on 36) (<a href="https://www.capterra.com/compare/169022-190952/Shopmonkey-vs-Tekmetric" target="_blank" rel="noopener">Capterra compare</a>)</td>
+<td>Digital inspections with photos</td>
+</tr>
+<tr>
+<td>Auto detailing (auto-detailing-crm.html)</td>
+<td>Deposits, mobile payment, rebooking for coating upkeep</td>
+<td>Independent reviews too thin to rank vendors (<a href="https://myquoteiq.com/best-field-service-management-software-mobile-detailing-2026/" target="_blank" rel="noopener">QuoteIQ, competitor</a>)</td>
+<td>Deposits</td>
+</tr>
+<tr>
+<td>Real estate (real-estate-crm.html)</td>
+<td>Speed-to-lead alerts, lead-source integrations, long nurture</td>
+<td>Follow Up Boss alerts called "not consistent" by a reviewer (<a href="https://www.capterra.com/compare/130020-157457/Follow-Up-Boss-vs-Lofty" target="_blank" rel="noopener">Capterra</a>)</td>
+<td>Lead-portal integrations</td>
+</tr>
+<tr>
+<td>Fitness (fitness-crm.html)</td>
+<td>Recurring membership billing, class booking, winback</td>
+<td>Unexpected Mindbody price increases and 1-year lock-ins (<a href="https://www.wellnessliving.com/blog/mindbody-pricing-driving-clients-change-software" target="_blank" rel="noopener">WellnessLiving, competitor</a>; <a href="https://www.pushpress.com/blog/7-best-mindbody-alternatives-for-gym-owners-in-2026" target="_blank" rel="noopener">PushPress, competitor</a>)</td>
+<td>Recurring billing; cancellation flow under state auto-renewal laws</td>
+</tr>
+<tr>
+<td>Salon and spa (salon-spa-crm.html)</td>
+<td>Card-on-file deposits, no-show fees, flat rates, rebooking</td>
+<td>Vagaro add-ons and deposit problems (<a href="https://www.capterra.com/p/153752/Vagaro/reviews/SoftwareAdvice___443961/" target="_blank" rel="noopener">Capterra</a>); Fresha 20% new-client marketplace fee (<a href="https://biz.booksy.com/blog/best-salon-software-2026" target="_blank" rel="noopener">Booksy, competitor</a>)</td>
+<td>Deposits and no-show fees</td>
+</tr>
+<tr>
+<td>Restaurants (restaurants-crm.html)</td>
+<td>Fee transparency, contract terms, owning guest data</td>
+<td>The FTC and seven states allege Toast used hidden fees and hard cancellation; Toast denies; case pending (<a href="https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-states-take-action-against-toast-inc-over-hidden-unauthorized-fees-deceptive-subscription" target="_blank" rel="noopener">FTC, Oct 2026</a>)</td>
+<td>Reservations or covers features</td>
+</tr>
+<tr>
+<td>Medical and dental (medical-dental-crm.html)</td>
+<td>Signed BAA, PMS-synced reminders, intake</td>
+<td>A signed BAA is required with any messaging vendor (<a href="https://www.cda.org/newsroom/endorsed-services/using-sms-ai-or-new-tech-in-your-practice-heres-how-to-stay-hipaa-compliant/" target="_blank" rel="noopener">CDA</a>); Weave cancellation disputes (<a href="https://capterra.com/p/141842/Weave/reviews/?page=4" target="_blank" rel="noopener">Capterra</a>)</td>
+<td>HIPAA BAA (see compliance)</td>
+</tr>
+<tr>
+<td>Legal (legal-crm.html)</td>
+<td>Intake speed, trust and operating funds kept apart</td>
+<td>Card chargebacks can hit trust accounts; surcharging illegal in some states (<a href="https://www.clio.com/blog/law-firms-accepting-credit-cards/" target="_blank" rel="noopener">Clio</a>)</td>
+<td>Trust accounting</td>
+</tr>
+<tr>
+<td>Retail (retail-crm.html)</td>
+<td>Loyalty and texting tied to purchase history</td>
+<td>A Lightspeed retailer could not get clear answers on matching reward texts (<a href="https://community.shopify.com/t/lightspeed-pos-loyalty-rewards-with-sms-marketing/312088" target="_blank" rel="noopener">Shopify Community</a>)</td>
+<td>POS and loyalty</td>
+</tr>
+<tr>
+<td>Vet (vet-crm.html)</td>
+<td>Booking against live PIMS availability, refills, reminders</td>
+<td>57% of 1,000 pet owners had trouble booking and 42% missed reminders (<a href="https://www.veterinarypracticenews.com/pet-parent-research-report/" target="_blank" rel="noopener">Veterinary Practice News</a>); a clinic found booking incompatible with its PIMS (<a href="https://www.capterra.com/p/166086/PetDesk/reviews/?page=2" target="_blank" rel="noopener">Capterra</a>)</td>
+<td>PIMS sync</td>
+</tr>
+</tbody>
+</table></div>
+<p>Across verticals, the loudest complaints are about price, surprise fees, contracts and support, so every industry page can safely lead with Top Shelf's month-to-month, no-setup-fee terms and its custom-layout promise, then show only the features the facts file confirms.</p>
+<h2 id="stats-to-use-and-stats-to-avoid">Stats to use, and stats to avoid</h2>
+<p><strong>Safe to use (with producer, date and grade shown on the page):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stat</th>
+<th>Producer and date</th>
+<th>Grade</th>
+<th>Suggested wording</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>78% have abandoned a business after an unanswered call</td>
+<td>CallRail, Sept 25, 2025, 1,000 US consumers</td>
+<td>B</td>
+<td>"78% of US consumers say they've given up on a business after an unanswered call (CallRail, 2025)."</td>
+</tr>
+<tr>
+<td>About 44% of calls (48% in home services) don't reach a person</td>
+<td>Invoca 2026, 70M+ calls</td>
+<td>C</td>
+<td>"In large call datasets, about 4 in 10 calls to businesses don't reach a person (Invoca, 2026)."</td>
+</tr>
+<tr>
+<td>42% leave a voicemail; 21% call another business right away</td>
+<td>CallRail 2025</td>
+<td>B</td>
+<td>Use instead of any "won't leave a voicemail" line</td>
+</tr>
+<tr>
+<td>68% only use 4+ star businesses; 74% want reviews from the last 3 months</td>
+<td>BrightLocal, Feb 2026, 1,002 US adults</td>
+<td>B</td>
+<td>As stated</td>
+</tr>
+<tr>
+<td>28% always leave a review when asked</td>
+<td>BrightLocal 2026</td>
+<td>B</td>
+<td>As stated; avoid its internal 65%/83% figures</td>
+</tr>
+<tr>
+<td>One star more on Yelp, 5% to 9% more revenue for independent restaurants</td>
+<td>Luca, HBS working paper 2011 (rev. 2016)</td>
+<td>A</td>
+<td>Restaurants only; do not use the 7% to 12% retelling</td>
+</tr>
+<tr>
+<td>Text reminders cut no-shows about 25%</td>
+<td>BMJ Open 2016 meta-analysis</td>
+<td>A</td>
+<td>"In medical studies..." (analogy only)</td>
+</tr>
+<tr>
+<td>Only 20% of home service owners reply to leads within an hour</td>
+<td>Jobber survey, Dec 2025, 1,050 owners</td>
+<td>Vendor survey</td>
+<td>As stated, labelled Jobber</td>
+</tr>
+<tr>
+<td>56% of small businesses had overdue invoices, about $17,500 owed</td>
+<td>QuickBooks 2025, n=2,487</td>
+<td>Vendor survey</td>
+<td>As stated</td>
+</tr>
+<tr>
+<td>62% say a trial is key to the final decision; cost surprise top regret factor</td>
+<td>Gartner Digital Markets 2025, n=3,500</td>
+<td>Independent (global, 5+ employees)</td>
+<td>Note it is not a US small-business sample</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Avoid (grade D, untraceable, or misused):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stat</th>
+<th>Why to avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"78% buy from the first company to respond"</td>
+<td>Attributed to "Lead Connect"; no study, sample or method found (<a href="https://www.elev8operations.com/guides/speed-to-lead-statistics-2026" target="_blank" rel="noopener">Elev8</a>; <a href="https://mylocalvoice.io/missed-call-statistics/" target="_blank" rel="noopener">Local Voice</a>)</td>
+</tr>
+<tr>
+<td>"80% (or 85%) won't leave a voicemail"</td>
+<td>Earliest source a 2014 Forbes contributor post naming no study; CallRail 2025 found 42% do leave one</td>
+</tr>
+<tr>
+<td>"85% of callers won't call back"</td>
+<td>Traces to a 2020 post citing a UK firm page that now redirects</td>
+</tr>
+<tr>
+<td>"$126,000 a year lost to missed calls"</td>
+<td>No study or method; already removed from the site as fabricated per the facts file note</td>
+</tr>
+<tr>
+<td>"70% of CRMs fail"</td>
+<td>A 2001 Gartner survey of large firms on whether projects "met expectations"; the analyst later put absolute failure near 5% (<a href="https://www.pavadotech.com/blog/why-do-crm-implementations-fail" target="_blank" rel="noopener">Pavado</a>)</td>
+</tr>
+<tr>
+<td>"Forrester 2023: 30% to 60% of CRMs fail" / "HBR: 18% to 69%"</td>
+<td>No primary document found</td>
+</tr>
+<tr>
+<td>"62% of calls go unanswered"</td>
+<td>Real but weak: 411 Locals, 2016, 85 businesses over 30 days, often misdated as recent; use Invoca or CallRail instead</td>
+</tr>
+<tr>
+<td>"Calls convert 10x to 15x more than web leads (BIA/Kelsey)"</td>
+<td>The 2014 release contains no such multiple</td>
+</tr>
+<tr>
+<td>"27% of leads call outside 9 to 5", "47% of home service calls come after hours", "83% of homeowners prefer to call"</td>
+<td>No study or sample found</td>
+</tr>
+<tr>
+<td>"79% can't tell AI from a human (Stanford HAI)"</td>
+<td>No such study exists</td>
+</tr>
+<tr>
+<td>"60% of small service businesses will use AI phones by 2028 (Gartner)"</td>
+<td>Misattributed; Gartner's prediction concerns Fortune 500 firms</td>
+</tr>
+<tr>
+<td>"98% SMS open rate", "45% SMS response rate", "46% prefer texting vs 43% phone", "61% prefer texting"</td>
+<td>Not traced to an original; 61% is a projection</td>
+</tr>
+<tr>
+<td>"21x / 100x more likely to qualify within 5 minutes" (MIT/InsideSales)</td>
+<td>Original not reached; unverified</td>
+</tr>
+<tr>
+<td>"25 hours a week reconciling data" (QuickBooks 2024)</td>
+<td>Quoted secondhand by ClickUp; not confirmed</td>
+</tr>
+<tr>
+<td>"Text-to-pay cuts DSO 15% to 25%"</td>
+<td>Vendor marketing, no method</td>
+</tr>
+<tr>
+<td>PetDesk "90% fewer no-shows", GlossGenius "32% fewer no-shows", Housecall Pro "paid 2X faster"</td>
+<td>Vendor self-reported or self-selected; label as vendor claims if used at all</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note that the facts file's legacy <code>stats</code> list includes figures such as 62%, 70% and 78% because they appeared on older pages. Being on that list means the fact gate will not flag them; it does not make them good evidence. For Concept B, use the safe list above.</p>
+<h2 id="compliance-cautions-for-copy">Compliance cautions for copy</h2>
+<p><strong>Struck-down rules are not current law.</strong> The Eleventh Circuit vacated the FCC's TCPA one-to-one consent rule on Jan 24, 2025 (<a href="https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/eleventh-circuit-vacates-tcpa-11-consent-rule" target="_blank" rel="noopener">Kelley Drye</a>); express written consent is still required for marketing texts (<a href="https://www.mcguirewoods.com/client-resources/alerts/2025/1/delayed-one-to-one-consent-rule-gives-companies-reprieve-plus-other-tcpa-updates/" target="_blank" rel="noopener">McGuireWoods</a>). The Fifth Circuit vacated the FTC CARS Rule for dealers on Jan 27, 2025 on procedural grounds (<a href="https://www.ca5.uscourts.gov/Opinions/pub/24/24-60013-CV0.pdf" target="_blank" rel="noopener">Fifth Circuit</a>). The Eighth Circuit vacated the FTC Click-to-Cancel rule on July 8, 2025; more than half of states still have auto-renewal laws (<a href="https://www.gtlaw.com/en/insights/2025/7/eighth-circuit-vacates-ftcs-click-to-cancel-rule" target="_blank" rel="noopener">Greenberg Traurig</a>). Do not cite any of the three as current requirements.</p>
+<p><strong>HIPAA and BAA.</strong> Dental and medical practices need a signed BAA with any messaging or software vendor (<a href="https://www.cda.org/newsroom/endorsed-services/using-sms-ai-or-new-tech-in-your-practice-heres-how-to-stay-hipaa-compliant/" target="_blank" rel="noopener">CDA</a>). The facts file lists "HIPAA" and "BAA" only as allowed terms, not as confirmed product facts. The project HANDOFF records an owner decision (2026-09-16) to advertise a HIPAA setup with BAA on the live medical/dental page while building the compliance program per client on request, with an estimated 3 to 6 weeks once triggered. Concept B's medical-dental pages should not claim "HIPAA-compliant" or "BAA included" until Taylor confirms the wording. HIPAA does not apply to vet clinics; "confidential, state-law-aware records" is the accurate framing (<a href="https://www.hipaajournal.com/does-hipaa-apply-to-veterinarians/" target="_blank" rel="noopener">HIPAA Journal</a>).</p>
+<p><strong>10DLC.</strong> Carriers block unregistered business texting; block dates conflict between vendors (<a href="https://telnyx.com/resources/unregistered-10dlc-is-ending" target="_blank" rel="noopener">Telnyx</a>; <a href="https://www.twilio.com/en-us/changelog/-u-s--a2p-10dlc--full-blocking-of-traffic-sent-from-unregistered" target="_blank" rel="noopener">Twilio</a>). Do not promise texting works on day one until Taylor confirms who registers and how long it takes.</p>
+<p><strong>Trust accounting.</strong> ABA Model Rule 1.15 requires segregated trust funds and detailed records, card chargebacks can reach trust accounts, and surcharging card fees is illegal in some states (<a href="https://www.americanbar.org/groups/law%5Fpractice/resources/law-practice-today/2025/may-2025/what-precautions-should-lawyers-using-online-services-to-manage-trust-accounts-be-aware-of/" target="_blank" rel="noopener">ABA</a>; <a href="https://www.clio.com/blog/legal-payment-processing-and-online-payments/" target="_blank" rel="noopener">Clio</a>). The legal CRM page must not claim trust accounting or IOLTA-safe payments unless built.</p>
+<p><strong>Dealers.</strong> Dealers that arrange financing are "financial institutions" under the FTC Safeguards Rule and answer for their vendors' compliance (<a href="https://www.ftc.gov/system/files/ftc_gov/pdf/2025-GLB-Safeguards-FAQs-for-Auto-dealers.pdf" target="_blank" rel="noopener">FTC FAQs</a>). Do not claim Safeguards compliance without confirmation.</p>
+<p><strong>Toast.</strong> Describe the October 2026 FTC case only as allegations: "the FTC and seven states allege"; Toast denies them and the case is pending (<a href="https://www.nrn.com/restaurant-technology/toast-is-sued-by-the-ftc-over-alleged-hidden-fees-24-7-support-claims" target="_blank" rel="noopener">NRN</a>).</p>
+<p><strong>Competitor statements.</strong> ServiceTitan contract stories are reviewer accounts; its terms were not checked. Podium terms come from eesel.ai's summary of the ToS. Square hold complaints are self-selected. Write "reviewers report" or "according to its terms as summarized by", never a flat statement of fact, and date every comparison.</p>
+<p><strong>AI disclosure and tracking.</strong> Consumers want AI receptionists to say they are AI (Upfirst, vendor). If the CRM includes GPS or tracking, California case law on reimbursing required personal-device use is a reason to keep it optional (<a href="https://www.thecooldown.com/green-business/california-field-technician-tracking-app/" target="_blank" rel="noopener">The Cool Down</a>).</p>
+<h2 id="recommended-changes-to-the-concept-b-site">Recommended changes to the Concept B site</h2>
+<p>These are recommendations, not existing sections. <strong>First, a "Switching from..." comparison page</strong> (for example <code>compare.html</code> or <code>switching.html</code>) covering Jobber, Housecall Pro, ServiceTitan, Podium and GoHighLevel, built from the dated pricing table and the ranked triggers, with every competitor statement cited and labelled. The live site already has pages such as <code>jobber-alternative.html</code>, <code>servicetitan-alternative.html</code>, <code>podium-alternative.html</code> and <code>gohighlevel-alternative.html</code>; re-check their claims against this report before reusing them. <strong>Second, an employee-focused section</strong> on crm.html ("What your team gets out of it"), written to techs, front desk and stylists around the aligned features. <strong>Third, a dated "What the same setup costs elsewhere" block</strong> under pricing on crm.html. <strong>Fourth, FAQ additions</strong> to "Straight answers": "Will my price go up when I add people?", "What happens if I cancel?", "Who sets it up?", "What does it cost to take cards?", "Will my callers know it's an AI?" (the last four only once Taylor answers the open questions). <strong>Fifth, edits to existing copy</strong>: remove "The same price every month" from "The terms, plainly", and hold "the number you have now", the "How it works" call-and-demo steps, and "Done from a phone" until they are confirmed in the facts file.</p>
+<h2 id="open-questions-for-taylor">Open questions for Taylor</h2>
+<ol>
+<li><strong>Card processing:</strong> rates for in-person, online, keyed and ACH; instant payout fee; payout timing; which processor; policy on fund holds. Needed for Q5 and any total-cost comparison.</li>
+<li><strong>Phone line:</strong> what "normal use" covers (minutes, texts), overage rates; whether customers can keep or port their current number (Concept B says so); who handles 10DLC registration, its cost and timing.</li>
+<li><strong>Staff phones:</strong> can employees call and text from the business line on their own phones with personal numbers hidden? Is there off-hours behavior?</li>
+<li><strong>Mobile and offline:</strong> is there a mobile app (Concept B's "Done from a phone")? Can techs work offline?</li>
+<li><strong>Setup:</strong> who does it, is customer data imported from Jobber or a spreadsheet, how long until live, is it free? Confirm the "We call you, then send you a demo" process.</li>
+<li><strong>Trial:</strong> is there a free trial, or demo only? How long?</li>
+<li><strong>Leaving:</strong> cancellation steps, notice period, and data export (format, any fee).</li>
+<li><strong>Price lock:</strong> will $99 and $199 hold for existing customers if prices change? Can "the same price every month" stay given phone overages?</li>
+<li><strong>Reminders and follow-up texts:</strong> "Follow-up texts" is in the facts file's allowed terms (2026-11-20 feature commit) but not in the confirmed-features note; please confirm it. Are automatic appointment reminders included (24-hour, 2-hour), or only follow-up texts? Are estimate follow-ups automatic?</li>
+<li><strong>AI receptionist:</strong> does it disclose it is AI, hand off to a human, run around the clock, or take payments?</li>
+<li><strong>HIPAA BAA:</strong> confirm or withdraw the medical/dental claim and the exact wording for Concept B.</li>
+<li><strong>Vertical features:</strong> which exist today versus custom builds: digital vehicle inspections, BHPH and lender links, deposits and no-show fees, recurring membership billing, PMS/PIMS sync, trust accounting, POS and loyalty, reservations.</li>
+<li><strong>Tracking:</strong> does the CRM have GPS or time clock? If so, what are the defaults?</li>
+<li><strong>Support:</strong> hours, channels, response time, and whether support is local to DFW.</li>
+<li><strong>Proof:</strong> any real customer reviews, testimonials or results Top Shelf may publish (none are in the facts file).</li>
+<li><strong>Integrations:</strong> QuickBooks or other accounting sync.</li>
+<li><strong>Security:</strong> what can be said about data security (32% of regretful buyers would do a security review next time, per Gartner 2025), and dealer Safeguards support.</li>
+<li><strong>Scale:</strong> pricing for 26+ users and for multiple locations.</li>
+<li><strong>The $4,520+ comparison:</strong> confirm the basis of its three components before it appears beside cited market data.</li>
+</ol>
+<h2 id="conclusion">Conclusion</h2>
+<p>The research changes what the website should argue. The instinct is to sell features, but the evidence says owners already assume every CRM has booking, texting and payments; what they cannot find is a vendor whose price, terms and setup they can trust, and whose app their staff will open. That makes the honest, specific answer the persuasive one: a published price per team-size band, the word "month to month" in plain sight, a dated comparison that shows the competitor's real 5-person total, and copy that tells a tech what the CRM takes off his plate. Top Shelf's confirmed terms already win that argument on paper. The constraint is that the strongest remaining buyer questions (what cards cost, who sets it up, can I leave with my data, can I try it) are exactly the ones the facts file cannot answer yet, and a site that dodges them will read like every competitor the buyer is trying to escape. Answering those open questions is the highest-value next step, ahead of any new page.</p></article>
+</div>
