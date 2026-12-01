@@ -296,27 +296,33 @@ Note that the facts file's legacy `stats` list includes figures such as 62%, 70%
 
 These are recommendations, not existing sections. **First, a "Switching from..." comparison page** (for example `compare.html` or `switching.html`) covering Jobber, Housecall Pro, ServiceTitan, Podium and GoHighLevel, built from the dated pricing table and the ranked triggers, with every competitor statement cited and labelled. The live site already has pages such as `jobber-alternative.html`, `servicetitan-alternative.html`, `podium-alternative.html` and `gohighlevel-alternative.html`; re-check their claims against this report before reusing them. **Second, an employee-focused section** on crm.html ("What your team gets out of it"), written to techs, front desk and stylists around the aligned features. **Third, a dated "What the same setup costs elsewhere" block** under pricing on crm.html. **Fourth, FAQ additions** to "Straight answers": "Will my price go up when I add people?", "What happens if I cancel?", "Who sets it up?", "What does it cost to take cards?", "Will my callers know it's an AI?" (the last four only once Taylor answers the open questions). **Fifth, edits to existing copy**: remove "The same price every month" from "The terms, plainly", and hold "the number you have now", the "How it works" call-and-demo steps, and "Done from a phone" until they are confirmed in the facts file.
 
-## Open questions for Taylor
+## Taylor's answers (2026-11-30)
 
-1. **Card processing:** rates for in-person, online, keyed and ACH; instant payout fee; payout timing; which processor; policy on fund holds. Needed for Q5 and any total-cost comparison.
-2. **Phone line:** what "normal use" covers (minutes, texts), overage rates; whether customers can keep or port their current number (Concept B says so); who handles 10DLC registration, its cost and timing.
-3. **Staff phones:** can employees call and text from the business line on their own phones with personal numbers hidden? Is there off-hours behavior?
-4. **Mobile and offline:** is there a mobile app (Concept B's "Done from a phone")? Can techs work offline?
-5. **Setup:** who does it, is customer data imported from Jobber or a spreadsheet, how long until live, is it free? Confirm the "We call you, then send you a demo" process.
-6. **Trial:** is there a free trial, or demo only? How long?
-7. **Leaving:** cancellation steps, notice period, and data export (format, any fee).
-8. **Price lock:** will $99 and $199 hold for existing customers if prices change? Can "the same price every month" stay given phone overages?
-9. **Reminders and follow-up texts:** "Follow-up texts" is in the facts file's allowed terms (2026-11-20 feature commit) but not in the confirmed-features note; please confirm it. Are automatic appointment reminders included (24-hour, 2-hour), or only follow-up texts? Are estimate follow-ups automatic?
-10. **AI receptionist:** does it disclose it is AI, hand off to a human, run around the clock, or take payments?
-11. **HIPAA BAA:** confirm or withdraw the medical/dental claim and the exact wording for Concept B.
-12. **Vertical features:** which exist today versus custom builds: digital vehicle inspections, BHPH and lender links, deposits and no-show fees, recurring membership billing, PMS/PIMS sync, trust accounting, POS and loyalty, reservations.
-13. **Tracking:** does the CRM have GPS or time clock? If so, what are the defaults?
-14. **Support:** hours, channels, response time, and whether support is local to DFW.
-15. **Proof:** any real customer reviews, testimonials or results Top Shelf may publish (none are in the facts file).
-16. **Integrations:** QuickBooks or other accounting sync.
-17. **Security:** what can be said about data security (32% of regretful buyers would do a security review next time, per Gartner 2025), and dealer Safeguards support.
-18. **Scale:** pricing for 26+ users and for multiple locations.
-19. **The $4,520+ comparison:** confirm the basis of its three components before it appears beside cited market data.
+Taylor answered the open questions on 2026-11-30, and the answers are now in the facts file. Where a "Top Shelf can say" line above says something is "not in the facts file", the answer below replaces it.
+
+| # | Question | Taylor's answer (now in the facts file) |
+|---|---|---|
+| 1 | Card processing | Card payments run through Helcim. Top Shelf can use the customer's own processor if it can be ported in. No rates published; rates on request. |
+| 2 | Phone line | Customers can port their existing number or get a new one. Top Shelf handles 10DLC text registration. Still open: whether registration fees are included, and what "normal use" covers. |
+| 3 | Staff phones | Employees with access call and text customers through the web app or the phone/tablet app. |
+| 4 | Mobile | Both: a web app and an App Store app. "Done from a phone" can stay. |
+| 5 | Setup | Top Shelf sets it up free and imports the customer's existing customer list. |
+| 6 | Trial | No free trial. "Try the CRM" is a demo request. |
+| 7 | Leaving | Month to month with 30 days notice. No fee to export data. |
+| 8 | Price wording | Drop "The same price every month". Say one flat plan price with no surprise add-ons, and keep the phone-overage note next to the phone price. |
+| 9 | Automations | Appointment reminders, estimate follow-ups, follow-up texts and unpaid-invoice reminders all go out automatically. Owners can customize them to send whenever, triggered by anything, to anyone. |
+| 10 | AI receptionist | Answers 24/7, says it is an AI, can hand off to a human. Owners who don't want AI can have calls go to voicemail for a specific person or a general mailbox. |
+| 11 | HIPAA | Keep "BAA on request" on the medical/dental page. |
+| 12 | Industry features | CRMs for every industry on the site exist or are being built now. Confirmed: dealer buy-here-pay-here loans with credit reporting, salon/gym deposits and memberships, auto repair digital inspections. Anything else is built per client at the same $99 a month. |
+| 13 | Tracking | Not asked. The CRM code shows no GPS or time clock, so the site should not mention tracking. |
+| 14 | Support | Do not detail support on the site. |
+| 15 | Proof | Three real reviews are on the live Top Shelf homepage. They need editing to remove the Signature plan mention before reuse (later task). |
+| 16 | Accounting | LedgerPro bookkeeping is an optional add-on at $50 a month. No QuickBooks sync. |
+| 17 | Security | Two-step login, role-based access (the owner chooses what each employee can see and do), and each business's data walled off from every other business. |
+| 18 | Scale | 26+ users and multi-location are call for pricing. |
+| 19 | $4,520+ comparison | Rebuild it from cited market research for Taylor's approval. Do not reuse the old figure until then. |
+
+**Still open:** whether 10DLC registration fees are included in the $50 line, what "normal use" covers, the rebuilt hire-it-out comparison, and the edited homepage reviews.
 
 ## Conclusion
 
