@@ -92,3 +92,21 @@ body { --chrome-em: var(--em); --chrome-band: var(--band); --chrome-bar: var(--b
 /* phone header chips and avatars that were white-on-band */
 .phone .m-bar .chip, .phone .chipbar .chip, .phone .tagbar .chip, .phone .chiprow .chip { background: var(--tint); color: var(--ink-2); }
 .phone .av.sm[style*="rgba(255,255,255"], .phone .m-bar .av[style*="rgba(255,255,255"] { background: rgb(var(--b-500) / .14) !important; color: rgb(var(--b-700)) !important; }
+/* Polish (2026-12-01): the vet surgery suite's in-progress block was a solid violet slab, louder than
+   anything in FieldPro. Tint it like the other doctor colors and keep the ink text. */
+.main .ev.inroom.mrs { background: color-mix(in srgb, var(--violet) 20%, var(--panel)); border-left-color: var(--violet); color: var(--ink); }
+.main .ev.inroom.mrs b, .main .ev.inroom.mrs span, .main .ev.inroom.mrs b svg { color: var(--ink); }
+.main .ev.inroom.mrs b i { color: var(--violet); }
+.main .ev.inroom.mrs .chip { background: var(--violet-soft); color: var(--violet); }
+.main .ev.inroom.mrs .ini { background: var(--violet-soft); color: var(--violet); }
+/* the phone rail added by render_fp.py: keep a page's own right panel, and float call toasts clear of it */
+.app.collapsed.has-dock:has(> .panel) { grid-template-columns: var(--rail) 1fr 400px var(--dock); }
+.app.has-dock .toast, .app.has-dock ~ .toast { right: calc(var(--dock) + 20px); }
+.app.has-dock .stick { right: var(--dock); }
+/* same for the solid violet surgery-suite bars on the vet Today timeline */
+.main .blk.surg { background: color-mix(in srgb, var(--violet) 22%, var(--panel)); color: var(--ink); box-shadow: inset 3px 0 0 var(--violet); }
+.main .blk.surg svg { color: var(--violet); }
+.main .blk.surg small { color: var(--muted); opacity: 1; }
+.main .blk.surg + .blk.surg { box-shadow: inset 1px 0 0 var(--line-strong); }
+/* the rail is the phone button now; drop the duplicate one in the page header */
+.app.has-dock .band .round-ph { display: none; }

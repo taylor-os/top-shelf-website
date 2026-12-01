@@ -7,6 +7,7 @@ _fp-<name>.html (so relative kit and photo paths still resolve), rendered with r
 renderer to ../screens-fp/<slug>/<name>.jpg, and copied as webp to
 assets/img/crm/industries/<slug>/fp-<name>.webp. Concept B's images are not touched.
 """
+
 import sys
 from pathlib import Path
 from PIL import Image
@@ -17,6 +18,18 @@ KIT = Path(__file__).resolve().parent
 IC = KIT.parent
 ROOT = IC.parents[1]
 LINK = '<link rel="stylesheet" href="../../kit/themes.css">'
+# FieldPro desktop pages carry the right phone rail; give it to kit screens drawn without one,
+# as the last column of .app (some pages have a side panel or a toast after <main>).
+DOCK = """<script>(function () {
+  var a = document.querySelector(".app");
+  if (!a || a.classList.contains("has-dock")) return;
+  a.classList.add("has-dock");
+  a.insertAdjacentHTML("beforeend", '<aside class="dock"><span class="ph"><svg class="i"><use href="#phone"/></svg></span></aside>');
+})();</script>
+"""
+
+def add_dock(html):
+    return html.replace("</body>", DOCK + "</body>", 1)
 
 def main(slugs):
     with sync_playwright() as p:
@@ -29,6 +42,8 @@ def main(slugs):
                 if page.stem[-2:] not in ("-d", "-m") or page.name.startswith("_fp-"):
                     continue
                 html = page.read_text(encoding="utf-8")
+                if page.stem.endswith("-d"):
+                    html = add_dock(html)
                 assert LINK in html, f"{page} has no themes.css link"
                 t = src / ("_fp-" + page.name)
                 t.write_text(html.replace(LINK, LINK + '\n<link rel="stylesheet" href="../../kit/fp.css">', 1), encoding="utf-8")

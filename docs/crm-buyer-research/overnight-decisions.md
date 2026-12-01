@@ -69,3 +69,11 @@ Taylor said: "go ahead and get as much done as you can, answer any smaller quest
 - A visual QA pass of all 66 found light-theme defects; all fixed: incoming-call strips, toggles, search boxes, header chips.
 - Fact gate 0 on all 29 pages. Judge: PASS (1st).
 - Optional polish the Judge noted: real-estate desktop has no right phone rail; the vet surgery blocks are loud; the restaurant floor plan has no page title.
+
+## 2026-12-01 follow-up 4: polish (Taylor: "Polish")
+
+- Phone rail: real-estate desktop screens now have the right phone rail. The same gap was on car lots, fitness, retail, salon and two restaurant screens, so they got it too. It is added at render time by `kit/render_fp.py` (last column of the app), so the source screens and Concept B are unchanged. The car-lot deal page's bottom bar, the salon checkout call toast and the salon visit panel were adjusted to sit clear of it. Retail Today's duplicate header phone button is hidden.
+- Vet: the solid violet surgery-suite blocks (Today timeline and Schedule) are now a soft violet tint with dark text.
+- Restaurant floor plan: has a "Floor plan" title, on the same row as the counts so the floor plan still fits.
+- Judge: REVISE (3 re-rendered screens had new overlap or clipping), then PASS. Fact gate 0 on all 29 pages. The retail duplicate-button fix went in after the PASS (checked by eye, not re-judged).
+- Judge's other notes, not changed: retail Today's last card runs slightly under the sample strip (already true before), and car-lot collections shows "Loans" twice (already true before).
