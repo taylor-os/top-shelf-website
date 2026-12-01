@@ -1,0 +1,94 @@
+/* fp.css: restyles kit screens to the current FieldPro look (2026-12-01).
+   Load AFTER kit.css and themes.css. Each industry keeps its own theme tokens; this file only
+   changes structure: no colored header band or card bars, headers on the canvas, glass cards,
+   pill buttons, uppercase section labels with count chips, accent-gradient outgoing texts.
+   Used by render_fp.py for the research edition; Concept B renders without it. */
+
+body { --r-card: 16px; }
+.app, .phone { background-color: var(--canvas);
+  background-image:
+    radial-gradient(60rem 36rem at 8% -12%, rgb(var(--glow) / .10), transparent 62%),
+    radial-gradient(46rem 34rem at 110% -6%, rgb(var(--b-500) / .07), transparent 58%); }
+
+/* header: on the canvas, not a colored band */
+.band { background: transparent; color: var(--ink); box-shadow: none; padding: 22px 32px 14px; }
+.band h1 { font-size: 28px; line-height: 36px; color: var(--ink); letter-spacing: -.02em; }
+.band .sub, .band .meta, .band .back { color: var(--muted); }
+.band .sub b { color: var(--ink); font-weight: 600; }
+.band .chip { background: var(--tint); color: var(--ink-2); }
+.band .btn { background: var(--panel-2); color: var(--ink-2); border: 1px solid var(--line); box-shadow: none; }
+.band .btn.primary { color: var(--on-accent); border-color: transparent;
+  background-image: linear-gradient(135deg, var(--grad-1) 0%, var(--grad-2) 55%, var(--grad-3) 100%); }
+.band .seg > div, .band [class*="toggle"] { background: var(--tint); border-color: var(--line); }
+.avatar-ring { background: rgb(var(--b-500) / .14); box-shadow: 0 0 0 1px var(--line); color: rgb(var(--b-700)); }
+.band-tabs a { border-radius: 999px; color: var(--muted); }
+.band-tabs a.on { background: rgb(var(--b-500) / .16); color: rgb(var(--b-700)); }
+.phone .band { padding: 14px 16px 10px; }
+.phone .band h1 { font-size: 26px; line-height: 32px; }
+
+/* glass surfaces */
+.card, .tile, .list-card, .lcard, .qa a, .cal, .floor {
+  border: 1px solid var(--line); border-radius: var(--r-card);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .035), transparent 42%);
+  box-shadow: 0 14px 34px rgb(0 0 0 / .10), inset 0 1px 0 rgb(255 255 255 / .05); }
+.tile { padding: 18px; }
+.tile .l { color: var(--muted); font-size: 13px; }
+.tile .v { font-size: 28px; line-height: 36px; letter-spacing: -.01em; }
+
+/* card headers: no colored bar */
+.card-h { background: transparent; color: var(--ink); border-bottom: 1px solid var(--line); font-size: 15px; }
+.card-h .r { color: rgb(var(--b-600)); }
+.card-h .count, .bar .count { background: var(--tint); color: var(--ink-2); }
+
+/* section bars become FieldPro-style labels on the canvas */
+.bar { background: transparent; color: var(--ink-2); padding: 0 2px; min-height: 32px; border-radius: 0; }
+.bar h2 { font-size: 12.5px; letter-spacing: .14em; color: var(--ink-2); }
+.bar .r, .bar .note { color: rgb(var(--b-600)); }
+
+/* pill buttons */
+.btn { border-radius: 999px; }
+.btn.outline { background: var(--panel-2); border-color: var(--line); }
+.btn.big { border-radius: 999px; }
+.icon-btn { border-radius: 12px; border-color: var(--line); }
+.fab { border-radius: 999px; }
+
+/* phone chrome: status bar and title bar sit on the canvas */
+.statusbar, .statusbar.light { background: transparent; color: var(--ink); }
+.m-bar { background: transparent; color: var(--ink); min-height: 60px; }
+.m-bar .t { font-size: 22px; letter-spacing: -.01em; }
+.m-bar .t small { color: var(--muted); font-size: 13px; }
+.m-bar .av { background: rgb(var(--b-500) / .14); color: rgb(var(--b-700)); }
+.m-bar a { color: var(--ink-2); }
+.seg { background: transparent; }
+.seg > div { background: var(--tint); border-color: var(--line); }
+.seg a { color: var(--ink-2); }
+.seg a.on { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+
+/* texts: outgoing bubbles in the accent gradient, like FieldPro */
+.msg.out, .composer .send { color: var(--on-accent);
+  background-image: linear-gradient(135deg, var(--grad-1) 0%, var(--grad-2) 60%, var(--grad-3) 100%); }
+.msg.in { border-color: var(--line); }
+
+/* Page-specific blocks that painted themselves with the band color (job heads, sheet tops)
+   follow the canvas too. The chrome (sidebar, tab bar, dock) keeps its theme colors. */
+body { --chrome-em: var(--em); --chrome-band: var(--band); --chrome-bar: var(--bar); --chrome-line: var(--em-line); --chrome-on: var(--on-em); --chrome-on-dim: var(--on-em-dim); --chrome-on-faint: var(--on-em-faint); --chrome-nav-on: var(--nav-on-ink); }
+.main, .phone { --band: transparent; --bar: transparent; --em: transparent; --side: transparent;
+  --on-em: var(--ink); --on-em-dim: var(--muted); --on-em-faint: var(--muted-2);
+  --band-btn-bg: var(--panel); --band-btn-ink: var(--ink); }
+.phone .tabs, .phone .side, .phone .dock { --on-em: var(--chrome-on); --on-em-dim: var(--chrome-on-dim); --on-em-faint: var(--chrome-on-faint); --nav-on-ink: var(--chrome-nav-on); }
+
+/* QA fixes (2026-12-01): blocks that draw their own chrome strip keep chrome colors */
+.main .call, .main .totals { --band: var(--chrome-band); --bar: var(--chrome-bar); --em: var(--chrome-em); --em-line: var(--chrome-line);
+  --on-em: var(--chrome-on); --on-em-dim: var(--chrome-on-dim); --on-em-faint: var(--chrome-on-faint); --nav-on-ink: var(--chrome-nav-on); }
+.strip .chip.lg.on { background: var(--chrome-bar); border-color: var(--chrome-bar); color: var(--chrome-on); }
+/* segmented toggles and search in the header */
+.band .pill-tog, .band .seg-d, .band .seg-t { background: var(--tint); border-color: var(--line); }
+.band .pill-tog a, .band .seg-d a, .band .seg-t a { color: var(--ink-2); }
+.band .pill-tog a.on, .band .seg-d a.on, .band .seg-t a.on { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
+.band .search { background: var(--panel); border-color: var(--line); color: var(--muted); }
+.band .round-ph { background: var(--panel); border: 1px solid var(--line); color: var(--ink-2); }
+.band .sublinks a { text-decoration-color: var(--line-strong); }
+.band-tabs .count-pill { background: var(--tint); color: var(--ink-2); }
+/* phone header chips and avatars that were white-on-band */
+.phone .m-bar .chip, .phone .chipbar .chip, .phone .tagbar .chip, .phone .chiprow .chip { background: var(--tint); color: var(--ink-2); }
+.phone .av.sm[style*="rgba(255,255,255"], .phone .m-bar .av[style*="rgba(255,255,255"] { background: rgb(var(--b-500) / .14) !important; color: rgb(var(--b-700)) !important; }

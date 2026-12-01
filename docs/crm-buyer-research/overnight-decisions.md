@@ -55,3 +55,17 @@ Taylor said: "go ahead and get as much done as you can, answer any smaller quest
 - Judge: REVISE x3 (crm.html screen lookup broke; then captions that claimed more than the screens show). The last fix, the inbox caption no longer saying the AI answered because the screen doesn't mark it, went in after the third round and was not re-judged. Fact gate 0 on every page.
 - FieldPro bugs found along the way (not fixed): (1) a tech opening "Send invoice" sees "403 No access" in the invoice preview; (2) the customer page Comms tab throws a lazy-loading error in local dev (comms/row.blade.php:90).
 - Next: other industries, based on these screens and FieldPro's 16 themes.
+
+## 2026-12-01 follow-up 3: other industries restyled to the FieldPro look (Taylor: "Restyle kit to match that industry theme")
+
+- New `renders-src/industry-crm/kit/fp.css` (loaded after kit.css and themes.css) and `kit/render_fp.py`. Same screens and copy, restyled the way FieldPro looks today:
+  - headers sit on the page instead of a colored band
+  - glass cards, pill buttons
+  - uppercase section labels with count chips
+  - outgoing texts in the accent gradient
+  - each industry keeps its own theme colors
+- Output: `screens-fp/<industry>/*.jpg` and `assets/img/crm/industries/<industry>/fp-*.webp`, 66 screens across 11 industries. The research edition uses them; Concept B and the original renders are unchanged.
+- Customer-facing pages (booking, pay page, estimate, client page) were left in each business's own brand, as FieldPro does, so they look the same as before.
+- A visual QA pass of all 66 found light-theme defects; all fixed: incoming-call strips, toggles, search boxes, header chips.
+- Fact gate 0 on all 29 pages. Judge: PASS (1st).
+- Optional polish the Judge noted: real-estate desktop has no right phone rail; the vet surgery blocks are loud; the restaurant floor plan has no page title.

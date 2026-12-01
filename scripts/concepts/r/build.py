@@ -53,6 +53,14 @@ CAPS["home-services"]["screens"] = [
     {"file": "fp-receipt-m.webp", "device": "phone", "role": "Homeowner · Receipt",
      "caption": "The receipt the customer sees, with the company's name and number on it."},
 ]
+# Every other industry uses its kit screens restyled to the FieldPro look (kit/fp.css, rendered by
+# kit/render_fp.py as fp-<name>.webp). Concept B keeps the original kit renders.
+for _slug, _v in CAPS.items():
+    if _slug == "home-services":
+        continue
+    for _s in _v.get("screens", []):
+        if (ROOT / "assets/img/crm/industries" / _slug / ("fp-" + _s["file"])).exists():
+            _s["file"] = "fp-" + _s["file"]
 CAPS["home-services"]["built_around"] = "Built around the day schedule, getting paid at the door, and estimates the homeowner picks from."
 CAPS["salon-spa"]["built_around"] = "Built around each person's chair, color processing time, the ticket and rebooking."
 
