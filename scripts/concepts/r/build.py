@@ -355,6 +355,7 @@ def home():
   <div class="wrap split-in">
     <div>{eyebrow(s["websites"]["eyebrow"])}<h2 class="h2 reveal">{e(s["websites"]["h"])}</h2>
       <p class="lede reveal">{e(s["websites"]["body"])}</p>
+      <div class="ctas"><a class="btn btn-main" href="{cx.repo}{B["cta_primary_href"]}">{e(B["cta_website"])}</a></div>
       <a class="more" href="websites.html">{e(s["websites"]["link_label"])} →</a></div>
     <div class="fan" aria-label="Sample websites">{fan}</div>
   </div>

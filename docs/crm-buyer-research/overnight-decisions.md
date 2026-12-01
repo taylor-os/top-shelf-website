@@ -20,4 +20,20 @@ Taylor said: "go ahead and get as much done as you can, answer any smaller quest
 
 ## Build notes
 
-(Filled in after the build, fact gate and Judge run.)
+**Where to look:** preview with renders and clickable pages: https://claude.ai/artifact/9zfhVtrXQpnxKAJEckNqCd (private). Pages: `preview/concepts-2026-11/r/` (29 pages). Renders: `G:\My Drive\Taylor OS\Projects\Top Shelf\renders\2026-12-01-research-edition\` (desktop 1440 + phone 390, dark, 7 pages). Commits on `feat/crm-website-focus` only.
+
+**What's new versus Concept B:** hero speaks to the three fears ("One flat plan price. No contract. An app your whole team can use.") with a $499 website chip; Why owners switch (price creep, contracts, add-ons); What it costs to do this another way (summary + new Compare page); rewritten One number for every call (CallRail 78%, AI receptionist details, voicemail option, keep your number, we handle 10DLC); Built for the people who use it (employee view); CRM page: For your team, rewritten terms, Your data and security; "Get a website, $499" as the main button on the websites pages and in the home Websites section; "What owners in this business ask" on each industry CRM page; buyer-question FAQ.
+
+**Fact gate:** 0 violations on 26 of 29 pages. The flagged items, all cited market figures waiting for your OK to add to the facts file:
+- index.html (5): $274, $764, $395, $1,635, "150" (calls in the example)
+- crm.html (1): 74% (BrightLocal 2026)
+- compare.html (39): every vendor price and total in the tables ($299, $99 Jobber add-on, $165, $3, $19.50, $135, $63, $95, $25, $0, $19, $33, $274, $764, $395, $1,635, $1,931, $17.82, $149), "150", and the source sites (getjobber.com, quo.com, nicejob.com, tidio.com, gatherup.com, squareup.com, waveapps.com, answerconnect.com, ruby.com)
+
+**Judge:** REVISE, then UNVERIFIABLE (no blocking problems). Round 1 caught: the $499 website offer was weaker than in Concept B, two story beats didn't render, and a few lines went past your answers (all fixed). Round 2 couldn't verify the humanizer pass (both builders report running it, no log) or the facts approval above.
+
+**Please check (Judge's notes):**
+1. Two existing sample screens (shared with Concept B) show tips inside the image ("Add a tip · 100% to the tech", "+ $15.00 tips"), and the beat 04 screen shows a tech taking payment in person (Cash App, Zelle, Venmo buttons) while the copy says the customer pays from a texted link. Swap those screens before anything goes live.
+2. Beat 05 ("The job closes out", review request) reuses the Owner Today screen, so no review screen is shown.
+3. Website FAQ lines carried over from Concept B that aren't in the facts file: "you don't need the plan to buy it", "Do you do ongoing SEO? No.", "Is there a monthly fee for the website? No." Please confirm, especially the SEO answer.
+4. "Owners who drop their CRM usually name the bill, the contract or the add-ons" is a summary of the research ranking, not a survey number. Keep or soften.
+5. "Nobody has to hand out a personal cell" was removed because the facts file doesn't say it outright. If calls from the app always show the business number, tell me and it can come back (it's a strong line for employees).
