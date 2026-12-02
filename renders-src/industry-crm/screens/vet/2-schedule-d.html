@@ -98,7 +98,7 @@
   .sr.left { background: color-mix(in srgb, var(--amber) 7%, var(--panel)); box-shadow: inset 3px 0 0 var(--amber); }
   .lnk { display: flex; justify-content: flex-end; align-items: center; gap: 4px; padding: 6px 12px 8px; font-size: 12px; font-weight: 600; color: rgb(var(--b-700)); border-top: 1px solid var(--line); }
   .tm-prog { height: 6px; border-radius: 999px; background: var(--amber-soft); margin: 7px 0 10px; overflow: hidden; }
-  .tm-prog i { display: block; height: 100%; width: 81%; background: rgb(var(--b-500)); }
+  .tm-prog i { display: block; height: 100%; width: 85%; background: rgb(var(--b-500)); }
   body.t-vet { --teal: color-mix(in srgb, var(--blue) 45%, var(--green)); }
 </style>
 </head>
@@ -146,7 +146,7 @@
 
     <div class="page">
       <div class="strip">
-        <span><b>27 appointments</b> · 25 confirmed · <b class="t-amber">2 unconfirmed</b> · 3 drop-offs · Same-day sick: 3 held, 2 filled, <b class="t-amber">1 left (3:00 Dr. Reed)</b></span>
+        <span><b>33 appointments</b> · 31 confirmed · <b class="t-amber">2 unconfirmed</b> · 3 drop-offs · Same-day sick: 3 held, 2 filled, <b class="t-amber">1 left (3:00 Dr. Reed)</b></span>
         <span class="leg"><span class="chip"><span class="dot" style="background:rgb(var(--b-500))"></span>Dr. Cho</span><span class="chip"><span class="dot" style="background:var(--violet)"></span>Dr. Reed</span><span class="chip"><span class="dot" style="background:var(--amber)"></span>Jesse (tech)</span></span>
       </div>
 
@@ -155,7 +155,7 @@
           <div class="corner"></div>
           <div class="ch" style="grid-column:2"><span class="ic-box sm brand"><svg class="i s4"><use href="#dog"/></svg></span><div><b>Exam 1</b><small>Dr. Cho · 10 today</small></div></div>
           <div class="ch" style="grid-column:3"><span class="ic-box sm brand"><svg class="i s4"><use href="#dog"/></svg></span><div><b>Exam 2</b><small>Jesse AM · Dr. Reed PM · 10</small></div></div>
-          <div class="ch cat" style="grid-column:4"><span class="ic-box sm brand"><svg class="i s4"><use href="#cat"/></svg></span><div><b>Exam 3 · Cat room</b><small>Dr. Cho · 4 today</small></div></div>
+          <div class="ch cat" style="grid-column:4"><span class="ic-box sm brand"><svg class="i s4"><use href="#cat"/></svg></span><div><b>Exam 3 · Cat room</b><small>Dr. Cho · Jesse PM · 10</small></div></div>
           <div class="ch" style="grid-column:5"><span class="ic-box sm" style="color:var(--violet)"><svg class="i s4"><use href="#heart"/></svg></span><div><b>Surgery suite</b><small>Dr. Reed · 3</small></div></div>
 
           <div class="catcol"></div>
@@ -206,6 +206,12 @@
           <div class="ev" style="grid-column:4;grid-row:15 / span 3"><b><i>11:15</i>Ziggy + Lulu <svg class="i s3"><use href="#cat"/></svg><span class="ini">EC</span></b><span>Tibbetts · Wellness exam ×2</span><div class="cl"><span class="chip green">✓ Confirmed</span><span class="chip"><svg class="i"><use href="#users"/></svg>Family</span></div></div>
           <div class="ev" style="grid-column:4;grid-row:24 / span 3"><b><i>1:30</i>Sir Pounce <svg class="i s3"><use href="#cat"/></svg><span class="ini">EC</span></b><span>Belhadj · New-client exam</span><div class="cl"><span class="chip green">✓ Confirmed</span><span class="chip brand">NEW</span></div></div>
           <div class="ev" style="grid-column:4;grid-row:35 / span 2"><b><i>4:15</i>Pixel <svg class="i s3"><use href="#cat"/></svg><em>Escobedo</em><span class="ini">EC</span></b><div class="cl"><span>Kitten visit</span><span class="chip green">✓ Confirmed</span></div></div>
+          <div class="ev jk one" style="grid-column:4;grid-row:27"><b><i>2:15</i>Luna <svg class="i s3"><use href="#cat"/></svg><em>Wolfe · Nail trim</em></b><span class="ini">JK</span></div>
+          <div class="ev jk one" style="grid-column:4;grid-row:29"><b><i>2:45</i>Oreo <svg class="i s3"><use href="#cat"/></svg><em>Ruiz · Vaccines</em></b><span class="ini">JK</span></div>
+          <div class="ev jk one" style="grid-column:4;grid-row:31"><b><i>3:15</i>Mochi <svg class="i s3"><use href="#cat"/></svg><em>Okoro · Nail trim</em></b><span class="ini">JK</span></div>
+          <div class="ev jk one" style="grid-column:4;grid-row:33"><b><i>3:45</i>Smokey <svg class="i s3"><use href="#cat"/></svg><em>Lind · Vaccines</em></b><span class="ini">JK</span></div>
+          <div class="ev jk one" style="grid-column:4;grid-row:37"><b><i>4:45</i>Olive <svg class="i s3"><use href="#cat"/></svg><em>Moss · Nail trim</em></b><span class="ini">JK</span></div>
+          <div class="ev jk one" style="grid-column:4;grid-row:39"><b><i>5:15</i>Jasper <svg class="i s3"><use href="#cat"/></svg><em>Diaz · Vaccines</em></b><span class="ini">JK</span></div>
 
           <!-- Surgery suite · Dr. Reed -->
           <div class="ev out mr" style="grid-column:5;grid-row:4 / span 6"><b><i>8:30</i>Bandit <svg class="i s3"><use href="#dog"/></svg><span class="ini">MR</span></b><span>Villarreal</span><span>Neuter</span><div class="cl"><span class="chip">Done</span></div></div>
@@ -236,7 +242,7 @@
           <div class="card clip">
             <div class="card-h"><svg class="i s4"><use href="#calendar"/></svg>Tomorrow · Thu, Dec 3</div>
             <div class="card-b" style="padding:10px 12px 12px">
-              <p class="sm"><b class="fw6">27 booked</b> · 22 confirmed</p><p class="sm"><b class="fw6 t-amber">5 waiting</b> · 2 drop-offs</p>
+              <p class="sm"><b class="fw6">34 booked</b> · 29 confirmed</p><p class="sm"><b class="fw6 t-amber">5 waiting</b> · 2 drop-offs</p>
               <div class="tm-prog"><i></i></div>
               <span class="btn outline sm block"><svg class="i s4"><use href="#paper-airplane"/></svg>Text the 5 again</span>
             </div>

@@ -31,13 +31,13 @@ CAP_FIX = {
 for (_slug, _file), _cap in CAP_FIX.items():
     next(s for s in CAPS[_slug]["screens"] if s["file"] == _file)["caption"] = _cap
 
-# Home services uses real Top Shelf CRM (FieldPro) captures from a local sandbox with one sample
-# customer (2026-12-01, Taylor: "use field pro for a lot of these renders"). Concept B keeps the kit screens.
+# Home services uses real Top Shelf CRM (FieldPro) captures from a local sandbox with sample
+# customers (2026-12-01, Taylor: "use field pro for a lot of these renders"; later "make the business look busy"). Concept B keeps the kit screens.
 CAPS["home-services"]["screens"] = [
     {"file": "fp-today-d.webp", "device": "desktop", "role": "Owner · Today",
-     "caption": "The owner's day at a glance: the job done, what came in, the tips, and who still needs a reply."},
+     "caption": "The owner's day at a glance: every job on the board, what's been collected, and who still needs a reply."},
     {"file": "fp-inbox-open-d.webp", "device": "desktop", "role": "Owner · Inbox",
-     "caption": "The 2:14 AM call, then the confirmation text and the customer's reply, all in one thread."},
+     "caption": "The whole day's calls and texts in one list, with one customer's thread open: the 2:14 AM call, the confirmation text and her reply."},
     {"file": "fp-schedule-d.webp", "device": "desktop", "role": "Office · Day schedule",
      "caption": "One row per tech. Drag a visit to change the time or hand it to someone else."},
     {"file": "fp-get-paid-m.webp", "device": "phone", "role": "Technician · Record payment",
@@ -239,8 +239,8 @@ def table(t, head):
         tds = "".join(f'<td data-l="{e(head[i])}">{e(c)}</td>' for i, c in enumerate(cells))
         rows.append(f'<tr>{tds}<td data-l="{e(head[-1])}"><a href="{e(href)}" rel="noopener">{e(src)}</a></td></tr>')
     foot = (f'<tfoot><tr><th scope="row">Total, estimate</th><td data-l="Math">{e(t["math"])}</td>'
-            f'<td data-l="Monthly"><b>{e(t["total"])}</b></td><td class="empty"></td></tr></tfoot>')
-    return (f'<div class="tbl reveal"><table class="cmp"><caption>{e(t["h"])}. Prices read November 30, 2026.</caption>'
+            f'<td data-l="Monthly"><b>{e(t["total"])}</b></td><td class="empty"></td></tr></tfoot>') if "total" in t else ""
+    return (f'<div class="tbl reveal"><table class="cmp"><caption>{e(t["h"])}. Prices read {e(t.get("read", "November 30, 2026"))}.</caption>'
             f'<thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody>{foot}</table></div>')
 
 
@@ -499,7 +499,7 @@ def crm():
 def compare():
     cx = Ctx(0)
     c = C["compare"]
-    o1, o2, ours = c["option1"], c["option2"], c["ours"]
+    o1, o2, ours, pl = c["option1"], c["option2"], c["ours"], c["phone_line"]
     head = ["Piece", "Tool and plan", "Monthly", "Source"]
     people = []
     for opt, monthly, covers, srcs in o2["rows"]:
@@ -518,6 +518,12 @@ def compare():
   <div><h2 class="h2 reveal">{e(c["business"]["h"])}</h2><p class="lede reveal">{e(c["business"]["body"])}</p></div>
   <div class="pcard pcard-plan cmp-ours reveal"><h3>{e(ours["name"])}</h3><p class="pcard-p"><b>{e(ours["price"])}</b></p>
     <p>{e(ours["math"])}</p><ul class="ticks">{ticks(ours["items"])}</ul></div>
+</div></section>
+<section class="sec cmp-sec" id="phone-line"><div class="wrap">
+  <h2 class="h2 reveal">{e(pl["h"])}</h2><p class="lede reveal">{e(pl["body"])}</p>
+  {table(pl, ["What", "Telnyx rate", "Source"])}
+  <ul class="ticks">{ticks(pl["examples"])}</ul>
+  <p class="cmp-note reveal">{e(pl["note"])}</p>
 </div></section>
 <section class="sec cmp-sec" id="pieces"><div class="wrap">
   <h2 class="h2 reveal">{e(o1["h"])}</h2><p class="lede reveal">{e(o1["body"])}</p>
@@ -630,6 +636,7 @@ def ind_crm(p):
 <section class="sec"><div class="wrap two">
   <div><h2 class="h2 reveal">What {e(p["business"])} gets</h2><ul class="ticks">{gets}</ul></div>
   <div class="pcard reveal"><h3>{e(C["pricing"]["plan"]["name"])}</h3><p class="pcard-p"><b>{e(C["pricing"]["plan"]["tiers"][0]["price"])}</b> {e(C["pricing"]["plan"]["tiers"][0]["period"])}, {e(C["pricing"]["plan"]["tiers"][0]["users"])}</p>
+  <p class="pcard-line">Plus $50 a month per phone line. <a href="../compare.html#phone-line">How the phone line is billed</a></p>
   <p>{e(C["custom"]["body"])}</p><p class="ind-links"><a class="btn btn-ghost btn-sm" href="{p["slug"]}-website.html">See its website</a><a class="btn btn-ghost btn-sm" href="../crm.html">Everything the CRM does</a></p></div>
 </div></section>
 {faq(pi["owners_ask"], C["industries"]["owners_ask_h"])}

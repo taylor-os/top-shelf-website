@@ -20,21 +20,21 @@
   .ticks, .lane { display: grid; grid-template-columns: 76px 1fr; align-items: center; }
   .ticks .trk { position: relative; height: 16px; }
   .ticks .trk span { position: absolute; transform: translateX(-50%); font-size: 10.5px; color: var(--muted-2); }
-  .lane { margin-top: 8px; }
+  .lane { margin-top: 6px; }
   .lane .who b { display: block; font-size: 13px; line-height: 16px; }
   .lane .who small { display: block; font-size: 11px; color: var(--muted-2); line-height: 14px; }
-  .lane .trk { position: relative; height: 44px; background: var(--well); border-radius: 8px; }
-  .blk { position: absolute; top: 3px; bottom: 3px; border-radius: 6px; padding: 4px 5px; font-size: 11px; line-height: 13px; font-weight: 600;
+  .lane .trk { position: relative; height: 36px; background: var(--well); border-radius: 8px; }
+  .blk { position: absolute; top: 3px; bottom: 3px; border-radius: 6px; padding: 3px 5px; font-size: 11px; line-height: 13px; font-weight: 600;
     background: color-mix(in srgb, rgb(var(--b-500)) 16%, var(--panel)); border-left: 3px solid rgb(var(--b-500)); color: var(--ink); overflow: hidden; white-space: nowrap; }
   .blk small { display: block; font-size: 9.5px; font-weight: 500; color: var(--muted-2); }
-  .blk.sm { padding: 4px 2px 4px 3px; font-size: 9.5px; letter-spacing: -.01em; text-overflow: clip; }
+  .blk.sm { padding: 3px 2px 3px 3px; font-size: 9.5px; letter-spacing: -.01em; text-overflow: clip; }
   .blk.sm small { font-size: 9px; }
   .blk.un { background: color-mix(in srgb, var(--amber) 16%, var(--panel)); border-color: var(--amber); }
   .blk.un small { color: var(--amber-ink); }
   .blk.lunch { background: repeating-linear-gradient(135deg, var(--panel) 0 5px, var(--hatch) 5px 10px); border-color: var(--line-strong); color: var(--muted-2); font-weight: 500; text-align: center; }
   .blk.open { background: var(--panel); border: 1.5px dashed rgb(var(--b-500)); color: rgb(var(--b-700)); text-align: center; }
   .blk.open small { color: rgb(var(--b-600)); }
-  .lane-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .lane-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .ln { display: flex; gap: 8px; align-items: flex-start; padding: 9px 10px; border-radius: 10px; font-size: 12.5px; line-height: 17px; color: var(--ink-2); }
   .ln.g { background: rgb(var(--b-500) / .08); } .ln.a { background: var(--amber-soft); }
   .ln b { font-weight: 600; color: var(--ink); }
@@ -92,7 +92,7 @@
     <header class="band">
       <div>
         <h1>Good morning, Maya</h1>
-        <p class="sub">Tue, Dec 1 · <b>25 patients across 3 chairs</b> · first at 8:00 AM</p>
+        <p class="sub">Tue, Dec 1 · <b>44 patients across 5 chairs</b> · first at 8:00 AM</p>
       </div>
       <div class="right">
         <span class="chip lg"><svg class="i s35"><use href="#lock-closed"/></svg>Patient texting: HIPAA setup · BAA on file</span>
@@ -102,11 +102,11 @@
 
     <div class="page">
       <section class="tiles" style="--n:5">
-        <div class="tile"><p class="l">Chairs today</p><p class="v">25 <small>patients</small></p><p class="s">1 open hour · Op 2 at 1:00</p></div>
-        <div class="tile"><p class="l">Confirmed</p><p class="v green">22 <small>of 25</small></p><p class="s">3 waiting: Helen Cruz, Gwen Ivey, Dean Holt</p></div>
-        <div class="tile"><p class="l">Scheduled today</p><p class="v">$7,290</p><p class="s">across all 3 chairs</p></div>
-        <div class="tile"><p class="l">New patients this week</p><p class="v">7</p><p class="s">5 booked by AI, website chat or text-back</p></div>
-        <div class="tile"><p class="l">Recall, December</p><p class="v">31 <small>of 52 booked</small></p><div class="prog"><i style="width:60%"></i></div></div>
+        <div class="tile"><p class="l">Chairs today</p><p class="v">44 <small>patients</small></p><p class="s">1 open hour · Op 2 at 1:00</p></div>
+        <div class="tile"><p class="l">Confirmed</p><p class="v green">41 <small>of 44</small></p><p class="s">3 waiting: Helen Cruz, Gwen Ivey, Dean Holt</p></div>
+        <div class="tile"><p class="l">Scheduled today</p><p class="v">$21,480</p><p class="s">across all 5 chairs</p></div>
+        <div class="tile"><p class="l">New patients this week</p><p class="v">16</p><p class="s">12 booked by AI, website chat or text-back</p></div>
+        <div class="tile"><p class="l">Recall, December</p><p class="v">118 <small>of 164 booked</small></p><div class="prog"><i style="width:72%"></i></div></div>
       </section>
 
       <div class="dash">
@@ -156,6 +156,33 @@
                 <div class="blk" style="left:88.88%;width:11.11%">Erica<small>4:00</small></div>
               </div></div>
 
+              <div class="lane"><div class="who"><b>Op 4</b><small>Dr. Okafor</small></div><div class="trk">
+                <div class="blk" style="left:0%;width:11.11%">Ruth<small>8:00</small></div>
+                <div class="blk sm" style="left:11.11%;width:5.55%">Joel<small>9:00</small></div>
+                <div class="blk" style="left:16.66%;width:11.11%">Anita<small>9:30</small></div>
+                <div class="blk" style="left:27.77%;width:11.11%">Victor<small>10:30</small></div>
+                <div class="blk sm" style="left:38.88%;width:5.55%">Kim<small>11:30</small></div>
+                <div class="blk lunch" style="left:44.44%;width:11.11%">Lunch</div>
+                <div class="blk" style="left:55.55%;width:11.11%">Hugo<small>1:00</small></div>
+                <div class="blk sm" style="left:66.66%;width:5.55%">Bea<small>2:00</small></div>
+                <div class="blk" style="left:72.22%;width:11.11%">Leon<small>2:30</small></div>
+                <div class="blk sm" style="left:83.33%;width:5.55%">Iris<small>3:30</small></div>
+                <div class="blk" style="left:88.88%;width:11.11%">Omar<small>4:00</small></div>
+              </div></div>
+
+              <div class="lane"><div class="who"><b>Op 5</b><small>Jada</small></div><div class="trk">
+                <div class="blk" style="left:0%;width:11.11%">Clara<small>8:00</small></div>
+                <div class="blk" style="left:11.11%;width:11.11%">Rex<small>9:00</small></div>
+                <div class="blk sm" style="left:22.22%;width:5.55%">Mia<small>10:00</small></div>
+                <div class="blk sm" style="left:27.77%;width:5.55%">Jon<small>10:30</small></div>
+                <div class="blk" style="left:33.33%;width:11.11%">Hana<small>11:00</small></div>
+                <div class="blk lunch" style="left:44.44%;width:11.11%">Lunch</div>
+                <div class="blk" style="left:55.55%;width:11.11%">Felix<small>1:00</small></div>
+                <div class="blk" style="left:66.66%;width:11.11%">Sara<small>2:00</small></div>
+                <div class="blk" style="left:77.77%;width:11.11%">Abe<small>3:00</small></div>
+                <div class="blk" style="left:88.88%;width:11.11%">Tess<small>4:00</small></div>
+              </div></div>
+
               <div class="lane-notes">
                 <div class="ln g"><svg class="i s4 t-brand"><use href="#clock"/></svg><div><b>Open hour: Op 2, 1:00 to 2:00</b><br>2 on the ASAP list fit this time</div><span class="btn primary sm">Text them</span></div>
                 <div class="ln a"><svg class="i s4 t-amber"><use href="#chat-bubble-left-ellipsis"/></svg><div><b>3 unconfirmed</b> · front desk is texting<br>Dean 2:00 · Helen 2:30 · Gwen 3:00</div></div>
@@ -164,24 +191,23 @@
           </div>
 
           <div class="card clip">
-            <div class="card-h"><svg class="i s4"><use href="#sparkles"/></svg>Booked for you while you were busy<span class="count">5 new patients</span><span class="r">AI receptionist · website chat · text-back</span></div>
+            <div class="card-h"><svg class="i s4"><use href="#sparkles"/></svg>Booked for you while you were busy<span class="count">12 new patients</span><span class="r">AI receptionist · website chat · text-back</span></div>
             <table class="bt">
               <tr><th>Patient</th><th>Booked for</th><th>How it came in</th></tr>
               <tr><td><b>Grace &amp; Zoe Oyelaran</b> <span class="chip brand">NEW</span><span class="sub">New-patient exam ×2</span></td><td>Mon Dec 7, 8:00 AM</td><td><span class="via"><svg class="i s4 t-brand"><use href="#sparkles"/></svg><span>AI receptionist<small>Mon 12:41 PM · during lunch</small></span></span></td></tr>
               <tr><td><b>Sofia Rutledge</b> <span class="chip brand">NEW</span><span class="sub">New-patient exam</span></td><td><b>Today 2:00 PM</b></td><td><span class="via"><svg class="i s4 t-brand"><use href="#sparkles"/></svg><span>AI receptionist<small>Sun 9:12 AM · office closed</small></span></span></td></tr>
               <tr><td><b>Tara Nesbitt</b> <span class="chip brand">NEW</span><span class="sub">New-patient exam</span></td><td>Fri Dec 4, 9:00 AM</td><td><span class="via"><svg class="i s4 t-brand"><use href="#globe-alt"/></svg><span>Website chat<small>Mon 9:48 PM</small></span></span></td></tr>
-              <tr><td><b>Andre Coleman</b> <span class="chip brand">NEW</span><span class="sub">New-patient exam</span></td><td>Thu Dec 3, 4:00 PM</td><td><span class="via"><svg class="i s4 t-brand"><use href="#phone-arrow-down-left"/></svg><span>Missed call, texted back<small>Sun 7:30 PM</small></span></span></td></tr>
             </table>
-            <div class="foot-line"><svg class="i s4 t-brand"><use href="#phone"/></svg>AI receptionist answered <b class="fw6" style="color:var(--ink)">38 calls</b> this week · 11 at lunch or after hours</div>
+            <div class="foot-line"><svg class="i s4 t-brand"><use href="#phone"/></svg><b class="fw6" style="color:var(--ink)">+ 8 more</b> · AI receptionist answered <b class="fw6" style="color:var(--ink)">64 calls</b> this week · 21 at lunch or after hours</div>
           </div>
         </div>
 
         <div class="stack" style="gap:12px">
           <div class="card clip">
-            <div class="card-h"><svg class="i s4"><use href="#banknotes"/></svg>Balances<span class="r">14 patients</span></div>
+            <div class="card-h"><svg class="i s4"><use href="#banknotes"/></svg>Balances<span class="r">37 patients</span></div>
             <div class="card-b" style="padding:12px 16px 14px">
-              <div class="flex" style="align-items:baseline"><span class="big">$3,140</span><span class="xs muted">across 14 patients</span></div>
-              <p class="xs t-green fw5" style="margin-top:2px">$1,265 paid by text link in the last 7 days</p>
+              <div class="flex" style="align-items:baseline"><span class="big">$8,920</span><span class="xs muted">across 37 patients</span></div>
+              <p class="xs t-green fw5" style="margin-top:2px">$4,310 paid by text link in the last 7 days</p>
               <div class="flex" style="margin-top:8px"><p class="mini-h" style="margin:0">Collect at checkout</p><span class="btn outline sm sp tight"><svg class="i s35"><use href="#paper-airplane"/></svg>Send pay links</span></div>
               <div class="mrow"><span class="n">Nora Quinn</span><span class="s">11:00 AM · Op 2</span><span class="amt">$185.00</span></div>
               <div class="mrow"><span class="n">Carl Fox</span><span class="s">2:00 PM · Op 2</span><span class="amt">$210.00</span></div>
@@ -198,11 +224,11 @@
           </div>
 
           <div class="card clip">
-            <div class="card-h"><svg class="i s4"><use href="#star"/></svg>Reviews<span class="r">4.9 ★ · 312 on Google</span></div>
+            <div class="card-h"><svg class="i s4"><use href="#star"/></svg>Reviews<span class="r">4.9 ★ · 486 on Google</span></div>
             <div class="card-b" style="padding:10px 16px 12px">
               <div class="flex"><b class="sm fw6">Kurt Bauer</b><span class="stars">★★★★★</span><span class="chip amber sp">Not replied yet</span></div>
               <p class="quote">"Front desk got us in the same week and Bri was great with my son."</p>
-              <div class="flex mt-8"><span class="xs muted">9 new in November</span><span class="btn primary sm tight sp">Reply to Kurt</span></div>
+              <div class="flex mt-8"><span class="xs muted">23 new in November</span><span class="btn primary sm tight sp">Reply to Kurt</span></div>
             </div>
           </div>
         </div>

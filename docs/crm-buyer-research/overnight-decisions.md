@@ -87,3 +87,20 @@ Taylor said: "go ahead and get as much done as you can, answer any smaller quest
   - Industry CRM pages: the first desktop and first phone screen moved into the hero; the gallery below shows the rest.
 - Judge: REVISE (a phone-width label ran under the phone; the CRM page showed the schedule screen twice), then PASS. Fact gate 0 on all 29 pages.
 - Judge's notes, not changed: at 1280x720 Home shows less of the shot (about 136px) than the CRM pages; on a phone the shot still starts just below the first screen.
+
+## 2026-12-01 follow-up 6: "$50 per phone line" with Telnyx's rates, and busy dashboards
+
+Taylor: "say its $50 per phone line so there is no confusion ... use telnyx's information ... if their usage based on the information from Telnyx goes over $50 they will pay the difference." Also: "make the business look busy."
+
+- Every phone price line now says $50 a month **per phone line**, and that calls and texts are billed at Telnyx's published rates, with any usage over $50 in a month paid as the difference. "Covers normal use" is gone everywhere.
+- Compare page has a new section, "The phone line: $50 a month per line", with a Telnyx rate table (read 2026-12-01, linked): number $1 a month (+$0.10 for texting), outgoing calls from $0.007 a minute, incoming from $0.0052, texts $0.004 per part plus a carrier fee of up to $0.0045, picture texts $0.015 plus up to $0.01. Two worked examples: 500 outgoing minutes + 2,000 texts is about $22, so you pay $50; a $65 month costs $65.
+- New FAQ: "What does a phone line cost, exactly?"
+- Calls I made for you (easy to change):
+  - Telnyx is named on the site as "the phone carrier we use". Say if you'd rather not name it.
+  - **AI receptionist minutes are left off the rate list.** The site still says the AI receptionist is in the plan. Telnyx bills voice AI at about $0.05 to $0.06 a minute. Tell me whether AI minutes count toward a line's $50.
+  - **10DLC fees are left off too.** Telnyx's own pages disagree with each other: brand registration $4 or $4.50 one time, campaign vetting $15, and a campaign fee of about $1.50 to $10 a month by use case. Do those count toward the $50, or are they included?
+- Facts file: added the Telnyx rates, the worked-example numbers, telnyx.com, and your quote. The fact gate passes all 29 pages.
+- Home services dashboards were recaptured from the local FieldPro sandbox. It is still a temp SQLite database with no phone or mail credentials, and nothing was sent. The day now shows 3 techs, 13 jobs, $13,700 booked, $11,440 collected, 4 texts waiting on a reply, and a full inbox of calls. To show a mid-afternoon view, the capture server's clock was pinned to 2:40 PM. FieldPro's code is unchanged.
+- Home services also got 6 open estimates ($43,290 open) and review requests for all 7 finished jobs. Today, Schedule, Inbox, Estimates, Reviews and the texts screen were all recaptured from that same busy day.
+- The other 11 industries were filled out the same way: more calls, customers and revenue on each dashboard, and the busy numbers carried to the schedule, board, front-desk and intake screens so the screens of each business agree. The car-lot Collections screen now matches its Home screen (23 of 312 loans past due).
+- Judge: REVISE (sibling screens contradicted the dashboards; the text carrier fee wasn't truly capped at $0.0045), then REVISE (2 old one-customer home-services captures; received texts carry different carrier fees, so texts are now split into sent and received rows), then the third round below.

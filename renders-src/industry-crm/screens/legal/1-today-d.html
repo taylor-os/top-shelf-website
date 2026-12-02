@@ -17,7 +17,7 @@
   .cols3 { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1.1fr) minmax(0, .82fr); gap: 18px; align-items: start; }
   .bar { margin-bottom: 10px; }
   /* today rows */
-  .trow { display: flex; gap: 12px; padding: 9px 14px; align-items: flex-start; }
+  .trow { display: flex; gap: 12px; padding: 7px 14px; align-items: flex-start; }
   .trow + .trow { border-top: 1px solid var(--line); }
   .trow .time { width: 56px; padding: 6px 0; }
   .trow .time b { font-size: 14px; }
@@ -28,6 +28,7 @@
   .trow .ln svg { color: var(--faint); }
   .trow .ln .dotsep { color: var(--faint); padding: 0 3px; }
   /* new since friday */
+  .more { text-align: center; font-size: 12px; font-weight: 600; color: rgb(var(--b-600)); padding: 7px 0; border-top: 1px solid var(--line); }
   .nrow { padding: 8px 14px; }
   .nrow + .nrow { border-top: 1px solid var(--line); }
   .nrow .l1 { display: flex; align-items: baseline; gap: 6px; }
@@ -82,18 +83,18 @@
     <header class="band">
       <div>
         <h1>Good morning, Eleanor</h1>
-        <p class="sub">Mon, Nov 30 · <b>Court at 9:00</b> · 3 consults today · 7 new inquiries since Friday</p>
+        <p class="sub">Mon, Nov 30 · <b>Court at 9:00</b> · 6 consults today · 31 new inquiries since Friday</p>
       </div>
       <div class="right"><span class="avatar-ring">EH</span></div>
     </header>
 
     <div class="page">
       <section class="tiles" style="--n:5">
-        <div class="tile"><p class="l">New since Fri 6 PM</p><p class="v">7</p><p class="s">all answered, 5 by AI after hours</p></div>
-        <div class="tile"><p class="l">Consults this week</p><p class="v">5</p><p class="s">3 today</p></div>
-        <div class="tile"><p class="l">Retained in November</p><p class="v">6</p><p class="s">of 14 consults (43%)</p></div>
-        <div class="tile"><p class="l">Collected in November</p><p class="v green">$21,450</p><p class="s">retainers, flat fees, installments</p></div>
-        <div class="tile"><p class="l">Retainers waiting</p><p class="v">$14,050</p><p class="s">4 retainers, 1 installment · sent this month</p></div>
+        <div class="tile"><p class="l">New since Fri 6 PM</p><p class="v">31</p><p class="s">all answered, 24 by AI after hours</p></div>
+        <div class="tile"><p class="l">Consults this week</p><p class="v">19</p><p class="s">6 today</p></div>
+        <div class="tile"><p class="l">Retained in November</p><p class="v">23</p><p class="s">of 41 consults (56%)</p></div>
+        <div class="tile"><p class="l">Collected in November</p><p class="v green">$148,600</p><p class="s">retainers, flat fees, installments</p></div>
+        <div class="tile"><p class="l">Retainers waiting</p><p class="v">$62,500</p><p class="s">11 retainers, 3 installments · sent this month</p></div>
       </section>
 
       <div class="week">
@@ -106,7 +107,7 @@
       <div class="cols3">
         <!-- TODAY -->
         <div>
-          <div class="bar tall"><h2>Today</h2><span class="count">6</span><span class="note">3 consults · 1 court setting</span><span class="r">Calendar &rarr;</span></div>
+          <div class="bar tall"><h2>Today</h2><span class="count">11</span><span class="note">6 consults · 2 court settings</span><span class="r">Calendar &rarr;</span></div>
           <div class="card clip">
             <div class="trow">
               <span class="time hot"><b>8:30</b><small>AM</small></span>
@@ -156,12 +157,13 @@
                 <p class="ln"><svg class="i s35"><use href="#video-camera"/></svg>Video<span class="dotsep">·</span><svg class="i s35"><use href="#user"/></svg>Eleanor Halcourt</p>
               </div>
             </div>
+            <p class="more">+ 5 more · through 5:30 PM</p>
           </div>
         </div>
 
         <!-- NEW SINCE FRIDAY -->
         <div>
-          <div class="bar tall"><h2>New since Friday</h2><span class="count">7</span><span class="r">Intake &rarr;</span></div>
+          <div class="bar tall"><h2>New since Friday</h2><span class="count">31</span><span class="r">Intake &rarr;</span></div>
           <div class="card clip">
             <div class="nrow">
               <p class="l1"><b>(469) 555-0144</b><span class="pa">Unknown</span><span class="w">Fri 7:40 PM</span><span class="btn outline sm">Call back</span></p>
@@ -191,6 +193,7 @@
               <p class="l1"><b>Paul Dimas</b><span class="pa">Estate planning</span><span class="w">Sun 8:10 PM</span></p>
               <p class="l2"><svg class="i s35"><use href="#globe-alt"/></svg>Website form<span class="chip amber">Tessa to call 9:00 AM</span></p>
             </div>
+            <p class="more">+ 24 more · 12 consults booked</p>
           </div>
         </div>
 
@@ -203,8 +206,8 @@
               <p class="ln2">Renee Odell, Kayla Moreno · consults today · <a>Review</a></p>
             </div>
             <div class="card attn">
-              <div class="hd"><span class="ic-box amber"><svg class="i s4"><use href="#arrow-path"/></svg></span><span class="t">Prospects who haven't retained</span><span class="count-pill amber">3</span></div>
-              <p class="ln2">Brenda Coyle, Tomas Ibarra, Owen Pace · follow-ups today · <a>Open follow-ups</a></p>
+              <div class="hd"><span class="ic-box amber"><svg class="i s4"><use href="#arrow-path"/></svg></span><span class="t">Prospects who haven't retained</span><span class="count-pill amber">8</span></div>
+              <p class="ln2">Brenda Coyle, Tomas Ibarra, Owen Pace + 5 more · follow-ups today · <a>Open follow-ups</a></p>
             </div>
             <div class="card attn">
               <div class="hd"><span class="ic-box green"><svg class="i s4"><use href="#star"/></svg></span><span class="t">New review</span><span class="stars">★★★★★</span></div>
