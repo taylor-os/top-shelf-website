@@ -60,10 +60,10 @@
           {
             "label": "Paid add-ons",
             "problem": "The AI phone answering costs extra. So do the review tool, the texting and the website chat.",
-            "answer": "The AI receptionist, missed-call text back, booking, invoices by text, card payments, review requests and the website chatbot are all in the plan. The one extra is the phone line, $50 a month per line."
+            "answer": "The AI receptionist, missed-call text back, booking, invoices by text, card payments, review requests and the website chatbot are all in the plan. The one extra is the phone line, $50 a month per line, and the AI receptionist's minutes count toward it."
           }
         ],
-        "fine": "Card processing runs through Helcim, with rates on request. Each phone line is $50 a month. If a line's calls and texts at Telnyx's rates go over $50, you pay the difference."
+        "fine": "Card processing runs through Helcim, with rates on request. Each phone line is $50 a month. If a line's calls, texts and AI receptionist minutes at Telnyx's rates go over $50, you pay the difference."
       },
       "costs": {
         "eyebrow": "The math",
@@ -72,7 +72,7 @@
         "rows": [
           {"name": "Buy the pieces separately", "price": "About $274 to $764 a month", "note": "Phone, AI answering, reviews, booking, invoices and a chatbot from different companies, each with its own login and bill."},
           {"name": "Pay an answering service", "price": "About $395 to $1,635 a month", "note": "People answer and take messages. You still buy the software for scheduling, invoices and reviews."},
-          {"name": "Top Shelf", "price": "$99 plan + $50 per phone line", "note": "Calls, booking, invoices, payments, reviews and the website chatbot in one app. If a line's usage at Telnyx's rates goes over $50, you pay the difference.", "ours": true}
+          {"name": "Top Shelf", "price": "$99 plan + $50 per phone line", "note": "Calls, booking, invoices, payments, reviews and the website chatbot in one app. If a line's usage at Telnyx's rates, AI receptionist minutes included, goes over $50, you pay the difference.", "ours": true}
         ],
         "fine": "Estimates. Prices read November 30, 2026. Card processing is left out of every row, ours included.",
         "link_label": "See the math"
@@ -105,10 +105,10 @@
           "The AI receptionist answers 24/7 and books the job.",
           "It tells callers it's an AI, and it can hand the call to a person.",
           "Rather skip the AI? Calls can go to voicemail for one person or a general mailbox.",
-          "Keep the number you have now or get a new one. We handle the text registration (10DLC).",
+          "Keep the number you have now or get a new one. We handle the text registration (10DLC). Telnyx's registration fees are billed to you at cost: $4.50 to register your business, and $15 each time the texting campaign goes to carrier review.",
           "Anyone on your team with access can call and text customers from the app."
         ],
-        "fine": "$50 a month per phone line. Calls and texts are measured at Telnyx's published rates. If that comes to $50 or less, you pay $50. If it's more, you pay the difference."
+        "fine": "$50 a month per phone line. Calls, texts and AI receptionist minutes are measured at Telnyx's published rates. If that comes to $50 or less, you pay $50. If it's more, you pay the difference."
       },
       "team": {
         "eyebrow": "Your team",
@@ -117,7 +117,7 @@
       },
       "pricing": {
         "h": "One flat plan price. No contract.",
-        "body": "Month to month, with no setup fee. We set it up and bring your customer list over for free. You pay by team size, and everyone gets the whole CRM.",
+        "body": "Month to month, with no setup fee from us. We set it up and bring your customer list over for free. You pay by team size, and everyone gets the whole CRM.",
         "example": "A crew of 6 with one phone line pays $99 a month for the plan, plus $50 a month for the line.",
         "addons": "Optional: LedgerPro bookkeeping, $50 a month. Card processing runs through Helcim, or your own processor if it can be ported in. Rates on request."
       },
@@ -163,7 +163,7 @@
           {"title": "An AI receptionist that answers and books", "body": "It answers 24/7, takes the caller's details and puts the job on your calendar. It tells callers it's an AI, and it can hand the call to a person.", "screen_hint": "ai-call-texts"},
           {"title": "Or a voicemail, if you prefer", "body": "Not ready for AI? Calls can go to voicemail for a specific person or to a general mailbox.", "screen_hint": "ai-call-texts"},
           {"title": "Missed calls get a text back", "body": "If a call still slips by, the caller gets a text from your business right away, before they try the next company on the list.", "screen_hint": "ai-call-texts"},
-          {"title": "Calls and texts on your own number", "body": "Port the number you have now or get a new one. We handle the text registration (10DLC). Each line is $50 a month. Calls and texts are measured at Telnyx's published rates. If that comes to $50 or less, you pay $50. If it's more, you pay the difference.", "screen_hint": "text-thread"},
+          {"title": "Calls and texts on your own number", "body": "Port the number you have now or get a new one. We handle the text registration (10DLC). Telnyx's registration fees are billed to you at cost: $4.50 to register your business, and $15 each time the texting campaign goes to carrier review. Each line is $50 a month. Calls, texts and AI receptionist minutes are measured at Telnyx's published rates. If that comes to $50 or less, you pay $50. If it's more, you pay the difference.", "screen_hint": "text-thread"},
           {"title": "A chatbot on your website", "body": "We add an AI chatbot to the website you have now, so visitors get answers after hours too.", "screen_hint": "website"}
         ]
       },
@@ -266,13 +266,13 @@
       "h": "The terms, plainly",
       "items": [
         "No contract. The plan is month to month.",
-        "No setup fee. We set it up and bring your customer list over for free.",
+        "No setup fee from us. We set it up and bring your customer list over for free.",
         "If you leave, give us 30 days notice.",
         "No fee to export your data.",
         "One flat plan price for up to 10 users, with no surprise add-ons.",
         "A website that's $499 one time, not another monthly bill."
       ],
-      "fine_print": "Each phone line is $50 a month. Calls and texts are measured at Telnyx's published rates. If that comes to $50 or less, you pay $50. If it's more, you pay the difference. Card processing runs through Helcim, or your own processor if it can be ported in, with rates on request. LedgerPro bookkeeping is an optional add-on at $50 a month."
+      "fine_print": "Each phone line is $50 a month. Calls, texts and AI receptionist minutes are measured at Telnyx's published rates. If that comes to $50 or less, you pay $50. If it's more, you pay the difference. Card processing runs through Helcim, or your own processor if it can be ported in, with rates on request. LedgerPro bookkeeping is an optional add-on at $50 a month."
     },
     "security": {
       "eyebrow": "Your data",
@@ -287,14 +287,14 @@
     },
     "faq": [
       {"q": "How much does it cost?", "a": "The Signature plan is $99 a month for 1 to 10 users and $199 a month for 11 to 25 users. For 26 users or more, or more than one location, call us for pricing."},
-      {"q": "What's the true total? Are there other charges?", "a": "The plan, plus $50 a month for each phone line. Each line's calls and texts are measured at Telnyx's published rates. If that comes to more than $50 in a month, you pay the difference. Card processing runs through Helcim, with rates on request. A website ($499 one time) and LedgerPro bookkeeping ($50 a month) are optional."},
+      {"q": "What's the true total? Are there other charges?", "a": "The plan, plus $50 a month for each phone line. Each line's calls, texts and AI receptionist minutes are measured at Telnyx's published rates. If that comes to more than $50 in a month, you pay the difference. Card processing runs through Helcim, with rates on request. A website ($499 one time) and LedgerPro bookkeeping ($50 a month) are optional. Turning on texting also has Telnyx's registration fees, $4.50 to register and $15 per carrier review, billed to you at cost."},
       {"q": "Will my price go up when I add people?", "a": "Not until you pass 10 people. $99 a month covers 1 to 10 users. From 11 to 25 users it's $199 a month."},
       {"q": "Is there a contract?", "a": "No. The plan is month to month. If you want to leave, give us 30 days notice."},
       {"q": "What happens if I cancel?", "a": "Give us 30 days notice. You can export your data on the way out, and there's no fee to do it."},
-      {"q": "Who sets it up, and is there a setup fee?", "a": "We do, and there's no setup fee. We set up the CRM for you and bring your existing customer list over."},
+      {"q": "Who sets it up, and is there a setup fee?", "a": "We do, and there's no setup fee from us. We set up the CRM for you and bring your existing customer list over. Texting registration has Telnyx's fees, $4.50 to register and $15 per carrier review, billed to you at cost."},
       {"q": "How long does setup take?", "a": "It depends on your business and what you need set up. We go over that on your demo call."},
-      {"q": "What does a phone line cost, exactly?", "a": "$50 a month per line. Telnyx, the phone carrier we use, publishes its rates: $1 a month for the number, from $0.007 a minute for outgoing calls, and $0.004 per text plus a carrier fee. If a line's usage at those rates comes to $50 or less, you pay $50. If it comes to more, you pay $50 plus the difference. The rate list is on the Compare page."},
-      {"q": "Can I keep my business number?", "a": "Yes. You can port the number you have now, or we set you up with a new one. We handle the text registration (10DLC). Each line is $50 a month."},
+      {"q": "What does a phone line cost, exactly?", "a": "$50 a month per line. Telnyx, the phone carrier we use, publishes its rates: $1 a month for the number, from $0.007 a minute for outgoing calls, $0.004 per text plus a carrier fee, and about $0.06 a minute for calls the AI receptionist answers. If a line's usage at those rates comes to $50 or less, you pay $50. If it comes to more, you pay $50 plus the difference. The rate list is on the Compare page."},
+      {"q": "Can I keep my business number?", "a": "Yes. You can port the number you have now, or we set you up with a new one. We handle the text registration (10DLC). Telnyx's registration fees are billed to you at cost: $4.50 to register your business, and $15 each time the texting campaign goes to carrier review. Each line is $50 a month."},
       {"q": "Will my callers know it's an AI?", "a": "Yes. The AI receptionist tells callers it's an AI, and it can hand the call to a person. If you'd rather not use AI, calls can go to voicemail for a specific person or a general mailbox."},
       {"q": "Does it answer the phone when I'm busy or closed?", "a": "Yes. The AI receptionist answers 24/7 and books the job. If a call still slips by, the caller gets a text back right away."},
       {"q": "What does it cost to take cards?", "a": "Card payments run through Helcim. If your current processor can be ported in, you can keep using it. Ask us and we'll give you the rates."},
@@ -316,7 +316,7 @@
     "closing": {
       "h": "See it running on your business.",
       "body": "Tell us a little about what you do and how big your team is. We call you, walk through it, then send you a demo.",
-      "note": "No contract. No setup fee. Free setup and import."
+      "note": "No contract. No setup fee from us. Free setup and import."
     }
   },
 
@@ -333,29 +333,31 @@
       "price": "$149 a month",
       "math": "$99 plan (1 to 10 users) + $50 for one phone line",
       "items": [
-        "Month to month, no contract, no setup fee",
+        "Month to month, no contract, no setup fee from us (Telnyx's text registration, from $19.50, is billed at cost)",
         "Free setup, and we bring your customer list over",
         "30 days notice to leave, and free data export",
-        "If a line's usage at Telnyx's rates goes over $50 in a month, you pay the difference"
+        "If a line's usage at Telnyx's rates, AI receptionist minutes included, goes over $50 in a month, you pay the difference"
       ]
     },
     "phone_line": {
       "h": "The phone line: $50 a month per line",
-      "body": "Each line's number, calls and texts are measured at the published rates of Telnyx, the phone carrier we use. If a month's usage on a line comes to $50 or less, you pay $50. If it comes to more, you pay $50 plus the difference.",
-      "read": "December 1, 2026",
+      "body": "Each line's number, calls, texts and AI receptionist minutes are measured at the published rates of Telnyx, the phone carrier we use. If a month's usage on a line comes to $50 or less, you pay $50. If it comes to more, you pay $50 plus the difference.",
+      "read": "December 2, 2026",
       "rows": [
         ["Phone number", "$1 a month, plus $0.10 a month to add texting", "telnyx.com/pricing/numbers", "https://telnyx.com/pricing/numbers"],
         ["Outgoing calls", "From $0.007 a minute ($0.002 + SIP trunking from $0.005)", "telnyx.com/pricing/voice-api", "https://telnyx.com/pricing/voice-api"],
         ["Incoming calls", "From $0.0052 a minute ($0.002 + SIP trunking from $0.0032)", "telnyx.com/pricing/voice-api", "https://telnyx.com/pricing/voice-api"],
         ["Texts sent", "$0.004 per message part, plus a carrier fee (AT&T $0.0035, T-Mobile and Verizon $0.0045, a few small carriers more)", "telnyx.com/pricing/messaging", "https://telnyx.com/pricing/messaging"],
         ["Texts received", "$0.004 per message part, plus a carrier fee (AT&T $0.0035, T-Mobile $0.0025, Verizon none)", "telnyx.com/pricing/messaging", "https://telnyx.com/pricing/messaging"],
-        ["Picture texts (MMS), sent", "$0.015 per message part, plus a carrier fee (AT&T $0.009, T-Mobile $0.01, Verizon $0.007)", "telnyx.com/pricing/messaging", "https://telnyx.com/pricing/messaging"]
+        ["Picture texts (MMS), sent", "$0.015 per message part, plus a carrier fee (AT&T $0.009, T-Mobile $0.01, Verizon $0.007)", "telnyx.com/pricing/messaging", "https://telnyx.com/pricing/messaging"],
+        ["Calls the AI receptionist answers", "About $0.06 a minute: $0.05 for the voice engine, about $0.0064 for the AI model and from $0.0032 for the call. The voice engine is billed per call in whole minutes.", "telnyx.com/pricing/voice-ai", "https://telnyx.com/pricing/voice-ai"],
+        ["Text registration (10DLC), monthly", "Usually $1.50 to $10 a month for the texting campaign, depending on its type (franchises pay more)", "support.telnyx.com (10DLC fees)", "https://support.telnyx.com/en/articles/5634625-10dlc-fees-and-charges"]
       ],
       "examples": [
-        "A month with 500 minutes of outgoing calls and 2,000 texts comes to about $22 at these rates, so you pay $50.",
+        "A month with 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI receptionist and a low-volume texting campaign comes to about $35 at these rates, so you pay $50.",
         "If a month's usage comes to $65, you pay $65: the $50 plus the $15 difference."
       ],
-      "note": "Rates read from Telnyx's pricing pages on December 1, 2026. Telnyx can change them, and taxes and some carrier fees vary."
+      "note": "The monthly texting campaign fee counts toward the $50 like the rest of the line's usage. Telnyx bills its first three months up front. Setting up texting also has Telnyx's registration fees: $4.50 to register your business, and $15 each time the texting campaign goes to carrier review. Those are billed to you at cost and don't count toward the $50. Rates read from Telnyx's pricing pages on December 1 and 2, 2026. Telnyx can change them, and taxes and some carrier fees vary."
     },
     "option1": {
       "h": "Option 1: buy the pieces separately",
@@ -404,7 +406,7 @@
         "Features differ. Some of the field-service tools in these tables go deeper than we do in certain areas. The tables compare the jobs this business wants done, not every feature.",
         "Card processing is a separate cost for every option, Top Shelf included. Ours runs through Helcim, with rates on request.",
         "Vendor prices change. Every price here was read on November 30, 2026, and each source is linked.",
-        "On Top Shelf, a line's calls and texts are measured at Telnyx's rates, and you pay the difference if they top $50 in a month. AI and answering services also bill overage, by the call or by the minute."
+        "On Top Shelf, a line's calls, texts and AI receptionist minutes are measured at Telnyx's rates, and you pay the difference if they top $50 in a month. AI and answering services also bill overage, by the call or by the minute."
       ]
     },
     "switching": {
@@ -488,7 +490,7 @@
       "name": "Phone line",
       "price": "$50",
       "period": "a month, per phone line",
-      "body": "Call and text customers from the app. Keep your number or get a new one, and we handle the text registration. Calls and texts are measured at Telnyx's published rates. Go over $50 in a month and you pay the difference."
+      "body": "Call and text customers from the app. Keep your number or get a new one, and we handle the text registration (Telnyx's fees, $4.50 to register and $15 per carrier review, are billed at cost). Calls, texts and AI receptionist minutes are measured at Telnyx's published rates. Go over $50 in a month and you pay the difference."
     },
     "website": {
       "name": "Professional website",
@@ -497,7 +499,7 @@
       "body": "A custom design that works on any phone, built so Google can read it, with a contact and booking form that feeds the CRM, and a logo if you need one. Not part of the Signature plan."
     },
     "terms": [
-      "No setup fee",
+      "No setup fee from us",
       "Free setup and import",
       "Month to month",
       "No contract",
