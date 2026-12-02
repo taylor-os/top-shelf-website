@@ -142,6 +142,14 @@ def shot(cx, slug, s, lazy=True, cls=""):
     return f(cx.crm_img(slug, s["file"]), alt, "Sample screens · " + s["role"], lazy, cls)
 
 
+def hero_stage(cx, slug, d, m):
+    """The product shot right under the hero, desk + phone, Linear style. Empty if a screen is missing."""
+    if not (d and m):
+        return ""
+    return (f'<div class="hero-stage" aria-label="Sample screens">{shot(cx, slug, d, False, "hero-desk")}'
+            f'{shot(cx, slug, m, False, "hero-phone")}</div>')
+
+
 def ctas(cx, note=True, site=False):
     """site=True is for website buyers: the website button leads, Try the CRM comes second. Same form."""
     form = cx.repo + B["cta_primary_href"]
@@ -309,11 +317,7 @@ def home():
     hs = "home-services"
     caps = {x["file"]: x for x in screens(hs)}
     proof = "".join(f"<li>{e(p)}</li>" for p in h["proof_points"])
-    d1, p1 = caps.get("fp-today-d.webp"), caps.get("fp-estimates-m.webp")
-    hero_vis = ""
-    if d1 and p1:
-        hero_vis = (f'<div class="hero-stage" aria-label="Sample screens">{shot(cx, hs, d1, False, "hero-desk")}'
-                    f'{shot(cx, hs, p1, False, "hero-phone")}</div>')
+    hero_vis = hero_stage(cx, hs, caps.get("fp-today-d.webp"), caps.get("fp-estimates-m.webp"))
 
     beats, rail = [], []
     for i, (title, card, file) in enumerate(STAGE):
@@ -347,13 +351,13 @@ def home():
                         f'<p class="cost-p">{e(r["price"])}</p><p>{e(r["note"])}</p></li>' for r in s["costs"]["rows"])
 
     body = f'''
-<section class="hero">
+<section class="hero hero-split">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">
     {eyebrow(h["eyebrow"])}
     <h1 class="h1 h-split">{split_words(h["h1"])}</h1>
-    <p class="lede hero-sub">{e(h["sub"])}</p>
-    {ctas(cx)}
+    <div class="hero-side"><p class="lede hero-sub">{e(h["sub"])}</p>
+    {ctas(cx)}</div>
     <ul class="proof">{proof}</ul>
   </div>
   {hero_vis}
@@ -441,9 +445,13 @@ def crm():
     c = C["crm"]
     hs = "home-services"
     by_n = {x["file"]: x for x in screens(hs)}
+    hero_d, hero_m = by_n.get("fp-today-d.webp"), by_n.get("fp-receipt-m.webp")
+    in_hero = {s["file"] for s in (hero_d, hero_m) if s}
     groups = []
     for gi, g in enumerate(c["benefit_groups"]):
-        hint = g["benefits"][0]["screen_hint"]
+        # first hint whose screen isn't already in the hero, so the page never shows one screen twice
+        hints = [b["screen_hint"] for b in g["benefits"]]
+        hint = next((h for h in hints if HINT.get(h) not in in_hero), hints[0])
         if hint in HINT and HINT[hint] in by_n:
             vis = shot(cx, hs, by_n[HINT[hint]])
         elif hint in ("website", "booking-page"):
@@ -462,10 +470,11 @@ def crm():
     safe = "".join(f'<li class="inc reveal"><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>' for i in sec["items"])
     incl = "".join(f"<li>{e(i)}</li>" for i in C["pricing"]["plan"]["includes"])
     body = f'''
-<section class="hero hero-page">
+<section class="hero hero-page hero-split">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(c["eyebrow"])}<h1 class="h1 h-split">{split_words(c["h1"])}</h1>
-  <p class="lede hero-sub">{e(c["sub"])}</p>{ctas(cx)}</div>
+  <div class="hero-side"><p class="lede hero-sub">{e(c["sub"])}</p>{ctas(cx)}</div></div>
+  {hero_stage(cx, hs, hero_d, hero_m)}
 </section>
 <section class="sec groups"><div class="wrap">{"".join(groups)}</div></section>
 <section class="sec"><div class="wrap two">
@@ -595,6 +604,11 @@ def ind_crm(p):
     pi = C["industries"]["per_industry"][p["slug"]]
     cap = CAPS.get(p["slug"], {})
     sc = screens(p["slug"])
+    hd = first_desktop(p["slug"])
+    hm = next((s for s in sc if s["device"] == "phone"), None)
+    stage = hero_stage(cx, p["slug"], hd, hm)
+    if stage:  # the hero shows these two; the gallery shows the rest
+        sc = [s for s in sc if s not in (hd, hm)]
     desks = "".join(f'<li class="reveal">{shot(cx, p["slug"], s)}<p class="cap">{e(s["caption"])}</p></li>' for s in sc if s["device"] == "desktop")
     phones = "".join(f'<li class="reveal">{shot(cx, p["slug"], s)}<p class="cap">{e(s["caption"])}</p></li>' for s in sc if s["device"] == "phone")
     gets = "".join(f'<li class="reveal"><span class="tick" aria-hidden="true"></span>{e(g)}</li>' for g in pi["what_owners_get"])
@@ -602,11 +616,12 @@ def ind_crm(p):
                else '<p class="lede">The sample screens for this business are still being made.</p>')
     built = f'<p class="lede reveal">{e(cap["built_around"])}</p>' if cap.get("built_around") else ""
     body = f'''
-<section class="hero hero-page">
+<section class="hero hero-page hero-split">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in"><p class="eyebrow"><a href="../industries.html#{p["slug"]}">{e(p["industry_label"])}</a> · Sample CRM</p>
   <h1 class="h1 h1-s h-split">{split_words(pi["headline"])}</h1>
-  <p class="lede hero-sub">{e(pi["crm_intro"])}</p>{ctas(cx)}</div>
+  <div class="hero-side"><p class="lede hero-sub">{e(pi["crm_intro"])}</p>{ctas(cx)}</div></div>
+  {stage}
 </section>
 <section class="sec"><div class="wrap">
   <p class="sample-tag">Sample screens · {e(p["business"])}</p>{built}

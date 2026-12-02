@@ -132,7 +132,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* hero stage */
 .hero-stage{position:relative;z-index:1;max-width:1180px;margin:clamp(48px,7vw,90px) auto 0;padding:0 20px;perspective:1600px}
 /* room below the stage for the phone that hangs past the desk, so the hero never slices it */
-.hero:not(.hero-page){padding-bottom:clamp(68px,8vw,112px)}
+.hero:has(.hero-stage){padding-bottom:clamp(68px,8vw,112px)}
 /* the hero phone is small, so its label sits under it in one line instead of covering its screen */
 .hero-phone .chip{position:absolute;top:calc(100% + 10px);left:auto;right:0;margin:0;width:max-content;max-width:none;white-space:nowrap}
 .hero-desk{transform-origin:50% 100%;display:flex;flex-direction:column}
@@ -140,6 +140,19 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-desk .chip{order:-1;margin:0 0 12px 6%;max-width:55%}
 .hero-phone{position:absolute;right:clamp(8px,4vw,60px);bottom:-8%;width:clamp(120px,21%,250px)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(22%,150px);background:linear-gradient(transparent,var(--bg));pointer-events:none}
+/* Linear-style hero (CRM pages): headline left, the pitch and buttons right, so the product shot
+   starts inside the first screen instead of below the fold */
+@media (min-width:1024px){
+  .hero-split{padding-top:clamp(48px,5vw,76px)}
+  .hero-split .hero-in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:clamp(32px,4vw,64px);align-items:end}
+  .hero-split .hero-in > *{grid-column:1/-1}
+  .hero-split .hero-in > .h1{grid-column:1;max-width:none;font-size:clamp(2.6rem,4.6vw,4.3rem);text-wrap:balance}
+  .hero-split .hero-in > .hero-side{grid-column:2}
+  .hero-split .hero-side .hero-sub{margin-top:0;font-size:1.02rem}
+  .hero-split .hero-side .ctas{margin-top:22px}
+  .hero-split .proof{margin-top:20px}
+  .hero-split .hero-stage{margin-top:clamp(16px,2vw,32px)}
+}
 
 /* pinned story stage (stacked by default; site.js turns it into a pinned stage) */
 .rail{display:none}

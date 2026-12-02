@@ -77,3 +77,13 @@ Taylor said: "go ahead and get as much done as you can, answer any smaller quest
 - Restaurant floor plan: has a "Floor plan" title, on the same row as the counts so the floor plan still fits.
 - Judge: REVISE (3 re-rendered screens had new overlap or clipping), then PASS. Fact gate 0 on all 29 pages. The retail duplicate-button fix went in after the PASS (checked by eye, not re-judged).
 - Judge's other notes, not changed: retail Today's last card runs slightly under the sample strip (already true before), and car-lot collections shows "Loans" twice (already true before).
+
+## 2026-12-01 follow-up 5: the two nits, and CRM screens at the top (Taylor: "Fix the two small ones too" + "CRM renders towards the top of the page", like Linear)
+
+- Retail Today: dropped one answered call from "Last night" (now "5 more, all answered", still 8 in total), so the last card sits clear of the sample strip.
+- Car-lot Collections: "Loans" shows once; its one-line description moved up under the header title.
+- Home, CRM and all 12 industry CRM pages now use a Linear-style hero on desktop: headline on the left, the pitch and buttons on the right, and the laptop + phone sample screens right below, inside the first screen (about 285 to 400px of the shot shows at 1440x900). On phones the layout stacks as before.
+  - CRM page hero: Owner Today + the homeowner receipt. Any section below that would have shown the same screen picks a different one, so nothing repeats.
+  - Industry CRM pages: the first desktop and first phone screen moved into the hero; the gallery below shows the rest.
+- Judge: REVISE (a phone-width label ran under the phone; the CRM page showed the schedule screen twice), then PASS. Fact gate 0 on all 29 pages.
+- Judge's notes, not changed: at 1280x720 Home shows less of the shot (about 136px) than the CRM pages; on a phone the shot still starts just below the first screen.

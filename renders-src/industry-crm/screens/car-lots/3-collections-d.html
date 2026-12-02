@@ -15,9 +15,7 @@
   .srch { display: flex; align-items: center; gap: 8px; height: 38px; width: 320px; padding: 0 12px; border-radius: 10px;
     background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); color: var(--on-em-dim); font-size: 14px; }
   .page { padding: 12px 32px 24px; }
-  .ptitle h2 { font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -.02em; }
-  .ptitle p { font-size: 14px; color: var(--muted); }
-  .utabs { margin: 8px 0 10px; }
+  .utabs { margin: 0 0 10px; }
   .lay { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 20px; align-items: start; }
   .summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
   .summary .tot { flex-basis: 100%; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: -2px; }
@@ -80,12 +78,11 @@
 
   <main class="main">
     <header class="band">
-      <h1>Loans</h1>
+      <div><h1>Loans</h1><p class="sub">Who's behind, who promised, and every in-house loan.</p></div>
       <div class="right"><span class="srch"><svg class="i s4"><use href="#magnifying-glass"/></svg>Search customers…</span></div>
     </header>
 
     <div class="page">
-      <div class="ptitle"><h2>Loans</h2><p>Who's behind, who promised, and every in-house loan.</p></div>
       <nav class="utabs"><a class="on">Collections</a><a>All loans <span class="count-pill gray">71</span></a><a>Credit reporting</a><a>Loans settings</a></nav>
 
       <div class="lay">
