@@ -636,7 +636,7 @@ def ind_crm(p):
 <section class="sec"><div class="wrap two">
   <div><h2 class="h2 reveal">What {e(p["business"])} gets</h2><ul class="ticks">{gets}</ul></div>
   <div class="pcard reveal"><h3>{e(C["pricing"]["plan"]["name"])}</h3><p class="pcard-p"><b>{e(C["pricing"]["plan"]["tiers"][0]["price"])}</b> {e(C["pricing"]["plan"]["tiers"][0]["period"])}, {e(C["pricing"]["plan"]["tiers"][0]["users"])}</p>
-  <p class="pcard-line">Plus $50 a month per phone line. <a href="../compare.html#phone-line">How the phone line is billed</a></p>
+  <p class="pcard-line">Plus $99 a month per phone line, which includes AI call answering and booking, call recordings and up to $99 of usage. <a href="../compare.html#phone-line">How the phone line is billed</a></p>
   <p>{e(C["custom"]["body"])}</p><p class="ind-links"><a class="btn btn-ghost btn-sm" href="{p["slug"]}-website.html">See its website</a><a class="btn btn-ghost btn-sm" href="../crm.html">Everything the CRM does</a></p></div>
 </div></section>
 {faq(pi["owners_ask"], C["industries"]["owners_ask_h"])}
