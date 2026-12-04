@@ -1,7 +1,8 @@
 {
   "luigi-s-autobody-collision-repair": {
     "published": "2026-10-04",
-    "expires": "2026-12-03"
+    "expires": "2026-12-03",
+    "taken_down": "2026-12-04"
   },
   "tx-smoke": {
     "published": "2026-08-02",
@@ -27,15 +28,18 @@
   },
   "quick-fix-lube-express": {
     "published": "2026-10-04",
-    "expires": "2026-12-03"
+    "expires": "2026-12-03",
+    "taken_down": "2026-12-04"
   },
   "onyx-nail-bar": {
     "published": "2026-10-04",
-    "expires": "2026-12-03"
+    "expires": "2026-12-03",
+    "taken_down": "2026-12-04"
   },
   "tangerine-salon": {
     "published": "2026-10-04",
-    "expires": "2026-12-03"
+    "expires": "2026-12-03",
+    "taken_down": "2026-12-04"
   },
   "strittmatter-hvac": {
     "published": "2026-08-05",
@@ -54,7 +58,8 @@
   },
   "strittmatter-air-conditioning-heating-plumbing": {
     "published": "2026-10-04",
-    "expires": "2026-12-03"
+    "expires": "2026-12-03",
+    "taken_down": "2026-12-04"
   },
   "dove-creek-animal-hospital": {
     "published": "2026-10-05",
