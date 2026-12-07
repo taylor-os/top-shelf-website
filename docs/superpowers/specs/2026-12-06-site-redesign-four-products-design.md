@@ -1,7 +1,7 @@
 # Top Shelf site redesign: four products (design)
 
 Date: 2026-12-06 · Owner: Taylor · Branch: `docs/site-redesign` (worktree `C:\Users\taylo\top-shelf-website-redesign`, cut from `origin/feat/crm-website-focus` ba9db5d8)
-Status: **draft, waiting for Taylor's approval.** Nothing is built until he approves this doc. Nothing goes to `main` (which is the live site) without his go.
+Status: **approved by Taylor 2026-12-07** ("rest is ok"), with his three changes applied: no Signature name, the Phone page lists the full phone feature set, and pricing is the CRM plus the add-ons you pick. Nothing goes to `main` (which is the live site) without his go.
 Builds on: `2026-11-21-crm-website-focus-design.md` (the offer and the removed services), `2026-11-26-industry-pairs-and-site-concepts-design.md` (the 12 industry pairs), and the research edition, Concept R (`docs/crm-buyer-research/site-plan-research-edition.md`, `overnight-decisions.md`).
 
 ## 1. Intent
@@ -10,7 +10,7 @@ Taylor (2026-12-06): "We are scratching the current website and redesigning it a
 
 So the new topshelfsolutions.io sells four things and nothing else:
 
-1. **Top Shelf CRM** (the Signature plan), built for the owner's industry.
+1. **Top Shelf CRM**, built for the owner's industry. There is no "Signature plan" any more: it's just the CRM, plus the add-ons the owner picks.
 2. **Websites**, built by Top Shelf.
 3. **Top Shelf Phone**, the business phone line that only works inside the CRM.
 4. **LedgerPro**, bookkeeping added to the CRM.
@@ -24,7 +24,8 @@ Why now: the live site still runs the old offer (audits, SEO jobs, marketing, ab
 | Topic | Decision |
 |---|---|
 | Old pages (about 690 long-tail SEO pages) | "scrap them, we are going to rebuild them to be SEO specific for the new direction of the site." The rebuild is a separate project after this one (section 9). |
-| Phone page | Option A: the Phone page lists only what works today. Each feature is added to the page when its phase ships and merges. |
+| Phone page (2026-12-07, replaces Option A) | "phone page will list all the features we can do and are going to have available for the phone. Not only what we have today." |
+| Plan name and bundles (2026-12-07) | "the signature is gone" · "no signature plan its just the CRM and what bundle do you want with it aka phone, ledger pro." |
 | Websites | Can be bought on their own, without the CRM ("yes"). |
 | LedgerPro | A CRM add-on only, never sold alone ("yes"). |
 | AI receptionist hand-off | "Ai should not hand off to a human unless they are selecting a number for a specific extension. I don't want it to be I want to talk to Toby and it transfers to toby." No page may say the AI transfers to a person on request. |
@@ -42,7 +43,7 @@ Why now: the live site still runs the old offer (audits, SEO jobs, marketing, ab
 
 | Product | Price and terms |
 |---|---|
-| Signature plan (the CRM) | $99/mo for 1 to 10 users; $199/mo for 11 to 25; 26+ call for pricing. Month to month, 30 days' notice, no setup fee, free setup and import of the customer list, free data export. Multi-location is call for pricing. Built for the owner's industry; a custom layout or a custom CRM for their industry is still $99/mo. |
+| Top Shelf CRM | $99/mo for 1 to 10 users; $199/mo for 11 to 25; 26+ call for pricing. Month to month, 30 days' notice, no setup fee, free setup and import of the customer list, free data export. Multi-location is call for pricing. Built for the owner's industry; a custom layout or a custom CRM for their industry is still $99/mo. |
 | Phone line | $99/mo per line. One line serves the whole team: one number with several extensions is included. Each completely new line (another number) is another $99/mo. Includes AI call answering (AI answering is sold only with the phone plan), AI phone booking, recordings, and Telnyx usage up to $99 a month; usage over $99 is billed as overage, and the customer sees their Telnyx usage on a page in the CRM. No setup fee; Top Shelf absorbs 10DLC registration. Port the current number or get a new one. Only sold with the CRM. |
 | Website | $499 one time. Mobile-friendly custom design built by Top Shelf, built so Google can read it (on-page basics, no ongoing SEO service), a contact/booking form that feeds the CRM, a logo if needed. Sold with or without the CRM. The customer owns it and pays its upkeep (server and the like) directly; Top Shelf sets everything up for them. No monthly fee to Top Shelf. |
 | AI booking | Comes from the website (the AI chat on the customer's site books into the CRM), with or without the phone plan. Booking by phone needs the phone plan. |
@@ -66,7 +67,7 @@ Why now: the live site still runs the old offer (audits, SEO jobs, marketing, ab
 
 **Anti-goals (a failure even if it "works")**
 - Any old product, price or service on a live page, in JSON-LD, `llms.txt` or the sitemap: audits, SEO jobs, Get Found, marketing, ads, social, POS, the old plans, "blend", the $50 phone line.
-- A Phone page feature that doesn't work for a customer today.
+- The word "Signature" (as a plan name) anywhere on the site, in JSON-LD or `llms.txt`.
 - AI phone answering offered outside the phone plan.
 - Any line saying the AI receptionist passes a caller to a person on request.
 - LedgerPro offered on its own, or the phone offered without the CRM.
@@ -92,7 +93,7 @@ Why now: the live site still runs the old offer (audits, SEO jobs, marketing, ab
 ### Home (`index.html`)
 Starts from R's home. Changes in **bold**.
 1. Hero: the three-fears headline and proof chips (flat plan price, no contract, free setup, we move your customer list), with the CRM screens in the first screen.
-2. **The four products:** four cards (CRM $99/mo, Website $499, Phone $99/mo per line, LedgerPro $50/mo), each linking to its page. The Phone and LedgerPro cards say "with the CRM".
+2. **The four products:** four cards (CRM $99/mo, Website $499, Phone $99/mo per line, LedgerPro $50/mo), each linking to its page. The Phone and LedgerPro cards say "add to your CRM".
 3. What the CRM handles for you (R's Center stage story, five beats of one job).
 4. **How it fits together:** one flow. The website brings in the lead, the phone and texts land in the CRM, the job gets booked and paid, and LedgerPro books the money.
 5. Industries strip (the 12 pairs, plus "Everyone else: built for your business at the same $99").
@@ -103,14 +104,14 @@ Starts from R's home. Changes in **bold**.
 10. Pricing summary (the four boxes) and the buyer-question FAQ (R, trimmed), then the closing CTA.
 
 ### CRM (`crm.html`)
-R's CRM page as built: Linear-style hero, the feature groups (win the work, run the day, get paid, reviews, automations), done from a phone (App Store app or web app), For your team, Your data and security, how it works (demo, setup, go live), the terms in plain words, built for your trade (custom layout or custom CRM at $99), pricing, FAQ, CTA. **Changes:** phone and AI lines follow the Phone page rule (below), LedgerPro appears as the add-on, and nothing says the AI hands off to a person on request.
+R's CRM page as built: Linear-style hero, the feature groups (win the work, run the day, get paid, reviews, automations), done from a phone (App Store app or web app), For your team, Your data and security, how it works (demo, setup, go live), the terms in plain words, built for your trade (custom layout or custom CRM at $99), pricing, FAQ, CTA. **Changes:** "Signature" is gone (it's the CRM); the Phone and LedgerPro add-ons appear as the bundle choices, and nothing says the AI hands off to a person on request.
 
 ### Websites (`websites.html`)
 R's Websites page: $499 one time, what's included, **you own it: you pay the upkeep (server and the like) directly and we set everything up for you**, the gallery of the 12 sample sites (always samples, never real prospects), how it gets built, the form feeding the CRM. **Changes:** a clear "Just want a website?" path (bought on its own, its own Get a website form) and a "Pair it with the CRM" section. The website FAQ lines the Judge flagged on 2026-11-30: "you don't need the plan to buy it" (confirmed: standalone yes) and "Is there a monthly fee for the website?" (answer now: no fee to Top Shelf; you pay the upkeep, such as the server, directly) can ship. "Do you do ongoing SEO? No." still needs Taylor's OK. The AI chat that books into the CRM is offered with the website.
 
 ### Phone (`phone.html`), new
 - Hero: one business number for the whole team, inside the CRM, $99/mo per line. One line covers a team (several extensions included); another number is another $99.
-- **Option A rule:** the page lists only features that work for a customer today, and each phase adds its features when it merges. The builder lists the live features from the CRM's `main` branch at build time, and Taylor confirms the list (section 10, question 1).
+- **The full feature set** (Taylor, 2026-12-07): the page lists everything the phone does and will do, from the approved phone design (`top-shelf-crm` branch `docs/phone-system-design`, `docs/superpowers/specs/2026-12-06-phone-system-design.md`, sections 5 and 6a). That includes: per-person phone access; numbers (port or new); ring groups (all at once, in order, take turns); call flows with phone menus and extensions; checking the caller (known client, their assigned person, tag, pipeline stage); hours and holidays; voicemail with transcription; blocked numbers; calling from the app or ringing your cell; hold and transfer (cold and warm); the shared text inbox with assign and done; the usage page; the AI receptionist (answers, asks the business's questions, books, sends summaries; only extensions picked on the keypad reach a person); AI booking; and desk phones. The builder writes it from the design doc and the facts file, never past it.
 - What the $99 covers: usage up to $99, overage billed, the usage page, no setup fee, keep your number or get a new one, texting registration handled for you.
 - Telnyx's published rates (R's Compare table, with the date read) and the worked example.
 - "Only with the Top Shelf CRM" stated plainly.
@@ -118,7 +119,7 @@ R's Websites page: $499 one time, what's included, **you own it: you pay the upk
 - FAQ, CTA.
 
 ### LedgerPro (`ledgerpro.html`), new
-- Hero: bookkeeping that connects to your Top Shelf CRM, $50/mo, added to the Signature plan.
+- Hero: bookkeeping that connects to your Top Shelf CRM, $50/mo, added to the CRM.
 - The CRM feed is being built for every customer (Taylor, 2026-12-07). Until it ships for an industry, the page says it's rolling out and names no industry it doesn't yet cover; "fills itself from the CRM" waits until the feed is live for all (my call).
 - What it does. **The feature list must be added to the facts file and approved by Taylor first** (section 10, question 2). The candidates, from the LedgerPro project notes: double-entry books, bank import and reconciliation, receipt capture with approval, invoices, mileage, a 1099 center, a tax center, an accountant read-only login, multi-company, two-step login, an audit log, backups, and the CRM feed.
 - What it isn't: no QuickBooks sync; not tax advice.
@@ -129,7 +130,7 @@ R's Websites page: $499 one time, what's included, **you own it: you pay the upk
 R's hub and the 12 pairs: home services, car lots, auto repair, auto detailing, salon and spa, fitness, real estate, medical and dental, legal, restaurants, retail, vet. Each pair has a CRM page and a website page (`industries/<industry>-crm.html`, `-website.html`), with "What owners in this business ask". A 13th card, "Your business", links to the custom-CRM section. The car-lots CRM page takes in the dealer walkthrough from the unmerged `feat/dealers-walkthrough` branch (`dealers.html`), and `/dealers.html` redirects there.
 
 ### Pricing (`pricing.html`), new as its own page
-The four boxes with the terms; the $198 example; no setup fee, no contract, no export fee; the phone overage explainer with a link to the Phone page; multi-location and 26+ users call for pricing; the pricing FAQ.
+**The CRM plus the bundle you pick** (Taylor, 2026-12-07): the CRM price by team size, then add-ons to tick: Phone ($99/mo per line, extensions included) and LedgerPro ($50/mo). The page shows the running monthly total. The $499 website sits beside it as its own purchase, with or without the CRM. Then the $198 example (CRM + one phone line); no setup fee, no contract, no export fee; the phone overage explainer with a link to the Phone page; multi-location and 26+ users call for pricing; the pricing FAQ.
 
 ### Compare (`compare.html`)
 R's page as built (cited comparison, Telnyx rate table, switching block).
@@ -163,8 +164,9 @@ One form: name, business, phone, email, industry, number of users, **what you're
   - Fix the AI receptionist line ("can hand off to a human") to Taylor's 2026-12-06 rule.
   - Add the website-standalone and LedgerPro-add-on-only decisions.
   - Add the LedgerPro feature list.
-  - Add the live phone feature list.
-- The phone and the AI receptionist are described by the Phone page rule everywhere, not just on the Phone page (section 10, question 1).
+  - Add the phone feature list from the approved phone design.
+  - Record that the Signature name is retired.
+- The phone and the AI receptionist are described the same way everywhere: the full feature set from the phone design, AI answering only with the phone plan, AI booking also from the website.
 
 ## 8a. Prerequisites in `top-shelf-crm` (each on its own branch, merged only with Taylor's go, before the site goes live)
 
