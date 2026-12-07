@@ -164,7 +164,14 @@ One form: name, business, phone, email, industry, number of users, **what you're
 
 ## 10. Questions for Taylor
 
-*(Filled after the builder check.)*
+Raised by the builder check (2026-12-06), most important first. Answers go here before the doc is approved.
+
+1. **AI receptionist under Option A.** The $99 line "includes AI call answering, AI phone booking, recordings" (facts file, 2026-12-02), and R names the AI receptionist on home, the CRM page, every industry CRM card and Compare. For customer businesses, the AI receptionist is phase 5 of the phone build and AI booking is phase 6. The only AI receptionist on `main` today (`app/Support/AiReceptionist.php`) is Top Shelf's own. Does Option A also take the AI lines off the price boxes and the rest of the site until they ship? Most of R's pages depend on the answer, and so does the $198 comparison.
+2. **Old offer inside the CRM.** Every Contact form post fires the house workflow "New Website Lead → Free Audit" (`LifecycleWorkflows::freeAuditFlow`), which can text the lead and queues an audit PDF. The Concierge chat's AI answers come from `AiReceptionist::notes()`, which says "Every new client starts with a free audit" and pitches local SEO and Google Business Profile work. Both are in `top-shelf-crm`, not this repo. Does launch wait for those to change?
+3. **LedgerPro feed.** The LedgerPro CRM feed built so far is for the Dealer Suite. Does every industry CRM feed LedgerPro today? If not, "fills itself from the CRM" needs a qualifier.
+4. **Websites: hosting and monthly fee.** Standalone buyers will ask where the site lives, whether they own it, and whether there's ever a monthly fee. "Hosting stays out of the copy" leaves that open.
+5. **Counsel and launch.** Does the new site wait for counsel's Privacy and Terms, or ship with drafts and swap counsel's version in later? Is a lawyer lined up?
+6. **What is a line?** Does a 10-person team need one $99 line or more? Does each extra number (per location, per person) cost $99?
 
 ## 11. My calls (for Taylor to check)
 
@@ -175,6 +182,9 @@ One form: name, business, phone, email, industry, number of users, **what you're
 - Nothing about 911 on the site until phase 4 ships and counsel signs off; the FAQ says the line isn't for emergency calls.
 - The Contact form gains product checkboxes and stays on the existing website-lead endpoint.
 - About ships only with Taylor's words.
+- R has no mobile menu panel; the builder adds one. The "See your business" pop-up and the Concierge widget are ported from the live site's `assets/`.
+- `booking.html` (the calendar on `/api/booking`) stays, repointed from "free audit call" to a demo call.
+- `dealers.html` (no prices) folds into the car-lots CRM page.
 
 ## 12. Verification (before asking for the go, and after deploy)
 
