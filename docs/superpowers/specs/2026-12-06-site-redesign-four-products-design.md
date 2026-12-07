@@ -30,6 +30,12 @@ Why now: the live site still runs the old offer (audits, SEO jobs, marketing, ab
 | AI receptionist hand-off | "Ai should not hand off to a human unless they are selecting a number for a specific extension. I don't want it to be I want to talk to Toby and it transfers to toby." No page may say the AI transfers to a person on request. |
 | Free audit and one-time SEO jobs (Get Found, Google Business Profile fix, etc.) | "those come off, we can revamp it to be more tailored to the new site." They leave the site now. A new free offer that fits the four products comes later (section 9). |
 | Main button | "Try the CRM" opens a request form, not a login (2026-11-21, still standing). |
+| AI answering vs AI booking (2026-12-07) | "If they have a website they can still get AI booking from the website just not through the phone if they dont have our phone plan. So the AI booking can stay and the AI answering should be on the phone plan only." |
+| Free audit inside the CRM, and the pop-up (2026-12-07) | "get rid of that we are going to change the pop up quiz to be asking them how much they spend on their CRM, website, phone and accounting." |
+| LedgerPro feed (2026-12-07) | "they dont send it there today but I am in the process of building it so it is available for every customer with our CRM" |
+| Website ownership (2026-12-07) | "customer owns it and pays for the upkeep server ect... We will set everything up for them." |
+| Lawyer (2026-12-07) | "No lawyer set up we can just make sure we disclose that when we deliver the website." |
+| What a line is (2026-12-07) | "We can have a 10 person team with 1 line and several extensions, that will be included in the $99 but if they want completely new line it will be another 99" |
 | Look | Keep Concept R's look ("start designing it with what we have already done"). |
 
 ## 3. What is sold (from the facts file `vault/platter/facts/top-shelf-business-solutions.json`)
@@ -37,9 +43,10 @@ Why now: the live site still runs the old offer (audits, SEO jobs, marketing, ab
 | Product | Price and terms |
 |---|---|
 | Signature plan (the CRM) | $99/mo for 1 to 10 users; $199/mo for 11 to 25; 26+ call for pricing. Month to month, 30 days' notice, no setup fee, free setup and import of the customer list, free data export. Multi-location is call for pricing. Built for the owner's industry; a custom layout or a custom CRM for their industry is still $99/mo. |
-| Phone line | $99/mo per line. Includes AI call answering, AI phone booking, recordings, and Telnyx usage up to $99 a month; usage over $99 is billed as overage, and the customer sees their Telnyx usage on a page in the CRM. No setup fee; Top Shelf absorbs 10DLC registration. Port the current number or get a new one. Only sold with the CRM. |
-| Website | $499 one time. Mobile-friendly custom design built by Top Shelf, built so Google can read it (on-page basics, no ongoing SEO service), a contact/booking form that feeds the CRM, a logo if needed. Sold with or without the CRM. Hosting stays out of the copy. |
-| LedgerPro | $50/mo add-on to the CRM. No QuickBooks sync. Not tax advice. |
+| Phone line | $99/mo per line. One line serves the whole team: one number with several extensions is included. Each completely new line (another number) is another $99/mo. Includes AI call answering (AI answering is sold only with the phone plan), AI phone booking, recordings, and Telnyx usage up to $99 a month; usage over $99 is billed as overage, and the customer sees their Telnyx usage on a page in the CRM. No setup fee; Top Shelf absorbs 10DLC registration. Port the current number or get a new one. Only sold with the CRM. |
+| Website | $499 one time. Mobile-friendly custom design built by Top Shelf, built so Google can read it (on-page basics, no ongoing SEO service), a contact/booking form that feeds the CRM, a logo if needed. Sold with or without the CRM. The customer owns it and pays its upkeep (server and the like) directly; Top Shelf sets everything up for them. No monthly fee to Top Shelf. |
+| AI booking | Comes from the website (the AI chat on the customer's site books into the CRM), with or without the phone plan. Booking by phone needs the phone plan. |
+| LedgerPro | $50/mo add-on to the CRM. No QuickBooks sync. Not tax advice. The CRM feed is being built for every Top Shelf CRM customer; today it runs for the Dealer Suite only. |
 
 ## 4. Goals, non-goals, anti-goals
 
@@ -60,6 +67,7 @@ Why now: the live site still runs the old offer (audits, SEO jobs, marketing, ab
 **Anti-goals (a failure even if it "works")**
 - Any old product, price or service on a live page, in JSON-LD, `llms.txt` or the sitemap: audits, SEO jobs, Get Found, marketing, ads, social, POS, the old plans, "blend", the $50 phone line.
 - A Phone page feature that doesn't work for a customer today.
+- AI phone answering offered outside the phone plan.
 - Any line saying the AI receptionist passes a caller to a person on request.
 - LedgerPro offered on its own, or the phone offered without the CRM.
 - A real business or person in sample screens or sample sites, or a sample without its "Sample" label.
@@ -76,7 +84,9 @@ Why now: the live site still runs the old offer (audits, SEO jobs, marketing, ab
 ### Site-wide
 - **Nav:** CRM · Websites · Phone · LedgerPro · Industries · Pricing · Contact. On the right: Log in (to `crm.topshelfsolutions.io`) and the **Try the CRM** button. Phone menu: the same items in R's mobile panel.
 - **Footer:** (469) 833-3033, contact@topshelfsolutions.io, DFW, the four products, Industries, Compare, About, FAQ, Privacy, Terms.
-- Keep R's dark black and gold, Light/Dark switch, Center stage story and the "See your business" pop-up (pick your industry, see its website and CRM side by side). The Concierge chat widget stays, with its scripts re-pointed at the four products (no audit, no SEO jobs).
+- Keep R's dark black and gold, Light/Dark switch and Center stage story.
+- **The pop-up becomes a spend quiz** (Taylor, 2026-12-07): it asks what the visitor spends each month on a CRM, a website, a phone system and accounting, then shows that next to Top Shelf's prices for the same four, and ends at Try the CRM. It uses only their own numbers and our prices; no market stats or savings claims beyond that arithmetic. It replaces the old "Find your gap" quiz and R's "See your business" pop-up. "See your business" (pick your industry, see its website and CRM side by side) moves into the Industries page as an in-page picker (my call).
+- The Concierge chat widget stays. Its AI answers come from the CRM (`AiReceptionist::notes()`/`chatInstructions()`), which still pitch the free audit and SEO; those are rewritten for the four products (prerequisite below). The fallback script in `assets/site.js` is rewritten here.
 - The secondary call to action next to Try the CRM is "Call or text (469) 833-3033".
 
 ### Home (`index.html`)
@@ -96,10 +106,10 @@ Starts from R's home. Changes in **bold**.
 R's CRM page as built: Linear-style hero, the feature groups (win the work, run the day, get paid, reviews, automations), done from a phone (App Store app or web app), For your team, Your data and security, how it works (demo, setup, go live), the terms in plain words, built for your trade (custom layout or custom CRM at $99), pricing, FAQ, CTA. **Changes:** phone and AI lines follow the Phone page rule (below), LedgerPro appears as the add-on, and nothing says the AI hands off to a person on request.
 
 ### Websites (`websites.html`)
-R's Websites page: $499 one time, what's included, the gallery of the 12 sample sites (always samples, never real prospects), how it gets built, the form feeding the CRM. **Changes:** a clear "Just want a website?" path (bought on its own, its own Get a website form) and a "Pair it with the CRM" section. The website FAQ lines the Judge flagged on 2026-11-30 ("you don't need the plan to buy it", "Do you do ongoing SEO? No.", "Is there a monthly fee for the website? No.") need Taylor's confirmation before they ship; the first is now confirmed by his "yes" on standalone websites.
+R's Websites page: $499 one time, what's included, **you own it: you pay the upkeep (server and the like) directly and we set everything up for you**, the gallery of the 12 sample sites (always samples, never real prospects), how it gets built, the form feeding the CRM. **Changes:** a clear "Just want a website?" path (bought on its own, its own Get a website form) and a "Pair it with the CRM" section. The website FAQ lines the Judge flagged on 2026-11-30: "you don't need the plan to buy it" (confirmed: standalone yes) and "Is there a monthly fee for the website?" (answer now: no fee to Top Shelf; you pay the upkeep, such as the server, directly) can ship. "Do you do ongoing SEO? No." still needs Taylor's OK. The AI chat that books into the CRM is offered with the website.
 
 ### Phone (`phone.html`), new
-- Hero: one business number for the whole team, inside the CRM, $99/mo per line.
+- Hero: one business number for the whole team, inside the CRM, $99/mo per line. One line covers a team (several extensions included); another number is another $99.
 - **Option A rule:** the page lists only features that work for a customer today, and each phase adds its features when it merges. The builder lists the live features from the CRM's `main` branch at build time, and Taylor confirms the list (section 10, question 1).
 - What the $99 covers: usage up to $99, overage billed, the usage page, no setup fee, keep your number or get a new one, texting registration handled for you.
 - Telnyx's published rates (R's Compare table, with the date read) and the worked example.
@@ -108,7 +118,8 @@ R's Websites page: $499 one time, what's included, the gallery of the 12 sample 
 - FAQ, CTA.
 
 ### LedgerPro (`ledgerpro.html`), new
-- Hero: bookkeeping that fills itself from the CRM, $50/mo, added to the Signature plan.
+- Hero: bookkeeping that connects to your Top Shelf CRM, $50/mo, added to the Signature plan.
+- The CRM feed is being built for every customer (Taylor, 2026-12-07). Until it ships for an industry, the page says it's rolling out and names no industry it doesn't yet cover; "fills itself from the CRM" waits until the feed is live for all (my call).
 - What it does. **The feature list must be added to the facts file and approved by Taylor first** (section 10, question 2). The candidates, from the LedgerPro project notes: double-entry books, bank import and reconciliation, receipt capture with approval, invoices, mileage, a 1099 center, a tax center, an accountant read-only login, multi-company, two-step login, an audit log, backups, and the CRM feed.
 - What it isn't: no QuickBooks sync; not tax advice.
 - How it connects: CRM payments and invoices flow into the books.
@@ -130,7 +141,7 @@ One form: name, business, phone, email, industry, number of users, **what you're
 - **Switching to Top Shelf (`switching.html`):** we import your customers, port your number, 30 days' notice, no contract. Fold this into Compare if it comes out thin (builder's call).
 - **About (`about.html`):** needs Taylor's own words. Ship without it if he hasn't written them; the footer link appears with the page.
 - **FAQ (`faq.html`):** every product's FAQ in one place.
-- **Privacy (`privacy.html`) and Terms (`terms.html`):** privacy is rewritten for the four products, terms are new. Both carry the SMS/10DLC language. Legal text gets counsel's review before it's used for 10DLC; the builder drafts it from the current `privacy.html`.
+- **Privacy (`privacy.html`) and Terms (`terms.html`):** privacy is rewritten for the four products, terms are new. Both carry the SMS/10DLC language. No lawyer is lined up (Taylor, 2026-12-07): the builder drafts both from the current `privacy.html`, and the site ships with those drafts. Taylor's "disclose that when we deliver the website" means the website terms (customer owns it, pays upkeep) are also stated in writing at delivery.
 
 ## 7. URLs, redirects and removals
 
@@ -155,6 +166,12 @@ One form: name, business, phone, email, industry, number of users, **what you're
   - Add the live phone feature list.
 - The phone and the AI receptionist are described by the Phone page rule everywhere, not just on the Phone page (section 10, question 1).
 
+## 8a. Prerequisites in `top-shelf-crm` (each on its own branch, merged only with Taylor's go, before the site goes live)
+
+1. Remove the house workflow "New Website Lead → Free Audit" (`LifecycleWorkflows::freeAuditFlow`), so a Contact form lead no longer texts an audit offer or queues an audit PDF. Taylor: "get rid of that". The lead alert's "Gap Finder (free audit)" label goes too.
+2. Rewrite `AiReceptionist::notes()` and `chatInstructions()` for the four products (no free audit, no SEO, no Google Business Profile work). The builder checks whether the phone receptionist shares this text and keeps Top Shelf's own phone answers right.
+3. `/api/website-lead` accepts the product-interest field and the spend-quiz answers.
+
 ## 9. Out of scope, next projects
 
 1. **SEO page rebuild** for the new direction (Taylor's decision). It gets its own brainstorm, and it uses the keyword banks already pulled (`docs/seo-aeo-plan.md`, the 2026-09-10 keyword artifacts).
@@ -164,14 +181,16 @@ One form: name, business, phone, email, industry, number of users, **what you're
 
 ## 10. Questions for Taylor
 
-Raised by the builder check (2026-12-06), most important first. Answers go here before the doc is approved.
+Raised by the builder check (2026-12-06) and answered by Taylor on 2026-12-07 (his words in section 2):
 
-1. **AI receptionist under Option A.** The $99 line "includes AI call answering, AI phone booking, recordings" (facts file, 2026-12-02), and R names the AI receptionist on home, the CRM page, every industry CRM card and Compare. For customer businesses, the AI receptionist is phase 5 of the phone build and AI booking is phase 6. The only AI receptionist on `main` today (`app/Support/AiReceptionist.php`) is Top Shelf's own. Does Option A also take the AI lines off the price boxes and the rest of the site until they ship? Most of R's pages depend on the answer, and so does the $198 comparison.
-2. **Old offer inside the CRM.** Every Contact form post fires the house workflow "New Website Lead → Free Audit" (`LifecycleWorkflows::freeAuditFlow`), which can text the lead and queues an audit PDF. The Concierge chat's AI answers come from `AiReceptionist::notes()`, which says "Every new client starts with a free audit" and pitches local SEO and Google Business Profile work. Both are in `top-shelf-crm`, not this repo. Does launch wait for those to change?
-3. **LedgerPro feed.** The LedgerPro CRM feed built so far is for the Dealer Suite. Does every industry CRM feed LedgerPro today? If not, "fills itself from the CRM" needs a qualifier.
-4. **Websites: hosting and monthly fee.** Standalone buyers will ask where the site lives, whether they own it, and whether there's ever a monthly fee. "Hosting stays out of the copy" leaves that open.
-5. **Counsel and launch.** Does the new site wait for counsel's Privacy and Terms, or ship with drafts and swap counsel's version in later? Is a lawyer lined up?
-6. **What is a line?** Does a 10-person team need one $99 line or more? Does each extra number (per location, per person) cost $99?
+1. AI answering vs AI booking: AI booking stays on the site (from the website's AI chat); AI phone answering is listed only with the phone plan.
+2. Old offer in the CRM: removed (section 8a). The pop-up becomes the spend quiz.
+3. LedgerPro feed: Dealer Suite only today, being built for every CRM customer. The LedgerPro page says so honestly (section 6).
+4. Websites: the customer owns the site and pays its upkeep; Top Shelf sets it all up.
+5. Lawyer: none. The site ships with drafted Privacy and Terms.
+6. A line: one number with several extensions for the team is one $99 line; each new number is another $99.
+
+Still open, small: whether "Do you do ongoing SEO? No." ships on the Websites FAQ.
 
 ## 11. My calls (for Taylor to check)
 
