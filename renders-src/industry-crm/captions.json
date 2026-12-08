@@ -494,12 +494,6 @@
     "device": "phone",
     "role": "Pet owner · Clinic page",
     "caption": "The clinic's own page: book the overdue visit, see the drop-off and the deposit paid."
-   },
-   {
-    "file": "6-ai-receptionist-m.webp",
-    "device": "phone",
-    "role": "Inbox · Urgent call",
-    "caption": "On the phone line, the AI receptionist gives no advice. It takes a message, and only a keypad extension reaches a person."
    }
   ]
  }

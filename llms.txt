@@ -13,7 +13,7 @@ Top Shelf sells four products: the Top Shelf CRM, a website, Top Shelf Phone and
 
 ## Good to know
 
-- AI call answering and booking come only with the Top Shelf Phone line.
+- AI call answering and AI phone booking come only with the Top Shelf Phone line.
 - AI booking also works from the chat on the website.
 - LedgerPro is only sold with the CRM.
 - Top Shelf Phone is only sold with the CRM.

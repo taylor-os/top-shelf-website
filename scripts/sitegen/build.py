@@ -182,7 +182,8 @@ def eyebrow(t):
 
 
 def faq(items, h="Straight answers", sub="", sid="faq"):
-    rows = "".join(f'<details class="qa reveal"><summary>{e(q["q"])}</summary><p>{e(q["a"])}</p></details>' for q in items)
+    more = lambda q: f'<p><a class="more" href="{q["more"]["href"]}">{e(q["more"]["text"])} →</a></p>' if q.get("more") else ""
+    rows = "".join(f'<details class="qa reveal"><summary>{e(q["q"])}</summary><p>{e(q["a"])}</p>{more(q)}</details>' for q in items)
     s = f'<p class="lede">{e(sub)}</p>' if sub else ""
     return f'<section class="sec faq" id="{sid}"><div class="wrap narrow"><h2 class="h2 reveal">{e(h)}</h2>{s}<div class="qas">{rows}</div></div></section>'
 
@@ -310,6 +311,9 @@ GA = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"
 </script>"""
 
 
+SAMPLE_PAGES = {"index.html", "crm.html", "industries.html", "websites.html"}
+
+
 def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=(), scripts=()):
     """One page. `scripts` are site-relative paths of extra scripts, loaded after the shared ones."""
     pre = cx.pre
@@ -327,6 +331,8 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
     foot_nav = "".join(f'<a href="{pre}{h}">{t}</a>' for h, t in products + more)
     ld = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
                  for d in [breadcrumb(path, title, canon), *jsonld])
+    # The sample-data note shows only where sample screens or sample sites are on the page.
+    sample_note = f'<p class="wrap fine">{e(C["sample_note"])}</p>' if path in SAMPLE_PAGES or path.startswith("industries/") else ""
     quiz = ""
     if path not in NO_QUIZ:  # the spend quiz reuses pricing.js, so it loads first (once) and the quiz after it
         sq = json.dumps(C["spend_quiz"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -382,7 +388,7 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
       <p><a href="{B["phone_href"]}">{e(B["phone"])}</a> · <a href="mailto:{e(B["email"])}">{e(B["email"])}</a></p></div>
     <nav class="foot-nav" aria-label="Footer">{foot_nav}</nav>
   </div>
-  <p class="wrap fine">{e(C["sample_note"])}</p>
+  {sample_note}
 </footer>
 <script src="{GSAP}" defer></script>
 <script src="{ST}" defer></script>
@@ -754,7 +760,7 @@ def websites():
 {faq([q for q in w["faq"] if w["show_ongoing_seo_answer"] or q["q"] != ONGOING_SEO_Q])}
 {closing(cx, w["closing"], site=True)}
 '''
-    return shell(cx, "websites.html", f"Top Shelf websites: {web_price} one time, every lead into your CRM", w["sub"], body, "websites.html")
+    return shell(cx, "websites.html", f"Top Shelf websites: {web_price} one time, every lead into your CRM when you have one", w["sub"], body, "websites.html")
 
 
 def pricing_page():
@@ -965,7 +971,7 @@ def faq_groups():
            ("phone", C["phone"]["faq"]), ("ledgerpro", C["ledgerpro"]["faq"]), ("pricing", C["pricing_page"]["faq"])]
     seen, out = set(), []
     for key, items in raw:
-        items = [{"q": faq_fill(key, q["q"]), "a": faq_fill(key, q["a"])} for q in items]
+        items = [{**q, "q": faq_fill(key, q["q"]), "a": faq_fill(key, q["a"])} for q in items]
         items = [q for q in items if q["q"] not in seen]
         seen.update(q["q"] for q in items)
         out.append((key, items))
@@ -1191,7 +1197,7 @@ Top Shelf sells four products: the Top Shelf CRM, a website, Top Shelf Phone and
 
 ## Good to know
 
-- AI call answering and booking come only with the Top Shelf Phone line.
+- AI call answering and AI phone booking come only with the Top Shelf Phone line.
 - AI booking also works from the chat on the website.
 - LedgerPro is only sold with the CRM.
 - Top Shelf Phone is only sold with the CRM.

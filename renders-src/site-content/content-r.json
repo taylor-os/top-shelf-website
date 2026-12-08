@@ -155,7 +155,7 @@
     {"key": "crm", "name": "Top Shelf CRM", "href": "crm.html", "addon": false,
      "body": "Booking, dispatch, estimates, invoices, card payments and review requests in one app, with free setup."},
     {"key": "website", "name": "Website", "href": "websites.html", "addon": false,
-     "body": "A custom site that works on a phone and sends every request to your CRM. Buy it on its own or with the CRM."},
+     "body": "A custom site that works on a phone. With the CRM, every request lands in it. Buy it on its own or with the CRM."},
     {"key": "phone", "name": "Top Shelf Phone", "href": "phone.html", "addon": true,
      "body": "One number for your whole team, with several extensions, call recordings, and AI call answering and booking on the phone line."},
     {"key": "ledgerpro", "name": "LedgerPro", "href": "ledgerpro.html", "addon": true,
@@ -276,14 +276,14 @@
     "how_it_works": [
       {"step": "1", "title": "Tap Try the CRM", "body": "Fill out a short form about your business and how you keep track of customers today."},
       {"step": "2", "title": "We call you, then send a demo", "body": "We talk through how your business runs, then send you a demo of the CRM."},
-      {"step": "3", "title": "We set it up for free", "body": "We set up the CRM, bring your customer list over and get your phone line on. Then you text your first estimate or invoice."}
+      {"step": "3", "title": "We set it up for free", "body": "We set up the CRM, bring your customer list over and, if you add a phone line, get it on. Then you text your first estimate or invoice."}
     ],
     "day_one": {
       "h": "Your setup checklist",
       "body": "We do the setup for free. Here's what's done before you send your first invoice.",
       "items": [
         "Your customer list is brought over from what you use now",
-        "Your phone line is on, with your number ported over or a new one",
+        "If you add a phone line, it's on, with your number ported over or a new one",
         "Your number is registered for business texting (10DLC)",
         "Your team has their logins, and you've chosen what each person sees",
         "Your online booking page is taking appointments",
@@ -323,8 +323,8 @@
       {"q": "Who sets it up, and is there a setup fee?", "a": "We do, and there's no setup fee. We set up the CRM for you, bring your existing customer list over and handle the texting registration."},
       {"q": "How long does setup take?", "a": "It depends on your business and what you need set up. We go over that on your demo call."},
       {"q": "What does a phone line cost, exactly?", "a": "$99 a month per line. A phone line includes AI call answering and booking, call recordings and up to $99 of usage. Telnyx, the phone carrier we use, publishes its rates: $1 a month for the number, from $0.007 a minute for outgoing calls, $0.004 per text plus a carrier fee, and about $0.06 a minute when the AI receptionist on your phone line answers. If a line's usage at those rates goes over $99 in a month, you pay the overage. You can see each line's usage in the app, and the rate list is on the Compare page."},
-      {"q": "Can I keep my business number?", "a": "Yes. You can port the number you have now, or we set you up with a new one. We handle the text registration (10DLC) at no charge. Each line is $99 a month."},
-      {"q": "Will my callers know it's an AI?", "a": "Yes. On a phone line, the AI receptionist tells callers it's an AI. It takes a message, and only a keypad extension reaches a person. If you'd rather not use AI, calls can go to voicemail for a specific person or a general mailbox."},
+      {"q": "Can I keep my business number?", "a": "Yes. You can port the number you have now, or we set you up with a new one. We handle the text registration (10DLC) at no charge. Each line is $99 a month and includes up to $99 of phone usage; anything over is billed as overage."},
+      {"q": "Will my callers know it's an AI?", "a": "Yes. On a phone line, the AI receptionist tells callers it's an AI. When the AI answers, a caller reaches a person only by pressing an extension. If you'd rather not use AI, calls can go to voicemail for a specific person or a general mailbox."},
       {"q": "Does it answer the phone when I'm busy or closed?", "a": "Yes. With a phone line, the AI receptionist answers 24/7 and books the job. If a call still slips by, the caller gets a text back right away."},
       {"q": "What does it cost to take cards?", "a": "Card payments run through Helcim. If your current processor can be ported in, you can keep using it. Ask us and we'll give you the rates."},
       {"q": "Can customers pay from their phone?", "a": "Yes. You text the invoice, and they pay by card from the link."},
@@ -379,8 +379,8 @@
         ["Texts sent", "$0.004 per message part, plus a carrier fee (AT&T $0.0035, T-Mobile and Verizon $0.0045, a few small carriers more)", "telnyx.com/pricing/messaging", "https://telnyx.com/pricing/messaging"],
         ["Texts received", "$0.004 per message part, plus a carrier fee (AT&T $0.0035, T-Mobile $0.0025, Verizon none)", "telnyx.com/pricing/messaging", "https://telnyx.com/pricing/messaging"],
         ["Picture texts (MMS), sent", "$0.015 per message part, plus a carrier fee (AT&T $0.009, T-Mobile $0.01, Verizon $0.007)", "telnyx.com/pricing/messaging", "https://telnyx.com/pricing/messaging"],
-        ["Calls the AI receptionist answers", "About $0.06 a minute: $0.05 for the voice engine, about $0.0064 for the AI model and from $0.0032 for the call. The voice engine is billed per call in whole minutes.", "telnyx.com/pricing/voice-ai", "https://telnyx.com/pricing/voice-ai"],
-        ["Text registration (10DLC), monthly", "Usually $1.50 to $10 a month for the texting campaign, depending on its type (franchises pay more)", "support.telnyx.com (10DLC fees)", "https://support.telnyx.com/en/articles/5634625-10dlc-fees-and-charges"]
+        ["Calls the AI receptionist answers", "About $0.06 a minute: $0.05 for the voice engine, about $0.0064 for the AI model and from $0.0032 for the call.", "telnyx.com/pricing/voice-ai", "https://telnyx.com/pricing/voice-ai"],
+        ["Text registration (10DLC), monthly", "Usually $1.50 to $10 a month for the texting campaign, depending on its type", "support.telnyx.com (10DLC fees)", "https://support.telnyx.com/en/articles/5634625-10dlc-fees-and-charges"]
       ],
       "examples": [
         "A month with 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI receptionist on the phone line and a low-volume texting campaign comes to about $35 at these rates, well inside the $99.",
@@ -457,12 +457,12 @@
 
   "websites": {
     "eyebrow": "Professional websites",
-    "h1": "A website that works on a phone and sends every lead to your CRM.",
-    "sub": "We design and build a custom site for your business for $499, one time. It's built so Google can read it, and every request someone sends from it goes straight into the Top Shelf CRM.",
+    "h1": "A website that works on a phone, and sends every lead into your CRM when you have one.",
+    "sub": "We design and build a custom site for your business for $499, one time. It's built so Google can read it, and with the CRM, every request someone sends from it lands in the Top Shelf CRM.",
     "includes": [
       {"title": "A custom design, built by us", "body": "We design the site around your business, and it works on any phone."},
       {"title": "Built so Google can read it", "body": "Clear page titles, descriptions, headings and structure, so Google can tell what you do. This is part of the build. It isn't an ongoing SEO service."},
-      {"title": "A contact and booking form that feeds the CRM", "body": "Every request lands in your CRM, so it's waiting for you in the morning instead of sitting in an inbox."},
+      {"title": "A contact and booking form", "body": "With the CRM, every request lands in it, so it's waiting for you in the morning instead of sitting in an inbox."},
       {"title": "A logo, if you need one", "body": "No logo yet, or one you've outgrown? We make one as part of the build."},
       {"title": "One price, one time", "body": "$499, paid once. There's no monthly bill from Top Shelf for the website, and you can buy it with the CRM or on its own."}
     ],
@@ -482,7 +482,7 @@
     "how_it_works": [
       {"step": "1", "title": "Tell us about your business", "body": "Tap Get a website and fill out the short form, or call or text (469) 833-3033."},
       {"step": "2", "title": "We design and build it", "body": "We build a custom site around your business, your services and how customers reach you."},
-      {"step": "3", "title": "Requests land in your CRM", "body": "Once the site is live, every form someone sends shows up in your CRM, ready for a call back."}
+      {"step": "3", "title": "With the CRM, requests land in it", "body": "Once the site is live, and if you have the CRM, every form someone sends shows up there, ready for a call back."}
     ],
     "samples": {
       "h": "Sample sites we've built",
@@ -490,14 +490,14 @@
       "extra_note": "Linewright Mobile Dent Co. is one more auto sample, for a mobile repair business."
     },
     "faq": [
-      {"q": "How much does a website cost, and what's included?", "a": "$499 one time. That covers a custom design built by us that works on any phone, a site built so Google can read it, a contact and booking form that feeds the CRM, and a logo if you need one."},
+      {"q": "How much does a website cost, and what's included?", "a": "$499 one time. That covers a custom design built by us that works on any phone, a site built so Google can read it, a contact and booking form (with the CRM, every request lands in it), and a logo if you need one."},
       {"q": "Do I need the CRM to buy the website?", "a": "No. You can buy the website on its own for $499 one time, or with the CRM."},
       {"q": "Do I need a new website to use the CRM?", "a": "No. The CRM works with the website you have now, and the plan adds an AI chatbot to it. If you want a new site, it's $499 one time."},
       {"q": "Is there a monthly fee for the website?", "a": "Not to Top Shelf. The website is $499, paid once. You own it and pay its upkeep, such as the server, directly."},
       {"q": "Do you do ongoing SEO?", "a": "No. The site is built so Google can read it: clear titles, descriptions, headings and structure. That's part of the build, not an ongoing service."},
       {"q": "How long does it take to build?", "a": "It depends on the site. We go over that on your call."},
       {"q": "Who pays for the server and upkeep?", "a": "You do, directly. You own the website, and we set everything up for you. We go over the website terms with you when we deliver the site."},
-      {"q": "Can I see examples?", "a": "Yes. The sample sites on this page are made-up businesses we built to show the kind of work we do, each paired with a sample CRM."},
+      {"q": "Can I see examples?", "a": "Yes. The sample sites are made-up businesses we built to show the kind of work we do, each paired with a sample CRM.", "more": {"href": "websites.html#samples", "text": "See the sample sites"}},
       {"q": "How do I get started?", "a": "Tap Get a website and fill out the short form, or call or text (469) 833-3033. We call you to talk it through."}
     ],
     "closing": {
@@ -537,7 +537,7 @@
         "title": "Your numbers",
         "items": [
           "Keep the number you have now, and we port it over. Or get a new number.",
-          "Add a main number and as many more as you need: a second location, a marketing number, a direct line for one person.",
+          "Add a main number and as many more as you need: a second location, a marketing number, a direct line for one person. Each new number is another {price} a month.",
           "Every number has its own call flow.",
           "Outgoing calls show your business name as the caller ID."
         ]
@@ -719,7 +719,7 @@
       },
       {
         "q": "Can my whole team use one line?",
-        "a": "Yes. One line covers a team with several extensions. A completely new number is another {price}."
+        "a": "Yes. One line covers a team with several extensions. A completely new number is another {price}. Each line includes up to {price} of phone usage a month, and anything over is billed as overage."
       },
       {
         "q": "Do I need the CRM?",
@@ -820,7 +820,7 @@
       "name": "Professional website",
       "price": "$499",
       "period": "one time",
-      "body": "A custom design that works on any phone, built so Google can read it, with a contact and booking form that feeds the CRM, and a logo if you need one. You can buy it on its own or with the CRM."
+      "body": "A custom design that works on any phone, built so Google can read it, with a contact and booking form (with the CRM, every request lands in it), and a logo if you need one. You can buy it on its own or with the CRM."
     },
     "terms": [
       "No setup fee",
@@ -992,7 +992,7 @@
         "owners_ask": [
           {"q": "Will you sign a BAA?", "a": "Yes. A BAA is available on request."},
           {"q": "Do appointment reminders cut no-shows?", "a": "Appointment reminders go out by text on their own, at the time you choose. In medical studies, text reminders cut missed appointments by about a quarter (BMJ Open review, 2016)."},
-          {"q": "Will lunch-hour calls get answered?", "a": "Yes. With a phone line, the AI receptionist answers 24/7 and books the appointment. It takes a message, and only a keypad extension reaches someone at the front desk."}
+          {"q": "Will lunch-hour calls get answered?", "a": "Yes. With a phone line, the AI receptionist answers 24/7 and books the appointment. When the AI answers, a caller reaches a person only by pressing an extension."}
         ]
       },
       "legal": {
@@ -1006,7 +1006,7 @@
           "A matters board for the whole firm"
         ],
         "owners_ask": [
-          {"q": "Will intake calls get answered after hours?", "a": "Yes. With a phone line, the AI receptionist answers 24/7 and tells callers it's an AI. It takes a message, and only a keypad extension reaches a person. Or calls can go to voicemail for a specific attorney or a general mailbox."},
+          {"q": "Will intake calls get answered after hours?", "a": "Yes. With a phone line, the AI receptionist answers 24/7 and tells callers it's an AI. When the AI answers, a caller reaches a person only by pressing an extension. Or calls can go to voicemail for a specific attorney or a general mailbox."},
           {"q": "Who on my staff sees what?", "a": "You decide. With role-based access, you choose what each person can see and do."},
           {"q": "Can it fit how my firm works?", "a": "We can change the layout and screens, or build a custom CRM for your firm, at the same $99 a month."}
         ]
@@ -1039,7 +1039,7 @@
         ],
         "owners_ask": [
           {"q": "Do appointment reminders cut no-shows?", "a": "Appointment reminders go out by text on their own, at the time you choose. In medical studies, text reminders cut missed appointments by about a quarter (BMJ Open review, 2016)."},
-          {"q": "Will worried callers reach someone after hours?", "a": "With a phone line, the AI receptionist answers 24/7 and books the visit. Only a keypad extension reaches a person on your team."},
+          {"q": "Will worried callers reach someone after hours?", "a": "With a phone line, the AI receptionist answers 24/7 and books the visit. When the AI answers, a caller reaches a person only by pressing an extension."},
           {"q": "Can pet owners pay from their phone?", "a": "Yes. The invoice goes out by text, and they pay by card from the link."}
         ]
       }
@@ -1100,10 +1100,10 @@
     ]
   },
 
-  "sample_note": "Every business, person and number shown here is a made-up sample. The screens show the kind of setup we build for each industry.",
+  "sample_note": "Sample screens and sample sites use made-up businesses and data. They show the kind of setup we build for each industry.",
   "pricing_page": {
     "title": "Top Shelf pricing: the CRM by team size, plus phone, LedgerPro and a $499 website",
-    "desc": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 for 11 to 25. Phone is $99 a line, LedgerPro is $50, and a website is $499 one time. No setup fee, no contract.",
+    "desc": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 for 11 to 25. Phone is an add-on by the line, LedgerPro is $50, and a website is $499 one time. No setup fee, no contract.",
     "eyebrow": "Pricing",
     "h1": "Pick your team size and watch the total add up.",
     "sub": "The CRM is one flat price by team size. Tick the phone line or LedgerPro if you want them and the monthly total updates. No setup fee and no contract.",
@@ -1129,7 +1129,7 @@
     "website": {
       "h": "A website, $499 one time",
       "lede": "Buy it with or without the CRM. Either way it's one price, paid once.",
-    "body": "A custom design that works on any phone, built so Google can read it, with a contact and booking form that sends leads to you, and into the CRM if you have it, and a logo if you need one.",
+    "body": "A custom design that works on any phone, built so Google can read it, with a contact and booking form (with the CRM, every request lands in it), and a logo if you need one.",
       "ownership": "Your business owns it and pays its upkeep, such as the server, directly. We set everything up for you, and there's no monthly fee to Top Shelf for the website."
     },
     "usage": {
@@ -1240,7 +1240,7 @@
     "consent_and": "and",
     "consent_sms": "SMS Terms",
     "submit": "Send it",
-    "fine": "We never share your info. No credit card. No commitment.",
+    "fine": "We never sell your info. No credit card. No commitment.",
     "error_tail": "Please call or text {phone} or email {email}. We don't want to lose your request.",
     "direct_h": "Rather just talk?",
     "direct_body": "Call or text {phone}, or email {email}.",
@@ -1382,6 +1382,7 @@
     "website_note": "{ours} one time. You own it and pay its upkeep.",
     "total_you": "You pay {theirs} a month.",
     "total_ours": "Top Shelf is {ours} a month.",
+    "crm_added": "That total includes the {crm} CRM, because phone and LedgerPro are sold with it.",
     "total_call": "For a team this size we quote a price on a call.",
     "diff": "Ours is {diff} less a month.",
     "none": "Type at least one number and we'll show you.",

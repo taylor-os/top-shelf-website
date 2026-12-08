@@ -468,8 +468,8 @@ def test_concierge_fallback():
         assert price in strings
     assert re.search(r"\$50[^'\"]*LedgerPro|LedgerPro[^'\"]*\$50", strings)
     assert "source: 'website-chat'" in js_
-    assert "https://top-shelf-production.up.railway.app/api/website-lead" in js_
-    assert "https://top-shelf-production.up.railway.app/api/website-chat" in js_
+    assert "https://top-shelf-production.up.railway.app" in js_
+    assert "chatCrmUrl('/api/website-lead', location)" in js_ and "chatCrmUrl('/api/website-chat', location)" in js_
     assert all("assets/site/concierge.js" in check.read(p) for p in check.page_paths())
     # F12: one yes/no SMS consent step, the Contact form's 10DLC wording, sent as a boolean
     for text in ("Message frequency varies", "Msg &amp; data rates may apply", "Reply STOP", "HELP",
@@ -521,3 +521,34 @@ def test_about_only_with_taylors_words():
     has = bool(json.loads((build.ROOT / "renders-src/site-content/content-r.json").read_text(encoding="utf-8")).get("about"))
     assert (build.ROOT / "about.html").is_file() == has
     assert all(("about.html" in check.read(p)) == has for p in check.page_paths())
+
+
+SAMPLE_PAGES = ["index.html", "crm.html", "industries.html", "websites.html"]
+
+
+def test_sample_note_only_where_samples_show():
+    """C2: the made-up-data note sits on pages with sample screens or sites, never on pricing, terms or the like."""
+    note = build.C["sample_note"]
+    assert "made-up" in note and "sample screens" in note.lower()
+    for p in check.page_paths():
+        has = note in check.read(p)
+        assert has == (p in SAMPLE_PAGES or p.startswith("industries/")), p
+
+
+def test_website_crm_link_only_with_the_crm():
+    """I1: no page says the website sends/feeds requests to the CRM unless 'with the CRM' is in the same sentence."""
+    bad = re.compile(r"sends every (request|lead) to your CRM|feeds the CRM", re.I)
+    for p in check.page_paths():
+        for s in re.split(r"(?<=[.!?])\s+", check.visible_text(check.read(p))):
+            assert not bad.search(s) or "with the crm" in s.lower(), (p, s)
+
+
+def test_every_phone_price_answer_and_meta_has_overage():
+    """I6: each FAQ answer (also quoted alone in the FAQPage JSON-LD) and each meta description that gives the $99 line price carries the overage note."""
+    price = re.compile(r"\$99 (a month )?(a|per|for each) (phone )?line|\bline (is|costs) \$99|another \$99", re.I)
+    for _, items in build.faq_groups():
+        for q in items:
+            assert not price.search(q["a"]) or OVERAGE.search(q["a"]), q["q"]
+    for p in check.page_paths():
+        m = re.search(r'<meta name="description" content="([^"]*)"', check.read(p))
+        assert not (m and price.search(m.group(1))) or OVERAGE.search(m.group(1)), p
