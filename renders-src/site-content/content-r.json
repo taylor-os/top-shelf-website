@@ -835,7 +835,19 @@
   "industries": {
     "h1": "One business, one website, one CRM.",
     "sub": "Pick your industry to see a sample business with its website and its CRM side by side. They share a name and a look, the way yours would.",
-    "picker_label": "Pick your industry",
+    "picker": {
+      "label": "Pick your industry",
+      "h": "See your business",
+      "body": "Pick an industry and the sample website and CRM below switch to match.",
+      "website_label": "Sample website",
+      "crm_label": "Sample CRM",
+      "crm_link": "See this industry's CRM",
+      "website_link": "See its website"
+    },
+    "your_business": {
+      "eyebrow": "Everyone else",
+      "link_label": "More on building around you"
+    },
     "owners_ask_h": "What owners in this business ask",
     "per_industry": {
       "home-services": {
@@ -1036,6 +1048,55 @@
   "custom": {
     "h": "Don't see your business? We'll build it around you.",
     "body": "Every screen you see here can change. We can rework the layout and screens to fit how you work, or build a custom CRM for your industry. It's still $99 a month for up to 10 users."
+  },
+
+  "dealers_walkthrough": {
+    "eyebrow": "Walkthrough",
+    "h": "One app, a screen for each job",
+    "body": "Your owner, sales manager, salespeople, finance manager, service advisor and technicians each sign in to their own view. Each role sees what it needs. Cost and gross stay hidden from the people who shouldn't see them, and an audit log records who changed what.",
+    "lot": "Mesquite Creek Motors",
+    "demo_note": "Each part of the lot gets its own day below. The screens come from a demo lot called Mesquite Creek Motors, and every name, car and number in them is made up.",
+    "roles": [
+      {
+        "key": "owner",
+        "eyebrow": "The owner's day",
+        "h": "Know where things stand before you get in",
+        "intro": "Open the app over coffee and Home shows what needs you: deals waiting on your OK, leads nobody has called yet, and deals ready to fund. At your desk, Reports has the month in front of you.",
+        "screens": [
+          {"file": "owner-desktop.webp", "kind": "desktop", "role": "Owner, Reports",
+           "alt": "Sample screen: Mesquite Creek Motors, the Reports page on a computer, Sales tab",
+           "caption": "Reports, Sales tab: cars sold, gross, closing rate and days to sell for the month, each compared with the period before."},
+          {"file": "owner-phone.webp", "kind": "phone", "role": "Owner, Home",
+           "alt": "Sample screen: Mesquite Creek Motors, Home on a phone, owner view",
+           "caption": "Home on a phone: deals that need your OK, leads waiting, deals by stage, and new leads nobody has contacted yet."}
+        ]
+      },
+      {
+        "key": "sales",
+        "eyebrow": "The salesperson's day",
+        "h": "Work the lot with a phone in your hand",
+        "intro": "The Sales tab shows a salesperson the leads waiting, their own customers and cars, and today's ups, right on the phone.",
+        "screens": [
+          {"file": "sales-phone.webp", "kind": "phone", "role": "Salesperson, Sales tab",
+           "alt": "Sample screen: Mesquite Creek Motors, the Sales tab on a phone, leads waiting for a salesperson",
+           "caption": "The Sales tab: leads waiting for a salesperson, each with a Call button and a Take it button."}
+        ]
+      },
+      {
+        "key": "finance",
+        "eyebrow": "The finance manager's day",
+        "h": "Track every deal until the money is in",
+        "intro": "The Deals page lists every financed deal by stage: working, needs a new lender, ready to fund, contract out, funded and paid. Finance starts the day there.",
+        "screens": []
+      },
+      {
+        "key": "service",
+        "eyebrow": "The service and shop day",
+        "h": "The shop on one board",
+        "intro": "The service advisor writes repair orders for lot cars and for customers' cars and moves them across the shop board. Technicians keep their phone on the fender and work from their own list.",
+        "screens": []
+      }
+    ]
   },
 
   "sample_note": "Every business, person and number shown here is a made-up sample. The screens show the kind of setup we build for each industry."

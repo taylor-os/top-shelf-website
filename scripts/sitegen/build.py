@@ -747,20 +747,54 @@ def websites():
     return shell(cx, "websites.html", f"Top Shelf websites: {web_price} one time, every lead into your CRM", w["sub"], body, "websites.html")
 
 
+def picker(cx):
+    """The "See your business" picker: 12 radio chips and a sample website and CRM that swap in place (assets/site/picker.js)."""
+    pk = C["industries"]["picker"]
+    chips, first = [], None
+    for p in PAIRS:
+        d = first_desktop(p["slug"])
+        if not d:
+            continue
+        web, crm = cx.web_img(p, "d"), cx.crm_img(p["slug"], d["file"])
+        first = first or (p, web, crm, d)
+        chips.append(f'<button type="button" class="syb-chip" role="radio" aria-checked="{"true" if len(chips) == 0 else "false"}" '
+                     f'tabindex="{0 if len(chips) == 0 else -1}" data-slug="{p["slug"]}" data-business="{e(p["business"])}" '
+                     f'data-role="{e(d["role"])}" data-web="{e(web)}" data-crm="{e(crm)}">{e(p["industry_label"])}</button>')
+    p, web, crm, d = first
+    return f'''<section class="sec syb-sec" id="see-your-business" aria-labelledby="syb-h" hidden><div class="wrap">
+<h2 class="h2 reveal" id="syb-h">{e(pk["h"])}</h2><p class="lede reveal">{e(pk["body"])}</p>
+<div class="syb" data-picker>
+  <p class="syb-l" id="syb-l">{e(pk["label"])}</p>
+  <div class="syb-chips" role="radiogroup" aria-labelledby="syb-l">{"".join(chips)}</div>
+  <div class="syb-show" aria-live="polite">
+    <p class="syb-biz"><span class="h3" data-biz>{e(p["business"])}</span></p>
+    <div class="syb-shots">
+      {browser(web, f'Sample website: {p["business"]}', pk["website_label"], False, "syb-web")}
+      {desk(crm, f'Sample CRM: {p["business"]}, {d["role"]}', pk["crm_label"], False, "syb-crm")}
+    </div>
+    <p class="ind-links"><a class="btn btn-ghost btn-sm" data-crm-link href="industries/{p["slug"]}-crm.html">{e(pk["crm_link"])}</a><a class="btn btn-ghost btn-sm" data-web-link href="industries/{p["slug"]}-website.html">{e(pk["website_link"])}</a></p>
+  </div>
+</div>
+</div></section>'''
+
+
 def industries():
     cx = Ctx(0)
     ind = C["industries"]
-    chips = "".join(f'<li><a href="#{p["slug"]}">{e(p["industry_label"])}</a></li>' for p in PAIRS)
     rows = []
     for p in PAIRS:
         pi = ind["per_industry"][p["slug"]]
         d = first_desktop(p["slug"])
-        crm = desk(cx.crm_img(p["slug"], d["file"]), f'Sample CRM: {p["business"]}', "Sample CRM", cls="ind-crm") if d \
-            else f'<figure class="dev dev-desk ind-crm is-missing" data-missing="{e(p["business"])}"></figure>'
+        crm = desk(cx.crm_img(p["slug"], d["file"]), f'Sample CRM: {p["business"]}', "Sample CRM", cls="ind-crm") if d             else f'<figure class="dev dev-desk ind-crm is-missing" data-missing="{e(p["business"])}"></figure>'
         rows.append(f'''<article class="ind" id="{p["slug"]}" aria-labelledby="h-{p["slug"]}">
 <div class="ind-head"><p class="pair-ind">{e(p["industry_label"])} · {e(p["business"])}</p><h2 class="h3" id="h-{p["slug"]}">{e(pi["headline"])}</h2></div>
 <div class="ind-vis">{browser(cx.web_img(p, "d"), f'Sample website: {p["business"]}', "Sample website", cls="ind-web")}{crm}</div>
 <p class="ind-links"><a class="btn btn-ghost btn-sm" href="industries/{p["slug"]}-website.html">The website</a><a class="btn btn-ghost btn-sm" href="industries/{p["slug"]}-crm.html">The CRM</a><a class="ind-live" href="{cx.live(p)}">Open the live sample site →</a></p>
+</article>''')
+    yb = ind["your_business"]
+    rows.append(f'''<article class="ind ind-else" id="your-business" aria-labelledby="h-your-business">
+<div class="ind-head">{eyebrow(yb["eyebrow"])}<h2 class="h3" id="h-your-business">{e(C["custom"]["h"])}</h2><p class="lede">{e(C["custom"]["body"])}</p>
+<p><a class="more" href="crm.html#your-business">{e(yb["link_label"])} →</a></p>{ctas(cx)}</div>
 </article>''')
     body = f'''
 <section class="hero hero-page">
@@ -768,15 +802,30 @@ def industries():
   <div class="wrap hero-in">{eyebrow("Industries")}<h1 class="h1 h-split">{split_words(ind["h1"])}</h1>
   <p class="lede hero-sub">{e(ind["sub"])}</p></div>
 </section>
-<nav class="picker" aria-label="{e(ind["picker_label"])}"><div class="wrap"><p class="picker-l">{e(ind["picker_label"])}</p><ul>{chips}</ul></div></nav>
+{picker(cx)}
 <section class="sec inds"><div class="wrap">{"".join(rows)}</div></section>
-<section class="sec closing"><div class="wrap narrow center"><h2 class="h2 reveal">{e(C["custom"]["h"])}</h2><p class="lede reveal">{e(C["custom"]["body"])}</p>{ctas(cx)}</div></section>
 '''
-    return shell(cx, "industries.html", "Industries: one business, one website, one CRM", ind["sub"], body, "industries.html")
+    return shell(cx, "industries.html", "Industries: one business, one website, one CRM", ind["sub"], body, "industries.html", scripts=("assets/site/picker.js",))
+
+
+def walkthrough(cx):
+    """The dealer walkthrough on the car-lots CRM page: one block per role, each screen labelled Sample."""
+    w = C["dealers_walkthrough"]
+    blocks = []
+    for r in w["roles"]:
+        figs = "".join(f'<li class="reveal">{(desk if sc["kind"] == "desktop" else phone)(f"{cx.pre}assets/dealers/{sc["file"]}", sc["alt"], "Sample screens · " + sc["role"], cls="wt-" + sc["kind"])}'
+                       f'<p class="cap">{e(sc["caption"])}</p></li>' for sc in r["screens"])
+        shots = f'<ul class="wt-shots">{figs}</ul>' if figs else ""
+        blocks.append(f'''<article class="wt" id="walkthrough-{r["key"]}" aria-labelledby="wt-h-{r["key"]}">{eyebrow(r["eyebrow"])}
+<h3 class="h3" id="wt-h-{r["key"]}">{e(r["h"])}</h3><p class="lede">{e(r["intro"])}</p>{shots}</article>''')
+    return (f'<section class="sec" id="walkthrough" aria-labelledby="wt-h"><div class="wrap">{eyebrow(w["eyebrow"])}<h2 class="h2 reveal" id="wt-h">{e(w["h"])}</h2>'
+            f'<p class="lede reveal">{e(w["body"])}</p><p class="sample-tag">Sample screens · {e(w["lot"])}</p>'
+            f'<p class="fine">{e(w["demo_note"])}</p>{"".join(blocks)}</div></section>')
 
 
 def ind_crm(p):
     cx = Ctx(1)
+    phone_ = ADDON["phone"]
     pi = C["industries"]["per_industry"][p["slug"]]
     cap = CAPS.get(p["slug"], {})
     sc = screens(p["slug"])
@@ -803,10 +852,11 @@ def ind_crm(p):
   <p class="sample-tag">Sample screens · {e(p["business"])}</p>{built}
   {gallery}
 </div></section>
+{walkthrough(cx) if p["slug"] == "car-lots" else ""}
 <section class="sec"><div class="wrap two">
   <div><h2 class="h2 reveal">What {e(p["business"])} gets</h2><ul class="ticks">{gets}</ul></div>
   <div class="pcard reveal"><h3>{e(C["pricing"]["plan"]["name"])}</h3><p class="pcard-p"><b>{e(C["pricing"]["plan"]["tiers"][0]["price"])}</b> {e(C["pricing"]["plan"]["tiers"][0]["period"])}, {e(C["pricing"]["plan"]["tiers"][0]["users"])}</p>
-  <p class="pcard-line">Plus $99 a month per phone line, which includes AI call answering and booking, call recordings and up to $99 of usage. <a href="../compare.html#phone-line">How the phone line is billed</a></p>
+  <p class="pcard-line">Add a phone line, {e(phone_["label"])} {e(phone_["period"])}, with AI call answering and booking and call recordings included. {e(phone_["overage"])} <a href="../phone.html">About the phone line</a></p>
   <p>{e(C["custom"]["body"])}</p><p class="ind-links"><a class="btn btn-ghost btn-sm" href="{p["slug"]}-website.html">See its website</a><a class="btn btn-ghost btn-sm" href="../crm.html">Everything the CRM does</a></p></div>
 </div></section>
 {faq(pi["owners_ask"], C["industries"]["owners_ask_h"])}

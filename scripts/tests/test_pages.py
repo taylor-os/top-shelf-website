@@ -254,3 +254,69 @@ def test_ledgerpro_is_add_on_only_and_price_has_one_source():
     assert "isn't sold on its own" in t and build.ADDON["ledgerpro"]["label"] in t
     assert 'href="contact.html?want=crm"' in check.read("ledgerpro.html")  # the shared header button is unchanged
     assert len(re.findall(r'href="contact\.html\?want=crm,ledgerpro"', check.read("ledgerpro.html"))) >= 2
+
+
+# ---------- Task 8: industries hub, picker, pair pages, dealer walkthrough ----------
+
+def test_industries_picker():
+    s = check.read("industries.html")
+    grp = re.search(r'role="radiogroup".*?</div>', s, re.S).group(0)
+    chips = re.findall(r'<button[^>]*role="radio"[^>]*>', grp)
+    assert len(chips) == 12 and 'aria-checked="true"' in chips[0]
+    assert all('aria-checked="false"' in c for c in chips[1:])
+    for c in chips:
+        for attr in ("data-web", "data-crm"):
+            assert (build.ROOT / re.search(attr + r'="([^"]+)"', c).group(1)).is_file()
+    assert 'id="your-business"' in s and 'href="crm.html#your-business"' in s
+    assert "assets/site/picker.js" in s
+    assert len(re.findall(r'<article class="ind"', s)) == 12            # the no-JS rows stay
+    assert re.search(r'<div class="syb" data-picker', s)
+
+
+def test_industries_picker_panel_is_a_labelled_sample():
+    s = check.read("industries.html")
+    panel = re.search(r'<div class="syb-show".*?</section>', s, re.S).group(0)
+    assert panel.count("<img") == 2 and all(a.startswith("Sample") for a in re.findall(r'<img[^>]*alt="([^"]*)"', panel))
+    assert "Sample" in check.visible_text(panel)
+
+
+def test_picker_js_swaps_images_and_handles_arrow_keys():
+    js = (build.ROOT / "assets/site/picker.js").read_text(encoding="utf-8")
+    for needle in ("function pick", "ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", "Home", "End",
+                   "aria-checked", "data-web", "data-crm", "alt"):
+        assert needle in js, needle
+
+
+def test_pair_pages_sell_the_crm_and_addon():
+    for p in build.PAIRS:
+        path = f"industries/{p['slug']}-crm.html"
+        t = check.visible_text(check.read(path))
+        assert "Top Shelf CRM" in t and "$99" in t, path
+        assert phone_price_without_overage(check.read(path)) == [], path       # F6
+        card = section_card(path)
+        assert 'href="../phone.html"' in card and "compare.html#phone-line" not in check.read(path)
+        assert build.ADDON["phone"]["overage"] in check.visible_text(card)
+
+
+def section_card(path):
+    return re.search(r'<div class="pcard reveal">.*?</div>', check.read(path), re.S).group(0)
+
+
+def test_dealer_walkthrough():
+    s = check.read("industries/car-lots-crm.html")
+    sec = section("industries/car-lots-crm.html", "walkthrough")
+    # Three of the eight branch screens show stock, deal or RO numbers or a plate; those were dropped (see the report).
+    kept = {"owner": ("desktop", "phone"), "sales": ("phone",)}
+    for role, kinds in kept.items():
+        for kind in kinds:
+            assert f"assets/dealers/{role}-{kind}.webp" in sec
+            assert (build.ROOT / f"assets/dealers/{role}-{kind}.webp").is_file()
+    for role in ("finance", "service"):
+        assert f"assets/dealers/{role}" not in s
+    assert sorted(p.name for p in (build.ROOT / "assets/dealers").glob("*.webp")) == \
+        ["owner-desktop.webp", "owner-phone.webp", "sales-phone.webp"]
+    t = check.visible_text(s)
+    assert "Full Suite" not in t and "Basic" not in t and "Sample" in check.visible_text(sec)
+    for role in ("owner", "sales", "finance", "service"):
+        assert f'id="walkthrough-{role}"' in sec
+    assert all(a.startswith("Sample") for a in re.findall(r'<img[^>]*alt="([^"]*)"', sec))
