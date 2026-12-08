@@ -286,6 +286,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (min-width:900px){.two{grid-template-columns:1fr 1fr;gap:72px}}
 .ticks,.xs{display:grid;gap:14px;margin-top:28px}
 .ticks li,.xs li{display:flex;gap:14px;align-items:flex-start;color:var(--text)}
+.ticks li:not(:has(>.tick,>.x)){display:block}
 .tick,.x{flex:none;width:22px;height:22px;border-radius:50%;margin-top:2px;background:rgb(var(--acc-rgb) / .16);border:1px solid rgb(var(--hi-rgb) / .5);position:relative}
 .tick::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid var(--acc-hi);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .x::before,.x::after{content:"";position:absolute;left:10px;top:5px;width:2px;height:11px;background:var(--acc-hi);transform:rotate(45deg)}
