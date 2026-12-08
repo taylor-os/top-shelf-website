@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PAIRS = ROOT / "renders-src" / "industry-crm" / "pairs.json"
-CONTENT = ROOT / "renders-src" / "site-content" / "content.json"
+CONTENT = ROOT / "renders-src" / "site-content" / "content-r.json"
 
 
 def test_pairs_registry():
@@ -23,8 +23,8 @@ def test_content_prices():
     text = CONTENT.read_text(encoding="utf-8")
     for price in ["$99", "$199", "$50", "$499"]:
         assert price in text, price
-    for banned in ["$299", "$899", "$2,500", "$1,500", "$495", "Essentials",
-                   "Platinum", "free audit", "Local SEO"]:
+    for banned in ["$899", "$2,500", "$1,500", "$495", "Essentials",
+                   "Platinum", "Signature", "free audit", "Local SEO"]:
         assert banned.lower() not in text.lower(), banned
 
 

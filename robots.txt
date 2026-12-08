@@ -7,6 +7,5 @@
 User-agent: *
 Allow: /
 Disallow: /demo/
-Disallow: /preview/concepts-2026-11/
 
 Sitemap: https://www.topshelfsolutions.io/sitemap.xml
