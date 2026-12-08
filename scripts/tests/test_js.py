@@ -78,6 +78,17 @@ def test_lead_payload_sanitizes_spend(spend, want):
 
 
 @pytest.mark.parametrize("q,want", [("?want=crm,ledgerpro", ["crm", "ledgerpro"]), ("?want=website", ["website"]),
-                                    ("?want=bogus", []), ("", [])])
+                                    ("?want=bogus", []), ("", []),
+                                    ("?want=%E0%A4%A", []), ("?want=CRM, phone", ["crm", "phone"]),
+                                    ("?want=%20Website%20,LedgerPro", ["website", "ledgerpro"])])
 def test_want_from_query(q, want):
     assert js("assets/site/contact.js", f"wantFromQuery({json.dumps(q)})") == want
+
+
+def test_non_json_200_is_not_ok():
+    path = (build.ROOT / "assets/site/contact.js").as_posix()
+    code = (f"const m=require({json.dumps(path)});"
+            "m.readReply({ok:true,json:()=>Promise.reject(new Error('x'))}).then(d=>console.log(JSON.stringify(d)));")
+    out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == {"ok": False}
+    assert "ok: r.ok" not in (build.ROOT / "assets/site/booking.js").read_text(encoding="utf-8")

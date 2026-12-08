@@ -119,7 +119,7 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ first_name: form.first_name.value.trim(), email: email, phone: phone, slot: slot.iso, sms_consent: form.sms_consent.checked })
     })
-      .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (d) {
         if (d && d.ok) {
           el.innerHTML = stateHTML(

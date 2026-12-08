@@ -1267,11 +1267,11 @@
     "pricing_link": "See pricing"
   },
   "thank_you": {
-    "title": "Thanks, we have your request | Top Shelf Business Solutions",
-    "desc": "We have your request. A real person from Top Shelf will call you, then send you a demo.",
-    "eyebrow": "Request received",
-    "h1": "Thanks, we have your request.",
-    "sub": "A real person from Top Shelf will call you. After that, we send you a demo.",
+    "title": "Thanks for reaching out | Top Shelf Business Solutions",
+    "desc": "Here is what happens after you contact Top Shelf: we call you, then send you a demo.",
+    "eyebrow": "Thank you",
+    "h1": "Thanks for reaching out.",
+    "sub": "Here is what happens next: we call you, then send you a demo.",
     "next_h": "What happens next",
     "next": [
       {
@@ -1325,14 +1325,6 @@
     "direct": "Prefer to talk now? Call or text {phone} or email {email}.",
     "faq_h": "Good to know",
     "faq": [
-      {
-        "q": "How long is the call?",
-        "a": "Usually 15 to 20 minutes. Long enough to show you something useful, short enough to respect your day."
-      },
-      {
-        "q": "Is it really free?",
-        "a": "Yes. No credit card, no commitment, no obligation to buy anything."
-      },
       {
         "q": "What do I need to have ready?",
         "a": "Nothing. Just your name and a way to reach you."

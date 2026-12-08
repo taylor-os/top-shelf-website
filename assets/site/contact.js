@@ -8,8 +8,15 @@ var SPEND_MAX = 100000; // the CRM rejects the whole lead if a spend value is ou
 function wantFromQuery(search) {
   var m = /[?&]want=([^&]*)/.exec(search || "");
   if (!m) return [];
-  var want = decodeURIComponent(m[1]).split(",");
+  var raw;
+  try { raw = decodeURIComponent(m[1]); } catch (x) { return []; } // a malformed query must not break the page
+  var want = raw.split(",").map(function (t) { return t.trim().toLowerCase(); });
   return INTERESTS.filter(function (k) { return want.indexOf(k) !== -1; });
+}
+
+// The server's JSON, or {ok:false} when the body is not JSON: only a real {ok:true} counts as sent.
+function readReply(r) {
+  return r.json().catch(function () { return { ok: false }; });
 }
 
 // Only the four spend keys, only finite numbers from 0 to SPEND_MAX. Null when nothing is left.
@@ -43,7 +50,7 @@ function leadPayload(fields, spend, page) {
   return payload;
 }
 
-if (typeof module === "object" && module.exports) module.exports = { leadPayload: leadPayload, wantFromQuery: wantFromQuery };
+if (typeof module === "object" && module.exports) module.exports = { leadPayload: leadPayload, wantFromQuery: wantFromQuery, readReply: readReply };
 
 if (typeof document !== "undefined") {
   (function () {
@@ -86,7 +93,7 @@ if (typeof document !== "undefined") {
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(payload)
       })
-        .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
+        .then(readReply)
         .then(function (d) {
           if (d && d.ok) { location.href = "thank-you.html"; return; }
           fail("We couldn't send that just now.");

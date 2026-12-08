@@ -55,3 +55,13 @@ def test_thank_you():
 def test_forms_have_no_old_offer_words():
     for p in ("contact.html", "thank-you.html", "booking.html"):
         assert not re.search(r"\baudit|Signature", check.visible_text(check.read(p)), re.I), p
+
+
+def test_thank_you_claims_nothing_received():
+    t = check.visible_text(check.read("thank-you.html")).lower()
+    assert "we have your request" not in t and "received" not in t and "we call you" in t and "demo" in t
+
+
+def test_booking_faq_has_no_unsourced_claims():
+    t = check.visible_text(check.read("booking.html")).lower()
+    assert "15 to 20" not in t and "really free" not in t
