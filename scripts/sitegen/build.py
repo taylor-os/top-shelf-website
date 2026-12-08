@@ -682,6 +682,33 @@ def phone_page():
     return shell(cx, "phone.html", f'Top Shelf Phone: one business number for your team, {ADDON["phone"]["label"]} a line', ph["h1"] + " Calls, texts, call flows and an AI receptionist in the Top Shelf CRM.", body, "phone.html")
 
 
+LEDGER_WANT = "contact.html?want=crm,ledgerpro"  # the contact form ticks the CRM and LedgerPro
+
+
+def ledgerpro():
+    cx = Ctx(0)
+    lp = C["ledgerpro"]
+    px = lambda t: t.replace("{price}", ADDON["ledgerpro"]["label"])   # the price is stored once, in pricing.addons
+    # ponytail: the features section renders only once Taylor approves a list (owner gate); items are plain strings
+    feats = (f'<section class="sec" id="features"><div class="wrap narrow"><h2 class="h2 reveal">What LedgerPro does</h2>'
+             f'<ul class="ticks">{ticks(lp["features"])}</ul></div></section>') if lp["features"] else ""
+    body = f'''
+<section class="hero hero-page" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">{eyebrow(lp["eyebrow"])}<h1 class="h1 h-split">{split_words(lp["h1"])}</h1>
+  <p class="lede hero-sub">{e(px(lp["sub"]))}</p>{ctas(cx, crm_href=LEDGER_WANT)}</div>
+</section>
+<section class="sec" id="feed"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["feed"]["h"])}</h2><p class="lede reveal">{e(lp["feed"]["body"])}</p></div></section>
+{feats}
+<section class="sec" id="isnt"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["isnt"]["h"])}</h2><ul class="ticks">{ticks(lp["isnt"]["items"])}</ul></div></section>
+<section class="sec" id="connects"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["connects"]["h"])}</h2><p class="lede reveal">{e(lp["connects"]["body"])}</p>
+  <p class="reveal"><a class="more" href="crm.html">See the CRM →</a></p></div></section>
+{faq([{"q": px(q["q"]), "a": px(q["a"])} for q in lp["faq"]])}
+{closing(cx, lp["closing"], crm_href=LEDGER_WANT)}
+'''
+    return shell(cx, "ledgerpro.html", f'LedgerPro: bookkeeping for Top Shelf CRM customers, {ADDON["ledgerpro"]["label"]} a month', px(lp["h1"] + " " + lp["sub"]), body, "ledgerpro.html")
+
+
 ONGOING_SEO_Q = "Do you do ongoing SEO?"  # shown only when websites.show_ongoing_seo_answer is true (waiting on Taylor)
 
 
@@ -815,7 +842,7 @@ def ind_web(p):
     return shell(cx, f'industries/{p["slug"]}-website.html', f'{p["business"]} sample website, {p["industry_label"]}', pi["website_intro"], body, "industries.html")
 
 
-PAGES = {"index.html": home, "crm.html": crm, "compare.html": compare, "websites.html": websites, "phone.html": phone_page, "industries.html": industries}
+PAGES = {"index.html": home, "crm.html": crm, "compare.html": compare, "websites.html": websites, "phone.html": phone_page, "ledgerpro.html": ledgerpro, "industries.html": industries}
 for _p in PAIRS:
     PAGES[f'industries/{_p["slug"]}-crm.html'] = lambda p=_p: ind_crm(p)
     PAGES[f'industries/{_p["slug"]}-website.html'] = lambda p=_p: ind_web(p)

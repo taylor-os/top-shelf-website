@@ -221,3 +221,36 @@ def test_phone_ai_never_transfers_on_request():
     ai = check.visible_text(re.search(r'<article[^>]*id="f-ai-receptionist".*?</article>', check.read("phone.html"), re.S).group(0))
     assert "It never transfers the call because a caller asked" in ai
     assert "Only a caller who presses an extension on the keypad reaches a person" in ai
+
+
+# ---------- Task 7: the LedgerPro page ----------
+
+def test_ledgerpro_page():
+    s = check.read("ledgerpro.html")
+    t = check.visible_text(s).lower()
+    assert "$50" in t and "crm" in t
+    assert any("quickbooks" in x and re.search(r"\bno\b|doesn't|does not", x) for x in check.sentences(t))
+    assert any("tax advice" in x and "not" in x for x in check.sentences(t))
+    feed = check.visible_text(section("ledgerpro.html", "feed")).lower()
+    for p in build.PAIRS:
+        assert p["industry_label"].lower() not in feed
+    assert "dealer" not in feed and "fills itself" not in t
+    assert ('id="features"' in s) == bool(build.C["ledgerpro"]["features"])
+    assert 'href="contact.html?want=crm,ledgerpro"' in s
+
+
+def test_ledgerpro_feed_is_rolling_out_not_live():
+    """The owner gate: no invented feature list, and the feed is described as being built, never as live."""
+    assert build.C["ledgerpro"]["features"] == []
+    assert "features" not in ids("ledgerpro.html")
+    assert ids("ledgerpro.html") == ["hero", "feed", "isnt", "connects", "faq"]
+    feed = check.visible_text(section("ledgerpro.html", "feed")).lower()
+    assert "being built" in feed and "rolling out" in feed
+    assert not re.search(r"\b(is live|goes live|automatic(ally)?|fills? itself)\b", check.visible_text(check.read("ledgerpro.html")).lower())
+
+
+def test_ledgerpro_is_add_on_only_and_price_has_one_source():
+    t = check.visible_text(check.read("ledgerpro.html"))
+    assert "isn't sold on its own" in t and build.ADDON["ledgerpro"]["label"] in t
+    assert 'href="contact.html?want=crm"' in check.read("ledgerpro.html")  # the shared header button is unchanged
+    assert len(re.findall(r'href="contact\.html\?want=crm,ledgerpro"', check.read("ledgerpro.html"))) >= 2
