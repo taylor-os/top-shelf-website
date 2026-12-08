@@ -1099,5 +1099,80 @@
     ]
   },
 
-  "sample_note": "Every business, person and number shown here is a made-up sample. The screens show the kind of setup we build for each industry."
+  "sample_note": "Every business, person and number shown here is a made-up sample. The screens show the kind of setup we build for each industry.",
+  "pricing_page": {
+    "title": "Top Shelf pricing: the CRM by team size, plus phone, LedgerPro and a $499 website",
+    "desc": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 for 11 to 25. Phone is $99 a line, LedgerPro is $50, and a website is $499 one time. No setup fee, no contract.",
+    "eyebrow": "Pricing",
+    "h1": "Pick your team size and watch the total add up.",
+    "sub": "The CRM is one flat price by team size. Tick the phone line or LedgerPro if you want them and the monthly total updates. No setup fee and no contract.",
+    "bundle": {
+      "h": "Your monthly total",
+      "users_label": "Team size",
+      "users": {
+        "1-10": "1 to 10 users",
+        "11-25": "11 to 25 users",
+        "26+": "26 or more users"
+      },
+      "crm_note": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 a month for 11 to 25. With 26 or more users, or more than one location, call for pricing.",
+      "phone_label": "Top Shelf Phone",
+      "phone_body": "{phone} a month per line. One number with several extensions is included, and each new number is another $99. Includes up to $99 of phone usage a month, and anything over is billed as overage.",
+      "lines_label": "Phone lines",
+      "ledgerpro_label": "LedgerPro",
+      "ledgerpro_body": "LedgerPro is {ledgerpro} a month. It's bookkeeping that goes with the CRM, so you need the CRM and can't buy it on its own.",
+      "total_label": "Per month",
+      "total_note": "That's the CRM plus whatever you ticked. The website below is a separate, one-time price.",
+      "call_note": "26 or more users, or more than one location? Call {phone} and we'll price it.",
+      "example": "Example: the CRM for up to 10 users plus one phone line is $198 a month, the $99 plan and the $99 line."
+    },
+    "website": {
+      "h": "A website, $499 one time",
+      "lede": "Buy it with or without the CRM. Either way it's one price, paid once.",
+      "ownership": "Your business owns it and pays its upkeep, such as the server, directly. We set everything up for you, and there's no monthly fee to Top Shelf for the website."
+    },
+    "usage": {
+      "h": "How phone usage works",
+      "body": "Each line includes up to $99 of phone usage a month, at Telnyx's published rates. If a line goes past that, the extra is billed as overage. You can see your usage on a page in the CRM.",
+      "link": "How the phone line works"
+    },
+    "terms_h": "On every plan",
+    "faq": [
+      {
+        "q": "Is there a setup fee?",
+        "a": "No setup fee. We set it up for you and bring your customer list over, free."
+      },
+      {
+        "q": "Is there a contract?",
+        "a": "No contract. It's month to month, and you give us 30 days notice to leave."
+      },
+      {
+        "q": "Can I take my data with me if I leave?",
+        "a": "Yes. There's no fee to export your data."
+      },
+      {
+        "q": "Do I have to buy the phone line or LedgerPro?",
+        "a": "No. Both are add-ons to the CRM, and neither is sold without it. The CRM works fine on its own."
+      },
+      {
+        "q": "What if I need a second phone number?",
+        "a": "One number with several extensions is included in a line. A completely new number is another $99 a month. Each line includes up to $99 of phone usage a month, and anything over is billed as overage."
+      },
+      {
+        "q": "What does the website cost?",
+        "a": "$499, one time, with or without the CRM. You own it and pay its upkeep directly, and we set everything up."
+      },
+      {
+        "q": "What if I have more than 25 users, or more than one location?",
+        "a": "Call us for pricing. The CRM price covers 1 to 25 users at one location."
+      },
+      {
+        "q": "Does the CRM price go up when I add people?",
+        "a": "Not until you pass 10 users. $99 a month covers 1 to 10 users, and 11 to 25 users is $199 a month."
+      }
+    ],
+    "closing": {
+      "h": "Want to see it with your own numbers?",
+      "body": "Fill out a short form. We call you, then send you a demo."
+    }
+  }
 }

@@ -331,3 +331,22 @@ def test_walkthrough_names_the_other_lot_and_makes_no_unfacted_claims():
 def test_picker_js_restores_hash_and_clears_is_missing():
     js = (build.ROOT / "assets/site/picker.js").read_text(encoding="utf-8")
     assert "location.hash" in js and "scrollIntoView" in js and 'remove("is-missing")' in js
+
+
+def test_pricing_page():
+    s = check.read("pricing.html"); t = check.visible_text(s).lower()
+    form = re.search(r'<form id="bundle".*?</form>', s, re.S).group(0)
+    assert re.findall(r'<option value="([^"]+)"', form) == ["1-10", "11-25", "26+"]
+    for name in ("phone", "lines", "ledgerpro"):
+        assert f'name="{name}"' in form
+    assert '<output id="bundle-total"' in form and "$99<" in form
+    web = check.visible_text(section("pricing.html", "website")).lower()
+    assert "$499" in web and "one time" in web and "with or without the crm" in web
+    assert "owns it" in web and "upkeep" in web and "set" in web
+    for phrase in ("$198", "no setup fee", "no contract", "export", "call for pricing", "overage", "another $99"):
+        assert phrase in t
+    assert 'href="phone.html' in s and "assets/site/pricing.js" in s
+    assert "<noscript>" in s and "$199" in re.search(r"<noscript>.*?</noscript>", s, re.S).group(0)
+    assert phone_price_without_overage(s) == []
+    assert 'href="contact.html?want=website"' in section("pricing.html", "website") and "Signature" not in s
+

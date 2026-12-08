@@ -747,6 +747,56 @@ def websites():
     return shell(cx, "websites.html", f"Top Shelf websites: {web_price} one time, every lead into your CRM", w["sub"], body, "websites.html")
 
 
+def pricing_page():
+    cx = Ctx(0)
+    pp, pr = C["pricing_page"], C["pricing"]
+    bd = pp["bundle"]
+    fill = lambda t: t.replace("{phone}", ADDON["phone"]["label"]).replace("{ledgerpro}", ADDON["ledgerpro"]["label"])
+    opts = "".join(f'<option value="{e(v)}">{e(bd["users"][v])}</option>' for v in ("1-10", "11-25", "26+"))
+    first = pr["plan"]["tiers"][0]["price"]
+    ns = "".join(f"<li>{e(t)}</li>" for t in (
+        f'{pr["plan"]["name"]}: {pr["plan"]["tiers"][0]["price"]} a month for 1 to 10 users, {pr["plan"]["tiers"][1]["price"]} a month for 11 to 25 users, call for pricing at 26 or more users or more than one location.',
+        fill(bd["phone_body"]).replace("{", ""), fill(bd["ledgerpro_body"]),
+        f'Website: {pr["website"]["price"]} {pr["website"]["period"]}, with or without the CRM.'))
+    wb, us = pp["website"], pp["usage"]
+    terms = "".join(f"<li>{e(t)}</li>" for t in pr["terms"])
+    body = f'''
+<section class="hero hero-page" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">{eyebrow(pp["eyebrow"])}<h1 class="h1 h-split">{split_words(pp["h1"])}</h1>
+  <p class="lede hero-sub">{e(pp["sub"])}</p>{ctas(cx)}</div>
+</section>
+<section class="sec" id="bundle-sec"><div class="wrap narrow">
+  <h2 class="h2 reveal" id="bundle-h">{e(bd["h"])}</h2>
+  <p class="lede reveal">{e(bd["crm_note"])}</p>
+  <form id="bundle" class="bundle reveal" aria-labelledby="bundle-h">
+    <div class="bf"><label for="b-users">{e(bd["users_label"])}</label><select id="b-users" name="users">{opts}</select></div>
+    <div class="bopt"><label class="chk"><input type="checkbox" name="phone"><span>{e(bd["phone_label"])}</span></label>
+      <p>{e(fill(bd["phone_body"]))}</p>
+      <div class="bf"><label for="b-lines">{e(bd["lines_label"])}</label><input id="b-lines" type="number" name="lines" min="1" max="20" value="1" disabled></div></div>
+    <div class="bopt"><label class="chk"><input type="checkbox" name="ledgerpro"><span>{e(bd["ledgerpro_label"])}</span></label>
+      <p>{e(fill(bd["ledgerpro_body"]))}</p></div>
+    <p class="btotal"><output id="bundle-total" aria-live="polite">{e(first)}</output> <span>{e(bd["total_label"])}</span></p>
+  </form>
+  <noscript><ul class="ticks">{ns}</ul></noscript>
+  <p class="fine reveal">{e(bd["total_note"])}</p>
+  <p class="example reveal">{e(bd["example"])}</p>
+  <p class="fine reveal">{e(fill(bd["call_note"]))}</p>
+</div></section>
+<section class="sec" id="website"><div class="wrap narrow">
+  <h2 class="h2 reveal">{e(wb["h"])}</h2><p class="lede reveal">{e(wb["lede"])}</p>
+  <p class="reveal">{e(pr["website"]["body"])}</p><p class="reveal">{e(wb["ownership"])}</p>
+  {ctas(cx, note=False, site=True)}
+</div></section>
+<section class="sec" id="usage"><div class="wrap narrow"><h2 class="h2 reveal">{e(us["h"])}</h2><p class="lede reveal">{e(us["body"])}</p>
+  <p class="reveal"><a class="more" href="phone.html">{e(us["link"])} →</a></p></div></section>
+<section class="sec" id="terms"><div class="wrap narrow"><h2 class="h2 reveal">{e(pp["terms_h"])}</h2><ul class="terms reveal">{terms}</ul></div></section>
+{faq(pp["faq"])}
+{closing(cx, pp["closing"])}
+'''
+    return shell(cx, "pricing.html", pp["title"], pp["desc"], body, "pricing.html", scripts=["assets/site/pricing.js"])
+
+
 def picker(cx):
     """The "See your business" picker: 12 radio chips and a sample website and CRM that swap in place (assets/site/picker.js)."""
     pk = C["industries"]["picker"]
@@ -892,7 +942,7 @@ def ind_web(p):
     return shell(cx, f'industries/{p["slug"]}-website.html', f'{p["business"]} sample website, {p["industry_label"]}', pi["website_intro"], body, "industries.html")
 
 
-PAGES = {"index.html": home, "crm.html": crm, "compare.html": compare, "websites.html": websites, "phone.html": phone_page, "ledgerpro.html": ledgerpro, "industries.html": industries}
+PAGES = {"index.html": home, "crm.html": crm, "compare.html": compare, "websites.html": websites, "phone.html": phone_page, "ledgerpro.html": ledgerpro, "pricing.html": pricing_page, "industries.html": industries}
 for _p in PAIRS:
     PAGES[f'industries/{_p["slug"]}-crm.html'] = lambda p=_p: ind_crm(p)
     PAGES[f'industries/{_p["slug"]}-website.html'] = lambda p=_p: ind_web(p)

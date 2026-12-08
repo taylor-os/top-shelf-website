@@ -1,0 +1,36 @@
+/* Pricing page: the monthly total for the CRM plus the add-ons the visitor ticks.
+   PRICES and clampLines are the one copy of the price table; the spend quiz reuses them.
+   The website is a one-time $499 and is never part of the monthly total. */
+var PRICES = { crm: { "1-10": 99, "11-25": 199 }, phone: 99, ledgerpro: 50 };
+
+// Phone lines: a whole number from 1 to 20. Anything that is not a number counts as 1.
+function clampLines(lines) {
+  var n = parseInt(lines, 10);
+  return isNaN(n) || n < 1 ? 1 : Math.min(n, 20);
+}
+
+// A number of dollars a month, or null when the team size needs a call (26+ or unknown).
+function bundleTotal(o) {
+  var crm = PRICES.crm[o.users];
+  if (typeof crm !== "number") return null;
+  return crm + (o.phone ? PRICES.phone * clampLines(o.lines) : 0) + (o.ledgerpro ? PRICES.ledgerpro : 0);
+}
+
+if (typeof module === "object" && module.exports) module.exports = { bundleTotal: bundleTotal, PRICES: PRICES, clampLines: clampLines };
+
+if (typeof document !== "undefined") {
+  (function () {
+    var form = document.getElementById("bundle");
+    var out = document.getElementById("bundle-total");
+    if (!form || !out) return;
+    function update() {
+      form.lines.disabled = !form.phone.checked;
+      var t = bundleTotal({ users: form.users.value, phone: form.phone.checked, lines: form.lines.value, ledgerpro: form.ledgerpro.checked });
+      out.textContent = t === null ? "Call for pricing" : "$" + t;
+    }
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); });
+    update();
+  })();
+}

@@ -781,3 +781,16 @@ main,.foot{position:relative}
 .wt-shots{display:grid;gap:36px;margin-top:28px;align-items:start}
 @media (min-width:860px){.wt-shots{grid-template-columns:2fr 1fr}.wt-shots:has(li:only-child){grid-template-columns:minmax(0,300px)}}
 .wt-shots .dev-phone{width:min(280px,72vw)}
+
+/* pricing page: the bundle picker */
+.bundle{display:grid;gap:18px;margin-top:28px;border:1px solid var(--line2);border-radius:var(--r);padding:26px;background:rgb(var(--surf-rgb) / .8)}
+.bf{display:grid;gap:6px;max-width:320px}
+.bf label,.chk{font-weight:600;color:var(--text)}
+.bf select,.bf input{font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+.bf input:disabled{opacity:.5}
+.bopt{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px}
+.bopt p{margin:0;color:var(--text2)}
+.chk{display:flex;align-items:center;gap:10px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.btotal{margin:0;border-top:1px solid var(--line);padding-top:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--text2)}
+.btotal output{font:600 clamp(2rem,6vw,3rem)/1 var(--disp);letter-spacing:-.03em;color:var(--text)}
