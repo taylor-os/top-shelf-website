@@ -460,3 +460,23 @@ def test_spend_quiz_stays_closed_after_dismiss():
         shown = pg.is_visible(".sq")
         b.close()
     assert not shown
+
+
+def test_concierge_fallback():
+    js_ = check.read("assets/site/concierge.js"); strings = check.js_strings(js_)
+    for price in ("$99", "$199", "$499", "$50"):
+        assert price in strings
+    assert re.search(r"\$50[^'\"]*LedgerPro|LedgerPro[^'\"]*\$50", strings)
+    assert "source: 'website-chat'" in js_
+    assert "https://top-shelf-production.up.railway.app/api/website-lead" in js_
+    assert "https://top-shelf-production.up.railway.app/api/website-chat" in js_
+    assert all("assets/site/concierge.js" in check.read(p) for p in check.page_paths())
+    # F12: one yes/no SMS consent step, the Contact form's 10DLC wording, sent as a boolean
+    for text in ("Message frequency varies", "Msg &amp; data rates may apply", "Reply STOP", "HELP",
+                 "Consent is not a condition of purchase"):
+        assert text in js_
+    assert "privacy.html#sms-terms" in js_
+    assert re.search(r"sms_consent\s*[:=]\s*(lead\.sms|!!|\w+\s*===)", js_) and "payload.sms_consent" in js_
+    # F6: a phone price in a scripted reply carries the overage line
+    bad = [s for s in check.sentences(strings) if PER_LINE.search(s) and not OVERAGE.search(s)]
+    assert bad == []

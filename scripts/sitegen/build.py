@@ -388,6 +388,7 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
 <script src="{LENIS}" defer></script>
 <script src="{pre}assets/site/motion.js" defer></script>
 <script src="{pre}assets/site/menu.js" defer></script>
+<script src="{pre}assets/site/concierge.js" defer></script>
 <script src="{pre}assets/events.js?v=1" defer></script>
 {extra}</body>
 </html>
