@@ -21,15 +21,21 @@
   "home": {
     "eyebrow": "The Top Shelf CRM, built in DFW",
     "h1": "One flat plan price. No contract. An app your whole team can use.",
-    "sub": "The Top Shelf CRM answers your calls, books the job, texts the estimate and the invoice, and asks for the review. $99 a month covers up to 10 people, with no contract and free setup. And we can build the website that feeds it.",
+    "sub": "The Top Shelf CRM books the job, texts the estimate and the invoice, and asks for the review. $99 a month covers up to 10 people, with no contract and free setup. Add a phone line, a website or LedgerPro when you want them.",
     "proof_points": [
-      "$99 a month for up to 10 people",
+      "One flat plan price",
       "Month to month, no contract",
       "Free setup",
-      "We bring your customer list over",
-      "Websites $499, one time"
+      "We bring your customer list over"
     ],
     "sections": {
+      "products": {
+        "eyebrow": "What we sell",
+        "h": "Four products. Start with the CRM.",
+        "body": "The CRM is the plan. The website works on its own or with it. The phone line and LedgerPro are add-ons to the CRM.",
+        "add_label": "Add to your CRM",
+        "link_label": "See details"
+      },
       "crm": {
         "eyebrow": "The CRM",
         "h": "What the CRM handles for you",
@@ -61,7 +67,7 @@
           {
             "label": "Paid add-ons",
             "problem": "Answering calls with AI costs extra. So do the review tool, the texting and the website chat.",
-            "answer": "Missed-call text back, booking, invoices by text, card payments, review requests and the website chatbot are all in the plan. The only other charge is the phone line, $99 a month per line, and the AI receptionist comes with it: it answers and books calls, records them, and up to $99 of usage is covered."
+            "answer": "Missed-call text back, booking, invoices by text, card payments, review requests and the website chatbot are all in the plan. The only other charge is the phone line, $99 a month per line, and the AI receptionist comes with it: it answers and books calls, records them, and up to $99 of usage is covered. Anything over is billed as overage."
           }
         ],
         "fine": "Card processing runs through Helcim, with rates on request. Each phone line is $99 a month and covers up to $99 of calls, texts and AI receptionist minutes at Telnyx's rates. If a month's usage goes over $99, you pay the overage."
@@ -73,10 +79,22 @@
         "rows": [
           {"name": "Buy the pieces separately", "price": "About $274 to $764 a month", "note": "Phone, AI answering, reviews, booking, invoices and a chatbot from different companies, each with its own login and bill."},
           {"name": "Pay an answering service", "price": "About $395 to $1,635 a month", "note": "People answer and take messages. You still buy the software for scheduling, invoices and reviews."},
-          {"name": "Top Shelf", "price": "$99 plan + $99 per phone line", "note": "Calls, booking, invoices, payments, reviews and the website chatbot in one app. Each phone line covers up to $99 of usage at Telnyx's rates, AI receptionist minutes included. Go over and you pay the overage.", "ours": true}
+          {"name": "Top Shelf", "price": "$198 a month: $99 plan + $99 phone line", "note": "Calls, booking, invoices, payments, reviews and the website chatbot in one app. Each phone line covers up to $99 of usage at Telnyx's rates, AI receptionist minutes included. Go over and you pay the overage.", "ours": true}
         ],
         "fine": "Estimates. Prices read November 30, 2026. Card processing is left out of every row, ours included.",
         "link_label": "See the math"
+      },
+      "fit": {
+        "eyebrow": "How it fits together",
+        "h": "One flow, from the first lead to the books.",
+        "body": "Each product hands off to the next, so nothing gets typed in twice.",
+        "steps": [
+          {"title": "The website brings the lead", "body": "Every request someone sends from your site lands in the CRM."},
+          {"title": "Calls and texts land there too", "body": "With a phone line, the calls and texts from your customers sit in the same inbox as the rest of the job."},
+          {"title": "The job gets booked and paid", "body": "Put it on the schedule, text the estimate and the invoice, and take the card."},
+          {"title": "LedgerPro books the money", "body": "LedgerPro is the bookkeeping that goes with the CRM."}
+        ],
+        "fine": "The phone line and LedgerPro are add-ons to the CRM. The website works with or without it."
       },
       "pairs": {
         "eyebrow": "See your business",
@@ -84,7 +102,13 @@
         "body": "Each industry below is one sample business. Its website and its CRM share a name and a look, so you can follow a customer from the booking form to the job.",
         "card_website_label": "Sample website",
         "card_crm_label": "Sample CRM",
-        "card_link_label": "See this industry"
+        "card_link_label": "See this industry",
+        "everyone_else": {
+          "eyebrow": "Everyone else",
+          "h": "Your business",
+          "body": "Built for your business at the same $99 a month. We can change the layout and the screens, or build a CRM around how you work.",
+          "link_label": "See how"
+        }
       },
       "websites": {
         "eyebrow": "Websites",
@@ -116,10 +140,21 @@
         "h": "Built for the people who use it",
         "body": "Your techs and your front desk are the ones in the app all day. It's built to take work off their plate."
       },
+      "setup": {
+        "eyebrow": "Getting started",
+        "h": "We set it up. You start using it.",
+        "body": "No setup fee, and nothing to move by hand.",
+        "items": [
+          {"title": "Free setup", "body": "We set up your account at no charge."},
+          {"title": "We import your customers", "body": "Send us the customer list you have now and we bring it over for free."},
+          {"title": "Keep your number or get a new one", "body": "With a phone line, we port the number your customers already know, or you can start with a new one."}
+        ]
+      },
       "pricing": {
         "h": "One flat plan price. No contract.",
         "body": "Month to month, with no setup fee. We set it up and bring your customer list over for free. You pay by team size, and everyone gets the whole CRM.",
         "example": "A crew of 6 with one phone line pays $99 a month for the plan, plus $99 a month for the line.",
+        "link_label": "See the full pricing",
         "addons": "Optional: LedgerPro bookkeeping, $50 a month. Card processing runs through Helcim, or your own processor if it can be ported in. Rates on request."
       },
       "faq": {
@@ -140,6 +175,17 @@
       }
     }
   },
+
+  "products": [
+    {"key": "crm", "name": "Top Shelf CRM", "href": "crm.html", "addon": false,
+     "body": "Booking, dispatch, estimates, invoices, card payments and review requests in one app, with free setup."},
+    {"key": "website", "name": "Website", "href": "websites.html", "addon": false,
+     "body": "A custom site that works on a phone and sends every request to your CRM. Buy it on its own or with the CRM."},
+    {"key": "phone", "name": "Top Shelf Phone", "href": "phone.html", "addon": true,
+     "body": "One number for your whole team, with several extensions, call recordings, and AI call answering and booking on the phone line."},
+    {"key": "ledgerpro", "name": "LedgerPro", "href": "ledgerpro.html", "addon": true,
+     "body": "Bookkeeping that goes with your CRM. It isn't sold on its own."}
+  ],
 
   "team": {
     "crm_h": "For your team",
@@ -486,12 +532,13 @@
         "A custom layout or a custom CRM for your industry, at the same price"
       ]
     },
-    "phone_line": {
-      "name": "Phone line",
-      "price": "$99",
-      "period": "a month, per phone line",
-      "body": "Call and text customers from the app. Keep your number or get a new one, and we handle the text registration at no charge. A phone line includes AI call answering and booking, call recordings and up to $99 of usage at Telnyx's published rates. Go over $99 in a month and you pay the overage, and you can see the usage in the app."
-    },
+    "addons": [
+      {"key": "phone", "name": "Top Shelf Phone", "price": 99, "period": "a month per line",
+       "body": "One number for the whole team with several extensions is included. A completely new number is another $99. Call and text customers from the app, and keep your number or get a new one. A phone line also covers AI call answering and booking, and call recordings.",
+       "overage": "Includes up to $99 of phone usage a month. Anything over is billed as overage, and you can see your usage on a page."},
+      {"key": "ledgerpro", "name": "LedgerPro", "price": 50, "period": "a month",
+       "body": "Bookkeeping that goes with the CRM. It's an add-on to the CRM and isn't sold on its own."}
+    ],
     "website": {
       "name": "Professional website",
       "price": "$499",

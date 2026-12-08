@@ -21,6 +21,22 @@ C = json.loads((ROOT / "renders-src/site-content/content-r.json").read_text(enco
 PAIRS = json.loads((ROOT / "renders-src/industry-crm/pairs.json").read_text(encoding="utf-8"))
 CAPS = json.loads((ROOT / "renders-src/industry-crm/captions.json").read_text(encoding="utf-8"))
 B = C["brand"]
+ADDON = {a["key"]: a for a in C["pricing"]["addons"]}
+for _a in ADDON.values():  # the price is stored once, as a number; the label is derived (a bare "$50" string would trip the LedgerPro-only rule)
+    _a["label"] = f"${_a['price']}"
+
+
+def _product_price(key):
+    pr = C["pricing"]
+    if key == "crm":
+        t = pr["plan"]["tiers"][0]
+        return t["price"], f'{t["period"]}, {t["users"]}'
+    src = pr["website"] if key == "website" else ADDON[key]
+    return src.get("label", src.get("price")), src["period"]
+
+
+for _p in C["products"]:  # products carry no price of their own: pricing.* is the only source
+    _p["price"], _p["period"] = _product_price(_p["key"])
 
 # Shared captions that claim things the facts file doesn't cover (tips). Fixed here, not in captions.json.
 CAP_FIX = {
@@ -169,14 +185,17 @@ def faq(items, h="Straight answers", sub=""):
     return f'<section class="sec faq" id="faq"><div class="wrap narrow"><h2 class="h2 reveal">{e(h)}</h2>{s}<div class="qas">{rows}</div></div></section>'
 
 
-def steps(items, h):
+def steps(items, h, sid="", eb="", body="", fine="", cls=""):
     li = "".join(f'<li class="step reveal"><span class="step-n">{e(i["step"])}</span><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>' for i in items)
-    return f'<section class="sec"><div class="wrap"><h2 class="h2 reveal">{e(h)}</h2><ol class="steps">{li}</ol></div></section>'
+    lede = f'<p class="lede reveal">{e(body)}</p>' if body else ""
+    note = f'<p class="fine reveal">{e(fine)}</p>' if fine else ""
+    return (f'<section class="sec{cls}"{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><div class="wrap">{eyebrow(eb) if eb else ""}'
+            f'<h2 class="h2 reveal">{e(h)}</h2>{lede}<ol class="steps">{li}</ol>{note}</div></section>')
 
 
 def pricing(cx, h=None, body=None, focus="plan"):
     pr = C["pricing"]
-    plan, line, web = pr["plan"], pr["phone_line"], pr["website"]
+    plan, line, web = pr["plan"], ADDON["phone"], pr["website"]
     h = h or C["home"]["sections"]["pricing"]["h"]
     body = body or C["home"]["sections"]["pricing"]["body"]
     tiers = "".join(f'<li class="tier"><span class="tier-p">{e(t["price"])}</span><span class="tier-per">{e(t["period"])}</span><span class="tier-u">{e(t["users"])}</span></li>' for t in plan["tiers"])
@@ -194,13 +213,44 @@ def pricing(cx, h=None, body=None, focus="plan"):
       <h3>{e(plan["name"])}</h3><p>{e(plan["summary"])}</p>
       <ul class="tiers">{tiers}</ul>
     </div>
-    <div class="pcard reveal"><h3>{e(line["name"])}</h3><p class="pcard-p"><b>{e(line["price"])}</b> {e(line["period"])}</p><p>{e(line["body"])}</p></div>
+    <div class="pcard reveal"><h3>{e(line["name"])}</h3><p class="pcard-p"><b>{e(line["label"])}</b> {e(line["period"])}</p><p>{e(line["body"])}</p><p>{e(line["overage"])}</p></div>
     <div class="pcard reveal"><h3>{e(web["name"])}</h3><p class="pcard-p"><b>{e(web["price"])}</b> {e(web["period"])}</p><p>{e(web["body"])}</p></div>
   </div>
   <ul class="terms reveal">{terms}</ul>
   <p class="example center reveal">{e(C["home"]["sections"]["pricing"]["example"])}</p>
   <p class="example addons center reveal">{e(C["home"]["sections"]["pricing"]["addons"])}</p>
   <div class="center reveal">{ctas(cx, note=False, site=focus == "website")}</div>
+</div></section>'''
+
+
+def pricing_summary(cx):
+    """The four prices in four boxes (CRM, Phone, LedgerPro, Website), the terms and a link to the pricing page."""
+    pr, sec = C["pricing"], C["home"]["sections"]
+    plan, web, phone_, ledger = pr["plan"], pr["website"], ADDON["phone"], ADDON["ledgerpro"]
+    add = e(C["home"]["sections"]["products"]["add_label"])
+    tiers = "".join(f'<li class="tier"><span class="tier-p">{e(t["price"])}</span><span class="tier-per">{e(t["period"])}</span><span class="tier-u">{e(t["users"])}</span></li>' for t in plan["tiers"])
+
+    def box(h, price, body, extra="", tag=""):
+        p = f' <span class="pbox-p"><b>{e(price[0])}</b> {e(price[1])}</span>' if price else ""
+        return f'<li class="pcard pbox reveal">{tag}<h3>{e(h)}{p}</h3><p>{e(body)}</p>{extra}</li>'
+
+    boxes = (
+        box(plan["name"], None, plan["summary"], f'<ul class="tiers">{tiers}</ul>').replace('pcard pbox', 'pcard pbox pcard-plan', 1)
+        + box(phone_["name"], (phone_["label"], phone_["period"]), phone_["body"], f'<p class="pbox-fine">{e(phone_["overage"])}</p>', f'<p class="pbox-add">{add}</p>')
+        + box(ledger["name"], (ledger["label"], ledger["period"]), ledger["body"], tag=f'<p class="pbox-add">{add}</p>')
+        + box(web["name"], (web["price"], web["period"]), web["body"])
+    )
+    terms = "".join(f"<li>{e(t)}</li>" for t in pr["terms"])
+    return f'''<section class="sec price" id="pricing" aria-labelledby="price-h">
+<div class="price-glow" aria-hidden="true"></div>
+<div class="wrap">
+  <h2 class="h2 center reveal" id="price-h">{e(sec["pricing"]["h"])}</h2>
+  <p class="lede center reveal">{e(sec["pricing"]["body"])}</p>
+  <ul class="price-grid price-4">{boxes}</ul>
+  <ul class="terms reveal">{terms}</ul>
+  <p class="example center reveal">{e(sec["pricing"]["example"])}</p>
+  <p class="center reveal"><a class="more" href="pricing.html">{e(sec["pricing"]["link_label"])} →</a></p>
+  <div class="center reveal">{ctas(cx, note=False)}</div>
 </div></section>'''
 
 
@@ -377,9 +427,18 @@ def home():
 <p class="pair-ind">{e(p["industry_label"])}</p><h3 class="pair-biz"><a href="industries.html#{p["slug"]}">{e(p["business"])}</a></h3>
 <p class="pair-tags">{e(s["pairs"]["card_website_label"])} · {e(s["pairs"]["card_crm_label"])}</p>
 <p class="pair-link" aria-hidden="true">{e(s["pairs"]["card_link_label"])} →</p></li>''')
+    ee = s["pairs"]["everyone_else"]
+    cards.append(f'''<li class="else-card reveal">{eyebrow(ee["eyebrow"])}<h3 class="pair-biz"><a href="industries.html#your-business">{e(ee["h"])}</a></h3>
+<p>{e(ee["body"])}</p><p class="pair-link" aria-hidden="true">{e(ee["link_label"])} →</p></li>''')
 
-    fan = "".join(phone(cx.web_img(p, "m"), f'Sample website: {p["business"]}', cls=f"fan-{i}") for i, p in
-                  enumerate([x for x in PAIRS if x["slug"] in ("salon-spa", "home-services", "restaurants")]))
+    pd = s["products"]
+    prods = "".join(f'''<li class="prod{" prod-addon" if p["addon"] else ""} reveal">{f'<p class="prod-tag">{e(pd["add_label"])}</p>' if p["addon"] else ""}
+<h3 class="prod-h"><a href="{p["href"]}">{e(p["name"])} <span class="prod-p"><b>{e(p["price"])}</b> {e(p["period"])}</span></a></h3>
+<p>{e(p["body"])}</p>{f'<p class="prod-fine">{e(ADDON[p["key"]]["overage"])}</p>' if p["key"] == "phone" else ""}
+<span class="prod-link" aria-hidden="true">{e(pd["link_label"])} →</span></li>''' for p in C["products"])
+    fit = [dict(st, step=str(i + 1)) for i, st in enumerate(s["fit"]["steps"])]
+    setup = [dict(st, step=str(i + 1)) for i, st in enumerate(s["setup"]["items"])]
+
     picks = [q for q in C["crm"]["faq"] if q["q"] in s["faq"]["pick"]]
     assert len(picks) == len(s["faq"]["pick"]), "a home FAQ pick has no matching answer"
     sw = "".join(f'''<li class="sw reveal"><p class="sw-n">0{i + 1}</p><h3 class="sw-h">{e(x["label"])}</h3>
@@ -401,6 +460,15 @@ def home():
   {hero_vis}
 </section>
 
+<section class="sec products" id="products">
+  <div class="wrap">
+    {eyebrow(pd["eyebrow"])}
+    <h2 class="h2 reveal">{e(pd["h"])}</h2>
+    <p class="lede reveal">{e(pd["body"])}</p>
+    <ul class="prod-grid">{prods}</ul>
+  </div>
+</section>
+
 <section class="sec stage" id="crm" aria-labelledby="stage-h">
   <div class="wrap">
     {eyebrow(s["crm"]["eyebrow"])}
@@ -415,22 +483,14 @@ def home():
   <div class="wrap"><a class="more" href="crm.html">{e(s["crm"]["link_label"])} →</a></div>
 </section>
 
+{steps(fit, s["fit"]["h"], "fit", s["fit"]["eyebrow"], s["fit"]["body"], s["fit"]["fine"], " fit")}
+
 <section class="sec pairs" id="pairs">
   <div class="wrap">
     {eyebrow(s["pairs"]["eyebrow"])}
     <h2 class="h2 reveal">{e(s["pairs"]["h"])}</h2>
     <p class="lede reveal">{e(s["pairs"]["body"])}</p>
     <ul class="pair-grid">{"".join(cards)}</ul>
-  </div>
-</section>
-
-<section class="sec split">
-  <div class="wrap split-in">
-    <div>{eyebrow(s["websites"]["eyebrow"])}<h2 class="h2 reveal">{e(s["websites"]["h"])}</h2>
-      <p class="lede reveal">{e(s["websites"]["body"])}</p>
-      <div class="ctas"><a class="btn btn-main" href="{cx.pre}{B["cta_website_href"]}">{e(B["cta_website"])}</a></div>
-      <a class="more" href="websites.html">{e(s["websites"]["link_label"])} →</a></div>
-    <div class="fan" aria-label="Sample websites">{fan}</div>
   </div>
 </section>
 
@@ -455,17 +515,11 @@ def home():
   </div>
 </section>
 
-<section class="sec line-sec" id="phone">
-  <div class="wrap two">
-    <div>{eyebrow(s["phone"]["eyebrow"])}<h2 class="h2 reveal">{e(s["phone"]["h"])}</h2>
-      <p class="lede reveal">{e(s["phone"]["body"])}</p>{stat(s["phone"]["stat"])}</div>
-    <div><ul class="ticks">{ticks(s["phone"]["items"])}</ul><p class="fine reveal">{e(s["phone"]["fine"])}</p></div>
-  </div>
-</section>
-
 {team(s["team"]["h"], s["team"]["body"], s["team"]["eyebrow"])}
 
-{pricing(cx)}
+{steps(setup, s["setup"]["h"], "setup", s["setup"]["eyebrow"], s["setup"]["body"])}
+
+{pricing_summary(cx)}
 {faq(picks, s["faq"]["h"], s["faq"]["body"])}
 {closing(cx, s["closing"])}
 '''
