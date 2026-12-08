@@ -751,12 +751,13 @@ def pricing_page():
     cx = Ctx(0)
     pp, pr = C["pricing_page"], C["pricing"]
     bd = pp["bundle"]
-    fill = lambda t: t.replace("{phone}", ADDON["phone"]["label"]).replace("{ledgerpro}", ADDON["ledgerpro"]["label"])
+    fill = lambda t: (t.replace("{phone}", ADDON["phone"]["label"]).replace("{ledgerpro}", ADDON["ledgerpro"]["label"])
+                      .replace("{office}", f'<a href="{B["phone_href"]}">{B["phone"]}</a>'))
     opts = "".join(f'<option value="{e(v)}">{e(bd["users"][v])}</option>' for v in ("1-10", "11-25", "26+"))
     first = pr["plan"]["tiers"][0]["price"]
     ns = "".join(f"<li>{e(t)}</li>" for t in (
         f'{pr["plan"]["name"]}: {pr["plan"]["tiers"][0]["price"]} a month for 1 to 10 users, {pr["plan"]["tiers"][1]["price"]} a month for 11 to 25 users, call for pricing at 26 or more users or more than one location.',
-        fill(bd["phone_body"]).replace("{", ""), fill(bd["ledgerpro_body"]),
+        f'{bd["phone_label"]}: ' + fill(bd["phone_body"]), fill(bd["ledgerpro_body"]),
         f'Website: {pr["website"]["price"]} {pr["website"]["period"]}, with or without the CRM.'))
     wb, us = pp["website"], pp["usage"]
     terms = "".join(f"<li>{e(t)}</li>" for t in pr["terms"])
@@ -781,11 +782,11 @@ def pricing_page():
   <noscript><ul class="ticks">{ns}</ul></noscript>
   <p class="fine reveal">{e(bd["total_note"])}</p>
   <p class="example reveal">{e(bd["example"])}</p>
-  <p class="fine reveal">{e(fill(bd["call_note"]))}</p>
+  <p class="fine reveal">{fill(e(bd["call_note"]))}</p>
 </div></section>
 <section class="sec" id="website"><div class="wrap narrow">
   <h2 class="h2 reveal">{e(wb["h"])}</h2><p class="lede reveal">{e(wb["lede"])}</p>
-  <p class="reveal">{e(pr["website"]["body"])}</p><p class="reveal">{e(wb["ownership"])}</p>
+  <p class="reveal">{e(wb["body"])}</p><p class="reveal">{e(wb["ownership"])}</p>
   {ctas(cx, note=False, site=True)}
 </div></section>
 <section class="sec" id="usage"><div class="wrap narrow"><h2 class="h2 reveal">{e(us["h"])}</h2><p class="lede reveal">{e(us["body"])}</p>

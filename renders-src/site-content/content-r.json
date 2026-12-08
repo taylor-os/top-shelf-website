@@ -1122,12 +1122,13 @@
       "ledgerpro_body": "LedgerPro is {ledgerpro} a month. It's bookkeeping that goes with the CRM, so you need the CRM and can't buy it on its own.",
       "total_label": "Per month",
       "total_note": "That's the CRM plus whatever you ticked. The website below is a separate, one-time price.",
-      "call_note": "26 or more users, or more than one location? Call {phone} and we'll price it.",
+      "call_note": "26 or more users, or more than one location? Call {office} and we'll price it.",
       "example": "Example: the CRM for up to 10 users plus one phone line is $198 a month, the $99 plan and the $99 line."
     },
     "website": {
       "h": "A website, $499 one time",
       "lede": "Buy it with or without the CRM. Either way it's one price, paid once.",
+    "body": "A custom design that works on any phone, built so Google can read it, with a contact and booking form that sends leads to you, and into the CRM if you have it, and a logo if you need one.",
       "ownership": "Your business owns it and pays its upkeep, such as the server, directly. We set everything up for you, and there's no monthly fee to Top Shelf for the website."
     },
     "usage": {

@@ -350,3 +350,11 @@ def test_pricing_page():
     assert phone_price_without_overage(s) == []
     assert 'href="contact.html?want=website"' in section("pricing.html", "website") and "Signature" not in s
 
+
+
+def test_pricing_page_call_note_and_website_box():
+    s = check.read("pricing.html")
+    assert "call $" not in check.visible_text(s).lower()
+    assert f'<a href="{build.B["phone_href"]}">{build.B["phone"]}</a> and we' in s
+    assert "feeds the crm" not in check.visible_text(section("pricing.html", "website")).lower()
+    assert "Top Shelf Phone: " in re.search(r"<noscript>.*?</noscript>", s, re.S).group(0)
