@@ -869,13 +869,13 @@
       },
       "car-lots": {
         "headline": "Car lots: every lead, deal and payment in one place",
-        "crm_intro": "Bramlett Motor Co.'s CRM opens on the lot's day: money in, deals that still need finishing, and leads nobody has called back yet. Each sale has its own deal page, buyers can pay from a texted link, and the after-hours call becomes a booked appointment instead of a voicemail.",
+        "crm_intro": "Bramlett Motor Co.'s CRM opens on the lot's day: money in, deals that still need finishing, and leads nobody has called back yet. Each sale has its own deal page, buyers can pay from a texted link, and with a phone line, the after-hours call becomes a booked appointment instead of a voicemail.",
         "website_intro": "Bramlett's sample site is built for shoppers on their phone. They see the cars, then call or send a request, and that request lands in the CRM with the salesperson.",
         "what_owners_get": [
           "Leads that haven't been called back, right on the home screen",
           "A deal page for every sale",
           "Payments by text link from the buyer's phone",
-          "After-hours calls turned into appointments"
+          "With a phone line, after-hours calls turned into appointments"
         ],
         "owners_ask": [
           {"q": "Can it handle buy-here-pay-here loans?", "a": "Yes. The car lot CRM handles buy-here-pay-here loans, with credit reporting."},
@@ -923,7 +923,7 @@
           "Contract deadlines up top, before anything else",
           "A call list for today with the number on every row",
           "Listings tied to what shows on your website",
-          "Showings and listing appointments booked when you can't answer"
+          "With a phone line, showings and listing appointments booked when you can't answer"
         ],
         "owners_ask": [
           {"q": "Will a new lead hear back while I'm in a showing?", "a": "Yes. With a phone line, the AI receptionist answers 24/7 and books the appointment. If a call slips by, the caller gets a text back right away."},
@@ -996,8 +996,8 @@
         ]
       },
       "legal": {
-        "headline": "Law firms: every inquiry answered, every consult booked",
-        "crm_intro": "Halcourt & Vale's CRM opens on who called while the office was closed, and whether each one got answered and booked. Intake works new inquiries in order, books the consult and texts the pay link, and every matter sits on one board.",
+        "headline": "Law firms: every inquiry tracked, every consult booked",
+        "crm_intro": "Halcourt & Vale's CRM opens on who called while the office was closed, and with a phone line, whether each one got answered and booked. Intake works new inquiries in order, books the consult and texts the pay link, and every matter sits on one board.",
         "website_intro": "Halcourt & Vale's sample site reads as senior and steady, with family law, criminal defense and estate planning laid out plainly. Consult requests go straight into the firm's CRM.",
         "what_owners_get": [
           "With a phone line, after-hours calls answered, booked and on the right calendar",

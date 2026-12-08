@@ -182,7 +182,7 @@ def test_samples_labelled():
     assert bad == []
 
 
-CALLS_ANSWERED = re.compile(r"calls?\b[^.]*\banswered|\banswered\b[^.]*\bcalls?\b|callers? (get|gets) answered", re.I)
+CALLS_ANSWERED = re.compile(r"calls?\b[^.]*\banswered|\banswered\b[^.]*\bcalls?\b|callers? (get|gets) answered|after[- ]hours? calls?\b[^.]*\b(appointments?|booked)|booked when you can't answer", re.I)
 
 
 def test_crm_pages_tie_answered_calls_to_phone_line():
