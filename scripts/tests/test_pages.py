@@ -493,6 +493,10 @@ def test_privacy():
     assert 'id="sms-terms"' in s
     for x in TEN_DLC + ["(469) 833-3033", "contact@topshelfsolutions.io", "Top Shelf CRM", "LedgerPro"]:
         assert x in t, x
+    low = t.lower()
+    for x in ("Google Analytics", "cookies", "quiz answers (for the session)", "service that runs our chat assistant", "jsdelivr"):
+        assert x.lower() in low, x
+    assert "correct or delete" not in low
 
 
 def test_terms():

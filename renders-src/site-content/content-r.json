@@ -1404,16 +1404,16 @@
         "p": [
           "Only what you give us, plus a little about how the site gets used.",
           "Contact form: your name, business name, email, phone number, industry, how many people would use the CRM, what you are interested in, and your message. If you answered the cost quiz, we include those answers. We also record whether you checked the text-message box.",
-          "Chat: what you type, and your name, phone number or email if you offer them. We also record whether you agreed to texts.",
+          "Chat: the conversation itself and the page you sent it from. If you choose to leave details, your name, business name, what you need, and your phone number or email. We also record whether you agreed to texts.",
           "Booking page: your first name, email, phone number, the time you picked, and whether you agreed to texts.",
-          "Your browser: we use Google Analytics to count visits and clicks, such as calls, form submissions and bookings. Your browser also remembers your light or dark choice and whether you closed the cost quiz."
+          "Your browser: Google Analytics sets cookies to count visits and clicks, such as calls, form submissions and bookings. Browser storage on your device also holds your cost quiz answers (for the session), your light or dark choice, flags for whether the quiz pop-up was shown or closed, and the kind of page you last viewed."
         ]
       },
       {
         "id": "use",
         "h": "How we use it",
         "p": [
-          "We use what you send to answer you, set up a call or a demo, and run the service if you become a customer. We send texts and emails only where you have agreed to them. The analytics counts show us which pages help people get in touch. We do not sell your personal information."
+          "We use what you send to answer you, set up a call or a demo, and run the service if you become a customer. We send marketing texts and emails only where you have agreed to them. Replies to your request, invoices and account notices go out as part of the service. The analytics counts show us which pages help people get in touch. We do not sell your personal information."
         ]
       },
       {
@@ -1436,14 +1436,14 @@
         "id": "sharing",
         "h": "Who else sees your information",
         "p": [
-          "Only the service providers we use to run Top Shelf, such as our messaging, scheduling and CRM tools, and only so they can do that job. We do not sell it. Mobile numbers and text consent are never shared for marketing, as described above."
+          "Only the service providers we use to run Top Shelf, such as our messaging, scheduling and CRM tools and the service that runs our chat assistant, and only so they can do that job. Google Analytics gets visit and click data. Google Fonts and public code libraries (jsDelivr and cdnjs) load when a page opens, so they see your IP address and browser details. We do not sell your information. Mobile numbers and text consent are never shared for marketing, as described above."
         ]
       },
       {
         "id": "choices",
         "h": "Your choices",
         "p": [
-          "Reply STOP to any text and we stop. Use the unsubscribe link in any email. To see, correct or delete what we hold about you, email {email}. You can also block or clear analytics and browser storage in your browser settings."
+          "Reply STOP to any text and we stop. Use the unsubscribe link in any email. For questions about what we hold, or to ask us to stop messaging you, email {email} or call {phone}. You can also block or clear analytics cookies and browser storage in your browser settings."
         ]
       },
       {
@@ -1475,7 +1475,7 @@
         "id": "services",
         "h": "Our services",
         "p": [
-          "Top Shelf sells four things: Top Shelf CRM, a professional website, Top Shelf Phone and LedgerPro. You can buy the website on its own. Top Shelf Phone and LedgerPro are add-ons to the CRM and are not sold alone. Top Shelf sets everything up."
+          "Top Shelf sells four things: Top Shelf CRM, a professional website, Top Shelf Phone and LedgerPro. You can buy the website on its own. Top Shelf Phone and LedgerPro are add-ons to the CRM and are not sold alone. We set up the CRM and import your customer list, and we set up your website."
         ]
       },
       {
