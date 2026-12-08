@@ -1080,8 +1080,38 @@ def booking():
     return shell(cx, "booking.html", k["title"], k["desc"], body, "", scripts=["assets/site/booking.js"])
 
 
+def legal(key, path):
+    """Privacy and Terms: one hero, then one <section id> per content block (paragraphs, bullets, an SMS note, a link)."""
+    cx = Ctx(0)
+    k = C[key]
+    secs = ""
+    for b in k["sections"]:
+        ps = "".join(f'<p class="reveal">{reach(t)}</p>' for t in b.get("p", []))
+        ul = f'<ul class="ticks reveal">{"".join(f"<li>{reach(t)}</li>" for t in b["ul"])}</ul>' if b.get("ul") else ""
+        note = f'<p class="reveal"><strong>{e(b["note"])}</strong></p>' if b.get("note") else ""
+        link = f'<p class="reveal"><a href="privacy.html#sms-terms">{e(b["link"])}</a></p>' if b.get("link") else ""
+        secs += f'<section class="sec" id="{b["id"]}"><div class="wrap narrow"><h2 class="h3 reveal">{e(b["h"])}</h2>{ps}{ul}{note}{link}</div></section>\n'
+    body = f'''
+<section class="hero hero-page" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split">{split_words(k["h1"])}</h1>
+  <p class="lede hero-sub">{e(k["sub"])}</p></div>
+</section>
+<section class="sec"><div class="wrap narrow"><p class="fine">{e(k["updated"])}</p><p class="reveal">{reach(k["intro"])}</p></div></section>
+{secs}'''
+    return shell(cx, path, k["title"], k["desc"], body, "")
+
+
+def privacy():
+    return legal("privacy", "privacy.html")
+
+
+def terms():
+    return legal("terms", "terms.html")
+
+
 PAGES = {"index.html": home, "crm.html": crm, "compare.html": compare, "websites.html": websites, "phone.html": phone_page, "ledgerpro.html": ledgerpro, "pricing.html": pricing_page, "industries.html": industries, "faq.html": faq_page,
-         "contact.html": contact, "thank-you.html": thank_you, "booking.html": booking}
+         "contact.html": contact, "thank-you.html": thank_you, "booking.html": booking, "privacy.html": privacy, "terms.html": terms}
 for _p in PAIRS:
     PAGES[f'industries/{_p["slug"]}-crm.html'] = lambda p=_p: ind_crm(p)
     PAGES[f'industries/{_p["slug"]}-website.html'] = lambda p=_p: ind_web(p)

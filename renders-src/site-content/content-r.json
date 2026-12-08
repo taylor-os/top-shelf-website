@@ -1388,5 +1388,167 @@
     "edit": "Change my numbers",
     "cta": "Try the CRM",
     "cta_href": "contact.html?want=crm"
+  },
+  "privacy": {
+    "title": "Privacy Policy and SMS Terms | Top Shelf Business Solutions",
+    "desc": "What Top Shelf collects through its contact form, chat and booking page, how we use it, how texting works, and how to reach us.",
+    "eyebrow": "Legal",
+    "h1": "Privacy Policy and SMS Terms",
+    "sub": "What we collect, what we do with it, and how texting works. This covers topshelfsolutions.io and the contact, chat and booking tools on it.",
+    "updated": "Last updated: December 7, 2026",
+    "intro": "Top Shelf Business Solutions LLC (\"Top Shelf,\" \"we,\" \"us\") sells Top Shelf CRM, websites, Top Shelf Phone and LedgerPro to local businesses. This policy covers what we collect when you use our site. Questions go to {email} or {phone}.",
+    "sections": [
+      {
+        "id": "collect",
+        "h": "What we collect",
+        "p": [
+          "Only what you give us, plus a little about how the site gets used.",
+          "Contact form: your name, business name, email, phone number, industry, how many people would use the CRM, what you are interested in, and your message. If you answered the cost quiz, we include those answers. We also record whether you checked the text-message box.",
+          "Chat: what you type, and your name, phone number or email if you offer them. We also record whether you agreed to texts.",
+          "Booking page: your first name, email, phone number, the time you picked, and whether you agreed to texts.",
+          "Your browser: we use Google Analytics to count visits and clicks, such as calls, form submissions and bookings. Your browser also remembers your light or dark choice and whether you closed the cost quiz."
+        ]
+      },
+      {
+        "id": "use",
+        "h": "How we use it",
+        "p": [
+          "We use what you send to answer you, set up a call or a demo, and run the service if you become a customer. We send texts and emails only where you have agreed to them. The analytics counts show us which pages help people get in touch. We do not sell your personal information."
+        ]
+      },
+      {
+        "id": "sms-terms",
+        "h": "SMS and text messaging terms",
+        "p": [
+          "By checking the text-message box on our contact form, booking page or chat, or by replying to one of our messages, you agree to get text messages from Top Shelf Business Solutions at the number you gave us."
+        ],
+        "ul": [
+          "What we send: follow-ups about your request, appointment reminders, account updates, and occasional offers.",
+          "Message frequency varies.",
+          "Msg & data rates may apply.",
+          "Reply STOP to opt out at any time. Reply HELP for help, or email {email}.",
+          "Carriers are not liable for delayed or undelivered messages.",
+          "Consent is not a condition of purchase."
+        ],
+        "note": "Mobile information and SMS opt-in consent will not be shared with third parties or affiliates for marketing or promotional purposes. Text-messaging originator opt-in data and consent will not be shared with any third parties."
+      },
+      {
+        "id": "sharing",
+        "h": "Who else sees your information",
+        "p": [
+          "Only the service providers we use to run Top Shelf, such as our messaging, scheduling and CRM tools, and only so they can do that job. We do not sell it. Mobile numbers and text consent are never shared for marketing, as described above."
+        ]
+      },
+      {
+        "id": "choices",
+        "h": "Your choices",
+        "p": [
+          "Reply STOP to any text and we stop. Use the unsubscribe link in any email. To see, correct or delete what we hold about you, email {email}. You can also block or clear analytics and browser storage in your browser settings."
+        ]
+      },
+      {
+        "id": "security",
+        "h": "Security and changes",
+        "p": [
+          "We take reasonable steps to protect your information, though no system is perfectly secure. If we change this policy, we update the date at the top."
+        ]
+      },
+      {
+        "id": "contact",
+        "h": "Contact",
+        "p": [
+          "Top Shelf Business Solutions LLC, Denton, TX. Email {email} or call {phone}."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service | Top Shelf Business Solutions",
+    "desc": "The terms for Top Shelf CRM, websites, Top Shelf Phone and LedgerPro: month to month, 30 days notice, free data export, what each product covers, and our texting program.",
+    "eyebrow": "Legal",
+    "h1": "Terms of Service",
+    "sub": "What you get, what it costs, and how it ends, product by product.",
+    "updated": "Last updated: December 7, 2026",
+    "intro": "These terms apply when you buy or use anything from Top Shelf Business Solutions LLC. Prices are on our pricing page. If something here is unclear, ask us at {email} or {phone}.",
+    "sections": [
+      {
+        "id": "services",
+        "h": "Our services",
+        "p": [
+          "Top Shelf sells four things: Top Shelf CRM, a professional website, Top Shelf Phone and LedgerPro. You can buy the website on its own. Top Shelf Phone and LedgerPro are add-ons to the CRM and are not sold alone. Top Shelf sets everything up."
+        ]
+      },
+      {
+        "id": "crm",
+        "h": "Top Shelf CRM",
+        "ul": [
+          "Month to month, with no contract. It is $99 a month for 1 to 10 users and $199 a month for 11 to 25 users. For 26 or more users, or more than one location, call us for pricing.",
+          "No setup fee. We set it up and import your customer list.",
+          "Cancel with 30 days notice.",
+          "Export your data any time, at no charge."
+        ]
+      },
+      {
+        "id": "phone",
+        "h": "Top Shelf Phone",
+        "ul": [
+          "Top Shelf Phone is $99 a month per line. One number with several extensions is included, and each new number is another $99 a month. A line includes up to $99 of usage a month. Anything over is billed as overage and shown on a usage page in the CRM.",
+          "Port your current number or get a new one.",
+          "We handle the texting (10DLC) registration and cover its cost. There is no setup fee.",
+          "On a Top Shelf Phone line, the AI receptionist tells callers it is an AI. It does not transfer a caller to a person on request. A caller reaches a person by dialing an extension on the keypad.",
+          "Top Shelf Phone is not for emergency calls.",
+          "It is sold only with the CRM."
+        ]
+      },
+      {
+        "id": "website",
+        "h": "Websites",
+        "ul": [
+          "A website is $499, one time. We set everything up.",
+          "You own the website. You pay for its upkeep, such as the server, directly.",
+          "We go over these website terms with you when we deliver your website."
+        ]
+      },
+      {
+        "id": "ledgerpro",
+        "h": "LedgerPro",
+        "ul": [
+          "LedgerPro is $50 a month, and only as an add-on to the CRM.",
+          "LedgerPro is bookkeeping software. It is not tax advice.",
+          "It does not sync with QuickBooks."
+        ]
+      },
+      {
+        "id": "sms",
+        "h": "Texting program",
+        "p": [
+          "Top Shelf texts people who agreed to it through the contact form, booking page or chat, or by replying to one of our messages. This matches our Privacy Policy."
+        ],
+        "ul": [
+          "What we send: follow-ups about your request, appointment reminders, account updates, and occasional offers.",
+          "Message frequency varies.",
+          "Msg & data rates may apply.",
+          "Reply STOP to opt out at any time. Reply HELP for help, or email {email}.",
+          "Carriers are not liable for delayed or undelivered messages.",
+          "Consent is not a condition of purchase."
+        ],
+        "note": "Mobile information and SMS opt-in consent will not be shared with third parties or affiliates for marketing or promotional purposes. Text-messaging originator opt-in data and consent will not be shared with any third parties.",
+        "link": "Read the full SMS terms in our Privacy Policy."
+      },
+      {
+        "id": "changes",
+        "h": "Changes",
+        "p": [
+          "We may update these terms. The date at the top shows the latest version."
+        ]
+      },
+      {
+        "id": "contact",
+        "h": "Contact",
+        "p": [
+          "Top Shelf Business Solutions LLC, Denton, TX. Email {email} or call {phone}."
+        ]
+      }
+    ]
   }
 }

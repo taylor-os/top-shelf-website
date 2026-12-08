@@ -5,7 +5,7 @@ import pytest
 
 from sitegen import build, check
 
-PENDING = {"terms.html"}  # each later task deletes its entry
+PENDING = set()  # each later task deletes its entry
 
 
 def norm(h):

@@ -480,3 +480,40 @@ def test_concierge_fallback():
     # F6: a phone price in a scripted reply carries the overage line
     bad = [s for s in check.sentences(strings) if PER_LINE.search(s) and not OVERAGE.search(s)]
     assert bad == []
+
+
+# ---------- Task 14: privacy and terms ----------
+
+TEN_DLC = ["Message frequency varies", "Msg & data rates may apply", "Reply STOP", "HELP",
+           "Consent is not a condition of purchase", "not be shared with third parties"]
+
+
+def test_privacy():
+    s = check.read("privacy.html"); t = check.visible_text(s)
+    assert 'id="sms-terms"' in s
+    for x in TEN_DLC + ["(469) 833-3033", "contact@topshelfsolutions.io", "Top Shelf CRM", "LedgerPro"]:
+        assert x in t, x
+
+
+def test_terms():
+    s = check.read("terms.html"); t = check.visible_text(s).lower()
+    for i in ("services", "crm", "phone", "website", "ledgerpro", "sms", "changes", "contact"):
+        assert f'id="{i}"' in s
+    for phrase in ("30 days", "export", "per line", "extension", "overage", "emergency", "you own",
+                   "upkeep", "tax advice", "quickbooks", "go over these website terms"):
+        assert phrase in t, phrase
+    for x in TEN_DLC:
+        assert x.lower() in t
+    assert "in writing" not in t
+
+
+def test_legal_pages_dated_and_phone_price_has_overage():
+    for p in ("privacy.html", "terms.html"):
+        assert "Last updated: December 7, 2026" in check.visible_text(check.read(p))
+        assert phone_price_without_overage(check.read(p)) == []
+
+
+def test_about_only_with_taylors_words():
+    has = bool(json.loads((build.ROOT / "renders-src/site-content/content-r.json").read_text(encoding="utf-8")).get("about"))
+    assert (build.ROOT / "about.html").is_file() == has
+    assert all(("about.html" in check.read(p)) == has for p in check.page_paths())
