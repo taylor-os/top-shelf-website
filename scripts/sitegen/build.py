@@ -561,6 +561,13 @@ def crm():
     sec = c["security"]
     safe = "".join(f'<li class="inc reveal"><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>' for i in sec["items"])
     incl = "".join(f"<li>{e(i)}</li>" for i in C["pricing"]["plan"]["includes"])
+    bd, ph, lp = c["bundle"], ADDON["phone"], ADDON["ledgerpro"]
+    bundle = f'''<section class="sec" id="bundle"><div class="wrap"><h2 class="h2 reveal">{e(bd["h"])}</h2><p class="lede reveal">{e(bd["body"])}</p>
+  <ul class="price-grid">
+    <li class="pcard pbox reveal"><h3>{e(ph["name"])} <span class="pbox-p"><b>{e(ph["label"])}</b> {e(ph["period"])}</span></h3><p>{e(ph["body"])}</p><p class="pbox-fine">{e(ph["overage"])}</p><p><a class="more" href="phone.html">{e(bd["phone_cta"])} →</a></p></li>
+    <li class="pcard pbox reveal"><h3>{e(lp["name"])} <span class="pbox-p"><b>{e(lp["label"])}</b> {e(lp["period"])}</span></h3><p>{e(lp["body"])}</p><p><a class="more" href="ledgerpro.html">{e(bd["ledgerpro_cta"])} →</a></p></li>
+  </ul>
+  <p class="center reveal"><a class="more" href="pricing.html">{e(bd["total_cta"])} →</a></p></div></section>'''
     body = f'''
 <section class="hero hero-page hero-split">
   <div class="hero-bg" aria-hidden="true"></div>
@@ -575,13 +582,15 @@ def crm():
 </div></section>
 {team(C["team"]["crm_h"], C["team"]["crm_body"], cls=" team-alt")}
 {steps(c["how_it_works"], "How it works")}
-<section class="sec"><div class="wrap two">
+<section class="sec" id="plan"><div class="wrap two">
   <div class="trap"><h2 class="h2 reveal">{e(c["anti_trap"]["h"])}</h2><ul class="ticks">{trap}</ul><p class="fine">{e(c["anti_trap"]["fine_print"])}</p></div>
   <div class="incl"><h2 class="h3 reveal">{e(C["pricing"]["plan"]["name"])}</h2><p>{e(C["pricing"]["plan"]["summary"])}</p><ul class="incl-list">{incl}</ul></div>
 </div></section>
+{bundle}
 <section class="sec security" id="security"><div class="wrap">{eyebrow(sec["eyebrow"])}<h2 class="h2 reveal">{e(sec["h"])}</h2>
   <p class="lede reveal">{e(sec["body"])}</p><ul class="incs incs-4">{safe}</ul></div></section>
-{pricing(cx)}
+<section class="sec closing" id="your-business"><div class="wrap narrow center"><h2 class="h2 reveal">{e(C["custom"]["h"])}</h2><p class="lede reveal">{e(C["custom"]["body"])}</p></div></section>
+{pricing_summary(cx)}
 {faq(c["faq"])}
 {closing(cx, c["closing"])}
 '''

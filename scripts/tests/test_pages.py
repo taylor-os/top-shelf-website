@@ -115,3 +115,20 @@ def test_phone_price_always_has_overage_note():
 def test_overage_checker_flags_a_bare_phone_price():
     assert phone_price_without_overage("<li><h3>Phone</h3><b>$99</b> a month per line</li>") != []
     assert phone_price_without_overage("<li><b>$99</b> a month per line. Anything over is billed as overage.</li>") == []
+
+
+def test_crm_bundle_choices():
+    sec = section("crm.html", "bundle")
+    t = check.visible_text(sec)
+    assert "$99" in t and "per line" in t and "extension" in t.lower() and "$50" in t
+    for href in ("phone.html", "ledgerpro.html", "pricing.html"):
+        assert f'href="{href}"' in sec
+    assert 'id="your-business"' in check.read("crm.html")
+    incl = check.visible_text(section("crm.html", "plan"))
+    assert "AI receptionist" not in incl
+
+
+def test_crm_bundle_phone_choice_carries_overage_note():
+    """F6: the bundle's phone choice shows the exact overage sentence, and the whole page has no bare phone price."""
+    assert build.ADDON["phone"]["overage"] in check.visible_text(section("crm.html", "bundle"))
+    assert phone_price_without_overage(check.read("crm.html")) == []

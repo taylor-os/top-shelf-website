@@ -256,6 +256,13 @@
         ]
       }
     ],
+    "bundle": {
+      "h": "Add what you need on top of the plan.",
+      "body": "The CRM is the plan. Phone and LedgerPro are add-ons you can put on top of it, and neither is sold without the CRM.",
+      "phone_cta": "See Top Shelf Phone",
+      "ledgerpro_cta": "See LedgerPro",
+      "total_cta": "See the total"
+    },
     "phone_moments": {
       "h": "Done from a phone",
       "items": [
