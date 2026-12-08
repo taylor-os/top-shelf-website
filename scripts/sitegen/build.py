@@ -945,18 +945,29 @@ def ind_web(p):
     return shell(cx, f'industries/{p["slug"]}-website.html', f'{p["business"]} sample website, {p["industry_label"]}', pi["website_intro"], body, "industries.html")
 
 
+def faq_fill(key, t):
+    """{price} means the group's own add-on price: phone on the phone group, LedgerPro on its group (as on their own pages)."""
+    return t.replace("{price}", ADDON[key]["label"]) if key in ("phone", "ledgerpro") else t
+
+
+def faq_groups():
+    """[(key, deduped filled items)] in page order; the first group to ask a question keeps it."""
+    w = C["websites"]
+    raw = [("crm", C["crm"]["faq"]), ("websites", [q for q in w["faq"] if w["show_ongoing_seo_answer"] or q["q"] != ONGOING_SEO_Q]),
+           ("phone", C["phone"]["faq"]), ("ledgerpro", C["ledgerpro"]["faq"]), ("pricing", C["pricing_page"]["faq"])]
+    seen, out = set(), []
+    for key, items in raw:
+        items = [{"q": faq_fill(key, q["q"]), "a": faq_fill(key, q["a"])} for q in items]
+        items = [q for q in items if q["q"] not in seen]
+        seen.update(q["q"] for q in items)
+        out.append((key, items))
+    return out
+
+
 def faq_page():
     cx = Ctx(0)
     fp = C["faq_page"]
-    px = lambda t: t.replace("{price}", ADDON["phone"]["label"])   # phone FAQ text carries the price placeholder
-    groups = [("crm", C["crm"]["faq"]), ("websites", [q for q in C["websites"]["faq"] if C["websites"]["show_ongoing_seo_answer"] or q["q"] != ONGOING_SEO_Q]),
-              ("phone", C["phone"]["faq"]), ("ledgerpro", C["ledgerpro"]["faq"]), ("pricing", C["pricing_page"]["faq"])]
-    seen, secs = set(), []
-    for key, items in groups:
-        items = [{"q": px(q["q"]), "a": px(q["a"])} for q in items]
-        items = [q for q in items if q["q"] not in seen]  # the first group to ask a question keeps it
-        seen.update(q["q"] for q in items)
-        secs.append(faq(items, fp["groups"][key], sid=f"faq-{key}"))
+    secs = [faq(items, fp["groups"][key], sid=f"faq-{key}") for key, items in faq_groups()]
     body = f'''
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>

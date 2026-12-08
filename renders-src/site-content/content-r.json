@@ -492,7 +492,7 @@
     "faq": [
       {"q": "How much does a website cost, and what's included?", "a": "$499 one time. That covers a custom design built by us that works on any phone, a site built so Google can read it, a contact and booking form that feeds the CRM, and a logo if you need one."},
       {"q": "Do I need the CRM to buy the website?", "a": "No. You can buy the website on its own for $499 one time, or with the CRM."},
-      {"q": "Do I need a new website to use the CRM?", "a": "No. The plan adds an AI chatbot to the website you have now. The $499 site is there if you want a new one."},
+      {"q": "Do I need a new website to use the CRM?", "a": "No. The CRM works with the website you have now, and the plan adds an AI chatbot to it. If you want a new site, it's $499 one time."},
       {"q": "Is there a monthly fee for the website?", "a": "Not to Top Shelf. The website is $499, paid once. You own it and pay its upkeep, such as the server, directly."},
       {"q": "Do you do ongoing SEO?", "a": "No. The site is built so Google can read it: clear titles, descriptions, headings and structure. That's part of the build, not an ongoing service."},
       {"q": "How long does it take to build?", "a": "It depends on the site. We go over that on your call."},
@@ -1145,7 +1145,7 @@
       },
       {
         "q": "Is there a contract?",
-        "a": "No contract. It's month to month, and you give us 30 days notice to leave."
+        "a": "No. The plan is month to month. If you want to leave, give us 30 days notice."
       },
       {
         "q": "Can I take my data with me if I leave?",

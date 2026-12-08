@@ -371,12 +371,32 @@ def test_faq_has_every_question_once():
     c = build.C; s = check.read("faq.html")
     qs = [html.unescape(q) for q in re.findall(r"<summary>(.*?)</summary>", s)]  # F4: compare unescaped
     assert len(qs) == len(set(qs))
-    px = lambda t: t.replace("{price}", build.ADDON["phone"]["label"])
-    for key in ("crm", "websites", "phone", "ledgerpro", "pricing_page"):
-        for q in c[key]["faq"]:
+    for key, src in (("crm", "crm"), ("websites", "websites"), ("phone", "phone"), ("ledgerpro", "ledgerpro"), ("pricing", "pricing_page")):
+        for q in c[src]["faq"]:
             if key == "websites" and q["q"] == build.ONGOING_SEO_Q and not c["websites"]["show_ongoing_seo_answer"]:
                 continue
-            assert px(q["q"]) in qs
+            assert build.faq_fill(key, q["q"]) in qs
+
+
+def test_faq_ledgerpro_group_uses_ledgerpro_price():
+    t = check.visible_text(section("faq.html", "faq-ledgerpro"))
+    assert build.ADDON["ledgerpro"]["label"] in t and "$99" not in t
+
+
+# Open for the owner: pricing.faq "Is there a setup fee?" stresses setup + list import; the kept phone answer stresses texting registration. Both true, different claims.
+OPEN_DUPES = {("pricing", "Is there a setup fee?")}
+
+
+def test_faq_duplicates_agree_with_the_kept_answer():
+    kept, raw = {}, {"crm": build.C["crm"]["faq"], "websites": build.C["websites"]["faq"], "phone": build.C["phone"]["faq"],
+                     "ledgerpro": build.C["ledgerpro"]["faq"], "pricing": build.C["pricing_page"]["faq"]}
+    for key, items in build.faq_groups():
+        kept.update({q["q"]: q["a"] for q in items})
+    for key, items in raw.items():
+        for q in items:
+            qq = build.faq_fill(key, q["q"])
+            if qq in kept and (key, qq) not in OPEN_DUPES:
+                assert build.faq_fill(key, q["a"]) == kept[qq], (key, qq)
 
 
 def test_faq_groups_and_phone_group_is_exercised():
