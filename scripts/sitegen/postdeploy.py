@@ -52,8 +52,8 @@ def main():
             if s != 410:
                 bad.append(f"gone {path} -> {s}")
         else:
-            if s != 301 or not (loc or "").endswith(target):
-                bad.append(f"301 {path} -> {s} Location={loc}, wanted ...{target}")
+            if s != 301 or loc not in (SITE + target, target):
+                bad.append(f"301 {path} -> {s} Location={loc}, wanted {SITE}{target}")
             want(SITE + target, 200, f"target of {path}")
     sitemap = (build.ROOT / "sitemap.xml").read_text(encoding="utf-8")
     llms = (build.ROOT / "llms.txt").read_text(encoding="utf-8")

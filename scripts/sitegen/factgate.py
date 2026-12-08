@@ -1,5 +1,6 @@
 """Fact gate: runs platter.factcheck over every page plus llms.txt against the Top Shelf facts file.
 Exit 0 clean, 1 if any run found violations, 2 if any run was inconclusive (never a pass). Run: python scripts/sitegen/factgate.py"""
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -7,8 +8,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # so `python scripts/sitegen/factgate.py` works
 from sitegen import build, check  # noqa: E402
 
-FACTS = r"C:\Users\taylo\Agentic-OS\vault\platter\facts\top-shelf-business-solutions.json"
-CWD = r"C:\Users\taylo\Ledger Pro\docs\taylor-os"
+# Overridable so the gate can run off this desktop (cloud-first); the defaults are this machine's paths.
+FACTS = os.environ.get("TS_FACTS_FILE", r"C:\Users\taylo\Agentic-OS\vault\platter\facts\top-shelf-business-solutions.json")
+CWD = os.environ.get("TS_FACTCHECK_CWD", r"C:\Users\taylo\Ledger Pro\docs\taylor-os")
 
 
 def main():
