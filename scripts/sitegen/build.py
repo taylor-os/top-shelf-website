@@ -8,6 +8,7 @@ Never deletes anything.
 """
 import json
 import os
+import re
 from html import escape
 from pathlib import Path
 
@@ -325,7 +326,7 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
     more += [("faq.html", "FAQ"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
     foot_nav = "".join(f'<a href="{pre}{h}">{t}</a>' for h, t in products + more)
     ld = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
-                 for d in jsonld)
+                 for d in [breadcrumb(path, title, canon), *jsonld])
     quiz = ""
     if path not in NO_QUIZ:  # the spend quiz reuses pricing.js, so it loads first (once) and the quiz after it
         sq = json.dumps(C["spend_quiz"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -531,7 +532,7 @@ def home():
 {faq(picks, s["faq"]["h"], s["faq"]["body"])}
 {closing(cx, s["closing"])}
 '''
-    return shell(cx, "index.html", "Top Shelf CRM: one flat plan price, no contract, built for your team", h["sub"], body, "index.html")
+    return shell(cx, "index.html", "Top Shelf CRM: one flat plan price, no contract, built for your team", h["sub"], body, "index.html", jsonld=home_jsonld())
 
 
 HINT = {"ai-call-texts": "fp-inbox-open-d.webp", "text-thread": "fp-texts-m.webp", "tech-get-paid": "fp-get-paid-m.webp",
@@ -804,7 +805,7 @@ def pricing_page():
 {faq(pp["faq"])}
 {closing(cx, pp["closing"])}
 '''
-    return shell(cx, "pricing.html", pp["title"], pp["desc"], body, "pricing.html", scripts=["assets/site/pricing.js"])
+    return shell(cx, "pricing.html", pp["title"], pp["desc"], body, "pricing.html", scripts=["assets/site/pricing.js"], jsonld=pricing_jsonld())
 
 
 def picker(cx):
@@ -971,6 +972,53 @@ def faq_groups():
     return out
 
 
+def breadcrumb(path, title, canon):
+    """BreadcrumbList for every page: Home, then Industries for the sample pages, then the page itself."""
+    trail = [("Home", SITE + "/")]
+    if path.startswith("industries/"):
+        trail.append(("Industries", f"{SITE}/industries.html"))
+    if path != "index.html":
+        trail.append((title, canon))
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(trail, 1)]}
+
+
+def _offer(price, desc, month=True):
+    o = {"@type": "Offer", "price": str(price), "priceCurrency": "USD", "description": desc,
+         "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(price), "priceCurrency": "USD"}}
+    if month:
+        o["priceSpecification"]["unitText"] = "MONTH"
+    return o
+
+
+def home_jsonld():
+    return [{"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#business", "name": B["name"], "url": SITE,
+             "logo": OG_IMAGE, "telephone": "+14698333033", "email": B["email"], "areaServed": "US"},
+            {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": B["name"], "url": SITE,
+             "publisher": {"@id": SITE + "/#business"}}]
+
+
+def pricing_jsonld():
+    pr, tiers = C["pricing"], C["pricing"]["plan"]["tiers"]
+    prod = {p["key"]: p for p in C["products"]}
+    price = lambda v: re.sub(r"\D", "", str(v))
+
+    def product(key, offers, desc=None):
+        return {"@context": "https://schema.org", "@type": "Product", "name": prod[key]["name"], "description": desc or prod[key]["body"],
+                "brand": {"@type": "Brand", "name": B["name"]}, "offers": offers}
+    return [product("crm", [_offer(price(t["price"]), f'{pr["plan"]["name"]}, {t["users"]}, {t["period"]}') for t in tiers[:2]]),
+            product("phone", _offer(ADDON["phone"]["price"], f'${ADDON["phone"]["price"]} {ADDON["phone"]["period"]}. {ADDON["phone"]["overage"]}'),
+                    f'{prod["phone"]["body"]} {ADDON["phone"]["overage"]}'),
+            product("ledgerpro", _offer(ADDON["ledgerpro"]["price"], f'${ADDON["ledgerpro"]["price"]} {ADDON["ledgerpro"]["period"]}, with the CRM')),
+            product("website", _offer(price(pr["website"]["price"]), f'{pr["website"]["price"]} {pr["website"]["period"]}', month=False))]
+
+
+def faq_jsonld():
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}}
+                           for _, items in faq_groups() for q in items]}
+
+
 def faq_page():
     cx = Ctx(0)
     fp = C["faq_page"]
@@ -984,7 +1032,7 @@ def faq_page():
 {"".join(secs)}
 {closing(cx, fp["closing"])}
 '''
-    return shell(cx, "faq.html", fp["title"], fp["desc"], body, "faq.html")
+    return shell(cx, "faq.html", fp["title"], fp["desc"], body, "faq.html", jsonld=[faq_jsonld()])
 
 
 def reach(t):
@@ -1117,6 +1165,41 @@ for _p in PAIRS:
     PAGES[f'industries/{_p["slug"]}-website.html'] = lambda p=_p: ind_web(p)
 
 
+def llms():
+    """llms.txt: the four products with prices, the page list and the plain rules, all taken from content and PAGES."""
+    pr, ph, lp, wb = C["pricing"], ADDON["phone"], ADDON["ledgerpro"], C["pricing"]["website"]
+    t = pr["plan"]["tiers"]
+    prices = {"crm": f'{t[0]["price"]} a month for 1 to 10 users, {t[1]["price"]} a month for 11 to 25 users, call for pricing at 26 or more users or more than one location',
+              "website": f'{wb["price"]} {wb["period"]}, with or without the CRM',
+              "phone": f'{ph["label"]} {ph["period"]}, includes up to {ph["label"]} of phone usage a month; anything over is billed as overage',
+              "ledgerpro": f'{lp["label"]} {lp["period"]}, only with the CRM'}
+    products = "\n".join(f'- [{p["name"]}]({SITE}/{p["href"]}): {p["body"]} Price: {prices[p["key"]]}.' for p in C["products"])
+    pages = "\n".join(f'- [{n}]({SITE}/{"" if n == "index.html" else "booking" if n == "booking.html" else n})' for n in PAGES if n != "thank-you.html")
+    return f"""# {B["name"]}
+
+> {C["home"]["sub"]}
+
+Top Shelf sells four products: the Top Shelf CRM, a website, Top Shelf Phone and LedgerPro. Month to month, no contract. Phone {B["phone"]}, email {B["email"]}.
+
+## Products and prices
+
+{products}
+
+## Good to know
+
+- AI call answering and booking come only with the Top Shelf Phone line.
+- AI booking also works from the chat on the website.
+- LedgerPro is only sold with the CRM.
+- Top Shelf Phone is only sold with the CRM.
+- The website can be bought with or without the CRM.
+- The customer owns the website and pays its upkeep, such as the server, directly.
+
+## Pages
+
+{pages}
+"""
+
+
 def main(out=ROOT):
     """Write every page under `out`. Returns the site-relative paths written. Never deletes anything."""
     out = Path(out)
@@ -1128,6 +1211,7 @@ def main(out=ROOT):
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(html, encoding="utf-8", newline="\n")
         written.append(name)
+    (out / "llms.txt").write_text(llms(), encoding="utf-8", newline="\n")
     return written
 
 

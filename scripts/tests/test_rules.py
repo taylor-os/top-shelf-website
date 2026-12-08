@@ -69,7 +69,7 @@ def scan_files():
         yield "content-r.json:" + path, s
     for f in JS_FILES:
         yield f.name, check.js_strings(f.read_text(encoding="utf-8"))
-    # llms.txt joins this list in Task 15, when build.main() starts writing it (preflight F2)
+    yield "llms.txt", (build.ROOT / "llms.txt").read_text(encoding="utf-8")
 
 
 def all_visible():
