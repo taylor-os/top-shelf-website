@@ -463,8 +463,21 @@
       {"title": "Built so Google can read it", "body": "Clear page titles, descriptions, headings and structure, so Google can tell what you do. This is part of the build. It isn't an ongoing SEO service."},
       {"title": "A contact and booking form that feeds the CRM", "body": "Every request lands in your CRM, so it's waiting for you in the morning instead of sitting in an inbox."},
       {"title": "A logo, if you need one", "body": "No logo yet, or one you've outgrown? We make one as part of the build."},
-      {"title": "One price, one time", "body": "$499, paid once. There's no monthly bill for the website, and you can buy it with the CRM or on its own."}
+      {"title": "One price, one time", "body": "$499, paid once. There's no monthly bill from Top Shelf for the website, and you can buy it with the CRM or on its own."}
     ],
+    "show_ongoing_seo_answer": false,
+    "standalone": {
+      "h": "Just want a website?",
+      "body": "You can buy the website on its own. It's $499, paid once, and you don't need the CRM."
+    },
+    "with_crm": {
+      "h": "Pair it with the CRM",
+      "body": "With the CRM, every request someone sends from your site lands in it, ready for a call back. The AI chat on your website can book appointments into the CRM too, and that works without the phone plan. AI call answering needs the phone line."
+    },
+    "ownership": {
+      "h": "You own it, and we set it up",
+      "body": "You own the website. You pay its upkeep, such as the server, directly, and we set everything up for you. There's no monthly fee to Top Shelf for the website, and we put the website terms in writing when we deliver it."
+    },
     "how_it_works": [
       {"step": "1", "title": "Tell us about your business", "body": "Tap Get a website and fill out the short form, or call or text (469) 833-3033."},
       {"step": "2", "title": "We design and build it", "body": "We build a custom site around your business, your services and how customers reach you."},
@@ -477,12 +490,12 @@
     },
     "faq": [
       {"q": "How much does a website cost, and what's included?", "a": "$499 one time. That covers a custom design built by us that works on any phone, a site built so Google can read it, a contact and booking form that feeds the CRM, and a logo if you need one."},
-      {"q": "Is the website part of the CRM?", "a": "No. It's a separate one-time purchase, and you don't need the plan to buy it."},
+      {"q": "Do I need the CRM to buy the website?", "a": "No. You can buy the website on its own for $499 one time, or with the CRM."},
       {"q": "Do I need a new website to use the CRM?", "a": "No. The plan adds an AI chatbot to the website you have now. The $499 site is there if you want a new one."},
-      {"q": "Is there a monthly fee for the website?", "a": "No. The website is $499, paid once."},
+      {"q": "Is there a monthly fee for the website?", "a": "Not to Top Shelf. The website is $499, paid once. You own it and pay its upkeep, such as the server, directly."},
       {"q": "Do you do ongoing SEO?", "a": "No. The site is built so Google can read it: clear titles, descriptions, headings and structure. That's part of the build, not an ongoing service."},
       {"q": "How long does it take to build?", "a": "It depends on the site. We go over that on your call."},
-      {"q": "Who handles the domain and hosting?", "a": "We go over the domain and hosting for your site on your call."},
+      {"q": "Who pays for the server and upkeep?", "a": "You do, directly. You own the website, and we set everything up for you. We put the website terms in writing when we deliver it."},
       {"q": "Can I see examples?", "a": "Yes. The sample sites on this page are made-up businesses we built to show the kind of work we do, each paired with a sample CRM."},
       {"q": "How do I get started?", "a": "Tap Get a website and fill out the short form, or call or text (469) 833-3033. We call you to talk it through."}
     ],

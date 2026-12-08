@@ -132,3 +132,28 @@ def test_crm_bundle_phone_choice_carries_overage_note():
     """F6: the bundle's phone choice shows the exact overage sentence, and the whole page has no bare phone price."""
     assert build.ADDON["phone"]["overage"] in check.visible_text(section("crm.html", "bundle"))
     assert phone_price_without_overage(check.read("crm.html")) == []
+
+
+def test_websites_paths():
+    s = check.read("websites.html")
+    t = check.visible_text(s).lower()
+    assert 'href="contact.html?want=website"' in section("websites.html", "just-a-website")
+    with_crm = section("websites.html", "with-crm")
+    assert 'href="contact.html?want=crm"' in with_crm or "crm.html" in with_crm
+    own = check.visible_text(section("websites.html", "ownership")).lower()
+    assert "you own" in own and "upkeep" in own and "set" in own
+    assert "is there a monthly fee for the website?" in t
+    # F7: the facts-backed "isn't an ongoing SEO service" line may stay; only the FAQ question is flag-gated
+    assert ("do you do ongoing seo?" in t) == build.C["websites"]["show_ongoing_seo_answer"]
+    assert len(re.findall(r'<li class="site\b', section("websites.html", "samples"))) == 13
+    assert any("ai chat" in x.lower() and "book" in x.lower() for x in check.sentences(check.visible_text(s)))
+
+
+def test_websites_ownership_terms_and_standalone():
+    s = check.read("websites.html")
+    own = check.visible_text(section("websites.html", "ownership"))
+    assert "directly" in own and "in writing" in own and "monthly fee to Top Shelf" in own
+    assert "on its own" in check.visible_text(section("websites.html", "just-a-website"))
+    assert "needs the phone line" in check.visible_text(section("websites.html", "with-crm"))
+    assert phone_price_without_overage(s) == []
+    assert 'id="faq"' in s and "Who handles the domain" not in s

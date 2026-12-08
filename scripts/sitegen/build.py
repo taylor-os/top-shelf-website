@@ -647,6 +647,9 @@ def compare():
     return shell(cx, "compare.html", "What it costs to do this another way: the math", c["sub"], body, "compare.html")
 
 
+ONGOING_SEO_Q = "Do you do ongoing SEO?"  # shown only when websites.show_ongoing_seo_answer is true (waiting on Taylor)
+
+
 def websites():
     cx = Ctx(0)
     w = C["websites"]
@@ -665,14 +668,17 @@ def websites():
   <div class="wrap hero-in">{eyebrow(w["eyebrow"])}<h1 class="h1 h-split">{split_words(w["h1"])}</h1>
   <p class="lede hero-sub">{e(w["sub"])}</p>{ctas(cx, site=True)}</div>
 </section>
+<section class="sec" id="just-a-website"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["standalone"]["h"])}</h2><p class="lede reveal">{e(w["standalone"]["body"])}</p>{ctas(cx, note=False, site=True)}</div></section>
 <section class="sec"><div class="wrap"><h2 class="h2 reveal">What the $499 site includes</h2><ul class="incs">{inc}</ul></div></section>
+<section class="sec" id="with-crm"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["with_crm"]["h"])}</h2><p class="lede reveal">{e(w["with_crm"]["body"])}</p><p class="reveal"><a class="more" href="crm.html">See the CRM →</a></p></div></section>
+<section class="sec" id="ownership"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["ownership"]["h"])}</h2><p class="lede reveal">{e(w["ownership"]["body"])}</p></div></section>
 {steps(w["how_it_works"], "How it works")}
 <section class="sec" id="samples"><div class="wrap">
   <h2 class="h2 reveal">{e(w["samples"]["h"])}</h2><p class="lede reveal">{e(w["samples"]["body"])}</p>
   <ul class="site-grid">{"".join(cards)}</ul><p class="fine">{e(w["samples"]["extra_note"])}</p>
 </div></section>
-{pricing(cx, "One price, one time.", C["pricing"]["website"]["body"], focus="website")}
-{faq(w["faq"])}
+{pricing_summary(cx)}
+{faq([q for q in w["faq"] if w["show_ongoing_seo_answer"] or q["q"] != ONGOING_SEO_Q])}
 {closing(cx, w["closing"], site=True)}
 '''
     return shell(cx, "websites.html", "Top Shelf websites: $499 one time, every lead into your CRM", w["sub"], body, "websites.html")
