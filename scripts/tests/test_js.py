@@ -115,3 +115,58 @@ def test_website_row_is_one_time():
 @pytest.mark.parametrize("raw,want", [("$1,200", 1200), (" 80 ", 80), ("", None), ("abc", None), ("-5", None), ("12.5", 12.5), ("$1,200.50", 1200.5), ("1e5", None), ("  ", None), ("9" * 400, None)])
 def test_parse_money(raw, want):
     assert js("assets/site/spend-quiz.js", f"parseMoney({json.dumps(raw)})") == want
+
+
+CONCIERGE = "assets/site/concierge.js"
+
+
+@pytest.mark.parametrize("text,want", [
+    ("Does the AI do booking?", False),
+    ("Yes, is that included?", False),
+    ("Can I leave a review on your site?", False),
+    ("Are you interested in my industry?", False),
+    ("Can someone call me?", True),
+    ("Please contact me tomorrow", True),
+    ("I want to get a demo", True),
+    ("sign me up", True),
+    ("Request a call", True),
+    ("Don't call me, just email", False),
+])
+def test_concierge_wants_capture(text, want):
+    assert js(CONCIERGE, f"wantsCapture({json.dumps(text)})") is want
+
+
+@pytest.mark.parametrize("text,want", [
+    ("469 555 0100", "4695550100"),
+    ("(469) 555-0100", "4695550100"),
+    ("+1 469.555.0100", "+14695550100"),
+    ("call me at 5 on 12 of 2025", ""),
+    ("my number is 4695550100", ""),
+    ("12345", ""),
+    ("1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6", ""),
+])
+def test_concierge_clean_phone(text, want):
+    assert js(CONCIERGE, f"cleanPhone({json.dumps(text)})") == want
+
+
+def _reply(spec):
+    path = (build.ROOT / CONCIERGE).as_posix()
+    code = (f"const m=require({json.dumps(path)});"
+            f"m.readReply({spec}).then(d=>console.log(JSON.stringify(d)));")
+    return json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+
+
+def test_concierge_reply_reader():
+    assert _reply("{ok:true,json:()=>Promise.reject(new Error('x'))}") == {"ok": False}
+    assert _reply("{ok:true,json:()=>Promise.resolve({ok:true})}") == {"ok": True}
+    assert _reply("{ok:true,json:()=>Promise.resolve('hi')}") == {"ok": False}
+    assert _reply("{ok:false,json:()=>Promise.resolve({ok:true})}") == {"ok": False}
+
+
+@pytest.mark.parametrize("sms,want", [(False, False), (True, True), (None, False), ("yes", False)])
+def test_concierge_lead_payload(sms, want):
+    lead = {"name": "Sam", "business": "Roofing", "contact": "4695550100", "need": "x", "sms": sms}
+    p = js(CONCIERGE, f"leadPayload({json.dumps(lead)}, 'https://x.test/a')")
+    assert p["sms_consent"] is want and p["source"] == "website-chat" and p["phone"] == "4695550100" and "email" not in p
+    e = js(CONCIERGE, f"leadPayload({json.dumps({**lead, 'contact': 'a@b.co'})}, 'x')")
+    assert e["email"] == "a@b.co" and "phone" not in e
