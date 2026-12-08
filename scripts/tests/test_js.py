@@ -103,6 +103,7 @@ def test_non_json_200_is_not_ok():
     ({"crm": "", "phone": "abc", "accounting": "-5"}, {"users": "1-10"}, (0, 0, 0, 0)),
     ({"crm": "1,200"}, {"users": "26+"}, (1200, None, None, 1)),
     ({"website": "45"}, {"users": "1-10"}, (0, 0, 0, 1)),
+    ({"crm": "150", "website": "40", "phone": "60", "accounting": "30"}, {"users": "1-10"}, (240, 248, -8, 4)),  # total leaves the website out; the copy says so
     ({"phone": "100"}, {"users": "1-10", "lines": 2}, (100, 297, -197, 1)),     # phone alone still needs the $99 CRM
     ({"phone": "100"}, {"users": "1-10"}, (100, 198, -98, 1)),
     ({"accounting": "60"}, {"users": "1-10"}, (60, 149, -89, 1)),

@@ -160,7 +160,7 @@ Signed in as Priya Shah (owner nav, Schedule active). Time 10:40 AM.
     - Waffles · Eckhart · in 7:48 AM · pickup 4:00 PM · "With the team" · Deposit $150 ✓
     - Mabel · Driscoll · in 7:55 AM · pickup 4:30 PM · "Dropped off" · Deposit $150 ✓
     Link "Open drop-offs".
-  - **"Same-day sick slots"** card: three rows: 10:45 Dr. Cho · Pepper (filled 10:23 by Callie) · 12:00 Dr. Cho · Maple (filled 8:05) · 3:00 Dr. Reed · open, chip "Held until 2:00 PM, then opens to online booking".
+  - **"Same-day sick slots"** card: three rows: 10:45 Dr. Cho · Pepper (filled 10:22 by AI receptionist) · 12:00 Dr. Cho · Maple (filled 8:05) · 3:00 Dr. Reed · open, chip "Held until 2:00 PM, then opens to online booking".
   - **"Tomorrow · Thu, Dec 3"** card: "27 booked · 22 confirmed · 5 waiting · 2 drop-offs", button "Text the 5 again".
 
 ### Screen 3: Front desk, desktop 1440x900

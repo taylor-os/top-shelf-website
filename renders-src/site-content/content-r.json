@@ -675,7 +675,7 @@
         "title": "Desk phones",
         "items": [
           "A desk phone can ring like any other device in your flow.",
-          "We set them up for you.",
+          "You set the phone up by hand, using a guide.",
           "It rings alongside the app and your cell."
         ]
       }
@@ -1380,7 +1380,7 @@
     "phone_note": "Includes up to $99 of phone usage a month. Anything over is billed as overage. Sold with the CRM.",
     "accounting_note": "LedgerPro is an add-on to the CRM.",
     "website_note": "{ours} one time. You own it and pay its upkeep.",
-    "total_you": "You pay {theirs} a month.",
+    "total_you": "You pay {theirs} a month, not counting a website.",
     "total_ours": "Top Shelf is {ours} a month.",
     "crm_added": "That total includes the {crm} CRM, because phone and LedgerPro are sold with it.",
     "total_call": "For a team this size we quote a price on a call.",
