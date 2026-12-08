@@ -1347,6 +1347,7 @@
       "phone": "Your phone system, a month",
       "accounting": "Your accounting software, a month"
     },
+    "website_hint": "Pay once a year? Divide by 12.",
     "users": "People who use it",
     "users_options": [
       {
@@ -1376,8 +1377,8 @@
       "accounting": "Accounting"
     },
     "call": "Call for pricing",
-    "phone_note": "Includes up to $99 of phone usage a month. Anything over is billed as overage.",
-    "accounting_note": "LedgerPro comes with the CRM.",
+    "phone_note": "Includes up to $99 of phone usage a month. Anything over is billed as overage. Sold with the CRM.",
+    "accounting_note": "LedgerPro is an add-on to the CRM.",
     "website_note": "{ours} one time. You own it and pay its upkeep.",
     "total_you": "You pay {theirs} a month.",
     "total_ours": "Top Shelf is {ours} a month.",

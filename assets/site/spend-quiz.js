@@ -8,7 +8,8 @@ var SQ_PRICE = typeof module === "object" && module.exports ? require("./pricing
 // "$1,200" -> 1200. Blank, non-numeric or negative is null (not answered).
 function parseMoney(v) {
   var s = String(v == null ? "" : v).replace(/[$,\s]/g, "");
-  return /^\d+(\.\d+)?$/.test(s) ? Number(s) : null;
+  var n = /^\d+(\.\d+)?$/.test(s) ? Number(s) : null;
+  return n !== null && isFinite(n) ? n : null;
 }
 
 function spendCompare(answers, opts) {
@@ -40,7 +41,7 @@ if (typeof document !== "undefined") {
     var node = document.getElementById("spend-quiz-copy");
     if (!node) return;
     var T = JSON.parse(node.textContent), KEYS = ["crm", "website", "phone", "accounting"];
-    var DISMISS_MS = 7 * 864e5, root, card, tab, opened = false, lastFocus = null;
+    var DISMISS_MS = 7 * 864e5, root, card, tab, opened = false, dismissed = false, lastFocus = null;
 
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function money(n) { return "$" + n.toLocaleString("en-US"); }
@@ -48,7 +49,7 @@ if (typeof document !== "undefined") {
 
     function formHtml() {
       var inputs = KEYS.map(function (k) {
-        return '<label class="sq-f"><span>' + esc(T.fields[k]) + '</span><input type="text" inputmode="decimal" autocomplete="off" name="' + k + '" placeholder="$"></label>';
+        return '<label class="sq-f"><span>' + esc(T.fields[k]) + '</span>' + (k === "website" ? '<small class="sq-hint">' + esc(T.website_hint) + "</small>" : "") + '<input type="text" inputmode="decimal" autocomplete="off" name="' + k + '" placeholder="$"></label>';
       }).join("");
       var users = T.users_options.map(function (o) { return '<option value="' + esc(o.value) + '">' + esc(o.label) + "</option>"; }).join("");
       return '<form class="sq-form" novalidate>' + inputs +
@@ -138,7 +139,7 @@ if (typeof document !== "undefined") {
     }
     function close() {
       if (!opened) return;
-      opened = false;
+      opened = false; dismissed = true;
       root.hidden = true; tab.hidden = false; document.documentElement.style.overflow = "";
       try { localStorage.setItem("ts_sq_dismissed", String(Date.now())); } catch (e) {}
       (lastFocus && lastFocus !== document.body && lastFocus.focus ? lastFocus : tab).focus();
@@ -147,15 +148,16 @@ if (typeof document !== "undefined") {
     function arm() {
       var fired = false;
       function go() {
-        if (fired) return;
+        if (fired || dismissed) return;
         fired = true;
         try { sessionStorage.setItem("ts_sq_shown", "1"); } catch (e) {}
         open();
       }
       try {
         var d = Number(localStorage.getItem("ts_sq_dismissed"));
-        if ((d && Date.now() - d < DISMISS_MS) || sessionStorage.getItem("ts_sq_shown")) return;
+        if (d && Date.now() - d < DISMISS_MS) return;
       } catch (e) {}
+      try { if (sessionStorage.getItem("ts_sq_shown")) return; } catch (e) {}
       window.addEventListener("scroll", function onScroll() {
         var max = document.body.scrollHeight - window.innerHeight;
         if (max > 0 && window.scrollY / max >= 0.45) { window.removeEventListener("scroll", onScroll); go(); }

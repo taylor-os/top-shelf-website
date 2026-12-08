@@ -3,6 +3,8 @@ import html
 import json
 import re
 
+import pytest
+
 from sitegen import build, check
 
 PER_LINE = re.compile(r"\$99\b.*\bper (phone )?line\b|\bper (phone )?line\b.*\$99\b", re.S | re.I)
@@ -433,3 +435,28 @@ def test_spend_quiz_copy():
         assert "%" not in text and not re.search(r"sav(e|es|ings)", text, re.I)
     js_src = check.read("assets/site/spend-quiz.js")
     assert not re.search(r"(99|199|499)", check.js_strings(js_src))
+
+
+def test_spend_quiz_phone_note_and_hints():
+    q = build.C["spend_quiz"]
+    assert OVERAGE.search(q["phone_note"]) and "sold with the crm" in q["phone_note"].lower()
+    assert "add-on to the CRM" in q["accounting_note"] and "divide by 12" in q["website_hint"].lower()
+
+
+def test_spend_quiz_stays_closed_after_dismiss():
+    """Open from the tab, close it, scroll past 45%: it must not come back (needs Playwright + Chromium)."""
+    sync_api = pytest.importorskip("playwright.sync_api")
+    with sync_api.sync_playwright() as pw:
+        try:
+            b = pw.chromium.launch()
+        except Exception as ex:  # browser not installed
+            pytest.skip(str(ex))
+        pg = b.new_page()
+        pg.goto((build.ROOT / "index.html").as_uri())
+        pg.click(".sq-tab")
+        pg.keyboard.press("Escape")
+        pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+        pg.wait_for_timeout(300)
+        shown = pg.is_visible(".sq")
+        b.close()
+    assert not shown

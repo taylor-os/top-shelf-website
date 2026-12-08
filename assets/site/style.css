@@ -870,6 +870,7 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 .sq-f{display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:var(--muted)}
 .sq-f input,.sq-f select{font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:11px 12px;min-height:44px}
 .sq-f input:focus-visible,.sq-f select:focus-visible,.sq-x:focus-visible{outline:2px solid var(--acc-hi);outline-offset:2px}
+.sq-hint{font-size:.78rem;color:var(--muted)}
 .sq-go{grid-column:1 / -1}
 .sq-rows{margin-top:20px;display:grid;gap:10px}
 .sq-row{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:12px 14px;background:var(--surf);border:1px solid var(--line);border-radius:12px;color:var(--text2)}

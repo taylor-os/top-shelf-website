@@ -112,6 +112,6 @@ def test_website_row_is_one_time():
     assert r["rows"] == [{"key": "website", "theirs": 45, "ours": None, "oneTime": 499}]
 
 
-@pytest.mark.parametrize("raw,want", [("$1,200", 1200), (" 80 ", 80), ("", None), ("abc", None), ("-5", None), ("12.5", 12.5)])
+@pytest.mark.parametrize("raw,want", [("$1,200", 1200), (" 80 ", 80), ("", None), ("abc", None), ("-5", None), ("12.5", 12.5), ("$1,200.50", 1200.5), ("1e5", None), ("  ", None), ("9" * 400, None)])
 def test_parse_money(raw, want):
     assert js("assets/site/spend-quiz.js", f"parseMoney({json.dumps(raw)})") == want
