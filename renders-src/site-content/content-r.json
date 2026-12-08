@@ -86,13 +86,13 @@
       },
       "fit": {
         "eyebrow": "How it fits together",
-        "h": "One flow, from the first lead to the books.",
-        "body": "Each product hands off to the next, so nothing gets typed in twice.",
+        "h": "How the pieces connect.",
+        "body": "Your website, your calls and texts, and your jobs all end up in the CRM.",
         "steps": [
           {"title": "The website brings the lead", "body": "Every request someone sends from your site lands in the CRM."},
           {"title": "Calls and texts land there too", "body": "With a phone line, the calls and texts from your customers sit in the same inbox as the rest of the job."},
           {"title": "The job gets booked and paid", "body": "Put it on the schedule, text the estimate and the invoice, and take the card."},
-          {"title": "LedgerPro books the money", "body": "LedgerPro is the bookkeeping that goes with the CRM."}
+          {"title": "LedgerPro keeps the books", "body": "LedgerPro is the bookkeeping add-on for CRM customers, and it is rolling out to them now."}
         ],
         "fine": "The phone line and LedgerPro are add-ons to the CRM. The website works with or without it."
       },
@@ -109,31 +109,6 @@
           "body": "Built for your business at the same $99 a month. We can change the layout and the screens, or build a CRM around how you work.",
           "link_label": "See how"
         }
-      },
-      "websites": {
-        "eyebrow": "Websites",
-        "h": "A professional website, built by us",
-        "body": "A custom site for your business that works on a phone, for $499, one time. Every request someone sends from it lands in your CRM.",
-        "link_label": "See website details"
-      },
-      "phone": {
-        "eyebrow": "The phone",
-        "h": "One number for every call",
-        "body": "Plenty of callers who get no answer move on to the next business. The CRM sends every call somewhere useful: the AI receptionist on your phone line, a person on your team through a keypad extension, or the right voicemail.",
-        "stat": {
-          "n": "78%",
-          "text": "of US consumers say they've given up on a business after an unanswered call.",
-          "src": "CallRail survey of 1,000 US consumers, 2025",
-          "href": "https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever"
-        },
-        "items": [
-          "The AI receptionist on your phone line answers 24/7 and books the job.",
-          "It tells callers it's an AI. It takes a message, and only a keypad extension reaches a person on your team.",
-          "Rather skip the AI? Calls can go to voicemail for one person or a general mailbox.",
-          "Keep the number you have now or get a new one. We handle the text registration (10DLC) at no charge.",
-          "Anyone on your team with access can call and text customers from the app."
-        ],
-        "fine": "$99 a month per phone line, with AI call answering and booking, call recordings and up to $99 of usage at Telnyx's published rates included. If a month's usage goes over $99, you pay the overage. You can see each line's usage in the app."
       },
       "team": {
         "eyebrow": "Your team",
