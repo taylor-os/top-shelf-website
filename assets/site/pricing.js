@@ -1,7 +1,7 @@
 /* Pricing page: the monthly total for the CRM plus the add-ons the visitor ticks.
    PRICES and clampLines are the one copy of the price table; the spend quiz reuses them.
-   The website is a one-time $499 and is never part of the monthly total. */
-var PRICES = { crm: { "1-10": 99, "11-25": 199 }, phone: 99, ledgerpro: 50 };
+   The website is a one-time price and is never part of the monthly total. */
+var PRICES = { crm: { "1-10": 99, "11-25": 199 }, phone: 99, ledgerpro: 50, website: 499 };
 
 // Phone lines: a whole number from 1 to 20. Anything that is not a number counts as 1.
 function clampLines(lines) {

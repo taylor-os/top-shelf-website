@@ -45,7 +45,7 @@ def test_prices_match_content():
     addons = {a["key"]: a["price"] for a in pr["addons"]}
     assert js("assets/site/pricing.js", "PRICES") == {
         "crm": {"1-10": money(tiers[0]["price"]), "11-25": money(tiers[1]["price"])},
-        "phone": addons["phone"], "ledgerpro": addons["ledgerpro"]}
+        "phone": addons["phone"], "ledgerpro": addons["ledgerpro"], "website": money(pr["website"]["price"])}
 
 
 @pytest.mark.parametrize("raw,n", [(0, 1), (-3, 1), ("2.7", 2), ("x", 1), (99, 20), (7, 7)])
@@ -92,3 +92,26 @@ def test_non_json_200_is_not_ok():
     out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout
     assert json.loads(out) == {"ok": False}
     assert "ok: r.ok" not in (build.ROOT / "assets/site/booking.js").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("answers,opts,want", [
+    ({"crm": "150", "phone": "$80", "accounting": "60"}, {"users": "1-10"}, (290, 248, 42, 3)),
+    ({"crm": "50"}, {"users": "1-10"}, (50, 99, -49, 1)),
+    ({"crm": "", "phone": "abc", "accounting": "-5"}, {"users": "1-10"}, (0, 0, 0, 0)),
+    ({"crm": "1,200"}, {"users": "26+"}, (1200, None, None, 1)),
+    ({"website": "45"}, {"users": "1-10"}, (0, 0, 0, 1)),
+    ({"phone": "100"}, {"users": "1-10", "lines": 2}, (100, 198, -98, 1)),
+])
+def test_spend_compare(answers, opts, want):
+    r = js("assets/site/spend-quiz.js", f"spendCompare({json.dumps(answers)}, {json.dumps(opts)})")
+    assert (r["theirsMonthly"], r["oursMonthly"], r["diff"], r["answered"]) == want
+
+
+def test_website_row_is_one_time():
+    r = js("assets/site/spend-quiz.js", 'spendCompare({"website":"45"},{"users":"1-10"})')
+    assert r["rows"] == [{"key": "website", "theirs": 45, "ours": None, "oneTime": 499}]
+
+
+@pytest.mark.parametrize("raw,want", [("$1,200", 1200), (" 80 ", 80), ("", None), ("abc", None), ("-5", None), ("12.5", 12.5)])
+def test_parse_money(raw, want):
+    assert js("assets/site/spend-quiz.js", f"parseMoney({json.dumps(raw)})") == want

@@ -1,5 +1,6 @@
 """Page checks, one block per built page. Task 3: the home page."""
 import html
+import json
 import re
 
 from sitegen import build, check
@@ -409,3 +410,26 @@ def test_faq_groups_and_phone_group_is_exercised():
 def test_faq_and_compare_phone_price_carries_overage():
     assert phone_price_without_overage(check.read("faq.html")) == []
     assert phone_price_without_overage(check.read("compare.html")) == []
+
+
+def test_popups_swapped():
+    no_quiz = {"contact.html", "thank-you.html", "booking.html", "privacy.html", "terms.html"}
+    for p in check.page_paths():
+        s = check.read(p)
+        assert "gap-quiz.js" not in s and "see-your-business.js" not in s
+        assert ("assets/site/spend-quiz.js" in s) == (p not in no_quiz)
+        if p not in no_quiz:  # the quiz reuses the price table, so pricing.js loads first, once
+            assert s.count("assets/site/pricing.js") == 1
+            assert s.index("assets/site/pricing.js") < s.index("assets/site/spend-quiz.js")
+
+
+def test_spend_quiz_copy():
+    """F8: the percent and savings checks run over the quiz copy, not the whole JS file (F10: no copied prices)."""
+    copy = json.dumps(build.C["spend_quiz"])
+    blocks = [re.search(r'<script type="application/json" id="spend-quiz-copy">(.*?)</script>', check.read(p), re.S)
+              for p in ("index.html", "crm.html")]
+    assert all(blocks) and all(b.group(1) == blocks[0].group(1) for b in blocks)
+    for text in (copy, blocks[0].group(1)):
+        assert "%" not in text and not re.search(r"sav(e|es|ings)", text, re.I)
+    js_src = check.read("assets/site/spend-quiz.js")
+    assert not re.search(r"(99|199|499)", check.js_strings(js_src))

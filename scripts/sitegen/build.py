@@ -297,6 +297,7 @@ def table(t, head):
 NAV = [("crm.html", "CRM"), ("websites.html", "Websites"), ("phone.html", "Phone"), ("ledgerpro.html", "LedgerPro"),
        ("industries.html", "Industries"), ("pricing.html", "Pricing"), ("contact.html", "Contact")]
 OG_IMAGE = f"{SITE}/assets/logo-full.png"
+NO_QUIZ = {"contact.html", "thank-you.html", "booking.html", "privacy.html", "terms.html"}  # no spend quiz pop-up here
 CANONICAL = {"index.html": "/", "booking.html": "/booking"}  # every other page is "/" + its path
 
 GA = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
@@ -325,7 +326,12 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
     foot_nav = "".join(f'<a href="{pre}{h}">{t}</a>' for h, t in products + more)
     ld = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
                  for d in jsonld)
-    extra = "".join(f'<script src="{pre}{src}" defer></script>\n' for src in scripts)
+    quiz = ""
+    if path not in NO_QUIZ:  # the spend quiz reuses pricing.js, so it loads first (once) and the quiz after it
+        sq = json.dumps(C["spend_quiz"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        scripts = [*scripts, *(["assets/site/pricing.js"] if "assets/site/pricing.js" not in scripts else []), "assets/site/spend-quiz.js"]
+        quiz = f'<script type="application/json" id="spend-quiz-copy">{sq}</script>\n'
+    extra = quiz + "".join(f'<script src="{pre}{src}" defer></script>\n' for src in scripts)
     return f'''<!doctype html>
 <html lang="en">
 <head>
