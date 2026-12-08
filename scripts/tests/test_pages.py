@@ -320,3 +320,14 @@ def test_dealer_walkthrough():
     for role in ("owner", "sales", "finance", "service"):
         assert f'id="walkthrough-{role}"' in sec
     assert all(a.startswith("Sample") for a in re.findall(r'<img[^>]*alt="([^"]*)"', sec))
+
+
+def test_walkthrough_names_the_other_lot_and_makes_no_unfacted_claims():
+    t = check.visible_text(section("industries/car-lots-crm.html", "walkthrough"))
+    assert "different sample lot, Mesquite Creek Motors" in t
+    assert "audit log" not in t and "Cost and gross" not in t
+
+
+def test_picker_js_restores_hash_and_clears_is_missing():
+    js = (build.ROOT / "assets/site/picker.js").read_text(encoding="utf-8")
+    assert "location.hash" in js and "scrollIntoView" in js and 'remove("is-missing")' in js

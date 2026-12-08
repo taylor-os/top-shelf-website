@@ -23,8 +23,10 @@
     var name = c.getAttribute("data-business");
     biz.textContent = name;
     web.src = c.getAttribute("data-web");
+    web.closest(".dev").classList.remove("is-missing");
     web.alt = "Sample website: " + name;
     crm.src = c.getAttribute("data-crm");
+    crm.closest(".dev").classList.remove("is-missing");
     crm.alt = "Sample CRM: " + name + ", " + c.getAttribute("data-role");
     var slug = c.getAttribute("data-slug");
     crmLink.href = "industries/" + slug + "-crm.html";
@@ -45,4 +47,7 @@
     pick(i, true);
   });
   root.closest("section").hidden = false;
+  // The browser jumped to the hash while this section was hidden, so jump again now it has height.
+  var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) target.scrollIntoView();
 })();

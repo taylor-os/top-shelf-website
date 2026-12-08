@@ -1053,9 +1053,9 @@
   "dealers_walkthrough": {
     "eyebrow": "Walkthrough",
     "h": "One app, a screen for each job",
-    "body": "Your owner, sales manager, salespeople, finance manager, service advisor and technicians each sign in to their own view. Each role sees what it needs. Cost and gross stay hidden from the people who shouldn't see them, and an audit log records who changed what.",
+    "body": "Your owner, sales manager, salespeople, finance manager, service advisor and technicians each sign in to their own view. Each role sees what it needs.",
     "lot": "Mesquite Creek Motors",
-    "demo_note": "Each part of the lot gets its own day below. The screens come from a demo lot called Mesquite Creek Motors, and every name, car and number in them is made up.",
+    "demo_note": "Each part of the lot gets its own day below, shown on a different sample lot, Mesquite Creek Motors. Every name, car and number in them is made up.",
     "roles": [
       {
         "key": "owner",
