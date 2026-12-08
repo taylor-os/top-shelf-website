@@ -157,3 +157,67 @@ def test_websites_ownership_terms_and_standalone():
     assert "needs the phone line" in check.visible_text(section("websites.html", "with-crm"))
     assert phone_price_without_overage(s) == []
     assert 'id="faq"' in s and "Who handles the domain" not in s
+
+
+# ---------- Task 6: the phone page ----------
+
+PHONE_FEATURES = ["access", "numbers", "groups", "flows", "caller", "hours", "voicemail", "blocked",
+                  "calling", "transfer", "texts", "usage", "ai-receptionist", "ai-booking", "desk-phones"]
+
+
+def test_phone_page():
+    s = check.read("phone.html")
+    t = check.visible_text(s).lower()
+    for key in PHONE_FEATURES:
+        assert f'id="f-{key}"' in s
+    for phrase in ("$99", "per line", "extension", "only with the top shelf crm", "port", "new number",
+                   "no setup fee", "overage", "usage", "keypad", "emergency"):
+        assert phrase in t, phrase
+    assert "telnyx.com/pricing" in s and "prices read" in t
+    assert not re.search(r"\b(fax|video calls?|international|barge|queues?|911|analytics)\b", t)
+    assert not re.search(r"yealink|grandstream|polycom|cisco|poly\b|ooma|ringcentral", t)
+
+
+def test_phone_features_in_order_and_filled():
+    s = check.read("phone.html")
+    assert re.findall(r'<article class="inc[^"]*" id="f-([a-z-]+)"', s) == PHONE_FEATURES
+    for key in PHONE_FEATURES:
+        art = re.search(rf'<article[^>]*id="f-{key}".*?</article>', s, re.S).group(0)
+        assert "<h3>" in art and len(re.findall(r"<li\b", art)) >= 3, key
+
+
+def test_phone_hero_and_price_sentences():
+    hero = check.visible_text(section("phone.html", "hero"))
+    assert "One business number for your whole team" in hero and "another number is another $99" in hero
+    assert "one line covers a team with several extensions" in hero.lower()
+    assert build.ADDON["phone"]["overage"] in check.visible_text(check.read("phone.html"))
+    assert phone_price_without_overage(check.read("phone.html")) == []
+    price = check.visible_text(section("phone.html", "price"))
+    for phrase in ("No setup fee", "usage page", "Keep your number or get a new one", "texting registration"):
+        assert phrase in price, phrase
+
+
+def test_phone_rate_table_is_the_cited_compare_table():
+    sec = section("phone.html", "rates")
+    pl = build.C["compare"]["phone_line"]
+    assert sec.count("<tr>") == len(pl["rows"]) + 1
+    for row in pl["rows"]:
+        assert row[3] in sec and check.visible_text(row[1]) in check.visible_text(sec)
+    t = check.visible_text(sec)
+    assert f'Prices read {pl["read"]}' in t
+    assert all(x in t for x in pl["examples"]) and pl["note"] in t
+
+
+def test_phone_only_with_crm_faq_and_cta():
+    s = check.read("phone.html")
+    assert 'href="crm.html"' in section("phone.html", "only-with-crm")
+    faq = check.visible_text(re.search(r'<section[^>]* id="faq".*?</section>', s, re.S).group(0))
+    assert "isn't for emergency calls" in faq and "never transfers" in faq
+    assert len(re.findall(r'href="contact\.html\?want=crm,phone"', s)) >= 2
+    assert 'href="contact.html?want=crm"' in s       # the shared header button is unchanged
+
+
+def test_phone_ai_never_transfers_on_request():
+    ai = check.visible_text(re.search(r'<article[^>]*id="f-ai-receptionist".*?</article>', check.read("phone.html"), re.S).group(0))
+    assert "It never transfers the call because a caller asked" in ai
+    assert "Only a caller who presses an extension on the keypad reaches a person" in ai

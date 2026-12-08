@@ -505,6 +505,237 @@
     }
   },
 
+  "phone": {
+    "eyebrow": "Top Shelf Phone",
+    "h1": "One business number for your whole team, inside the CRM.",
+    "sub": "Top Shelf Phone is {price} a month per line. One line covers a team with several extensions, and another number is another {price}.",
+    "covers_h": "What one line covers",
+    "covers": [
+      "One business number for the whole team, with as many extensions as you need",
+      "Calls and texts from the CRM app, in your browser or on your cell",
+      "AI call answering and AI booking",
+      "Call recordings",
+      "Your number, calls, texts and AI minutes, up to {price} of usage a month",
+      "No setup fee"
+    ],
+    "features_h": "Everything the phone does",
+    "features_sub": "Every call, text and voicemail lands on the customer's record in the CRM. Here is the full set of what Top Shelf Phone does.",
+    "features": [
+      {
+        "key": "access",
+        "title": "Choose who can use the phone",
+        "items": [
+          "Turn calls and texts on for each person on your team.",
+          "Let some people hear every call and recording, and keep everyone else to their own clients' calls.",
+          "Let trusted people change the phone settings.",
+          "Owners and managers start with everything. Everyone else starts with calls and texts."
+        ]
+      },
+      {
+        "key": "numbers",
+        "title": "Your numbers",
+        "items": [
+          "Keep the number you have now, and we port it over. Or get a new number.",
+          "Add a main number and as many more as you need: a second location, a marketing number, a direct line for one person.",
+          "Every number has its own call flow.",
+          "Outgoing calls show your business name as the caller ID."
+        ]
+      },
+      {
+        "key": "groups",
+        "title": "Ring groups",
+        "items": [
+          "Name your groups: front desk, sales, service.",
+          "Ring everyone at once, ring one person at a time in order, or take turns so calls are shared evenly.",
+          "Build a group from named people, everyone in a role, or everyone who can take calls. A new hire in that role starts ringing without anyone editing the group.",
+          "Paused people are skipped, so a call never rings a phone nobody is holding.",
+          "Where your business keeps a booking schedule, ring only the people working today."
+        ]
+      },
+      {
+        "key": "flows",
+        "title": "Call flows with menus and extensions",
+        "items": [
+          "One page shows exactly what happens to a call, step by step.",
+          "Add the steps you need: ring, a menu, a message, forward to an outside number, voicemail, hang up.",
+          "Menus take up to nine options, like \"Press 1 for sales.\" Each number is an extension that rings a person or a team.",
+          "Type your greeting and a natural voice reads it, or record your own.",
+          "Every flow ends somewhere, in voicemail, a forward or a hang up, so no caller hits a dead end.",
+          "Work on a draft, test it with a call to your own phone, then make it live. You can undo the last change."
+        ]
+      },
+      {
+        "key": "caller",
+        "title": "Know who is calling",
+        "items": [
+          "The call screen shows the caller's name and what matters most, like their next appointment or open job.",
+          "A new caller shows up as a new caller, with a button to create the contact.",
+          "Send callers down different paths by what the CRM knows: a known client rings their own person, and a new caller goes to the front desk.",
+          "Route by tag, or by pipeline stage.",
+          "A missed call becomes a task for the right person."
+        ]
+      },
+      {
+        "key": "hours",
+        "title": "Hours and holidays",
+        "items": [
+          "Set weekly hours, with more than one stretch a day if you close for lunch.",
+          "Give each number its own hours.",
+          "Add the US holidays in one click, or add your own dates.",
+          "Name a window like Saturday or Evenings and give it its own steps.",
+          "Switch to closed for a storm, until the time you choose."
+        ]
+      },
+      {
+        "key": "voicemail",
+        "title": "Voicemail",
+        "items": [
+          "A box for each person, one for each group if you want it, and a shared box.",
+          "Every voicemail is transcribed and waits in your call list with the words next to it.",
+          "Voicemails can also email the transcript and a link to play it.",
+          "Type a greeting or record one, and reuse saved messages across your flows."
+        ]
+      },
+      {
+        "key": "blocked",
+        "title": "Blocked numbers",
+        "items": [
+          "Block a number from any call or contact.",
+          "Blocked callers hear a short message and the call ends, or they go straight to voicemail. Your choice.",
+          "Texts from blocked numbers are dropped.",
+          "One list shows who is blocked and lets you unblock them."
+        ]
+      },
+      {
+        "key": "calling",
+        "title": "Calling from the app or your cell",
+        "items": [
+          "Take calls in the app, on your cell, or both. Each person picks.",
+          "Call from a contact, the keypad or your call list, and pick which of your numbers to call from.",
+          "Every call is logged on the contact, and recorded if you want recordings.",
+          "Managers can listen in on a live call, or whisper to a team member who is on it."
+        ]
+      },
+      {
+        "key": "transfer",
+        "title": "Hold and transfer",
+        "items": [
+          "Put a caller on hold with music.",
+          "Transfer straight to a person, a group or an outside number.",
+          "Or talk to the person first, then transfer. It works the same in the app and on a cell."
+        ]
+      },
+      {
+        "key": "texts",
+        "title": "A shared text inbox",
+        "items": [
+          "Your whole team sees the same conversations, one thread per customer.",
+          "Assign a thread to a person, and mark it done when it's handled. A new text opens it again.",
+          "Filter by open, mine, unassigned or done.",
+          "Send a text back after a missed call, and an automatic reply after hours, with your own wording for each.",
+          "Templates, pictures in and out, and STOP requests are handled for you.",
+          "We handle your texting registration."
+        ]
+      },
+      {
+        "key": "usage",
+        "title": "A usage page",
+        "items": [
+          "See what each line has used this month: calls, texts and AI minutes.",
+          "AI receptionist minutes count toward your usage, like everything else on the line.",
+          "Usage up to {price} a month is included. Anything over is billed as overage."
+        ]
+      },
+      {
+        "key": "ai-receptionist",
+        "title": "An AI receptionist",
+        "items": [
+          "It answers calls when you want it to: every call, instead of voicemail, or never.",
+          "It tells callers it's an AI.",
+          "It asks your own questions and saves the answers to the CRM.",
+          "It texts or emails a summary to the person who needs it, and puts the call in the shared inbox.",
+          "If a caller asks for someone, it takes a message and passes it on by email, text and the CRM. It never transfers the call because a caller asked.",
+          "Only a caller who presses an extension on the keypad reaches a person.",
+          "Don't want AI? Send calls to voicemail for a person or a general mailbox.",
+          "AI call answering is included with the line."
+        ]
+      },
+      {
+        "key": "ai-booking",
+        "title": "AI booking",
+        "items": [
+          "The AI books appointments using your own calendar and open times.",
+          "Booked jobs land in the CRM.",
+          "AI booking also works from the chat on your website."
+        ]
+      },
+      {
+        "key": "desk-phones",
+        "title": "Desk phones",
+        "items": [
+          "A desk phone can ring like any other device in your flow.",
+          "We set them up for you.",
+          "It rings alongside the app and your cell."
+        ]
+      }
+    ],
+    "price_h": "What the {price} covers",
+    "price_items": [
+      "Usage up to {price} a month: your number, calls, texts and AI receptionist minutes.",
+      "Anything over is billed as overage.",
+      "A usage page shows what each line has used.",
+      "No setup fee, and we handle your texting registration.",
+      "Keep your number or get a new one.",
+      "AI call answering, AI booking and call recordings come with the line.",
+      "One line covers a team with several extensions. A completely new number is another {price}."
+    ],
+    "rates_h": "Telnyx rates",
+    "rates_body": "Your usage is measured at the published rates of Telnyx, the phone carrier we use. Here are those rates.",
+    "only_with_crm": {
+      "h": "Only with the Top Shelf CRM",
+      "body": "Top Shelf Phone is sold only with the Top Shelf CRM. It lives inside the CRM, so every call and text is on the customer's record. You can't buy it on its own."
+    },
+    "faq": [
+      {
+        "q": "Can I keep my number?",
+        "a": "Yes. We can port your current number to Top Shelf Phone, or you can get a new number."
+      },
+      {
+        "q": "Is this for emergency calls?",
+        "a": "No. Top Shelf Phone isn't for emergency calls. In an emergency, use your own cell or a landline."
+      },
+      {
+        "q": "What happens when a caller asks the AI receptionist for someone?",
+        "a": "The AI takes a message and passes it on by email, text and the CRM. It never transfers the call because a caller asked. A caller who presses an extension on the keypad reaches that person."
+      },
+      {
+        "q": "Is there a setup fee?",
+        "a": "No. There's no setup fee, and we handle your texting registration."
+      },
+      {
+        "q": "What if my usage goes over {price}?",
+        "a": "Anything over is billed as overage. If a month's usage on a line comes to $120, you pay the {price} plus the $21 overage. Your usage is on a page in the app."
+      },
+      {
+        "q": "Can my whole team use one line?",
+        "a": "Yes. One line covers a team with several extensions. A completely new number is another {price}."
+      },
+      {
+        "q": "Do I need the CRM?",
+        "a": "Yes. Top Shelf Phone is sold only with the Top Shelf CRM."
+      },
+      {
+        "q": "Does the AI book appointments?",
+        "a": "Yes. It books into your own calendar, and AI booking also works from the chat on your website."
+      }
+    ],
+    "closing": {
+      "h": "Add a phone line to your CRM.",
+      "body": "Tell us you want the CRM and the phone. We call you, then send you a demo.",
+      "note": ""
+    }
+  },
+
   "pricing": {
     "plan": {
       "name": "Top Shelf CRM",
