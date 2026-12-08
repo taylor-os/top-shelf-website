@@ -22,9 +22,13 @@ def test_shell(path):
     nav = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', s, re.S).group(1)
     menu = re.search(r'<nav id="menu"[^>]*>(.*?)</nav>', s, re.S).group(1)
     want = [h for h, _ in build.NAV]
-    for block in (nav, menu):
-        assert [norm(h) for h in re.findall(r'href="([^"]+)"', block) if not h.startswith("http")][:7] == want
-    assert build.LOGIN in nav + s and build.LOGIN in menu
+    assert [norm(h) for h in re.findall(r'href="([^"]+)"', nav) if not h.startswith("http")] == want
+    menu_links = re.findall(r'href="([^"]+)"', menu)
+    assert [norm(h) for h in menu_links[:7]] == want
+    assert menu_links[7] == build.LOGIN
+    assert re.fullmatch(r"(\.\./)?contact\.html\?want=crm", menu_links[8]) and len(menu_links) == 9
+    assert 'class="theme-btn"' in menu and ">Try the CRM<" in menu
+    assert build.LOGIN in s
     assert re.search(r'class="btn btn-main btn-sm" href="(\.\./)?contact\.html\?want=crm">Try the CRM<', s)
     assert 'aria-controls="menu"' in s and 'aria-expanded="false"' in s
     assert build.GA_ID in s and "assets/events.js" in s
