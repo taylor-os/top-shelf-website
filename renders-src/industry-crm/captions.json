@@ -37,7 +37,7 @@
     "file": "6-ai-call-texts-m.webp",
     "device": "phone",
     "role": "Inbox · 2 AM call",
-    "caption": "The AI receptionist booked a no-heat call overnight, then the confirmation and on-my-way texts."
+    "caption": "On the phone line, the AI receptionist booked a no-heat call overnight, then the confirmation and on-my-way texts."
    }
   ]
  },
@@ -79,7 +79,7 @@
     "file": "6-text-thread-m.webp",
     "device": "phone",
     "role": "Texts · After-hours call",
-    "caption": "The AI receptionist answered an 8:47 pm call and booked a test drive, then one confirmation text."
+    "caption": "On the phone line, the AI receptionist answered an 8:47 pm call and booked a test drive, then one confirmation text."
    }
   ]
  },
@@ -121,7 +121,7 @@
     "file": "6-ai-call-thread-m.webp",
     "device": "phone",
     "role": "Advisor · Stranded driver",
-    "caption": "The AI receptionist answered a driver whose car died and booked her drop-off."
+    "caption": "On the phone line, the AI receptionist answered a driver whose car died and booked her drop-off."
    }
   ]
  },
@@ -163,7 +163,7 @@
     "file": "6-text-thread-m.webp",
     "device": "phone",
     "role": "Texts · Add-on approval",
-    "caption": "Booked by the AI receptionist, the add-on approved by text, then the ready text with a pay link."
+    "caption": "Booked by the AI receptionist on the phone line, the add-on approved by text, then the ready text with a pay link."
    }
   ]
  },
@@ -205,7 +205,7 @@
     "file": "6-ai-call-m.webp",
     "device": "phone",
     "role": "Texts · Listing call",
-    "caption": "The AI receptionist booked a listing appointment while she was at a showing."
+    "caption": "On the phone line, the AI receptionist booked a listing appointment while she was at a showing."
    }
   ]
  },
@@ -247,7 +247,7 @@
     "file": "6-ai-intro-text-m.webp",
     "device": "phone",
     "role": "Texts · Intro class",
-    "caption": "The AI receptionist booked an intro class from a 9:48 PM call."
+    "caption": "On the phone line, the AI receptionist booked an intro class from a 9:48 PM call."
    }
   ]
  },
@@ -331,7 +331,7 @@
     "file": "6-ai-call-m.webp",
     "device": "phone",
     "role": "Inbox · Table for 6",
-    "caption": "The AI receptionist took \"table for 6 at 7?\", offered times, and noted a tree nut allergy."
+    "caption": "On the phone line, the AI receptionist took \"table for 6 at 7?\", offered times, and noted a tree nut allergy."
    }
   ]
  },
@@ -373,7 +373,7 @@
     "file": "6-ai-receptionist-m.webp",
     "device": "phone",
     "role": "Inbox · Lunch call",
-    "caption": "The AI receptionist booked a new patient and her daughter at lunch. Texts never say why anyone is coming in."
+    "caption": "On the phone line, the AI receptionist booked a new patient and her daughter at lunch. Texts never say why anyone is coming in."
    }
   ]
  },
@@ -415,7 +415,7 @@
     "file": "6-ai-call-thread-m.webp",
     "device": "phone",
     "role": "Texts · 11 PM call",
-    "caption": "The AI receptionist screened an 11 PM call, said it can't give legal advice, and booked a consult."
+    "caption": "On the phone line, the AI receptionist screened an 11 PM call, said it can't give legal advice, and booked a consult."
    }
   ]
  },
@@ -457,7 +457,7 @@
     "file": "6-call-to-text-m.webp",
     "device": "phone",
     "role": "Texts · After hours",
-    "caption": "The AI receptionist took an after-hours call and never claims stock; the owner texts back in the morning."
+    "caption": "On the phone line, the AI receptionist took an after-hours call and never claims stock; the owner texts back in the morning."
    }
   ]
  },
@@ -499,7 +499,7 @@
     "file": "6-ai-receptionist-m.webp",
     "device": "phone",
     "role": "Inbox · Urgent call",
-    "caption": "The AI receptionist gives no advice and hands an urgent call to a person right away."
+    "caption": "On the phone line, the AI receptionist gives no advice. It takes a message, and only a keypad extension reaches a person."
    }
   ]
  }

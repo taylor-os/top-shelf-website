@@ -1,0 +1,156 @@
+"""Copy rules for the whole site: built pages, content-r.json, assets/site/*.js and (from Task 15) llms.txt."""
+import json
+import re
+
+from sitegen import build, check
+
+OLD_PRICE = re.compile(r"\$(299|899|2,500|599|795|1,995|345|1,250|1,500|495)\b")
+OLD_NAMES = re.compile(r"\b(Signature|Essentials|Platinum|Get Found|Gap Finder|Map Pack|[A-Z]\w* Blend)\b")
+OLD_OFFER = re.compile(r"\bfree audit\b|\baudits?\b(?! log)|\blocal SEO\b|\bSEO (audit|report|job|package)s?\b"
+                       r"|\bGoogle Business Profile (fix|optimi[sz]ation)\b", re.I)
+LEAK = ["the leak", "money leak", "leaking customers", "leaking money", "plug the leak",
+        "plugs the leak", "plugging the leak", "find the leak"]          # facts file banned_phrases
+AI_ANSWER = re.compile(r"AI (receptionist|call answering|phone answering)|answers (calls )?24/7", re.I)
+PHONE_PLAN = re.compile(r"phone (line|plan)|Top Shelf Phone|per line|Phone add-on", re.I)
+HANDOFF = re.compile(r"hand(s|ed|ing)? (it|the call|calls|callers?)\b|transfer|put (you|them|callers?) through"
+                     r"|to a (real )?person|to someone", re.I)
+NEGATION = re.compile(r"extension|keypad|never|doesn't|does not|won't|\bnot\b", re.I)
+DOC_NO = re.compile(r"\b(Invoice|Estimate|INV|EST|Order|Deal|Stock|RO|WO)\s*(#|No\.?)\s*\d+")
+NO_911 = re.compile(r"\b(911|E911|933)\b")
+DASHES = ("—", "–", "&mdash;", "&ndash;")
+
+CONTENT = json.loads((build.ROOT / "renders-src/site-content/content-r.json").read_text(encoding="utf-8"))
+JS_FILES = sorted((build.ROOT / "assets/site").glob("*.js"))
+CMP = re.compile(r'<table class="cmp".*?</table>', re.S)   # cited competitor tables (F3, F5)
+
+
+def walk(node, path=""):
+    """Yield (dotted path, string) for every string in the content tree."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from walk(v, f"{path}.{k}" if path else k)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            yield from walk(v, f"{path}[{i}]")
+    elif isinstance(node, str):
+        yield path, node
+
+
+def cited(path):
+    """Cited market rows: competitor and Telnyx price rows, and the phone-line compare block (F3, F5)."""
+    return bool(re.match(r"compare\.(option1|option2|phone_line)\b", path))
+
+
+def ai_exempt(path):
+    return path == "phone" or path.startswith("phone.") or cited(path)
+
+
+def page_texts(strip_tables=False, skip=()):
+    for p in check.page_paths():
+        if p in skip:
+            continue
+        html = check.read(p)
+        yield p, check.visible_text(CMP.sub(" ", html) if strip_tables else html)
+
+
+def content_strings(skip_cited=False):
+    for path, s in walk(CONTENT):
+        if path == "_note" or (skip_cited and cited(path)):
+            continue
+        yield "content-r.json:" + path, s
+
+
+def scan_files():
+    """Raw text of everything the dash and 911 rules cover."""
+    for p in check.page_paths():
+        yield p, check.read(p)
+    for path, s in walk(CONTENT):
+        yield "content-r.json:" + path, s
+    for f in JS_FILES:
+        yield f.name, check.js_strings(f.read_text(encoding="utf-8"))
+    # llms.txt joins this list in Task 15, when build.main() starts writing it (preflight F2)
+
+
+def all_visible():
+    """Visible page text, content strings and JS strings, each as (where, text)."""
+    yield from page_texts()
+    yield from content_strings()
+    for f in JS_FILES:
+        yield f.name, check.js_strings(f.read_text(encoding="utf-8"))
+
+
+def test_scans_have_something_to_scan():
+    assert len(check.page_paths()) > 5 and list(content_strings()) and JS_FILES
+
+
+def test_no_old_prices():
+    bad = [(w, m.group(0)) for w, t in page_texts(strip_tables=True) for m in OLD_PRICE.finditer(t)]
+    bad += [(w, m.group(0)) for w, s in content_strings(skip_cited=True) for m in OLD_PRICE.finditer(s)]
+    bad += [(f.name, m.group(0)) for f in JS_FILES for m in OLD_PRICE.finditer(f.read_text(encoding="utf-8"))]
+    assert bad == []
+
+
+def test_no_old_names_or_offer():
+    bad = [(w, m.group(0)) for w, t in all_visible() for m in OLD_NAMES.finditer(t)]
+    bad += [(w, m.group(0)) for w, t in all_visible() for m in OLD_OFFER.finditer(t)]
+    assert bad == []
+
+
+def test_gap_not_leak():
+    bad = [(w, ph) for w, t in all_visible() for ph in LEAK if ph in t.lower()]
+    assert bad == []
+
+
+def test_fifty_dollars_is_only_ledgerpro():
+    bad = [(w, s) for w, t in all_visible() for s in check.sentences(t)
+           if re.search(r"\$50\b", s) and not re.search(r"LedgerPro|bookkeeping", s)]
+    assert bad == []
+
+
+def test_ai_answering_needs_phone_line():
+    bad = []
+    for w, t in page_texts(strip_tables=True, skip=("phone.html",)):
+        if w == "faq.html" and 'id="faq-phone"' in check.read(w):
+            continue  # faq.html's phone group is exempt (F5); Task 10 adds it
+        bad += [(w, s) for s in check.sentences(t) if AI_ANSWER.search(s) and not PHONE_PLAN.search(s)]
+    bad += [(w, s) for w, c in content_strings() if not ai_exempt(w.split(":", 1)[1])
+            for s in check.sentences(c) if AI_ANSWER.search(s) and not PHONE_PLAN.search(s)]
+    bad += [(f.name, s) for f in JS_FILES for s in check.sentences(check.js_strings(f.read_text(encoding="utf-8")))
+            if AI_ANSWER.search(s) and not PHONE_PLAN.search(s)]
+    assert bad == []
+
+
+def test_ai_never_transfers_on_request():
+    bad = [(w, s) for w, t in all_visible() for s in check.sentences(t)
+           if re.search(r"\bAI\b|receptionist", s) and HANDOFF.search(s) and not NEGATION.search(s)]
+    assert bad == []
+
+
+def test_no_dashes():
+    bad = [(w, d) for w, t in scan_files() for d in DASHES if d in t]
+    assert bad == []
+
+
+def test_no_911():
+    bad = [(w, m.group(0)) for w, t in scan_files() for m in NO_911.finditer(t)]
+    assert bad == []
+
+
+def test_no_document_numbers():
+    bad = [(w, m.group(0)) for w, t in page_texts() for m in DOC_NO.finditer(t)]
+    assert bad == []
+
+
+def test_samples_labelled():
+    fig = re.compile(r'<figure class="dev\b[^"]*".*?</figure>', re.S)
+    bad = []
+    for p in check.page_paths():
+        html = check.read(p)
+        figs = fig.findall(html)
+        for f in figs:
+            bad += [(p, a) for a in re.findall(r'<img\b[^>]*?\balt="([^"]*)"', f) if not a.startswith("Sample")]
+            if "<img" in f and not re.search(r'\balt="', f):
+                bad.append((p, "img without alt"))
+        if figs and not re.search(r"\bSample\b", check.visible_text(html)):
+            bad.append((p, "no visible 'Sample'"))
+    assert bad == []
