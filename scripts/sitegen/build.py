@@ -653,6 +653,7 @@ ONGOING_SEO_Q = "Do you do ongoing SEO?"  # shown only when websites.show_ongoin
 def websites():
     cx = Ctx(0)
     w = C["websites"]
+    web_price = C["pricing"]["website"]["price"]
     inc = "".join(f'<li class="inc reveal"><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>' for i in w["includes"])
     cards = []
     extra = {"business": "Linewright Mobile Dent Co.", "website_dir": "websites/linewright-mobile-dent", "industry_label": "Auto", "slug": ""}
@@ -669,7 +670,7 @@ def websites():
   <p class="lede hero-sub">{e(w["sub"])}</p>{ctas(cx, site=True)}</div>
 </section>
 <section class="sec" id="just-a-website"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["standalone"]["h"])}</h2><p class="lede reveal">{e(w["standalone"]["body"])}</p>{ctas(cx, note=False, site=True)}</div></section>
-<section class="sec"><div class="wrap"><h2 class="h2 reveal">What the $499 site includes</h2><ul class="incs">{inc}</ul></div></section>
+<section class="sec"><div class="wrap"><h2 class="h2 reveal">What the {e(web_price)} site includes</h2><ul class="incs">{inc}</ul></div></section>
 <section class="sec" id="with-crm"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["with_crm"]["h"])}</h2><p class="lede reveal">{e(w["with_crm"]["body"])}</p><p class="reveal"><a class="more" href="crm.html">See the CRM →</a></p></div></section>
 <section class="sec" id="ownership"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["ownership"]["h"])}</h2><p class="lede reveal">{e(w["ownership"]["body"])}</p></div></section>
 {steps(w["how_it_works"], "How it works")}
@@ -681,7 +682,7 @@ def websites():
 {faq([q for q in w["faq"] if w["show_ongoing_seo_answer"] or q["q"] != ONGOING_SEO_Q])}
 {closing(cx, w["closing"], site=True)}
 '''
-    return shell(cx, "websites.html", "Top Shelf websites: $499 one time, every lead into your CRM", w["sub"], body, "websites.html")
+    return shell(cx, "websites.html", f"Top Shelf websites: {web_price} one time, every lead into your CRM", w["sub"], body, "websites.html")
 
 
 def industries():

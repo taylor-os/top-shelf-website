@@ -152,7 +152,7 @@ def test_websites_paths():
 def test_websites_ownership_terms_and_standalone():
     s = check.read("websites.html")
     own = check.visible_text(section("websites.html", "ownership"))
-    assert "directly" in own and "in writing" in own and "monthly fee to Top Shelf" in own
+    assert "directly" in own and "go over the website terms" in own and "monthly fee to Top Shelf" in own
     assert "on its own" in check.visible_text(section("websites.html", "just-a-website"))
     assert "needs the phone line" in check.visible_text(section("websites.html", "with-crm"))
     assert phone_price_without_overage(s) == []
