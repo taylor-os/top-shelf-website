@@ -1,30 +1,28 @@
-"""Concept B, research edition: generator.
+"""Site generator: writes every page of the Top Shelf site at the repo root.
 
-Same look as Concept B (scripts/concepts/b), new copy and sections built from the CRM
-buyer research. Reads renders-src/site-content/content-r.json, renders-src/industry-crm/pairs.json
-and renders-src/industry-crm/captions.json and writes every page into
-preview/concepts-2026-11/r/. Deterministic: same inputs, same bytes out.
+Reads renders-src/site-content/content-r.json, renders-src/industry-crm/pairs.json and
+renders-src/industry-crm/captions.json. Deterministic: same inputs, same bytes out.
+Never deletes anything.
 
-    python scripts/concepts/r/build.py
+    python scripts/sitegen/build.py
 """
 import json
 import os
-import shutil
 from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-OUT = ROOT / "preview" / "concepts-2026-11" / "r"
-TAG = "(Concept B research edition)"
+ROOT = HERE.parents[1]
+SITE = "https://www.topshelfsolutions.io"
+LOGIN = "https://crm.topshelfsolutions.io/login"
+GA_ID = "G-4QCCJ3HP11"
 
 C = json.loads((ROOT / "renders-src/site-content/content-r.json").read_text(encoding="utf-8"))
 PAIRS = json.loads((ROOT / "renders-src/industry-crm/pairs.json").read_text(encoding="utf-8"))
 CAPS = json.loads((ROOT / "renders-src/industry-crm/captions.json").read_text(encoding="utf-8"))
 B = C["brand"]
 
-# Shared captions that claim things the facts file doesn't cover (tips). Fixed here, not in
-# captions.json, so Concept B's output stays byte-identical.
+# Shared captions that claim things the facts file doesn't cover (tips). Fixed here, not in captions.json.
 CAP_FIX = {
     ("salon-spa", "3-checkout-d.webp"): "The ticket by person, deposit taken off, book the next visit.",
 }
@@ -32,7 +30,7 @@ for (_slug, _file), _cap in CAP_FIX.items():
     next(s for s in CAPS[_slug]["screens"] if s["file"] == _file)["caption"] = _cap
 
 # Home services uses real Top Shelf CRM (FieldPro) captures from a local sandbox with sample
-# customers (2026-12-01, Taylor: "use field pro for a lot of these renders"; later "make the business look busy"). Concept B keeps the kit screens.
+# customers (2026-12-01, Taylor: "use field pro for a lot of these renders"; later "make the business look busy").
 CAPS["home-services"]["screens"] = [
     {"file": "fp-today-d.webp", "device": "desktop", "role": "Owner · Today",
      "caption": "The owner's day at a glance: every job on the board, what's been collected, and who still needs a reply."},
@@ -54,7 +52,7 @@ CAPS["home-services"]["screens"] = [
      "caption": "The receipt the customer sees, with the company's name and number on it."},
 ]
 # Every other industry uses its kit screens restyled to the FieldPro look (kit/fp.css, rendered by
-# kit/render_fp.py as fp-<name>.webp). Concept B keeps the original kit renders.
+# kit/render_fp.py as fp-<name>.webp).
 for _slug, _v in CAPS.items():
     if _slug == "home-services":
         continue
@@ -85,20 +83,19 @@ def first_desktop(slug):
 
 
 class Ctx:
-    """Relative path helpers for a page at a given folder depth inside the concept."""
+    """Relative path helpers for a page at a given folder depth below the site root."""
 
     def __init__(self, depth):
-        self.pre = "../" * depth            # to the concept root
-        self.repo = self.pre + "../../../"  # to the repo root
+        self.pre = "../" * depth            # to the site root
 
     def crm_img(self, slug, file):
-        return f"{self.repo}assets/img/crm/industries/{slug}/{file}"
+        return f"{self.pre}assets/img/crm/industries/{slug}/{file}"
 
     def web_img(self, p, kind="d"):
-        return f"{self.repo}assets/img/websites/{site_base(p)}-home-{kind}.webp"
+        return f"{self.pre}assets/img/websites/{site_base(p)}-home-{kind}.webp"
 
     def live(self, p):
-        return f"{self.repo}{p['website_dir']}/index.html"
+        return f"{self.pre}{p['website_dir']}/index.html"
 
 
 # ---------- small building blocks ----------
@@ -152,13 +149,13 @@ def hero_stage(cx, slug, d, m):
 
 def ctas(cx, note=True, site=False):
     """site=True is for website buyers: the website button leads, Try the CRM comes second. Same form."""
-    form = cx.repo + B["cta_primary_href"]
+    crm, website = cx.pre + B["cta_primary_href"], cx.pre + B["cta_website_href"]
     if site:
-        main, ghost, ghost_href, msg = B["cta_website"], B["cta_primary"], form, B["cta_website_note"]
+        main, main_href, ghost, ghost_href, msg = B["cta_website"], website, B["cta_primary"], crm, B["cta_website_note"]
     else:
-        main, ghost, ghost_href, msg = B["cta_primary"], B["cta_secondary"], B["phone_href"], B["cta_primary_note"]
+        main, main_href, ghost, ghost_href, msg = B["cta_primary"], crm, B["cta_secondary"], B["phone_href"], B["cta_primary_note"]
     n = f'<p class="cta-note">{e(msg)}</p>' if note else ""
-    return (f'<div class="ctas"><a class="btn btn-main" href="{form}">{e(main)}</a>'
+    return (f'<div class="ctas"><a class="btn btn-main" href="{main_href}">{e(main)}</a>'
             f'<a class="btn btn-ghost" href="{ghost_href}">{e(ghost)}</a></div>{n}')
 
 
@@ -246,55 +243,96 @@ def table(t, head):
 
 # ---------- page shell ----------
 
-NAV = [("index.html", "Home"), ("crm.html", "CRM"), ("compare.html", "Compare"), ("websites.html", "Websites"), ("industries.html", "Industries")]
+NAV = [("crm.html", "CRM"), ("websites.html", "Websites"), ("phone.html", "Phone"), ("ledgerpro.html", "LedgerPro"),
+       ("industries.html", "Industries"), ("pricing.html", "Pricing"), ("contact.html", "Contact")]
+OG_IMAGE = f"{SITE}/assets/logo-full.png"
+CANONICAL = {"index.html": "/", "booking.html": "/booking"}  # every other page is "/" + its path
+
+GA = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA_ID}');
+</script>"""
 
 
-def shell(cx, title, desc, body, active):
-    nav = "".join(f'<a href="{cx.pre}{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
-    foot_nav = "".join(f'<a href="{cx.pre}{h}">{t}</a>' for h, t in NAV)
+def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=(), scripts=()):
+    """One page. `scripts` are site-relative paths of extra scripts, loaded after the shared ones."""
+    pre = cx.pre
+    canon = SITE + CANONICAL.get(path, "/" + path)
+    cur = lambda h: ' aria-current="page"' if h == active else ""
+    nav = "".join(f'<a href="{pre}{h}"{cur(h)}>{t}</a>' for h, t in NAV)
+    menu = "".join(f'<a href="{pre}{h}"{cur(h)}>{t}</a>' for h, t in NAV)
+    try_crm = f'<a class="btn btn-main btn-sm" href="{pre}{B["cta_primary_href"]}">{e(B["cta_primary"])}</a>'
+    switch = '<button class="theme-btn" type="button"><span class="theme-dot" aria-hidden="true"></span><span class="theme-l">Light</span></button>'
+    products = [("crm.html", "CRM"), ("websites.html", "Websites"), ("phone.html", "Phone"), ("ledgerpro.html", "LedgerPro")]
+    more = [("industries.html", "Industries"), ("compare.html", "Compare")]
+    if (ROOT / "about.html").is_file():
+        more.append(("about.html", "About"))
+    more += [("faq.html", "FAQ"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
+    foot_nav = "".join(f'<a href="{pre}{h}">{t}</a>' for h, t in products + more)
+    ld = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
+                 for d in jsonld)
+    extra = "".join(f'<script src="{pre}{src}" defer></script>\n' for src in scripts)
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="{robots}">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{e(B["name"])}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{OG_IMAGE}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
-<script src="{cx.pre}assets/theme.js"></script>
-<link rel="stylesheet" href="{cx.pre}assets/style.css">
-<link rel="icon" href="{cx.repo}assets/logo-mark.png">
-</head>
+<script src="{pre}assets/site/theme.js"></script>
+<link rel="stylesheet" href="{pre}assets/site/style.css">
+<link rel="icon" href="{pre}assets/logo-mark.png">
+{GA}
+{ld}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="{cx.pre}index.html"><img src="{cx.repo}assets/logo-mark.png" alt="" width="34" height="34"><span>Top Shelf</span></a>
+    <a class="logo" href="{pre}index.html"><img src="{pre}assets/logo-mark.png" alt="" width="34" height="34"><span>Top Shelf</span></a>
     <nav class="nav" aria-label="Main">{nav}</nav>
-    <button class="theme-btn" type="button"><span class="theme-dot" aria-hidden="true"></span><span class="theme-l">Light</span></button>
-    <a class="btn btn-main btn-sm" href="{cx.repo}{B["cta_primary_href"]}">{e(B["cta_primary"])}</a>
+    <a class="top-login" href="{LOGIN}">Log in</a>
+    {switch}
+    {try_crm}
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
   </div>
+  <nav id="menu" class="menu-panel" aria-label="Menu" hidden>
+    <div class="wrap">{menu}<a href="{LOGIN}">Log in</a>
+    <div class="menu-actions">{switch}<a class="btn btn-main" href="{pre}{B["cta_primary_href"]}">{e(B["cta_primary"])}</a></div></div>
+  </nav>
 </header>
 <main id="main">
 {body}
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div><a class="logo" href="{cx.pre}index.html"><img src="{cx.repo}assets/logo-mark.png" alt="" width="34" height="34"><span>{e(B["name"])}</span></a>
+    <div><a class="logo" href="{pre}index.html"><img src="{pre}assets/logo-mark.png" alt="" width="34" height="34"><span>{e(B["name"])}</span></a>
       <p>{e(B["based_in"])}</p>
       <p><a href="{B["phone_href"]}">{e(B["phone"])}</a> · <a href="mailto:{e(B["email"])}">{e(B["email"])}</a></p></div>
     <nav class="foot-nav" aria-label="Footer">{foot_nav}</nav>
   </div>
   <p class="wrap fine">{e(C["sample_note"])}</p>
 </footer>
-<p class="concept-tag">Concept B research edition · design preview</p>
 <script src="{GSAP}" defer></script>
 <script src="{ST}" defer></script>
 <script src="{LENIS}" defer></script>
-<script src="{cx.pre}assets/site.js" defer></script>
-</body>
+<script src="{pre}assets/site/motion.js" defer></script>
+<script src="{pre}assets/site/menu.js" defer></script>
+<script src="{pre}assets/events.js?v=1" defer></script>
+{extra}</body>
 </html>
 '''
 
@@ -390,7 +428,7 @@ def home():
   <div class="wrap split-in">
     <div>{eyebrow(s["websites"]["eyebrow"])}<h2 class="h2 reveal">{e(s["websites"]["h"])}</h2>
       <p class="lede reveal">{e(s["websites"]["body"])}</p>
-      <div class="ctas"><a class="btn btn-main" href="{cx.repo}{B["cta_primary_href"]}">{e(B["cta_website"])}</a></div>
+      <div class="ctas"><a class="btn btn-main" href="{cx.pre}{B["cta_website_href"]}">{e(B["cta_website"])}</a></div>
       <a class="more" href="websites.html">{e(s["websites"]["link_label"])} →</a></div>
     <div class="fan" aria-label="Sample websites">{fan}</div>
   </div>
@@ -431,7 +469,7 @@ def home():
 {faq(picks, s["faq"]["h"], s["faq"]["body"])}
 {closing(cx, s["closing"])}
 '''
-    return shell(cx, f"Top Shelf CRM: one flat plan price, no contract, built for your team {TAG}", h["sub"], body, "index.html")
+    return shell(cx, "index.html", "Top Shelf CRM: one flat plan price, no contract, built for your team", h["sub"], body, "index.html")
 
 
 HINT = {"ai-call-texts": "fp-inbox-open-d.webp", "text-thread": "fp-texts-m.webp", "tech-get-paid": "fp-get-paid-m.webp",
@@ -493,7 +531,7 @@ def crm():
 {faq(c["faq"])}
 {closing(cx, c["closing"])}
 '''
-    return shell(cx, f"The Top Shelf CRM: every benefit, price and answer {TAG}", c["sub"], body, "crm.html")
+    return shell(cx, "crm.html", "The Top Shelf CRM: every benefit, price and answer", c["sub"], body, "crm.html")
 
 
 def compare():
@@ -543,7 +581,7 @@ def compare():
 </div></section>
 {closing(cx, c["closing"])}
 '''
-    return shell(cx, f"What it costs to do this another way: the math {TAG}", c["sub"], body, "compare.html")
+    return shell(cx, "compare.html", "What it costs to do this another way: the math", c["sub"], body, "compare.html")
 
 
 def websites():
@@ -574,7 +612,7 @@ def websites():
 {faq(w["faq"])}
 {closing(cx, w["closing"], site=True)}
 '''
-    return shell(cx, f"Top Shelf websites: $499 one time, every lead into your CRM {TAG}", w["sub"], body, "websites.html")
+    return shell(cx, "websites.html", "Top Shelf websites: $499 one time, every lead into your CRM", w["sub"], body, "websites.html")
 
 
 def industries():
@@ -602,7 +640,7 @@ def industries():
 <section class="sec inds"><div class="wrap">{"".join(rows)}</div></section>
 <section class="sec closing"><div class="wrap narrow center"><h2 class="h2 reveal">{e(C["custom"]["h"])}</h2><p class="lede reveal">{e(C["custom"]["body"])}</p>{ctas(cx)}</div></section>
 '''
-    return shell(cx, f"Industries: one business, one website, one CRM {TAG}", ind["sub"], body, "industries.html")
+    return shell(cx, "industries.html", "Industries: one business, one website, one CRM", ind["sub"], body, "industries.html")
 
 
 def ind_crm(p):
@@ -642,7 +680,7 @@ def ind_crm(p):
 {faq(pi["owners_ask"], C["industries"]["owners_ask_h"])}
 {closing(cx, C["crm"]["closing"])}
 '''
-    return shell(cx, f'{p["business"]} sample CRM, {p["industry_label"]} {TAG}', pi["crm_intro"], body, "industries.html")
+    return shell(cx, f'industries/{p["slug"]}-crm.html', f'{p["business"]} sample CRM, {p["industry_label"]}', pi["crm_intro"], body, "industries.html")
 
 
 def ind_web(p):
@@ -669,26 +707,29 @@ def ind_web(p):
   <h2 class="h2">{e(web["name"])}, {e(web["period"])}</h2><p class="lede">{e(web["body"])}</p>{ctas(cx, site=True)}
 </div></section>
 '''
-    return shell(cx, f'{p["business"]} sample website, {p["industry_label"]} {TAG}', pi["website_intro"], body, "industries.html")
+    return shell(cx, f'industries/{p["slug"]}-website.html', f'{p["business"]} sample website, {p["industry_label"]}', pi["website_intro"], body, "industries.html")
 
 
-def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    (OUT / "assets").mkdir(parents=True)
-    (OUT / "industries").mkdir()
-    for f in ("style.css", "site.js", "theme.js"):
-        shutil.copyfile(HERE / f, OUT / "assets" / f)
-    out = {"index.html": home(), "crm.html": crm(), "compare.html": compare(), "websites.html": websites(), "industries.html": industries()}
-    for p in PAIRS:
-        out[f'industries/{p["slug"]}-crm.html'] = ind_crm(p)
-        out[f'industries/{p["slug"]}-website.html'] = ind_web(p)
-    for name, html in out.items():
-        assert "—" not in html, f"em dash in {name}"
-        assert "–" not in html, f"en dash in {name}"
-        (OUT / name).write_text(html, encoding="utf-8", newline="\n")
-    print(f"wrote {len(out)} pages to {OUT.relative_to(ROOT)}")
+PAGES = {"index.html": home, "crm.html": crm, "compare.html": compare, "websites.html": websites, "industries.html": industries}
+for _p in PAIRS:
+    PAGES[f'industries/{_p["slug"]}-crm.html'] = lambda p=_p: ind_crm(p)
+    PAGES[f'industries/{_p["slug"]}-website.html'] = lambda p=_p: ind_web(p)
+
+
+def main(out=ROOT):
+    """Write every page under `out`. Returns the site-relative paths written. Never deletes anything."""
+    out = Path(out)
+    written = []
+    for name, fn in PAGES.items():
+        html = fn()
+        assert "\u2014" not in html, f"em dash in {name}"
+        assert "\u2013" not in html, f"en dash in {name}"
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
+        (out / name).write_text(html, encoding="utf-8", newline="\n")
+        written.append(name)
+    return written
 
 
 if __name__ == "__main__":
-    main()
+    pages = main()
+    print(f"wrote {len(pages)} pages to {ROOT}")

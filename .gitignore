@@ -12,3 +12,6 @@ home-centered-review.html
 # Python bytecode cache (build artifact)
 __pycache__/
 *.pyc
+
+# Local screenshots
+.shots/
