@@ -442,10 +442,11 @@
       "h": "Switching to Top Shelf",
       "body": "Moving off another CRM is the part owners dread. Here's what we handle.",
       "items": [
-        "We bring your customer list over, for free.",
-        "You can port your business number, or get a new one.",
+        "Setup is free, and we import your existing customer list.",
+        "Port your current business number over, or get a new one.",
         "We handle the business texting registration (10DLC).",
-        "No contract with us. If you ever leave, give 30 days notice and export your data for free."
+        "It's month to month with no contract. Give 30 days notice to leave.",
+        "Exporting your data costs nothing."
       ]
     },
     "closing": {
@@ -1173,6 +1174,25 @@
     ],
     "closing": {
       "h": "Want to see it with your own numbers?",
+      "body": "Fill out a short form. We call you, then send you a demo."
+    }
+  },
+
+  "faq_page": {
+    "title": "Top Shelf FAQ: the CRM, websites, phone line, LedgerPro and pricing",
+    "desc": "Straight answers about Top Shelf pricing, setup, the phone line, websites and LedgerPro, all on one page.",
+    "eyebrow": "FAQ",
+    "h1": "Straight answers, all in one place.",
+    "sub": "What owners ask about the CRM, websites, the phone line, LedgerPro and pricing. Don't see yours? Ask on the contact form.",
+    "groups": {
+      "crm": "The CRM",
+      "websites": "Websites",
+      "phone": "Top Shelf Phone",
+      "ledgerpro": "LedgerPro",
+      "pricing": "Pricing"
+    },
+    "closing": {
+      "h": "Still have a question?",
       "body": "Fill out a short form. We call you, then send you a demo."
     }
   }

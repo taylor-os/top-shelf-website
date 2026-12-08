@@ -1,4 +1,5 @@
 """Page checks, one block per built page. Task 3: the home page."""
+import html
 import re
 
 from sitegen import build, check
@@ -358,3 +359,33 @@ def test_pricing_page_call_note_and_website_box():
     assert f'<a href="{build.B["phone_href"]}">{build.B["phone"]}</a> and we' in s
     assert "feeds the crm" not in check.visible_text(section("pricing.html", "website")).lower()
     assert "Top Shelf Phone: " in re.search(r"<noscript>.*?</noscript>", s, re.S).group(0)
+
+
+def test_compare_switching():
+    t = check.visible_text(section("compare.html", "switching")).lower()
+    for phrase in ("import", "port", "30 days", "no contract", "export"):
+        assert phrase in t
+
+
+def test_faq_has_every_question_once():
+    c = build.C; s = check.read("faq.html")
+    qs = [html.unescape(q) for q in re.findall(r"<summary>(.*?)</summary>", s)]  # F4: compare unescaped
+    assert len(qs) == len(set(qs))
+    px = lambda t: t.replace("{price}", build.ADDON["phone"]["label"])
+    for key in ("crm", "websites", "phone", "ledgerpro", "pricing_page"):
+        for q in c[key]["faq"]:
+            if key == "websites" and q["q"] == build.ONGOING_SEO_Q and not c["websites"]["show_ongoing_seo_answer"]:
+                continue
+            assert px(q["q"]) in qs
+
+
+def test_faq_groups_and_phone_group_is_exercised():
+    from test_rules import FAQ_PHONE
+    assert [i for i in ids("faq.html") if i.startswith("faq-")] == ["faq-crm", "faq-websites", "faq-phone", "faq-ledgerpro", "faq-pricing"]
+    m = FAQ_PHONE.search(check.read("faq.html"))
+    assert m and "Top Shelf Phone" in m.group(0) and "keep my number" in m.group(0) and "faq-ledgerpro" not in m.group(0)
+
+
+def test_faq_and_compare_phone_price_carries_overage():
+    assert phone_price_without_overage(check.read("faq.html")) == []
+    assert phone_price_without_overage(check.read("compare.html")) == []

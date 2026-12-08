@@ -180,10 +180,10 @@ def eyebrow(t):
     return f'<p class="eyebrow">{e(t)}</p>'
 
 
-def faq(items, h="Straight answers", sub=""):
+def faq(items, h="Straight answers", sub="", sid="faq"):
     rows = "".join(f'<details class="qa reveal"><summary>{e(q["q"])}</summary><p>{e(q["a"])}</p></details>' for q in items)
     s = f'<p class="lede">{e(sub)}</p>' if sub else ""
-    return f'<section class="sec faq" id="faq"><div class="wrap narrow"><h2 class="h2 reveal">{e(h)}</h2>{s}<div class="qas">{rows}</div></div></section>'
+    return f'<section class="sec faq" id="{sid}"><div class="wrap narrow"><h2 class="h2 reveal">{e(h)}</h2>{s}<div class="qas">{rows}</div></div></section>'
 
 
 def steps(items, h, sid="", eb="", body="", fine="", cls=""):
@@ -639,9 +639,11 @@ def compare():
   <thead><tr>{ph}</tr></thead><tbody>{"".join(people)}</tbody></table></div>
   <p class="cmp-note reveal">{e(o2["note"])}</p>
 </div></section>
-<section class="sec" id="caveats"><div class="wrap two">
+<section class="sec" id="caveats"><div class="wrap narrow">
   <div class="trap"><h2 class="h3 reveal">{e(c["caveats"]["h"])}</h2><ol class="cav">{cav}</ol></div>
-  <div><h2 class="h2 reveal">{e(c["switching"]["h"])}</h2><p class="lede reveal">{e(c["switching"]["body"])}</p><ul class="ticks">{ticks(c["switching"]["items"])}</ul></div>
+</div></section>
+<section class="sec" id="switching"><div class="wrap narrow">
+  <h2 class="h2 reveal">{e(c["switching"]["h"])}</h2><p class="lede reveal">{e(c["switching"]["body"])}</p><ul class="ticks">{ticks(c["switching"]["items"])}</ul>
 </div></section>
 {closing(cx, c["closing"])}
 '''
@@ -943,7 +945,31 @@ def ind_web(p):
     return shell(cx, f'industries/{p["slug"]}-website.html', f'{p["business"]} sample website, {p["industry_label"]}', pi["website_intro"], body, "industries.html")
 
 
-PAGES = {"index.html": home, "crm.html": crm, "compare.html": compare, "websites.html": websites, "phone.html": phone_page, "ledgerpro.html": ledgerpro, "pricing.html": pricing_page, "industries.html": industries}
+def faq_page():
+    cx = Ctx(0)
+    fp = C["faq_page"]
+    px = lambda t: t.replace("{price}", ADDON["phone"]["label"])   # phone FAQ text carries the price placeholder
+    groups = [("crm", C["crm"]["faq"]), ("websites", [q for q in C["websites"]["faq"] if C["websites"]["show_ongoing_seo_answer"] or q["q"] != ONGOING_SEO_Q]),
+              ("phone", C["phone"]["faq"]), ("ledgerpro", C["ledgerpro"]["faq"]), ("pricing", C["pricing_page"]["faq"])]
+    seen, secs = set(), []
+    for key, items in groups:
+        items = [{"q": px(q["q"]), "a": px(q["a"])} for q in items]
+        items = [q for q in items if q["q"] not in seen]  # the first group to ask a question keeps it
+        seen.update(q["q"] for q in items)
+        secs.append(faq(items, fp["groups"][key], sid=f"faq-{key}"))
+    body = f'''
+<section class="hero hero-page" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">{eyebrow(fp["eyebrow"])}<h1 class="h1 h-split">{split_words(fp["h1"])}</h1>
+  <p class="lede hero-sub">{e(fp["sub"])}</p>{ctas(cx)}</div>
+</section>
+{"".join(secs)}
+{closing(cx, fp["closing"])}
+'''
+    return shell(cx, "faq.html", fp["title"], fp["desc"], body, "faq.html")
+
+
+PAGES = {"index.html": home, "crm.html": crm, "compare.html": compare, "websites.html": websites, "phone.html": phone_page, "ledgerpro.html": ledgerpro, "pricing.html": pricing_page, "industries.html": industries, "faq.html": faq_page}
 for _p in PAIRS:
     PAGES[f'industries/{_p["slug"]}-crm.html'] = lambda p=_p: ind_crm(p)
     PAGES[f'industries/{_p["slug"]}-website.html'] = lambda p=_p: ind_web(p)
