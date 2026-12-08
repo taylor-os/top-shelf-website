@@ -742,46 +742,46 @@
     "sub": "LedgerPro is {price} a month, added to your CRM. It isn't sold on its own.",
     "feed": {
       "h": "The CRM feed is being built",
-      "body": "Your CRM already knows what you billed and what got paid. We're building the feed that sends those payments and invoices into LedgerPro, and we're building it for every CRM customer. It's rolling out now."
+      "body": "Your CRM already holds what you billed and what got paid. We're building a feed that sends those payments and invoices into LedgerPro, for every CRM customer, and it's rolling out now."
     },
     "features": [],
     "isnt": {
       "h": "What LedgerPro isn't",
       "items": [
-        "LedgerPro does not sync with QuickBooks.",
-        "LedgerPro is not tax advice.",
-        "LedgerPro isn't sold on its own. You add it to the CRM."
+        "It does not sync with QuickBooks.",
+        "It is not tax advice.",
+        "You can only add it to the CRM."
       ]
     },
     "connects": {
-      "h": "How it connects to the CRM",
-      "body": "LedgerPro is the bookkeeping side of the CRM. Once the feed reaches your account, the payments and invoices from your CRM flow into your books."
+      "h": "How LedgerPro and the CRM fit together",
+      "body": "LedgerPro is the bookkeeping side of the CRM. When the feed reaches your account, your CRM payments and invoices go into your books."
     },
     "faq": [
       {
         "q": "How much is LedgerPro?",
-        "a": "LedgerPro bookkeeping is {price} a month, added to your Top Shelf CRM."
+        "a": "It's bookkeeping for {price} a month, added to your Top Shelf CRM."
       },
       {
         "q": "Can I get LedgerPro without the CRM?",
-        "a": "No. LedgerPro is only an add-on to the Top Shelf CRM."
+        "a": "No. It's only an add-on to the Top Shelf CRM."
       },
       {
-        "q": "Do my CRM payments and invoices go into LedgerPro on their own?",
-        "a": "The feed that sends them is being built for every CRM customer, and it's rolling out now."
+        "q": "Do my CRM payments and invoices go into LedgerPro?",
+        "a": "That's what the feed between the CRM and LedgerPro is for. It's being built for every CRM customer and is rolling out now."
       },
       {
         "q": "Does LedgerPro sync with QuickBooks?",
-        "a": "No. LedgerPro does not sync with QuickBooks."
+        "a": "No. There is no QuickBooks sync."
       },
       {
         "q": "Is LedgerPro tax advice?",
-        "a": "No. LedgerPro is not tax advice."
+        "a": "No. It is not tax advice."
       }
     ],
     "closing": {
       "h": "Add LedgerPro to your CRM.",
-      "body": "Tell us you want the CRM and LedgerPro. We add LedgerPro when we set up your CRM.",
+      "body": "Tell us you want the CRM and LedgerPro, and we add it when we set up your CRM.",
       "note": ""
     }
   },
