@@ -458,7 +458,7 @@ def home():
     assert len(picks) == len(s["faq"]["pick"]), "a home FAQ pick has no matching answer"
     sw = "".join(f'''<li class="sw reveal"><p class="sw-n">0{i + 1}</p><h3 class="sw-h">{e(x["label"])}</h3>
 <p class="sw-l">What owners run into</p><p class="sw-q">{e(x["problem"])}</p>
-<p class="sw-l sw-l-a">With Top Shelf</p><p class="sw-a">{e(x["answer"])}</p></li>''' for i, x in enumerate(s["switch"]["items"]))
+<p class="sw-l sw-l-a">With Top Shelf</p><p class="sw-a">{e(x["answer"].replace("{phone_price}", ADDON["phone"]["label"]).replace("{ledger_price}", ADDON["ledgerpro"]["label"]))}</p></li>''' for i, x in enumerate(s["switch"]["items"]))
     cost_rows = "".join(f'<li class="cost{" cost-ours" if r.get("ours") else ""} reveal"><h3>{e(r["name"])}</h3>'
                         f'<p class="cost-p">{e(r["price"])}</p><p>{e(r["note"])}</p></li>' for r in s["costs"]["rows"])
 

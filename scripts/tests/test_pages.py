@@ -249,7 +249,7 @@ def test_ledgerpro_feed_is_rolling_out_not_live():
     assert "features" not in ids("ledgerpro.html")
     assert ids("ledgerpro.html") == ["hero", "feed", "isnt", "connects", "faq"]
     feed = check.visible_text(section("ledgerpro.html", "feed")).lower()
-    assert "being built" in feed and "rolling out" in feed
+    assert "being built" in feed and "rolling out" not in feed
     assert not re.search(r"\b(is live|goes live|automatic(ally)?|fills? itself)\b", check.visible_text(check.read("ledgerpro.html")).lower())
 
 

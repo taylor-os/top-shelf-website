@@ -67,7 +67,7 @@
           {
             "label": "Paid add-ons",
             "problem": "Answering calls with AI costs extra. So do the review tool, the texting and the website chat.",
-            "answer": "Missed-call text back, booking, invoices by text, card payments, review requests and the website chatbot are all in the plan. The only other charge is the phone line, $99 a month per line, and the AI receptionist comes with it: it answers and books calls, records them, and up to $99 of usage is covered. Anything over is billed as overage."
+            "answer": "Missed-call text back, booking, invoices by text, card payments, review requests and the website chatbot are all in the plan. Add-ons are your choice: a phone line, {phone_price} a month per line, with the AI receptionist included and up to {phone_price} of usage covered (anything over is billed as overage), and LedgerPro, {ledger_price} a month."
           }
         ],
         "fine": "Card processing runs through Helcim, with rates on request. Each phone line is $99 a month and covers up to $99 of calls, texts and AI receptionist minutes at Telnyx's rates. If a month's usage goes over $99, you pay the overage."
@@ -92,7 +92,7 @@
           {"title": "The website brings the lead", "body": "Every request someone sends from your site lands in the CRM."},
           {"title": "Calls and texts land there too", "body": "With a phone line, the calls and texts from your customers sit in the same inbox as the rest of the job."},
           {"title": "The job gets booked and paid", "body": "Put it on the schedule, text the estimate and the invoice, and take the card."},
-          {"title": "LedgerPro keeps the books", "body": "LedgerPro is the bookkeeping add-on for CRM customers. The feed that sends CRM payments and invoices into it is rolling out."}
+          {"title": "LedgerPro keeps the books", "body": "LedgerPro is the bookkeeping add-on for CRM customers. The feed that sends CRM payments and invoices into it is being built."}
         ],
         "fine": "The phone line and LedgerPro are add-ons to the CRM. The website works with or without it."
       },
@@ -512,7 +512,7 @@
     "sub": "Top Shelf Phone is {price} a month per line. One line covers a team with several extensions, and another number is another {price}.",
     "covers_h": "What one line covers",
     "covers": [
-      "One business number for the whole team, with as many extensions as you need",
+      "One business number for the whole team, with several extensions",
       "Calls and texts from the CRM app, in your browser or on your cell",
       "AI call answering and AI booking",
       "Call recordings",
@@ -537,7 +537,7 @@
         "title": "Your numbers",
         "items": [
           "Keep the number you have now, and we port it over. Or get a new number.",
-          "Add a main number and as many more as you need: a second location, a marketing number, a direct line for one person. Each new number is another {price} a month.",
+          "Add a main number and more numbers: a marketing number, a direct line for one person. Each new number is another {price} a month.",
           "Every number has its own call flow.",
           "Outgoing calls show your business name as the caller ID."
         ]
@@ -739,11 +739,11 @@
 
   "ledgerpro": {
     "eyebrow": "LedgerPro",
-    "h1": "Bookkeeping that connects to your Top Shelf CRM.",
+    "h1": "Bookkeeping built to go with your Top Shelf CRM.",
     "sub": "LedgerPro is {price} a month, added to your CRM. It isn't sold on its own.",
     "feed": {
       "h": "The CRM feed is being built",
-      "body": "Your CRM already holds what you billed and what got paid. We're building a feed that sends those payments and invoices into LedgerPro, for every CRM customer, and it's rolling out now."
+      "body": "Your CRM already holds what you billed and what got paid. We're building a feed that sends those payments and invoices into LedgerPro, for every CRM customer."
     },
     "features": [],
     "isnt": {
@@ -769,7 +769,7 @@
       },
       {
         "q": "Do my CRM payments and invoices go into LedgerPro?",
-        "a": "That's what the feed between the CRM and LedgerPro is for. It's being built for every CRM customer and is rolling out now."
+        "a": "That's what the feed between the CRM and LedgerPro is for. It's being built for every CRM customer."
       },
       {
         "q": "Does LedgerPro sync with QuickBooks?",
@@ -856,7 +856,7 @@
         "crm_intro": "Everline's CRM opens on the day at a glance: jobs done, money in, tips, and who still needs a reply. The inbox keeps the overnight call next to every text, the schedule shows each tech's day, and the homeowner gets the estimate and the invoice on their phone.",
         "website_intro": "Everline's sample site makes one promise: one local team for heating, cooling, plumbing and electrical. It puts the phone number and the booking button up front, and every request goes into the same CRM.",
         "what_owners_get": [
-          "Overnight calls answered and booked before you're up",
+          "With a phone line, overnight calls answered and booked before you're up",
           "A dispatch board with every tech's day on one screen",
           "On-my-way texts in one tap",
           "Estimates and invoices the homeowner opens on their phone"
@@ -891,7 +891,7 @@
           "A shop board with every car by stage",
           "Estimates the customer reads line by line on their phone",
           "Invoices by text and card payments at pickup",
-          "Calls answered and booked while everyone's under a hood"
+          "With a phone line, calls answered and booked while everyone's under a hood"
         ],
         "owners_ask": [
           {"q": "Does it do digital inspections?", "a": "Yes. Digital inspections are part of the auto repair CRM."},
@@ -907,7 +907,7 @@
           "A calendar that shows each bay's day",
           "Online booking for any hour",
           "A ready-for-pickup text that the customer can pay from",
-          "Calls answered and booked while you're closed"
+          "With a phone line, calls answered and booked while you're closed"
         ],
         "owners_ask": [
           {"q": "Can customers book at night?", "a": "Yes. Online booking takes appointments any time, and an appointment reminder goes out on its own before they come in."},
@@ -971,7 +971,7 @@
           "Tonight's covers and big parties at a glance",
           "A floor plan view for the host stand",
           "An events board from first inquiry to the final bill",
-          "Reservation calls answered and booked during the rush"
+          "With a phone line, reservation calls answered and booked during the rush"
         ],
         "owners_ask": [
           {"q": "Is there a long contract?", "a": "No. It's month to month with no contract. If you leave, give us 30 days notice."},
@@ -981,12 +981,12 @@
       },
       "medical-dental": {
         "headline": "Medical and dental: the whole day by chair",
-        "crm_intro": "Brightwater Dental's CRM shows the day chair by chair, with the open hour and who could fill it. Patient texts land in one place, lunch-hour calls get answered and booked, and balances go out by text so patients can pay from their phone.",
+        "crm_intro": "Brightwater Dental's CRM shows the day chair by chair, with the open hour and who could fill it. Patient texts land in one place, with a phone line, lunch-hour calls get answered and booked, and balances go out by text so patients can pay from their phone.",
         "website_intro": "Brightwater's sample site is calm and friendly for nervous patients, with new-patient info and booking up front. New-patient requests land in the CRM.",
         "what_owners_get": [
           "A schedule by chair with the open time shown",
           "Patient texts and calls in one place",
-          "Lunch and after-hours calls answered and booked",
+          "With a phone line, lunch and after-hours calls answered and booked",
           "Balances patients can pay by text link"
         ],
         "owners_ask": [
@@ -1000,7 +1000,7 @@
         "crm_intro": "Halcourt & Vale's CRM opens on who called while the office was closed, and whether each one got answered and booked. Intake works new inquiries in order, books the consult and texts the pay link, and every matter sits on one board.",
         "website_intro": "Halcourt & Vale's sample site reads as senior and steady, with family law, criminal defense and estate planning laid out plainly. Consult requests go straight into the firm's CRM.",
         "what_owners_get": [
-          "After-hours calls answered, booked and on the right calendar",
+          "With a phone line, after-hours calls answered, booked and on the right calendar",
           "An intake desk with new inquiries in order",
           "Consult and retainer payments by text link",
           "A matters board for the whole firm"
@@ -1013,13 +1013,13 @@
       },
       "retail": {
         "headline": "Retail and local shops: the notebook under the counter, on a screen",
-        "crm_intro": "Field & Fawn's CRM keeps track of what's on the hold shelf, who asked for what and which regulars deserve a personal text. One tap tells a customer their order is in, and \"do you have it?\" calls get answered after hours.",
+        "crm_intro": "Field & Fawn's CRM keeps track of what's on the hold shelf, who asked for what and which regulars deserve a personal text. One tap tells a customer their order is in, and with a phone line, \"do you have it?\" calls get answered after hours.",
         "website_intro": "Field & Fawn's sample site feels like walking into the shop, with makers, collections and visiting info easy to find. Questions and requests from the site land in the CRM.",
         "what_owners_get": [
           "A hold shelf you can see at a glance",
           "Customer notes on what people like and asked for",
           "\"It's in\" texts in one tap",
-          "After-hours calls answered"
+          "With a phone line, after-hours calls answered"
         ],
         "owners_ask": [
           {"q": "Can I text a customer when their order comes in?", "a": "Yes. Send it with a tap, or set up a text that goes out on its own when you mark the order in."},
@@ -1029,11 +1029,11 @@
       },
       "vet": {
         "headline": "Vet clinics: every pet owner and follow-up in one place",
-        "crm_intro": "Wellspring Animal Hospital's CRM keeps every pet owner, visit and follow-up in one place. Owners book online, worried after-hours callers get answered and booked, and invoices go out by text so they can pay from their phone.",
+        "crm_intro": "Wellspring Animal Hospital's CRM keeps every pet owner, visit and follow-up in one place. Owners book online, with a phone line, worried after-hours callers get answered and booked, and invoices go out by text so they can pay from their phone.",
         "website_intro": "Wellspring's sample site talks to worried pet parents like a calm friend, with services, new-client info and booking easy to find. Appointment requests land in the CRM.",
         "what_owners_get": [
           "Online booking for pet owners",
-          "After-hours calls answered and booked",
+          "With a phone line, after-hours calls answered and booked",
           "Follow-up reminders for pets who are due back",
           "Invoices by text, paid from the owner's phone"
         ],

@@ -180,3 +180,19 @@ def test_samples_labelled():
         if figs and not re.search(r"\bSample\b", check.visible_text(html)):
             bad.append((p, "no visible 'Sample'"))
     assert bad == []
+
+
+CALLS_ANSWERED = re.compile(r"calls?\b[^.]*\banswered|\banswered\b[^.]*\bcalls?\b|callers? (get|gets) answered", re.I)
+
+
+def test_crm_pages_tie_answered_calls_to_phone_line():
+    """On the CRM page and the industry CRM pages, a sentence or list item saying calls are answered must say 'phone line'."""
+    pages = ["crm.html"] + [p for p in check.page_paths() if p.startswith("industries/") and p.endswith("-crm.html")]
+    bad = []
+    for p in pages:
+        html = FAQ_PHONE.sub(" ", CMP.sub(" ", check.read(p)))
+        text = check.visible_text(html)
+        for s in check.sentences(text):
+            if CALLS_ANSWERED.search(s) and not s.rstrip().endswith("?") and not re.search(r"phone line", s, re.I):
+                bad.append((p, s))
+    assert bad == []

@@ -114,7 +114,7 @@ if (typeof document !== 'undefined') {
     { k: ['phone', 'receptionist', 'answering', 'answer calls', 'missed call', 'extension', 'number', 'telnyx', 'booking'],
       a: PHONE_PRICE + " It's an add-on that's only sold with the CRM. AI call answering comes only with the phone line, and AI booking also works from the chat on your website. One number can have several extensions, and each new number is another $99 a month." },
     { k: ['ledgerpro', 'ledger', 'bookkeeping', 'quickbooks', 'accounting', 'tax', 'books'],
-      a: "LedgerPro is $50 a month, and it only works as an add-on to the CRM. It isn't tax advice, and there's no QuickBooks sync. The feed from the CRM is being built and is rolling out now." },
+      a: "LedgerPro is $50 a month, and it only works as an add-on to the CRM. It isn't tax advice, and there's no QuickBooks sync. The feed from the CRM is being built." },
     { k: ['website', 'web site', 'domain', 'hosting', 'redesign', 'own it', 'upkeep'],
       a: "A Top Shelf website is $499 one time. You can get it on its own or with the CRM. You own it, and you pay the upkeep." }
   ];
