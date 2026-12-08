@@ -3,7 +3,7 @@
    Prices come from pricing.js (PRICES, clampLines), which the page loads first. Copy is the JSON block
    #spend-quiz-copy. Opens at 45% scroll or exit intent, once per session, quiet for 7 days after a dismiss,
    plus an always-visible tab. Styles live in style.css (.sq-*). */
-var SQ_PRICE = typeof module === "object" && module.exports ? require("./pricing.js") : { PRICES: PRICES, clampLines: clampLines };
+var SQ_PRICE = typeof module === "object" && module.exports ? require("./pricing.js") : { PRICES: PRICES, clampLines: clampLines, overLines: overLines };
 
 // "$1,200" -> 1200. Blank, non-numeric or negative is null (not answered).
 function parseMoney(v) {
@@ -16,7 +16,7 @@ function spendCompare(answers, opts) {
   var P = SQ_PRICE.PRICES, users = opts && opts.users;
   var ours = {
     crm: typeof P.crm[users] === "number" ? P.crm[users] : null,
-    phone: P.phone * SQ_PRICE.clampLines(opts && opts.lines),
+    phone: SQ_PRICE.overLines(opts && opts.lines) ? null : P.phone * SQ_PRICE.clampLines(opts && opts.lines),
     accounting: P.ledgerpro,
     website: null
   };
@@ -29,8 +29,12 @@ function spendCompare(answers, opts) {
     theirs += t;
     if (ours[key] === null) call = true; else mine += ours[key];
   });
+  // Phone and accounting are only sold with the CRM, so a total that has them also has the CRM.
+  var has = function (k) { return rows.some(function (r) { return r.key === k; }); };
+  var crmAdded = !has("crm") && (has("phone") || has("accounting"));
+  if (crmAdded) { if (ours.crm === null) call = true; else mine += ours.crm; }
   var oursMonthly = call ? null : mine;
-  return { rows: rows, theirsMonthly: theirs, oursMonthly: oursMonthly,
+  return { rows: rows, theirsMonthly: theirs, oursMonthly: oursMonthly, crmAdded: crmAdded && !call ? ours.crm : null,
            diff: oursMonthly === null ? null : theirs - oursMonthly, answered: rows.length };
 }
 
@@ -77,6 +81,7 @@ if (typeof document !== "undefined") {
       if (monthly) {
         totals = "<p>" + esc(fill(T.total_you, { theirs: money(res.theirsMonthly) })) + "</p>" +
           "<p>" + esc(res.oursMonthly === null ? T.total_call : fill(T.total_ours, { ours: money(res.oursMonthly) })) + "</p>" +
+          (res.crmAdded !== null ? '<p class="sq-note">' + esc(fill(T.crm_added, { crm: money(res.crmAdded) })) + "</p>" : "") +
           (res.diff > 0 ? '<p class="sq-diff">' + esc(fill(T.diff, { diff: money(res.diff) })) + "</p>" : "");
       }
       return '<ul class="sq-rows">' + res.rows.map(function (r) { return rowHtml(r, lines); }).join("") + "</ul>" + '<div class="sq-totals">' + totals + "</div>";
@@ -92,7 +97,7 @@ if (typeof document !== "undefined") {
       var f = card.querySelector(".sq-form"), a = {};
       KEYS.forEach(function (k) { a[k] = f.elements[k].value; });
       var lines = SQ_PRICE.clampLines(f.elements.lines.value);
-      var res = spendCompare(a, { users: f.elements.users.value, lines: lines });
+      var res = spendCompare(a, { users: f.elements.users.value, lines: f.elements.lines.value });
       store(a);
       card.querySelector(".sq-result").innerHTML = resultHtml(res, lines) + '<div class="ctas sq-acts"><a class="btn btn-main" href="' + esc(T.cta_href) + '">' + esc(T.cta) +
         '</a><button class="btn btn-ghost sq-edit" type="button">' + esc(T.edit) + "</button></div>";

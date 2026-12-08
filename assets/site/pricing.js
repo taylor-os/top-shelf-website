@@ -9,14 +9,17 @@ function clampLines(lines) {
   return isNaN(n) || n < 1 ? 1 : Math.min(n, 20);
 }
 
-// A number of dollars a month, or null when the team size needs a call (26+ or unknown).
+// More than 20 phone lines is a call, not a number.
+function overLines(lines) { return parseInt(lines, 10) > 20; }
+
+// A number of dollars a month, or null when the team size or the line count needs a call (26+ users, over 20 lines or unknown).
 function bundleTotal(o) {
   var crm = PRICES.crm[o.users];
-  if (typeof crm !== "number") return null;
+  if (typeof crm !== "number" || (o.phone && overLines(o.lines))) return null;
   return crm + (o.phone ? PRICES.phone * clampLines(o.lines) : 0) + (o.ledgerpro ? PRICES.ledgerpro : 0);
 }
 
-if (typeof module === "object" && module.exports) module.exports = { bundleTotal: bundleTotal, PRICES: PRICES, clampLines: clampLines };
+if (typeof module === "object" && module.exports) module.exports = { bundleTotal: bundleTotal, PRICES: PRICES, clampLines: clampLines, overLines: overLines };
 
 if (typeof document !== "undefined") {
   (function () {

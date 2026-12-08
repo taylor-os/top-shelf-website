@@ -28,7 +28,10 @@ def js(module, call):
     ({"users": "1-10", "phone": True, "lines": 0}, 198),
     ({"users": "1-10", "phone": True, "lines": -3}, 198),
     ({"users": "1-10", "phone": True, "lines": "2.7"}, 297),
-    ({"users": "1-10", "phone": True, "lines": 99}, 99 + 99 * 20),
+    ({"users": "1-10", "phone": True, "lines": 20}, 99 + 99 * 20),
+    ({"users": "1-10", "phone": True, "lines": 21}, None),      # over 20 lines is a call, never a clamped total
+    ({"users": "1-10", "phone": True, "lines": 99}, None),
+    ({"users": "1-10", "phone": False, "lines": 99}, 99),
     ({"users": "1-10", "phone": False, "lines": 5}, 99),
     ({"users": "26+", "phone": True}, None),
     ({"users": "lots"}, None),
@@ -100,7 +103,12 @@ def test_non_json_200_is_not_ok():
     ({"crm": "", "phone": "abc", "accounting": "-5"}, {"users": "1-10"}, (0, 0, 0, 0)),
     ({"crm": "1,200"}, {"users": "26+"}, (1200, None, None, 1)),
     ({"website": "45"}, {"users": "1-10"}, (0, 0, 0, 1)),
-    ({"phone": "100"}, {"users": "1-10", "lines": 2}, (100, 198, -98, 1)),
+    ({"phone": "100"}, {"users": "1-10", "lines": 2}, (100, 297, -197, 1)),     # phone alone still needs the $99 CRM
+    ({"phone": "100"}, {"users": "1-10"}, (100, 198, -98, 1)),
+    ({"accounting": "60"}, {"users": "1-10"}, (60, 149, -89, 1)),
+    ({"phone": "150", "accounting": "60"}, {"users": "1-10"}, (210, 248, -38, 2)),
+    ({"phone": "150"}, {"users": "26+"}, (150, None, None, 1)),
+    ({"phone": "150"}, {"users": "1-10", "lines": 21}, (150, None, None, 1)),
 ])
 def test_spend_compare(answers, opts, want):
     r = js("assets/site/spend-quiz.js", f"spendCompare({json.dumps(answers)}, {json.dumps(opts)})")
@@ -170,3 +178,16 @@ def test_concierge_lead_payload(sms, want):
     assert p["sms_consent"] is want and p["source"] == "website-chat" and p["phone"] == "4695550100" and "email" not in p
     e = js(CONCIERGE, f"leadPayload({json.dumps({**lead, 'contact': 'a@b.co'})}, 'x')")
     assert e["email"] == "a@b.co" and "phone" not in e
+
+
+@pytest.mark.parametrize("host,origin,want", [
+    ("localhost", "http://localhost:8000", "http://localhost:8000/api/website-lead"),
+    ("127.0.0.1", "http://127.0.0.1:9", "http://127.0.0.1:9/api/website-lead"),
+    ("www.topshelfsolutions.io", "https://www.topshelfsolutions.io", "https://top-shelf-production.up.railway.app/api/website-lead"),
+])
+def test_forms_post_same_origin_only_on_localhost(host, origin, want):
+    """I5: contact.js and concierge.js never post a local run's lead to production; production is unchanged."""
+    loc = json.dumps({"hostname": host, "origin": origin})
+    prod = "https://top-shelf-production.up.railway.app/api/website-lead"
+    assert js("assets/site/contact.js", f"leadUrl({json.dumps(prod)}, {loc})") == want
+    assert js("assets/site/concierge.js", f"crmUrl('/api/website-lead', {loc})") == want

@@ -9,6 +9,12 @@ function chatWantsCapture(text) {
   return /\b(call me|contact me|get (a|an|my) demo|sign me up|request a call)\b/i.test(t);
 }
 
+// The CRM's API: the production CRM on the live site, the page's own origin on localhost so a local run never posts a real lead.
+function chatCrmUrl(path, loc) {
+  var local = loc && (loc.hostname === 'localhost' || loc.hostname === '127.0.0.1');
+  return (local ? loc.origin : 'https://top-shelf-production.up.railway.app') + path;
+}
+
 // A 2xx counts only when the body is JSON with ok truthy. Anything else is { ok: false }.
 function chatReadReply(r) {
   if (!r || !r.ok) return Promise.resolve({ ok: false });
@@ -31,7 +37,7 @@ function chatLeadPayload(lead, href) {
   return payload;
 }
 
-if (typeof module === 'object' && module.exports) module.exports = { wantsCapture: chatWantsCapture, readReply: chatReadReply, cleanPhone: chatCleanPhone, leadPayload: chatLeadPayload };
+if (typeof module === 'object' && module.exports) module.exports = { wantsCapture: chatWantsCapture, readReply: chatReadReply, cleanPhone: chatCleanPhone, leadPayload: chatLeadPayload, crmUrl: chatCrmUrl };
 
 if (typeof document !== 'undefined') {
 
@@ -59,7 +65,10 @@ if (typeof document !== 'undefined') {
       if (!greeted && window.__tsChatGreet) { greeted = true; window.__tsChatGreet(); }
       setTimeout(function () { var i = panel.querySelector('.tsc-foot input'); if (i) i.focus(); }, 250);
     },
-    close: function () { panel.classList.remove('open'); fab.style.display = 'grid'; fab.focus(); }
+    close: function () {
+      panel.classList.remove('open'); fab.style.display = 'grid'; fab.focus();
+      if (window.__tsChatCancelCapture) window.__tsChatCancelCapture(); // closing the panel ends a half-finished details flow
+    }
   };
   fab.addEventListener('click', api.open);
   panel.querySelector('.tsc-head button').addEventListener('click', api.close);
@@ -103,7 +112,7 @@ if (typeof document !== 'undefined') {
     { k: ['services', 'what do you offer', 'what do you do', 'offerings', 'products', 'everything'],
       a: "Four things. The Top Shelf CRM books jobs, runs a dispatch board, sends estimates and invoices by text, takes card payments and asks for reviews. Top Shelf Phone adds business phone lines to the CRM. LedgerPro adds bookkeeping for CRM customers. And there's a $499 website, on its own or with the CRM. Which one should I tell you more about?" },
     { k: ['phone', 'receptionist', 'answering', 'answer calls', 'missed call', 'extension', 'number', 'telnyx', 'booking'],
-      a: PHONE_PRICE + " It's an add-on that's only sold with the CRM. AI call answering comes only with the phone line, and AI booking also works from the chat on this site. One number can have several extensions, and each new number is another $99 a month." },
+      a: PHONE_PRICE + " It's an add-on that's only sold with the CRM. AI call answering comes only with the phone line, and AI booking also works from the chat on your website. One number can have several extensions, and each new number is another $99 a month." },
     { k: ['ledgerpro', 'ledger', 'bookkeeping', 'quickbooks', 'accounting', 'tax', 'books'],
       a: "LedgerPro is $50 a month, and it only works as an add-on to the CRM. It isn't tax advice, and there's no QuickBooks sync. The feed from the CRM is being built and is rolling out now." },
     { k: ['website', 'web site', 'domain', 'hosting', 'redesign', 'own it', 'upkeep'],
@@ -125,9 +134,10 @@ if (typeof document !== 'undefined') {
   window.__tsChatBotReply = botReply; window.__tsChatUserMsg = userMsg; window.__tsChatEscape = escapeHtml;
   window.__tsChatTyping = botTyping;
 
+  window.__tsChatDefaultQuick = ['What does it cost?', 'What do you offer?', 'Request a call'];
   window.__tsChatGreet = function () {
     botReply("Hi, I'm the Top Shelf AI assistant. Ask me about the CRM, Top Shelf Phone, LedgerPro or a website, or leave your details and we'll call you back.", 400);
-    setQuick(['What does it cost?', 'What do you offer?', 'Request a call']);
+    setQuick(window.__tsChatDefaultQuick);
   };
 
   function setQuick(items) {
@@ -160,7 +170,7 @@ if (typeof document !== 'undefined') {
 (function () {
   if (!window.__tsChatRespond) return;
   var panel = document.getElementById('tsChatPanel');
-  var LEAD_ENDPOINT = 'https://top-shelf-production.up.railway.app/api/website-lead';
+  var LEAD_ENDPOINT = chatCrmUrl('/api/website-lead', location);
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var sending = false;
 
@@ -170,10 +180,18 @@ if (typeof document !== 'undefined') {
 
   function start(need) {
     lead = { active: true, step: 1, name: '', business: '', contact: '', need: need || '', sms: false };
-    window.__tsChatSetQuick([]);
+    window.__tsChatSetQuick(['Never mind']);
     ask("Sure. What's your name?");
   }
   window.__tsChatStartCapture = start;
+
+  // Leaves the scripted details flow and brings back the starter replies.
+  function cancel() {
+    if (!lead.active) return;
+    lead = { active: false, step: 0, name: '', business: '', contact: '', need: '', sms: false };
+    window.__tsChatSetQuick(window.__tsChatDefaultQuick);
+  }
+  window.__tsChatCancelCapture = cancel;
 
   /* The success line only fires on an actual 2xx with a JSON body. If we can't deliver,
      we say so and hand over the phone number, so a failed send never reads as success. */
@@ -217,6 +235,7 @@ if (typeof document !== 'undefined') {
   });
 
   function step(text) {
+    if (/^\s*never\s*mind\b/i.test(text)) { cancel(); ask("No problem. Ask me anything else about Top Shelf."); return; }
     if (lead.step === 1) { lead.name = text.trim(); lead.step = 2; ask("Thanks, " + window.__tsChatEscape(lead.name.split(' ')[0]) + ". What's your business or trade?"); return; }
     if (lead.step === 2) { lead.business = text.trim(); lead.step = 3; ask("Got it. What's the best email or phone number to reach you?"); return; }
     if (lead.step === 3) {
@@ -240,7 +259,7 @@ if (typeof document !== 'undefined') {
   /* AI assistant: the CRM answers each turn from the whole conversation and saves
      the lead itself once the visitor confirms their details. Any failure switches
      this visit to the scripted flow, so the widget never goes dead. */
-  var CHAT_ENDPOINT = 'https://top-shelf-production.up.railway.app/api/website-chat';
+  var CHAT_ENDPOINT = chatCrmUrl('/api/website-chat', location);
   var turns = [], aiDown = false, captured = false;
 
   window.__tsChatHandle = function (text) {

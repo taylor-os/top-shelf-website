@@ -102,7 +102,7 @@
         '<div class="bk-consent"><input type="checkbox" id="bk-sms" name="sms_consent" value="yes"><label for="bk-sms">' + CONSENT + '</label></div>' +
         '<button type="submit" class="btn btn-main bk-submit">Confirm booking <span class="arr">&rarr;</span></button>' +
         '<p class="bk-msg" id="bk-msg" role="alert"></p>' +
-        '<p style="font-size:.74rem;color:var(--muted);text-align:center;margin-top:.2rem">We only use this to confirm your call. No spam.</p>' +
+        '<p style="font-size:.74rem;color:var(--muted);text-align:center;margin-top:.2rem">Your number is used to confirm your call, and for texts only if you tick the box.</p>' +
       '</form>';
   }
 

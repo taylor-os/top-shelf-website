@@ -30,6 +30,12 @@ function cleanSpend(spend) {
   return any ? out : null;
 }
 
+// The form's action is the production CRM; on localhost the same path goes to the page's own origin instead.
+function leadUrl(action, loc) {
+  var local = loc && (loc.hostname === "localhost" || loc.hostname === "127.0.0.1");
+  return local ? loc.origin + String(action).replace(/^https?:\/\/[^\/]+/, "") : action;
+}
+
 function leadPayload(fields, spend, page) {
   var note = (fields.need || "").trim();
   var picked = fields.interests || [];
@@ -50,7 +56,7 @@ function leadPayload(fields, spend, page) {
   return payload;
 }
 
-if (typeof module === "object" && module.exports) module.exports = { leadPayload: leadPayload, wantFromQuery: wantFromQuery, readReply: readReply };
+if (typeof module === "object" && module.exports) module.exports = { leadUrl: leadUrl, leadPayload: leadPayload, wantFromQuery: wantFromQuery, readReply: readReply };
 
 if (typeof document !== "undefined") {
   (function () {
@@ -88,7 +94,7 @@ if (typeof document !== "undefined") {
         sms_consent: f.get("sms_consent"), interests: f.getAll("interests")
       }, spend, location.pathname);
 
-      fetch(form.action, {
+      fetch(leadUrl(form.action, location), {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(payload)
