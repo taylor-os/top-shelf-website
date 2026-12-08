@@ -51,3 +51,33 @@ def test_prices_match_content():
 @pytest.mark.parametrize("raw,n", [(0, 1), (-3, 1), ("2.7", 2), ("x", 1), (99, 20), (7, 7)])
 def test_clamp_lines(raw, n):
     assert js("assets/site/pricing.js", f"clampLines({json.dumps(raw)})") == n
+
+
+def test_lead_payload():
+    f = {"name": " Pat ", "business": "Pat Co", "phone": "9405550100", "email": "", "industry": "vet",
+         "users": "11-25", "need": "hi", "sms_consent": "yes", "interests": ["crm", "phone"]}
+    got = js("assets/site/contact.js", f"leadPayload({json.dumps(f)}, {{\"crm\":120}}, '/contact.html')")
+    assert got == {"name": "Pat", "business": "Pat Co", "email": "", "phone": "9405550100",
+                   "need": "Users: 11-25\nhi", "industry": "vet", "sms_consent": True, "source": "website-form",
+                   "interests": ["crm", "phone"], "page": "/contact.html", "spend": {"crm": 120}}
+    bare = js("assets/site/contact.js", "leadPayload({\"name\":\"A\",\"phone\":\"1\",\"users\":\"1-10\"}, null, '/c')")
+    assert bare["interests"] == [] and "spend" not in bare and bare["sms_consent"] is False and bare["need"] == "Users: 1-10"
+
+
+@pytest.mark.parametrize("spend,want", [
+    ({"crm": 250000, "junk": 1}, None),                       # over the CRM's 100000 limit, and an unknown key
+    ({"crm": 100000, "website": 0}, {"crm": 100000, "website": 0}),
+    ({"crm": 120, "phone": "x", "accounting": None}, {"crm": 120}),
+    ({"crm": -1, "website": float("inf")}, None),
+    ({}, None),
+])
+def test_lead_payload_sanitizes_spend(spend, want):
+    spend_js = json.dumps(spend).replace("Infinity", "1e999")
+    got = js("assets/site/contact.js", f"leadPayload({{\"name\":\"A\",\"phone\":\"1\",\"users\":\"1-10\"}}, {spend_js}, '/c')")
+    assert got.get("spend") == want and ("spend" in got) == (want is not None)
+
+
+@pytest.mark.parametrize("q,want", [("?want=crm,ledgerpro", ["crm", "ledgerpro"]), ("?want=website", ["website"]),
+                                    ("?want=bogus", []), ("", [])])
+def test_want_from_query(q, want):
+    assert js("assets/site/contact.js", f"wantFromQuery({json.dumps(q)})") == want

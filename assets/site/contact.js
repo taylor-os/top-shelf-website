@@ -1,0 +1,97 @@
+/* Contact form: builds the lead the CRM's /api/website-lead takes, and posts it.
+   The visitor is only told it went through when the server answers {ok:true}. */
+var INTERESTS = ["crm", "website", "phone", "ledgerpro"];
+var SPEND_KEYS = ["crm", "website", "phone", "accounting"];
+var SPEND_MAX = 100000; // the CRM rejects the whole lead if a spend value is outside 0..100000
+
+// ?want=crm,phone -> the boxes to tick. Unknown names are dropped.
+function wantFromQuery(search) {
+  var m = /[?&]want=([^&]*)/.exec(search || "");
+  if (!m) return [];
+  var want = decodeURIComponent(m[1]).split(",");
+  return INTERESTS.filter(function (k) { return want.indexOf(k) !== -1; });
+}
+
+// Only the four spend keys, only finite numbers from 0 to SPEND_MAX. Null when nothing is left.
+function cleanSpend(spend) {
+  if (!spend || typeof spend !== "object") return null;
+  var out = {}, any = false;
+  SPEND_KEYS.forEach(function (k) {
+    var v = spend[k];
+    if (typeof v === "number" && isFinite(v) && v >= 0 && v <= SPEND_MAX) { out[k] = v; any = true; }
+  });
+  return any ? out : null;
+}
+
+function leadPayload(fields, spend, page) {
+  var note = (fields.need || "").trim();
+  var picked = fields.interests || [];
+  var payload = {
+    name: (fields.name || "").trim(),
+    business: (fields.business || "").trim(),
+    email: (fields.email || "").trim(),
+    phone: (fields.phone || "").trim(),
+    need: "Users: " + (fields.users || "") + (note ? "\n" + note : ""),
+    industry: fields.industry || "",
+    sms_consent: fields.sms_consent === "yes",
+    source: "website-form",
+    interests: INTERESTS.filter(function (k) { return picked.indexOf(k) !== -1; }),
+    page: page
+  };
+  var s = cleanSpend(spend);
+  if (s) payload.spend = s;
+  return payload;
+}
+
+if (typeof module === "object" && module.exports) module.exports = { leadPayload: leadPayload, wantFromQuery: wantFromQuery };
+
+if (typeof document !== "undefined") {
+  (function () {
+    var form = document.getElementById("contact-form");
+    if (!form) return;
+    var err = document.getElementById("form-error");
+    var lead = document.getElementById("form-error-lead");
+    var btn = form.querySelector('button[type="submit"]');
+    var label = btn.textContent;
+
+    wantFromQuery(location.search).forEach(function (k) {
+      var box = form.querySelector('input[name="interests"][value="' + k + '"]');
+      if (box) box.checked = true;
+    });
+
+    function fail(msg) {
+      lead.textContent = msg;
+      err.hidden = false;
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+
+      var f = new FormData(form);
+      var spend = null;
+      try { spend = JSON.parse(sessionStorage.getItem("ts_spend")); } catch (x) { spend = null; } // blocked storage: no spend
+      var payload = leadPayload({
+        name: f.get("name"), business: f.get("business"), email: f.get("email"), phone: f.get("phone"),
+        users: f.get("users"), need: f.get("need"), industry: f.get("industry"),
+        sms_consent: f.get("sms_consent"), interests: f.getAll("interests")
+      }, spend, location.pathname);
+
+      fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
+        .then(function (d) {
+          if (d && d.ok) { location.href = "thank-you.html"; return; }
+          fail("We couldn't send that just now.");
+        })
+        .catch(function () { fail("We couldn't reach our server."); });
+    });
+  })();
+}

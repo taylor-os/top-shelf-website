@@ -1195,5 +1195,153 @@
       "h": "Still have a question?",
       "body": "Fill out a short form. We call you, then send you a demo."
     }
+  },
+  "contact": {
+    "title": "Contact Top Shelf: tell us about your business and get a demo",
+    "desc": "Fill out a short form. We call you to hear how you run things, then send you a demo of the Top Shelf CRM.",
+    "eyebrow": "Contact",
+    "h1": "Tell us about your business.",
+    "sub": "Fill out a short form. We call you, then send you a demo.",
+    "form_h": "Your details",
+    "name": "Your name",
+    "business": "Business name",
+    "phone": "Phone",
+    "email": "Email",
+    "optional": "optional",
+    "industry": "Your industry",
+    "industry_empty": "Pick one",
+    "industry_other": "Something else",
+    "users": "Team size",
+    "interests_h": "What are you interested in?",
+    "interests": [
+      {
+        "value": "crm",
+        "label": "Top Shelf CRM"
+      },
+      {
+        "value": "website",
+        "label": "A website"
+      },
+      {
+        "value": "phone",
+        "label": "Top Shelf Phone"
+      },
+      {
+        "value": "ledgerpro",
+        "label": "LedgerPro"
+      }
+    ],
+    "need": "Anything we should know?",
+    "need_ph": "For example, we miss calls on jobs, or we want a new website too",
+    "consent": "Yes, text me. By checking this box, I agree to receive SMS text messages from Top Shelf Business Solutions (follow-ups about my request, appointment reminders, account updates, and occasional offers) at the number provided. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.",
+    "consent_see": "See our",
+    "consent_privacy": "Privacy Policy",
+    "consent_terms": "Terms",
+    "consent_and": "and",
+    "consent_sms": "SMS Terms",
+    "submit": "Send it",
+    "fine": "We never share your info. No credit card. No commitment.",
+    "error_tail": "Please call or text {phone} or email {email}. We don't want to lose your request.",
+    "direct_h": "Rather just talk?",
+    "direct_body": "Call or text {phone}, or email {email}.",
+    "book_lead": "Want to pick a time instead?",
+    "book_link": "Book a demo call",
+    "next_h": "What happens next",
+    "next": [
+      {
+        "step": "1",
+        "title": "You send the form",
+        "body": "Your name, your number and what kind of business you run. That is enough to get started."
+      },
+      {
+        "step": "2",
+        "title": "We call you",
+        "body": "A real person from Top Shelf calls to hear how you run things today: how calls come in, how jobs get booked, how you get paid."
+      },
+      {
+        "step": "3",
+        "title": "We send you a demo",
+        "body": "After the call, we send you a demo of the CRM so you can see it working on the kind of jobs you do. There is no pressure to sign up."
+      }
+    ],
+    "pricing_link": "See pricing"
+  },
+  "thank_you": {
+    "title": "Thanks, we have your request | Top Shelf Business Solutions",
+    "desc": "We have your request. A real person from Top Shelf will call you, then send you a demo.",
+    "eyebrow": "Request received",
+    "h1": "Thanks, we have your request.",
+    "sub": "A real person from Top Shelf will call you. After that, we send you a demo.",
+    "next_h": "What happens next",
+    "next": [
+      {
+        "step": "1",
+        "title": "We call you",
+        "body": "We call the number you gave us to hear how you run things today."
+      },
+      {
+        "step": "2",
+        "title": "We send you a demo",
+        "body": "After the call, you get a demo of the CRM so you can see it working on the kind of jobs you do."
+      },
+      {
+        "step": "3",
+        "title": "You decide",
+        "body": "There is no pressure to sign up. Take your time."
+      }
+    ],
+    "sooner_h": "Want to talk sooner?",
+    "sooner_body": "Call or text {phone}, or email {email}.",
+    "book_link": "Book a demo call",
+    "home_link": "Back to the home page"
+  },
+  "booking": {
+    "title": "Book a demo call | Top Shelf Business Solutions",
+    "desc": "Pick a day and a time for a demo call with Top Shelf. We call you then and show you the CRM.",
+    "eyebrow": "Book a call",
+    "h1": "Pick a time for your demo call.",
+    "sub": "Pick a day and a time. We call you then and show you the CRM. It is free, with no pressure to sign up.",
+    "widget_h": "Choose your time",
+    "widget_note": "Takes about a minute. No credit card, no commitment.",
+    "noscript": "The calendar needs JavaScript. Call or text {phone} and we will get you booked.",
+    "expect_h": "What to expect",
+    "expect": [
+      {
+        "step": "1",
+        "title": "Pick a time",
+        "body": "Choose any open slot. Add your name and how to reach you, and you are booked."
+      },
+      {
+        "step": "2",
+        "title": "We show you the CRM",
+        "body": "We walk you through it on the kind of work you do, and answer your questions in plain English."
+      },
+      {
+        "step": "3",
+        "title": "You decide",
+        "body": "You leave knowing what the plan includes and what it costs. Sign up or don't. It is your call."
+      }
+    ],
+    "direct": "Prefer to talk now? Call or text {phone} or email {email}.",
+    "faq_h": "Good to know",
+    "faq": [
+      {
+        "q": "How long is the call?",
+        "a": "Usually 15 to 20 minutes. Long enough to show you something useful, short enough to respect your day."
+      },
+      {
+        "q": "Is it really free?",
+        "a": "Yes. No credit card, no commitment, no obligation to buy anything."
+      },
+      {
+        "q": "What do I need to have ready?",
+        "a": "Nothing. Just your name and a way to reach you."
+      },
+      {
+        "q": "Can I reschedule?",
+        "a": "Yes. Reply to your confirmation, or call or text {phone}, and we will move it to a better time."
+      }
+    ]
   }
+
 }

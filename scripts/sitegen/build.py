@@ -980,7 +980,101 @@ def faq_page():
     return shell(cx, "faq.html", fp["title"], fp["desc"], body, "faq.html")
 
 
-PAGES = {"index.html": home, "crm.html": crm, "compare.html": compare, "websites.html": websites, "phone.html": phone_page, "ledgerpro.html": ledgerpro, "pricing.html": pricing_page, "industries.html": industries, "faq.html": faq_page}
+def reach(t):
+    """Fills {phone} and {email} in a content string with links to the office number and mailbox, escaped."""
+    return (e(t).replace("{phone}", f'<a href="{B["phone_href"]}">{e(B["phone"])}</a>')
+            .replace("{email}", f'<a href="mailto:{e(B["email"])}">{e(B["email"])}</a>'))
+
+
+LEAD_URL = "https://top-shelf-production.up.railway.app/api/website-lead"
+
+
+def contact():
+    cx = Ctx(0)
+    k, bd = C["contact"], C["pricing_page"]["bundle"]
+    opt = f' <span class="opt">({e(k["optional"])})</span>'
+    field = lambda fid, label, inner, optional=False: f'<div class="cf"><label for="{fid}">{e(label)}{opt if optional else ""}</label>{inner}</div>'
+    industries = f'<option value="">{e(k["industry_empty"])}</option>' + "".join(
+        f'<option value="{e(p["slug"])}">{e(p["industry_label"])}</option>' for p in PAIRS) + f'<option value="other">{e(k["industry_other"])}</option>'
+    users = "".join(f'<option value="{v}">{e(bd["users"][v])}</option>' for v in ("1-10", "11-25", "26+"))
+    boxes = "".join(f'<label class="chk"><input type="checkbox" name="interests" value="{i["value"]}"><span>{e(i["label"])}</span></label>' for i in k["interests"])
+    form = f'''<form id="contact-form" class="cform reveal" action="{LEAD_URL}" method="post">
+  <input type="hidden" name="source" value="website-form">
+  {field("c-name", k["name"], '<input id="c-name" name="name" autocomplete="name" required>')}
+  {field("c-business", k["business"], '<input id="c-business" name="business" autocomplete="organization">')}
+  <div class="cf-two">{field("c-phone", k["phone"], '<input id="c-phone" name="phone" type="tel" autocomplete="tel" required>')}
+  {field("c-email", k["email"], '<input id="c-email" name="email" type="email" autocomplete="email">', True)}</div>
+  <div class="cf-two">{field("industry", k["industry"], f'<select id="industry" name="industry">{industries}</select>')}
+  {field("users", k["users"], f'<select id="users" name="users">{users}</select>')}</div>
+  <fieldset class="cf"><legend>{e(k["interests_h"])}</legend><div class="cf-checks">{boxes}</div></fieldset>
+  {field("need", k["need"], f'<textarea id="need" name="need" placeholder="{e(k["need_ph"])}"></textarea>', True)}
+  <div class="cf-consent"><input type="checkbox" id="sms-consent" name="sms_consent" value="yes"><label for="sms-consent">{e(k["consent"])} {e(k["consent_see"])} <a href="privacy.html">{e(k["consent_privacy"])}</a>, <a href="terms.html">{e(k["consent_terms"])}</a> {e(k["consent_and"])} <a href="privacy.html#sms-terms">{e(k["consent_sms"])}</a>.</label></div>
+  <button type="submit" class="btn btn-main">{e(k["submit"])}</button>
+  <p id="form-error" class="cf-error" role="alert" hidden><span id="form-error-lead"></span> {reach(k["error_tail"])}</p>
+  <p class="fine">{e(k["fine"])}</p>
+</form>'''
+    li = "".join(f'<li class="step reveal"><span class="step-n">{e(i["step"])}</span><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>' for i in k["next"])
+    body = f'''
+<section class="hero hero-page" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split">{split_words(k["h1"])}</h1>
+  <p class="lede hero-sub">{e(k["sub"])}</p></div>
+</section>
+<section class="sec" id="form"><div class="wrap contact-grid">
+  <div>{form}</div>
+  <div class="contact-aside">
+    <div class="contact-direct reveal"><h2 class="h3">{e(k["direct_h"])}</h2><p>{reach(k["direct_body"])}</p>
+      <p>{e(k["book_lead"])} <a href="booking.html">{e(k["book_link"])}</a></p></div>
+    <div><h2 class="h3 reveal">{e(k["next_h"])}</h2><ol class="steps">{li}</ol>
+      <p class="fine reveal"><a href="pricing.html">{e(k["pricing_link"])}</a></p></div>
+  </div>
+</div></section>
+'''
+    return shell(cx, "contact.html", k["title"], k["desc"], body, "contact.html", scripts=["assets/site/contact.js"])
+
+
+def thank_you():
+    cx = Ctx(0)
+    k = C["thank_you"]
+    body = f'''
+<section class="hero hero-page" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split">{split_words(k["h1"])}</h1>
+  <p class="lede hero-sub">{e(k["sub"])}</p></div>
+</section>
+{steps(k["next"], k["next_h"])}
+<section class="sec"><div class="wrap narrow"><h2 class="h3 reveal">{e(k["sooner_h"])}</h2><p class="lede reveal">{reach(k["sooner_body"])}</p>
+  <div class="ctas reveal"><a class="btn btn-main" href="booking.html">{e(k["book_link"])}</a><a class="btn btn-ghost" href="index.html">{e(k["home_link"])}</a></div></div></section>
+'''
+    return shell(cx, "thank-you.html", k["title"], k["desc"], body, "", robots="noindex,follow")
+
+
+def booking():
+    cx = Ctx(0)
+    k = C["booking"]
+    ns = reach(k["noscript"])
+    phone = lambda t: t.replace("{phone}", B["phone"])
+    body = f'''
+<section class="hero hero-page" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split">{split_words(k["h1"])}</h1>
+  <p class="lede hero-sub">{e(k["sub"])}</p></div>
+</section>
+<section class="sec" id="calendar"><div class="wrap">
+  <h2 class="h2 reveal">{e(k["widget_h"])}</h2><p class="lede reveal">{e(k["widget_note"])}</p>
+  <div class="bk-card reveal"><div id="bk-widget">
+    <div class="bk-state"><div class="bk-spin" role="status" aria-label="Loading available times"></div><p>Loading available times…</p></div>
+  </div><noscript><p>{ns}</p></noscript></div>
+  <p class="fine reveal">{reach(k["direct"])}</p>
+</div></section>
+{steps(k["expect"], k["expect_h"])}
+{faq([{"q": q["q"], "a": phone(q["a"])} for q in k["faq"]], k["faq_h"], sid="faq")}
+'''
+    return shell(cx, "booking.html", k["title"], k["desc"], body, "", scripts=["assets/site/booking.js"])
+
+
+PAGES = {"index.html": home, "crm.html": crm, "compare.html": compare, "websites.html": websites, "phone.html": phone_page, "ledgerpro.html": ledgerpro, "pricing.html": pricing_page, "industries.html": industries, "faq.html": faq_page,
+         "contact.html": contact, "thank-you.html": thank_you, "booking.html": booking}
 for _p in PAIRS:
     PAGES[f'industries/{_p["slug"]}-crm.html'] = lambda p=_p: ind_crm(p)
     PAGES[f'industries/{_p["slug"]}-website.html'] = lambda p=_p: ind_web(p)
