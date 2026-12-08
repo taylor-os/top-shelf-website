@@ -96,3 +96,12 @@ def test_sitemap_is_exactly_the_site():
     want = {SITE + "/" if p == "index.html" else SITE + "/booking" if p == "booking.html" else f"{SITE}/{p}"
             for p in check.page_paths() if p != "thank-you.html"}
     assert set(locs) == want and len(locs) == len(want)
+
+
+def test_website_machine_text_ties_crm_link_to_having_the_crm():
+    line = next(ln for ln in (ROOT / "llms.txt").read_text(encoding="utf-8").splitlines() if ln.startswith("- [Website]"))
+    prod = next(pr for b in blocks("pricing.html") for pr in find_type(b, "Product") if pr["name"] == "Website")
+    for text in (line.split(" Price:")[0], prod["description"]):
+        assert "sends every request" not in text
+        assert re.search(r"with the CRM, every request", text)
+        assert not re.search(r"(?<!with )the CRM", text), text

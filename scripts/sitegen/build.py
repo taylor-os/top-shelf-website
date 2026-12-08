@@ -1010,7 +1010,7 @@ def pricing_jsonld():
             product("phone", _offer(ADDON["phone"]["price"], f'${ADDON["phone"]["price"]} {ADDON["phone"]["period"]}. {ADDON["phone"]["overage"]}'),
                     f'{prod["phone"]["body"]} {ADDON["phone"]["overage"]}'),
             product("ledgerpro", _offer(ADDON["ledgerpro"]["price"], f'${ADDON["ledgerpro"]["price"]} {ADDON["ledgerpro"]["period"]}, with the CRM')),
-            product("website", _offer(price(pr["website"]["price"]), f'{pr["website"]["price"]} {pr["website"]["period"]}', month=False))]
+            product("website", _offer(price(pr["website"]["price"]), f'{pr["website"]["price"]} {pr["website"]["period"]}', month=False), WEBSITE_MACHINE_DESC)]
 
 
 def faq_jsonld():
@@ -1165,6 +1165,10 @@ for _p in PAIRS:
     PAGES[f'industries/{_p["slug"]}-website.html'] = lambda p=_p: ind_web(p)
 
 
+# Machine-readable wording only (llms.txt and the pricing JSON-LD): the CRM link applies only when they have the CRM.
+WEBSITE_MACHINE_DESC = "A custom site that works on a phone; with the CRM, every request lands in it. Buy it on its own or with the CRM."
+
+
 def llms():
     """llms.txt: the four products with prices, the page list and the plain rules, all taken from content and PAGES."""
     pr, ph, lp, wb = C["pricing"], ADDON["phone"], ADDON["ledgerpro"], C["pricing"]["website"]
@@ -1173,7 +1177,7 @@ def llms():
               "website": f'{wb["price"]} {wb["period"]}, with or without the CRM',
               "phone": f'{ph["label"]} {ph["period"]}, includes up to {ph["label"]} of phone usage a month; anything over is billed as overage',
               "ledgerpro": f'{lp["label"]} {lp["period"]}, only with the CRM'}
-    products = "\n".join(f'- [{p["name"]}]({SITE}/{p["href"]}): {p["body"]} Price: {prices[p["key"]]}.' for p in C["products"])
+    products = "\n".join(f'- [{p["name"]}]({SITE}/{p["href"]}): {WEBSITE_MACHINE_DESC if p["key"] == "website" else p["body"]} Price: {prices[p["key"]]}.' for p in C["products"])
     pages = "\n".join(f'- [{n}]({SITE}/{"" if n == "index.html" else "booking" if n == "booking.html" else n})' for n in PAGES if n != "thank-you.html")
     return f"""# {B["name"]}
 
@@ -1212,6 +1216,7 @@ def main(out=ROOT):
         (out / name).write_text(html, encoding="utf-8", newline="\n")
         written.append(name)
     (out / "llms.txt").write_text(llms(), encoding="utf-8", newline="\n")
+    written.append("llms.txt")  # so test_build_is_current covers it
     return written
 
 

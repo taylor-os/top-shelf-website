@@ -7,7 +7,7 @@ Top Shelf sells four products: the Top Shelf CRM, a website, Top Shelf Phone and
 ## Products and prices
 
 - [Top Shelf CRM](https://www.topshelfsolutions.io/crm.html): Booking, dispatch, estimates, invoices, card payments and review requests in one app, with free setup. Price: $99 a month for 1 to 10 users, $199 a month for 11 to 25 users, call for pricing at 26 or more users or more than one location.
-- [Website](https://www.topshelfsolutions.io/websites.html): A custom site that works on a phone and sends every request to your CRM. Buy it on its own or with the CRM. Price: $499 one time, with or without the CRM.
+- [Website](https://www.topshelfsolutions.io/websites.html): A custom site that works on a phone; with the CRM, every request lands in it. Buy it on its own or with the CRM. Price: $499 one time, with or without the CRM.
 - [Top Shelf Phone](https://www.topshelfsolutions.io/phone.html): One number for your whole team, with several extensions, call recordings, and AI call answering and booking on the phone line. Price: $99 a month per line, includes up to $99 of phone usage a month; anything over is billed as overage.
 - [LedgerPro](https://www.topshelfsolutions.io/ledgerpro.html): Bookkeeping that goes with your CRM. It isn't sold on its own. Price: $50 a month, only with the CRM.
 
