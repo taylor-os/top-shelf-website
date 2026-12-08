@@ -656,7 +656,7 @@
         "owners_ask": [
           {"q": "Will you sign a BAA?", "a": "Yes. A BAA is available on request."},
           {"q": "Do appointment reminders cut no-shows?", "a": "Appointment reminders go out by text on their own, at the time you choose. In medical studies, text reminders cut missed appointments by about a quarter (BMJ Open review, 2016)."},
-          {"q": "Will lunch-hour calls get answered?", "a": "Yes. With a phone line, the AI receptionist answers 24/7 and books the appointment. It can also hand the call to someone at the front desk."}
+          {"q": "Will lunch-hour calls get answered?", "a": "Yes. With a phone line, the AI receptionist answers 24/7 and books the appointment. It takes a message, and only a keypad extension reaches someone at the front desk."}
         ]
       },
       "legal": {

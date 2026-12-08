@@ -21,6 +21,7 @@ DASHES = ("—", "–", "&mdash;", "&ndash;")
 
 CONTENT = json.loads((build.ROOT / "renders-src/site-content/content-r.json").read_text(encoding="utf-8"))
 JS_FILES = sorted((build.ROOT / "assets/site").glob("*.js"))
+FAQ_PHONE = re.compile(r'<(\w+)\b[^>]*\bid="faq-phone"[^>]*>.*?</\1>', re.S)  # the phone FAQ group
 CMP = re.compile(r'<table class="cmp".*?</table>', re.S)   # cited competitor tables (F3, F5)
 
 
@@ -109,10 +110,14 @@ def test_fifty_dollars_is_only_ledgerpro():
 
 def test_ai_answering_needs_phone_line():
     bad = []
-    for w, t in page_texts(strip_tables=True, skip=("phone.html",)):
-        if w == "faq.html" and 'id="faq-phone"' in check.read(w):
-            continue  # faq.html's phone group is exempt (F5); Task 10 adds it
-        bad += [(w, s) for s in check.sentences(t) if AI_ANSWER.search(s) and not PHONE_PLAN.search(s)]
+    for p in check.page_paths():
+        if p == "phone.html":
+            continue
+        html = CMP.sub(" ", check.read(p))
+        if p == "faq.html":  # only the id="faq-phone" group is exempt (F5); Task 10 adds it
+            html = FAQ_PHONE.sub(" ", html)
+        bad += [(p, s) for s in check.sentences(check.visible_text(html))
+                if AI_ANSWER.search(s) and not PHONE_PLAN.search(s)]
     bad += [(w, s) for w, c in content_strings() if not ai_exempt(w.split(":", 1)[1])
             for s in check.sentences(c) if AI_ANSWER.search(s) and not PHONE_PLAN.search(s)]
     bad += [(f.name, s) for f in JS_FILES for s in check.sentences(check.js_strings(f.read_text(encoding="utf-8")))
@@ -120,10 +125,31 @@ def test_ai_answering_needs_phone_line():
     assert bad == []
 
 
+def handoff_violations(text):
+    """HANDOFF sentences with no NEGATION, when the sentence or the one before it (same block) names the AI."""
+    bad = []
+    for block in text.split("\n"):
+        prev = ""
+        for s in check.sentences(block):
+            ai = re.search(r"\bAI\b|receptionist", s) or re.search(r"\bAI\b|receptionist", prev)
+            if ai and HANDOFF.search(s) and not NEGATION.search(s):
+                bad.append(s)
+            prev = s
+    return bad
+
+
 def test_ai_never_transfers_on_request():
-    bad = [(w, s) for w, t in all_visible() for s in check.sentences(t)
-           if re.search(r"\bAI\b|receptionist", s) and HANDOFF.search(s) and not NEGATION.search(s)]
+    bad = [(w, s) for w, t in all_visible() for s in handoff_violations(t)]
     assert bad == []
+
+
+def test_handoff_checker_flags_pronoun_handoff():
+    old = ("Yes. With a phone line, the AI receptionist answers 24/7 and books the appointment. "
+           "It can also hand the call to someone at the front desk.")
+    assert handoff_violations(old) == ["It can also hand the call to someone at the front desk."]
+    new = old.replace("It can also hand the call to someone at the front desk.",
+                      "It takes a message, and only a keypad extension reaches someone at the front desk.")
+    assert handoff_violations(new) == []
 
 
 def test_no_dashes():
