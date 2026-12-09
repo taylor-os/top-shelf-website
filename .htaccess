@@ -821,6 +821,8 @@ Redirect 301 /window-cleaning-answering-service-cost.html /phone.html
 Redirect 301 /window-cleaning-website-cost.html /industries/home-services-website.html
 Redirect 301 /yoga-studio-answering-service-cost.html /phone.html
 Redirect 301 /yoga-studio-website-cost.html /industries/fitness-website.html
+Redirect gone /assets/gap-quiz.js
+Redirect gone /assets/site.js
 RedirectMatch gone ^/preview/
 # END site-redesign-2026-12
 

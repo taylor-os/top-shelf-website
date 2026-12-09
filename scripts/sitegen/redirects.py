@@ -16,6 +16,9 @@ PAIRS = ["home-services", "car-lots", "auto-repair", "auto-detailing", "salon-sp
          "medical-dental", "legal", "restaurants", "retail", "vet"]
 BEGIN, END = "# BEGIN site-redesign-2026-12", "# END site-redesign-2026-12"
 
+# Old scripts on origin/main that this branch deletes; the host never deletes files on deploy.
+GONE_ASSETS = ["/assets/gap-quiz.js", "/assets/site.js"]
+
 KEEP = {"/booking.html", "/googled4807f62c9c00ace.html"}
 
 # Ordered: the first keyword hit wins.
@@ -121,6 +124,7 @@ def render_block():
             lines.append(f"Redirect 301 {u} {target}")
         elif kind == "410":
             lines.append(f"Redirect gone {u}")
+    lines += [f"Redirect gone {a}" for a in GONE_ASSETS]
     lines += ["RedirectMatch gone ^/preview/", END]
     return "\n".join(lines)
 

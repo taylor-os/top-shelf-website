@@ -99,3 +99,8 @@ def test_old_generators_gone():
 def test_robots():
     t = (ROOT / "robots.txt").read_text()
     assert "Disallow: /demo/" in t and "preview" not in t and "Sitemap: https://www.topshelfsolutions.io/sitemap.xml" in t
+
+
+@pytest.mark.parametrize("path", ["/assets/gap-quiz.js", "/assets/site.js"])
+def test_deleted_scripts_are_gone(path):
+    assert f"Redirect gone {path}" in r.render_block().splitlines()
