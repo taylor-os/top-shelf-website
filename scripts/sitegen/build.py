@@ -695,7 +695,7 @@ def phone_page():
 {faq([{"q": px(q["q"]), "a": px(q["a"])} for q in ph["faq"]])}
 {closing(cx, ph["closing"], crm_href=PHONE_WANT)}
 '''
-    return shell(cx, "phone.html", f'Top Shelf Phone: one business number for your team, {ADDON["phone"]["label"]} a line', ph["h1"] + " Calls, texts, call flows and an AI receptionist in the Top Shelf CRM. " + ADDON["phone"]["overage"], body, "phone.html")
+    return shell(cx, "phone.html", f'Top Shelf Phone: one business number for your team, {ADDON["phone"]["label"]} a line', ph["h1"] + " " + ADDON["phone"]["overage"], body, "phone.html")
 
 
 LEDGER_WANT = "contact.html?want=crm,ledgerpro"  # the contact form ticks the CRM and LedgerPro
