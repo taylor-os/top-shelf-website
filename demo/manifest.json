@@ -1,7 +1,8 @@
 {
   "luigi-s-autobody-collision-repair": {
     "published": "2026-10-04",
-    "expires": "2026-12-03"
+    "expires": "2026-12-03",
+    "taken_down": "2026-12-04"
   },
   "tx-smoke": {
     "published": "2026-08-02",
@@ -15,27 +16,33 @@
   },
   "cafe-smile-studio": {
     "published": "2026-10-05",
-    "expires": "2026-12-04"
+    "expires": "2026-12-04",
+    "taken_down": "2026-12-05"
   },
   "highland-village-family-dentistry": {
     "published": "2026-10-05",
-    "expires": "2026-12-04"
+    "expires": "2026-12-04",
+    "taken_down": "2026-12-05"
   },
   "spa-haven": {
     "published": "2026-10-05",
-    "expires": "2026-12-04"
+    "expires": "2026-12-04",
+    "taken_down": "2026-12-05"
   },
   "quick-fix-lube-express": {
     "published": "2026-10-04",
-    "expires": "2026-12-03"
+    "expires": "2026-12-03",
+    "taken_down": "2026-12-04"
   },
   "onyx-nail-bar": {
     "published": "2026-10-04",
-    "expires": "2026-12-03"
+    "expires": "2026-12-03",
+    "taken_down": "2026-12-04"
   },
   "tangerine-salon": {
     "published": "2026-10-04",
-    "expires": "2026-12-03"
+    "expires": "2026-12-03",
+    "taken_down": "2026-12-04"
   },
   "strittmatter-hvac": {
     "published": "2026-08-05",
@@ -50,15 +57,18 @@
   },
   "3rd-generation-paint-and-body": {
     "published": "2026-10-05",
-    "expires": "2026-12-04"
+    "expires": "2026-12-04",
+    "taken_down": "2026-12-05"
   },
   "strittmatter-air-conditioning-heating-plumbing": {
     "published": "2026-10-04",
-    "expires": "2026-12-03"
+    "expires": "2026-12-03",
+    "taken_down": "2026-12-04"
   },
   "dove-creek-animal-hospital": {
     "published": "2026-10-05",
-    "expires": "2026-12-04"
+    "expires": "2026-12-04",
+    "taken_down": "2026-12-05"
   },
   "the-roost-lewisville": {
     "published": "2026-10-10",
