@@ -86,12 +86,13 @@
   if (fl) {
     var nodes = gsap.utils.toArray(".fnode", fl), across = matchMedia("(min-width: 860px)").matches;
     var fill = fl.querySelector(".flow-fill"), dot = fl.querySelector(".flow-dot");
-    gsap.set(fill, across ? { scaleX: 0 } : { scaleY: 0 });
+    if (across) gsap.set(fill, { scaleX: 0 });
     gsap.set(nodes, { opacity: 0.35 });
     var run = gsap.timeline({ paused: true });
-    run.set(dot, { opacity: 1 })
-      .fromTo(dot, across ? { left: "0%" } : { top: "0%" }, across ? { left: "100%", duration: 2.4, ease: "none" } : { top: "100%", duration: 2.4, ease: "none" }, 0)
-      .to(fill, across ? { scaleX: 1, duration: 2.4, ease: "none" } : { scaleY: 1, duration: 2.4, ease: "none" }, 0)
+    // phones have no running line (each step draws its own), so they just light in turn
+    if (across) run.set(dot, { opacity: 1 })
+      .fromTo(dot, { left: "0%" }, { left: "100%", duration: 2.4, ease: "none" }, 0)
+      .to(fill, { scaleX: 1, duration: 2.4, ease: "none" }, 0)
       .to(dot, { opacity: 0, duration: 0.3 }, 2.4);
     nodes.forEach(function (n, i) { run.to(n, { opacity: 1, duration: 0.4 }, i * 0.7); });
     ST.create({ trigger: fl, start: "top 75%", once: true, onEnter: function () { run.play(); } });

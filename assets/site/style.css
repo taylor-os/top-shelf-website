@@ -996,11 +996,9 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 @media (min-width:860px){.flow-track{right:calc((100% - 120px) / 4 - 38px)}}
 @media (max-width:859px){
   .fn-card{flex-direction:row;align-items:center}
-  .flow-track{left:19px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--line2)}
-  .flow-fill{left:-2px;top:0;width:2px;height:100%;background:linear-gradient(var(--acc),var(--acc-hi));transform-origin:50% 0}
-  .flow-dot{left:-6px;top:100%;margin:-5px 0 0}
-  .fnode > h3,.fnode > p{padding-left:52px}
-  /* the line stops at the last step: cover the run below its dot */
+  /* on phones each step draws its own short line down to the next, so nothing runs past the last one */
+  .flow-track{display:none}
   .fnode{position:relative}
-  .fnode:last-child::after{content:"";position:absolute;z-index:0;left:12px;top:40px;bottom:-4px;width:16px;background:var(--bg)}
+  .fnode:not(:last-child)::before{content:"";position:absolute;left:19px;top:38px;bottom:-30px;border-left:2px solid var(--acc)}
+  .fnode > h3,.fnode > p{padding-left:52px}
 }
