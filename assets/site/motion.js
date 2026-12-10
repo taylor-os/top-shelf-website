@@ -51,6 +51,52 @@
     });
   }
 
+  // Home hero: a 9pm call plays out once, then the job lands on the schedule. The markup is the
+  // final frame; this hides it and plays it from the ring.
+  var sc = document.querySelector(".scene-call");
+  if (sc) {
+    var q = function (s) { return sc.querySelectorAll(s); };
+    var bubbles = gsap.utils.toArray(q(".sc-b")), typing = sc.querySelector(".sc-typing");
+    gsap.set(bubbles, { display: "none" });
+    gsap.set(q(".sc-end, .sc-toast, .sc-new"), { autoAlpha: 0 });
+    gsap.set(sc.querySelector(".sc-on"), { display: "none" });
+    gsap.set(sc.querySelector(".sc-in"), { display: "inline" });
+    sc.querySelector(".sc-count").textContent = "0";
+    var call = gsap.timeline({ paused: true, delay: 0.6 });
+    call.fromTo(sc.querySelector(".sc-avatar"), { scale: 1 }, { scale: 1.12, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" })
+      .set(sc.querySelector(".sc-in"), { display: "none" })
+      .set(sc.querySelector(".sc-on"), { display: "inline-flex" });
+    bubbles.forEach(function (b) {
+      if (b.classList.contains("sc-ai")) {
+        call.set(typing, { display: "flex" }, "+=0.25").set(typing, { display: "none" }, "+=0.8");
+      } else {
+        call.to({}, { duration: 0.7 });
+      }
+      call.set(b, { display: "block" }).fromTo(b, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" });
+    });
+    call.to(sc.querySelector(".sc-end"), { autoAlpha: 1, duration: 0.4 }, "+=0.3")
+      .fromTo(sc.querySelector(".sc-new"), { autoAlpha: 0, y: -14, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, "-=0.1")
+      .call(function () { sc.querySelector(".sc-count").textContent = "1"; })
+      .fromTo(sc.querySelector(".sc-toast"), { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, "+=0.2");
+    ST.create({ trigger: sc, start: "top 85%", once: true, onEnter: function () { call.play(); } });
+  }
+
+  // How it fits together: a light runs the line and each step lights as it passes.
+  var fl = document.querySelector(".flow");
+  if (fl) {
+    var nodes = gsap.utils.toArray(".fnode", fl), across = matchMedia("(min-width: 860px)").matches;
+    var fill = fl.querySelector(".flow-fill"), dot = fl.querySelector(".flow-dot");
+    gsap.set(fill, across ? { scaleX: 0 } : { scaleY: 0 });
+    gsap.set(nodes, { opacity: 0.35 });
+    var run = gsap.timeline({ paused: true });
+    run.set(dot, { opacity: 1 })
+      .fromTo(dot, across ? { left: "0%" } : { top: "0%" }, across ? { left: "100%", duration: 2.4, ease: "none" } : { top: "100%", duration: 2.4, ease: "none" }, 0)
+      .to(fill, across ? { scaleX: 1, duration: 2.4, ease: "none" } : { scaleY: 1, duration: 2.4, ease: "none" }, 0)
+      .to(dot, { opacity: 0, duration: 0.3 }, 2.4);
+    nodes.forEach(function (n, i) { run.to(n, { opacity: 1, duration: 0.4 }, i * 0.7); });
+    ST.create({ trigger: fl, start: "top 75%", once: true, onEnter: function () { run.play(); } });
+  }
+
   var mm = gsap.matchMedia();
 
   // The pinned device stage: one job, five beats.

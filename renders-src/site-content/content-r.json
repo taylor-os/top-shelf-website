@@ -28,6 +28,38 @@
       "Free setup",
       "We bring your customer list over"
     ],
+    "scene": {
+      "label": "Sample call on a Top Shelf Phone line",
+      "time": "9:04 PM",
+      "incoming": "Incoming call",
+      "answered": "AI assistant on the line",
+      "ai": "AI",
+      "caller": "Caller",
+      "lines": [
+        {"who": "ai", "text": "Hi, you've reached Everline Home Services. I'm an AI assistant, and I can get you on the schedule."},
+        {"who": "caller", "text": "Our AC stopped blowing cold air tonight."},
+        {"who": "ai", "text": "Sorry to hear that. What's the address?"},
+        {"who": "caller", "text": "2716 Maple Bend Lane in Frisco."},
+        {"who": "ai", "text": "I can send someone Thursday at 9 AM or 1 PM. Which works better?"},
+        {"who": "caller", "text": "9 AM, please."},
+        {"who": "ai", "text": "You're booked for Thursday at 9 AM. Thanks for calling Everline."}
+      ],
+      "ended": "Call ended. Booked for Thursday, 9:00 AM.",
+      "crm": {
+        "nav": ["Today", "Jobs", "Clients", "Inbox", "Schedule"],
+        "title": "Schedule",
+        "day": "Thursday",
+        "unassigned": "Unassigned",
+        "job": {"time": "9:00 to 10:00 AM", "name": "Dana Ruiz", "need": "AC not cooling", "addr": "2716 Maple Bend Ln, Frisco", "tag": "Booked by AI"},
+        "hours": ["8 AM", "9 AM", "10 AM", "11 AM", "12 PM"],
+        "techs": [
+          {"name": "Kyle Danner", "jobs": [{"start": 0, "span": 2, "time": "8:00 AM", "name": "Luis Ramirez", "need": "Furnace tune-up"}, {"start": 3, "span": 2, "time": "11:00 AM", "name": "Carla Jimenez", "need": "Heat pump check"}]},
+          {"name": "Marcus Hale", "jobs": [{"start": 1, "span": 2, "time": "9:30 AM", "name": "Owen Fischer", "need": "Thermostat swap"}, {"start": 4, "span": 1, "time": "12:00 PM", "name": "Megan Lowe", "need": "AC tune-up"}]},
+          {"name": "Tia Brooks", "jobs": [{"start": 0, "span": 3, "time": "8:00 AM", "name": "Maria Okafor", "need": "Water heater install"}, {"start": 3, "span": 2, "time": "11:30 AM", "name": "Hannah Cole", "need": "Duct cleaning"}]}
+        ],
+        "toast": {"h": "AI answered a call", "time": "9:04 PM", "body": "Dana Ruiz's AC stopped cooling tonight. Booked for Thursday at 9 AM."}
+      }
+    },
     "sections": {
       "products": {
         "eyebrow": "What we sell",
@@ -89,10 +121,10 @@
         "h": "How the pieces connect.",
         "body": "Your website, your calls and texts, and your jobs all end up in the CRM.",
         "steps": [
-          {"title": "The website brings the lead", "body": "Every request someone sends from your site lands in the CRM."},
-          {"title": "Calls and texts land there too", "body": "With a phone line, the calls and texts from your customers sit in the same inbox as the rest of the job."},
-          {"title": "The job gets booked and paid", "body": "Put it on the schedule, text the estimate and the invoice, and take the card."},
-          {"title": "LedgerPro keeps the books", "body": "LedgerPro is the bookkeeping add-on for CRM customers. The feed that sends CRM payments and invoices into it is being built."}
+          {"title": "The website brings the lead", "pill": "Request sent", "body": "Every request someone sends from your site lands in the CRM."},
+          {"title": "Calls and texts land there too", "pill": "Call answered", "body": "With a phone line, the calls and texts from your customers sit in the same inbox as the rest of the job."},
+          {"title": "The job gets booked and paid", "pill": "Booked and paid", "body": "Put it on the schedule, text the estimate and the invoice, and take the card."},
+          {"title": "LedgerPro keeps the books", "pill": "In the books", "body": "LedgerPro is the bookkeeping add-on for CRM customers. Payments and invoices from the CRM flow into it, ready to match to your bank."}
         ],
         "fine": "The phone line and LedgerPro are add-ons to the CRM. The website works with or without it."
       },

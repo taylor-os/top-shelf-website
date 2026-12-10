@@ -181,6 +181,56 @@ def eyebrow(t):
     return f'<p class="eyebrow">{e(t)}</p>'
 
 
+def call_scene(sc, biz):
+    """Home hero: a 9pm call on the phone line becomes a job on the CRM schedule. The markup is the
+    final frame, so it reads fine without JS or with reduced motion; motion.js plays it from the start."""
+    who = {"ai": sc["ai"], "caller": sc["caller"]}
+    lines = "".join(f'<li class="sc-b sc-{x["who"]}"><span class="vh">{e(who[x["who"]])}: </span>{e(x["text"])}</li>'
+                    for x in sc["lines"])
+    c = sc["crm"]
+    nav = "".join(f'<li{" class=is-on" if n == c["title"] else ""}>{e(n)}</li>' for n in c["nav"])
+    hours = "".join(f"<span>{e(h)}</span>" for h in c["hours"])
+    rows = "".join(f'<div class="sc-row"><p class="sc-tech">{e(t["name"])}</p>' + "".join(
+        f'<p class="sc-job" style="grid-column:{j["start"] + 2} / span {j["span"]}"><b>{e(j["time"])}</b>'
+        f'{e(j["name"])}<span>{e(j["need"])}</span></p>' for j in t["jobs"]) + "</div>" for t in c["techs"])
+    j, t = c["job"], c["toast"]
+    initial = biz[0]
+    return f'''<div class="hero-stage scene-call" role="group" aria-label="{e(sc["label"])}, {e(biz)}">
+  <p class="chip sc-label">{e(sc["label"])} · {e(biz)}</p>
+  <div class="sc-grid">
+    <figure class="sc-phone"><div class="sc-ph">
+      <p class="sc-ph-time">{e(sc["time"])}</p>
+      <div class="sc-call"><span class="sc-avatar" aria-hidden="true">{e(initial)}</span><p class="sc-biz">{e(biz)}</p>
+        <p class="sc-state"><span class="sc-in">{e(sc["incoming"])}</span><span class="sc-on"><i aria-hidden="true"></i>{e(sc["answered"])}</span></p></div>
+      <ol class="sc-chat">{lines}<li class="sc-typing" aria-hidden="true"><i></i><i></i><i></i></li></ol>
+      <p class="sc-end">{e(sc["ended"])}</p>
+    </div></figure>
+    <div class="sc-app" aria-hidden="true">
+      <div class="sc-side"><p class="sc-co"><span>{e(initial)}</span>{e(biz)}</p><ul class="sc-nav">{nav}</ul></div>
+      <div class="sc-main">
+        <p class="sc-h">{e(c["title"])} <span>{e(c["day"])}</span></p>
+        <div class="sc-lane"><p class="sc-lane-h">{e(c["unassigned"])} (<span class="sc-count">1</span>)</p>
+          <div class="sc-new"><p class="sc-new-t">{e(j["time"])} <span class="sc-tag">{e(j["tag"])}</span></p>
+          <p class="sc-new-n">{e(j["name"])}</p><p class="sc-new-d">{e(j["need"])}</p><p class="sc-new-d">{e(j["addr"])}</p></div></div>
+        <div class="sc-hours"><span></span>{hours}</div>
+        {rows}
+      </div>
+      <div class="sc-toast"><p class="sc-toast-h">{e(t["h"])} <span>{e(t["time"])}</span></p><p>{e(t["body"])}</p></div>
+    </div>
+  </div>
+</div>'''
+
+
+def flow(items, h, sid, eb, body, fine):
+    """How it fits together: four connected nodes; a light runs the line and each node lights as it passes."""
+    li = "".join(f'''<li class="fnode"><div class="fn-card"><span class="fn-n">{e(i["step"])}</span>
+<p class="fn-pill"><i aria-hidden="true"></i>{e(i["pill"])}</p></div><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>''' for i in items)
+    return (f'<section class="sec fit" id="{sid}"><div class="wrap">{eyebrow(eb)}<h2 class="h2 reveal">{e(h)}</h2>'
+            f'<p class="lede reveal">{e(body)}</p><div class="flow"><div class="flow-track" aria-hidden="true">'
+            f'<span class="flow-fill"></span><span class="flow-dot"></span></div><ol class="flow-nodes">{li}</ol></div>'
+            f'<p class="fine reveal">{e(fine)}</p></div></section>')
+
+
 def faq(items, h="Straight answers", sub="", sid="faq"):
     more = lambda q: f'<p><a class="more" href="{q["more"]["href"]}">{e(q["more"]["text"])} →</a></p>' if q.get("more") else ""
     rows = "".join(f'<details class="qa reveal"><summary>{e(q["q"])}</summary><p>{e(q["a"])}</p>{more(q)}</details>' for q in items)
@@ -420,7 +470,7 @@ def home():
     hs = "home-services"
     caps = {x["file"]: x for x in screens(hs)}
     proof = "".join(f"<li>{e(p)}</li>" for p in h["proof_points"])
-    hero_vis = hero_stage(cx, hs, caps.get("fp-today-d.webp"), caps.get("fp-estimates-m.webp"))
+    hero_vis = call_scene(h["scene"], PAIRS[0]["business"])
 
     beats, rail = [], []
     for i, (title, card, file) in enumerate(STAGE):
@@ -498,7 +548,7 @@ def home():
   <div class="wrap"><a class="more" href="crm.html">{e(s["crm"]["link_label"])} →</a></div>
 </section>
 
-{steps(fit, s["fit"]["h"], "fit", s["fit"]["eyebrow"], s["fit"]["body"], s["fit"]["fine"], " fit")}
+{flow(fit, s["fit"]["h"], "fit", s["fit"]["eyebrow"], s["fit"]["body"], s["fit"]["fine"])}
 
 <section class="sec pairs" id="pairs">
   <div class="wrap">
