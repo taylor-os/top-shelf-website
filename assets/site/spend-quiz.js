@@ -150,14 +150,21 @@ if (typeof document !== "undefined") {
 
     // The tab steps aside whenever it would sit on top of words, a link, a price or a picture,
     // and comes back over empty space. It never opens the quiz by itself.
-    var COVERS = "a,button,input,select,textarea,label,h1,h2,h3,h4,p,li,dt,dd,b,strong,img,figure,svg,td,th";
+    // Content = anything you can tap, any picture, or any element holding its own words.
+    var TAPPABLE = "a,button,input,select,textarea,summary,label,img,video,svg,canvas,figure";
+    function isContent(el) {
+      if (!el.matches || el === document.body || el === document.documentElement) return false;
+      if (el.matches(TAPPABLE)) return true;
+      for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true;
+      return false;
+    }
     function blocked() {
       if (tab.hidden) return false;
-      var r = tab.getBoundingClientRect(), y = r.top + r.height / 2, hit = false;
-      [0.08, 0.5, 0.92].forEach(function (fx) {
-        [r.top + 4, y, r.bottom - 4].forEach(function (py) {
-          (document.elementsFromPoint(r.left + r.width * fx, py) || []).forEach(function (el) {
-            if (!hit && !tab.contains(el) && el.matches && el.matches(COVERS)) hit = true;
+      var r = tab.getBoundingClientRect(), hit = false;
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (fx) {
+        [0, 0.5, 1].forEach(function (fy) {
+          (document.elementsFromPoint(r.left + r.width * fx, r.top + r.height * fy) || []).forEach(function (el) {
+            if (!hit && !tab.contains(el) && isContent(el)) hit = true;
           });
         });
       });
@@ -169,7 +176,7 @@ if (typeof document !== "undefined") {
       function soon() { if (!queued) { queued = true; requestAnimationFrame(check); } }
       window.addEventListener("scroll", soon, { passive: true });
       window.addEventListener("resize", soon);
-      setInterval(soon, 700);  // scroll scenes move things under a still page
+      setInterval(soon, 300);  // reveals and scroll scenes move things under a still page
       soon();
     }
 
