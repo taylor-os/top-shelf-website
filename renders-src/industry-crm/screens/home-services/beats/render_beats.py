@@ -61,7 +61,7 @@ def main():
             tmp = HERE / ("_fp-" + page.name)
             tmp.write_text(html.replace(THEMES, EXTRA, 1), encoding="utf-8")
             jpg = out / (page.stem + ".jpg")
-            render(b, tmp, jpg, page.stem[-1])
+            render(b, tmp, jpg, page.stem[-1], out4k=web / "4k" / f"{page.stem}.webp")
             jpg.with_suffix(".png").unlink(missing_ok=True)
             tmp.unlink()
             Image.open(jpg).save(web / f"{page.stem}.webp", "WEBP", quality=84, method=6)

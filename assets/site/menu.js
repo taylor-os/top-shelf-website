@@ -41,3 +41,26 @@
   if (window.ResizeObserver) { var ro = new ResizeObserver(fit); els.forEach(function (el) { ro.observe(el.parentElement); }); }
   else window.addEventListener("resize", fit);
 })();
+
+/* + buttons open a side panel (a modal <dialog>); Esc, the close button or a click outside closes it. */
+(function () {
+  function lock(on) {
+    document.documentElement.classList.toggle("sp-open", on);
+    var l = window.__lenis;
+    if (l) { if (on) l.stop(); else l.start(); }
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-sp]");
+    if (b) {
+      var d = document.getElementById(b.getAttribute("data-sp"));
+      if (d && d.showModal && !d.open) { ev.preventDefault(); d._from = b; d.showModal(); lock(true); }
+      return;
+    }
+    var x = ev.target.closest("[data-sp-close]");
+    if (x) { x.closest("dialog").close(); return; }
+    if (ev.target.tagName === "DIALOG" && ev.target.classList.contains("sp")) ev.target.close();  // the backdrop
+  });
+  document.querySelectorAll("dialog.sp").forEach(function (d) {
+    d.addEventListener("close", function () { lock(!!document.querySelector("dialog.sp[open]")); if (d._from) d._from.focus(); });
+  });
+})();

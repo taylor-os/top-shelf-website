@@ -48,7 +48,7 @@ def main(slugs):
                 t = src / ("_fp-" + page.name)
                 t.write_text(html.replace(LINK, LINK + '\n<link rel="stylesheet" href="../../kit/fp.css">', 1), encoding="utf-8")
                 jpg = out / (page.stem + ".jpg")
-                render(b, t, jpg, page.stem[-1])
+                render(b, t, jpg, page.stem[-1], out4k=web / "4k" / f"fp-{page.stem}.webp")
                 jpg.with_suffix(".png").unlink(missing_ok=True); t.unlink()
                 Image.open(jpg).save(web / f"fp-{page.stem}.webp", "WEBP", quality=84, method=6)
         b.close()

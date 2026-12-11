@@ -10,6 +10,7 @@
   // Smooth scroll, driven by GSAP's ticker so pins stay in sync.
   if (window.Lenis) {
     var lenis = new window.Lenis({ lerp: 0.1 });
+    window.__lenis = lenis;  // side panels pause it while open
     lenis.on("scroll", ST.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);

@@ -1170,3 +1170,34 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
   .sc-lap .lap-screen{margin:0;padding:0;background:none;box-shadow:none;border-radius:14px}
   .sc-lap .lap-base{display:none}
 }
+
+/* + buttons and side panels (home product cards and team cards) */
+.role{position:relative}
+.role h3,.prod-h,.prod-tag{padding-right:46px}
+.more-btn{position:absolute;z-index:2;top:16px;right:16px;width:36px;height:36px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--surf2);color:var(--text);cursor:pointer;transition:border-color .25s,background .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.role .more-btn{top:14px;right:0}
+.more-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.more-btn:hover{border-color:var(--acc);background:rgb(var(--acc-rgb) / .14);transform:rotate(90deg)}
+.more-btn:focus-visible,.sp-x:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+html.sp-open{overflow:hidden}
+dialog.sp{position:fixed;inset:0 0 0 auto;margin:0;width:min(620px,100vw);max-width:100vw;height:100dvh;max-height:none;padding:0;border:0;border-left:1px solid var(--line2);background:var(--bg2);color:var(--text);overflow-y:auto;overscroll-behavior:contain}
+dialog.sp::backdrop{background:rgb(0 0 0 / .55);backdrop-filter:blur(3px)}
+dialog.sp[open]{animation:sp-in .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes sp-in{from{transform:translateX(48px);opacity:0}}
+@media (prefers-reduced-motion:reduce){dialog.sp[open]{animation:none}}
+.sp-in{display:flex;flex-direction:column;min-height:100%;padding:16px 32px 40px}
+.sp-x{position:sticky;z-index:3;top:0;align-self:flex-end;width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--surf2);color:var(--text);cursor:pointer}
+.sp-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sp-x:hover{border-color:var(--acc)}
+.sp-vis{margin:6px 0 34px}
+.sp-vis .dev{width:100%;margin:0}
+.sp-vis-m .dev{width:min(250px,62%);margin:0 auto}
+.sp-vis .chip{position:static;display:table;margin:14px auto 0;transform:none}
+.sp-h{font-family:Sora,sans-serif;font-size:1.6rem;line-height:1.2;margin:0 0 10px}
+.sp-lead{color:var(--text2);font-size:1.05rem;line-height:1.55;margin:0 0 18px}
+.sp-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.sp-list li{position:relative;padding-left:22px;line-height:1.5}
+.sp-list li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.sp-fine{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.sp-go{align-self:flex-start;margin-top:auto}
+@media (max-width:640px){.sp-in{padding:12px 20px 32px}.sp-h{font-size:1.35rem}}

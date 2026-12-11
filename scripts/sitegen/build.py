@@ -129,31 +129,44 @@ def split_words(text):
     return " ".join(f'<span class="wl"><span class="w">{w}</span></span>' for w in words)
 
 
-def img(src, alt, w, h, lazy=True):
-    return (f'<img src="{src}" alt="{e(alt)}" width="{w}" height="{h}"'
+def k4(src):
+    """The 4K copy of a render (same folder, /4k/), or None. 4K: 3840 wide desktop, 3840 tall phone."""
+    path = src.split("?")[0].lstrip("./")
+    d, f = os.path.split(path)
+    return f"{d}/4k/{f}" if (ROOT / d / "4k" / f).is_file() else None
+
+
+def img(src, alt, w, h, lazy=True, sizes=None):
+    """A render. Large and high-density screens get its 4K copy through srcset."""
+    big, srcset = k4(src), ""
+    if big:
+        pre = src[:len(src) - len(src.lstrip("./"))]
+        sizes = sizes or ("(min-width:960px) 50vw, 92vw" if w > h else "(min-width:960px) 300px, 46vw")
+        srcset = f' srcset="{src} {w}w, {pre}{ver(big)} {3840 if w > h else 1774}w" sizes="{sizes}"'
+    return (f'<img src="{src}"{srcset} alt="{e(alt)}" width="{w}" height="{h}"'
             f'{" loading=\"lazy\"" if lazy else ""} decoding="async"'
             ' onerror="this.closest(\'.dev\').classList.add(\'is-missing\')">')
 
 
 # Laptop C / Phone C, the owner's approved frames. The label is a chip under the device, never on the screen.
-def laptop(kind, src, alt, w, h, label, lazy, cls):
+def laptop(kind, src, alt, w, h, label, lazy, cls, sizes=None):
     lab = f'<figcaption class="chip">{e(label)}</figcaption>' if label else ""
     return (f'<figure class="dev dev-lap {kind} {cls}" data-missing="{e(alt)}">'
-            f'<div class="lap-screen">{img(src, alt, w, h, lazy)}</div><div class="lap-base" aria-hidden="true"></div>{lab}</figure>')
+            f'<div class="lap-screen">{img(src, alt, w, h, lazy, sizes)}</div><div class="lap-base" aria-hidden="true"></div>{lab}</figure>')
 
 
-def desk(src, alt, label="", lazy=True, cls=""):
-    return laptop("dev-desk", src, alt, 1600, 900, label, lazy, cls)
+def desk(src, alt, label="", lazy=True, cls="", sizes=None):
+    return laptop("dev-desk", src, alt, 1600, 900, label, lazy, cls, sizes)
 
 
-def phone(src, alt, label="", lazy=True, cls=""):
+def phone(src, alt, label="", lazy=True, cls="", sizes=None):
     lab = f'<figcaption class="chip">{e(label)}</figcaption>' if label else ""
     return (f'<figure class="dev dev-phone {cls}" data-missing="{e(alt)}">'
-            f'<div class="phone-body">{img(src, alt, 585, 1266, lazy)}</div>{lab}</figure>')
+            f'<div class="phone-body">{img(src, alt, 585, 1266, lazy, sizes)}</div>{lab}</figure>')
 
 
-def browser(src, alt, label="", lazy=True, cls=""):
-    return laptop("dev-browser", src, alt, 1200, 675, label, lazy, cls)
+def browser(src, alt, label="", lazy=True, cls="", sizes=None):
+    return laptop("dev-browser", src, alt, 1200, 675, label, lazy, cls, sizes)
 
 
 def shot(cx, slug, s, lazy=True, cls=""):
@@ -348,10 +361,42 @@ def stat(st):
             f'<p class="src">Source: <a href="{e(st["href"])}" rel="noopener">{e(st["src"])}</a></p></figcaption></figure>')
 
 
-def team(h, body, eb="", cls=""):
-    cards = "".join(f'<li class="role reveal"><h3>{e(c["title"])}</h3><p>{e(c["body"])}</p></li>' for c in C["team"]["cards"])
+PANELS = C["panels"]
+
+
+def more_btn(pid, name):
+    """The + on a card. It opens that card's side panel."""
+    lab = e(PANELS["more_label"].replace("{name}", name))
+    return (f'<button class="more-btn" type="button" data-sp="sp-{pid}" aria-haspopup="dialog" aria-controls="sp-{pid}"'
+            f' aria-label="{lab}" title="{lab}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>')
+
+
+def side_panel(cx, pid, d, lead):
+    """A side panel: the render on top, then what the card is about, then a link to the full page."""
+    where, file, kind = d["img"]
+    src = cx.pre + ver(f"assets/img/websites/{file}") if where.startswith("web:") else cx.crm_img(where, file)
+    frame = browser if where.startswith("web:") else desk
+    vis = (frame(src, d["cap"], d["cap"], True, "sp-dev", "(min-width:640px) 560px, 92vw") if kind == "d"
+           else phone(src, d["cap"], d["cap"], True, "sp-dev", "(min-width:640px) 260px, 60vw"))
+    items = "".join(f"<li>{e(i)}</li>" for i in d["items"])
+    fine = f'<p class="sp-fine">{e(d["fine"])}</p>' if d.get("fine") else ""
+    href, label = d["link"]
+    return (f'<dialog class="sp" id="sp-{pid}" aria-labelledby="sp-{pid}-h" data-lenis-prevent><div class="sp-in">'
+            f'<button class="sp-x" type="button" data-sp-close aria-label="{e(PANELS["close_label"])}">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+            f'<div class="sp-vis sp-vis-{kind}">{vis}</div><h2 class="sp-h" id="sp-{pid}-h">{e(d["h"])}</h2>'
+            f'<p class="sp-lead">{e(lead)}</p><ul class="sp-list">{items}</ul>{fine}'
+            f'<a class="btn btn-main sp-go" href="{cx.pre}{href}">{e(label)} →</a></div></dialog>')
+
+
+def team(cx, h, body, eb="", cls=""):
+    tp = PANELS["team"]
+    assert [p["h"] for p in tp] == [c["title"] for c in C["team"]["cards"]], "team panels out of step with the team cards"
+    cards = "".join(f'<li class="role reveal">{more_btn(f"team-{i}", c["title"])}<h3>{e(c["title"])}</h3><p>{e(c["body"])}</p></li>'
+                    for i, c in enumerate(C["team"]["cards"]))
+    panels = "".join(side_panel(cx, f"team-{i}", tp[i], c["body"]) for i, c in enumerate(C["team"]["cards"]))
     return (f'<section class="sec team{cls}" id="team"><div class="wrap">{eyebrow(eb) if eb else ""}<h2 class="h2 reveal">{e(h)}</h2>'
-            f'<p class="lede reveal">{e(body)}</p><ul class="roles">{cards}</ul></div></section>')
+            f'<p class="lede reveal">{e(body)}</p><ul class="roles">{cards}</ul>{panels}</div></section>')
 
 
 def table(t, head):
@@ -522,10 +567,11 @@ def home():
 <p>{e(ee["body"])}</p><p class="pair-link" aria-hidden="true">{e(ee["link_label"])} →</p></li>''')
 
     pd = s["products"]
-    prods = "".join(f'''<li class="prod{" prod-addon" if p["addon"] else ""} reveal">{f'<p class="prod-tag">{e(pd["add_label"])}</p>' if p["addon"] else ""}
+    prods = "".join(f'''<li class="prod{" prod-addon" if p["addon"] else ""} reveal">{more_btn(p["key"], p["name"])}{f'<p class="prod-tag">{e(pd["add_label"])}</p>' if p["addon"] else ""}
 <h3 class="prod-h"><a href="{p["href"]}">{e(p["name"])} <span class="prod-p"><b>{e(p["price"])}</b> {e(p["period"])}</span></a></h3>
 <p>{e(p["body"])}</p>{f'<p class="prod-fine">{e(ADDON[p["key"]]["overage"])}</p>' if p["key"] == "phone" else ""}
 <span class="prod-link" aria-hidden="true">{e(pd["link_label"])} →</span></li>''' for p in C["products"])
+    prod_panels = "".join(side_panel(cx, p["key"], PANELS["products"][p["key"]], PANELS["products"][p["key"]]["lead"]) for p in C["products"])
     fit = [dict(st, step=str(i + 1)) for i, st in enumerate(s["fit"]["steps"])]
     setup = [dict(st, step=str(i + 1)) for i, st in enumerate(s["setup"]["items"])]
 
@@ -556,6 +602,7 @@ def home():
     <h2 class="h2 reveal">{e(pd["h"])}</h2>
     <p class="lede reveal">{e(pd["body"])}</p>
     <ul class="prod-grid">{prods}</ul>
+    {prod_panels}
   </div>
 </section>
 
@@ -605,7 +652,7 @@ def home():
   </div>
 </section>
 
-{team(s["team"]["h"], s["team"]["body"], s["team"]["eyebrow"])}
+{team(cx, s["team"]["h"], s["team"]["body"], s["team"]["eyebrow"])}
 
 {steps(setup, s["setup"]["h"], "setup", s["setup"]["eyebrow"], s["setup"]["body"])}
 
@@ -670,7 +717,7 @@ def crm():
   <div><h2 class="h2 reveal">{e(c["phone_moments"]["h"])}</h2><ul class="ticks">{moments}</ul></div>
   <div><h2 class="h2 reveal">{e(c["day_one"]["h"])}</h2><p class="lede reveal">{e(c["day_one"]["body"])}</p><ul class="ticks">{day}</ul></div>
 </div></section>
-{team(C["team"]["crm_h"], C["team"]["crm_body"], cls=" team-alt")}
+{team(cx, C["team"]["crm_h"], C["team"]["crm_body"], cls=" team-alt")}
 {steps(c["how_it_works"], "How it works")}
 <section class="sec" id="plan"><div class="wrap two">
   <div class="trap"><h2 class="h2 reveal">{e(c["anti_trap"]["h"])}</h2><ul class="ticks">{trap}</ul><p class="fine">{e(c["anti_trap"]["fine_print"])}</p></div>
