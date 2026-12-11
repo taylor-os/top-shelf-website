@@ -178,7 +178,7 @@
               {
                 "s": 3.5,
                 "d": 1,
-                "time": "11:30 to 12:30",
+                "time": "11:30 AM to 12:30 PM",
                 "name": "Grant Wallace",
                 "need": "AC tune-up"
               }
@@ -203,33 +203,6 @@
                 "need": "Disposal replacement"
               }
             ]
-          },
-          {
-            "name": "Sam Ortiz",
-            "role": "Plumbing",
-            "jobs": [
-              {
-                "s": 0.5,
-                "d": 2,
-                "time": "8:30 to 10:30 AM",
-                "name": "Rosa Delgado",
-                "need": "Slab leak check"
-              },
-              {
-                "s": 3,
-                "d": 1.5,
-                "time": "11 AM to 12:30 PM",
-                "name": "Derek Huang",
-                "need": "Drain clearing"
-              },
-              {
-                "s": 5,
-                "d": 1,
-                "time": "1 to 2 PM",
-                "name": "Ana Flores",
-                "need": "Toilet repair"
-              }
-            ]
           }
         ],
         "list_h": "Kyle Danner · Thursday",
@@ -239,7 +212,7 @@
           "body": "Dana Ruiz's AC stopped cooling tonight. Booked with Kyle for Thursday at 9 AM."
         }
       },
-      "transcript": "Live transcript",
+      "transcript": "On the call",
       "duration": "1:12"
     },
     "sections": {

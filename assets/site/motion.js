@@ -106,7 +106,7 @@
       es.forEach(function (x) { x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); });
       document.documentElement.classList.toggle("dev-in-view", seen.size > 0);
     }, { rootMargin: "-15% 0px -15% 0px" });
-    document.querySelectorAll(".scene-call, .stage, #pairs").forEach(function (el) { io.observe(el); });
+    document.querySelectorAll(".hero-call, .stage, #pairs").forEach(function (el) { io.observe(el); });
   }
 
   // How it fits together: a light runs the line and each step lights as it passes.
