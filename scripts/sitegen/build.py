@@ -79,6 +79,12 @@ for _slug, _v in CAPS.items():
 CAPS["home-services"]["built_around"] = "Built around the day schedule, getting paid at the door, and estimates the homeowner picks from."
 CAPS["salon-spa"]["built_around"] = "Built around each person's chair, color processing time, the ticket and rebooking."
 
+def ver(src):
+    """Asset URL with a short content hash, so a changed CSS/JS file is never served stale from a browser cache."""
+    import hashlib
+    return f"{src}?v={hashlib.sha1((ROOT / src).read_bytes()).hexdigest()[:8]}"
+
+
 GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
 ST = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
 LENIS = "https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"
@@ -405,7 +411,7 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
         sq = json.dumps(C["spend_quiz"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         scripts = [*scripts, *(["assets/site/pricing.js"] if "assets/site/pricing.js" not in scripts else []), "assets/site/spend-quiz.js"]
         quiz = f'<script type="application/json" id="spend-quiz-copy">{sq}</script>\n'
-    extra = quiz + "".join(f'<script src="{pre}{src}" defer></script>\n' for src in scripts)
+    extra = quiz + "".join(f'<script src="{pre}{ver(src)}" defer></script>\n' for src in scripts)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -424,8 +430,8 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
-<script src="{pre}assets/site/theme.js"></script>
-<link rel="stylesheet" href="{pre}assets/site/style.css">
+<script src="{pre}{ver("assets/site/theme.js")}"></script>
+<link rel="stylesheet" href="{pre}{ver("assets/site/style.css")}">
 <link rel="icon" href="{pre}assets/logo-mark.png">
 {GA}
 {ld}</head>
@@ -460,9 +466,9 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
 <script src="{GSAP}" defer></script>
 <script src="{ST}" defer></script>
 <script src="{LENIS}" defer></script>
-<script src="{pre}assets/site/motion.js" defer></script>
-<script src="{pre}assets/site/menu.js" defer></script>
-<script src="{pre}assets/site/concierge.js" defer></script>
+<script src="{pre}{ver("assets/site/motion.js")}" defer></script>
+<script src="{pre}{ver("assets/site/menu.js")}" defer></script>
+<script src="{pre}{ver("assets/site/concierge.js")}" defer></script>
 <script src="{pre}assets/events.js?v=1" defer></script>
 {extra}</body>
 </html>

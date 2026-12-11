@@ -1015,7 +1015,7 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 .sc-slot{display:grid;place-items:center;border:1.5px dashed rgb(228 201 138 / .45);color:rgb(228 201 138 / .8);font:600 .66rem/1 var(--body);letter-spacing:.04em}
 .sc-job.sc-new{background:#2a2a1f;border-color:rgb(228 201 138 / .7);box-shadow:0 0 0 3px rgb(228 201 138 / .12),0 10px 24px -10px rgb(0 0 0 / .8);z-index:2}
 .sc-job.sc-new::before{background:var(--ap-new)}
-.sc-tag{position:absolute;z-index:3;top:-3px;left:calc(var(--s) * 100% + 6px);font:700 .56rem/1 var(--body);letter-spacing:.02em;color:#1a1206;background:var(--ap-new);padding:3px 6px;border-radius:99px;white-space:nowrap}
+.sc-tag{position:absolute;z-index:3;top:-6px;right:calc((1 - var(--s) - var(--d)) * 100% + 10px);font:700 .56rem/1 var(--body);letter-spacing:.02em;color:#1a1206;background:var(--ap-new);padding:3px 6px;border-radius:99px;white-space:nowrap}
 .sc-toast{position:absolute;right:18px;top:40px;z-index:4;width:300px;padding:12px 14px;border-radius:12px;background:#1d2f37;border:1px solid rgb(228 201 138 / .35);box-shadow:0 24px 48px -14px rgb(0 0 0 / .8);font-size:.76rem}
 .sc-toast-h{display:flex;justify-content:space-between;gap:8px;font-weight:600;color:#fff}
 .sc-toast-h span{color:var(--ap-mut);font-weight:400}
@@ -1113,3 +1113,12 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 #pairs .else-card{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:28px;padding:28px 32px}
 #pairs .else-card > *{margin:0}
 #pairs .else-card p:not(.eyebrow):not(.pair-link){flex:1 1 360px}
+/* hero phone: real call controls (mute, message, audio, end) and a bell that reads as a bell */
+.sc-keys span{display:grid;place-items:center}
+.sc-keys span::after{content:"";width:16px;height:16px;background:#cfd8db;-webkit-mask:var(--k) center/contain no-repeat;mask:var(--k) center/contain no-repeat}
+.sc-keys span:nth-child(1){--k:url(../icons/microphone.svg)}
+.sc-keys span:nth-child(2){--k:url(../icons/message-square.svg)}
+.sc-keys span:nth-child(3){--k:url(../icons/headset.svg)}
+.sc-keys .sc-hang::before{display:none}
+.sc-keys .sc-hang::after{--k:url(../icons/phone.svg);background:#fff;transform:rotate(135deg)}
+.sc-bell::before{content:"";position:absolute;inset:8px;background:#cfd8db;-webkit-mask:url(../icons/bell.svg) center/contain no-repeat;mask:url(../icons/bell.svg) center/contain no-repeat}

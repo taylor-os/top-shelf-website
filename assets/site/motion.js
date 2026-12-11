@@ -92,7 +92,9 @@
       .fromTo(one(".sc-new"), { autoAlpha: 0, y: -22, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, "-=0.35")
       .fromTo(one(".sc-tag"), { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, "-=0.15");
     if (li) call.set(li, { display: "flex" }, "<-0.5").fromTo(li, { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, "<");
-    call.fromTo(one(".sc-toast"), { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: "power3.out" }, "+=0.15");
+    // the alert drops from the bell, stays long enough to read, then tucks back so the board is clear
+    call.fromTo(one(".sc-toast"), { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: "power3.out" }, "+=0.15")
+      .to(one(".sc-toast"), { autoAlpha: 0, y: -10, scale: 0.96, duration: 0.45, ease: "power2.in" }, "+=5");
     // start once the stage is properly on screen, not the moment its top edge peeks in
     ST.create({ trigger: sc, start: "top 70%", once: true, onEnter: function () { call.play(); } });
   }
@@ -104,7 +106,7 @@
       es.forEach(function (x) { x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); });
       document.documentElement.classList.toggle("dev-in-view", seen.size > 0);
     }, { rootMargin: "-15% 0px -15% 0px" });
-    document.querySelectorAll(".scene-call, .stage").forEach(function (el) { io.observe(el); });
+    document.querySelectorAll(".scene-call, .stage, #pairs").forEach(function (el) { io.observe(el); });
   }
 
   // How it fits together: a light runs the line and each step lights as it passes.
@@ -138,10 +140,10 @@
       defaults: { ease: "power2.inOut", duration: 1 },
       scrollTrigger: {
         trigger: sec.querySelector(".stage-pin"), start: "top top",
-        end: "+=" + beats.length * 90 + "%", pin: true, scrub: 0.7,
+        end: "+=" + beats.length * 60 + "%", pin: true, scrub: 0.5,
         // come to rest on a step, never between two
         snap: { snapTo: function (v) { var d = tl.duration(), t = v * d; return t > beats.length - 0.8 ? v : Math.round(t) / d; },
-                duration: { min: 0.2, max: 0.6 }, delay: 0.08, ease: "power2.inOut" }
+                duration: { min: 0.25, max: 0.5 }, delay: 0.18, ease: "power2.inOut" }
       },
       onUpdate: function () {
         var i = Math.min(beats.length - 1, Math.round(tl.time()));
