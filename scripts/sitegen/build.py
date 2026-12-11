@@ -219,7 +219,7 @@ def call_scene(sc, biz):
     return f'''<div class="hero-stage scene-call" role="group" aria-label="{e(sc["label"])}, {e(biz)}">
   <div class="sc-grid">
     <figure class="dev dev-phone sc-phone"><div class="phone-body"><div class="sc-ph" data-fit="236">
-      <div class="sc-status" aria-hidden="true"><span class="sc-clock">{e(sc["time"].split()[0])}</span><span class="sc-island"></span>
+      <div class="sc-status" aria-hidden="true"><span class="sc-clock">{e(sc["time"].split()[0])}</span>
         <span class="sc-icons"><span class="sc-sig"><i></i><i></i><i></i><i></i></span><span class="sc-bat"></span></span></div>
       <div class="sc-call"><span class="sc-avatar" aria-hidden="true">{e(initial)}</span><p class="sc-biz">{e(biz)}</p>
         <p class="sc-state"><span class="sc-in">{e(sc["incoming"])}</span><span class="sc-on"><i aria-hidden="true"></i>{e(sc["answered"])} · <span class="sc-timer">{e(sc["duration"])}</span></span></p></div>
@@ -227,7 +227,7 @@ def call_scene(sc, biz):
       <ol class="sc-chat">{lines}<li class="sc-typing" aria-hidden="true"><i></i><i></i><i></i></li></ol>
       <p class="sc-end">{e(sc["ended"])}</p>
       <div class="sc-keys" aria-hidden="true"><span></span><span></span><span></span><span class="sc-hang"></span></div>
-    </div></div><figcaption class="sc-cap">{e(sc["label"])}</figcaption></figure>
+    </div></div><figcaption class="chip sc-cap">{e(sc["label"])}</figcaption></figure>
     <figure class="dev dev-lap dev-desk sc-lap"><div class="lap-screen"><div class="sc-app" aria-hidden="true" data-fit="1000">
       <div class="sc-bar"><span class="sc-dots"><i></i><i></i><i></i></span><span>{e(c["window"])}</span></div>
       <div class="sc-body">
