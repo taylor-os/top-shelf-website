@@ -218,7 +218,7 @@ def call_scene(sc, biz):
     initial = biz[0]
     return f'''<div class="hero-stage scene-call" role="group" aria-label="{e(sc["label"])}, {e(biz)}">
   <div class="sc-grid">
-    <figure class="dev dev-phone sc-phone"><div class="phone-body"><div class="sc-ph" data-fit="206">
+    <figure class="dev dev-phone sc-phone"><div class="phone-body"><div class="sc-ph" data-fit="236">
       <div class="sc-status" aria-hidden="true"><span class="sc-clock">{e(sc["time"].split()[0])}</span><span class="sc-island"></span>
         <span class="sc-icons"><span class="sc-sig"><i></i><i></i><i></i><i></i></span><span class="sc-bat"></span></span></div>
       <div class="sc-call"><span class="sc-avatar" aria-hidden="true">{e(initial)}</span><p class="sc-biz">{e(biz)}</p>

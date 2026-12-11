@@ -1155,16 +1155,17 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 .sc-lap .lap-screen{position:relative}
 .sc-lap .sc-app{border-radius:3px}
 @media (min-width:960px){
-  .sc-grid{display:block;position:relative;width:fit-content;margin:0 auto;padding:0 96px 0 0}
+  .sc-grid{--ph:calc(min(100vh - 300px,620px) * .471);display:block;position:relative;width:fit-content;margin:0 auto;padding:calc(var(--ph) * .42) 130px 0 0}
   .sc-lap{width:min(940px,calc(100vw - 200px),max(760px,calc((100vh - 450px) * 1.97)))}
   /* without JS the screens reflow to the frame; with JS (html.fit) they are laid out at one
      design width and menu.js zooms them to the frame, so they shrink like a screenshot */
   .sc-lap .sc-app{height:auto;aspect-ratio:16/9;zoom:.76}
   .fit .sc-lap .sc-app{width:1000px;height:562.5px;aspect-ratio:auto}
-  .fit .sc-ph{width:206px}
-  .sc-phone{position:absolute;z-index:3;right:0;bottom:-5%;width:min(206px,22%);margin:0}
+  .fit .sc-ph{width:236px}
+  /* the same size as the approved phones in the CRM stage below */
+  .sc-phone{position:absolute;z-index:3;right:0;bottom:calc(var(--ph) * -.2);width:var(--ph);margin:0}
   .sc-phone .sc-cap{position:absolute;top:calc(100% + 10px);right:0;margin:0}
-  .sc-toast{right:150px}
+  .sc-toast{right:220px}
 }
 @media (max-width:959px){
   .sc-lap{margin:0}
