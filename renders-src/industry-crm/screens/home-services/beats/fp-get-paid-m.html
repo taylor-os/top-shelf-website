@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get paid · Everline Home Services (technician phone)</title>
+<link rel="stylesheet" href="../../../kit/kit.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<style>
+  /* shown ~300px wide on the site: keep text >= 17px CSS (about 26px in the 585px render) */
+  .statusbar { height: 40px; font-size: 17px; }
+  .phone { padding-bottom: 70px; }
+  .m-bar { min-height: 50px; padding: 4px 16px; gap: 6px; }
+  .m-bar .t { font-size: 22px; }
+  .m-bar a { width: auto; }
+  .m-bar .back { display: flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 500; color: rgb(var(--b-600)); }
+  .wrap { padding: 4px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .inv { padding: 14px 16px; }
+  .inv .who { font-size: 20px; line-height: 26px; font-weight: 600; }
+  .inv .what { font-size: 17px; line-height: 23px; color: var(--muted); margin-top: 2px; }
+  .inv .lines { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .inv .ln { display: flex; justify-content: space-between; font-size: 17px; line-height: 25px; color: var(--ink-2); }
+  .inv .ln span:last-child { font-variant-numeric: tabular-nums; }
+  .inv .due { display: flex; align-items: baseline; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .inv .due span { font-size: 17px; font-weight: 600; color: var(--ink-2); }
+  .inv .due b { font-size: 32px; line-height: 38px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .lbl { font-size: 17px; line-height: 22px; font-weight: 600; color: var(--ink-2); margin-bottom: 7px; }
+  .lbl span { font-weight: 400; color: var(--muted); }
+  .tips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .tips a { height: 58px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; color: var(--ink-2); line-height: 1.25; }
+  .tips a small { font-size: 17px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tips a.on { border: 2px solid rgb(var(--b-500)); background: rgb(var(--b-500) / .14); color: rgb(var(--b-700)); }
+  .fld { height: 50px; border: 1px solid var(--line-strong); border-radius: 13px; background: var(--well); display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 17px; color: var(--muted-2); }
+  .fld svg { color: var(--muted); }
+  .fld + .row2, .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .btn.big { min-height: 56px; font-size: 19px; }
+  .btn.alt { min-height: 50px; font-size: 17px; background: var(--panel-2); border: 1px solid var(--line); color: var(--ink-2); }
+  .tabs { height: 66px; }
+  .tabs a { font-size: 16px; gap: 3px; }
+</style>
+</head>
+<body class="t-everline">
+<script src="../../../kit/icons.js"></script>
+<div class="phone">
+  <div class="statusbar"><span>9:48</span><span class="icons"><svg class="i s4"><use href="#wifi"/></svg><svg class="i s6"><use href="#battery-100"/></svg></span></div>
+  <div class="m-bar">
+    <a class="back"><svg class="i"><use href="#chevron-left"/></svg>Job</a>
+    <p class="t" style="text-align:center">Get paid</p>
+    <a class="back" style="visibility:hidden"><svg class="i"><use href="#chevron-left"/></svg>Job</a>
+  </div>
+
+  <div class="wrap">
+    <div class="card inv">
+      <p class="who">Gloria Banks</p>
+      <p class="what">Invoice #1047 · Repair: replace inducer motor</p>
+      <div class="lines">
+        <div class="ln"><span>Inducer motor assembly</span><span>$228.00</span></div>
+        <div class="ln"><span>Labor, 1.5 hr</span><span>$145.00</span></div>
+        <div class="ln"><span>Tax (8.25% on parts)</span><span>$18.81</span></div>
+      </div>
+      <div class="due"><span>Amount due</span><b>$391.81</b></div>
+    </div>
+
+    <div>
+      <p class="lbl">Tip <span>· 100% to Kyle</span></p>
+      <div class="tips">
+        <a class="on">No tip</a>
+        <a>10%<small>$39.18</small></a>
+        <a>15%<small>$58.77</small></a>
+        <a>20%<small>$78.36</small></a>
+      </div>
+    </div>
+
+    <div>
+      <p class="lbl">Card</p>
+      <div class="fld"><svg class="i"><use href="#credit-card"/></svg>Card number</div>
+      <div class="row2"><div class="fld">MM / YY</div><div class="fld">ZIP</div></div>
+    </div>
+
+    <span class="btn primary big block"><svg class="i"><use href="#lock-closed"/></svg>Charge $391.81</span>
+    <span class="btn alt block"><svg class="i"><use href="#chat-bubble-left"/></svg>Text invoice instead</span>
+  </div>
+
+  <nav class="tabs">
+    <a><span class="ic"><svg class="i s6"><use href="#home"/></svg></span>Today</a>
+    <a class="on"><span class="ic"><svg class="i s6"><use href="#wrench-screwdriver"/></svg></span>Jobs</a>
+    <a><span class="ic"><svg class="i s6"><use href="#calendar-days"/></svg></span>Schedule</a>
+    <a><span class="ic"><svg class="i s6"><use href="#inbox"/></svg></span>Inbox</a>
+    <a><span class="ic"><svg class="i s6"><use href="#ellipsis-horizontal"/></svg></span>More</a>
+  </nav>
+</div>
+</body>
+</html>

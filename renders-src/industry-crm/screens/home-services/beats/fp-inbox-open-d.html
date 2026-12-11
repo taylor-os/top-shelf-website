@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox · Everline Home Services</title>
+<link rel="stylesheet" href="../../../kit/kit.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<style>
+  /* Laid out for a 1000x547 CSS viewport (render_beats.py scales it to 1600x876): keep text >= 15px, labels >= 14px.
+     desktop chrome shared by the beat screens: grouped nav, owner/company block, search */
+  :root { --sidebar: 204px; --dock: 44px; }
+  .side .brand { height: auto; align-items: flex-start; gap: 10px; padding: 12px 14px 8px; font-size: 15px; line-height: 19px; }
+  .side .brand img { width: 30px; height: 30px; display: block; margin-top: 1px; }
+  .side .brand small { display: block; font-size: 14px; font-weight: 400; line-height: 19px; color: var(--on-em-dim); margin-top: 3px; }
+  .nav { gap: 0; padding: 0 8px; }
+  .nav a { gap: 10px; padding: 4px 10px; font-size: 15px; line-height: 21px; border-radius: 10px; }
+  .nav a svg.i { width: 18px; height: 18px; }
+  .nav .sec { padding: 7px 10px 1px; font-size: 13.5px; line-height: 18px; letter-spacing: .06em; }
+  .nav .badge { height: 20px; min-width: 20px; line-height: 20px; font-size: 13px; }
+  .dock { padding-top: 10px; }
+  .dock .ph { width: 32px; height: 32px; }
+  .band { align-items: center; gap: 12px; padding: 12px 20px 8px; }
+  .band h1 { font-size: 26px; line-height: 32px; }
+  .band .search { display: flex; align-items: center; gap: 8px; width: 290px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+  .band .search svg { width: 18px; height: 18px; }
+  .page { padding: 4px 20px 12px; }
+
+  /* inbox */
+  .filters { display: flex; align-items: center; gap: 6px; margin-left: 10px; }
+  .filters a { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); font-size: 15px; font-weight: 500; color: var(--ink-2); }
+  .filters a.on { background: rgb(var(--b-500) / .16); border-color: rgb(var(--b-500) / .45); color: rgb(var(--b-700)); }
+  .filters .n { height: 20px; min-width: 20px; padding: 0 5px; border-radius: 999px; background: var(--badge); color: var(--badge-ink); font-size: 13px; font-weight: 600; line-height: 20px; text-align: center; }
+  .split { display: grid; grid-template-columns: 300px 1fr; gap: 12px; height: 479px; }
+
+  .list { overflow: hidden; display: flex; flex-direction: column; }
+  .cv { flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 9px; border-left: 3px solid transparent; }
+  .cv + .cv { border-top: 1px solid var(--line-soft); }
+  .cv .av { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; flex-shrink: 0; background: var(--tint); color: var(--ink-2); font-size: 14px; font-weight: 600; }
+  .cv .av svg { width: 18px; height: 18px; }
+  .cv .av.ai { background: rgb(var(--b-500) / .16); color: rgb(var(--b-700)); }
+  .cv .tx { flex: 1; min-width: 0; }
+  .cv .nm { display: flex; align-items: baseline; gap: 6px; font-size: 15.5px; line-height: 21px; font-weight: 500; color: var(--ink-2); }
+  .cv .nm .when { margin-left: auto; font-size: 14px; font-weight: 400; color: var(--muted-2); white-space: nowrap; }
+  .cv .pv { margin-top: 2px; font-size: 15px; line-height: 20px; color: var(--muted); }
+  .cv .dot { width: 8px; height: 8px; border-radius: 99px; background: rgb(var(--b-500)); flex-shrink: 0; }
+  .cv .nodot { width: 8px; flex-shrink: 0; }
+  .cv.unread .nm { font-weight: 600; color: var(--ink); }
+  .cv.unread .nm .when { color: rgb(var(--b-600)); font-weight: 600; }
+  .cv.unread .pv { color: var(--ink-2); }
+  .cv.sel { background: rgb(var(--b-500) / .10); border-left-color: rgb(var(--b-500)); }
+  .cv.sel .nm { color: var(--ink); font-weight: 600; }
+
+  .thread { display: flex; flex-direction: column; overflow: hidden; }
+  .th-h { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .th-h .av { width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center; background: rgb(var(--b-500) / .16); color: rgb(var(--b-700)); font-size: 14.5px; font-weight: 600; }
+  .th-h b { display: block; font-size: 17px; line-height: 22px; font-weight: 600; }
+  .th-h small { display: block; font-size: 15px; line-height: 20px; color: var(--muted); }
+  .th-h .acts { margin-left: auto; display: flex; gap: 6px; }
+  .th-h .btn { font-size: 15px; min-height: 34px; padding: 0 13px; gap: 6px; }
+  .th-b { flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 8px 14px 12px; }
+  .day-sep { margin: 0; font-size: 14px; letter-spacing: .08em; }
+  .ai-card { margin: 0; }
+  .ai-card .hd { padding: 8px 12px; font-size: 15.5px; gap: 8px; }
+  .ai-card .hd small { font-size: 14px; }
+  .ai-card .bd { padding: 8px 12px 10px; gap: 8px; font-size: 15.5px; line-height: 1.4; color: var(--ink); }
+  .ai-card .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ai-card .chip { font-size: 14px; line-height: 19px; padding: 2px 10px; }
+  .msg { font-size: 15px; line-height: 1.4; padding: 8px 12px; max-width: 86%; }
+  .msg-t { font-size: 14px; padding: 2px 4px 0; }
+  .row-in { display: flex; align-items: center; gap: 10px; }
+  .row-in .msg-t { padding: 0; }
+  .composer { padding: 10px 14px; background: transparent; gap: 8px; }
+  .composer .in { height: 38px; font-size: 15px; }
+  .composer .send { width: 38px; height: 38px; }
+  .composer .send svg { width: 18px; height: 18px; }
+</style>
+</head>
+<body class="t-everline">
+<script src="../../../kit/icons.js"></script>
+<div class="app has-dock">
+
+  <aside class="side">
+    <div class="brand"><img src="../../../../../websites/everline-home-services/assets/logo-mark.svg" alt=""><span>Everline Home Services<small>Ray Ellis · Owner</small></span></div>
+    <nav class="nav">
+      <p class="sec">Every day</p>
+      <a><svg class="i"><use href="#home"/></svg><span class="lbl">Today</span></a>
+      <a><svg class="i"><use href="#calendar-days"/></svg><span class="lbl">Schedule</span></a>
+      <a><svg class="i"><use href="#wrench-screwdriver"/></svg><span class="lbl">Jobs</span></a>
+      <a><svg class="i"><use href="#users"/></svg><span class="lbl">Customers</span></a>
+      <a class="on"><svg class="i"><use href="#inbox"/></svg><span class="lbl">Inbox</span><span class="badge">3</span></a>
+      <p class="sec">Money</p>
+      <a><svg class="i"><use href="#document-text"/></svg><span class="lbl">Estimates</span></a>
+      <a><svg class="i"><use href="#banknotes"/></svg><span class="lbl">Invoices</span></a>
+      <p class="sec">Grow</p>
+      <a><svg class="i"><use href="#star"/></svg><span class="lbl">Reviews</span></a>
+      <a><svg class="i"><use href="#bolt"/></svg><span class="lbl">Automations</span></a>
+      <p class="sec">Setup</p>
+      <a><svg class="i"><use href="#user-group"/></svg><span class="lbl">Team</span></a>
+      <a><svg class="i"><use href="#cog-6-tooth"/></svg><span class="lbl">Settings</span></a>
+      <a><svg class="i"><use href="#question-mark-circle"/></svg><span class="lbl">Help</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="band">
+      <h1>Inbox</h1>
+      <div class="filters"><a class="on">All</a><a>Unread<span class="n">3</span></a><a>Calls</a></div>
+      <div class="right"><span class="search"><svg class="i"><use href="#magnifying-glass"/></svg>Search customers, jobs, addresses</span></div>
+    </header>
+
+    <div class="page">
+      <div class="split">
+        <div class="card list">
+          <div class="cv sel"><span class="nodot"></span><span class="av ai">GB</span><div class="tx"><p class="nm">Gloria Banks<span class="when">2:19 AM</span></p><p class="pv">AI booked her for Tuesday</p></div></div>
+          <div class="cv unread"><span class="dot"></span><span class="av">DO</span><div class="tx"><p class="nm">Derrick Owens<span class="when">6:58 AM</span></p><p class="pv">Water heater is leaking</p></div></div>
+          <div class="cv unread"><span class="dot"></span><span class="av"><svg class="i"><use href="#phone-arrow-down-left"/></svg></span><div class="tx"><p class="nm">New caller<span class="when">6:41 AM</span></p><p class="pv">McKinney · texted back</p></div></div>
+          <div class="cv unread"><span class="dot"></span><span class="av">PR</span><div class="tx"><p class="nm">Priya Raman<span class="when">6:15 AM</span></p><p class="pv">Is 9:30 still good?</p></div></div>
+          <div class="cv"><span class="nodot"></span><span class="av">AW</span><div class="tx"><p class="nm">Alan Whitfield<span class="when">Sun</span></p><p class="pv">Thanks, Tia was great</p></div></div>
+          <div class="cv"><span class="nodot"></span><span class="av">TJ</span><div class="tx"><p class="nm">Tamara Jefferson<span class="when">Sat</span></p><p class="pv">Paid invoice, $264.50</p></div></div>
+        </div>
+
+        <div class="card thread">
+          <div class="th-h">
+            <span class="av">GB</span>
+            <div><b>Gloria Banks</b><small>(469) 555-0142</small></div>
+            <div class="acts"><span class="btn outline"><svg class="i s4"><use href="#phone"/></svg>Call</span><span class="btn outline">Open job</span></div>
+          </div>
+          <div class="th-b">
+            <span class="day-sep">Monday, Dec 1</span>
+            <div class="ai-card">
+              <div class="hd"><svg class="i s4"><use href="#sparkles"/></svg>AI receptionist answered<small>2:14 AM · 3:41</small></div>
+              <div class="bd">
+                <p>No heat upstairs and down, furnace clicks but won't light. Booked Tue 8:00 to 10:00&nbsp;AM.</p>
+                <div class="tags"><span class="chip green"><svg class="i s4"><use href="#check-circle"/></svg>Booked</span><span class="chip">Kyle Danner</span><span class="chip">New customer</span></div>
+              </div>
+            </div>
+            <p class="msg-t r"><span class="tag">Sent automatically</span> · 2:17 AM</p>
+            <div class="msg out">Hi Gloria, this is Everline Home Services. You're booked for Tue, Dec 2, 8:00 to 10:00 AM for no heat. Reply C to confirm.</div>
+            <div class="row-in"><div class="msg in">C</div><p class="msg-t">2:19 AM · confirmed</p></div>
+          </div>
+          <div class="composer"><span class="in">Text Gloria</span><span class="send"><svg class="i"><use href="#paper-airplane"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="dock"><span class="ph"><svg class="i s4"><use href="#phone"/></svg></span></aside>
+</div>
+</body>
+</html>

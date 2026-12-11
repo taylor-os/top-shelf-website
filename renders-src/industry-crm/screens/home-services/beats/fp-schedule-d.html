@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule · Everline Home Services</title>
+<link rel="stylesheet" href="../../../kit/kit.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<style>
+  /* Laid out for a 1000x547 CSS viewport (render_beats.py scales it to 1600x876): keep text >= 15px, labels >= 14px.
+     desktop chrome shared by the beat screens: grouped nav, owner/company block, search */
+  :root { --sidebar: 204px; --dock: 44px; }
+  .side .brand { height: auto; align-items: flex-start; gap: 10px; padding: 12px 14px 8px; font-size: 15px; line-height: 19px; }
+  .side .brand img { width: 30px; height: 30px; display: block; margin-top: 1px; }
+  .side .brand small { display: block; font-size: 14px; font-weight: 400; line-height: 19px; color: var(--on-em-dim); margin-top: 3px; }
+  .nav { gap: 0; padding: 0 8px; }
+  .nav a { gap: 10px; padding: 4px 10px; font-size: 15px; line-height: 21px; border-radius: 10px; }
+  .nav a svg.i { width: 18px; height: 18px; }
+  .nav .sec { padding: 7px 10px 1px; font-size: 13.5px; line-height: 18px; letter-spacing: .06em; }
+  .nav .badge { height: 20px; min-width: 20px; line-height: 20px; font-size: 13px; }
+  .dock { padding-top: 10px; }
+  .dock .ph { width: 32px; height: 32px; }
+  .band { align-items: center; gap: 12px; padding: 12px 20px 8px; }
+  .band h1 { font-size: 26px; line-height: 32px; }
+  .band .search { display: flex; align-items: center; gap: 8px; width: 290px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+  .band .search svg { width: 18px; height: 18px; }
+  .page { padding: 4px 20px 12px; }
+
+  .page { padding-bottom: 4px; }
+  .band { padding-top: 10px; padding-bottom: 6px; }
+  /* schedule toolbar */
+  .band .date { font-size: 17px; line-height: 22px; font-weight: 600; color: var(--ink-2); }
+  .tools { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ib { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-2); }
+  .tb { display: inline-flex; align-items: center; height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); font-size: 15px; font-weight: 500; color: var(--ink-2); }
+  .tools .date { font-size: 19px; line-height: 24px; font-weight: 600; margin-left: 4px; }
+  .vseg { margin-left: auto; display: flex; padding: 2px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); }
+  .vseg a { padding: 4px 13px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+  .vseg a.on { background: var(--panel); color: var(--ink); box-shadow: var(--shadow-sm); }
+  .tools .btn { min-height: 34px; font-size: 15px; padding: 0 14px; gap: 6px; }
+  .sub2 { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; font-size: 15px; color: var(--ink-2); }
+  .sub2 .ua { display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px; border-radius: 999px; border: 1px dashed var(--line-strong); }
+  .sub2 .ua b { font-weight: 600; }
+  .sub2 .ua span { color: var(--muted); }
+  .legend2 { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+  .legend2 span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend2 i { width: 10px; height: 10px; border-radius: 3px; }
+
+  /* day board: one column per tech, 30-minute rows from 7 AM to 3 PM */
+  .board { position: relative; display: grid; grid-template-columns: 48px repeat(3, minmax(0, 1fr)); grid-template-rows: 40px repeat(16, 22.5px) 4px; }
+  .corner { grid-column: 1; grid-row: 1; border-bottom: 1px solid var(--line); }
+  .ch { grid-row: 1; display: flex; align-items: center; gap: 9px; padding: 0 12px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .ch .av { width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; background: rgb(var(--b-500) / .16); color: rgb(var(--b-700)); font-size: 13px; font-weight: 600; }
+  .ch b { display: block; font-size: 15.5px; line-height: 20px; font-weight: 600; }
+  .ch small { display: block; font-size: 14px; line-height: 18px; color: var(--muted); }
+  .hr { grid-column: 1; align-self: start; justify-self: end; padding-right: 8px; margin-top: -9px; font-size: 14px; line-height: 18px; color: var(--muted-2); white-space: nowrap; }
+  .hr:first-of-type { margin-top: 2px; }
+  .hl { grid-column: 2 / -1; border-top: 1px solid var(--line); }
+  .hl.half { border-top: 1px dashed var(--line-soft); }
+  .vl { grid-row: 2 / -1; border-left: 1px solid var(--line); }
+  .vb { --c: var(--blue); position: relative; z-index: 2; margin: 2px 4px 2px 5px; padding: 5px 8px; border-radius: 9px;
+    background: color-mix(in srgb, var(--c) 12%, var(--panel)); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); border-left: 4px solid var(--c); overflow: hidden; }
+  .vb.violet { --c: var(--violet); } .vb.amber { --c: var(--amber); } .vb.green { --c: var(--green); }
+  .vb.pick { box-shadow: 0 0 0 2px rgb(var(--b-500) / .75), var(--shadow-sm); }
+  .vb .tp { font-size: 14px; line-height: 18px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .vb b { display: block; font-size: 15.5px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .vb .j { font-size: 14px; line-height: 18px; color: var(--muted); white-space: nowrap; }
+  .vb .st { display: flex; gap: 5px; margin-top: 3px; }
+  .vb .chip { font-size: 13px; line-height: 17px; padding: 0 8px; }
+  .chip.violet { background: var(--violet-soft); color: var(--violet); }
+  .aitag { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border-radius: 999px; background: rgb(var(--b-500) / .18); color: rgb(var(--b-700)); font-size: 13px; line-height: 17px; font-weight: 600; white-space: nowrap; }
+  .aitag svg { width: 13px; height: 13px; }
+  .now { grid-column: 1 / -1; position: relative; z-index: 1; pointer-events: none; }
+  .now::after { content: ""; position: absolute; left: 48px; right: 0; top: 3.75px; border-top: 2px solid var(--red); }
+  .now span { position: absolute; left: 4px; top: -5px; padding: 0 5px; border-radius: 5px; background: var(--red); color: var(--canvas); font-size: 13px; line-height: 18px; font-weight: 600; }
+</style>
+</head>
+<body class="t-everline">
+<script src="../../../kit/icons.js"></script>
+<div class="app has-dock">
+
+  <aside class="side">
+    <div class="brand"><img src="../../../../../websites/everline-home-services/assets/logo-mark.svg" alt=""><span>Everline Home Services<small>Ray Ellis · Owner</small></span></div>
+    <nav class="nav">
+      <p class="sec">Every day</p>
+      <a><svg class="i"><use href="#home"/></svg><span class="lbl">Today</span></a>
+      <a class="on"><svg class="i"><use href="#calendar-days"/></svg><span class="lbl">Schedule</span></a>
+      <a><svg class="i"><use href="#wrench-screwdriver"/></svg><span class="lbl">Jobs</span></a>
+      <a><svg class="i"><use href="#users"/></svg><span class="lbl">Customers</span></a>
+      <a><svg class="i"><use href="#inbox"/></svg><span class="lbl">Inbox</span><span class="badge">2</span></a>
+      <p class="sec">Money</p>
+      <a><svg class="i"><use href="#document-text"/></svg><span class="lbl">Estimates</span></a>
+      <a><svg class="i"><use href="#banknotes"/></svg><span class="lbl">Invoices</span></a>
+      <p class="sec">Grow</p>
+      <a><svg class="i"><use href="#star"/></svg><span class="lbl">Reviews</span></a>
+      <a><svg class="i"><use href="#bolt"/></svg><span class="lbl">Automations</span></a>
+      <p class="sec">Setup</p>
+      <a><svg class="i"><use href="#user-group"/></svg><span class="lbl">Team</span></a>
+      <a><svg class="i"><use href="#cog-6-tooth"/></svg><span class="lbl">Settings</span></a>
+      <a><svg class="i"><use href="#question-mark-circle"/></svg><span class="lbl">Help</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="band">
+      <h1>Schedule</h1>
+      <div class="right"><span class="search"><svg class="i"><use href="#magnifying-glass"/></svg>Search customers, jobs, addresses</span></div>
+    </header>
+
+    <div class="page">
+      <div class="tools">
+        <span class="ib"><svg class="i s4"><use href="#chevron-left"/></svg></span>
+        <span class="tb">Today</span>
+        <span class="ib"><svg class="i s4"><use href="#chevron-right"/></svg></span>
+        <p class="date">Tuesday, Dec 2</p>
+        <span class="vseg"><a class="on">Day</a><a>Week</a><a>Month</a></span>
+        <span class="btn primary"><svg class="i s4"><use href="#plus"/></svg>New job</span>
+      </div>
+      <div class="sub2">
+        <span class="ua"><b>Unassigned:</b><span>None</span></span>
+        <div class="legend2"><span><i style="background:var(--blue)"></i>Scheduled</span><span><i style="background:var(--violet)"></i>En route</span><span><i style="background:var(--amber)"></i>Working</span><span><i style="background:var(--green)"></i>Done</span></div>
+      </div>
+
+      <div class="card board">
+          <div class="corner"></div>
+          <div class="ch" style="grid-column:2"><span class="av">KD</span><div><b>Kyle Danner</b><small>HVAC · 3 jobs</small></div></div>
+          <div class="ch" style="grid-column:3"><span class="av">MH</span><div><b>Marcus Hale</b><small>Plumbing · 3 jobs</small></div></div>
+          <div class="ch" style="grid-column:4"><span class="av">TB</span><div><b>Tia Brooks</b><small>HVAC · 3 jobs</small></div></div>
+          <span class="hr" style="grid-row:2">7 AM</span>
+          <span class="hl" style="grid-row:2"></span>
+          <span class="hl half" style="grid-row:3"></span>
+          <span class="hr" style="grid-row:4">8 AM</span>
+          <span class="hl" style="grid-row:4"></span>
+          <span class="hl half" style="grid-row:5"></span>
+          <span class="hr" style="grid-row:6">9 AM</span>
+          <span class="hl" style="grid-row:6"></span>
+          <span class="hl half" style="grid-row:7"></span>
+          <span class="hr" style="grid-row:8">10 AM</span>
+          <span class="hl" style="grid-row:8"></span>
+          <span class="hl half" style="grid-row:9"></span>
+          <span class="hr" style="grid-row:10">11 AM</span>
+          <span class="hl" style="grid-row:10"></span>
+          <span class="hl half" style="grid-row:11"></span>
+          <span class="hr" style="grid-row:12">12 PM</span>
+          <span class="hl" style="grid-row:12"></span>
+          <span class="hl half" style="grid-row:13"></span>
+          <span class="hr" style="grid-row:14">1 PM</span>
+          <span class="hl" style="grid-row:14"></span>
+          <span class="hl half" style="grid-row:15"></span>
+          <span class="hr" style="grid-row:16">2 PM</span>
+          <span class="hl" style="grid-row:16"></span>
+          <span class="hl half" style="grid-row:17"></span>
+          <span class="hr end" style="grid-row:18">3 PM</span>
+          <span class="hl" style="grid-row:18"></span>
+          <span class="vl" style="grid-column:2"></span>
+          <span class="vl" style="grid-column:3"></span>
+          <span class="vl" style="grid-column:4"></span>
+          <div class="vb blue pick" style="grid-column:2; grid-row:4 / 8"><p class="tp">8:00 to 10:00 AM</p><b>Gloria Banks</b><p class="j">No heat, furnace won't light</p><p class="st"><span class="chip blue">Scheduled</span><span class="aitag"><svg class="i s4"><use href="#sparkles"/></svg>Booked by AI</span></p></div>
+          <div class="vb blue" style="grid-column:2; grid-row:9 / 13"><p class="tp">10:30 AM to 12:30 PM</p><b>Raymond Ochoa</b><p class="j">Heat pump short cycling</p><p class="st"><span class="chip blue">Scheduled</span></p></div>
+          <div class="vb blue" style="grid-column:2; grid-row:14 / 18"><p class="tp">1:00 to 3:00 PM</p><b>Carla Mendez</b><p class="j">Furnace tune-up</p><p class="st"><span class="chip blue">Scheduled</span></p></div>
+          <div class="vb amber" style="grid-column:3; grid-row:2 / 6"><p class="tp">7:00 to 9:00 AM</p><b>Owen Fischer</b><p class="j">Water heater leaking</p><p class="st"><span class="chip amber">Working</span></p></div>
+          <div class="vb blue" style="grid-column:3; grid-row:7 / 11"><p class="tp">9:30 to 11:30 AM</p><b>Priya Raman</b><p class="j">Kitchen drain clogged</p><p class="st"><span class="chip blue">Scheduled</span></p></div>
+          <div class="vb blue" style="grid-column:3; grid-row:12 / 16"><p class="tp">12:00 to 2:00 PM</p><b>Megan Lowe</b><p class="j">Tankless heater flush</p><p class="st"><span class="chip blue">Scheduled</span></p></div>
+          <div class="vb violet" style="grid-column:4; grid-row:3 / 7"><p class="tp">7:30 to 9:30 AM</p><b>Andre Mitchell</b><p class="j">Heat pump tune-up</p><p class="st"><span class="chip violet">En route</span></p></div>
+          <div class="vb blue" style="grid-column:4; grid-row:8 / 12"><p class="tp">10:00 AM to 12:00 PM</p><b>Rachel Stein</b><p class="j">Weak airflow upstairs</p><p class="st"><span class="chip blue">Scheduled</span></p></div>
+          <div class="vb blue" style="grid-column:4; grid-row:13 / 17"><p class="tp">12:30 to 2:30 PM</p><b>Alan Whitfield</b><p class="j">Furnace inspection</p><p class="st"><span class="chip blue">Scheduled</span></p></div>
+          <div class="now" style="grid-row:3"><span>7:35</span></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="dock"><span class="ph"><svg class="i s4"><use href="#phone"/></svg></span></aside>
+</div>
+</body>
+</html>
