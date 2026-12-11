@@ -31,34 +31,216 @@
     "scene": {
       "label": "Sample call on a Top Shelf Phone line",
       "time": "9:04 PM",
-      "incoming": "Incoming call",
-      "answered": "AI assistant on the line",
+      "incoming": "Calling…",
+      "answered": "AI assistant answered",
       "ai": "AI",
       "caller": "Caller",
       "lines": [
-        {"who": "ai", "text": "Hi, you've reached Everline Home Services. I'm an AI assistant, and I can get you on the schedule."},
-        {"who": "caller", "text": "Our AC stopped blowing cold air tonight."},
-        {"who": "ai", "text": "Sorry to hear that. What's the address?"},
-        {"who": "caller", "text": "2716 Maple Bend Lane in Frisco."},
-        {"who": "ai", "text": "I can send someone Thursday at 9 AM or 1 PM. Which works better?"},
-        {"who": "caller", "text": "9 AM, please."},
-        {"who": "ai", "text": "You're booked for Thursday at 9 AM. Thanks for calling Everline."}
+        {
+          "who": "ai",
+          "text": "Hi, you've reached Everline Home Services. I'm an AI assistant, and I can get you on the schedule."
+        },
+        {
+          "who": "caller",
+          "text": "Our AC stopped blowing cold air tonight."
+        },
+        {
+          "who": "ai",
+          "text": "Sorry to hear that. What's the address?"
+        },
+        {
+          "who": "caller",
+          "text": "2716 Maple Bend Lane in Frisco."
+        },
+        {
+          "who": "ai",
+          "text": "I can send someone Thursday at 9 AM or 1 PM. Which works better?"
+        },
+        {
+          "who": "caller",
+          "text": "9 AM, please."
+        },
+        {
+          "who": "ai",
+          "text": "You're booked for Thursday at 9 AM. Thanks for calling Everline."
+        }
       ],
       "ended": "Call ended. Booked for Thursday, 9:00 AM.",
       "crm": {
-        "nav": ["Today", "Jobs", "Clients", "Inbox", "Schedule"],
+        "window": "Everline Home Services · Top Shelf CRM",
+        "nav": [
+          [
+            "Today",
+            "gauge"
+          ],
+          [
+            "Schedule",
+            "calendar"
+          ],
+          [
+            "Jobs",
+            "wrench"
+          ],
+          [
+            "Customers",
+            "contact-card"
+          ],
+          [
+            "Inbox",
+            "chat-bubbles"
+          ],
+          [
+            "Estimates",
+            "file-text"
+          ],
+          [
+            "Invoices",
+            "receipt"
+          ],
+          [
+            "Reviews",
+            "star"
+          ]
+        ],
         "title": "Schedule",
         "day": "Thursday",
-        "unassigned": "Unassigned",
-        "job": {"time": "9:00 to 10:00 AM", "name": "Dana Ruiz", "need": "AC not cooling", "addr": "2716 Maple Bend Ln, Frisco", "tag": "Booked by AI"},
-        "hours": ["8 AM", "9 AM", "10 AM", "11 AM", "12 PM"],
-        "techs": [
-          {"name": "Kyle Danner", "jobs": [{"start": 0, "span": 2, "time": "8:00 AM", "name": "Luis Ramirez", "need": "Furnace tune-up"}, {"start": 3, "span": 2, "time": "11:00 AM", "name": "Carla Jimenez", "need": "Heat pump check"}]},
-          {"name": "Marcus Hale", "jobs": [{"start": 1, "span": 2, "time": "9:30 AM", "name": "Owen Fischer", "need": "Thermostat swap"}, {"start": 4, "span": 1, "time": "12:00 PM", "name": "Megan Lowe", "need": "AC tune-up"}]},
-          {"name": "Tia Brooks", "jobs": [{"start": 0, "span": 3, "time": "8:00 AM", "name": "Maria Okafor", "need": "Water heater install"}, {"start": 3, "span": 2, "time": "11:30 AM", "name": "Hannah Cole", "need": "Duct cleaning"}]}
+        "search": "Search customers, jobs, addresses",
+        "views": [
+          "Day",
+          "Week"
         ],
-        "toast": {"h": "AI answered a call", "time": "9:04 PM", "body": "Dana Ruiz's AC stopped cooling tonight. Booked for Thursday at 9 AM."}
-      }
+        "hours": [
+          "8 AM",
+          "9 AM",
+          "10 AM",
+          "11 AM",
+          "12 PM",
+          "1 PM",
+          "2 PM"
+        ],
+        "open": "Open",
+        "job": {
+          "s": 1,
+          "d": 1,
+          "time": "9 to 10 AM",
+          "name": "Dana Ruiz",
+          "need": "AC not cooling",
+          "tag": "Booked by AI",
+          "addr": "2716 Maple Bend Ln, Frisco",
+          "tech": "Kyle Danner"
+        },
+        "techs": [
+          {
+            "name": "Kyle Danner",
+            "role": "HVAC",
+            "jobs": [
+              {
+                "s": 0,
+                "d": 1,
+                "time": "8 to 9 AM",
+                "name": "Luis Ramirez",
+                "need": "Furnace tune-up"
+              },
+              {
+                "s": 2.5,
+                "d": 1.5,
+                "time": "10:30 AM to 12 PM",
+                "name": "Carla Jimenez",
+                "need": "Heat pump check"
+              },
+              {
+                "s": 4.5,
+                "d": 1.5,
+                "time": "12:30 to 2 PM",
+                "name": "Priya Nair",
+                "need": "AC tune-up"
+              }
+            ]
+          },
+          {
+            "name": "Marcus Hale",
+            "role": "HVAC",
+            "jobs": [
+              {
+                "s": 0,
+                "d": 1.5,
+                "time": "8 to 9:30 AM",
+                "name": "Ben Whitaker",
+                "need": "Water heater flush"
+              },
+              {
+                "s": 1.5,
+                "d": 1.5,
+                "time": "9:30 to 11 AM",
+                "name": "Owen Fischer",
+                "need": "Thermostat swap"
+              },
+              {
+                "s": 3.5,
+                "d": 1,
+                "time": "11:30 to 12:30",
+                "name": "Megan Lowe",
+                "need": "AC tune-up"
+              }
+            ]
+          },
+          {
+            "name": "Tia Brooks",
+            "role": "Plumbing",
+            "jobs": [
+              {
+                "s": 0,
+                "d": 3,
+                "time": "8 to 11 AM",
+                "name": "Maria Okafor",
+                "need": "Water heater install"
+              },
+              {
+                "s": 3.5,
+                "d": 2,
+                "time": "11:30 AM to 1:30 PM",
+                "name": "Hannah Cole",
+                "need": "Duct cleaning"
+              }
+            ]
+          },
+          {
+            "name": "Sam Ortiz",
+            "role": "Plumbing",
+            "jobs": [
+              {
+                "s": 0.5,
+                "d": 2,
+                "time": "8:30 to 10:30 AM",
+                "name": "Rachel Stein",
+                "need": "Slab leak check"
+              },
+              {
+                "s": 3,
+                "d": 1.5,
+                "time": "11 AM to 12:30 PM",
+                "name": "Derek Huang",
+                "need": "Drain clearing"
+              },
+              {
+                "s": 5,
+                "d": 1,
+                "time": "1 to 2 PM",
+                "name": "Ana Flores",
+                "need": "Toilet repair"
+              }
+            ]
+          }
+        ],
+        "list_h": "Kyle Danner · Thursday",
+        "toast": {
+          "h": "AI answered a call",
+          "time": "9:04 PM",
+          "body": "Dana Ruiz's AC stopped cooling tonight. Booked with Kyle for Thursday at 9 AM."
+        }
+      },
+      "transcript": "Live transcript",
+      "duration": "1:12"
     },
     "sections": {
       "products": {

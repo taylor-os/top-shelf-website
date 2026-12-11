@@ -51,34 +51,60 @@
     });
   }
 
-  // Home hero: a 9pm call plays out once, then the job lands on the schedule. The markup is the
-  // final frame; this hides it and plays it from the ring.
+  // Home hero: a 9pm call plays out once, then the job lands in the open slot on the schedule.
+  // The markup is the final frame; this hides it and plays it from the dial.
   var sc = document.querySelector(".scene-call");
   if (sc) {
-    var q = function (s) { return sc.querySelectorAll(s); };
-    var bubbles = gsap.utils.toArray(q(".sc-b")), typing = sc.querySelector(".sc-typing");
+    var q = function (s) { return sc.querySelectorAll(s); }, one = function (s) { return sc.querySelector(s); };
+    var bubbles = gsap.utils.toArray(q(".sc-b")), typing = one(".sc-typing");
+    var timer = one(".sc-timer"), clock = one(".sc-clock"), endAt = timer.textContent, endClock = clock.textContent;
+    var secs = function (t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; }, total = secs(endAt);
+    var fmt = function (n) { n = Math.round(n); return Math.floor(n / 60) + ":" + ("0" + (n % 60)).slice(-2); };
+    var landed = q(".sc-new, .sc-tag, .sc-li-new"), li = one(".sc-li-new");
     gsap.set(bubbles, { display: "none" });
-    gsap.set(q(".sc-end, .sc-toast, .sc-new"), { autoAlpha: 0 });
-    gsap.set(sc.querySelector(".sc-on"), { display: "none" });
-    gsap.set(sc.querySelector(".sc-in"), { display: "inline" });
-    sc.querySelector(".sc-count").textContent = "0";
-    var call = gsap.timeline({ paused: true, delay: 0.6 });
-    call.fromTo(sc.querySelector(".sc-avatar"), { scale: 1 }, { scale: 1.12, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" })
-      .set(sc.querySelector(".sc-in"), { display: "none" })
-      .set(sc.querySelector(".sc-on"), { display: "inline-flex" });
+    gsap.set(q(".sc-end, .sc-toast"), { autoAlpha: 0 });
+    gsap.set(landed, { autoAlpha: 0 });
+    if (li) gsap.set(li, { display: "none" });
+    gsap.set(one(".sc-on"), { display: "none" });
+    gsap.set(one(".sc-in"), { display: "inline" });
+    clock.textContent = "9:04"; timer.textContent = "0:00";
+    var t = { s: 0 };
+    var call = gsap.timeline({ paused: true, delay: 0.5 });
+    call.fromTo(one(".sc-avatar"), { boxShadow: "0 0 0 0 rgb(228 201 138 / .5)" },
+        { boxShadow: "0 0 0 14px rgb(228 201 138 / 0)", duration: 0.8, repeat: 1, ease: "sine.out" })
+      .set(one(".sc-in"), { display: "none" })
+      .set(one(".sc-on"), { display: "inline-flex" })
+      .addLabel("talk");
     bubbles.forEach(function (b) {
       if (b.classList.contains("sc-ai")) {
-        call.set(typing, { display: "flex" }, "+=0.25").set(typing, { display: "none" }, "+=0.8");
+        call.set(typing, { display: "flex" }, "+=0.2").set(typing, { display: "none" }, "+=0.75");
       } else {
-        call.to({}, { duration: 0.7 });
+        call.to({}, { duration: 0.6 });
       }
-      call.set(b, { display: "block" }).fromTo(b, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" });
+      call.set(b, { display: "block" }).fromTo(b, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" });
     });
-    call.to(sc.querySelector(".sc-end"), { autoAlpha: 1, duration: 0.4 }, "+=0.3")
-      .fromTo(sc.querySelector(".sc-new"), { autoAlpha: 0, y: -14, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, "-=0.1")
-      .call(function () { sc.querySelector(".sc-count").textContent = "1"; })
-      .fromTo(sc.querySelector(".sc-toast"), { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, "+=0.2");
-    ST.create({ trigger: sc, start: "top 85%", once: true, onEnter: function () { call.play(); } });
+    // the call clock runs at call speed: the whole talk maps onto the real 1:12
+    call.fromTo(t, { s: 0 }, { s: total, ease: "none", duration: call.duration() - call.labels.talk,
+      onUpdate: function () { timer.textContent = fmt(t.s); if (t.s > total * 0.6) clock.textContent = endClock === "9:04" ? "9:05" : endClock; } }, "talk");
+    call.to(one(".sc-keys"), { autoAlpha: 0.35, duration: 0.3 }, "+=0.25")
+      .to(one(".sc-end"), { autoAlpha: 1, duration: 0.4 }, "<")
+      .fromTo(one(".sc-slot"), { boxShadow: "0 0 0 0 rgb(228 201 138 / .45)" }, { boxShadow: "0 0 0 10px rgb(228 201 138 / 0)", duration: 0.7, ease: "sine.out" }, "+=0.1")
+      .fromTo(one(".sc-new"), { autoAlpha: 0, y: -22, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, "-=0.35")
+      .fromTo(one(".sc-tag"), { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, "-=0.15");
+    if (li) call.set(li, { display: "flex" }, "<-0.5").fromTo(li, { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, "<");
+    call.fromTo(one(".sc-toast"), { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: "power3.out" }, "+=0.15");
+    // start once the stage is properly on screen, not the moment its top edge peeks in
+    ST.create({ trigger: sc, start: "top 70%", once: true, onEnter: function () { call.play(); } });
+  }
+
+  // While a product screen is on screen, the floating quiz tab steps aside.
+  if ("IntersectionObserver" in window) {
+    var seen = new Set();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); });
+      document.documentElement.classList.toggle("dev-in-view", seen.size > 0);
+    }, { rootMargin: "-15% 0px -15% 0px" });
+    document.querySelectorAll(".scene-call, .stage").forEach(function (el) { io.observe(el); });
   }
 
   // How it fits together: a light runs the line and each step lights as it passes.
@@ -112,7 +138,10 @@
       defaults: { ease: "power2.inOut", duration: 1 },
       scrollTrigger: {
         trigger: sec.querySelector(".stage-pin"), start: "top top",
-        end: "+=" + beats.length * 90 + "%", pin: true, scrub: 0.7
+        end: "+=" + beats.length * 90 + "%", pin: true, scrub: 0.7,
+        // come to rest on a step, never between two
+        snap: { snapTo: function (v) { var d = tl.duration(), t = v * d; return t > beats.length - 0.8 ? v : Math.round(t) / d; },
+                duration: { min: 0.2, max: 0.6 }, delay: 0.08, ease: "power2.inOut" }
       },
       onUpdate: function () {
         var i = Math.min(beats.length - 1, Math.round(tl.time()));
@@ -123,13 +152,14 @@
     beats.forEach(function (b, i) {
       if (!i) return;
       var prev = beats[i - 1];
-      // Out over [i-0.6, i-0.3], in over [i-0.3, i], then hold: copy never overlaps.
-      tl.to(prev.querySelector(".beat-copy"), { y: -50, opacity: 0, duration: 0.3 }, i - 0.6)
-        .to(prev.querySelector(".beat-shot"), { scale: 0.9, opacity: 0, filter: "blur(6px)", duration: 0.3 }, i - 0.6)
-        .set(prev, { opacity: 0 }, i - 0.3)
-        .set(b, { opacity: 1 }, i - 0.3)
-        .fromTo(b.querySelector(".beat-copy"), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, i - 0.3)
-        .fromTo(b.querySelector(".beat-shot"), { scale: 1.08, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.3 }, i - 0.3);
+      // A quick swap centred on i-0.5 (where the rail label changes too): out over [i-0.62, i-0.5],
+      // in over [i-0.5, i-0.34], then the step holds sharp for most of its scroll.
+      tl.to(prev.querySelector(".beat-copy"), { y: -24, opacity: 0, duration: 0.12 }, i - 0.62)
+        .to(prev.querySelector(".beat-shot"), { y: -16, scale: 0.98, opacity: 0, duration: 0.12 }, i - 0.62)
+        .set(prev, { opacity: 0 }, i - 0.5)
+        .set(b, { opacity: 1 }, i - 0.5)
+        .fromTo(b.querySelector(".beat-copy"), { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.16 }, i - 0.5)
+        .fromTo(b.querySelector(".beat-shot"), { y: 24, scale: 1.02, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.16 }, i - 0.5);
     });
     tl.to({}, { duration: 0.4 });
     return function () { sec.classList.remove("is-live"); };
