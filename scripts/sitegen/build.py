@@ -155,8 +155,8 @@ def laptop(kind, src, alt, w, h, label, lazy, cls, sizes=None):
             f'<div class="lap-screen">{img(src, alt, w, h, lazy, sizes)}</div><div class="lap-base" aria-hidden="true"></div>{lab}</figure>')
 
 
-def desk(src, alt, label="", lazy=True, cls="", sizes=None):
-    return laptop("dev-desk", src, alt, 1600, 900, label, lazy, cls, sizes)
+def desk(src, alt, label="", lazy=True, cls="", sizes=None, w=1600, h=900):
+    return laptop("dev-desk", src, alt, w, h, label, lazy, cls, sizes)
 
 
 def phone(src, alt, label="", lazy=True, cls="", sizes=None):
@@ -1002,7 +1002,7 @@ def walkthrough(cx):
     w = C["dealers_walkthrough"]
     blocks = []
     for r in w["roles"]:
-        figs = "".join(f'<li class="reveal">{(desk if sc["kind"] == "desktop" else phone)(f"{cx.pre}assets/dealers/{sc["file"]}", sc["alt"], "Sample screens · " + sc["role"], cls="wt-" + sc["kind"])}'
+        figs = "".join(f'<li class="reveal">{(desk(f"{cx.pre}assets/dealers/{sc["file"]}", sc["alt"], "Sample screens · " + sc["role"], cls="wt-desktop", w=1280, h=800) if sc["kind"] == "desktop" else phone(f"{cx.pre}assets/dealers/{sc["file"]}", sc["alt"], "Sample screens · " + sc["role"], cls="wt-phone"))}'
                        f'<p class="cap">{e(sc["caption"])}</p></li>' for sc in r["screens"])
         shots = f'<ul class="wt-shots">{figs}</ul>' if figs else ""
         blocks.append(f'''<article class="wt" id="walkthrough-{r["key"]}" aria-labelledby="wt-h-{r["key"]}">{eyebrow(r["eyebrow"])}

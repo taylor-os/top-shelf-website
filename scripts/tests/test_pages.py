@@ -552,3 +552,25 @@ def test_every_phone_price_answer_and_meta_has_overage():
     for p in check.page_paths():
         m = re.search(r'<meta name="description" content="([^"]*)"', check.read(p))
         assert not (m and price.search(m.group(1))) or OVERAGE.search(m.group(1)), p
+
+
+def test_every_side_panel_opens_with_a_render():
+    for pg, n in (("index.html", 8), ("crm.html", 4)):
+        html = check.read(pg)
+        dialogs = re.findall(r'<dialog class="sp".*?</dialog>', html, re.S)
+        assert len(dialogs) == n == html.count("data-sp=\"sp-"), pg
+        for d in dialogs:
+            assert re.search(r'^<dialog[^>]*>\s*<div class="sp-in">\s*<button[^>]*sp-x.*?</button>\s*<div class="sp-vis[^"]*">.*?<img ', d, re.S), d[:120]
+
+
+def test_srcset_files_exist_at_their_stated_width():
+    from pathlib import Path
+    from PIL import Image
+    root = Path(build.ROOT)
+    for pg in ("index.html", "crm.html"):
+        for ss in re.findall(r'srcset="([^"]+)"', check.read(pg)):
+            for part in ss.split(","):
+                url, w = part.split()
+                f = root / url.split("?")[0]
+                assert f.is_file(), url
+                assert Image.open(f).width == int(w[:-1]), url
