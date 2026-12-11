@@ -270,7 +270,7 @@ def test_industries_picker():
     assert all('aria-checked="false"' in c for c in chips[1:])
     for c in chips:
         for attr in ("data-web", "data-crm"):
-            assert (build.ROOT / re.search(attr + r'="([^"]+)"', c).group(1)).is_file()
+            assert (build.ROOT / re.search(attr + r'="([^"?]+)', c).group(1)).is_file()
     assert 'id="your-business"' in s and 'href="crm.html#your-business"' in s
     assert "assets/site/picker.js" in s
     assert len(re.findall(r'<article class="ind"', s)) == 12            # the no-JS rows stay

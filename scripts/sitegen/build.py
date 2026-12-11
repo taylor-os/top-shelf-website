@@ -82,7 +82,8 @@ CAPS["salon-spa"]["built_around"] = "Built around each person's chair, color pro
 def ver(src):
     """Asset URL with a short content hash, so a changed CSS/JS file is never served stale from a browser cache."""
     import hashlib
-    return f"{src}?v={hashlib.sha1((ROOT / src).read_bytes()).hexdigest()[:8]}"
+    f = ROOT / src
+    return f"{src}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}" if f.is_file() else src
 
 
 GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
@@ -112,10 +113,10 @@ class Ctx:
         self.pre = "../" * depth            # to the site root
 
     def crm_img(self, slug, file):
-        return f"{self.pre}assets/img/crm/industries/{slug}/{file}"
+        return self.pre + ver(f"assets/img/crm/industries/{slug}/{file}")
 
     def web_img(self, p, kind="d"):
-        return f"{self.pre}assets/img/websites/{site_base(p)}-home-{kind}.webp"
+        return self.pre + ver(f"assets/img/websites/{site_base(p)}-home-{kind}.webp")
 
     def live(self, p):
         return f"{self.pre}{p['website_dir']}/index.html"
@@ -217,7 +218,7 @@ def call_scene(sc, biz):
     initial = biz[0]
     return f'''<div class="hero-stage scene-call" role="group" aria-label="{e(sc["label"])}, {e(biz)}">
   <div class="sc-grid">
-    <figure class="sc-phone"><div class="sc-ph">
+    <figure class="dev dev-phone sc-phone"><div class="phone-body"><div class="sc-ph">
       <div class="sc-status" aria-hidden="true"><span class="sc-clock">{e(sc["time"].split()[0])}</span><span class="sc-island"></span>
         <span class="sc-icons"><span class="sc-sig"><i></i><i></i><i></i><i></i></span><span class="sc-bat"></span></span></div>
       <div class="sc-call"><span class="sc-avatar" aria-hidden="true">{e(initial)}</span><p class="sc-biz">{e(biz)}</p>
@@ -226,8 +227,8 @@ def call_scene(sc, biz):
       <ol class="sc-chat">{lines}<li class="sc-typing" aria-hidden="true"><i></i><i></i><i></i></li></ol>
       <p class="sc-end">{e(sc["ended"])}</p>
       <div class="sc-keys" aria-hidden="true"><span></span><span></span><span></span><span class="sc-hang"></span></div>
-    </div><figcaption class="sc-cap">{e(sc["label"])}</figcaption></figure>
-    <div class="sc-app" aria-hidden="true">
+    </div></div><figcaption class="sc-cap">{e(sc["label"])}</figcaption></figure>
+    <figure class="dev dev-lap dev-desk sc-lap"><div class="lap-screen"><div class="sc-app" aria-hidden="true">
       <div class="sc-bar"><span class="sc-dots"><i></i><i></i><i></i></span><span>{e(c["window"])}</span></div>
       <div class="sc-body">
         <div class="sc-side"><p class="sc-co"><span>{e(initial)}</span>{e(biz)}</p><ul class="sc-nav">{nav}</ul></div>
@@ -239,7 +240,7 @@ def call_scene(sc, biz):
       </div>
       <div class="sc-mini"><p class="sc-mini-h">{e(c["list_h"])}</p><ol class="sc-list">{lst}</ol></div>
       <div class="sc-toast"><p class="sc-toast-h">{e(t["h"])} <span>{e(t["time"])}</span></p><p>{e(t["body"])}</p></div>
-    </div>
+    </div></div><div class="lap-base" aria-hidden="true"></div></figure>
   </div>
 </div>'''
 
@@ -503,7 +504,8 @@ def home():
         beats.append(f'''<li class="beat"><div class="beat-copy"><p class="beat-n">0{i + 1}</p>
 <h3 class="beat-h">{e(title)}</h3><p class="beat-sub">{e(cd["title"])}</p><p>{e(cd["body"])}</p></div>
 <div class="beat-shot">{fig}</div></li>''')
-        rail.append(f"<li>{e(title)}</li>")
+        rail.append(f'<li><p class="rail-h"><span>0{i + 1}</span>{e(title)}</p>'
+                    f'<div class="rail-more"><div><p class="rail-sub">{e(cd["title"])}</p><p>{e(cd["body"])}</p></div></div></li>')
 
     cards = []
     for p in PAIRS:

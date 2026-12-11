@@ -151,6 +151,13 @@
       }
     });
     rail[0] && rail[0].classList.add("is-on");
+    // a click on a step title scrolls the stage to that step
+    rail.forEach(function (r, k) {
+      r.addEventListener("click", function () {
+        var st = tl.scrollTrigger, y = st.start + (st.end - st.start) * (k / tl.duration());
+        if (lenis) lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
+      });
+    });
     beats.forEach(function (b, i) {
       if (!i) return;
       var prev = beats[i - 1];

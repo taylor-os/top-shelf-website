@@ -1122,3 +1122,48 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 .sc-keys .sc-hang::before{display:none}
 .sc-keys .sc-hang::after{--k:url(../icons/phone.svg);background:#fff;transform:rotate(135deg)}
 .sc-bell::before{content:"";position:absolute;inset:8px;background:#cfd8db;-webkit-mask:url(../icons/bell.svg) center/contain no-repeat;mask:url(../icons/bell.svg) center/contain no-repeat}
+/* CRM stage: the five steps stack on the left; the one on screen opens to show its words, the screen sits on the right */
+@media (min-width:960px) and (min-height:620px){
+  :root[data-ly] .stage.is-live .stage-pin{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(32px,3.5vw,56px);align-content:stretch;max-width:var(--wrap);margin:0 auto;padding-left:20px;padding-right:20px;height:100vh}
+  :root[data-ly] .stage.is-live .stage-head{grid-column:1 / -1;padding:0;max-width:none}
+  :root[data-ly] .stage.is-live .rail{grid-column:1;grid-row:2;align-self:center;position:static;display:flex;flex-direction:column;gap:0;width:auto;max-width:none;margin:0;padding:0;font:inherit;letter-spacing:normal;text-transform:none;color:var(--muted)}
+  :root[data-ly] .stage.is-live .beats{grid-column:2;grid-row:2;width:auto;max-width:none;height:auto;margin:1.5vh 0 28px}
+  :root[data-ly] .stage.is-live .beat.beat{inset:0;grid-template-columns:minmax(0,1fr)}
+  :root[data-ly] .stage.is-live .beat.beat .beat-shot{grid-column:1}
+  :root[data-ly] .stage.is-live .beat.beat .beat-copy{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .stage.is-live .rail li{display:block;padding:16px 0 16px 18px;border-left:2px solid var(--line2);cursor:pointer;transition:border-color .35s,color .35s}
+  .stage.is-live .rail li::before{display:none}
+  .stage.is-live .rail li.is-on{border-left-color:var(--acc);color:var(--text)}
+  .stage.is-live .rail-h{display:flex;align-items:baseline;gap:12px;font:600 clamp(1.05rem,1.3vw,1.2rem)/1.25 var(--disp);letter-spacing:-.01em;transition:font-size .35s,color .35s}
+  .stage.is-live .rail-h span{font:500 .72rem/1 var(--mono);letter-spacing:.12em;color:var(--muted);transition:color .35s}
+  .stage.is-live .rail li.is-on .rail-h{font-size:clamp(1.5rem,2vw,1.95rem);color:var(--text)}
+  .stage.is-live .rail li.is-on .rail-h span{color:var(--acc-hi)}
+  .stage.is-live .rail li:not(.is-on):hover{color:var(--text2)}
+  .stage.is-live .rail-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+  .stage.is-live .rail li.is-on .rail-more{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .35s .12s}
+  .stage.is-live .rail-more > div{min-height:0;overflow:hidden;padding-left:calc(.72rem * 2.2 + 12px)}
+  .stage.is-live .rail-sub{margin:12px 0 6px;color:var(--text);font-weight:600}
+  .stage.is-live .rail-more p:last-child{font-size:.95rem;line-height:1.5;color:var(--text2)}
+  :root[data-lv="4"][data-st] .stage .rail li.is-on{color:var(--text)}
+}
+@media (prefers-reduced-motion:reduce){.stage.is-live .rail-more,.stage.is-live .rail-h{transition:none}}
+/* home hero as one package: the CRM in the approved laptop frame (16:9 screen), the phone in the approved
+   phone frame (585x1266) laid over the laptop's bottom right, the same pairing as the screens further down */
+.sc-phone::before,.sc-phone::after{display:none}
+.sc-phone .phone-body{position:relative}
+.sc-ph{aspect-ratio:585/1266;border-radius:16px;box-shadow:none}
+.sc-lap .lap-screen{position:relative}
+.sc-lap .sc-app{border-radius:3px}
+@media (min-width:960px){
+  .sc-grid{display:block;position:relative;width:fit-content;margin:0 auto;padding:0 96px 0 0}
+  .sc-lap{width:min(940px,calc(100vw - 200px),calc((100vh - 450px) * 1.97))}
+  .sc-lap .sc-app{height:auto;aspect-ratio:16/9;zoom:.76}
+  .sc-phone{position:absolute;z-index:3;right:0;bottom:-5%;width:min(206px,22%);margin:0}
+  .sc-phone .sc-cap{position:absolute;top:calc(100% + 10px);right:0;margin:0}
+  .sc-toast{right:150px}
+}
+@media (max-width:959px){
+  .sc-lap{margin:0}
+  .sc-lap .lap-screen{margin:0;padding:0;background:none;box-shadow:none;border-radius:14px}
+  .sc-lap .lap-base{display:none}
+}
