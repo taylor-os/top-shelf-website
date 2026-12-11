@@ -964,7 +964,7 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 .sc-keys span{width:34px;height:34px;border-radius:50%;background:#1b2328}
 .sc-keys .sc-hang{background:#e5484d;position:relative}
 .sc-keys .sc-hang::before{content:"";position:absolute;inset:14px 9px;border-radius:4px;background:#fff}
-.sc-cap{white-space:nowrap}
+.sc-cap{text-align:center}
 
 /* the CRM window: the schedule the job lands on */
 .sc-app{position:relative;display:flex;flex-direction:column;border-radius:14px;background:var(--ap-bg);color:var(--ap-text);font:400 .8rem/1.35 var(--body);overflow:hidden;
@@ -1034,7 +1034,7 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
   .sc-b{font-size:.64rem;padding:5px 8px;max-width:92%}
   .sc-end{font-size:.6rem;padding:6px 4px}
   .sc-keys{display:none}
-  .sc-cap{position:absolute;left:0;right:0;bottom:-34px;margin:0 auto}
+  .sc-cap{position:absolute;left:0;right:0;top:calc(100% + 8px);margin:0 auto}
   .sc-app{margin:0 0 4%;box-shadow:0 0 0 1px rgb(201 168 106 / .5),0 30px 60px -20px rgb(0 0 0 / .9)}
   .sc-bar,.sc-body{display:none}
   .sc-mini{display:block;padding:12px 10px 10px}
@@ -1162,7 +1162,7 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
   .fit .sc-ph{width:236px}
   /* the same size as the approved phones in the CRM stage below */
   .sc-phone{position:absolute;z-index:3;right:0;bottom:calc(var(--ph) * -.2);width:var(--ph);margin:0}
-  .sc-phone .sc-cap{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);margin:0}
+  .sc-phone .sc-cap{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);margin:0;max-width:none;white-space:nowrap}
   .sc-toast{right:220px}
 }
 @media (max-width:959px){
