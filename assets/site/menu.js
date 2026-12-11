@@ -29,6 +29,7 @@
   var els = [].slice.call(document.querySelectorAll("[data-fit]"));
   if (!els.length) return;
   var wide = window.matchMedia("(min-width: 960px)");
+  document.documentElement.classList.add("fit");
   function fit() {
     els.forEach(function (el) {
       var p = el.parentElement, cs = getComputedStyle(p);
