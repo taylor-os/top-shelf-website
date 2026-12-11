@@ -1154,7 +1154,7 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 .sc-lap .sc-app{border-radius:3px}
 @media (min-width:960px){
   .sc-grid{--ph:calc(min(100vh - 300px,620px) * .462);display:block;position:relative;width:fit-content;margin:0 auto 32px;padding:calc(var(--ph) * .42) calc(var(--ph) * .7 - 46px) 0 0}
-  .sc-lap{width:min(940px,calc(100vw - 200px),max(760px,calc((100vh - 450px) * 1.97)))}
+  .sc-lap{width:min(940px,calc(100vw - 240px),max(760px,calc((100vh - 450px) * 1.97)))}
   /* without JS the screens reflow to the frame; with JS (html.fit) they are laid out at one
      design width and menu.js zooms them to the frame, so they shrink like a screenshot */
   .sc-lap .sc-app{height:auto;aspect-ratio:16/9;zoom:.76}
