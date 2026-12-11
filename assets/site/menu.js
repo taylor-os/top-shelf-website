@@ -22,3 +22,21 @@
   if (wide.addEventListener) wide.addEventListener("change", onChange);
   else wide.addListener(onChange);
 })();
+
+/* Home hero: the live CRM and phone screens are laid out at one design width (data-fit)
+   and zoomed to fill their frames, so they shrink like a screenshot instead of reflowing. */
+(function () {
+  var els = [].slice.call(document.querySelectorAll("[data-fit]"));
+  if (!els.length) return;
+  var wide = window.matchMedia("(min-width: 960px)");
+  function fit() {
+    els.forEach(function (el) {
+      var p = el.parentElement, cs = getComputedStyle(p);
+      var w = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      el.style.zoom = wide.matches && w > 0 ? (w / +el.dataset.fit).toFixed(4) : "";
+    });
+  }
+  fit();
+  if (window.ResizeObserver) { var ro = new ResizeObserver(fit); els.forEach(function (el) { ro.observe(el.parentElement); }); }
+  else window.addEventListener("resize", fit);
+})();

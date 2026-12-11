@@ -152,11 +152,13 @@
     });
     rail[0] && rail[0].classList.add("is-on");
     // a click on a step title scrolls the stage to that step
-    rail.forEach(function (r, k) {
-      r.addEventListener("click", function () {
+    var go = rail.map(function (r, k) {
+      var f = function () {
         var st = tl.scrollTrigger, y = st.start + (st.end - st.start) * (k / tl.duration());
         if (lenis) lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
-      });
+      };
+      r.addEventListener("click", f);
+      return f;
     });
     beats.forEach(function (b, i) {
       if (!i) return;
@@ -171,7 +173,7 @@
         .fromTo(b.querySelector(".beat-shot"), { y: 24, scale: 1.02, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.16 }, i - 0.5);
     });
     tl.to({}, { duration: 0.4 });
-    return function () { sec.classList.remove("is-live"); };
+    return function () { sec.classList.remove("is-live"); rail.forEach(function (r, k) { r.removeEventListener("click", go[k]); }); };
   });
 
   // Website + CRM meet in the middle as each pair scrolls into view.

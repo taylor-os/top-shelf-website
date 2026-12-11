@@ -1126,7 +1126,7 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 @media (min-width:960px) and (min-height:620px){
   :root[data-ly] .stage.is-live .stage-pin{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(32px,3.5vw,56px);align-content:stretch;max-width:var(--wrap);margin:0 auto;padding-left:20px;padding-right:20px;height:100vh}
   :root[data-ly] .stage.is-live .stage-head{grid-column:1 / -1;padding:0;max-width:none}
-  :root[data-ly] .stage.is-live .rail{grid-column:1;grid-row:2;align-self:center;position:static;display:flex;flex-direction:column;gap:0;width:auto;max-width:none;margin:0;padding:0;font:inherit;letter-spacing:normal;text-transform:none;color:var(--muted)}
+  :root[data-ly] .stage.is-live .rail{grid-column:1;grid-row:2;align-self:start;margin-top:max(2vh,calc((100vh - 760px) / 2)) !important;position:static;display:flex;flex-direction:column;gap:0;width:auto;max-width:none;margin:0;padding:0;font:inherit;letter-spacing:normal;text-transform:none;color:var(--muted)}
   :root[data-ly] .stage.is-live .beats{grid-column:2;grid-row:2;width:auto;max-width:none;height:auto;margin:1.5vh 0 28px}
   :root[data-ly] .stage.is-live .beat.beat{inset:0;grid-template-columns:minmax(0,1fr)}
   :root[data-ly] .stage.is-live .beat.beat .beat-shot{grid-column:1}
@@ -1156,8 +1156,10 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 .sc-lap .sc-app{border-radius:3px}
 @media (min-width:960px){
   .sc-grid{display:block;position:relative;width:fit-content;margin:0 auto;padding:0 96px 0 0}
-  .sc-lap{width:min(940px,calc(100vw - 200px),calc((100vh - 450px) * 1.97))}
-  .sc-lap .sc-app{height:auto;aspect-ratio:16/9;zoom:.76}
+  .sc-lap{width:min(940px,calc(100vw - 200px),max(760px,calc((100vh - 450px) * 1.97)))}
+  /* laid out at 1000px wide and zoomed to the frame by menu.js; .76 is the no-JS fallback */
+  .sc-lap .sc-app{width:1000px;height:562.5px;zoom:.76}
+  .sc-ph{width:206px}
   .sc-phone{position:absolute;z-index:3;right:0;bottom:-5%;width:min(206px,22%);margin:0}
   .sc-phone .sc-cap{position:absolute;top:calc(100% + 10px);right:0;margin:0}
   .sc-toast{right:150px}
