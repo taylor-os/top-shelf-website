@@ -9,18 +9,18 @@
   /* shown ~300px wide on the site: keep text >= 17px CSS (about 26px in the 585px render) */
   .statusbar { height: 38px; font-size: 17px; }
   .phone { padding-bottom: 0; }
-  .m-bar { min-height: 56px; padding: 2px 12px 8px 8px; gap: 8px; border-bottom: 1px solid var(--line); }
+  .m-bar { min-height: 52px; padding: 0 12px 6px 8px; gap: 8px; border-bottom: 1px solid var(--line); }
   .m-bar a { width: 34px; color: rgb(var(--b-600)); }
   .m-bar .av { width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center; font-size: 15px; font-weight: 600; }
   .m-bar .t { font-size: 19px; line-height: 23px; }
   .m-bar .t small { font-size: 17px; line-height: 22px; }
   .m-bar .call { width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; color: rgb(var(--b-600)); }
-  .chat { gap: 5px; padding: 6px 12px 10px; }
-  .day-sep { margin: 4px 0 1px; font-size: 16px; letter-spacing: .04em; text-transform: none; font-weight: 600; color: var(--muted); }
-  .msg { font-size: 17px; line-height: 1.33; padding: 7px 12px; max-width: 88%; border-radius: 18px; }
+  .chat { gap: 4px; padding: 4px 12px 8px; }
+  .day-sep { margin: 2px 0 0; font-size: 16px; letter-spacing: .04em; text-transform: none; font-weight: 600; color: var(--muted); }
+  .msg { font-size: 17px; line-height: 1.3; padding: 6px 12px; max-width: 88%; border-radius: 18px; }
   .msg.in { max-width: 80%; }
   .msg a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-  .msg-t { font-size: 16px; padding: 3px 4px 0; }
+  .msg-t { font-size: 16px; line-height: 21px; padding: 2px 4px 0; }
   .msg-t .tag { color: rgb(var(--b-600)); }
 </style>
 </head>
@@ -44,9 +44,10 @@
     <span class="day-sep">Tue, Dec 2</span>
     <p class="msg-t r"><span class="tag">Sent by Kyle</span> · 7:41 AM</p>
     <div class="msg out">Kyle from Everline is on the way, about 20 minutes out.</div>
-    <p class="msg-t r">9:52 AM</p>
-    <div class="msg out">Here's your invoice for $391.81: <a>pay.everlinehome.com/i/1047</a></div>
-    <div class="msg out">Paid, thank you. Receipt: <a>pay.everlinehome.com/r/1047</a></div>
+    <p class="msg-t r"><span class="tag">Sent by Kyle</span> · 9:14 AM</p>
+    <div class="msg out">Here's your estimate from Kyle with two options: <a>pay.everlinehome.com/e/1047</a></div>
+    <p class="msg-t r"><span class="tag">Automatic</span> · 9:49 AM</p>
+    <div class="msg out">Paid $391.81 by card. Thanks, Gloria! Receipt: <a>pay.everlinehome.com/r/1047</a></div>
     <p class="msg-t r"><span class="tag">Automatic</span> · 10:30 AM</p>
     <div class="msg out">Thanks for choosing Everline, Gloria. If Kyle took good care of you, a quick Google review helps a small business a lot: <a>everlinehome.com/review</a></div>
     <div class="msg in">Done! Kyle was great, house is warm again.</div>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today · Everline Home Services</title>
+<link rel="stylesheet" href="../../../kit/kit.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<style>
+  /* Laid out for a 1000x547 CSS viewport (render_beats.py scales it to 1600x876): keep text >= 15px, labels >= 14px.
+     desktop chrome shared by the beat screens: grouped nav, owner/company block, search */
+  :root { --sidebar: 204px; --dock: 44px; }
+  .side .brand { height: auto; align-items: flex-start; gap: 10px; padding: 12px 14px 8px; font-size: 15px; line-height: 19px; }
+  .side .brand img { width: 30px; height: 30px; display: block; margin-top: 1px; }
+  .side .brand small { display: block; font-size: 14px; font-weight: 400; line-height: 19px; color: var(--on-em-dim); margin-top: 3px; }
+  .nav { gap: 0; padding: 0 8px; }
+  .nav a { gap: 10px; padding: 4px 10px; font-size: 15px; line-height: 21px; border-radius: 10px; }
+  .nav a svg.i { width: 18px; height: 18px; }
+  .nav .sec { padding: 7px 10px 1px; font-size: 13.5px; line-height: 18px; letter-spacing: .06em; }
+  .nav .badge { height: 20px; min-width: 20px; line-height: 20px; font-size: 13px; }
+  .dock { padding-top: 10px; }
+  .dock .ph { width: 32px; height: 32px; }
+  .band { align-items: center; gap: 12px; padding: 12px 20px 8px; }
+  .band h1 { font-size: 26px; line-height: 32px; }
+  .band .search { display: flex; align-items: center; gap: 8px; width: 290px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+  .band .search svg { width: 18px; height: 18px; }
+  .page { padding: 4px 20px 12px; }
+
+  .band .sub { margin-top: 0; font-size: 15px; line-height: 20px; }
+  .page { padding-bottom: 6px; }
+  /* today */
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .kpis .tile { padding: 9px 12px 10px; }
+  .kpis .l { font-size: 14px; line-height: 18px; color: var(--muted); }
+  .kpis .v { margin-top: 2px; font-size: 24px; line-height: 30px; }
+  .kpis .s { margin-top: 1px; font-size: 14px; line-height: 18px; color: var(--muted); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 12px; align-items: start; }
+  .lab { display: flex; align-items: center; gap: 8px; margin: 0 2px 6px; font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: .1em; color: var(--ink-2); }
+  .lab .count { padding: 0 7px; border-radius: 999px; background: var(--tint); font-size: 13.5px; letter-spacing: 0; }
+  .lab .go { margin-left: auto; font-size: 14px; letter-spacing: 0; color: rgb(var(--b-600)); }
+  .jr { display: flex; align-items: center; gap: 12px; padding: 12px 12px; }
+  .jr + .jr { border-top: 1px solid var(--line-soft); }
+  .jr .tm { width: 56px; flex-shrink: 0; text-align: center; padding: 6px 0; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line-soft); }
+  .jr .tm b { display: block; font-size: 16px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .jr .tm small { display: block; font-size: 13px; line-height: 16px; color: var(--muted-2); font-weight: 600; }
+  .jr .tx { flex: 1; min-width: 0; }
+  .jr .n { display: flex; align-items: center; gap: 8px; font-size: 15.5px; line-height: 20px; font-weight: 600; }
+  .jr .n .chip { margin-left: auto; font-size: 13px; line-height: 18px; padding: 0 9px; }
+  .chip.violet { background: var(--violet-soft); color: var(--violet); }
+  .jr .w { font-size: 15px; line-height: 20px; color: rgb(var(--b-600)); }
+  .jr .a { font-size: 14px; line-height: 19px; color: var(--muted); }
+  .jr.pick { background: rgb(var(--b-500) / .08); box-shadow: inset 3px 0 0 rgb(var(--b-500)); }
+  .at { display: flex; align-items: center; gap: 10px; padding: 9px 12px; }
+  .at + .at { border-top: 1px solid var(--line-soft); }
+  .at .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; background: rgb(var(--b-500) / .14); color: rgb(var(--b-700)); }
+  .at .ic svg { width: 17px; height: 17px; }
+  .at b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; }
+  .at span { display: block; font-size: 14px; line-height: 19px; color: var(--muted); }
+  .ai { margin-top: 10px; padding: 8px 12px 9px; }
+  .ai .hd { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; color: rgb(var(--b-700)); }
+  .ai .hd small { margin-left: auto; font-size: 14px; font-weight: 400; color: var(--muted); }
+  .ai .st { margin-top: 6px; }
+  .ai .st p { font-size: 15px; line-height: 21px; color: var(--ink-2); }
+  .ai .st b { display: inline-block; min-width: 18px; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .ai .hl { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line-soft); font-size: 14.5px; line-height: 19px; color: var(--muted); }
+  .ai .hl b { font-weight: 600; color: var(--ink-2); }
+</style>
+</head>
+<body class="t-everline">
+<script src="../../../kit/icons.js"></script>
+<div class="app has-dock">
+
+  <aside class="side">
+    <div class="brand"><img src="../../../../../websites/everline-home-services/assets/logo-mark.svg" alt=""><span>Everline Home Services<small>Ray Ellis · Owner</small></span></div>
+    <nav class="nav">
+      <p class="sec">Every day</p>
+      <a class="on"><svg class="i"><use href="#home"/></svg><span class="lbl">Today</span></a>
+      <a><svg class="i"><use href="#calendar-days"/></svg><span class="lbl">Schedule</span></a>
+      <a><svg class="i"><use href="#wrench-screwdriver"/></svg><span class="lbl">Jobs</span></a>
+      <a><svg class="i"><use href="#users"/></svg><span class="lbl">Customers</span></a>
+      <a><svg class="i"><use href="#inbox"/></svg><span class="lbl">Inbox</span><span class="badge">2</span></a>
+      <p class="sec">Money</p>
+      <a><svg class="i"><use href="#document-text"/></svg><span class="lbl">Estimates</span></a>
+      <a><svg class="i"><use href="#banknotes"/></svg><span class="lbl">Invoices</span></a>
+      <p class="sec">Grow</p>
+      <a><svg class="i"><use href="#star"/></svg><span class="lbl">Reviews</span></a>
+      <a><svg class="i"><use href="#bolt"/></svg><span class="lbl">Automations</span></a>
+      <p class="sec">Setup</p>
+      <a><svg class="i"><use href="#user-group"/></svg><span class="lbl">Team</span></a>
+      <a><svg class="i"><use href="#cog-6-tooth"/></svg><span class="lbl">Settings</span></a>
+      <a><svg class="i"><use href="#question-mark-circle"/></svg><span class="lbl">Help</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="band">
+      <div><h1>Good morning, Ray</h1><p class="sub">Tue, Dec 2 · 7:35 AM · <b>9 jobs today</b> · 3 things need you</p></div>
+      <div class="right"><span class="search"><svg class="i"><use href="#magnifying-glass"/></svg>Search customers, jobs, addresses</span></div>
+    </header>
+
+    <div class="page">
+      <div class="kpis">
+        <div class="tile"><p class="l">Jobs today</p><p class="v">9</p><p class="s">3 per tech</p></div>
+        <div class="tile"><p class="l">Booked</p><p class="v">14</p><p class="s">this week</p></div>
+        <div class="tile"><p class="l">Unpaid</p><p class="v amber">$1,284.50</p><p class="s">3 invoices</p></div>
+        <div class="tile"><p class="l">Open estimates</p><p class="v">4</p><p class="s">$11,540 total</p></div>
+        <div class="tile"><p class="l">New reviews</p><p class="v green">3</p><p class="s">this week</p></div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <p class="lab">NEXT UP<span class="count">4 of 9</span><span class="go">Schedule</span></p>
+          <div class="card clip">
+            <div class="jr"><div class="tm"><b>7:30</b><small>AM</small></div><div class="tx"><p class="n">Andre Mitchell<span class="chip violet">En route</span></p><p class="w">Heat pump tune-up</p><p class="a">7716 Legacy Dr, Plano · Tia Brooks</p></div></div>
+            <div class="jr pick"><div class="tm"><b>8:00</b><small>AM</small></div><div class="tx"><p class="n">Gloria Banks<span class="chip blue">Scheduled</span></p><p class="w">No heat, furnace won't light · booked by AI</p><p class="a">4418 Hollow Creek Dr, McKinney · Kyle Danner</p></div></div>
+            <div class="jr"><div class="tm"><b>9:30</b><small>AM</small></div><div class="tx"><p class="n">Priya Raman<span class="chip blue">Scheduled</span></p><p class="w">Kitchen drain clogged</p><p class="a">2205 Stonebrook Pkwy, Frisco · Marcus Hale</p></div></div>
+            <div class="jr"><div class="tm"><b>10:00</b><small>AM</small></div><div class="tx"><p class="n">Rachel Stein<span class="chip blue">Scheduled</span></p><p class="w">Weak airflow upstairs</p><p class="a">2801 Eldorado Pkwy, McKinney · Tia Brooks</p></div></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="lab">NEEDS ATTENTION<span class="count">3</span></p>
+          <div class="card clip">
+            <div class="at"><span class="ic"><svg class="i"><use href="#chat-bubble-left"/></svg></span><div><b>Derrick Owens · 6:52 AM</b><span>Any opening for the water heater?</span></div></div>
+            <div class="at"><span class="ic"><svg class="i"><use href="#chat-bubble-left"/></svg></span><div><b>Priya Raman · 7:10 AM</b><span>Gate code is 4412</span></div></div>
+            <div class="at"><span class="ic"><svg class="i"><use href="#document-text"/></svg></span><div><b>Brenda Kowalski · $2,180.00</b><span>Softener estimate, not approved</span></div></div>
+          </div>
+          <div class="card ai">
+            <p class="hd"><svg class="i s4"><use href="#sparkles"/></svg>AI receptionist<small>since Mon</small></p>
+            <div class="st"><p><b>6</b> calls answered</p><p><b>4</b> jobs booked</p><p><b>2</b> missed calls texted back</p></div>
+            <p class="hl">Mon 2:14 AM: <b>Gloria Banks</b>, booked</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="dock"><span class="ph"><svg class="i s4"><use href="#phone"/></svg></span></aside>
+</div>
+</body>
+</html>
