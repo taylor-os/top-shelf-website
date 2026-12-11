@@ -100,15 +100,6 @@
     ST.create({ trigger: sc, start: "top 70%", once: true, onEnter: function () { call.play(); } });
   }
 
-  // While a product screen is on screen, the floating quiz tab steps aside.
-  if ("IntersectionObserver" in window) {
-    var seen = new Set();
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (x) { x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); });
-      document.documentElement.classList.toggle("dev-in-view", seen.size > 0);
-    }, { rootMargin: "-15% 0px -15% 0px" });
-    document.querySelectorAll(".hero-call, .stage, #pairs").forEach(function (el) { io.observe(el); });
-  }
 
   // How it fits together: a light runs the line and each step lights as it passes.
   var fl = document.querySelector(".flow");
@@ -127,6 +118,18 @@
     ST.create({ trigger: fl, start: "top 75%", once: true, onEnter: function () { run.play(); } });
   }
 
+  // Home steps 04 and 05: the phone plays a short recording of the screen, from the start, each time
+  // its step comes up. The still under it is the recording's last frame.
+  var vids = gsap.utils.toArray(".beat-vid");
+  vids.forEach(function (v) { v.addEventListener("playing", function () { v.classList.add("is-on"); }); });
+  var playVid = function (v) {
+    if (!v) return;
+    v.preload = "auto";
+    try { v.currentTime = 0; } catch (e) {}
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  };
+
   var mm = gsap.matchMedia();
 
   // The pinned device stage: one job, five beats.
@@ -136,12 +139,14 @@
     var beats = gsap.utils.toArray(".beat", sec);
     var rail = gsap.utils.toArray(".rail li", sec);
     sec.classList.add("is-live");
+    var cur = 0;
     gsap.set(beats.slice(1), { opacity: 0 });
     var tl = gsap.timeline({
       defaults: { ease: "power2.inOut", duration: 1 },
       scrollTrigger: {
         trigger: sec.querySelector(".stage-pin"), start: "top top",
         end: "+=" + beats.length * 60 + "%", pin: true, scrub: 0.5,
+        onEnter: function () { vids.forEach(function (v) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } }); },
         // come to rest on a step, never between two
         snap: { snapTo: function (v) { var d = tl.duration(), t = v * d; return t > beats.length - 0.8 ? v : Math.round(t) / d; },
                 duration: { min: 0.25, max: 0.5 }, delay: 0.18, ease: "power2.inOut" }
@@ -149,6 +154,7 @@
       onUpdate: function () {
         var i = Math.min(beats.length - 1, Math.round(tl.time()));
         rail.forEach(function (r, k) { r.classList.toggle("is-on", k === i); });
+        if (i !== cur) { cur = i; playVid(beats[i].querySelector(".beat-vid")); }
       }
     });
     rail[0] && rail[0].classList.add("is-on");
@@ -175,6 +181,14 @@
     });
     tl.to({}, { duration: 0.4 });
     return function () { sec.classList.remove("is-live"); rail.forEach(function (r, k) { r.removeEventListener("click", go[k]); }); };
+  });
+
+  // No pinned stage on phones and short screens: each recording plays as it scrolls into view.
+  mm.add("(max-width: 959px), (max-height: 619px)", function () {
+    vids.forEach(function (v) {
+      var go = function () { playVid(v); };
+      ST.create({ trigger: v.parentElement, start: "top 70%", onEnter: go, onEnterBack: go });
+    });
   });
 
   // Website + CRM meet in the middle as each pair scrolls into view.

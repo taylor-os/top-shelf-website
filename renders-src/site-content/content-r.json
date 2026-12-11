@@ -21,7 +21,7 @@
   "home": {
     "eyebrow": "The Top Shelf CRM, built in DFW",
     "h1": "One flat plan price. No contract. An app your whole team can use.",
-    "sub": "The Top Shelf CRM books the job, texts the estimate and the invoice, and asks for the review. $99 a month covers up to 10 people, with no contract and free setup. Add a phone line, a website or LedgerPro when you want them.",
+    "sub": "The Top Shelf CRM books the job, texts the estimate and the invoice, and asks for the review. $99 a month covers up to 10 people, with no contract and free setup. Add a phone line or LedgerPro when you want them. We build websites too, with or without the CRM.",
     "proof_points": [
       "One flat plan price",
       "Month to month, no contract",
@@ -253,7 +253,7 @@
           },
           {
             "label": "Paid add-ons",
-            "problem": "Answering calls with AI costs extra. So do the review tool, the texting and the website chat.",
+            "problem": "The review tool costs extra. So do the texting and the website chat.",
             "answer": "Missed-call text back, booking, invoices by text, card payments, review requests and the website chatbot are all in the plan. Add-ons are your choice: a phone line, {phone_price} a month per line, with the AI receptionist included and up to {phone_price} of usage covered (anything over is billed as overage), and LedgerPro, {ledger_price} a month."
           }
         ],

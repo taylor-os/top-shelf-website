@@ -1102,7 +1102,7 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 :root[data-fx] .hero-call{background:radial-gradient(70% 90% at 85% 10%,rgb(201 168 106 / .22),transparent 60%)}
 /* the quiz tab steps aside while a product screen is on screen, so it never covers the phone or the stage */
 .sq-tab{transition:opacity .25s,visibility .25s}
-.dev-in-view .sq-tab{opacity:0;visibility:hidden}
+.sq-tab.sq-tab-off{opacity:0;visibility:hidden}
 /* home pairs: two to a row so the screens are big enough to read; CRM and website side by side, never on top of each other */
 @media (min-width:1100px){#pairs .pair-grid{grid-template-columns:1fr 1fr;gap:26px}}
 #pairs .pair-vis{display:grid;grid-template-columns:minmax(0,3.1fr) minmax(0,1fr);gap:14px;align-items:end;padding:4px 0 0}
@@ -1201,3 +1201,7 @@ dialog.sp[open]{animation:sp-in .4s cubic-bezier(.2,.8,.2,1)}
 .sp-fine{color:var(--muted);font-size:.92rem;margin:0 0 18px}
 .sp-go{align-self:flex-start;margin-top:auto}
 @media (max-width:640px){.sp-in{padding:12px 20px 32px}.sp-h{font-size:1.35rem}}
+/* home steps 04 and 05: the recording sits exactly over the still of its last frame and shows once it plays */
+.beat-dev .phone-body{position:relative}
+.beat-vid{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:16px;object-fit:cover;opacity:0;pointer-events:none}
+.beat-vid.is-on{opacity:1}

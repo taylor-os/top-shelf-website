@@ -1,8 +1,7 @@
 /* Spend quiz pop-up: "What do you pay now?" The visitor types what they pay for a CRM, website,
    phone system and accounting software; we set it next to our prices. Their numbers and our prices only.
    Prices come from pricing.js (PRICES, clampLines), which the page loads first. Copy is the JSON block
-   #spend-quiz-copy. Opens at 45% scroll or exit intent, once per session, quiet for 7 days after a dismiss,
-   plus an always-visible tab. Styles live in style.css (.sq-*). */
+   #spend-quiz-copy. Opens only from its tab, which steps aside whenever it would cover content. Styles live in style.css (.sq-*). */
 var SQ_PRICE = typeof module === "object" && module.exports ? require("./pricing.js") : { PRICES: PRICES, clampLines: clampLines, overLines: overLines };
 
 // "$1,200" -> 1200. Blank, non-numeric or negative is null (not answered).
@@ -45,7 +44,7 @@ if (typeof document !== "undefined") {
     var node = document.getElementById("spend-quiz-copy");
     if (!node) return;
     var T = JSON.parse(node.textContent), KEYS = ["crm", "website", "phone", "accounting"];
-    var DISMISS_MS = 7 * 864e5, root, card, tab, opened = false, dismissed = false, lastFocus = null;
+    var root, card, tab, opened = false, lastFocus = null;
 
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function money(n) { return "$" + n.toLocaleString("en-US"); }
@@ -144,33 +143,37 @@ if (typeof document !== "undefined") {
     }
     function close() {
       if (!opened) return;
-      opened = false; dismissed = true;
+      opened = false;
       root.hidden = true; tab.hidden = false; document.documentElement.style.overflow = "";
-      try { localStorage.setItem("ts_sq_dismissed", String(Date.now())); } catch (e) {}
       (lastFocus && lastFocus !== document.body && lastFocus.focus ? lastFocus : tab).focus();
     }
 
-    function arm() {
-      var fired = false;
-      function go() {
-        if (fired || dismissed) return;
-        fired = true;
-        try { sessionStorage.setItem("ts_sq_shown", "1"); } catch (e) {}
-        open();
-      }
-      try {
-        var d = Number(localStorage.getItem("ts_sq_dismissed"));
-        if (d && Date.now() - d < DISMISS_MS) return;
-      } catch (e) {}
-      try { if (sessionStorage.getItem("ts_sq_shown")) return; } catch (e) {}
-      window.addEventListener("scroll", function onScroll() {
-        var max = document.body.scrollHeight - window.innerHeight;
-        if (max > 0 && window.scrollY / max >= 0.45) { window.removeEventListener("scroll", onScroll); go(); }
-      }, { passive: true });
-      document.addEventListener("mouseout", function (ev) { if (!ev.relatedTarget && ev.clientY <= 0) go(); });
+    // The tab steps aside whenever it would sit on top of words, a link, a price or a picture,
+    // and comes back over empty space. It never opens the quiz by itself.
+    var COVERS = "a,button,input,select,textarea,label,h1,h2,h3,h4,p,li,dt,dd,b,strong,img,figure,svg,td,th";
+    function blocked() {
+      if (tab.hidden) return false;
+      var r = tab.getBoundingClientRect(), y = r.top + r.height / 2, hit = false;
+      [0.08, 0.5, 0.92].forEach(function (fx) {
+        [r.top + 4, y, r.bottom - 4].forEach(function (py) {
+          (document.elementsFromPoint(r.left + r.width * fx, py) || []).forEach(function (el) {
+            if (!hit && !tab.contains(el) && el.matches && el.matches(COVERS)) hit = true;
+          });
+        });
+      });
+      return hit;
+    }
+    function watch() {
+      var queued = false;
+      function check() { queued = false; tab.classList.toggle("sq-tab-off", blocked()); }
+      function soon() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+      window.addEventListener("scroll", soon, { passive: true });
+      window.addEventListener("resize", soon);
+      setInterval(soon, 700);  // scroll scenes move things under a still page
+      soon();
     }
 
-    function init() { build(); arm(); }
+    function init() { build(); watch(); }
     if (document.readyState !== "loading") init(); else document.addEventListener("DOMContentLoaded", init);
   })();
 }
