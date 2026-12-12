@@ -1,0 +1,33 @@
+/* Preview only: home-classic.html, the new homepage in the pre-redesign look.
+   Espresso ground, ivory text, gold as a precision accent, DM Serif Display + DM Sans.
+   Values from the old assets/site.css (commit 74936149). */
+:root.classic, :root.classic[data-theme]{
+  --bg:#0B0906; --bg2:#100C08; --surf:#100C08; --surf2:#15100B;
+  --line:rgba(201,168,106,.16); --line2:rgba(201,168,106,.30);
+  --text:#F4F0E8; --text2:#CFC7B8; --muted:#98907F;
+  --acc:#C9A86A; --acc-hi:#E4C98A; --acc-ink:#160f06;
+  --btn:#C9A86A; --btn-hi:#E4C98A; --btn-ink:#160f06;
+  --disp:"DM Serif Display",Georgia,serif; --body:"DM Sans",system-ui,sans-serif; --mono:"DM Sans",system-ui,sans-serif;
+  color-scheme:dark; font-synthesis-weight:none; /* DM Serif Display has one weight: never fake a bold */
+}
+.classic body{
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(201,168,106,.05), transparent 55%),
+    radial-gradient(100% 100% at 50% 120%, rgba(0,0,0,.5), transparent 60%),
+    #0B0906 fixed;
+  color:#CFC7B8; font-family:var(--body); font-weight:400; line-height:1.7; letter-spacing:.01em;
+}
+.classic :is(h1,h2,h3,h4,.tsc-head b){font-weight:400;letter-spacing:-.01em}
+.classic h1{line-height:1.04}
+.classic .eyebrow{font:400 .72rem/1 var(--body);letter-spacing:.34em;color:#C9A86A;display:inline-flex;align-items:center;gap:.9rem}
+.classic .eyebrow::before{content:"";width:26px;height:1px;background:#C9A86A;opacity:.6}
+.classic .btn{font:400 .9rem/1 var(--body);letter-spacing:.06em;padding:0 2rem}
+.classic .btn-sm{padding:0 1.35rem;font-size:.82rem}
+.classic .btn-main{color:#160f06;border:1px solid rgba(228,201,138,.6);
+  background:linear-gradient(180deg,#E4C98A,#C9A86A 58%,#A98A4E);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px -8px rgba(201,168,106,.5),0 2px 6px -2px rgba(0,0,0,.4)}
+.classic .btn-main:hover{border-color:#E4C98A;transform:translateY(-3px);filter:brightness(1.05);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 40px -10px rgba(201,168,106,.72),0 5px 12px -4px rgba(0,0,0,.45)}
+.classic .btn-ghost{background:rgba(233,228,218,.03);color:#F4F0E8;border-color:rgba(201,168,106,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.classic .btn-ghost:hover{color:#E4C98A;border-color:#C9A86A;transform:translateY(-3px);background:rgba(201,168,106,.09)}
+.classic .theme-btn{display:none} /* the old site was dark only */

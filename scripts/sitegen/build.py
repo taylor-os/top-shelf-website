@@ -1441,6 +1441,24 @@ Top Shelf sells four products: the Top Shelf CRM, a website, Top Shelf Phone and
 """
 
 
+NEW_FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Sora:wght@500;600;700&display=swap"
+OLD_FONTS = "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap"
+
+
+def classic_home(html):
+    """Preview only (Taylor 2026-12-11): the new homepage in the pre-redesign look (espresso ground,
+    DM Serif Display + DM Sans, gold accents). Not linked, not in llms.txt, kept out of search."""
+    swaps = [('<html lang="en">', '<html lang="en" class="classic">'),
+             ('content="index,follow"', 'content="noindex,nofollow"'),
+             (NEW_FONTS, OLD_FONTS)]
+    for a, b in swaps:
+        assert html.count(a) == 1, a
+        html = html.replace(a, b)
+    css = f'<link rel="stylesheet" href="{ver("assets/site/style.css")}">'
+    assert html.count(css) == 1
+    return html.replace(css, css + f'\n<link rel="stylesheet" href="{ver("assets/site/classic.css")}">')
+
+
 def main(out=ROOT):
     """Write every page under `out`. Returns the site-relative paths written. Never deletes anything."""
     out = Path(out)
@@ -1454,6 +1472,8 @@ def main(out=ROOT):
         written.append(name)
     (out / "llms.txt").write_text(llms(), encoding="utf-8", newline="\n")
     written.append("llms.txt")  # so test_build_is_current covers it
+    (out / "home-classic.html").write_text(classic_home(home()), encoding="utf-8", newline="\n")
+    written.append("home-classic.html")
     return written
 
 
