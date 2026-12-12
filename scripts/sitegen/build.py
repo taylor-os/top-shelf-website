@@ -878,14 +878,20 @@ def ledgerpro():
     cx = Ctx(0)
     lp = C["ledgerpro"]
     px = lambda t: t.replace("{price}", ADDON["ledgerpro"]["label"])   # the price is stored once, in pricing.addons
-    # ponytail: the features section renders only once Taylor approves a list (owner gate); items are plain strings
-    feats = (f'<section class="sec" id="features"><div class="wrap narrow"><h2 class="h2 reveal">What LedgerPro does</h2>'
-             f'<ul class="ticks">{ticks(lp["features"])}</ul></div></section>') if lp["features"] else ""
+    lpp = PANELS["ledgerpro"]
+    assert [p["key"] for p in lpp] == [f["key"] for f in lp["features"]], "ledgerpro panels out of step with the features"
+    cards = "".join(f'<article class="inc reveal" id="f-{f["key"]}">{more_btn("lp-" + f["key"], f["title"])}<h3>{e(f["title"])}</h3><p>{e(f["body"])}</p></article>'
+                    for f in lp["features"])
+    panels = "".join(side_panel(cx, "lp-" + p["key"], p, p["lead"]) for p in lpp)
+    # Taylor approved the feature list 2026-12-09 (facts file); each card opens its panel
+    feats = (f'<section class="sec" id="features"><div class="wrap"><h2 class="h2 reveal">What LedgerPro does</h2>'
+             f'<div class="incs incs-2">{cards}</div>{panels}</div></section>')
     body = f'''
-<section class="hero hero-page" id="hero">
+<section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(lp["eyebrow"])}<h1 class="h1 h-split">{split_words(lp["h1"])}</h1>
-  <p class="lede hero-sub">{e(px(lp["sub"]))}</p>{ctas(cx, crm_href=LEDGER_WANT)}</div>
+  <div class="hero-side"><p class="lede hero-sub">{e(px(lp["sub"]))}</p>{ctas(cx, crm_href=LEDGER_WANT)}</div></div>
+  <div class="hero-stage" aria-label="Sample screens">{live_shot(cx, "fp-ledgerpro-bank-live-d", "desktop", "LedgerPro · Banking", "hero-desk", lazy=False)}</div>
 </section>
 <section class="sec" id="feed"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["feed"]["h"])}</h2><p class="lede reveal">{e(lp["feed"]["body"])}</p></div></section>
 {feats}

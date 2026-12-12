@@ -932,7 +932,28 @@
       "h": "The CRM feed is being built",
       "body": "Your CRM already holds what you billed and what got paid. We're building a feed that sends those payments and invoices into LedgerPro, for every CRM customer."
     },
-    "features": [],
+    "features": [
+      {
+        "key": "bank",
+        "title": "Bank import and reconciliation",
+        "body": "Bring in your bank transactions, match or categorize each one, and reconcile so your double-entry books agree with the bank."
+      },
+      {
+        "key": "paper",
+        "title": "Receipts and invoices",
+        "body": "Snap a receipt and approve it before it posts. Your invoices sit in the same books."
+      },
+      {
+        "key": "tax",
+        "title": "Mileage and tax time",
+        "body": "Track mileage, and use the 1099 center and the tax center when tax time comes."
+      },
+      {
+        "key": "access",
+        "title": "Your accountant and your data",
+        "body": "Give your accountant a read-only login, run more than one company, and keep it safe with two-step login, an audit log and backups."
+      }
+    ],
     "isnt": {
       "h": "What LedgerPro isn't",
       "items": [
@@ -1741,7 +1762,7 @@
   },
 
   "panels": {
-    "_note": "Side panels opened by the + buttons on the home product cards, the team cards, the CRM page feature groups (crm, in group order) and the Phone page feature cards (phone, in feature order, key = feature key). live: a recording stem played over img (img must be its still). img: [folder slug or 'web:<website dir>', file, 'd'|'m']. Copy only from approved facts.",
+    "_note": "Side panels opened by the + buttons on the home product cards, the team cards, the CRM page feature groups (crm, in group order) and the Phone page feature cards (phone, in feature order, key = feature key) and the LedgerPro page features (ledgerpro, same rule). live: a recording stem played over img (img must be its still). img: [folder slug or 'web:<website dir>', file, 'd'|'m']. Copy only from approved facts.",
     "close_label": "Close",
     "more_label": "More about {name}",
     "products": {
@@ -2370,6 +2391,93 @@
         "link": [
           "contact.html?want=crm,phone",
           "Try the CRM and the phone"
+        ]
+      }
+    ],
+    "ledgerpro": [
+      {
+        "key": "bank",
+        "h": "Bank import and reconciliation",
+        "img": [
+          "home-services",
+          "fp-ledgerpro-bank-d.webp",
+          "d"
+        ],
+        "cap": "Sample LedgerPro · Everline Home Services, Banking",
+        "lead": "Your bank and your books, side by side.",
+        "items": [
+          "Your bank transactions come into LedgerPro.",
+          "Match a deposit to the payments in it, or give a charge a category.",
+          "See how many transactions are left to review.",
+          "Reconcile so the balance in your books matches the bank.",
+          "Every entry is double-entry, so the books stay balanced."
+        ],
+        "link": [
+          "contact.html?want=crm,ledgerpro",
+          "Try the CRM with LedgerPro"
+        ]
+      },
+      {
+        "key": "paper",
+        "h": "Receipts and invoices",
+        "img": [
+          "home-services",
+          "fp-receipt-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Everline Home Services, a customer's receipt",
+        "lead": "The receipts you snap and the invoices you send end up in one set of books.",
+        "items": [
+          "Snap a receipt and approve it before it posts.",
+          "Invoices are part of your books.",
+          "When the CRM feed reaches your account, your CRM payments and invoices go into your books."
+        ],
+        "link": [
+          "contact.html?want=crm,ledgerpro",
+          "Try the CRM with LedgerPro"
+        ]
+      },
+      {
+        "key": "tax",
+        "h": "Mileage and tax time",
+        "img": [
+          "home-services",
+          "fp-ledgerpro-bank-d.webp",
+          "d"
+        ],
+        "cap": "Sample LedgerPro · Everline Home Services, Banking",
+        "lead": "Mileage, 1099s and taxes sit in the same app as your books.",
+        "items": [
+          "Track mileage in LedgerPro.",
+          "Use the 1099 center for the contractors you pay.",
+          "Use the tax center to get ready for tax time."
+        ],
+        "fine": "LedgerPro is not tax advice.",
+        "link": [
+          "contact.html?want=crm,ledgerpro",
+          "Try the CRM with LedgerPro"
+        ]
+      },
+      {
+        "key": "access",
+        "h": "Your accountant and your data",
+        "img": [
+          "home-services",
+          "fp-ledgerpro-bank-d.webp",
+          "d"
+        ],
+        "cap": "Sample LedgerPro · Everline Home Services, Banking",
+        "lead": "Let your accountant in without handing over the keys.",
+        "items": [
+          "Give your accountant a read-only login.",
+          "Run more than one company in LedgerPro.",
+          "Sign in with two-step login.",
+          "An audit log records changes to your books.",
+          "Your books are backed up."
+        ],
+        "link": [
+          "contact.html?want=crm,ledgerpro",
+          "Try the CRM with LedgerPro"
         ]
       }
     ]

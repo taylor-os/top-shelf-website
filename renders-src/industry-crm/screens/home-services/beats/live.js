@@ -211,7 +211,57 @@
     };
   }
 
-  var SCENES = { inbox: inbox, schedule: schedule, estimate: estimate, review: review };
+  // LedgerPro page: six bank transactions come in, then one by one each is matched to its CRM payments,
+  // its receipt approved or given a category. The count left to review runs down and the books catch up
+  // with the bank, ending reconciled.
+  function reconcile() {
+    var $ = function (s) { return document.querySelector(s); };
+    var all = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+    var rows = all(".tr"), cards = all(".match.det"), done = $(".match.done"), toast = $(".lv-toast"), tap = tapper($(".touch"));
+    var left = $("[data-left]"), books = $("[data-books]"), bBank = $('[data-badge="bank"]'), bRcpt = $('[data-badge="rcpt"]');
+    var money = function (x) { return (x < 0 ? "−$" : "$") + Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var amt = rows.map(function (r) { return +r.querySelector(".amt").textContent.replace(/[^0-9.]/g, "") * (r.querySelector(".amt.in") ? 1 : -1); });
+    var chips = rows.map(function (r) { var c = r.querySelector(".chip"); return { el: c, html: c.innerHTML, pre: c.dataset.pre, preT: c.dataset.preT }; });
+    var receipt = chips.map(function (c) { return c.preT === "Approve receipt"; });
+    var BANK = +books.textContent.replace(/[^0-9.]/g, ""), START = BANK - amt.reduce(function (a, b) { return a + b; }, 0);
+    var ARRIVE = 0.45, GAP = 0.13, S = 1.85, STEP = 1.35, TAP = 0.5, FLIP = 0.15, DONE = S + rows.length * STEP + 0.35;
+    var sel = function (k) { return S + k * STEP; }, flip = function (k) { return sel(k) + TAP + FLIP; };
+    return {
+      dur: DONE + 1.6,
+      frameAt: function (t) {
+        window_(toast, t, 0.2, 1.5);
+        var arrived = 0, posted = 0, bal = START, rcpt = 2;
+        rows.forEach(function (r, k) {
+          pop(r, t, ARRIVE + k * GAP);
+          if (t >= ARRIVE + k * GAP) arrived++;
+          r.classList.toggle("sel", t >= sel(k) && t < Math.min(sel(k + 1), DONE));
+          var c = chips[k], isDone = t >= flip(k);
+          c.el.className = "chip " + (isDone ? "green" : c.pre);
+          c.el.innerHTML = isDone ? c.html : c.preT;
+          if (isDone) { pop(c.el, t, flip(k)); posted++; if (receipt[k]) rcpt--; } else c.el.style.transform = "";
+          bal += amt[k] * outCubic(prog(t, flip(k), 0.5));
+        });
+        var n = arrived - posted;
+        left.textContent = String(n);
+        left.className = arrived && !n ? "ok" : "warn";
+        books.textContent = money(bal);
+        books.className = Math.abs(bal - BANK) < 0.005 ? "ok" : "";
+        bBank.textContent = String(n); bBank.hidden = !n;
+        bRcpt.textContent = String(rcpt); bRcpt.hidden = !rcpt;
+        cards.forEach(function (c, k) {
+          window_(c, t, sel(k), (k + 1 < cards.length ? sel(k + 1) : DONE) - 0.35);  // gone before the next one pops
+          var on = t >= flip(k);
+          c.querySelector(".act").hidden = on;
+          [].slice.call(c.querySelectorAll(".ok")).forEach(function (el) { el.hidden = !on; });
+          if (on) pop(c.querySelector(".slot .ok"), t, flip(k));
+        });
+        if (t < DONE) done.style.opacity = "0"; else pop(done, t, DONE);
+        tap(t, cards.map(function (c, k) { return [sel(k) + TAP, c.querySelector(".slot")]; }));
+      }
+    };
+  }
+
+  var SCENES = { inbox: inbox, schedule: schedule, estimate: estimate, review: review, reconcile: reconcile };
   var scene = SCENES[document.body.dataset.scene];
   window.LIVE = scene ? scene() : pay();
 })();

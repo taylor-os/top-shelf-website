@@ -1,4 +1,4 @@
-"""Record the home page step videos (01 Inbox, 02 Schedule, 03 Estimate, 04 Get paid, 05 Review request).
+"""Record the live screen videos (home steps 01 Inbox, 02 Schedule, 03 Estimate, 04 Get paid, 05 Review request; LedgerPro reconcile).
 
   python render_live.py            records every page in LIVE
   python render_live.py <stem>     just that one
@@ -20,7 +20,7 @@ sys.path.insert(0, str(IC / "kit"))
 import render as R  # noqa: E402
 from render_beats import THEMES, EXTRA  # noqa: E402
 
-LIVE = ["fp-inbox-open-d", "fp-schedule-d", "fp-estimate-hub-live-m", "fp-get-paid-live-m", "fp-review-request-m"]
+LIVE = ["fp-inbox-open-d", "fp-schedule-d", "fp-estimate-hub-live-m", "fp-get-paid-live-m", "fp-review-request-m", "fp-ledgerpro-bank-live-d"]
 FPS, SCALE = 30, 2
 OUT = ROOT / "assets" / "video" / "crm" / "home-services"
 

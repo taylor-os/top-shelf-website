@@ -243,11 +243,17 @@ def test_ledgerpro_page():
     assert 'href="contact.html?want=crm,ledgerpro"' in s
 
 
+LP_APPROVED = ("double-entry", "bank", "reconcil", "receipt", "invoice", "mileage", "1099 center", "tax center",
+               "read-only", "more than one company", "two-step", "audit log", "backup")  # Taylor, 2026-12-09
+
+
 def test_ledgerpro_feed_is_rolling_out_not_live():
-    """The owner gate: no invented feature list, and the feed is described as being built, never as live."""
-    assert build.C["ledgerpro"]["features"] == []
-    assert "features" not in ids("ledgerpro.html")
-    assert ids("ledgerpro.html") == ["hero", "feed", "isnt", "connects", "faq"]
+    """Only the approved feature list (2026-12-09), each with its + panel, and the feed is described as being built, never as live."""
+    feats = check.visible_text(section("ledgerpro.html", "features")).lower()
+    for w in LP_APPROVED:
+        assert w in feats, w
+    assert ids("ledgerpro.html") == ["hero", "feed", "features", "isnt", "connects", "faq"]
+    assert [p["key"] for p in build.PANELS["ledgerpro"]] == [f["key"] for f in build.C["ledgerpro"]["features"]]
     feed = check.visible_text(section("ledgerpro.html", "feed")).lower()
     assert "being built" in feed and "rolling out" not in feed
     assert not re.search(r"\b(is live|goes live|automatic(ally)?|fills? itself)\b", check.visible_text(check.read("ledgerpro.html")).lower())
@@ -590,7 +596,7 @@ LIVE_VID = re.compile(r'<img src="([^"?]+)[^>]*>(<video class="beat-vid" muted p
 TODO = pytest.mark.xfail(strict=True, reason="filled in by a later task of the live-screens plan")
 
 
-@pytest.mark.parametrize("pg", ["crm.html", "phone.html", pytest.param("ledgerpro.html", marks=TODO),
+@pytest.mark.parametrize("pg", ["crm.html", "phone.html", "ledgerpro.html",
                                 pytest.param("websites.html", marks=TODO), pytest.param("industries.html", marks=TODO),
                                 pytest.param("pricing.html", marks=TODO), pytest.param("contact.html", marks=TODO)])
 def test_main_page_has_a_recording_and_every_plus_has_its_panel(pg):
