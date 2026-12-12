@@ -133,18 +133,19 @@ HTML = f'''<!DOCTYPE html>
 <li>Phone numbers and cities now come across with the imported customer list.</li>
 <li>The 11th person never showed up in the Pricing circles.</li>
 <li>The calculator now goes on to the 11 to 25 size, so a 12 person shop sees its own total of $348.</li>
+<li>All three asked if one $99 phone line covers a whole team. It does, and the calculator now says so.</li>
 <li>On Contact, the call no longer comes the second the form is sent.</li>
 <li>Every mockup now says Sample data underneath.</li></ul>
 <h3 class="sp">Fixed on your sample websites</h3><ul>
-<li>The owners noticed cut off buttons, and the problem was in the sample sites themselves. On 10 of the 13, the menu button ran off the edge of some phone screens. All 13 now fit, and the pictures of them were retaken.</li>
+<li>The owners noticed cut off buttons, and the problem was in the sample sites themselves. On 10 of the 13, the menu button ran off the edge of some phone screens. All 13 now fit on every page, and the phone pictures were retaken.</li>
 <li>The word "scroll" ran into other text near the phone number. It's now hidden on phones.</li>
+<li>On five of them, the phone icon filled the menu. It's now a normal size.</li>
 <li>These fixes are on the preview only. They aren't live yet.</li></ul></div>
 <div><h3>Still open</h3><ul>
-<li><b>Does one $99 phone line cover a whole team?</b> All three asked. Your Phone page says yes. Pricing should say it too.</li>
 <li><b>Are callers told they're being recorded?</b> Two asked. The phone plan lets you play a "calls are recorded" message, so the Phone page could show it.</li>
 <li><b>Is the AI receptionist extra?</b> Two asked after seeing it on the auto repair screen. It only comes with the phone line, so that picture needs a note.</li>
 <li><b>Where do card fees go?</b> All three doubted a deposit with no fee taken out. I need your answer before LedgerPro A is built.</li>
-<li><b>Who do I call when it breaks, and can I cancel?</b> Marcus couldn't find either. Your FAQ covers canceling, but the Pricing page could answer both.</li>
+<li><b>Who do I call when it breaks?</b> Marcus asked. Your rule is to keep support details off the site, so I left it alone. Do you want to keep it that way? He also asked about canceling, which your Pricing page already covers.</li>
 <li>Sample sites show 123-456-7890 and a 4.9 Google rating. All three noticed both.</li>
 <li>The sample CRM screens don't agree on the date. Some say Tuesday, December 2 and others say Wednesday.</li></ul></div></div>
 <details><summary>Read the full list of problems each owner wrote down</summary><p class="ask">These were written before the fixes above.</p><div class="q">{"".join(f'<div><h4>{n}</h4><ul>' + "".join(f"<li>{esc(x)}</li>" for x in o["problems"]) + "</ul></div>" for n, o in zip(SHORT, OWN))}</div></details></section>

@@ -325,7 +325,10 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 .gwm{font-weight:700}
 
 /* Phones: let the logo text and button shrink so the menu button stays on the screen */
-@media (max-width:480px){
+@media (max-width:560px){
+  .steps,.grid:has(>.feature){grid-template-columns:1fr!important}
+  .footer__col{min-width:0;overflow-wrap:anywhere}
+  .footer .brand__name{font-size:1rem;overflow-wrap:normal}
   .header__inner{gap:.5rem;padding-inline:14px}
   .header__cta{gap:.3rem;flex-shrink:0;margin-left:auto}
   .header__cta .btn{padding:.6rem .85rem;font-size:.8rem;white-space:nowrap}
@@ -334,3 +337,4 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
   .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
 }
 @media (max-width:480px){.hero__scroll{display:none}} /* it ran into the phone number */
+.drawer a svg{width:19px;height:19px;flex:none} /* had no size, so it filled the menu */

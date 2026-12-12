@@ -264,7 +264,7 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 [data-form-ok] a{color:var(--red-300);text-decoration:underline}
 
 /* info rows */
-.info{display:flex;gap:1rem;align-items:flex-start}
+.info{display:flex;gap:1rem;align-items:flex-start}.info>div{min-width:0;overflow-wrap:anywhere}
 .info__ic{width:46px;height:46px;border-radius:var(--r-md);background:var(--ink2);border:1px solid var(--line);color:var(--red-300);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .info__ic svg{width:22px;height:22px}
 .info h3{font-size:1.02rem;margin-bottom:.25rem}
@@ -332,7 +332,10 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 .hero__call:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* Phones: let the logo text and button shrink so the menu button stays on the screen */
-@media (max-width:480px){
+@media (max-width:560px){
+  .steps,.grid:has(>.feature){grid-template-columns:1fr!important}
+  .footer__col{min-width:0;overflow-wrap:anywhere}
+  .footer .brand__name{font-size:1rem;overflow-wrap:normal}
   .header__inner{gap:.5rem;padding-inline:14px}
   .header__cta{gap:.3rem;flex-shrink:0;margin-left:auto}
   .header__cta .btn{padding:.6rem .85rem;font-size:.8rem;white-space:nowrap}
@@ -341,3 +344,4 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
   .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
 }
 @media (max-width:480px){.hero__scroll{display:none}} /* it ran into the phone number */
+.drawer a svg{width:19px;height:19px;flex:none} /* had no size, so it filled the menu */

@@ -360,7 +360,10 @@ em,.italic{font-style:italic}
 .gwm{font-weight:700}
 
 /* Phones: let the logo text and button shrink so the menu button stays on the screen */
-@media (max-width:480px){
+@media (max-width:560px){
+  .steps,.grid:has(>.feature){grid-template-columns:1fr!important}
+  .footer__col{min-width:0;overflow-wrap:anywhere}
+  .footer .brand__name{font-size:1rem;overflow-wrap:normal}
   .header__inner{gap:.5rem;padding-inline:14px}
   .header__cta{gap:.3rem;flex-shrink:0;margin-left:auto}
   .header__cta .btn{padding:.6rem .85rem;font-size:.8rem;white-space:nowrap}
