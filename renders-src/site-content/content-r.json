@@ -2447,7 +2447,7 @@
         "cap": "Sample website · Ember & Oak",
         "lead": "We design the site around your business.",
         "items": [
-          "It's laid out around your services and the way customers reach you.",
+          "It's laid out for your services and the way customers reach you.",
           "It works on any phone.",
           "Every sample on this page is a made-up business we built to show the kind of work we do."
         ],
@@ -2465,7 +2465,7 @@
           "m"
         ],
         "cap": "Sample website · Brightwater Dental",
-        "lead": "We build it so Google can tell what you do.",
+        "lead": "Google can tell what you do from the page itself.",
         "items": [
           "Clear page titles, descriptions, headings and structure.",
           "This is part of the build, not an ongoing SEO service."
@@ -2488,7 +2488,7 @@
         "items": [
           "Every site has a contact and booking form.",
           "If you have the CRM, every request lands there, ready for a call back.",
-          "The AI chat on your site can also book appointments straight into the CRM.",
+          "With the CRM, the AI chat on your site can book appointments into it too.",
           "You can buy the website without the CRM."
         ],
         "link": [
@@ -2528,8 +2528,7 @@
         "lead": "$499, paid once.",
         "items": [
           "There's no monthly bill from Top Shelf for the website.",
-          "Buy it with the CRM or on its own.",
-          "You own the site and pay its upkeep, such as the server, directly."
+          "Buy it with the CRM or on its own."
         ],
         "link": [
           "contact.html?want=website",
