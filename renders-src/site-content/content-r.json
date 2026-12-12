@@ -1773,7 +1773,7 @@
     "more_label": "More about {name}",
     "products": {
       "crm": {
-        "h": "Top Shelf CRM",
+        "h": "Top Shelf CRM", "img": ["home-services", "fp-today-d.webp", "d"], "cap": "Sample CRM · Everline Home Services, Today",
         "lead": "One app for the front office: booking, dispatch, estimates, invoices, card payments and review requests. $99 a month covers 1 to 10 people, with free setup and no contract.",
         "items": [
           "Customers book online, and every job sits on one board your whole team can see.",
@@ -1787,7 +1787,7 @@
         ]
       },
       "website": {
-        "h": "Website",
+        "h": "Website", "img": ["web:everline-home-services", "everline-home-services-home-d.webp", "d"], "cap": "Sample website · Everline Home Services",
         "lead": "We design and build a custom site for your business for $499, paid once. It works on any phone.",
         "items": [
           "It's built so Google can read it, with clear page titles, descriptions, headings and structure.",
@@ -1801,7 +1801,7 @@
         ]
       },
       "phone": {
-        "h": "Top Shelf Phone",
+        "h": "Top Shelf Phone", "img": ["home-services", "fp-inbox-open-d.webp", "d"], "cap": "Sample CRM · Everline Home Services, Inbox",
         "lead": "One business number for your whole team, with several extensions, inside the CRM. It's $99 a month per line, with up to $99 of usage included, and anything over is billed as overage.",
         "items": [
           "Calls and texts from the CRM app, in your browser or on your cell.",
@@ -1816,7 +1816,7 @@
       },
       "ledgerpro": {
         "h": "LedgerPro",
-        "img": ["home-services", "fp-inbox-open-d.webp", "d"],
+        "img": ["home-services", "fp-ledgerpro-bank-d.webp", "d"],
         "cap": "Sample LedgerPro · Everline Home Services, Banking",
         "lead": "LedgerPro is bookkeeping for $50 a month, added to your Top Shelf CRM. It isn't sold on its own.",
         "items": [
