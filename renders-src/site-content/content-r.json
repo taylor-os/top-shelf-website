@@ -2480,6 +2480,131 @@
           "Try the CRM with LedgerPro"
         ]
       }
+    ],
+    "websites": [
+      {
+        "key": "design",
+        "h": "A custom design, built by us",
+        "img": [
+          "web:ember-and-oak",
+          "ember-and-oak-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Ember & Oak",
+        "lead": "We design the site around your business.",
+        "items": [
+          "We build it around your services and how customers reach you.",
+          "It works on any phone.",
+          "Every sample on this page is a made-up business we built to show the kind of work we do."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      },
+      {
+        "key": "google",
+        "h": "Built so Google can read it",
+        "img": [
+          "web:brightwater-dental",
+          "brightwater-dental-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Brightwater Dental",
+        "lead": "So Google can tell what you do.",
+        "items": [
+          "Clear page titles and descriptions.",
+          "Clear headings and structure.",
+          "It's part of the build. It isn't an ongoing SEO service."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      },
+      {
+        "key": "form",
+        "h": "A contact and booking form",
+        "img": [
+          "web:everline-home-services",
+          "everline-home-services-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Everline Home Services",
+        "lead": "Customers can send a request or book from your site.",
+        "items": [
+          "Every site has a contact and booking form.",
+          "With the CRM, every request lands in it, ready for a call back.",
+          "With the CRM, the AI chat on your site can book appointments into it too.",
+          "You can buy the website without the CRM."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      },
+      {
+        "key": "logo",
+        "h": "A logo, if you need one",
+        "img": [
+          "web:halcourt-vale",
+          "halcourt-vale-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Halcourt & Vale",
+        "lead": "No logo yet, or one you've outgrown?",
+        "items": [
+          "We make one as part of the build.",
+          "It's included in the $499, paid once.",
+          "Have a logo you like? We use it."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      },
+      {
+        "key": "price",
+        "h": "One price, one time",
+        "img": [
+          "web:kestrel-lane-detail",
+          "kestrel-lane-detail-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Kestrel Lane Detail Co.",
+        "lead": "$499, paid once.",
+        "items": [
+          "There's no monthly bill from Top Shelf for the website.",
+          "Buy it with the CRM or on its own.",
+          "You own the site and pay its upkeep, such as the server, directly."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      },
+      {
+        "key": "own",
+        "h": "You own it, and we set it up",
+        "img": [
+          "web:wellspring-animal-hospital",
+          "wellspring-animal-hospital-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Wellspring Animal Hospital",
+        "lead": "The website is yours.",
+        "items": [
+          "You own the website.",
+          "You pay its upkeep, such as the server, directly.",
+          "We set everything up for you.",
+          "There's no monthly fee to Top Shelf for the website.",
+          "We go over the website terms with you when we deliver it."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      }
     ]
   }
 }

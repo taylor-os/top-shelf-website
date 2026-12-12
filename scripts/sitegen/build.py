@@ -911,7 +911,12 @@ def websites():
     cx = Ctx(0)
     w = C["websites"]
     web_price = C["pricing"]["website"]["price"]
-    inc = "".join(f'<li class="inc reveal"><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>' for i in w["includes"])
+    wp = PANELS["websites"]
+    assert [p["h"] for p in wp] == [i["title"] for i in w["includes"]] + [w["ownership"]["h"]], "website panels out of step with the includes"
+    inc = "".join(f'<li class="inc reveal">{more_btn("web-" + p["key"], i["title"])}<h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>'
+                  for i, p in zip(w["includes"], wp))
+    panels = "".join(side_panel(cx, "web-" + p["key"], p, p["lead"]) for p in wp)
+    sched = next(s for s in screens("home-services") if s["file"] == "fp-schedule-d.webp")  # a booked job lands on the board
     cards = []
     extra = {"business": "Linewright Mobile Dent Co.", "website_dir": "websites/linewright-mobile-dent", "industry_label": "Auto", "slug": ""}
     for p in PAIRS + [extra]:
@@ -927,9 +932,11 @@ def websites():
   <p class="lede hero-sub">{e(w["sub"])}</p>{ctas(cx, site=True)}</div>
 </section>
 <section class="sec" id="just-a-website"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["standalone"]["h"])}</h2><p class="lede reveal">{e(w["standalone"]["body"])}</p>{ctas(cx, note=False, site=True)}</div></section>
-<section class="sec"><div class="wrap"><h2 class="h2 reveal">What the {e(web_price)} site includes</h2><ul class="incs">{inc}</ul></div></section>
-<section class="sec" id="with-crm"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["with_crm"]["h"])}</h2><p class="lede reveal">{e(w["with_crm"]["body"])}</p><p class="reveal"><a class="more" href="crm.html">See the CRM →</a></p></div></section>
-<section class="sec" id="ownership"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["ownership"]["h"])}</h2><p class="lede reveal">{e(w["ownership"]["body"])}</p></div></section>
+<section class="sec"><div class="wrap"><h2 class="h2 reveal">What the {e(web_price)} site includes</h2><ul class="incs">{inc}</ul>{panels}</div></section>
+<section class="sec" id="with-crm"><div class="wrap two">
+  <div><h2 class="h2 reveal">{e(w["with_crm"]["h"])}</h2><p class="lede reveal">{e(w["with_crm"]["body"])}</p><p class="reveal"><a class="more" href="crm.html">See the CRM →</a></p></div>
+  <div class="group-vis">{live_shot(cx, "fp-schedule-d", sched["device"], sched["role"])}</div></div></section>
+<section class="sec" id="ownership"><div class="wrap narrow"><div class="group-h reveal"><h2 class="h2">{e(w["ownership"]["h"])}</h2>{more_btn("web-own", w["ownership"]["h"])}</div><p class="lede reveal">{e(w["ownership"]["body"])}</p></div></section>
 {steps(w["how_it_works"], "How it works")}
 <section class="sec" id="samples"><div class="wrap">
   <h2 class="h2 reveal">{e(w["samples"]["h"])}</h2><p class="lede reveal">{e(w["samples"]["body"])}</p>

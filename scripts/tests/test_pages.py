@@ -599,7 +599,7 @@ TODO = pytest.mark.xfail(strict=True, reason="filled in by a later task of the l
 
 
 @pytest.mark.parametrize("pg", ["crm.html", "phone.html", "ledgerpro.html",
-                                pytest.param("websites.html", marks=TODO), pytest.param("industries.html", marks=TODO),
+                                "websites.html", pytest.param("industries.html", marks=TODO),
                                 pytest.param("pricing.html", marks=TODO), pytest.param("contact.html", marks=TODO)])
 def test_main_page_has_a_recording_and_every_plus_has_its_panel(pg):
     from pathlib import Path
@@ -628,3 +628,17 @@ def test_crm_page_recordings_are_its_feature_groups_and_never_repeat_a_screen():
     page = re.sub(r'<dialog class="sp".*?</dialog>', "", doc, flags=re.S)
     shown = [Path(u).stem for u in re.findall(r'<img src="[^"]*/crm/industries/[^"?]+?/([^"/?]+)\.webp', page)]
     assert len(shown) >= 10 and len(shown) == len(set(shown)), shown
+
+
+def test_websites_page_recording_pills_and_no_repeat_screen():
+    """The CRM pairing section plays the booked-job board; each include and the ownership block open a panel; no screen shows twice."""
+    from pathlib import Path
+    doc = check.read("websites.html")
+    assert [Path(m).stem for _, _, m in LIVE_VID.findall(section("websites.html", "with-crm"))] == ["fp-schedule-d"]
+    assert len(re.findall(r'<li class="inc reveal"><button class="more-btn"', doc)) == len(build.C["websites"]["includes"])
+    assert 'data-sp="sp-web-own"' in section("websites.html", "ownership")
+    page = re.sub(r'<dialog class="sp".*?</dialog>', "", doc, flags=re.S)
+    shown = re.findall(r'<img src="(assets/img/[^"?]+)', page)
+    assert len(shown) == len(set(shown)), shown
+    for d in re.findall(r'<dialog class="sp".*?</dialog>', doc, re.S):
+        assert "Sample website · " in html.unescape(d), d[:120]
