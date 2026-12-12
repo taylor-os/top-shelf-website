@@ -333,6 +333,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .ind-vis{display:grid;gap:18px;margin-top:32px;align-items:center}
 @media (min-width:860px){.ind-vis{grid-template-columns:1fr 1fr;gap:26px}}
 .ind-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:24px}
+.ind-head .group-h h2{margin-left:0;margin-right:0}
+.ind-vis > .dev-phone{width:min(260px,64vw);justify-self:center}
 .hero-in .ind-links{position:relative;z-index:1}  /* keep the sample links above the hero's bottom fade */
 .ind-live{font-weight:600;text-decoration:none;margin-left:6px}
 .ind-live:hover{text-decoration:underline}
@@ -636,6 +638,8 @@ main,.foot{position:relative}
   :root[data-fx] .ind-head{max-width:none;text-align:center;margin:0 auto}
   :root[data-fx] .ind-head h2{max-width:28ch;margin-left:auto;margin-right:auto}
   :root[data-fx] .ind-links{justify-content:center}
+  :root[data-fx] .ind-head .group-h{justify-content:center}
+  :root[data-fx] .ind-head .group-h h2{margin-left:0;margin-right:0}
 
   /* industry CRM pages: each computer screen centered and large, its caption underneath */
   :root[data-fx] .shots-d{justify-items:center;gap:clamp(48px,6vw,88px)}

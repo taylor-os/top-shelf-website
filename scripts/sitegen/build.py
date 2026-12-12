@@ -1000,12 +1000,36 @@ def pricing_page():
     return shell(cx, "pricing.html", pp["title"], pp["desc"], body, "pricing.html", scripts=["assets/site/pricing.js"], jsonld=pricing_jsonld())
 
 
+# The industries hub shows each industry's first computer screen, except where that one carries
+# something the site must not show (fitness: membership dollars). The pair pages are unchanged.
+HUB_CRM = {"fitness": "fp-2-classes-week-d.webp"}
+
+
+def hub_desktop(slug):
+    f = HUB_CRM.get(slug)
+    return next(s for s in screens(slug) if s["file"] == f) if f else first_desktop(slug)
+
+
+def ind_panel(cx, p):
+    """The + panel on an industry row: that industry's own screen (or its website on a phone when no
+    screen is clean), bullets from its existing copy, and a link to its CRM page."""
+    d = PANELS["industries"][p["slug"]]
+    where, file, _ = d["img"]
+    if where.startswith("web:"):
+        cap = f'Sample website · {p["business"]}, on a phone'
+    else:
+        assert where == p["slug"], p["slug"]
+        cap = f'Sample CRM · {p["business"]}, ' + next(s["role"] for s in screens(where) if s["file"] == file)
+    return side_panel(cx, "ind-" + p["slug"], {**d, "cap": cap, "link": [f'industries/{p["slug"]}-crm.html', d["link_label"]]},
+                      CAPS[p["slug"]]["built_around"])
+
+
 def picker(cx):
     """The "See your business" picker: 12 radio chips and a sample website and CRM that swap in place (assets/site/picker.js)."""
     pk = C["industries"]["picker"]
     chips, first = [], None
     for p in PAIRS:
-        d = first_desktop(p["slug"])
+        d = hub_desktop(p["slug"])
         if not d:
             continue
         web, crm = cx.web_img(p, "d"), cx.crm_img(p["slug"], d["file"])
@@ -1037,13 +1061,19 @@ def industries():
     rows = []
     for p in PAIRS:
         pi = ind["per_industry"][p["slug"]]
-        d = first_desktop(p["slug"])
-        crm = desk(cx.crm_img(p["slug"], d["file"]), f'Sample CRM: {p["business"]}', "Sample CRM", cls="ind-crm") if d             else f'<figure class="dev dev-desk ind-crm is-missing" data-missing="{e(p["business"])}"></figure>'
+        d = hub_desktop(p["slug"])
+        if p["slug"] == "home-services":  # "from the 2 AM call to the paid invoice": the tech's phone takes the payment
+            paid = next(s for s in screens("home-services") if s["file"] == "fp-get-paid-m.webp")
+            crm = live_shot(cx, "fp-get-paid-live-m", "phone", paid["role"], "ind-crm")
+        elif d:
+            crm = desk(cx.crm_img(p["slug"], d["file"]), f'Sample CRM: {p["business"]}', "Sample CRM", cls="ind-crm")
+        else:
+            crm = f'<figure class="dev dev-desk ind-crm is-missing" data-missing="{e(p["business"])}"></figure>'
         rows.append(f'''<article class="ind" id="{p["slug"]}" aria-labelledby="h-{p["slug"]}">
-<div class="ind-head"><p class="pair-ind">{e(p["industry_label"])} · {e(p["business"])}</p><h2 class="h3" id="h-{p["slug"]}">{e(pi["headline"])}</h2></div>
+<div class="ind-head"><p class="pair-ind">{e(p["industry_label"])} · {e(p["business"])}</p><div class="group-h"><h2 class="h3" id="h-{p["slug"]}">{e(pi["headline"])}</h2>{more_btn("ind-" + p["slug"], "t" + PANELS["industries"][p["slug"]]["h"][1:])}</div></div>
 <div class="ind-vis">{browser(cx.web_img(p, "d"), f'Sample website: {p["business"]}', "Sample website", cls="ind-web")}{crm}</div>
 <p class="ind-links"><a class="btn btn-ghost btn-sm" href="industries/{p["slug"]}-website.html">The website</a><a class="btn btn-ghost btn-sm" href="industries/{p["slug"]}-crm.html">The CRM</a><a class="ind-live" href="{cx.live(p)}">Open the live sample site →</a></p>
-</article>''')
+{ind_panel(cx, p)}</article>''')
     yb = ind["your_business"]
     rows.append(f'''<article class="ind ind-else" id="your-business" aria-labelledby="h-your-business">
 <div class="ind-head">{eyebrow(yb["eyebrow"])}<h2 class="h3" id="h-your-business">{e(C["custom"]["h"])}</h2><p class="lede">{e(C["custom"]["body"])}</p>

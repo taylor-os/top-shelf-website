@@ -599,7 +599,7 @@ TODO = pytest.mark.xfail(strict=True, reason="filled in by a later task of the l
 
 
 @pytest.mark.parametrize("pg", ["crm.html", "phone.html", "ledgerpro.html",
-                                "websites.html", pytest.param("industries.html", marks=TODO),
+                                "websites.html", "industries.html",
                                 pytest.param("pricing.html", marks=TODO), pytest.param("contact.html", marks=TODO)])
 def test_main_page_has_a_recording_and_every_plus_has_its_panel(pg):
     from pathlib import Path
@@ -642,3 +642,23 @@ def test_websites_page_recording_pills_and_no_repeat_screen():
     assert len(shown) == len(set(shown)), shown
     for d in re.findall(r'<dialog class="sp".*?</dialog>', doc, re.S):
         assert "Sample website · " in html.unescape(d), d[:120]
+
+
+def test_industries_page_recording_pills_and_no_repeat_screen():
+    """Home services plays the paid-at-the-door recording; each industry row opens its own panel with its own picture; no screen shows twice."""
+    from pathlib import Path
+    doc = check.read("industries.html")
+    rows = re.findall(r'<article class="ind" id="([^"]+)".*?</article>', doc, re.S)
+    assert rows == [p["slug"] for p in build.PAIRS]
+    for slug in rows:
+        art = re.search(rf'<article class="ind" id="{slug}".*?</article>', doc, re.S).group(0)
+        assert f'data-sp="sp-ind-{slug}"' in art and f'<dialog class="sp" id="sp-ind-{slug}"' in art, slug
+        dlg = re.search(r'<dialog class="sp".*?</dialog>', art, re.S).group(0)
+        assert f'href="industries/{slug}-crm.html"' in dlg and len(re.findall(r"<li>", dlg)) == 3, slug
+        assert re.search(r'alt="Sample (CRM|website) · ', html.unescape(dlg)), slug
+        if slug == "home-services":
+            assert [Path(m).stem for _, _, m in LIVE_VID.findall(art)] == ["fp-get-paid-live-m"]
+    assert not re.search(r'data-sp="[^"]*"', section("industries.html", "see-your-business"))
+    rest = doc.replace(section("industries.html", "see-your-business"), "")  # the picker mirrors whichever row is picked
+    shown = re.findall(r'<img src="(assets/img/[^"?]+)', rest)  # panels included: no picture twice
+    assert len(shown) == len(set(shown)), [s for s in shown if shown.count(s) > 1]

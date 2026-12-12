@@ -1762,7 +1762,7 @@
   },
 
   "panels": {
-    "_note": "Side panels opened by the + buttons on the home product cards, the team cards, the CRM page feature groups (crm, in group order) and the Phone page feature cards (phone, in feature order, key = feature key) and the LedgerPro page features (ledgerpro, same rule). live: a recording stem played over img (img must be its still). img: [folder slug or 'web:<website dir>', file, 'd'|'m']. Copy only from approved facts.",
+    "_note": "Side panels opened by the + buttons on the home product cards, the team cards, the CRM page feature groups (crm, in group order) and the Phone page feature cards (phone, in feature order, key = feature key) and the LedgerPro page features (ledgerpro, same rule). Industries hub: industries, one per industry section (see its _note). live: a recording stem played over img (img must be its still). img: [folder slug or 'web:<website dir>', file, 'd'|'m']. Copy only from approved facts.",
     "close_label": "Close",
     "more_label": "More about {name}",
     "products": {
@@ -2605,6 +2605,177 @@
           "Get a website"
         ]
       }
-    ]
+    ],
+    "industries": {
+      "_note": "One panel per industry section on industries.html, keyed by slug. img: that industry's own CRM screen (a file from its captions.json screens) or 'web:<website dir>' when it has no clean screen. items: only from that industry's captions.json and content-r.json copy. cap, lead (its built_around) and link (its CRM page) are filled in by the builder.",
+      "home-services": {
+        "h": "The home services CRM",
+        "img": [
+          "home-services",
+          "fp-schedule-d.webp",
+          "d"
+        ],
+        "link_label": "See the home services CRM",
+        "items": [
+          "A dispatch board with every tech's day on one screen.",
+          "One row per tech. Drag a visit to change the time or hand it to someone else.",
+          "On-my-way texts in one tap."
+        ]
+      },
+      "car-lots": {
+        "h": "The car lot CRM",
+        "img": [
+          "car-lots",
+          "fp-5-pay-page-m.webp",
+          "m"
+        ],
+        "link_label": "See the car lot CRM",
+        "items": [
+          "Buyers pay by card from a texted link.",
+          "The lot's own pay page shows the buyer's first name and the amount due.",
+          "The car lot CRM handles buy-here-pay-here loans, with credit reporting."
+        ]
+      },
+      "auto-repair": {
+        "h": "The auto repair CRM",
+        "img": [
+          "web:apex-auto-werks",
+          "apex-auto-werks-home-m.webp",
+          "m"
+        ],
+        "link_label": "See the auto repair CRM",
+        "items": [
+          "Booking requests from the website go straight into the shop's CRM.",
+          "A shop board with every car by stage.",
+          "Estimates the customer reads line by line on their phone."
+        ]
+      },
+      "auto-detailing": {
+        "h": "The auto detailing CRM",
+        "img": [
+          "auto-detailing",
+          "fp-5-customer-booking-m.webp",
+          "m"
+        ],
+        "link_label": "See the auto detailing CRM",
+        "items": [
+          "Online booking for any hour.",
+          "The shop's booking page shows the price for the vehicle's size, the add-ons and the deposit due now.",
+          "A ready-for-pickup text that the customer can pay from."
+        ]
+      },
+      "real-estate": {
+        "h": "The real estate CRM",
+        "img": [
+          "real-estate",
+          "fp-5-listing-page-m.webp",
+          "m"
+        ],
+        "link_label": "See the real estate CRM",
+        "items": [
+          "Listings tied to what shows on your website.",
+          "Each listing page on her own website has Book a showing.",
+          "Every request from her website lands in her CRM."
+        ]
+      },
+      "fitness": {
+        "h": "The gym CRM",
+        "img": [
+          "fitness",
+          "fp-4-coach-roster-m.webp",
+          "m"
+        ],
+        "link_label": "See the gym CRM",
+        "items": [
+          "A class week with how full each class is.",
+          "Coaches mark here or no-show for the class on now.",
+          "No billing on the coach's screen."
+        ]
+      },
+      "salon-spa": {
+        "h": "The salon CRM",
+        "img": [
+          "salon-spa",
+          "fp-2-day-by-chair-d.webp",
+          "d"
+        ],
+        "link_label": "See the salon CRM",
+        "items": [
+          "A calendar by chair with the gaps easy to spot.",
+          "One column per person, so a client can be booked inside a color client's processing time.",
+          "Follow-up reminders for clients who are due back."
+        ]
+      },
+      "restaurants": {
+        "h": "The restaurant CRM",
+        "img": [
+          "restaurants",
+          "fp-2-floor-plan-d.webp",
+          "d"
+        ],
+        "link_label": "See the restaurant CRM",
+        "items": [
+          "A floor plan view for the host stand.",
+          "Tables by section: open, reserved, seated or clearing, with who's arriving next and the waitlist.",
+          "Tonight's covers and big parties at a glance."
+        ]
+      },
+      "medical-dental": {
+        "h": "The dental office CRM",
+        "img": [
+          "medical-dental",
+          "fp-3-front-desk-d.webp",
+          "d"
+        ],
+        "link_label": "See the dental office CRM",
+        "items": [
+          "Checkouts, tomorrow's confirmations, and the recall list that books families together.",
+          "Patient texts and calls in one place.",
+          "Appointment reminders go out by text on their own, at the time you choose."
+        ]
+      },
+      "legal": {
+        "h": "The law firm CRM",
+        "img": [
+          "legal",
+          "fp-5-client-page-m.webp",
+          "m"
+        ],
+        "link_label": "See the law firm CRM",
+        "items": [
+          "Each client gets the firm's own page: the next date, the fee and what's left, and the team.",
+          "Consult and retainer payments by text link.",
+          "A matters board for the whole firm."
+        ]
+      },
+      "retail": {
+        "h": "The shop CRM",
+        "img": [
+          "retail",
+          "fp-2-hold-shelf-d.webp",
+          "d"
+        ],
+        "link_label": "See the shop CRM",
+        "items": [
+          "A hold shelf you can see at a glance.",
+          "Each cubby shows who it's for, what they owe and how long it's held.",
+          "\"It's in\" texts in one tap."
+        ]
+      },
+      "vet": {
+        "h": "The vet clinic CRM",
+        "img": [
+          "vet",
+          "fp-4-drop-offs-m.webp",
+          "m"
+        ],
+        "link_label": "See the vet clinic CRM",
+        "items": [
+          "Each drop-off from check-in to ready, then a text to the owner with the pay link.",
+          "Invoices by text, paid from the owner's phone.",
+          "Follow-up reminders for pets who are due back."
+        ]
+      }
+    }
   }
 }
