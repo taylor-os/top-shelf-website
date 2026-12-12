@@ -590,7 +590,7 @@ LIVE_VID = re.compile(r'<img src="([^"?]+)[^>]*>(<video class="beat-vid" muted p
 TODO = pytest.mark.xfail(strict=True, reason="filled in by a later task of the live-screens plan")
 
 
-@pytest.mark.parametrize("pg", ["crm.html", pytest.param("phone.html", marks=TODO), pytest.param("ledgerpro.html", marks=TODO),
+@pytest.mark.parametrize("pg", ["crm.html", "phone.html", pytest.param("ledgerpro.html", marks=TODO),
                                 pytest.param("websites.html", marks=TODO), pytest.param("industries.html", marks=TODO),
                                 pytest.param("pricing.html", marks=TODO), pytest.param("contact.html", marks=TODO)])
 def test_main_page_has_a_recording_and_every_plus_has_its_panel(pg):

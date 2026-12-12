@@ -179,12 +179,12 @@ def live_vid(cx, stem):
             f'<source src="{cx.pre}{ver(f"assets/video/crm/home-services/{stem}.mp4")}" type="video/mp4"></video>')
 
 
-def live_shot(cx, stem, device, role, cls=""):
+def live_shot(cx, stem, device, role, cls="", lazy=True):
     """A home-services screen with its recording over the still (same name, .webp)."""
     biz = next(p["business"] for p in PAIRS if p["slug"] == "home-services")
     f = desk if device == "desktop" else phone
     return f(cx.crm_img("home-services", stem + ".webp"), f"Sample screen: {biz}, {role}", "Sample screens · " + role,
-             True, cls, extra=live_vid(cx, stem))
+             lazy, cls, extra=live_vid(cx, stem))
 
 
 def browser(src, alt, label="", lazy=True, cls="", sizes=None):
@@ -833,20 +833,32 @@ def phone_page():
     ph = C["phone"]
     px = lambda t: t.replace("{price}", ADDON["phone"]["label"])   # the phone price is stored once, in pricing.addons
     overage = e(ADDON["phone"]["overage"])
-    feats = "".join(f'<article class="inc reveal" id="f-{f["key"]}"><h3>{e(f["title"])}</h3>'
-                    f'<ul class="ticks">{ticks([px(i) for i in f["items"]])}</ul></article>' for f in ph["features"])
+    hs = "home-services"
+    by_n = {s["file"]: s for s in screens(hs)}
+    pp = PANELS["phone"]
+    assert [p["key"] for p in pp] == [f["key"] for f in ph["features"]], "phone panels out of step with the features"
+
+    def feat(f):
+        pill, body = more_btn("phone-" + f["key"], f["title"]), f'<h3>{e(f["title"])}</h3><ul class="ticks">{ticks([px(i) for i in f["items"]])}</ul>'
+        if f["key"] == "texts":  # the shared text inbox card shows the team's texts on a phone
+            return f'<article class="inc inc-vis reveal" id="f-texts">{pill}<div>{body}</div>{shot(cx, hs, by_n["fp-texts-m.webp"])}</article>'
+        return f'<article class="inc reveal" id="f-{f["key"]}">{pill}{body}</article>'
+    feats = "".join(feat(f) for f in ph["features"])
+    panels = "".join(side_panel(cx, "phone-" + p["key"], {**p, "items": [px(i) for i in p["items"]]}, p["lead"]) for p in pp)
+    inbox = by_n["fp-inbox-open-d.webp"]  # the AI receptionist answers a call, books it, the confirmation goes out
     only = ph["only_with_crm"]
     rates = table({**C["compare"]["phone_line"], "h": ph["rates_h"]}, ["What", "Telnyx rate", "Source"])
     pl = C["compare"]["phone_line"]
     body = f'''
-<section class="hero hero-page" id="hero">
+<section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(ph["eyebrow"])}<h1 class="h1 h-split">{split_words(ph["h1"])}</h1>
-  <p class="lede hero-sub">{e(px(ph["sub"]))} {overage}</p>{ctas(cx, crm_href=PHONE_WANT)}</div>
+  <div class="hero-side"><p class="lede hero-sub">{e(px(ph["sub"]))} {overage}</p>{ctas(cx, crm_href=PHONE_WANT)}</div></div>
+  <div class="hero-stage" aria-label="Sample screens">{live_shot(cx, "fp-inbox-open-d", inbox["device"], inbox["role"], "hero-desk", lazy=False)}</div>
 </section>
 <section class="sec" id="covers"><div class="wrap narrow"><h2 class="h2 reveal">{e(ph["covers_h"])}</h2><ul class="ticks">{ticks([px(i) for i in ph["covers"]])}</ul></div></section>
 <section class="sec" id="features"><div class="wrap"><h2 class="h2 reveal">{e(ph["features_h"])}</h2><p class="lede reveal">{e(ph["features_sub"])}</p>
-  <div class="incs">{feats}</div></div></section>
+  <div class="incs">{feats}</div>{panels}</div></section>
 <section class="sec" id="price"><div class="wrap narrow"><h2 class="h2 reveal">{e(px(ph["price_h"]))}</h2>
   <p class="lede reveal">{overage}</p><ul class="ticks">{ticks([px(i) for i in ph["price_items"]])}</ul></div></section>
 <section class="sec cmp-sec" id="rates"><div class="wrap"><h2 class="h2 reveal">{e(ph["rates_h"])}</h2><p class="lede reveal">{e(ph["rates_body"])}</p>

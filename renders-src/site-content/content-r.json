@@ -1741,7 +1741,7 @@
   },
 
   "panels": {
-    "_note": "Side panels opened by the + buttons on the home product cards, the team cards and the CRM page feature groups (crm, in group order). live: a recording stem played over img (img must be its still). img: [folder slug or 'web:<website dir>', file, 'd'|'m']. Copy only from approved facts.",
+    "_note": "Side panels opened by the + buttons on the home product cards, the team cards, the CRM page feature groups (crm, in group order) and the Phone page feature cards (phone, in feature order, key = feature key). live: a recording stem played over img (img must be its still). img: [folder slug or 'web:<website dir>', file, 'd'|'m']. Copy only from approved facts.",
     "close_label": "Close",
     "more_label": "More about {name}",
     "products": {
@@ -2057,6 +2057,319 @@
         "link": [
           "industries.html",
           "See every industry"
+        ]
+      }
+    ],
+    "phone": [
+      {
+        "key": "access",
+        "h": "Choose who can use the phone",
+        "img": [
+          "home-services",
+          "fp-team-access-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Team",
+        "lead": "You decide who on your team can call, text and hear recordings.",
+        "items": [
+          "Turn calls and texts on for each person.",
+          "Let some people hear every call and recording. Everyone else hears their own clients' calls.",
+          "Let trusted people change the phone settings.",
+          "Owners and managers start with everything."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "numbers",
+        "h": "Your numbers",
+        "img": [
+          "legal",
+          "fp-3-intake-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Halcourt & Vale, Intake",
+        "lead": "Keep the number your customers already know, or start with a new one.",
+        "items": [
+          "We port your current number over, or you get a new number.",
+          "Add a marketing number or a direct line for one person. Each new number is another {price} a month.",
+          "Every number has its own call flow.",
+          "Outgoing calls show your business name as the caller ID."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "groups",
+        "h": "Ring groups",
+        "live": "fp-schedule-d",
+        "img": [
+          "home-services",
+          "fp-schedule-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Day schedule",
+        "lead": "Calls ring the right people, the way you choose.",
+        "items": [
+          "Ring everyone at once, one person at a time, or take turns.",
+          "Build a group from a role, and a new hire in that role starts ringing on their own.",
+          "Paused people are skipped.",
+          "Where you keep a booking schedule, ring only the people working today."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "flows",
+        "h": "Call flows with menus and extensions",
+        "img": [
+          "legal",
+          "fp-3-intake-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Halcourt & Vale, Intake",
+        "lead": "One page shows what happens to every call, step by step.",
+        "items": [
+          "Ring, play a menu, give a message, forward, or send to voicemail.",
+          "Menus take up to nine options. Each one is an extension that rings a person or a team.",
+          "Every flow ends in voicemail, a forward or a hang up, so no caller hits a dead end.",
+          "Test a draft with a call to your own phone before it goes live."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "caller",
+        "h": "Know who is calling",
+        "img": [
+          "vet",
+          "fp-3-front-desk-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Wellspring Animal Hospital, Front desk",
+        "lead": "Before you pick up, you see who it is and what they need.",
+        "items": [
+          "The call screen shows the caller's name and their next appointment or open job.",
+          "A new caller shows up as a new caller, with a button to create the contact.",
+          "A known client can ring their own person. A new caller goes to the front desk.",
+          "A missed call becomes a task for the right person."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "hours",
+        "h": "Hours and holidays",
+        "img": [
+          "medical-dental",
+          "fp-6-ai-receptionist-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Brightwater Dental, a lunch call",
+        "lead": "Your phone follows your hours, lunch breaks and days off included.",
+        "items": [
+          "Set weekly hours, with more than one stretch a day if you close for lunch.",
+          "Add the US holidays in one click, or your own dates.",
+          "Give Saturdays or evenings their own steps.",
+          "Switch to closed for a storm, until the time you choose."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "voicemail",
+        "h": "Voicemail",
+        "img": [
+          "home-services",
+          "fp-today-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Today",
+        "lead": "Voicemails you can read at a glance.",
+        "items": [
+          "A box for each person, each group if you want, and a shared box.",
+          "Every voicemail is transcribed and waits in your call list with the words next to it.",
+          "Voicemails can also email the transcript and a link to play it."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "blocked",
+        "h": "Blocked numbers",
+        "img": [
+          "auto-repair",
+          "fp-6-ai-call-thread-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Apex Auto Werks, texts",
+        "lead": "Stop a number that keeps calling, from the call or the contact.",
+        "items": [
+          "Block a number from any call or contact.",
+          "Blocked callers hear a short message and the call ends, or go straight to voicemail.",
+          "Texts from blocked numbers are dropped.",
+          "One list shows who is blocked and lets you unblock them."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "calling",
+        "h": "Calling from the app or your cell",
+        "img": [
+          "home-services",
+          "fp-estimates-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Estimates",
+        "lead": "Call a customer from wherever you are, on your business number.",
+        "items": [
+          "Take calls in the app, on your cell, or both. Each person picks.",
+          "Call from a contact, the keypad or your call list.",
+          "Every call is logged on the contact, and recorded if you want recordings.",
+          "Managers can listen in on a live call, or whisper to a team member."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "transfer",
+        "h": "Hold and transfer",
+        "img": [
+          "vet",
+          "fp-3-front-desk-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Wellspring Animal Hospital, Front desk",
+        "lead": "Pass a caller to the right person without losing them.",
+        "items": [
+          "Put a caller on hold with music.",
+          "Transfer straight to a person, a group or an outside number.",
+          "Or talk to the person first, then transfer. It works the same in the app and on a cell."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "texts",
+        "h": "A shared text inbox",
+        "img": [
+          "auto-detailing",
+          "fp-6-text-thread-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Kestrel Lane Detail Co., texts",
+        "lead": "Your whole team works from the same conversations.",
+        "items": [
+          "One thread per customer, and everyone sees the same thread.",
+          "Assign a thread to a person, and mark it done when it's handled.",
+          "Send a text back after a missed call, and an automatic reply after hours.",
+          "We handle your texting registration."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "usage",
+        "h": "A usage page",
+        "img": [
+          "home-services",
+          "fp-today-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Today",
+        "lead": "See what each line has used, any day of the month.",
+        "items": [
+          "Calls, texts and AI minutes for each line this month.",
+          "AI receptionist minutes count toward the phone line's usage, like everything else.",
+          "Usage up to {price} a month is included. Anything over is billed as overage."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "ai-receptionist",
+        "h": "An AI receptionist on your phone line",
+        "img": [
+          "auto-repair",
+          "fp-6-ai-call-thread-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Apex Auto Werks, an AI-answered call",
+        "lead": "On the phone line, it picks up when you can't.",
+        "items": [
+          "It answers every call, instead of voicemail, or never. You choose.",
+          "It tells callers it's an AI and asks your own questions.",
+          "It saves the answers to the CRM and sends a summary to the person who needs it.",
+          "Only a caller who presses an extension on the keypad reaches a person."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "ai-booking",
+        "h": "AI booking",
+        "img": [
+          "legal",
+          "fp-3-intake-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Halcourt & Vale, Intake",
+        "lead": "Callers book a time while they're still on the line.",
+        "items": [
+          "The AI books from your own calendar and open times.",
+          "Booked jobs land in the CRM.",
+          "AI booking also works from the chat on your website."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "desk-phones",
+        "h": "Desk phones",
+        "img": [
+          "home-services",
+          "fp-team-access-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Team",
+        "lead": "Keep a phone on the counter if your team likes one.",
+        "items": [
+          "A desk phone can ring like any other device in your flow.",
+          "You set it up by hand, using a guide.",
+          "It rings alongside the app and your cell."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
         ]
       }
     ]

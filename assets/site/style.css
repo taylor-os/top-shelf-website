@@ -307,6 +307,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (min-width:1100px){.incs{grid-template-columns:repeat(3,1fr)}}
 .inc{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:26px}
 .inc h3{font-size:1.15rem;margin-bottom:8px}
+.inc:has(> .more-btn){position:relative}
+.inc > .more-btn ~ h3,.inc-vis h3{padding-right:44px}
+/* a card with a phone screen beside its list (phone page: the shared text inbox) */
+.inc-vis .dev-phone{width:min(250px,64vw);margin:26px auto 0}
+@media (min-width:760px){.inc-vis{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center}.inc-vis .dev-phone{margin:44px 0 0}}  /* clear of the + in the corner */
+@media (min-width:1100px){.inc-vis{grid-row:span 2}}
 .site-grid{display:grid;gap:28px;margin-top:44px}
 @media (min-width:760px){.site-grid{grid-template-columns:1fr 1fr}}
 @media (min-width:1100px){.site-grid{grid-template-columns:repeat(3,1fr)}}
