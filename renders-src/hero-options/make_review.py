@@ -137,7 +137,7 @@ HTML = f'''<!DOCTYPE html>
 <li>Every mockup now says Sample data underneath.</li></ul>
 <h3 class="sp">Fixed on your sample websites</h3><ul>
 <li>The owners noticed cut off buttons, and the problem was in the sample sites themselves. On 10 of the 13, the menu button ran off the edge of some phone screens. All 13 now fit, and the pictures of them were retaken.</li>
-<li>The word "scroll" ran into the phone number on five of them. It's now hidden on phones.</li>
+<li>The word "scroll" ran into other text near the phone number. It's now hidden on phones.</li>
 <li>These fixes are on the preview only. They aren't live yet.</li></ul></div>
 <div><h3>Still open</h3><ul>
 <li><b>Does one $99 phone line cover a whole team?</b> All three asked. Your Phone page says yes. Pricing should say it too.</li>
