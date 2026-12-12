@@ -1,0 +1,113 @@
+{
+  "who": "Ray, HVAC and plumbing, 7 people",
+  "overall": "The ones that show a real job, a real call or a real price got me. The ones that show off a bunch of screens lost me. I read this stuff on my phone between jobs, so anything with a full laptop screen is going to be tiny, and I do check the numbers.",
+  "pages": [
+    {
+      "page": "CRM",
+      "pick": "A",
+      "why": "That is my morning. A no heat call, a tech on the way, paid, review asked for, and I can see what the customer sees.",
+      "options": {
+        "A": {"score": 8, "like": "The texts on the customer's phone are the stuff my office does by hand now.", "dislike": "There is a lot on that laptop, and on my phone I could not read the schedule."},
+        "B": {"score": 4, "like": "One job moving left to right is easy to follow.", "dislike": "It is a card sliding across a board, which every software company shows me, and the price goes up between approved and paid."},
+        "C": {"score": 7, "like": "Big phone, money collected and tomorrow's jobs, which is what I check at night.", "dislike": "It only shows what I get out of it, not what my techs or customers do, and it says good morning all the way to 4:20 in the afternoon."}
+      },
+      "change": "Make the customer's phone the big thing and cut the laptop down to the one job and the five steps, so I can read it on my phone."
+    },
+    {
+      "page": "Websites",
+      "pick": "A",
+      "why": "I do not care how pretty a site is if the lead gets lost. This shows somebody asking for service and it landing where we would see it.",
+      "options": {
+        "A": {"score": 7, "like": "I got it fast: they hit send, it shows up, we call them back.", "dislike": "Half of it is selling the CRM, and if I only want the $499 site I wonder what happens to that request."},
+        "B": {"score": 4, "like": "The sites look good and I can see one for my trade.", "dislike": "Two of the three are a BMW shop and a vet, and that tells me nothing about getting more calls."},
+        "C": {"score": 6, "like": "Tap to call is how my customers really do it when the AC quits.", "dislike": "The rest is just the same page getting wider, and I expect any site to do that."}
+      },
+      "change": "Show the alert hitting my own phone too, because I am in an attic and not sitting at a laptop inbox."
+    },
+    {
+      "page": "Phone",
+      "pick": "A",
+      "why": "Missed calls are jobs I lose. I understood this one right away and I would keep reading.",
+      "options": {
+        "A": {"score": 10, "like": "Missed call, text back, leaking water heater, somebody on my team takes it, and that is real life.", "dislike": "It stops at 'Yes, thank you' and never shows the 2:00 job on the schedule."},
+        "B": {"score": 6, "like": "Three phones ring and one person picks up, very simple to follow.", "dislike": "I do not want every tech's phone ringing while they are on a ladder, and the recording shows as saved while Tia is still talking."},
+        "C": {"score": 3, "like": "Voicemail typed out is handy.", "dislike": "It is a wiring diagram, and it ends with a customer who has no heat talking to a voicemail."}
+      },
+      "change": "End it with that 2:00 job landing on the schedule with a tech's name on it."
+    },
+    {
+      "page": "LedgerPro",
+      "pick": "B",
+      "why": "I have parts receipts all over the truck. Snap it, I say OK, it matches the card, done.",
+      "options": {
+        "A": {"score": 7, "like": "Nobody types the payments in twice, and the three amounts do add up.", "dislike": "The bank deposit matches to the penny with no card fee taken out, and my deposits do not usually look like that."},
+        "B": {"score": 8, "like": "Real parts, the math is right, and it waits for my OK instead of doing things behind my back.", "dislike": "It does not show the CRM at all, and the headline says this goes with the CRM."},
+        "C": {"score": 3, "like": "I get that zero is good.", "dislike": "That is my bookkeeper's idea of a good time, not mine, and the big dial feels like a gadget."}
+      },
+      "change": "Make it a tech snapping the receipt at the supply house and me tapping OK on my phone, if it really works that way."
+    },
+    {
+      "page": "Industries",
+      "pick": "A",
+      "why": "The name is big, the screen is under it, and mine comes up first. I look for my trade and then I am done.",
+      "options": {
+        "A": {"score": 7, "like": "The home services screen looks like a real day, with jobs, unpaid money and who needs a call back.", "dislike": "After mine I have to sit through a salon, a vet, a bar and a car lot I do not care about."},
+        "B": {"score": 5, "like": "Website on one side and CRM on the other does match the headline.", "dislike": "The flip is a trick, and 'same look' is not something I would pay for."},
+        "C": {"score": 2, "like": "I can tell they do a lot of industries.", "dislike": "Tilted tiny screens I cannot read, and it makes me think they do a little of everything and nothing for me."}
+      },
+      "change": "Let me tap my trade and have it stay there instead of rolling on to the next one."
+    },
+    {
+      "page": "Pricing",
+      "pick": "B",
+      "why": "I have been burned by per user pricing. This shows seven people, which is me, still at $99, and it is straight about what happens at 11.",
+      "options": {
+        "A": {"score": 7, "like": "Plain math, $99 plus $99 plus $50 is $248, no games.", "dislike": "Watching my bill climb is not a fun first look, and I do not know if one phone line covers my whole crew."},
+        "B": {"score": 9, "like": "It answers my first question, which is what happens when I hire somebody.", "dislike": "Going from $99 to $199 for one more person stings, and it does not say phone and books cost extra."},
+        "C": {"score": 3, "like": "It is short and the price is big.", "dislike": "It acts like $99 is everything, but the phone line and the books are extra, and that is how I got burned before."}
+      },
+      "change": "Put one small line under the price that says phone and bookkeeping are extra and what each one costs."
+    },
+    {
+      "page": "Contact",
+      "pick": "B",
+      "why": "Moving 14 years of customers is the reason I put off switching. Free setup and you move it for me is the first thing on here that would get me to fill out a form.",
+      "options": {
+        "A": {"score": 5, "like": "It is honest about what happens next, which is a phone call.", "dislike": "Watching somebody fill out a form is boring, and the call comes in the same minute it was sent."},
+        "B": {"score": 8, "like": "Spreadsheet goes in, customers come out, and it says free setup.", "dislike": "Only names and cities show up on the other side, so I wonder where my phone numbers went."},
+        "C": {"score": 3, "like": "The home services screen is easy enough to read.", "dislike": "It is the Industries page all over again, and by the contact page I already know what I do for a living."}
+      },
+      "change": "Show the phone numbers coming over too, and put 'Free setup. We move it for you.' up from the very start."
+    }
+  ],
+  "best_overall": "Phone A. A missed call turning into a 2:00 appointment is money I can picture, and I got it without reading anything else.",
+  "weakest_overall": "Industries C. It is a wall of tilted screens I could not read on a big monitor, never mind my phone, and it says nothing about my business.",
+  "problems": [
+    "CRM B: Gloria approves $391.81 and then pays $450.58. That is $58.77 more with no reason shown. Sales tax alone would not get you there. It looks like the customer got overcharged.",
+    "CRM C: same thing, $391.81 approved and $450.58 paid, both sitting on screen at once.",
+    "CRM C: the estimate is approved at 7:35 AM, but in CRM A Gloria's visit is 8:00 to 10:00 and the estimate comes after Kyle is on the way. Who wrote the estimate before anybody looked at the furnace?",
+    "CRM C: it says Good morning, Ray while notes pop up for 1:10 PM and 4:20 PM, and the phone clock stays at 9:41.",
+    "CRM C: one moment says 1 job paid while two jobs are marked Paid. Probably just the counter catching up, but the count and the list should change together.",
+    "Phone B: the card says call and recording saved, 2:14, while the phone above still says Tia is on the call. It should save after she hangs up.",
+    "Phone C: the sample customer says 'The heat is out again' and gets voicemail. That makes the company look bad twice. It also has no text back, which is the whole point of Phone A, so I would ask which one really happens.",
+    "Phone C: the typed out voicemail box bumps right up over the edge of the Billing box.",
+    "Phone A: 'Assigned to Tia Brooks, Replying' sits at the bottom of the inbox under other people's messages. I could not tell at first that it goes with the top one.",
+    "LedgerPro A: three card payments add up to $1,105.04 and the bank deposit is exactly $1,105.04. No card fee came out. If fees are billed separately, say so, because I would not believe it.",
+    "LedgerPro C: there is a check deposit for $450.58. In CRM A Gloria paid that exact amount by card.",
+    "Websites A: the words next to Inbox say 'website plus the CRM'. I do not know what that means. It reads like a note somebody left in there.",
+    "Websites A: 'Saved to your customer list' looks like another message in the inbox. Also the request is AC not cooling in what the other mockups call December, under a headline about heating.",
+    "Websites A, B, C and Industries B: the phone view of the Everline site has its menu button cut off at the right edge. On the Apex site the Book Service button is cut off and the phone number and Google rating run into each other. Bad look when the headline says it works on a phone.",
+    "Websites A, B, C and Industries B: 123-456-7890 and the 4.9 Google rating are obviously made up. I do not see a label saying these are sample businesses.",
+    "Industries A: in the third moment the title already says Restaurants and bars while a vet clinic screen is still showing through. Change the name and the screen together.",
+    "Industries B: the auto shop screen says a call was answered by the AI receptionist. Nothing in the prices I was given mentions that. Is it extra?",
+    "Industries A and CRM A: Priya Raman's drain job is Kyle's in one and Marcus Hale's in the other. Small, but it is supposed to be the same company on the same day.",
+    "CRM A, Contact A, Industries A and Contact C: they say Tuesday, December 2. This year December 2 was a Wednesday, and the vet screen in Industries A and B says Wednesday.",
+    "Pricing B: person 11 never shows up with the others, just a little label, and the price doubles. It is easy to miss why. The first moment also says 3 people when I can only count 2.",
+    "Pricing C: it feels like everything for $99, but the phone line and LedgerPro are extra. It also shows card payments and says nothing about card fees.",
+    "Pricing A: it says 1 line for $99. I have 7 people and I cannot tell if one line is enough for all of us.",
+    "Contact A: the form goes in at 9:41 and the next thing I see is the call. If you do not really call that fast, do not show it that way.",
+    "Contact A: LedgerPro is not one of the choices on the form, only CRM, Phone and Website.",
+    "Contact B: the phone numbers are in the spreadsheet but not on the CRM side. Also the spreadsheet fades out like my file is being emptied. I want to know I keep my copy.",
+    "Contact C: pick one industry but they are check boxes, so it looks like I can pick several."
+  ]
+}

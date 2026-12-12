@@ -1,0 +1,199 @@
+{
+  "who": "Denise, salon, 9 people",
+  "overall": "Most of this is a heating company. If I landed on the CRM, Phone or Websites page first, I'd figure it was built for a plumber and go back to my client. Then I saw the salon screen with a booth renter, color processing time and a formula on it, and I sat up. You have the right thing. You're hiding it.",
+  "pages": [
+    {
+      "page": "CRM",
+      "pick": "A",
+      "why": "None of the three are for me, so this is the least bad one. The texts are the only part I'd use tomorrow, because reply C to confirm is how I'd fight no-shows.",
+      "options": {
+        "A": {
+          "score": 5,
+          "like": "I can see the exact texts my client would get, starting with the confirmation.",
+          "dislike": "No heat, drain clog, water heater and a guy 20 minutes out has nothing to do with my salon."
+        },
+        "B": {
+          "score": 2,
+          "like": "It's easy to see one card moving from left to right.",
+          "dislike": "I don't send estimates for a haircut, so a board of furnace jobs is boring and not mine."
+        },
+        "C": {
+          "score": 4,
+          "like": "It's one phone with the day's money on it, and that's how I'd really look at it.",
+          "dislike": "Little boxes pop up on both sides, the phone says good morning while one of them says 4:20 PM, and it's still drains and furnaces."
+        }
+      },
+      "change": "Show a salon day. Client books, gets the confirm text, replies C, checks out with a tip, gets the review text. If you only get one industry, at least rotate a salon in."
+    },
+    {
+      "page": "Websites",
+      "pick": "B",
+      "why": "I buy a website with my eyes, and this is the only one that shows me more than one look. The vet one is pretty and made me think you could do something soft and bright for me.",
+      "options": {
+        "A": {
+          "score": 5,
+          "like": "I get it fast, she fills out the form and it lands in the inbox.",
+          "dislike": "My clients want to pick a time and a stylist, not send a request and wait for a call back."
+        },
+        "B": {
+          "score": 7,
+          "like": "Three businesses that look nothing alike tells me I won't get the same cookie cutter site.",
+          "dislike": "Heating, BMWs and dogs, and no salon, when a salon is the one that should show off."
+        },
+        "C": {
+          "score": 3,
+          "like": "The phone comes first, and that's where my clients are.",
+          "dislike": "A site that works on a phone and a computer is the bare minimum, and it's the same heating guy again."
+        }
+      },
+      "change": "Put a salon site in the reel, and put it first or second. Use real looking hair photos, not a stock smile."
+    },
+    {
+      "page": "Phone",
+      "pick": "A",
+      "why": "This is my life. The phone rings while I have foils in somebody's hair, and whoever it was calls the next salon.",
+      "options": {
+        "A": {
+          "score": 8,
+          "like": "Missed call, text goes out, client answers, and I got it in about three seconds.",
+          "dislike": "The leaking water heater made me wonder for a second if this works for a salon."
+        },
+        "B": {
+          "score": 4,
+          "like": "It's clean, and I can tell who picked up.",
+          "dislike": "Nobody on my floor can grab a ringing phone with color on their gloves, and half of them rent and have their own clients."
+        },
+        "C": {
+          "score": 2,
+          "like": "The voicemail typed out is handy.",
+          "dislike": "It looks like a wiring diagram, and no salon client wants to press 1 for service."
+        }
+      },
+      "change": "Change the text to something like 'Do you have anything Saturday for a root touch-up?' and end with the appointment on the book, not just 'Yes, thank you.'"
+    },
+    {
+      "page": "LedgerPro",
+      "pick": "A",
+      "why": "I do this by hand on Sunday nights, so payments moving over on their own and matching the bank is the pitch. It's also the only one that shows why it goes with the CRM.",
+      "options": {
+        "A": {
+          "score": 7,
+          "like": "Three payments slide over, add up, and the bank says matched, so I know what I'm not typing anymore.",
+          "dislike": "It's two plain boxes with small type, and I don't see tips, commission or booth rent anywhere."
+        },
+        "B": {
+          "score": 3,
+          "like": "Snapping the receipt with my phone and getting asked for an OK makes sense.",
+          "dislike": "An inducer gasket, a flame sensor and fuel for Van 2 is a plumber's glove box, not my color order."
+        },
+        "C": {
+          "score": 6,
+          "like": "The big number dropping to zero is the prettiest of the three and it's how I want Sunday to end.",
+          "dislike": "Opening on a giant $3,242.51 difference looks like I'm missing three thousand dollars."
+        }
+      },
+      "change": "Use salon payments with tips on them, and show what happens to a booth renter's money. That's the part that wrecks my Sunday."
+    },
+    {
+      "page": "Industries",
+      "pick": "A",
+      "why": "It says Salon and spa in big letters and the screen turns into a real salon book. There's a booth renter, processing time, who hasn't confirmed and who's due back, and that's the first time all day I believed you.",
+      "options": {
+        "A": {
+          "score": 9,
+          "like": "The salon screen looks different from the heating one and knows what a booth renter is.",
+          "dislike": "It shares 13 seconds with four other businesses, so I could look down at my client and miss mine."
+        },
+        "B": {
+          "score": 4,
+          "like": "The website and the app matching in color is a nice touch.",
+          "dislike": "It runs heating, auto and vet, so I'm not in it, and the labels on both sides make me look three places."
+        },
+        "C": {
+          "score": 3,
+          "like": "It does say there are a lot of industries.",
+          "dislike": "It's a tilted wall of tiny dim screens I can't read, and on my phone it would be mush."
+        }
+      },
+      "change": "Let me tap my industry and have it stay there. If it has to loop, hold the salon screen longer and zoom in on the booth renter and the not confirmed list."
+    },
+    {
+      "page": "Pricing",
+      "pick": "B",
+      "why": "I have 9 people and the first thing I ask is whether you charge per stylist. This answers it without me reading anything.",
+      "options": {
+        "A": {
+          "score": 6,
+          "like": "It's honest, I see each piece and the real total of $248.",
+          "dislike": "It's a price list with check marks, and watching my bill go up isn't much of a show."
+        },
+        "B": {
+          "score": 8,
+          "like": "The circles fill up and the price sits still at $99, and I'm one of those circles.",
+          "dislike": "It ends on $199, so the last thing I remember is the price doubling."
+        },
+        "C": {
+          "score": 4,
+          "like": "The gold $99 tag is easy to read.",
+          "dislike": "Six plain boxes shrink into a price, and then half the animation is just a tag sitting there."
+        }
+      },
+      "change": "End on $99 for up to 10 people and make the 11th person a small note. Also tell me if a booth renter counts as a person."
+    },
+    {
+      "page": "Contact",
+      "pick": "C",
+      "why": "I check Salon & Spa and I see color bars, a formula, before and after photos and 'Coffee, oat milk.' That would get me to fill out the form.",
+      "options": {
+        "A": {
+          "score": 3,
+          "like": "I know what happens after I hit send, somebody calls.",
+          "dislike": "It's a form about a form, for Lopez Plumbing, and a phone that rings right away feels like a sales call I can't take with a client in the chair."
+        },
+        "B": {
+          "score": 7,
+          "like": "Moving my client list is what keeps me from switching anything, and 'Free setup. We move it for you' speaks right to that.",
+          "dislike": "Six names and their cities is nothing, my list is formulas, notes and what's already on the book."
+        },
+        "C": {
+          "score": 8,
+          "like": "The salon screen is gorgeous next to the dark ones and it knows what's in my head about a client.",
+          "dislike": "It's nearly the same idea as Industries A, and it doesn't say what happens after I contact you."
+        }
+      },
+      "change": "Keep the salon screen and finish with the line from B, 'Free setup. We move it for you.' That's the last push I need."
+    }
+  ],
+  "best_overall": "Industries A. It's the first time the software looked like my salon instead of somebody's van, with a booth renter right on the schedule.",
+  "weakest_overall": "Phone C. It's a flow chart of a phone menu, I'd never set it up, and my clients would hang up on it.",
+  "problems": [
+    "CRM B: The estimate is approved at $391.81 and then Gloria pays $450.58. That's $58.77 more with no reason given. It might be a tip or an add on, but it looks like she got overcharged. CRM C shows the same two numbers.",
+    "CRM A and C: In A the appointment is 8:00 to 10:00 and the estimate comes after the tech is on the way. In C the estimate is approved at 7:35 AM, before anybody could have been there. Pick one story.",
+    "CRM C: The phone says 9:41 and Good morning while boxes next to it say 1:10 PM and 4:20 PM.",
+    "CRM C: In one moment it says 1 job paid and $464 but two people are marked Paid. Probably mid count, but the count and the list should land together.",
+    "LedgerPro C and CRM A: $450.58 shows up as a check deposit in LedgerPro C, but CRM A says Gloria paid $450.58 by card.",
+    "LedgerPro A: The bank deposit is exactly the three card payments added up, $1,105.04. My card company usually takes its fee first, so I don't believe it. Show the fee or say how it's handled.",
+    "LedgerPro C: A big 'Difference $3,242.51' with no explanation reads like missing money.",
+    "LedgerPro B: After I approve it, the button still sits there saying Approved like it's another thing to press.",
+    "Phone B: It says the call and recording are saved, 2:14, while the screen still says Tia is on the call. It should hang up first.",
+    "Phone B: It records the call and nothing shows the client being told. That would make me nervous.",
+    "Phone A: It still says Replying after the client already said yes, and the appointment never shows up on a schedule.",
+    "Phone C: The typed out voicemail box bumps right into the Billing box.",
+    "Websites A: The words 'website plus the CRM' next to Inbox don't mean anything to me. 'Saved to your customer list' is also sitting in the inbox like it's a message from somebody.",
+    "Websites B: Things are cut off. The red button on the auto site says 'Book S' on the phone and is cut off on the laptop too, and the edge of the logo is gone on the auto and vet sites. On a page selling websites that work on a phone, that's bad.",
+    "Websites B and Industries B: On the auto site on the phone, the Google rating is jammed into the phone number.",
+    "Websites B and C: Made up businesses show 4.9 on Google, and the vet says 300+ pet families. Websites B labels them by name with nothing I could see saying they're samples. The 123-456-7890 number looks fake too.",
+    "Industries A: In one moment the title says Restaurants and bars but a vet clinic is still showing through. Probably mid fade, but it's a mess to look at.",
+    "Industries B and C: No salon in B at all, and I never saw the word salon in the moments I got from C.",
+    "Industries B, CRM A and Contact A: The vet screen says Wednesday, Dec 2. The heating screens and the contact phone say Tuesday, Dec 2. Can't be both.",
+    "Pricing B: It says 'a month for 3 people' with only two circles filled, probably mid fade. Person 11 is a little label and never gets a circle.",
+    "Pricing B and C: One says people and one says users. I need to know if renters and my part time front desk count.",
+    "Pricing A: The phone line costs as much as the whole CRM and it says 1 line. I can't tell if 9 people share one line or if I need more.",
+    "Pricing C: Card payments is one of the boxes inside the $99. I'd assume there are still card fees, so say so.",
+    "Contact A: She sends the form at 9:41 and the next thing I see is her on the call. If you don't really call that fast, don't show it.",
+    "Contact A: The form has CRM, Phone and Website but no bookkeeping, even though you sell LedgerPro.",
+    "Contact B: The spreadsheet has phone numbers but the new customer list only shows names and cities. First thing I'd ask is where my phone numbers went.",
+    "Contact C: The industries are check boxes, so it looks like I can pick more than one.",
+    "All pages: Almost everything is Everline Home Services. The salon only showed up in two of the 21 sets I looked at, Industries A and Contact C."
+  ]
+}

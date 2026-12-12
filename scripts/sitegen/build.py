@@ -89,7 +89,7 @@ def ver(src):
 GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
 ST = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
 LENIS = "https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"
-FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Sora:wght@500;600;700&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap"
 
 e = escape  # every content string goes through this
 
@@ -488,7 +488,7 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
         quiz = f'<script type="application/json" id="spend-quiz-copy">{sq}</script>\n'
     extra = quiz + "".join(f'<script src="{pre}{ver(src)}" defer></script>\n' for src in scripts)
     return f'''<!doctype html>
-<html lang="en">
+<html lang="en" class="classic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -507,6 +507,7 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
 <link rel="stylesheet" href="{FONTS}">
 <script src="{pre}{ver("assets/site/theme.js")}"></script>
 <link rel="stylesheet" href="{pre}{ver("assets/site/style.css")}">
+<link rel="stylesheet" href="{pre}{ver("assets/site/classic.css")}">
 <link rel="icon" href="{pre}assets/logo-mark.png">
 {GA}
 {ld}</head>
@@ -1441,24 +1442,6 @@ Top Shelf sells four products: the Top Shelf CRM, a website, Top Shelf Phone and
 """
 
 
-NEW_FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Sora:wght@500;600;700&display=swap"
-OLD_FONTS = "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap"
-
-
-def classic_home(html):
-    """Preview only (Taylor 2026-12-11): the new homepage in the pre-redesign look (espresso ground,
-    DM Serif Display + DM Sans, gold accents). Not linked, not in llms.txt, kept out of search."""
-    swaps = [('<html lang="en">', '<html lang="en" class="classic">'),
-             ('content="index,follow"', 'content="noindex,nofollow"'),
-             (NEW_FONTS, OLD_FONTS)]
-    for a, b in swaps:
-        assert html.count(a) == 1, a
-        html = html.replace(a, b)
-    css = f'<link rel="stylesheet" href="{ver("assets/site/style.css")}">'
-    assert html.count(css) == 1
-    return html.replace(css, css + f'\n<link rel="stylesheet" href="{ver("assets/site/classic.css")}">')
-
-
 def main(out=ROOT):
     """Write every page under `out`. Returns the site-relative paths written. Never deletes anything."""
     out = Path(out)
@@ -1472,8 +1455,6 @@ def main(out=ROOT):
         written.append(name)
     (out / "llms.txt").write_text(llms(), encoding="utf-8", newline="\n")
     written.append("llms.txt")  # so test_build_is_current covers it
-    (out / "home-classic.html").write_text(classic_home(home()), encoding="utf-8", newline="\n")
-    written.append("home-classic.html")
     return written
 
 

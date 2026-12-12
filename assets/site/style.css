@@ -1214,7 +1214,7 @@ dialog.sp[open]{animation:sp-in .4s cubic-bezier(.2,.8,.2,1)}
 .sp-vis .dev{width:100%;margin:0}
 .sp-vis-m .dev{width:min(250px,62%);margin:0 auto}
 .sp-vis .chip{position:static;display:table;margin:14px auto 0;transform:none}
-.sp-h{font-family:Sora,sans-serif;font-size:1.6rem;line-height:1.2;margin:0 0 10px}
+.sp-h{font-family:var(--disp);font-size:1.6rem;line-height:1.2;margin:0 0 10px}
 .sp-lead{color:var(--text2);font-size:1.05rem;line-height:1.55;margin:0 0 18px}
 .sp-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
 .sp-list li{position:relative;padding-left:22px;line-height:1.5}
