@@ -428,3 +428,13 @@ p{margin:0 0 1em}
   [data-reveal],[data-reveal-stagger]>*{opacity:1;transform:none}
   .marquee__track{animation:none}
 }
+
+/* Phones: let the logo text and button shrink so the menu button stays on the screen */
+@media (max-width:480px){
+  .header__inner{gap:.5rem;padding-inline:14px}
+  .header__cta{gap:.3rem;flex-shrink:0;margin-left:auto}
+  .header__cta .btn{padding:.6rem .85rem;font-size:.8rem;white-space:nowrap}
+  .header .brand{flex-shrink:1;min-width:0;gap:.45rem}
+  .header .brand__name{font-size:1rem;min-width:0}
+  .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
+}

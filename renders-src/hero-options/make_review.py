@@ -40,7 +40,7 @@ SUM = {
                       ("It answers their first question: what happens when I hire someone?", "It ends on $199, and it doesn't say phone and LedgerPro cost extra."),
                       ("Short, with a big clear price.", "\"Everything\" isn't true once you add phone and LedgerPro.")],
                 "End on $99 for up to 10, with $199 as a small note. Say under the price that phone and LedgerPro are extra."),
-    "Contact": ("A", [("It's honest that a call comes next.", "A form about a form. A call that fast isn't believable."),
+    "Contact": ("A", [("It's honest that a call comes next.", "A form about a form. The call came too fast to believe, so time now passes first."),
                       ("\"Free setup. We move it for you\" answers the thing that stops them from switching.", "They want to see more than names come across."),
                       ("Denise and Marcus both loved seeing their own industry's screen.", "It repeats the Industries page.")],
                 "Show more than names coming over, such as notes and past jobs, once you confirm what you can import.")}
@@ -92,7 +92,7 @@ def quotes(r):
     for k, p in enumerate(r["ps"]):
         rows = "".join(f'<li><b>{l} scored {o["score"]}.</b> {esc(o["like"])} {esc(o["dislike"])}</li>' for l, o in p["options"].items())
         out += f'<div><h4>{SHORT[k]} picked {p["pick"]}</h4><p>{esc(p["why"])}</p><ul>{rows}</ul><p><b>Would change:</b> {esc(p["change"])}</p></div>'
-    return f'<details><summary>Read every comment on {r["name"]}</summary><div class="q">{out}</div></details>'
+    return f'<details><summary>What each owner said about {r["name"]}</summary><div class="q">{out}</div></details>'
 
 
 def sec(r):
@@ -112,9 +112,9 @@ HTML = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="review.css"></head><body>
-<header class="w"><p class="eye">Business owner review</p>
+<header class="w"><p class="eye">AI business owner review</p>
 <h1>Show a real job. Skip the wall of screens.</h1>
-<p class="lead">Three owners looked at all 21 hero ideas. They agreed with five of my seven first picks and changed my mind on Pricing and Contact.</p>
+<p class="lead">Three AI business owners looked at all 21 hero ideas. They agreed with five of my seven first picks and changed my mind on Pricing and Contact.</p>
 <a class="btn" href="hero-options.html">Watch the animations</a></header>
 <main class="w">
 <section class="first"><h2>The lineup I'd build</h2>
@@ -130,15 +130,24 @@ HTML = f'''<!DOCTYPE html>
 <li>A customer approved $391.81 and then paid $450.58. The difference was a tip, and now it says so.</li>
 <li>A call showed as saved while the person was still talking.</li>
 <li>The owner's phone said "Good morning" at 4:20 PM.</li>
-<li>Phone numbers were missing from the imported customer list.</li>
+<li>Phone numbers and cities now come across with the imported customer list.</li>
 <li>The 11th person never showed up in the Pricing circles.</li>
 <li>The calculator now goes on to the 11 to 25 size, so a 12 person shop sees its own total of $348.</li>
-<li>Every mockup now has a Sample label.</li></ul></div>
+<li>On Contact, the call no longer comes the second the form is sent.</li>
+<li>Every mockup now says Sample data underneath.</li></ul>
+<h3 class="sp">Fixed on your sample websites</h3><ul>
+<li>The owners noticed cut off buttons, and the problem was in the sample sites themselves. On 10 of the 13, the menu button ran off the edge of some phone screens. All 13 now fit, and the pictures of them were retaken.</li>
+<li>The word "scroll" ran into the phone number on five of them. It's now hidden on phones.</li>
+<li>These fixes are on the preview only. They aren't live yet.</li></ul></div>
 <div><h3>Still open</h3><ul>
-<li>On the sample auto repair site, the Book Service button is cut off at the right edge. The menu button on the sample home services phone site is cut off too. Those pictures are already used on your site pages, so they need new captures.</li>
-<li>Sample sites show 123-456-7890 and a 4.9 Google rating. Owners noticed both.</li>
-<li>The sample CRM screens don't agree on the date. Some say Tuesday, December 2 and others say Wednesday.</li>
-<li>The card fee question on LedgerPro needs your answer first.</li></ul></div></div></section>
+<li><b>Does one $99 phone line cover a whole team?</b> All three asked. Your Phone page says yes. Pricing should say it too.</li>
+<li><b>Are callers told they're being recorded?</b> Two asked. The phone plan lets you play a "calls are recorded" message, so the Phone page could show it.</li>
+<li><b>Is the AI receptionist extra?</b> Two asked after seeing it on the auto repair screen. It only comes with the phone line, so that picture needs a note.</li>
+<li><b>Where do card fees go?</b> All three doubted a deposit with no fee taken out. I need your answer before LedgerPro A is built.</li>
+<li><b>Who do I call when it breaks, and can I cancel?</b> Marcus couldn't find either. Your FAQ covers canceling, but the Pricing page could answer both.</li>
+<li>Sample sites show 123-456-7890 and a 4.9 Google rating. All three noticed both.</li>
+<li>The sample CRM screens don't agree on the date. Some say Tuesday, December 2 and others say Wednesday.</li></ul></div></div>
+<details><summary>Read the full list of problems each owner wrote down</summary><p class="ask">These were written before the fixes above.</p><div class="q">{"".join(f'<div><h4>{n}</h4><ul>' + "".join(f"<li>{esc(x)}</li>" for x in o["problems"]) + "</ul></div>" for n, o in zip(SHORT, OWN))}</div></details></section>
 </main></body></html>'''
 (H / "owner-review.html").write_text(HTML, encoding="utf-8", newline="\n")
 for r in R:

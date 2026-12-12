@@ -135,14 +135,15 @@ footer{padding:34px 0 120px;color:var(--mut);font-size:.9rem}
 .lap:not(.wide) .mn{padding-right:44px}
 .books>.h.pop{max-height:0;padding-block:0;border-width:0;margin-bottom:-9px;overflow:hidden;transition:max-height .5s,padding .5s,margin .5s,opacity .5s .1s,transform .6s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s}.books>.h.pop.on{max-height:120px;padding-block:12px;border-width:1px;margin-bottom:0}
 .lap.rgt{top:88px}.calc,.form{top:110px}.trio .ph{top:40px}
+/* screens shaped like the 16:9 pictures, so no button or logo is cropped */
+.reel .lap{height:513px}.reel .lap .sc{height:495px}.lap.rgt{height:431px}.lap.rgt .sc{height:414px}.morph.desk{height:512px}
 .frame::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 50% at 50% 52%,rgba(201,168,106,.13),transparent 70%)}
 .hang.gone,.btn.gone{visibility:hidden}.sel .ck i{border-radius:50%}
-.frame::after{content:"Sample";position:absolute;right:14px;bottom:10px;padding:3px 10px;border-radius:99px;background:rgba(11,9,6,.8);border:1px solid var(--line);color:var(--mut);font-size:12px;z-index:9}
 /* phone-width layouts for the scenes that aren't laptop + phone */
 .nar .tag{font-size:20px}
 .nar .solo .app,.nar .solo.st .app{grid-template-columns:1fr}.nar .solo .app>nav{display:none}.nar .kan{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:450px}
 .nar .ph.mid~#g1,.nar .mor #g1{left:14px!important;right:auto!important;top:24px!important}.nar .ph.mid~#g2{left:auto!important;right:14px;top:74px!important}.nar .ph.mid~#g3{left:14px!important;right:auto!important;top:840px!important}.nar .ph.mid~#g4{left:auto!important;right:14px;top:886px!important}
-.nar .morph{transform:scale(1.28);transform-origin:0 0}.nar .morph.desk{transform:none;left:20px;width:560px;top:280px;height:324px}.nar .mor #g2{left:90px!important;top:640px!important}
+.nar .morph{transform:scale(1.28);transform-origin:0 0}.nar .morph.desk{transform:none;left:20px;width:560px;top:280px;height:321px}.nar .mor #g2{left:90px!important;top:640px!important}
 .nar .trio .ph{width:188px;top:60px;transform:none;left:10px!important}.nar .trio .t1{left:206px!important}.nar .trio .t2{left:402px!important}.nar .trio .ph.out{transform:scale(.94)}.nar .trio #lg{left:20px;top:520px;width:560px}
 .nar .pane{left:30px!important;width:540px!important;height:auto!important}.nar #pl{top:24px}.nar #pr{top:420px}.nar #pl .slot{min-height:210px}
 .nar .zero #pz{top:24px!important}.nar .dial{left:120px;top:600px;width:360px;height:360px}
@@ -154,7 +155,7 @@ footer{padding:34px 0 120px;color:var(--mut);font-size:.9rem}
 .nar .tiles{transform:scale(.6);transform-origin:0 0;left:-48px;top:150px;right:auto;bottom:auto;width:1160px}.nar .price{left:100px;top:180px}
 .nar .form{left:20px;width:560px;top:24px}.nar .con .ph{top:480px}
 .nar .xl{left:20px;width:560px;top:24px}.nar .crmb{left:20px;right:auto;width:560px;top:420px}.nar .imp #dn{left:130px!important;top:930px!important}
-.nar .sel .form{left:20px!important;top:24px!important;width:560px!important}.nar .lap.rgt{left:20px;top:450px;width:560px;height:350px;transform:none}.nar .lap.rgt .sc{height:333px}
+.nar .sel .form{left:20px!important;top:24px!important;width:560px!important}.nar .lap.rgt{left:20px;top:450px;width:560px;height:350px;transform:none}.nar .lap.rgt .sc{height:324px}
 .nar .flow svg{display:none}.nar .nd{width:400px!important;left:100px!important;font-size:17px}.nar .nd b{font-size:20px}.nar .n1{top:24px!important}.nar .n2{top:132px!important}.nar .n3{top:306px!important}.nar .n4{top:414px!important;width:192px!important}.nar .n5{top:414px!important;left:308px!important;width:192px!important}.nar .n6{top:548px!important}.nar .n7{top:680px!important}
 .nar .flip .ph{left:0;right:0;top:0}.nar .reel #nm{left:130px!important;top:944px!important}.nar .kan .dim:last-child{display:none}
 @media (max-width:700px){.opt-h{display:block}.pick{margin-top:14px;width:100%}.hero{padding-top:36px}}
