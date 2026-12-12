@@ -555,7 +555,7 @@ def test_every_phone_price_answer_and_meta_has_overage():
 
 
 def test_every_side_panel_opens_with_a_render():
-    for pg, n in (("index.html", 8), ("crm.html", 4)):
+    for pg, n in (("index.html", 8), ("crm.html", 12)):
         html = check.read(pg)
         dialogs = re.findall(r'<dialog class="sp".*?</dialog>', html, re.S)
         assert len(dialogs) == n == html.count("data-sp=\"sp-"), pg
@@ -584,3 +584,39 @@ def test_home_step_videos_exist_with_a_still_of_their_last_frame():
     for still, _, mp4 in vids:
         assert (root / still).is_file() and (root / mp4).is_file(), (still, mp4)
         assert Path(still).stem == Path(mp4).stem, (still, mp4)
+
+
+LIVE_VID = re.compile(r'<img src="([^"?]+)[^>]*>(<video class="beat-vid" muted playsinline[^>]*><source src="([^"?]+)[^"]*" type="video/mp4"></video>)')
+TODO = pytest.mark.xfail(strict=True, reason="filled in by a later task of the live-screens plan")
+
+
+@pytest.mark.parametrize("pg", ["crm.html", pytest.param("phone.html", marks=TODO), pytest.param("ledgerpro.html", marks=TODO),
+                                pytest.param("websites.html", marks=TODO), pytest.param("industries.html", marks=TODO),
+                                pytest.param("pricing.html", marks=TODO), pytest.param("contact.html", marks=TODO)])
+def test_main_page_has_a_recording_and_every_plus_has_its_panel(pg):
+    from pathlib import Path
+    root, html = Path(build.ROOT), check.read(pg)
+    vids = LIVE_VID.findall(html)
+    assert vids, f"{pg} has no recording"
+    for still, _, mp4 in vids:
+        assert (root / still).is_file() and (root / mp4).is_file(), (still, mp4)
+        assert Path(still).stem == Path(mp4).stem, (still, mp4)
+    opens = re.findall(r'data-sp="(sp-[^"]+)"', html)
+    dialogs = re.findall(r'<dialog class="sp" id="(sp-[^"]+)"', html)
+    assert opens and sorted(opens) == sorted(set(opens)) == sorted(dialogs), pg
+
+
+def test_crm_page_recordings_are_its_feature_groups_and_never_repeat_a_screen():
+    """Each recording sits in the feature group it shows, and no screen shows twice outside the side panels."""
+    from pathlib import Path
+    doc = check.read("crm.html")
+    groups = re.findall(r'<article class="group.*?</article>', doc, re.S)
+    want = {"Never miss a job": "fp-inbox-open-d", "Get paid from the customer's phone": "fp-get-paid-live-m",
+            "Estimates people can read": "fp-estimate-hub-live-m", "One schedule board": "fp-schedule-d",
+            "More reviews": "fp-review-request-m"}
+    for title, stem in want.items():
+        g = next(g for g in groups if f">{html.escape(title, quote=True)}<" in g)
+        assert [Path(m).stem for _, _, m in LIVE_VID.findall(g)] == [stem], title
+    page = re.sub(r'<dialog class="sp".*?</dialog>', "", doc, flags=re.S)
+    shown = [Path(u).stem for u in re.findall(r'<img src="[^"]*/crm/industries/[^"?]+?/([^"/?]+)\.webp', page)]
+    assert len(shown) >= 10 and len(shown) == len(set(shown)), shown

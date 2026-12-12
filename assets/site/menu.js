@@ -42,8 +42,20 @@
   else window.addEventListener("resize", fit);
 })();
 
-/* + buttons open a side panel (a modal <dialog>); Esc, the close button or a click outside closes it. */
+/* + buttons open a side panel (a modal <dialog>); Esc, the close button or a click outside closes it.
+   A panel's recording plays from the start when it opens (not with reduced motion) and pauses on close. */
 (function () {
+  var still = matchMedia("(prefers-reduced-motion: reduce)");
+  function play(d, on) {
+    var v = d.querySelector(".beat-vid");
+    if (!v) return;
+    if (!on) { v.pause(); return; }
+    if (still.matches) return;
+    v.preload = "auto";
+    try { v.currentTime = 0; } catch (e) {}
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
   function lock(on) {
     document.documentElement.classList.toggle("sp-open", on);
     var l = window.__lenis;
@@ -53,7 +65,7 @@
     var b = ev.target.closest("[data-sp]");
     if (b) {
       var d = document.getElementById(b.getAttribute("data-sp"));
-      if (d && d.showModal && !d.open) { ev.preventDefault(); d._from = b; d.showModal(); lock(true); }
+      if (d && d.showModal && !d.open) { ev.preventDefault(); d._from = b; d.showModal(); lock(true); play(d, true); }
       return;
     }
     var x = ev.target.closest("[data-sp-close]");
@@ -61,6 +73,8 @@
     if (ev.target.tagName === "DIALOG" && ev.target.classList.contains("sp")) ev.target.close();  // the backdrop
   });
   document.querySelectorAll("dialog.sp").forEach(function (d) {
-    d.addEventListener("close", function () { lock(!!document.querySelector("dialog.sp[open]")); if (d._from) d._from.focus(); });
+    var v = d.querySelector(".beat-vid");
+    if (v) v.addEventListener("playing", function () { v.classList.add("is-on"); });
+    d.addEventListener("close", function () { play(d, false); lock(!!document.querySelector("dialog.sp[open]")); if (d._from) d._from.focus(); });
   });
 })();

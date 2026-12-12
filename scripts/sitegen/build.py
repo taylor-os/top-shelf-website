@@ -165,20 +165,26 @@ def phone(src, alt, label="", lazy=True, cls="", sizes=None, extra=""):
             f'<div class="phone-body">{img(src, alt, 585, 1266, lazy, sizes)}{extra}</div>{lab}</figure>')
 
 
-# Every home step plays a short muted recording of its screen (beats/render_live.py) over a still of
-# its last frame. The still is all a visitor sees without JS, with reduced motion, or before it plays.
+# Some screens play a short muted recording (beats/render_live.py) over a still of its last frame.
+# The still is all a visitor sees without JS, with reduced motion, or before it plays.
 BEAT_VIDEO = {"fp-inbox-open-d.webp": "fp-inbox-open-d", "fp-schedule-d.webp": "fp-schedule-d",
               "fp-estimate-hub-m.webp": "fp-estimate-hub-live-m",
               "fp-get-paid-m.webp": "fp-get-paid-live-m", "fp-review-request-m.webp": "fp-review-request-m"}
+# Gloria's own phone getting the review request (not in the CRM screen gallery)
+REVIEW_TEXT = {"file": "fp-review-request-m.webp", "device": "phone", "role": "Homeowner · Review request text"}
 
 
-def beat_video(cx, slug, s, stem, cls=""):
-    biz = next(p["business"] for p in PAIRS if p["slug"] == slug)
-    vid = (f'<video class="beat-vid" muted playsinline preload="none" aria-hidden="true" tabindex="-1">'
-           f'<source src="{cx.pre}{ver(f"assets/video/crm/{slug}/{stem}.mp4")}" type="video/mp4"></video>')
-    f = desk if s["device"] == "desktop" else phone
-    return f(cx.crm_img(slug, stem + ".webp"), f"Sample screen: {biz}, {s['role']}", "Sample screens · " + s["role"],
-             True, cls, extra=vid)
+def live_vid(cx, stem):
+    return (f'<video class="beat-vid" muted playsinline preload="none" aria-hidden="true" tabindex="-1">'
+            f'<source src="{cx.pre}{ver(f"assets/video/crm/home-services/{stem}.mp4")}" type="video/mp4"></video>')
+
+
+def live_shot(cx, stem, device, role, cls=""):
+    """A home-services screen with its recording over the still (same name, .webp)."""
+    biz = next(p["business"] for p in PAIRS if p["slug"] == "home-services")
+    f = desk if device == "desktop" else phone
+    return f(cx.crm_img("home-services", stem + ".webp"), f"Sample screen: {biz}, {role}", "Sample screens · " + role,
+             True, cls, extra=live_vid(cx, stem))
 
 
 def browser(src, alt, label="", lazy=True, cls="", sizes=None):
@@ -391,9 +397,16 @@ def side_panel(cx, pid, d, lead):
     """A side panel: the render on top, then what the card is about, then a link to the full page."""
     where, file, kind = d["img"]
     src = cx.pre + ver(f"assets/img/websites/{file}") if where.startswith("web:") else cx.crm_img(where, file)
-    frame = browser if where.startswith("web:") else desk
-    vis = (frame(src, d["cap"], d["cap"], True, "sp-dev", "(min-width:640px) 560px, 92vw") if kind == "d"
-           else phone(src, d["cap"], d["cap"], True, "sp-dev", "(min-width:640px) 260px, 60vw"))
+    vid = ""
+    if d.get("live"):  # the recording plays over its own still, so img must be that still
+        assert (where, file) == ("home-services", d["live"] + ".webp"), d["h"]
+        vid = live_vid(cx, d["live"])
+    if kind == "m":
+        vis = phone(src, d["cap"], d["cap"], True, "sp-dev", "(min-width:640px) 260px, 60vw", extra=vid)
+    elif where.startswith("web:"):
+        vis = browser(src, d["cap"], d["cap"], True, "sp-dev", "(min-width:640px) 560px, 92vw")
+    else:
+        vis = desk(src, d["cap"], d["cap"], True, "sp-dev", "(min-width:640px) 560px, 92vw", extra=vid)
     items = "".join(f"<li>{e(i)}</li>" for i in d["items"])
     fine = f'<p class="sp-fine">{e(d["fine"])}</p>' if d.get("fine") else ""
     href, label = d["link"]
@@ -554,8 +567,7 @@ def home():
     s = h["sections"]
     hs = "home-services"
     caps = {x["file"]: x for x in screens(hs)}
-    # step 05 only: Gloria's own phone getting the review request (not in the CRM screen gallery)
-    caps["fp-review-request-m.webp"] = {"file": "fp-review-request-m.webp", "device": "phone", "role": "Homeowner · Review request text"}
+    caps[REVIEW_TEXT["file"]] = REVIEW_TEXT  # step 05 only
     proof = "".join(f"<li>{e(p)}</li>" for p in h["proof_points"])
     hero_vis = call_scene(h["scene"], PAIRS[0]["business"])
 
@@ -564,7 +576,7 @@ def home():
         sc = caps.get(file)
         cd = s["crm"]["cards"][card]
         stem = BEAT_VIDEO.get(file)
-        fig = (beat_video(cx, hs, sc, stem, "beat-dev") if stem else shot(cx, hs, sc, True, "beat-dev")) if sc else ""
+        fig = (live_shot(cx, stem, sc["device"], sc["role"], "beat-dev") if stem else shot(cx, hs, sc, True, "beat-dev")) if sc else ""
         beats.append(f'''<li class="beat"><div class="beat-copy"><p class="beat-n">0{i + 1}</p>
 <h3 class="beat-h">{e(title)}</h3><p class="beat-sub">{e(cd["title"])}</p><p>{e(cd["body"])}</p></div>
 <div class="beat-shot">{fig}</div></li>''')
@@ -685,7 +697,7 @@ def home():
 HINT = {"ai-call-texts": "fp-inbox-open-d.webp", "text-thread": "fp-texts-m.webp", "tech-get-paid": "fp-get-paid-m.webp",
         "customer-pay": "fp-get-paid-m.webp", "customer-estimate": "fp-estimate-hub-m.webp",
         "estimates-awaiting": "fp-estimates-m.webp", "owner-home": "fp-today-d.webp", "dispatch-board": "fp-schedule-d.webp",
-        "reviews": "fp-reviews-d.webp"}
+        "review-request": REVIEW_TEXT["file"]}
 
 
 def crm():
@@ -693,15 +705,22 @@ def crm():
     c = C["crm"]
     hs = "home-services"
     by_n = {x["file"]: x for x in screens(hs)}
+    by_n[REVIEW_TEXT["file"]] = REVIEW_TEXT
+    cp = PANELS["crm"]
+    assert [p["h"] for p in cp] == [g["title"] for g in c["benefit_groups"]], "crm panels out of step with the benefit groups"
     hero_d, hero_m = by_n.get("fp-today-d.webp"), by_n.get("fp-receipt-m.webp")
     in_hero = {s["file"] for s in (hero_d, hero_m) if s}
     groups = []
     for gi, g in enumerate(c["benefit_groups"]):
-        # first hint whose screen isn't already in the hero, so the page never shows one screen twice
+        # a hint with a recording first, else the first whose screen isn't already in the hero,
+        # so the page never shows one screen twice
         hints = [b["screen_hint"] for b in g["benefits"]]
-        hint = next((h for h in hints if HINT.get(h) not in in_hero), hints[0])
-        if hint in HINT and HINT[hint] in by_n:
-            vis = shot(cx, hs, by_n[HINT[hint]])
+        hint = next((h for h in hints if HINT.get(h) in BEAT_VIDEO), None) or next((h for h in hints if HINT.get(h) not in in_hero), hints[0])
+        sc = by_n.get(HINT.get(hint))
+        if sc and sc["file"] in BEAT_VIDEO:
+            vis = live_shot(cx, BEAT_VIDEO[sc["file"]], sc["device"], sc["role"])
+        elif sc:
+            vis = shot(cx, hs, sc)
         elif hint in ("website", "booking-page"):
             vis = phone(cx.web_img(PAIRS[0], "m"), f'Sample website: {PAIRS[0]["business"]}', "Sample website · " + PAIRS[0]["business"])
         else:  # "industry": a small wall of other trades
@@ -711,8 +730,9 @@ def crm():
         bens = "".join(f'<li class="reveal"><h4>{e(b["title"])}</h4><p>{e(b["body"])}</p></li>' for b in g["benefits"])
         stats = f'<div class="stats">{"".join(stat(x) for x in g["stats"])}</div>' if g.get("stats") else ""
         groups.append(f'''<article class="group{" flip" if gi % 2 else ""}">
-<div class="group-copy"><p class="beat-n">0{gi + 1}</p><h3 class="h3 reveal">{e(g["title"])}</h3><p class="lede reveal">{e(g["intro"])}</p>{stats}<ul class="bens">{bens}</ul></div>
+<div class="group-copy"><p class="beat-n">0{gi + 1}</p><div class="group-h reveal"><h3 class="h3">{e(g["title"])}</h3>{more_btn(f"crm-{gi}", g["title"])}</div><p class="lede reveal">{e(g["intro"])}</p>{stats}<ul class="bens">{bens}</ul></div>
 <div class="group-vis">{vis}</div></article>''')
+    panels = "".join(side_panel(cx, f"crm-{gi}", cp[gi], cp[gi].get("lead", g["intro"])) for gi, g in enumerate(c["benefit_groups"]))
     moments, day, trap = ticks(c["phone_moments"]["items"]), ticks(c["day_one"]["items"]), ticks(c["anti_trap"]["items"])
     sec = c["security"]
     safe = "".join(f'<li class="inc reveal"><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>' for i in sec["items"])
@@ -731,7 +751,7 @@ def crm():
   <div class="hero-side"><p class="lede hero-sub">{e(c["sub"])}</p>{ctas(cx)}</div></div>
   {hero_stage(cx, hs, hero_d, hero_m)}
 </section>
-<section class="sec groups"><div class="wrap">{"".join(groups)}</div></section>
+<section class="sec groups"><div class="wrap">{"".join(groups)}{panels}</div></section>
 <section class="sec"><div class="wrap two">
   <div><h2 class="h2 reveal">{e(c["phone_moments"]["h"])}</h2><ul class="ticks">{moments}</ul></div>
   <div><h2 class="h2 reveal">{e(c["day_one"]["h"])}</h2><p class="lede reveal">{e(c["day_one"]["body"])}</p><ul class="ticks">{day}</ul></div>

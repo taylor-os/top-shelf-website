@@ -118,9 +118,12 @@
     ST.create({ trigger: fl, start: "top 75%", once: true, onEnter: function () { run.play(); } });
   }
 
-  // Home steps: each device plays a short recording of the screen, from the start, each time
-  // its step comes up. The still under it is the recording's last frame.
+  // Recordings: each plays from the start over a still of its last frame. Home steps play as
+  // their step comes up; any other recording on a page plays as it scrolls into view. Side
+  // panel recordings are played by menu.js when the panel opens.
   var vids = gsap.utils.toArray(".beat-vid");
+  var staged = vids.filter(function (v) { return v.closest(".stage"); });
+  var loose = vids.filter(function (v) { return !v.closest(".stage") && !v.closest("dialog"); });
   vids.forEach(function (v) { v.addEventListener("playing", function () { v.classList.add("is-on"); }); });
   var playVid = function (v) {
     if (!v) return;
@@ -147,7 +150,7 @@
         trigger: sec.querySelector(".stage-pin"), start: "top top",
         end: "+=" + beats.length * 60 + "%", pin: true, scrub: 0.5,
         onEnter: function () {
-          vids.forEach(function (v) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } });
+          staged.forEach(function (v) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } });
           cur = 0; playVid(beats[0].querySelector(".beat-vid"));
         },
         // come to rest on a step, never between two
@@ -188,10 +191,16 @@
 
   // No pinned stage on phones and short screens: each recording plays as it scrolls into view.
   mm.add("(max-width: 959px), (max-height: 619px)", function () {
-    vids.forEach(function (v) {
+    staged.forEach(function (v) {
       var go = function () { playVid(v); };
       ST.create({ trigger: v.parentElement, start: "top 70%", onEnter: go, onEnterBack: go });
     });
+  });
+
+  // Recordings outside the home stage, at every screen size: play on the way in, and again on re-entry.
+  loose.forEach(function (v) {
+    var go = function () { playVid(v); };
+    ST.create({ trigger: v.parentElement, start: "top 75%", onEnter: go, onEnterBack: go });
   });
 
   // Website + CRM meet in the middle as each pair scrolls into view.

@@ -197,7 +197,7 @@
     document.querySelectorAll(".group-copy").forEach(function (gc) {
       if (gc.querySelector(".group-lead")) return;
       var lead = document.createElement("div"); lead.className = "group-lead";
-      gc.querySelectorAll(":scope > .beat-n, :scope > .h3, :scope > .lede").forEach(function (el) { lead.appendChild(el); });
+      gc.querySelectorAll(":scope > .beat-n, :scope > .h3, :scope > .group-h, :scope > .lede").forEach(function (el) { lead.appendChild(el); });
       gc.insertBefore(lead, gc.firstChild);
     });
   });

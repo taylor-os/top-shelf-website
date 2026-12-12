@@ -430,7 +430,7 @@
           {"n": "74%", "text": "look for reviews from the last three months.", "src": "BrightLocal Local Consumer Review Survey, 2026", "href": "https://www.brightlocal.com/research/local-consumer-review-survey/"}
         ],
         "benefits": [
-          {"title": "Asked when the job is done", "body": "Set it up once and the CRM texts your review link as soon as a job is finalized, so nobody has to remember. You can still send one by hand with a tap.", "screen_hint": "reviews"},
+          {"title": "Asked when the job is done", "body": "Set it up once and the CRM texts your review link as soon as a job is finalized, so nobody has to remember. You can still send one by hand with a tap.", "screen_hint": "review-request"},
           {"title": "Reply to your reviews", "body": "Write your review replies right in the app.", "screen_hint": "owner-home"}
         ]
       },
@@ -1741,7 +1741,7 @@
   },
 
   "panels": {
-    "_note": "Side panels opened by the + buttons on the home product cards and the team cards. img: [folder slug or 'web:<website dir>', file, 'd'|'m']. Copy only from approved facts.",
+    "_note": "Side panels opened by the + buttons on the home product cards, the team cards and the CRM page feature groups (crm, in group order). live: a recording stem played over img (img must be its still). img: [folder slug or 'web:<website dir>', file, 'd'|'m']. Copy only from approved facts.",
     "close_label": "Close",
     "more_label": "More about {name}",
     "products": {
@@ -1903,6 +1903,160 @@
         "link": [
           "pricing.html",
           "See pricing"
+        ]
+      }
+    ],
+    "crm": [
+      {
+        "h": "Never miss a job",
+        "img": [
+          "home-services",
+          "fp-team-access-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Team",
+        "items": [
+          "On the phone line, an AI receptionist answers 24/7, takes the caller's details and books the job.",
+          "It tells callers it's an AI. Only a keypad extension reaches a person on your team.",
+          "If a call slips by, the caller gets a text back right away.",
+          "Call recordings are included, and you choose who can hear them."
+        ],
+        "link": [
+          "phone.html",
+          "See everything the phone does"
+        ]
+      },
+      {
+        "h": "Get paid from the customer's phone",
+        "img": [
+          "home-services",
+          "fp-get-paid-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · a tech's phone",
+        "items": [
+          "The invoice goes out by text the minute the work is done.",
+          "The customer pays by card from the link, or your tech takes the card at the door.",
+          "The customer can add a tip before paying.",
+          "If an invoice sits, a reminder goes out on its own."
+        ],
+        "fine": "Card payments run through Helcim, or through your own processor if it can be ported in. Rates on request.",
+        "link": [
+          "pricing.html",
+          "See pricing"
+        ]
+      },
+      {
+        "h": "Estimates people can read",
+        "img": [
+          "home-services",
+          "fp-estimates-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Estimates",
+        "items": [
+          "Build the estimate from the customer's record and text it before you leave.",
+          "The customer reads it on their phone, line by line.",
+          "Each customer gets one link with their estimates and invoices.",
+          "An open estimate gets a follow-up text on its own."
+        ],
+        "link": [
+          "contact.html?want=crm",
+          "Try the CRM"
+        ]
+      },
+      {
+        "h": "Everything in one place",
+        "img": [
+          "home-services",
+          "fp-today-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Today",
+        "items": [
+          "Names, numbers, notes and past jobs sit in one customer list.",
+          "Every new lead and open quote sits on one board.",
+          "Reminders and follow-ups go out on their own, and you choose when and to whom.",
+          "Up to 10 people use it for $99 a month, and you choose what each person sees."
+        ],
+        "link": [
+          "pricing.html",
+          "See pricing"
+        ]
+      },
+      {
+        "h": "One schedule board",
+        "img": [
+          "salon-spa",
+          "fp-2-day-by-chair-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Lumen Wellness, day by person",
+        "items": [
+          "See which job goes to which person, and when, on one board.",
+          "Move a job and everyone sees the change.",
+          "Your tech taps once and the customer gets an on-my-way text.",
+          "We can change the layout to match how your business works."
+        ],
+        "link": [
+          "contact.html?want=crm",
+          "Try the CRM"
+        ]
+      },
+      {
+        "h": "Customers book themselves",
+        "img": [
+          "web:everline-home-services",
+          "everline-home-services-home-d.webp",
+          "d"
+        ],
+        "cap": "Sample website · Everline Home Services",
+        "items": [
+          "Customers pick a time from your real calendar, day or night.",
+          "The booking shows up in the CRM.",
+          "Appointment reminders go out by text at the time you choose.",
+          "Every request sent from a Top Shelf website goes straight into your CRM."
+        ],
+        "link": [
+          "websites.html",
+          "See the website details"
+        ]
+      },
+      {
+        "h": "More reviews",
+        "img": [
+          "home-services",
+          "fp-texts-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Everline Home Services, customer texts",
+        "items": [
+          "When a job is finalized, the CRM texts your review link on its own.",
+          "You can still send one by hand with a tap.",
+          "Write your review replies right in the app."
+        ],
+        "link": [
+          "contact.html?want=crm",
+          "Try the CRM"
+        ]
+      },
+      {
+        "h": "Built around your trade",
+        "img": [
+          "auto-repair",
+          "fp-3-repair-order-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Apex Auto Werks, repair order",
+        "items": [
+          "We can change the layout and screens to match your business.",
+          "Or we build a custom CRM for your industry.",
+          "Either way it's the same $99 a month for up to 10 users.",
+          "Some trades get their own features, like digital inspections for auto repair."
+        ],
+        "link": [
+          "industries.html",
+          "See every industry"
         ]
       }
     ]

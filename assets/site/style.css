@@ -1174,6 +1174,8 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 /* + buttons and side panels (home product cards and team cards) */
 .role{position:relative}
 .role h3,.prod-h,.prod-tag{padding-right:46px}
+.group-h{display:flex;align-items:center;gap:16px}
+.group-h .more-btn{position:static;flex:none}
 .more-btn{position:absolute;z-index:2;top:16px;right:16px;width:36px;height:36px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--surf2);color:var(--text);cursor:pointer;transition:border-color .25s,background .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .role .more-btn{top:14px;right:0}
 .more-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -1201,8 +1203,8 @@ dialog.sp[open]{animation:sp-in .4s cubic-bezier(.2,.8,.2,1)}
 .sp-fine{color:var(--muted);font-size:.92rem;margin:0 0 18px}
 .sp-go{align-self:flex-start;margin-top:auto}
 @media (max-width:640px){.sp-in{padding:12px 20px 32px}.sp-h{font-size:1.35rem}}
-/* home steps: each recording sits exactly over the still of its last frame and shows once it plays */
-.beat-dev .phone-body,.beat-dev .lap-screen{position:relative}
+/* recordings: each sits exactly over the still of its last frame and shows once it plays */
+.phone-body:has(>.beat-vid),.lap-screen:has(>.beat-vid){position:relative}
 .beat-vid{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:16px;object-fit:cover;opacity:0;pointer-events:none}
 .lap-screen .beat-vid{inset:7px 7px 10px;width:calc(100% - 14px);height:calc(100% - 17px);border-radius:3px}
 .beat-vid.is-on{opacity:1}
