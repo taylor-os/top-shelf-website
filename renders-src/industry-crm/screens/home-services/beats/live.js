@@ -65,32 +65,6 @@
     };
   }
 
-  function texts() {
-    var live = [].slice.call(document.querySelectorAll("[data-live]"));
-    var dots = document.querySelector(".msg.dots"), dot = [].slice.call(dots.children);
-    var typer = document.querySelector("[data-type]"), tx = typer.querySelector(".tx"), link = typer.querySelector("a");
-    var full = tx.textContent;
-    // when each live item arrives; the review text types out after its bubble lands
-    var at = [0.6, 0.6, 1.6, 1.6, 6.7], TYPE = 1.75, CPS = 45, typeEnd = TYPE + full.length / CPS, DOTS = [5.2, 6.7];
-    return {
-      dur: 8.6,
-      frameAt: function (t) {
-        live.forEach(function (el, i) { el.hidden = t < at[i]; if (t >= at[i]) pop(el, t, at[i]); });
-        tx.textContent = t < typeEnd ? typed(full, t, TYPE, CPS) : full;
-        tx.classList.toggle("caret", t >= TYPE && t < typeEnd + 0.3 && blink(t));
-        link.style.opacity = String(outCubic(prog(t, typeEnd, 0.3)));
-        dots.hidden = !(t >= DOTS[0] && t < DOTS[1]);
-        if (!dots.hidden) {
-          pop(dots, t, DOTS[0]);
-          dot.forEach(function (d, k) {
-            var ph = ((t - DOTS[0]) / 1.0 - k * 0.15) % 1, up = ph > 0 && ph < 0.3 ? Math.sin(ph / 0.3 * Math.PI) : 0;
-            d.style.transform = "translateY(" + (-3 * up).toFixed(2) + "px)"; d.style.opacity = String(0.35 + 0.65 * up);
-          });
-        }
-      }
-    };
-  }
-
   // ---- shared: a fingertip that lands, presses and lifts on an element at time a
   function tapper(touch) {
     var centre = function (el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
@@ -213,7 +187,31 @@
     };
   }
 
-  var SCENES = { inbox: inbox, schedule: schedule, estimate: estimate };
+  // 05 Review request sent: the text lands on Gloria's lock screen, she opens it and writes back.
+  function review() {
+    var $ = function (s) { return document.querySelector(s); };
+    var lock = $(".lock"), note = $(".note"), tap = tapper($(".touch"));
+    var rq = [].slice.call(document.querySelectorAll("[data-rq]")), reply = [].slice.call(document.querySelectorAll("[data-reply]"));
+    var link = $(".bub[data-rq] a"), box = $(".cmp .box"), tx = $(".cmp .tx"), send = $(".cmp .send");
+    var full = reply[0].textContent, T = { note: 0.5, open: 1.9, rq: 2.3, box: 4.2, type: 4.45, send: 7.15 }, CPS = 17;
+    return {
+      dur: 9.2,
+      frameAt: function (t) {
+        lock.style.opacity = String(1 - outCubic(prog(t, T.open + 0.1, 0.4)));
+        if (t < T.open + 0.1) pop(note, t, T.note);
+        else { var q = outCubic(prog(t, T.open + 0.1, 0.35)); note.style.opacity = String(1 - q); note.style.transform = "translateY(" + (-40 * q).toFixed(1) + "px)"; }
+        rq.forEach(function (el) { el.hidden = t < T.rq; if (!el.hidden) pop(el, t, T.rq); });
+        var hl = t >= 3.0 && t < 4.0 ? Math.sin(prog(t, 3.0, 1.0) * Math.PI) : 0;
+        link.style.background = hl ? "rgb(47 124 246 / " + (0.22 * hl).toFixed(3) + ")" : "";
+        tx.textContent = t >= T.send ? "" : typed(full, t, T.type, CPS);
+        tx.classList.toggle("caret", t >= T.box && t < T.send && blink(t));
+        reply.forEach(function (el, k) { el.hidden = t < T.send + 0.1 + k * 0.35; if (!el.hidden) pop(el, t, T.send + 0.1 + k * 0.35); });
+        tap(t, [[T.open, note], [T.box, box], [T.send, send]]);
+      }
+    };
+  }
+
+  var SCENES = { inbox: inbox, schedule: schedule, estimate: estimate, review: review };
   var scene = SCENES[document.body.dataset.scene];
-  window.LIVE = scene ? scene() : document.querySelector(".pay") ? pay() : texts();
+  window.LIVE = scene ? scene() : pay();
 })();

@@ -169,7 +169,7 @@ def phone(src, alt, label="", lazy=True, cls="", sizes=None, extra=""):
 # its last frame. The still is all a visitor sees without JS, with reduced motion, or before it plays.
 BEAT_VIDEO = {"fp-inbox-open-d.webp": "fp-inbox-open-d", "fp-schedule-d.webp": "fp-schedule-d",
               "fp-estimate-hub-m.webp": "fp-estimate-hub-live-m",
-              "fp-get-paid-m.webp": "fp-get-paid-live-m", "fp-texts-m.webp": "fp-texts-m"}
+              "fp-get-paid-m.webp": "fp-get-paid-live-m", "fp-review-request-m.webp": "fp-review-request-m"}
 
 
 def beat_video(cx, slug, s, stem, cls=""):
@@ -544,7 +544,7 @@ STAGE = [  # the five beats of one job, told with Everline's screens
     ("It's booked", 3, "fp-schedule-d.webp"),
     ("The estimate goes out", 2, "fp-estimate-hub-m.webp"),
     ("Paid before the truck leaves", 1, "fp-get-paid-m.webp"),
-    ("The job closes out", 4, "fp-texts-m.webp"),
+    ("Review request sent", 4, "fp-review-request-m.webp"),
 ]
 
 
@@ -554,6 +554,8 @@ def home():
     s = h["sections"]
     hs = "home-services"
     caps = {x["file"]: x for x in screens(hs)}
+    # step 05 only: Gloria's own phone getting the review request (not in the CRM screen gallery)
+    caps["fp-review-request-m.webp"] = {"file": "fp-review-request-m.webp", "device": "phone", "role": "Homeowner · Review request text"}
     proof = "".join(f"<li>{e(p)}</li>" for p in h["proof_points"])
     hero_vis = call_scene(h["scene"], PAIRS[0]["business"])
 
