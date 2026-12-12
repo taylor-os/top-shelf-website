@@ -73,9 +73,20 @@
   .composer .in { height: 38px; font-size: 15px; }
   .composer .send { width: 38px; height: 38px; }
   .composer .send svg { width: 18px; height: 18px; }
+  /* home step video only (live.js): hidden in the still */
+  .lv-toast { position: absolute; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line-strong); box-shadow: 0 14px 34px -12px rgb(0 0 0 / .7); opacity: 0; }
+  .lv-toast .ic { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; background: rgb(var(--b-500) / .18); color: rgb(var(--b-700)); flex-shrink: 0; }
+  .lv-toast .ic svg { width: 18px; height: 18px; }
+  .lv-toast b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .lv-toast small { display: block; font-size: 14px; line-height: 19px; color: var(--muted); white-space: nowrap; }
+  .lv-toast { top: 62px; right: 16px; }
+  .msg.dots { display: flex; gap: 5px; padding: 12px 14px; }
+  .msg.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .msg.dots[hidden] { display: none; }
+  .caret::after { content: ""; display: inline-block; width: 2px; height: 17px; margin-left: 1px; vertical-align: -3px; background: currentColor; }
 </style>
 </head>
-<body class="t-everline">
+<body class="t-everline" data-scene="inbox">
 <script src="../../../kit/icons.js"></script>
 <div class="app has-dock">
 
@@ -136,12 +147,13 @@
             </div>
             <p class="msg-t r"><span class="tag">Sent automatically</span> · 2:17 AM</p>
             <div class="msg out">Hi Gloria, this is Everline Home Services. You're booked for Tue, Dec 2, 8:00 to 10:00 AM for no heat. Reply C to confirm.</div>
-            <div class="row-in"><div class="msg in">C</div><p class="msg-t">2:19 AM · confirmed</p></div>
+            <div class="row-in"><div class="msg in dots" hidden><i></i><i></i><i></i></div><div class="msg in">C</div><p class="msg-t">2:19 AM · confirmed</p></div>
           </div>
           <div class="composer"><span class="in">Text Gloria</span><span class="send"><svg class="i"><use href="#paper-airplane"/></svg></span></div>
         </div>
       </div>
     </div>
+    <div class="lv-toast"><span class="ic"><svg class="i"><use href="#phone-arrow-down-left"/></svg></span><div><b>Incoming call · (469) 555-0142</b><small>AI receptionist answering</small></div></div>
   </main>
 
   <aside class="dock"><span class="ph"><svg class="i s4"><use href="#phone"/></svg></span></aside>

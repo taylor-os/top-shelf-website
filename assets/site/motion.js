@@ -118,7 +118,7 @@
     ST.create({ trigger: fl, start: "top 75%", once: true, onEnter: function () { run.play(); } });
   }
 
-  // Home steps 04 and 05: the phone plays a short recording of the screen, from the start, each time
+  // Home steps: each device plays a short recording of the screen, from the start, each time
   // its step comes up. The still under it is the recording's last frame.
   var vids = gsap.utils.toArray(".beat-vid");
   vids.forEach(function (v) { v.addEventListener("playing", function () { v.classList.add("is-on"); }); });
@@ -146,7 +146,10 @@
       scrollTrigger: {
         trigger: sec.querySelector(".stage-pin"), start: "top top",
         end: "+=" + beats.length * 60 + "%", pin: true, scrub: 0.5,
-        onEnter: function () { vids.forEach(function (v) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } }); },
+        onEnter: function () {
+          vids.forEach(function (v) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } });
+          cur = 0; playVid(beats[0].querySelector(".beat-vid"));
+        },
         // come to rest on a step, never between two
         snap: { snapTo: function (v) { var d = tl.duration(), t = v * d; return t > beats.length - 0.8 ? v : Math.round(t) / d; },
                 duration: { min: 0.25, max: 0.5 }, delay: 0.18, ease: "power2.inOut" }

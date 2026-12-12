@@ -149,14 +149,14 @@ def img(src, alt, w, h, lazy=True, sizes=None):
 
 
 # Laptop C / Phone C, the owner's approved frames. The label is a chip under the device, never on the screen.
-def laptop(kind, src, alt, w, h, label, lazy, cls, sizes=None):
+def laptop(kind, src, alt, w, h, label, lazy, cls, sizes=None, extra=""):
     lab = f'<figcaption class="chip">{e(label)}</figcaption>' if label else ""
     return (f'<figure class="dev dev-lap {kind} {cls}" data-missing="{e(alt)}">'
-            f'<div class="lap-screen">{img(src, alt, w, h, lazy, sizes)}</div><div class="lap-base" aria-hidden="true"></div>{lab}</figure>')
+            f'<div class="lap-screen">{img(src, alt, w, h, lazy, sizes)}{extra}</div><div class="lap-base" aria-hidden="true"></div>{lab}</figure>')
 
 
-def desk(src, alt, label="", lazy=True, cls="", sizes=None, w=1600, h=900):
-    return laptop("dev-desk", src, alt, w, h, label, lazy, cls, sizes)
+def desk(src, alt, label="", lazy=True, cls="", sizes=None, w=1600, h=900, extra=""):
+    return laptop("dev-desk", src, alt, w, h, label, lazy, cls, sizes, extra)
 
 
 def phone(src, alt, label="", lazy=True, cls="", sizes=None, extra=""):
@@ -165,17 +165,20 @@ def phone(src, alt, label="", lazy=True, cls="", sizes=None, extra=""):
             f'<div class="phone-body">{img(src, alt, 585, 1266, lazy, sizes)}{extra}</div>{lab}</figure>')
 
 
-# Home steps 04 and 05 play a short muted recording of the screen (beats/render_live.py) over a still of
+# Every home step plays a short muted recording of its screen (beats/render_live.py) over a still of
 # its last frame. The still is all a visitor sees without JS, with reduced motion, or before it plays.
-BEAT_VIDEO = {"fp-get-paid-m.webp": "fp-get-paid-live-m", "fp-texts-m.webp": "fp-texts-m"}
+BEAT_VIDEO = {"fp-inbox-open-d.webp": "fp-inbox-open-d", "fp-schedule-d.webp": "fp-schedule-d",
+              "fp-estimate-hub-m.webp": "fp-estimate-hub-live-m",
+              "fp-get-paid-m.webp": "fp-get-paid-live-m", "fp-texts-m.webp": "fp-texts-m"}
 
 
-def phone_video(cx, slug, s, stem, cls=""):
+def beat_video(cx, slug, s, stem, cls=""):
     biz = next(p["business"] for p in PAIRS if p["slug"] == slug)
     vid = (f'<video class="beat-vid" muted playsinline preload="none" aria-hidden="true" tabindex="-1">'
            f'<source src="{cx.pre}{ver(f"assets/video/crm/{slug}/{stem}.mp4")}" type="video/mp4"></video>')
-    return phone(cx.crm_img(slug, stem + ".webp"), f"Sample screen: {biz}, {s['role']}", "Sample screens · " + s["role"],
-                 True, cls, extra=vid)
+    f = desk if s["device"] == "desktop" else phone
+    return f(cx.crm_img(slug, stem + ".webp"), f"Sample screen: {biz}, {s['role']}", "Sample screens · " + s["role"],
+             True, cls, extra=vid)
 
 
 def browser(src, alt, label="", lazy=True, cls="", sizes=None):
@@ -559,7 +562,7 @@ def home():
         sc = caps.get(file)
         cd = s["crm"]["cards"][card]
         stem = BEAT_VIDEO.get(file)
-        fig = (phone_video(cx, hs, sc, stem, "beat-dev") if stem else shot(cx, hs, sc, True, "beat-dev")) if sc else ""
+        fig = (beat_video(cx, hs, sc, stem, "beat-dev") if stem else shot(cx, hs, sc, True, "beat-dev")) if sc else ""
         beats.append(f'''<li class="beat"><div class="beat-copy"><p class="beat-n">0{i + 1}</p>
 <h3 class="beat-h">{e(title)}</h3><p class="beat-sub">{e(cd["title"])}</p><p>{e(cd["body"])}</p></div>
 <div class="beat-shot">{fig}</div></li>''')

@@ -1201,7 +1201,8 @@ dialog.sp[open]{animation:sp-in .4s cubic-bezier(.2,.8,.2,1)}
 .sp-fine{color:var(--muted);font-size:.92rem;margin:0 0 18px}
 .sp-go{align-self:flex-start;margin-top:auto}
 @media (max-width:640px){.sp-in{padding:12px 20px 32px}.sp-h{font-size:1.35rem}}
-/* home steps 04 and 05: the recording sits exactly over the still of its last frame and shows once it plays */
-.beat-dev .phone-body{position:relative}
+/* home steps: each recording sits exactly over the still of its last frame and shows once it plays */
+.beat-dev .phone-body,.beat-dev .lap-screen{position:relative}
 .beat-vid{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:16px;object-fit:cover;opacity:0;pointer-events:none}
+.lap-screen .beat-vid{inset:7px 7px 10px;width:calc(100% - 14px);height:calc(100% - 17px);border-radius:3px}
 .beat-vid.is-on{opacity:1}

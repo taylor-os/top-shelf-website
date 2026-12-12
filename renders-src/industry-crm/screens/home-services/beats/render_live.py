@@ -1,4 +1,4 @@
-"""Record the home page phone videos (step 04 Get paid, step 05 Customer texts).
+"""Record the home page step videos (01 Inbox, 02 Schedule, 03 Estimate, 04 Get paid, 05 Customer texts).
 
   python render_live.py            records every page in LIVE
   python render_live.py <stem>     just that one
@@ -20,16 +20,16 @@ sys.path.insert(0, str(IC / "kit"))
 import render as R  # noqa: E402
 from render_beats import THEMES, EXTRA  # noqa: E402
 
-LIVE = ["fp-get-paid-live-m", "fp-texts-m"]
+LIVE = ["fp-inbox-open-d", "fp-schedule-d", "fp-estimate-hub-live-m", "fp-get-paid-live-m", "fp-texts-m"]
 FPS, SCALE = 30, 2
 OUT = ROOT / "assets" / "video" / "crm" / "home-services"
 
 
-def strip_png(path, w, s):
+def strip_png(path, w, s, dev):
     from PIL import Image, ImageDraw
     im = Image.new("RGB", (w, s), (17, 24, 20))
     d = ImageDraw.Draw(im)
-    f = R.font(round(14 * w / R.FINAL["m"][0]))
+    f = R.font(round((13 if dev == "d" else 14) * w / R.FINAL[dev][0]))
     d.text(((w - d.textlength(R.STRIP_TEXT, font=f)) / 2, s / 2), R.STRIP_TEXT, font=f, fill=(214, 226, 219), anchor="lm")
     im.save(path)
 
@@ -39,10 +39,15 @@ def record(browser, stem):
     html = page_src.read_text(encoding="utf-8")
     tmp = HERE / f"_live-{stem}.html"
     tmp.write_text(html.replace(THEMES, EXTRA, 1).replace("</body>", '<script src="live.js"></script>\n</body>', 1), encoding="utf-8")
-    vw, vh = R.DEVICES["m"]["viewport"]["width"], R.DEVICES["m"]["viewport"]["height"] - R.CSS_STRIP["m"]
-    w, s = vw * SCALE, R.CSS_STRIP["m"] * SCALE
+    dev = stem[-1]
+    if dev == "d":  # the desktop beats' 1000x547 layout (render_beats.py), shown at 1600x900 like the stills
+        vw, vh, mobile = 1000, 547, False
+        w, h, s = 1600, 876, 24
+    else:
+        vw, vh, mobile = R.DEVICES["m"]["viewport"]["width"], R.DEVICES["m"]["viewport"]["height"] - R.CSS_STRIP["m"], True
+        w, h, s = vw * SCALE, vh * SCALE, R.CSS_STRIP["m"] * SCALE
     try:
-        ctx = browser.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=SCALE, is_mobile=True, has_touch=True)
+        ctx = browser.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=SCALE, is_mobile=mobile, has_touch=mobile)
         page = ctx.new_page()
         page.goto(tmp.as_uri(), wait_until="networkidle")
         page.evaluate("document.fonts.ready")
@@ -54,9 +59,9 @@ def record(browser, stem):
                 page.evaluate(f"window.LIVE.frameAt({k / FPS})")
                 page.screenshot(path=str(d / f"{k:04d}.png"))
             ctx.close()
-            strip_png(d / "strip.png", w, s)
+            strip_png(d / "strip.png", w, s, dev)
             OUT.mkdir(parents=True, exist_ok=True)
-            vf = f"[0]pad={w}:{vh * SCALE + s}:0:0:color=0x111814[a];[a][1]overlay=0:{vh * SCALE}"
+            vf = f"[0]scale={w}:{h}:flags=lanczos,pad={w}:{h + s}:0:0:color=0x111814[a];[a][1]overlay=0:{h}"
             base = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(d / "%04d.png"), "-i", str(d / "strip.png"),
                     "-filter_complex", vf, "-an"]
             subprocess.run(base + ["-c:v", "libx264", "-preset", "slow", "-crf", "24", "-pix_fmt", "yuv420p",

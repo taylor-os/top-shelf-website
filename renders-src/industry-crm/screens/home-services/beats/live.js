@@ -91,5 +91,129 @@
     };
   }
 
-  window.LIVE = document.querySelector(".pay") ? pay() : texts();
+  // ---- shared: a fingertip that lands, presses and lifts on an element at time a
+  function tapper(touch) {
+    var centre = function (el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    return function (t, taps) {
+      var on = null;
+      taps.forEach(function (x) { if (t >= x[0] - 0.12 && t < x[0] + 0.45) on = x; });
+      if (!on) { touch.style.opacity = "0"; return; }
+      var c = centre(on[1]), p = (t - on[0] + 0.12) / 0.57;
+      touch.style.left = c[0] + "px"; touch.style.top = c[1] + "px";
+      touch.style.opacity = String(p < 0.25 ? p / 0.25 : p > 0.6 ? clamp((1 - p) / 0.4) : 1);
+      touch.style.transform = "scale(" + (p < 0.25 ? 1.25 - p : p < 0.45 ? 0.82 : 0.82 + (p - 0.45)).toFixed(3) + ")";
+    };
+  }
+  // shown from a, gone after b (fade 0.3s each way)
+  var window_ = function (el, t, a, b) {
+    if (t < a || t >= b + 0.3) { el.style.opacity = "0"; return; }
+    if (t < b) { pop(el, t, a); return; }
+    el.style.opacity = String(1 - prog(t, b, 0.3)); el.style.transform = "translateY(" + (-6 * prog(t, b, 0.3)).toFixed(2) + "px)";
+  };
+  var bounce = function (dots, t, a) {
+    [].slice.call(dots.children).forEach(function (d, k) {
+      var ph = ((t - a) / 1.0 - k * 0.15) % 1, up = ph > 0 && ph < 0.3 ? Math.sin(ph / 0.3 * Math.PI) : 0;
+      d.style.transform = "translateY(" + (-3 * up).toFixed(2) + "px)"; d.style.opacity = String(0.35 + 0.65 * up);
+    });
+  };
+
+  // 01 A call comes in: the phone rings, the AI receptionist picks up, its summary writes itself,
+  // the booking text goes out and Gloria confirms.
+  function inbox() {
+    var $ = function (s) { return document.querySelector(s); };
+    var toast = $(".lv-toast"), ph = $(".dock .ph"), row = $(".cv.sel"), sep = $(".day-sep"), card = $(".ai-card"), head = [$(".th-h"), $(".composer")];
+    var sum = $(".ai-card .bd p"), chips = [].slice.call(document.querySelectorAll(".ai-card .tags > *"));
+    var meta = $(".msg-t.r"), out = $(".msg.out"), dots = $(".row-in .msg.dots"), cIn = $(".row-in .msg.in:not(.dots)"), cT = $(".row-in .msg-t");
+    var full = sum.textContent, TYPE = 2.85, CPS = 52, typeEnd = TYPE + full.length / CPS;
+    row.style.minHeight = "0"; row.style.overflow = "hidden";
+    return {
+      dur: 9.6,
+      frameAt: function (t) {
+        window_(toast, t, 0.3, 2.0);
+        var ring = t >= 0.3 && t < 2.1 ? ((t - 0.3) % 0.6) / 0.6 : -1;
+        ph.style.boxShadow = ring < 0 ? "" : "0 0 0 " + (2 + 9 * ring).toFixed(1) + "px rgb(212 160 122 / " + (0.55 * (1 - ring)).toFixed(3) + ")";
+        ph.style.transform = ring < 0 ? "" : "rotate(" + (8 * Math.sin(t * 40) * (ring < 0.4 ? 1 : 0)).toFixed(2) + "deg)";
+        ph.style.color = ring < 0 ? "" : "var(--accent)";
+        var g = outCubic(prog(t, 2.0, 0.5));
+        row.style.flexGrow = String(g); row.style.opacity = String(g);
+        head.forEach(function (el) { pop(el, t, 2.15); });
+        [sep, card].forEach(function (el) { pop(el, t, 2.4); });
+        sum.textContent = t < typeEnd ? typed(full, t, TYPE, CPS) : full;
+        sum.classList.toggle("caret", t >= TYPE && t < typeEnd + 0.3 && blink(t));
+        chips.forEach(function (c, k) { pop(c, t, typeEnd + 0.15 + k * 0.2); });
+        pop(meta, t, 5.6); pop(out, t, 5.7);
+        dots.hidden = !(t >= 6.9 && t < 7.9);
+        if (!dots.hidden) { pop(dots, t, 6.9); bounce(dots, t, 6.9); }
+        cIn.hidden = t < 7.9; if (!cIn.hidden) pop(cIn, t, 7.9);
+        pop(cT, t, 8.05);
+      }
+    };
+  }
+
+  // 02 It's booked: Gloria's job lands on Kyle's day, then the board runs: Tia taps On my way
+  // (Andre gets the text), Marcus starts work at Owen's, and the now line moves on.
+  function schedule() {
+    var $ = function (s) { return document.querySelector(s); };
+    var vbs = [].slice.call(document.querySelectorAll(".vb"));
+    var find = function (name) { return vbs.filter(function (v) { return v.querySelector("b").textContent === name; })[0]; };
+    var gloria = find("Gloria Banks"), andre = find("Andre Mitchell"), owen = find("Owen Fischer");
+    var gChips = [].slice.call(gloria.querySelectorAll(".st > *")), kyle = document.querySelectorAll(".ch small")[0];
+    var toast = $(".lv-toast"), now = $(".now"), nowT = now.querySelector("span");
+    var status = function (v, cls, label) {
+      v.classList.remove("blue", "violet", "amber"); v.classList.add(cls);
+      var c = v.querySelector(".st .chip"); c.className = "chip " + cls; c.textContent = label;
+    };
+    var PX = 22.5 / 30;  // the board is 22.5px per half hour
+    return {
+      dur: 8.8,
+      frameAt: function (t) {
+        var p = prog(t, 0.8, 0.45);
+        gloria.style.opacity = String(clamp(p * 2));
+        gloria.style.transform = "translateY(" + (-18 * (1 - outBack(p))).toFixed(2) + "px) scale(" + (0.95 + 0.05 * outBack(p)).toFixed(4) + ")";
+        var glow = t >= 1.1 && t < 2.6 ? Math.sin(prog(t, 1.1, 1.5) * Math.PI) : 0;
+        gloria.style.boxShadow = glow ? "0 0 0 " + (2 + 4 * glow).toFixed(1) + "px rgb(var(--b-500) / " + (0.75 - 0.35 * glow).toFixed(2) + "), var(--shadow-sm)" : "";
+        gChips.forEach(function (c, k) { pop(c, t, 1.35 + k * 0.25); });
+        kyle.textContent = "HVAC · " + (t >= 1.0 ? 3 : 2) + " jobs";
+        if (t >= 3.4) status(andre, "violet", "En route"); else status(andre, "blue", "Scheduled");
+        if (t >= 3.4) pop(andre.querySelector(".chip"), t, 3.4);
+        window_(toast, t, 3.5, 6.3);
+        if (t >= 5.0) status(owen, "amber", "Working"); else status(owen, "violet", "En route");
+        if (t >= 5.0) pop(owen.querySelector(".chip"), t, 5.0);
+        var m = 28 + Math.min(7, Math.floor(prog(t, 0.2, 7.0) * 8));
+        nowT.textContent = "7:" + m;
+        now.style.transform = "translateY(" + (-(35 - m) * PX).toFixed(2) + "px)";
+      }
+    };
+  }
+
+  // 03 The estimate goes out: it lands in Gloria's texts, she opens it and approves Option 1.
+  function estimate() {
+    var $ = function (s) { return document.querySelector(s); };
+    var lock = $(".lock"), note = $(".note"), opts = [].slice.call(document.querySelectorAll(".opt")), o2 = $(".o2");
+    var ab = $(".ab"), spin = $(".spin"), tap = tapper($(".touch"));
+    var T = { note: 0.5, open: 1.9, approve: 4.6, done: 5.3 };
+    return {
+      dur: 7.6,
+      frameAt: function (t) {
+        lock.style.opacity = String(1 - outCubic(prog(t, T.open + 0.1, 0.4)));
+        if (t < T.open + 0.1) pop(note, t, T.note);
+        else { var q = outCubic(prog(t, T.open + 0.1, 0.35)); note.style.opacity = String(1 - q); note.style.transform = "translateY(" + (-40 * q).toFixed(1) + "px)"; }
+        opts.forEach(function (o, k) {
+          var p = outCubic(prog(t, T.open + 0.35 + k * 0.25, 0.5));
+          o.style.transform = "translateY(" + (26 * (1 - p)).toFixed(2) + "px)";
+          o.style.opacity = String(p * (o === o2 ? 1 - 0.45 * outCubic(prog(t, T.done + 0.2, 0.4)) : 1));
+        });
+        ab.classList.remove("go", "wait", "done");
+        ab.classList.add(t >= T.done ? "done" : t >= T.approve + 0.15 ? "wait" : "go");
+        spin.style.transform = "rotate(" + Math.round(t * 520) + "deg)";
+        var bp = prog(t, T.done, 0.45);
+        ab.style.transform = t >= T.done ? "scale(" + (0.92 + 0.08 * outBack(bp)).toFixed(4) + ")" : "";
+        tap(t, [[T.open, note], [T.approve, ab]]);
+      }
+    };
+  }
+
+  var SCENES = { inbox: inbox, schedule: schedule, estimate: estimate };
+  var scene = SCENES[document.body.dataset.scene];
+  window.LIVE = scene ? scene() : document.querySelector(".pay") ? pay() : texts();
 })();

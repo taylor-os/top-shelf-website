@@ -580,7 +580,7 @@ def test_home_step_videos_exist_with_a_still_of_their_last_frame():
     from pathlib import Path
     root, html = Path(build.ROOT), check.read("index.html")
     vids = re.findall(r'<img src="([^"?]+)[^>]*>(<video class="beat-vid" muted playsinline[^>]*><source src="([^"?]+)[^"]*" type="video/mp4"></video>)', html)
-    assert len(vids) == len(build.BEAT_VIDEO) == 2, vids
+    assert len(vids) == len(build.BEAT_VIDEO) == 5, vids
     for still, _, mp4 in vids:
         assert (root / still).is_file() and (root / mp4).is_file(), (still, mp4)
         assert Path(still).stem == Path(mp4).stem, (still, mp4)
