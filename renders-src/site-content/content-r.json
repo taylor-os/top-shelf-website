@@ -1976,7 +1976,7 @@
         "cap": "Sample CRM · Everline Home Services, Today",
         "items": [
           "Names, numbers, notes and past jobs sit in one customer list.",
-          "Every new lead and open quote sits on one board.",
+          "Every new lead and open quote is on one board.",
           "Reminders and follow-ups go out on their own, and you choose when and to whom.",
           "Up to 10 people use it for $99 a month, and you choose what each person sees."
         ],
@@ -2118,7 +2118,7 @@
         "items": [
           "Ring everyone at once, one person at a time, or take turns.",
           "Build a group from a role, and a new hire in that role starts ringing on their own.",
-          "Paused people are skipped.",
+          "The group skips anyone who's paused.",
           "Where you keep a booking schedule, ring only the people working today."
         ],
         "link": [
@@ -2194,10 +2194,10 @@
         "h": "Voicemail",
         "img": ["home-services", "fp-inbox-open-d.webp", "d"],
         "cap": "Sample CRM · Everline Home Services, Inbox",
-        "lead": "Voicemails you can read at a glance.",
+        "lead": "Read your voicemails at a glance.",
         "items": [
           "A box for each person, each group if you want, and a shared box.",
-          "Every voicemail is transcribed and waits in your call list with the words next to it.",
+          "Every voicemail is transcribed. It shows up in your call list with the words next to it.",
           "Voicemails can also email the transcript and a link to play it."
         ],
         "link": [
@@ -2229,7 +2229,7 @@
         "items": [
           "Take calls in the app, on your cell, or both. Each person picks.",
           "Call from a contact, the keypad or your call list.",
-          "Every call is logged on the contact, and recorded if you want recordings.",
+          "Every call is logged on the contact, and recorded if you turn recordings on.",
           "Managers can listen in on a live call, or whisper to a team member."
         ],
         "link": [
@@ -2303,7 +2303,7 @@
         "cap": "Sample CRM · Apex Auto Werks, an AI-answered call",
         "lead": "On the phone line, it picks up when you can't.",
         "items": [
-          "It answers every call, instead of voicemail, or never. You choose.",
+          "You choose when it answers: every call, instead of voicemail, or never.",
           "It tells callers it's an AI and asks your own questions.",
           "It saves the answers to the CRM and sends a summary to the person who needs it.",
           "Only a caller who presses an extension on the keypad reaches a person."
@@ -2339,7 +2339,7 @@
         "lead": "Keep a phone on the counter if your team likes one.",
         "items": [
           "A desk phone can ring like any other device in your flow.",
-          "You set it up by hand, using a guide.",
+          "You set it up by hand with a guide.",
           "It rings alongside the app and your cell."
         ],
         "link": [
@@ -2384,7 +2384,7 @@
         "items": [
           "Snap a receipt and approve it before it posts.",
           "Invoices are part of your books.",
-          "The CRM feed sends your CRM payments and invoices into your books."
+          "The CRM feed sends payments and invoices from your CRM into your books."
         ],
         "link": [
           "contact.html?want=crm,ledgerpro",
@@ -2404,7 +2404,7 @@
         "items": [
           "Track mileage in LedgerPro.",
           "Use the 1099 center for the contractors you pay.",
-          "Use the tax center to get ready for tax time."
+          "The tax center helps you get ready for tax time."
         ],
         "fine": "LedgerPro is not tax advice.",
         "link": [
@@ -2447,7 +2447,7 @@
         "cap": "Sample website · Ember & Oak",
         "lead": "We design the site around your business.",
         "items": [
-          "We build it around your services and how customers reach you.",
+          "It's laid out around your services and the way customers reach you.",
           "It works on any phone.",
           "Every sample on this page is a made-up business we built to show the kind of work we do."
         ],
@@ -2465,11 +2465,10 @@
           "m"
         ],
         "cap": "Sample website · Brightwater Dental",
-        "lead": "So Google can tell what you do.",
+        "lead": "We build it so Google can tell what you do.",
         "items": [
-          "Clear page titles and descriptions.",
-          "Clear headings and structure.",
-          "It's part of the build. It isn't an ongoing SEO service."
+          "Clear page titles, descriptions, headings and structure.",
+          "This is part of the build, not an ongoing SEO service."
         ],
         "link": [
           "contact.html?want=website",
@@ -2488,8 +2487,8 @@
         "lead": "Customers can send a request or book from your site.",
         "items": [
           "Every site has a contact and booking form.",
-          "With the CRM, every request lands in it, ready for a call back.",
-          "With the CRM, the AI chat on your site can book appointments into it too.",
+          "If you have the CRM, every request lands there, ready for a call back.",
+          "The AI chat on your site can also book appointments straight into the CRM.",
           "You can buy the website without the CRM."
         ],
         "link": [
@@ -2548,7 +2547,6 @@
         "cap": "Sample website · Wellspring Animal Hospital",
         "lead": "The website is yours.",
         "items": [
-          "You own the website.",
           "You pay its upkeep, such as the server, directly.",
           "We set everything up for you.",
           "There's no monthly fee to Top Shelf for the website.",
@@ -2736,7 +2734,7 @@
         "h": "You send the form",
         "img": ["web:everline-home-services", "everline-home-services-home-m.webp", "m"],
         "cap": "Sample website · Everline Home Services",
-        "lead": "A short form is all it takes. Rather talk? Call or text (469) 833-3033.",
+        "lead": "A short form is all it takes. If you'd rather talk, call or text (469) 833-3033.",
         "items": [
           "We only need your name, your number and what kind of business you run.",
           "Tick what you want to hear about: the CRM, a website, the phone line or LedgerPro."
@@ -2763,7 +2761,7 @@
         "items": [
           "If you sign up, setup is free and we bring your customer list over.",
           "Keep the phone number you have and we port it over, or get a new one.",
-          "Month to month, with no contract. Give 30 days notice to leave, and export your data free."
+          "Month to month, with no contract. Give 30 days' notice to leave, and export your data free."
         ],
         "link": ["crm.html", "See everything the CRM does"]
       }
