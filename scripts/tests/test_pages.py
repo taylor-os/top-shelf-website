@@ -247,15 +247,17 @@ LP_APPROVED = ("double-entry", "bank", "reconcil", "receipt", "invoice", "mileag
                "read-only", "more than one company", "two-step", "audit log", "backup")  # Taylor, 2026-12-09
 
 
-def test_ledgerpro_feed_is_rolling_out_not_live():
-    """Only the approved feature list (2026-12-09), each with its + panel, and the feed is described as being built, never as live."""
+def test_ledgerpro_feed_named_without_coming_soon():
+    """Only the approved feature list (2026-12-09), each with its + panel. Taylor 2026-12-09: never say LedgerPro is coming soon or rolling out."""
     feats = check.visible_text(section("ledgerpro.html", "features")).lower()
     for w in LP_APPROVED:
         assert w in feats, w
     assert ids("ledgerpro.html") == ["hero", "feed", "features", "isnt", "connects", "faq"]
     assert [p["key"] for p in build.PANELS["ledgerpro"]] == [f["key"] for f in build.C["ledgerpro"]["features"]]
     feed = check.visible_text(section("ledgerpro.html", "feed")).lower()
-    assert "being built" in feed and "rolling out" not in feed
+    assert "crm feed" in feed
+    for pg in ("ledgerpro.html", "faq.html"):
+        assert not re.search(r"being built|rolling out|coming soon", check.visible_text(check.read(pg)).lower()), pg
     assert not re.search(r"\b(is live|goes live|automatic(ally)?|fills? itself)\b", check.visible_text(check.read("ledgerpro.html")).lower())
 
 

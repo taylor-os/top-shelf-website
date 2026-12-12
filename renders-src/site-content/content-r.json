@@ -929,8 +929,8 @@
     "h1": "Bookkeeping built to go with your Top Shelf CRM.",
     "sub": "LedgerPro is {price} a month, added to your CRM. It isn't sold on its own.",
     "feed": {
-      "h": "The CRM feed is being built",
-      "body": "Your CRM already holds what you billed and what got paid. We're building a feed that sends those payments and invoices into LedgerPro, for every CRM customer."
+      "h": "Your CRM payments go into your books",
+      "body": "Your CRM already holds what you billed and what got paid. The CRM feed sends those payments and invoices into LedgerPro, so you don't type them in twice."
     },
     "features": [
       {
@@ -964,7 +964,7 @@
     },
     "connects": {
       "h": "How LedgerPro and the CRM fit together",
-      "body": "LedgerPro is the bookkeeping side of the CRM. When the feed reaches your account, your CRM payments and invoices go into your books."
+      "body": "LedgerPro is the bookkeeping side of the CRM. Through the CRM feed, your CRM payments and invoices go into your books."
     },
     "faq": [
       {
@@ -977,7 +977,7 @@
       },
       {
         "q": "Do my CRM payments and invoices go into LedgerPro?",
-        "a": "That's what the feed between the CRM and LedgerPro is for. It's being built for every CRM customer."
+        "a": "Yes. That's what the CRM feed is for. It sends your CRM payments and invoices into LedgerPro."
       },
       {
         "q": "Does LedgerPro sync with QuickBooks?",
@@ -2430,7 +2430,7 @@
         "items": [
           "Snap a receipt and approve it before it posts.",
           "Invoices are part of your books.",
-          "When the CRM feed reaches your account, your CRM payments and invoices go into your books."
+          "The CRM feed sends your CRM payments and invoices into your books."
         ],
         "link": [
           "contact.html?want=crm,ledgerpro",
