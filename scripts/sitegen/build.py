@@ -963,6 +963,10 @@ def pricing_page():
         f'Website: {pr["website"]["price"]} {pr["website"]["period"]}, with or without the CRM.'))
     wb, us = pp["website"], pp["usage"]
     terms = "".join(f"<li>{e(t)}</li>" for t in pr["terms"])
+    names = {p["key"]: p["name"] for p in C["products"]}
+    plus = lambda k: more_btn("price-" + k, names[k])  # a + sits beside the checkbox, never inside its label
+    panels = "".join(side_panel(cx, "price-" + k, PANELS["products"][k], PANELS["products"][k]["lead"]) for k in ("crm", "phone", "ledgerpro", "website"))
+    paid = next(s for s in screens("home-services") if s["file"] == "fp-get-paid-m.webp")  # card at the door, with a tip
     body = f'''
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
@@ -973,27 +977,30 @@ def pricing_page():
   <h2 class="h2 reveal" id="bundle-h">{e(bd["h"])}</h2>
   <p class="lede reveal">{e(bd["crm_note"])}</p>
   <form id="bundle" class="bundle reveal" aria-labelledby="bundle-h">
-    <div class="bf"><label for="b-users">{e(bd["users_label"])}</label><select id="b-users" name="users">{opts}</select></div>
-    <div class="bopt"><label class="chk"><input type="checkbox" name="phone"><span>{e(bd["phone_label"])}</span></label>
+    <div class="bopt bopt-plan"><div class="bopt-h"><p class="bopt-name">{e(pr["plan"]["name"])}</p>{plus("crm")}</div>
+      <div class="bf"><label for="b-users">{e(bd["users_label"])}</label><select id="b-users" name="users">{opts}</select></div></div>
+    <div class="bopt"><div class="bopt-h"><label class="chk"><input type="checkbox" name="phone"><span>{e(bd["phone_label"])}</span></label>{plus("phone")}</div>
       <p>{e(fill(bd["phone_body"]))}</p>
       <div class="bf"><label for="b-lines">{e(bd["lines_label"])}</label><input id="b-lines" type="number" name="lines" min="1" max="20" value="1" disabled></div></div>
-    <div class="bopt"><label class="chk"><input type="checkbox" name="ledgerpro"><span>{e(bd["ledgerpro_label"])}</span></label>
+    <div class="bopt"><div class="bopt-h"><label class="chk"><input type="checkbox" name="ledgerpro"><span>{e(bd["ledgerpro_label"])}</span></label>{plus("ledgerpro")}</div>
       <p>{e(fill(bd["ledgerpro_body"]))}</p></div>
     <p class="btotal"><output id="bundle-total" aria-live="polite">{e(first)}</output> <span>{e(bd["total_label"])}</span></p>
-  </form>
+  </form>{panels}
   <noscript><ul class="ticks">{ns}</ul></noscript>
   <p class="fine reveal">{e(bd["total_note"])}</p>
   <p class="example reveal">{e(bd["example"])}</p>
   <p class="fine reveal">{fill(e(bd["call_note"]))}</p>
 </div></section>
 <section class="sec" id="website"><div class="wrap narrow">
-  <h2 class="h2 reveal">{e(wb["h"])}</h2><p class="lede reveal">{e(wb["lede"])}</p>
+  <div class="group-h reveal"><h2 class="h2">{e(wb["h"])}</h2>{plus("website")}</div><p class="lede reveal">{e(wb["lede"])}</p>
   <p class="reveal">{e(wb["body"])}</p><p class="reveal">{e(wb["ownership"])}</p>
   {ctas(cx, note=False, site=True)}
 </div></section>
 <section class="sec" id="usage"><div class="wrap narrow"><h2 class="h2 reveal">{e(us["h"])}</h2><p class="lede reveal">{e(us["body"])}</p>
   <p class="reveal"><a class="more" href="phone.html">{e(us["link"])} →</a></p></div></section>
-<section class="sec" id="terms"><div class="wrap narrow"><h2 class="h2 reveal">{e(pp["terms_h"])}</h2><ul class="terms reveal">{terms}</ul></div></section>
+<section class="sec" id="terms"><div class="wrap two">
+  <div><h2 class="h2 reveal">{e(pp["terms_h"])}</h2><p class="lede reveal">{e(pp["terms_lede"])}</p><ul class="terms terms-l reveal">{terms}</ul></div>
+  <div class="group-vis">{live_shot(cx, "fp-get-paid-live-m", paid["device"], paid["role"])}</div></div></section>
 {faq(pp["faq"])}
 {closing(cx, pp["closing"])}
 '''
@@ -1290,7 +1297,12 @@ def contact():
   <p id="form-error" class="cf-error" role="alert" hidden><span id="form-error-lead"></span> {reach(k["error_tail"])}</p>
   <p class="fine">{e(k["fine"])}</p>
 </form>'''
-    li = "".join(f'<li class="step reveal"><span class="step-n">{e(i["step"])}</span><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>' for i in k["next"])
+    cp = PANELS["contact"]
+    assert [p["h"] for p in cp] == [i["title"] for i in k["next"]], "contact panels out of step with What happens next"
+    li = "".join(f'<li class="step reveal">{more_btn("next-" + i["step"], i["title"])}<span class="step-n">{e(i["step"])}</span><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>' for i in k["next"])
+    panels = "".join(side_panel(cx, f"next-{i['step']}", p, p["lead"]) for i, p in zip(k["next"], cp))
+    est = next(s for s in screens("home-services") if s["file"] == "fp-estimate-hub-m.webp")  # the customer's side
+    cu = k["customer"]
     body = f'''
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
@@ -1302,10 +1314,13 @@ def contact():
   <div class="contact-aside">
     <div class="contact-direct reveal"><h2 class="h3">{e(k["direct_h"])}</h2><p>{reach(k["direct_body"])}</p>
       <p>{e(k["book_lead"])} <a href="booking.html">{e(k["book_link"])}</a></p></div>
-    <div><h2 class="h3 reveal">{e(k["next_h"])}</h2><ol class="steps">{li}</ol>
+    <div><h2 class="h3 reveal">{e(k["next_h"])}</h2><ol class="steps">{li}</ol>{panels}
       <p class="fine reveal"><a href="pricing.html">{e(k["pricing_link"])}</a></p></div>
   </div>
 </div></section>
+<section class="sec" id="customer-side"><div class="wrap two">
+  <div><h2 class="h2 reveal">{e(cu["h"])}</h2><p class="lede reveal">{e(cu["body"])}</p><p class="reveal"><a class="more" href="crm.html">{e(cu["link"])} →</a></p></div>
+  <div class="group-vis">{live_shot(cx, "fp-estimate-hub-live-m", est["device"], est["role"])}</div></div></section>
 '''
     return shell(cx, "contact.html", k["title"], k["desc"], body, "contact.html", scripts=["assets/site/contact.js"])
 

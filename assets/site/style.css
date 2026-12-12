@@ -805,6 +805,12 @@ main,.foot{position:relative}
 .chk input{width:20px;height:20px;accent-color:var(--acc)}
 .btotal{margin:0;border-top:1px solid var(--line);padding-top:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--text2)}
 .btotal output{font:600 clamp(2rem,6vw,3rem)/1 var(--disp);letter-spacing:-.03em;color:var(--text)}
+.bopt-plan{border-top:0;padding-top:0}
+.bopt-h{display:flex;align-items:center;justify-content:space-between;gap:12px}  /* the + sits beside the label, so a click on it never ticks the box */
+.bopt-h .more-btn{position:static;flex:none}
+.bopt-name{margin:0;font-weight:600;color:var(--text)}
+#terms .two,#customer-side .two{align-items:center}
+.terms-l{justify-content:flex-start}
 
 /* contact page */
 .contact-grid{display:grid;gap:48px;align-items:start}
@@ -827,6 +833,8 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 .contact-aside{display:grid;gap:36px}
 .contact-direct{border:1px solid var(--line2);border-radius:var(--r);padding:24px;display:grid;gap:8px;background:rgb(var(--surf-rgb) / .6)}
 .contact-direct h2{font-size:1.3rem}
+.contact-aside .steps{grid-template-columns:1fr;margin-top:24px}
+.step:has(> .more-btn){position:relative}
 
 /* booking widget */
 .bk-card{background:rgb(var(--surf-rgb) / .8);border:1px solid var(--line2);border-radius:var(--r);padding:clamp(20px,4vw,30px);max-width:560px}

@@ -1346,6 +1346,7 @@
       "link": "How the phone line works"
     },
     "terms_h": "On every plan",
+    "terms_lede": "Every plan is the full CRM, card payments included. Here the tech takes the card at the door, and the customer adds a tip before paying.",
     "faq": [
       {
         "q": "Is there a setup fee?",
@@ -1472,7 +1473,12 @@
         "body": "After the call, we send you a demo of the CRM so you can see it working on the kind of jobs you do. There is no pressure to sign up."
       }
     ],
-    "pricing_link": "See pricing"
+    "pricing_link": "See pricing",
+    "customer": {
+      "h": "What your customers see",
+      "body": "In the demo you see both sides of the CRM. This is your customer's side: the estimate comes by text, and they pick an option and approve it on their phone.",
+      "link": "See everything the CRM does"
+    }
   },
   "thank_you": {
     "title": "Thanks for reaching out | Top Shelf Business Solutions",
@@ -1762,7 +1768,7 @@
   },
 
   "panels": {
-    "_note": "Side panels opened by the + buttons on the home product cards, the team cards, the CRM page feature groups (crm, in group order) and the Phone page feature cards (phone, in feature order, key = feature key) and the LedgerPro page features (ledgerpro, same rule). Industries hub: industries, one per industry section (see its _note). live: a recording stem played over img (img must be its still). img: [folder slug or 'web:<website dir>', file, 'd'|'m']. Copy only from approved facts.",
+    "_note": "Side panels opened by the + buttons on the home product cards, the team cards, the CRM page feature groups (crm, in group order) and the Phone page feature cards (phone, in feature order, key = feature key) and the LedgerPro page features (ledgerpro, same rule). Industries hub: industries, one per industry section (see its _note). Contact page: contact, one per What happens next step (same order, h = step title). live: a recording stem played over img (img must be its still). img: [folder slug or 'web:<website dir>', file, 'd'|'m']. Copy only from approved facts.",
     "close_label": "Close",
     "more_label": "More about {name}",
     "products": {
@@ -2776,6 +2782,44 @@
           "Follow-up reminders for pets who are due back."
         ]
       }
-    }
+    },
+    "contact": [
+      {
+        "h": "You send the form",
+        "img": ["web:everline-home-services", "everline-home-services-home-m.webp", "m"],
+        "cap": "Sample website · Everline Home Services",
+        "lead": "A short form is all it takes. Rather talk? Call or text (469) 833-3033.",
+        "items": [
+          "We only need your name, your number and what kind of business you run.",
+          "Tick what you want to hear about: the CRM, a website, the phone line or LedgerPro.",
+          "Your form lands in our own CRM, the same way requests from a website we build land in yours."
+        ],
+        "link": ["websites.html", "See the website details"]
+      },
+      {
+        "h": "We call you",
+        "img": ["home-services", "fp-inbox-open-d.webp", "d"],
+        "cap": "Sample CRM · Everline Home Services, Inbox",
+        "lead": "Taylor from Top Shelf calls you to hear how you run things today.",
+        "items": [
+          "How calls come in, how jobs get booked and how you get paid.",
+          "Ask him anything. The CRM is $99 a month for 1 to 10 users, with no setup fee and no contract.",
+          "There is no pressure to sign up."
+        ],
+        "link": ["pricing.html", "See pricing"]
+      },
+      {
+        "h": "We send you a demo",
+        "img": ["home-services", "fp-today-d.webp", "d"],
+        "cap": "Sample CRM · Everline Home Services, Today",
+        "lead": "After the call, Taylor sends you a demo of the CRM working on the kind of jobs you do.",
+        "items": [
+          "If you sign up, setup is free and we bring your customer list over.",
+          "Keep the phone number you have and we port it over, or get a new one.",
+          "Month to month, with no contract. Give 30 days notice to leave, and export your data free."
+        ],
+        "link": ["crm.html", "See everything the CRM does"]
+      }
+    ]
   }
 }

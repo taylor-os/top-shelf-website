@@ -595,12 +595,10 @@ def test_home_step_videos_exist_with_a_still_of_their_last_frame():
 
 
 LIVE_VID = re.compile(r'<img src="([^"?]+)[^>]*>(<video class="beat-vid" muted playsinline[^>]*><source src="([^"?]+)[^"]*" type="video/mp4"></video>)')
-TODO = pytest.mark.xfail(strict=True, reason="filled in by a later task of the live-screens plan")
 
 
 @pytest.mark.parametrize("pg", ["crm.html", "phone.html", "ledgerpro.html",
-                                "websites.html", "industries.html",
-                                pytest.param("pricing.html", marks=TODO), pytest.param("contact.html", marks=TODO)])
+                                "websites.html", "industries.html", "pricing.html", "contact.html"])
 def test_main_page_has_a_recording_and_every_plus_has_its_panel(pg):
     from pathlib import Path
     root, html = Path(build.ROOT), check.read(pg)
@@ -661,4 +659,33 @@ def test_industries_page_recording_pills_and_no_repeat_screen():
     assert not re.search(r'data-sp="[^"]*"', section("industries.html", "see-your-business"))
     rest = doc.replace(section("industries.html", "see-your-business"), "")  # the picker mirrors whichever row is picked
     shown = re.findall(r'<img src="(assets/img/[^"?]+)', rest)  # panels included: no picture twice
+    assert len(shown) == len(set(shown)), [s for s in shown if shown.count(s) > 1]
+
+
+def test_pricing_page_recording_pills_and_no_repeat_screen():
+    """'On every plan' plays the card-at-the-door recording; the plan, each add-on and the website open a panel;
+    the + sits beside each checkbox, never inside its label; no screen shows twice."""
+    from pathlib import Path
+    doc = check.read("pricing.html")
+    assert [Path(m).stem for _, _, m in LIVE_VID.findall(section("pricing.html", "terms"))] == ["fp-get-paid-live-m"]
+    form = re.search(r'<form id="bundle".*?</form>', doc, re.S).group(0)
+    assert re.findall(r'data-sp="(sp-[^"]+)"', form) == ["sp-price-crm", "sp-price-phone", "sp-price-ledgerpro"]
+    assert not re.search(r'<label[^>]*>(?:(?!</label>).)*more-btn', form, re.S)
+    assert 'data-sp="sp-price-website"' in section("pricing.html", "website")
+    shown = re.findall(r'<img src="(assets/img/[^"?]+)', doc)  # panels included
+    assert len(shown) == len(set(shown)), [s for s in shown if shown.count(s) > 1]
+
+
+def test_contact_page_recording_pills_and_form_untouched():
+    """Each What happens next step opens a panel; the customer's side plays below the form; the form still posts the same fields."""
+    from pathlib import Path
+    doc = check.read("contact.html")
+    assert [Path(m).stem for _, _, m in LIVE_VID.findall(section("contact.html", "customer-side"))] == ["fp-estimate-hub-live-m"]
+    assert doc.index('id="contact-form"') < doc.index('class="beat-vid"')
+    assert re.findall(r'data-sp="(sp-[^"]+)"', doc) == [f"sp-next-{i['step']}" for i in build.C["contact"]["next"]]
+    form = re.search(r'<form id="contact-form".*?</form>', doc, re.S).group(0)
+    assert 'action="https://top-shelf-production.up.railway.app/api/website-lead" method="post"' in form
+    assert sorted(set(re.findall(r'name="([^"]+)"', form))) == ["business", "email", "industry", "interests", "name", "need", "phone", "sms_consent", "source", "users"]
+    assert "more-btn" not in form and "<video" not in form
+    shown = re.findall(r'<img src="(assets/img/[^"?]+)', doc)
     assert len(shown) == len(set(shown)), [s for s in shown if shown.count(s) > 1]
