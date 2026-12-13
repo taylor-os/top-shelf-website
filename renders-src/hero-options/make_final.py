@@ -42,7 +42,7 @@ best = " and ".join(n for p, n in NAMES.items() if AVG[p] == top)
 <li>The estimate and the invoice on the CRM page now name the job the same way.</li>
 <li>Picking an industry no longer moves the buttons under your finger.</li>
 <li>A law firm, gym or restaurant now sees its own name in the Contact headline.</li></ul>
-<h3 class="sp">Suggestions I left out</h3><ul>
+<h3 class="sp">The main suggestions I left out</h3><ul>
 <li>Shorter CRM, Websites and Phone scenes. They run 15 to 19 seconds. Cutting more would drop the parts other reviewers liked.</li>
 <li>Everyday cars on the auto board. The sample shop, Apex, is a European specialist on its sample site and CRM screens, so that means redoing those too.</li>
 <li>A "just the website" link in the Pricing opening. The Websites page already has its own button for that.</li>
