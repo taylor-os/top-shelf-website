@@ -37,3 +37,11 @@
 .classic .hero:not(:has(.hero-stage)){padding-bottom:min(12vw,110px)} /* room at the foot of the hero */
 .classic .hero:not(:has(.hero-stage))>.wrap{position:relative;z-index:1} /* keeps the note under the buttons above the fade */
 .classic .hero-page:not(:has(.hero-stage)) h1{font-size:clamp(2.2rem,4.5vw,4rem);max-width:22ch} /* long headlines: keeps the buttons on the first screen */
+/* industries: the picker is the hero, so it sits right under the headline */
+.classic .hero-pick.hero-page:not(:has(.hero-stage)){padding-bottom:0}
+.classic .hero-pick+.syb-sec{padding-top:clamp(18px,2.4vw,34px)}
+.hero-pick+.syb-sec .syb-l{margin-top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;text-transform:none;letter-spacing:0;font-size:1rem;color:var(--text2)}
+.hero-pick+.syb-sec .syb-show{border-top:0;padding-top:0;margin-top:22px}
+@media (max-width:700px){.hero-pick+.syb-sec .syb-chips{flex-wrap:nowrap;overflow-x:auto;margin:10px -20px 0;padding:3px 20px 8px;scrollbar-width:none}.hero-pick+.syb-sec .syb-chip{flex:none}}
+.syb-play{min-height:44px;min-width:96px;border-radius:99px;border:1px solid var(--line2);background:none;color:var(--text2);font:400 .88rem/1 var(--body);cursor:pointer}
+.syb-play:hover{border-color:var(--acc-hi);color:var(--acc-hi)}

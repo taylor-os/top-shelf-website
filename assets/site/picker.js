@@ -19,7 +19,9 @@
       b.setAttribute("aria-checked", j === i ? "true" : "false");
       b.tabIndex = j === i ? 0 : -1;
     });
-    if (focus) c.focus();
+    if (focus) c.focus({ preventScroll: true });
+    var row = c.parentElement;  // phones show the chips in one row that scrolls sideways
+    row.scrollTo({ left: c.offsetLeft - row.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: "smooth" });
     var name = c.getAttribute("data-business");
     biz.textContent = name;
     web.src = c.getAttribute("data-web");
@@ -33,8 +35,27 @@
     webLink.href = "industries/" + slug + "-website.html";
   }
 
+  // Until someone picks, it walks through the industries by itself. A pick stays put.
+  var play = root.querySelector(".syb-play"), show = root.querySelector(".syb-show"), timer = 0, left = chips.length, seen = false;
+  function stop() { clearInterval(timer); timer = 0; show.setAttribute("aria-live", "polite"); play.textContent = "Play"; }
+  function start() {
+    if (timer || !left || !seen) return;
+    show.setAttribute("aria-live", "off");
+    play.textContent = "Pause";
+    timer = setInterval(function () {
+      if (document.hidden) return;
+      pick((cur + 1) % chips.length);
+      if (!--left) stop();
+    }, 3200);
+  }
+  play.addEventListener("click", function () { if (timer) { left = 0; stop(); } else { left = chips.length; seen = true; start(); } });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    play.hidden = false;
+    new IntersectionObserver(function (x) { seen = x[0].isIntersecting; if (seen) start(); else if (timer) { clearInterval(timer); timer = 0; } }, { threshold: 0.3 }).observe(show);
+  }
+
   chips.forEach(function (b, i) {
-    b.addEventListener("click", function () { pick(i, true); });
+    b.addEventListener("click", function () { left = 0; stop(); pick(i, true); });
   });
   root.querySelector('[role="radiogroup"]').addEventListener("keydown", function (e) {
     var last = chips.length - 1, i = cur;
@@ -44,6 +65,7 @@
     else if (e.key === "End") i = last;
     else return;
     e.preventDefault();
+    left = 0; stop();
     pick(i, true);
   });
   root.closest("section").hidden = false;

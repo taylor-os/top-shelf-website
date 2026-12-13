@@ -658,6 +658,7 @@
       "h": "Just want a website?",
       "body": "You can buy the website on its own. It's $499, paid once, and you don't need the CRM."
     },
+    "chat_note": "The AI chat comes with the CRM, {crm} a month for up to 10 people. The website is {site} one time and works without it.",
     "with_crm": {
       "h": "Pair it with the CRM",
       "body": "With the CRM, every request someone sends from your site lands in it, ready for a call back. The AI chat on your website can book appointments into the CRM too, and that works without the phone plan. AI call answering needs the phone line."
@@ -1411,6 +1412,7 @@
     "eyebrow": "Contact",
     "h1": "Tell us about your business.",
     "sub": "Fill out a short form. We call you, then send you a demo.",
+    "to_form": "Fill out the form",
     "form_h": "Your details",
     "name": "Your name",
     "business": "Business name",

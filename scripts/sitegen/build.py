@@ -13,6 +13,10 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+try:
+    from . import heroes
+except ImportError:  # run as a script
+    import heroes
 ROOT = HERE.parents[1]
 SITE = "https://www.topshelfsolutions.io"
 LOGIN = "https://crm.topshelfsolutions.io/login"
@@ -25,6 +29,8 @@ B = C["brand"]
 ADDON = {a["key"]: a for a in C["pricing"]["addons"]}
 for _a in ADDON.values():  # the price is stored once, as a number; the label is derived (a bare "$50" string would trip the LedgerPro-only rule)
     _a["label"] = f"${_a['price']}"
+
+B_CRM = f'${C["pricing"]["plan"]["tiers"][0]["price"]}' if isinstance(C["pricing"]["plan"]["tiers"][0]["price"], int) else C["pricing"]["plan"]["tiers"][0]["price"]
 
 
 def _product_price(key):
@@ -486,6 +492,9 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
         sq = json.dumps(C["spend_quiz"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         scripts = [*scripts, *(["assets/site/pricing.js"] if "assets/site/pricing.js" not in scripts else []), "assets/site/spend-quiz.js"]
         quiz = f'<script type="application/json" id="spend-quiz-copy">{sq}</script>\n'
+    hs = '<div class="hero-stage hs ' in body
+    if hs:
+        scripts = [*scripts, "assets/site/heroes.js"]
     extra = quiz + "".join(f'<script src="{pre}{ver(src)}" defer></script>\n' for src in scripts)
     return f'''<!doctype html>
 <html lang="en" class="classic">
@@ -507,7 +516,7 @@ def shell(cx, path, title, desc, body, active, *, robots="index,follow", jsonld=
 <link rel="stylesheet" href="{FONTS}">
 <script src="{pre}{ver("assets/site/theme.js")}"></script>
 <link rel="stylesheet" href="{pre}{ver("assets/site/style.css")}">
-<link rel="stylesheet" href="{pre}{ver("assets/site/classic.css")}">
+<link rel="stylesheet" href="{pre}{ver("assets/site/classic.css")}">{f'{chr(10)}<link rel="stylesheet" href="{pre}{ver("assets/site/heroes.css")}">' if hs else ""}
 <link rel="icon" href="{pre}assets/logo-mark.png">
 {GA}
 {ld}</head>
@@ -709,14 +718,11 @@ def crm():
     by_n[REVIEW_TEXT["file"]] = REVIEW_TEXT
     cp = PANELS["crm"]
     assert [p["h"] for p in cp] == [g["title"] for g in c["benefit_groups"]], "crm panels out of step with the benefit groups"
-    hero_d, hero_m = by_n.get("fp-today-d.webp"), by_n.get("fp-receipt-m.webp")
-    in_hero = {s["file"] for s in (hero_d, hero_m) if s}
     groups = []
     for gi, g in enumerate(c["benefit_groups"]):
-        # a hint with a recording first, else the first whose screen isn't already in the hero,
-        # so the page never shows one screen twice
+        # a hint with a recording first
         hints = [b["screen_hint"] for b in g["benefits"]]
-        hint = next((h for h in hints if HINT.get(h) in BEAT_VIDEO), None) or next((h for h in hints if HINT.get(h) not in in_hero), hints[0])
+        hint = next((h for h in hints if HINT.get(h) in BEAT_VIDEO), None) or hints[0]
         sc = by_n.get(HINT.get(hint))
         if sc and sc["file"] in BEAT_VIDEO:
             vis = live_shot(cx, BEAT_VIDEO[sc["file"]], sc["device"], sc["role"])
@@ -750,7 +756,7 @@ def crm():
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(c["eyebrow"])}<h1 class="h1 h-split">{split_words(c["h1"])}</h1>
   <div class="hero-side"><p class="lede hero-sub">{e(c["sub"])}</p>{ctas(cx)}</div></div>
-  {hero_stage(cx, hs, hero_d, hero_m)}
+  {heroes.crm()}
 </section>
 <section class="sec groups"><div class="wrap">{"".join(groups)}{panels}</div></section>
 <section class="sec"><div class="wrap two">
@@ -855,9 +861,10 @@ def phone_page():
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(ph["eyebrow"])}<h1 class="h1 h-split">{split_words(ph["h1"])}</h1>
   <div class="hero-side"><p class="lede hero-sub">{e(px(ph["sub"]))} {overage}</p>{ctas(cx, crm_href=PHONE_WANT)}</div></div>
-  <div class="hero-stage" aria-label="Sample screens">{live_shot(cx, "fp-inbox-open-d", inbox["device"], inbox["role"], "hero-desk", lazy=False)}</div>
+  {heroes.phone_line()}
 </section>
-<section class="sec" id="covers"><div class="wrap narrow"><h2 class="h2 reveal">{e(ph["covers_h"])}</h2><ul class="ticks">{ticks([px(i) for i in ph["covers"]])}</ul></div></section>
+<section class="sec" id="covers"><div class="wrap two"><div><h2 class="h2 reveal">{e(ph["covers_h"])}</h2><ul class="ticks">{ticks([px(i) for i in ph["covers"]])}</ul></div>
+  <div class="group-vis">{live_shot(cx, "fp-inbox-open-d", inbox["device"], inbox["role"])}</div></div></section>
 <section class="sec" id="features"><div class="wrap"><h2 class="h2 reveal">{e(ph["features_h"])}</h2><p class="lede reveal">{e(ph["features_sub"])}</p>
   <div class="incs">{feats}</div>{panels}</div></section>
 <section class="sec" id="price"><div class="wrap narrow"><h2 class="h2 reveal">{e(px(ph["price_h"]))}</h2>
@@ -892,13 +899,14 @@ def ledgerpro():
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(lp["eyebrow"])}<h1 class="h1 h-split">{split_words(lp["h1"])}</h1>
   <div class="hero-side"><p class="lede hero-sub">{e(px(lp["sub"]))}</p>{ctas(cx, crm_href=LEDGER_WANT)}</div></div>
-  <div class="hero-stage" aria-label="Sample screens">{live_shot(cx, "fp-ledgerpro-bank-live-d", "desktop", "LedgerPro · Banking", "hero-desk", lazy=False)}</div>
+  {heroes.ledgerpro()}
 </section>
 <section class="sec" id="feed"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["feed"]["h"])}</h2><p class="lede reveal">{e(lp["feed"]["body"])}</p></div></section>
 {feats}
 <section class="sec" id="isnt"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["isnt"]["h"])}</h2><ul class="ticks">{ticks(lp["isnt"]["items"])}</ul></div></section>
-<section class="sec" id="connects"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["connects"]["h"])}</h2><p class="lede reveal">{e(lp["connects"]["body"])}</p>
-  <p class="reveal"><a class="more" href="crm.html">See the CRM →</a></p></div></section>
+<section class="sec" id="connects"><div class="wrap two"><div><h2 class="h2 reveal">{e(lp["connects"]["h"])}</h2><p class="lede reveal">{e(lp["connects"]["body"])}</p>
+  <p class="reveal"><a class="more" href="crm.html">See the CRM →</a></p></div>
+  <div class="group-vis">{live_shot(cx, "fp-ledgerpro-bank-live-d", "desktop", "LedgerPro · Banking")}</div></div></section>
 {faq([{"q": px(q["q"]), "a": px(q["a"])} for q in lp["faq"]])}
 {closing(cx, lp["closing"], crm_href=LEDGER_WANT)}
 '''
@@ -927,10 +935,11 @@ def websites():
         cards.append(f'''<li class="site reveal">{browser(cx.web_img(p, "d"), f'Sample website: {p["business"]}', "Sample website")}
 <p class="pair-ind">{e(p["industry_label"])}</p><h3 class="pair-biz">{e(p["business"])}</h3><p class="site-links">{links}</p></li>''')
     body = f'''
-<section class="hero hero-page">
+<section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(w["eyebrow"])}<h1 class="h1 h-split">{split_words(w["h1"])}</h1>
-  <p class="lede hero-sub">{e(w["sub"])}</p>{ctas(cx, site=True)}</div>
+  <div class="hero-side"><p class="lede hero-sub">{e(w["sub"])}</p>{ctas(cx, site=True)}</div></div>
+  {heroes.websites(lambda f: cx.pre + ver("assets/img/heroes/" + f), e(w["chat_note"].format(crm=B_CRM, site=web_price)))}
 </section>
 <section class="sec" id="just-a-website"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["standalone"]["h"])}</h2><p class="lede reveal">{e(w["standalone"]["body"])}</p>{ctas(cx, note=False, site=True)}</div></section>
 <section class="sec"><div class="wrap"><h2 class="h2 reveal">What the {e(web_price)} site includes</h2><ul class="incs">{inc}</ul>{panels}</div></section>
@@ -971,8 +980,8 @@ def pricing_page():
     body = f'''
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap hero-in">{eyebrow(pp["eyebrow"])}<h1 class="h1 h-split">{split_words(pp["h1"])}</h1>
-  <p class="lede hero-sub">{e(pp["sub"])}</p>{ctas(cx)}</div>
+  <div class="hero-duo"><div class="wrap hero-in">{eyebrow(pp["eyebrow"])}<h1 class="h1 h-split">{split_words(pp["h1"])}</h1>
+  <p class="lede hero-sub">{e(pp["sub"])}</p>{ctas(cx)}</div>{heroes.pricing()}</div>
 </section>
 <section class="sec" id="bundle-sec"><div class="wrap narrow">
   <h2 class="h2 reveal" id="bundle-h">{e(bd["h"])}</h2>
@@ -1047,10 +1056,10 @@ def picker(cx):
                      f'data-role="{e(d["role"])}" data-web="{e(web)}" data-crm="{e(crm)}">{e(p["industry_label"])}</button>')
     p, web, crm, d = first
     return f'''<section class="sec syb-sec" id="see-your-business" aria-labelledby="syb-h" hidden><div class="wrap">
-<h2 class="h2 reveal" id="syb-h">{e(pk["h"])}</h2><p class="lede reveal">{e(pk["body"])}</p>
+<h2 class="vh" id="syb-h">{e(pk["h"])}</h2>
 <div class="syb" data-picker>
-  <p class="syb-l" id="syb-l">{e(pk["label"])}</p>
-  <div class="syb-chips" role="radiogroup" aria-labelledby="syb-l">{"".join(chips)}</div>
+  <p class="syb-l" id="syb-l">{e(pk["label"])} <button type="button" class="syb-play" hidden>Pause</button></p>
+  <div class="syb-chips" role="radiogroup" aria-label="{e(pk["label"])}">{"".join(chips)}</div>
   <div class="syb-show" aria-live="polite">
     <p class="syb-biz"><span class="h3" data-biz>{e(p["business"])}</span></p>
     <div class="syb-shots">
@@ -1088,10 +1097,10 @@ def industries():
 <p><a class="more" href="crm.html#your-business">{e(yb["link_label"])} →</a></p>{ctas(cx)}</div>
 </article>''')
     body = f'''
-<section class="hero hero-page">
+<section class="hero hero-page hero-split hero-pick">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow("Industries")}<h1 class="h1 h-split">{split_words(ind["h1"])}</h1>
-  <p class="lede hero-sub">{e(ind["sub"])}</p></div>
+  <div class="hero-side"><p class="lede hero-sub">{e(ind["sub"])}</p></div></div>
 </section>
 {picker(cx)}
 <section class="sec inds"><div class="wrap">{"".join(rows)}</div></section>
@@ -1307,8 +1316,8 @@ def contact():
     body = f'''
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split">{split_words(k["h1"])}</h1>
-  <p class="lede hero-sub">{e(k["sub"])}</p></div>
+  <div class="hero-duo"><div class="wrap hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split">{split_words(k["h1"])}</h1>
+  <p class="lede hero-sub">{e(k["sub"])}</p><div class="ctas"><a class="btn btn-main" href="#form">{e(k["to_form"])}</a></div></div>{heroes.contact()}</div>
 </section>
 <section class="sec" id="form"><div class="wrap contact-grid">
   <div>{form}</div>
