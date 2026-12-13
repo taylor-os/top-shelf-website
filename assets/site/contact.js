@@ -85,7 +85,9 @@ if (typeof document !== "undefined") {
       var built = JSON.parse(sessionStorage.getItem("ts-build")), line = form.querySelector(".cf-build");
       if (built && line && !/want=website/.test(location.search)) {
         var names = { crm: "CRM", phone: "phone line", ledgerpro: "LedgerPro", website: "website" };
-        line.textContent = "Your total from Pricing: " + built.total + " (" + built.want.map(function (k) { return names[k]; }).join(", ") + ")" + (built.want.indexOf("phone") > 0 ? ". Phone usage over $99 is billed as overage." : ""); line.hidden = false;
+        var items = built.want.map(function (k) { return names[k]; }).join(", ");
+        line.textContent = built.total; line.hidden = false;
+        line.appendChild(document.createElement("small")).textContent = "Your total from Pricing: " + items + "." + (built.want.indexOf("phone") > 0 ? " Phone usage over $99 is billed as overage." : "");
         built.want.forEach(function (k) { var b = form.querySelector('input[name="interests"][value="' + k + '"]'); if (b) b.checked = true; });
       }
       // the sample website for that trade, next to the form

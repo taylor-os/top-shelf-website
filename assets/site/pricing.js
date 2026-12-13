@@ -38,7 +38,7 @@ if (typeof document !== "undefined") {
         mine.hidden = s === null || !(web || form.phone.checked || form.ledgerpro.checked);
         b.textContent = "$" + s;
         var crm = PRICES.crm[["1-10", "11-25"][i]], books = form.ledgerpro.checked ? PRICES.ledgerpro : 0, sum = ["CRM $" + crm].concat(form.phone.checked ? "phone $" + (s - crm - books) : [], books ? "LedgerPro $" + books : []);
-        n.textContent = "a month" + (sum.length > 1 ? ": " + sum.join(" + ") : "");
+        n.textContent = "a month" + (sum.length > 1 ? ": " + sum.join(" + ") : "") + (web ? "\n+ $" + PRICES.website + " one time for the website" : "");
         var go = b.closest(".hs-st").querySelector("[data-go]");
         go.textContent = mine.hidden ? "Start with the CRM, $" + crm + " a month" : "Start with $" + s + " a month" + (web ? " + $" + PRICES.website + " one time" : "");
       });

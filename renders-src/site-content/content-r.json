@@ -932,7 +932,7 @@
   "ledgerpro": {
     "eyebrow": "LedgerPro",
     "h1": "Paid in the CRM. Already in your books.", "h1_by": {"salon-spa": "Cuts, color and tips. Already in your books.", "auto-repair": "Brakes paid for. Already in your books."},
-    "sub": "LedgerPro is {price} a month on top of your CRM. That's $149 in all for 1 to 10 people. Your accountant gets a read-only login.", "sub_big": "LedgerPro is {price} a month on top of your CRM. For 11 to 25 people, that's $199 for the CRM plus $50 for LedgerPro. Your accountant gets a read-only login.", "hero_note": "Cash and checks you record in the CRM come over too. For 11 to 25 people, it's $199 plus $50 for LedgerPro. It isn't sold on its own.",
+    "sub": "LedgerPro is {price} a month on top of your CRM. That's $149 in all for 1 to 10 people. Your accountant gets a read-only login.", "sub_big": "LedgerPro is {price} a month on top of your CRM. For 11 to 25 people, that's $199 for the CRM plus $50 for LedgerPro. Your accountant gets a read-only login.", "hero_note": "For 11 to 25 people, it's $199 plus $50 for LedgerPro. It isn't sold on its own.",
     "feed": {
       "h": "Your CRM payments go into your books",
       "body": "Your CRM already holds what you billed and what got paid. The CRM feed sends those payments and invoices into LedgerPro, so you don't type them in twice."
@@ -1418,7 +1418,7 @@
     "desc": "Fill out a short form. We call you to hear how you run things, then send you a demo of the Top Shelf CRM.",
     "eyebrow": "Contact",
     "h1": "Tell us about your business. We'll set up your CRM free.", "h1_by": {"salon-spa": "Tell us about your salon. We'll set up your CRM free.", "auto-repair": "Tell us about your shop. We'll set up your CRM free."},
-    "h1_web": "Tell us about your business. We'll call to talk through your website.",
+    "h1_web": "Tell us about your business. We'll call to talk through your website.", "h1_web_by": {"salon-spa": "Tell us about your salon. We'll call to talk through your website.", "auto-repair": "Tell us about your shop. We'll call to talk through your website."},
     "sub_web": "Fill out the form and Taylor calls you. A custom website is {site} one time, and you own it.", "list_note": "We move your customer list over for you, free, notes and all.", "list_by": {"salon-spa": "We move your client list over for you, free, notes and all."},
     "sub": "Fill out the form. Taylor calls you to hear how you run things, then sends you a demo.",
     "form_h": "Your details",

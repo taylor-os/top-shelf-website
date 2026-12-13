@@ -1038,7 +1038,7 @@ PICK_CRM = {"salon-spa": "fp-2-day-by-chair-d.webp"}  # the picker alone: that i
 # The picker zooms in on one readable part of that screen: how far, then the left and top edge (0 to 1) of what shows.
 PICK_CRM_M = {"home-services": "fp-texts-m.webp", "auto-repair": "fp-5-customer-estimate-m.webp"}  # on a phone: the booking at 2 AM and everything after it; the estimate the customer approves, not the mechanic's clock
 HUB_ZOOM = {"home-services": (1.33, .213, 0), "car-lots": (2.6, .165, .24), "auto-repair": (2.1, .168, .13), "auto-detailing": (2.1, .16, .335),
-            "real-estate": (1.93, .17, .17), "fitness": (2.39, .17, .186), "salon-spa": (1.76, .398, 0), "restaurants": (2.35, .172, .24),
+            "real-estate": (1.93, .17, .17), "fitness": (2.39, .17, .186), "salon-spa": (2.3, .565, .02), "restaurants": (2.35, .172, .24),
             "medical-dental": (2.5, .178, .335), "legal": (3.6, .475, .325), "retail": (2.05, .174, .26), "vet": (2.25, .172, .47)}
 
 
@@ -1074,7 +1074,7 @@ AI_SHOWN = ("home-services", "restaurants", "medical-dental", "legal", "vet")  #
 TIPS = {"home-services": (.275, .395, .22, .16, "Booked by AI at 2 AM"), "car-lots": (.424, .286, .12, .08, "Who to call about a payment"),
         "auto-repair": (.489, .168, .143, .287, "Waiting on a part, with the day it lands"), "auto-detailing": (.175, .545, .462, .115, "Sent, waiting on their OK"),
         "real-estate": (.176, .2, .506, .1, "Deadlines, soonest first"), "fitness": (.286, .296, .08, .074, "On now, and full"),
-        "salon-spa": (.722, .3, .235, .067, "Her color formula, saved from last time"), "restaurants": (.4085, .41, .087, .19, "Full at 7:00 and 7:30"),
+        "salon-spa": (.722, .287, .235, .08, "Her color formula, saved from last time"), "restaurants": (.4085, .41, .087, .19, "Full at 7:00 and 7:30"),
         "medical-dental": (.187, .578, .26, .054, "An open hour to fill"), "legal": (.481, .391, .259, .076, "Missed call, texted back"),
         "retail": (.565, .322, .085, .05, "Send a pay link"), "vet": (.18, .637, .43, .054, "Missed call, then booked")}
 
@@ -1391,7 +1391,7 @@ def contact():
     body = f'''
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap contact-top"><div class="hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split for-crm"{by(k, "h1_by")}>{split_words(k["h1"])}</h1><p class="h1 for-web" role="heading" aria-level="1">{e(k["h1_web"])}</p>
+  <div class="wrap contact-top"><div class="hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split for-crm"{by(k, "h1_by")}>{split_words(k["h1"])}</h1><p class="h1 for-web" role="heading" aria-level="1"{by(k, "h1_web_by")}>{e(k["h1_web"])}</p>
   <p class="lede hero-sub for-crm">{e(k["sub"])}</p><p class="lede hero-sub for-web">{e(k["sub_web"].format(site=SITE_PRICE))}</p><div class="ctas"><a class="btn btn-ghost" href="{B["phone_href"]}">{e(B["cta_secondary"])}</a><a class="btn btn-ghost" href="booking.html">{e(k["book_link"][0].upper() + k["book_link"][1:])}</a></div>
   <p class="contact-move for-crm"{by(k, "list_by")}>{e(k["list_note"])}</p><p class="contact-safe">{e(k["fine"])}</p></div>
   <figure class="contact-shot for-web">{shots}<figcaption>Sample website</figcaption></figure>{heroes.contact()}<div id="form">{form}</div></div>
