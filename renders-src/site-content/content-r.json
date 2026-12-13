@@ -1282,7 +1282,7 @@
         "screens": [
           {"file": "owner-desktop.webp", "kind": "desktop", "role": "Owner, Reports",
            "alt": "Sample screen: Mesquite Creek Motors, the Reports page on a computer, Sales tab",
-           "caption": "Reports, Sales tab: cars sold, gross, closing rate and days to sell for the month, each compared with the period before."},
+           "caption": "Reports, Sales tab: cars sold, gross and closing rate for the month, each compared with the period before."},
           {"file": "owner-phone.webp", "kind": "phone", "role": "Owner, Home",
            "alt": "Sample screen: Mesquite Creek Motors, Home on a phone, owner view",
            "caption": "Home on a phone: deals that need your OK, leads waiting, deals by stage, and new leads nobody has contacted yet."}
