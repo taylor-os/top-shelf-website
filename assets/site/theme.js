@@ -14,6 +14,8 @@
     if (t === "light") root.setAttribute("data-theme", "light");
     else root.removeAttribute("data-theme");
   }
+  // the animated heroes start on their first frame, so the finished one never flashes by (heroes.js takes this off)
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.add("hs-wait"); setTimeout(function () { root.classList.remove("hs-wait"); }, 4000); }
   var pure = fromUrl("pure", "1");  // all-light variant: from the link only, saves nothing
   var lv = fromUrl("lv", "[1-5]");    // light homepage samples 1-5: from the link only, saves nothing
   // Default look (Taylor's pick 2026-11-30): dark, Top Shelf homepage effects, story heading held, Center stage layout.

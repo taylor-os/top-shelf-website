@@ -37,6 +37,8 @@
       stages.forEach(function (s, j) { s.hidden = j !== i; });
       tabs.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
       by.forEach(function (b) { var v = b[2][tabs[i].getAttribute("data-slug")] || b[1]; if (b[0].textContent !== v) b[0].textContent = v; });
+      // the picture below the scene follows the trade too
+      each(document, "[data-for]", function (d) { if (trade) d.hidden = d.getAttribute("data-for") !== tabs[i].getAttribute("data-slug"); });
       each(root, "[data-hrefs]", function (a) { a.href = JSON.parse(a.getAttribute("data-hrefs"))[tabs[i].getAttribute("data-slug")] || a.href; });
     };
     var fit = function () { var w = box.clientWidth; stages.forEach(function (s) { if (s.offsetWidth) s.style.scale = w / s.offsetWidth; }); };
@@ -76,6 +78,7 @@
     root.hero = { draw: draw, show: show, stop: function () { paused = true; } }; // used by the page checks
   }
   each(document, ".hs", Hero);
+  setTimeout(function () { document.documentElement.classList.remove("hs-wait"); }, 300); // after the observer has had its first look
   // the floating chat and "What do you pay now?" buttons stay off the scene and the form while those are on screen
   var up = [];
   each(document, ".hs-box, #contact-form", function (box) {

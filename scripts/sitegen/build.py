@@ -205,6 +205,12 @@ def shot(cx, slug, s, lazy=True, cls=""):
     return f(cx.crm_img(slug, s["file"]), alt, "Sample screens · " + s["role"], lazy, cls)
 
 
+def by_trade(cx, home, auto):
+    """The picture right below an animated hero follows the trade picked in it (heroes.js shows one)."""
+    return f'<div data-for="home-services">{home}</div>' + "".join(
+        f'<div data-for="{s}" hidden>{shot(cx, s, next(x for x in screens(s) if x["file"] == f))}</div>' for s, f in (("salon-spa", "fp-3-checkout-d.webp"), ("auto-repair", auto)))
+
+
 def hero_stage(cx, slug, d, m):
     """The product shot right under the hero, desk + phone, Linear style. Empty if a screen is missing."""
     if not (d and m):
@@ -727,6 +733,7 @@ def crm():
         sc = by_n.get(HINT.get(hint))
         if sc and sc["file"] in BEAT_VIDEO:
             vis = live_shot(cx, BEAT_VIDEO[sc["file"]], sc["device"], sc["role"])
+            vis = by_trade(cx, vis, "fp-3-repair-order-d.webp") if not gi else vis
         elif sc:
             vis = shot(cx, hs, sc)
         elif hint in ("website", "booking-page"):
@@ -860,12 +867,12 @@ def phone_page():
     body = f'''
 <section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap hero-in">{eyebrow(ph["eyebrow"])}<h1 class="h1 h-split">{split_words(ph["h1"])}</h1>
+  <div class="wrap hero-in">{eyebrow(ph["eyebrow"])}<h1 class="h1 h-split" data-by="{e(json.dumps(ph["h1_by"]))}">{split_words(ph["h1"])}</h1>
   <div class="hero-side"><p class="lede hero-sub">{e(px(ph["sub"]))}</p>{ctas(cx, note=False, crm_href=PHONE_WANT)}<p class="cta-note">{e(ph["usage_note"])}</p></div></div>
   {heroes.phone_line(e(px(ph["hero_note"])))}
 </section>
 <section class="sec" id="covers"><div class="wrap two"><div><h2 class="h2 reveal">{e(ph["covers_h"])}</h2><ul class="ticks">{ticks([px(i) for i in ph["covers"]])}</ul></div>
-  <div class="group-vis">{live_shot(cx, "fp-inbox-open-d", inbox["device"], inbox["role"])}</div></div></section>
+  <div class="group-vis">{by_trade(cx, live_shot(cx, "fp-inbox-open-d", inbox["device"], inbox["role"]), "fp-1-owner-home-d.webp")}</div></div></section>
 <section class="sec" id="features"><div class="wrap"><h2 class="h2 reveal">{e(ph["features_h"])}</h2><p class="lede reveal">{e(ph["features_sub"])}</p>
   <div class="incs">{feats}</div>{panels}</div></section>
 <section class="sec" id="price"><div class="wrap narrow"><h2 class="h2 reveal">{e(px(ph["price_h"]))}</h2>
@@ -899,7 +906,7 @@ def ledgerpro():
 <section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(lp["eyebrow"])}<h1 class="h1 h-split">{split_words(lp["h1"])}</h1>
-  <div class="hero-side"><p class="lede hero-sub">{e(px(lp["sub"]))}</p>{ctas(cx, crm_href=LEDGER_WANT)}</div></div>
+  <div class="hero-side"><p class="lede hero-sub" data-by="{e(json.dumps({k: px(v) for k, v in lp["sub_by"].items()}))}">{e(px(lp["sub"]))}</p>{ctas(cx, crm_href=LEDGER_WANT)}</div></div>
   {heroes.ledgerpro(e(lp["hero_note"]))}
 </section>
 <section class="sec" id="feed"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["feed"]["h"])}</h2><p class="lede reveal">{e(lp["feed"]["body"])}</p></div></section>
@@ -940,7 +947,7 @@ def websites():
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(w["eyebrow"])}<h1 class="h1 h-split">{split_words(w["h1"])}</h1>
   <div class="hero-side"><p class="lede hero-sub">{e(w["sub"])}</p>{ctas(cx, site=True)}</div></div>
-  {heroes.websites(lambda f: cx.pre + ver("assets/img/heroes/" + f), e(w["chat_note"].format(crm=B_CRM, big=C["pricing"]["plan"]["tiers"][1]["price"], site=web_price)))}
+  {heroes.websites(lambda f: cx.pre + ver("assets/img/heroes/" + f), e(w["chat_note"].format(crm=B_CRM, big=C["pricing"]["plan"]["tiers"][1]["price"], site=web_price)), e(web_price))}
 </section>
 <section class="sec" id="just-a-website"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["standalone"]["h"])}</h2><p class="lede reveal">{e(w["standalone"]["body"])}</p>{ctas(cx, note=False, site=True)}</div></section>
 <section class="sec"><div class="wrap"><h2 class="h2 reveal">What the {e(web_price)} site includes</h2><ul class="incs">{inc}</ul>{panels}</div></section>
@@ -1026,7 +1033,7 @@ PICK_CRM = {"salon-spa": "fp-2-day-by-chair-d.webp"}  # the picker alone: that i
 PICK_CRM_M = {"auto-repair": "fp-5-customer-estimate-m.webp"}  # on a phone: the estimate the customer approves, not the mechanic's clock
 HUB_ZOOM = {"home-services": (1.36, .213, 0), "car-lots": (2.6, .165, .24), "auto-repair": (2.08, .165, .13), "auto-detailing": (2.1, .16, .335),
             "real-estate": (1.93, .17, .17), "fitness": (2.35, .17, .186), "salon-spa": (1.97, .198, .188), "restaurants": (2.35, .172, .24),
-            "medical-dental": (1.84, .175, .25), "legal": (1.77, .175, .33), "retail": (2.05, .174, .26), "vet": (2.25, .172, .47)}
+            "medical-dental": (2.3, .178, .34), "legal": (2.75, .462, .365), "retail": (2.05, .174, .26), "vet": (2.25, .172, .47)}
 
 
 def hub_desktop(slug):
@@ -1056,9 +1063,9 @@ def ind_panel(cx, p):
 
 # one thing worth pointing at in each of those crops: x, y, width, height (parts of the whole screen), and what it is
 TIPS = {"home-services": (.497, .312, .216, .16, "On the job right now"), "car-lots": (.424, .286, .12, .08, "Who to call about a payment"),
-        "auto-repair": (.175, .186, .148, .224, "The customer approved this one"), "auto-detailing": (.175, .545, .462, .115, "Sent, waiting on their OK"),
+        "auto-repair": (.488, .176, .146, .28, "Waiting on a part, with the date it lands"), "auto-detailing": (.175, .545, .462, .115, "Sent, waiting on their OK"),
         "real-estate": (.176, .2, .506, .1, "Deadlines, soonest first"), "fitness": (.286, .296, .08, .074, "On now, and full"),
-        "salon-spa": (.5, .19, .103, .18, "A booth renter's own column"), "restaurants": (.405, .41, .095, .19, "Full at 7:00 and 7:30"),
+        "salon-spa": (.5, .19, .103, .5, "A booth renter's own column"), "restaurants": (.405, .41, .095, .19, "Full at 7:00 and 7:30"),
         "medical-dental": (.187, .578, .26, .054, "An open hour to fill"), "legal": (.477, .395, .262, .068, "Missed call, texted back"),
         "retail": (.565, .322, .085, .05, "Send a pay link"), "vet": (.18, .637, .43, .054, "Missed call, then booked")}
 
@@ -1067,8 +1074,19 @@ def zoom_css(slug):
     z, x, y = HUB_ZOOM[slug]
     a, b, w, h, _ = TIPS[slug]
     l, t, w, h = (round(v * z * 100, 2) for v in (a - x, b - y, w, h))
-    return (f"--z:{z};--x:{x};--y:{y};--rl:{l}%;--rt:{t}%;--rw:{w}%;--rh:{h}%;"
-            + ("--tt:auto;--tb:calc(100% + 9px);" if t + h > 78 else "--tt:calc(100% + 9px);--tb:auto;") + ("--tl:auto;--tr:-2px" if l > 50 else "--tl:-2px;--tr:auto"))
+    my, mx, mt, mw, mh, _ = TIPS_M[slug]
+    return (f"--z:{z};--x:{x};--y:{y};--rl:{l}%;--rt:{t}%;--rw:{w}%;--rh:{h}%;--tl:{min(max(l + w / 2, 26), 74)}%;"
+            f"--my:{my * -100:g}%;--ml:{mx * 100:g}%;--mt:{(mt - my) * PH:.1f}%;--mw:{mw * 100:g}%;--mh:{mh * PH:.1f}%")
+
+
+PH = 100 * 1266 / 800  # the phone shows the top 800 of a 585 by 1266 picture (classic.css)
+# the same on the phone screen: how far it slides up, then x, y, width, height (parts of the whole picture) and what it is
+TIPS_M = {"home-services": (0, .035, .115, .925, .27, "Take the card at the door"), "car-lots": (0, .035, .12, .93, .105, "A lead nobody has called yet"),
+          "auto-repair": (.12, .035, .297, .925, .247, "They approve it job by job"), "auto-detailing": (0, .055, .303, .89, .062, "The clock on this job"),
+          "real-estate": (0, .05, .42, .46, .06, "One tap to the buyer"), "fitness": (0, .03, .192, .94, .058, "Someone's first class"),
+          "salon-spa": (0, .06, .292, .88, .095, "The client's color formula, saved"), "restaurants": (.1, .03, .35, .94, .056, "An allergy, seen before they order"),
+          "medical-dental": (0, .06, .2, .88, .07, "Next visit, booked before they leave"), "legal": (0, .03, .1, .94, .165, "Booked while you were in court"),
+          "retail": (.18, .035, .546, .93, .064, "A gift idea, held with one tap"), "vet": (.1, .3, .463, .66, .04, "The pay link they asked for")}
 
 
 def srcset_of(tag):
@@ -1087,25 +1105,25 @@ def picker(cx):
         web, crm = cx.web_img(p, "d"), cx.crm_img(p["slug"], d["file"])
         ms = next(s for s in screens(p["slug"]) if s["device"] == "phone" and PICK_CRM_M.get(p["slug"], s["file"]) == s["file"])
         four = [browser(web, f'Sample website: {p["business"]}', pk["website_label"], False, "syb-web"),
-                desk(crm, f'Sample CRM: {p["business"]}, {d["role"]}', pk["crm_label"], False, "syb-crm", sizes="95vw", extra=f'<span class="syb-ring" aria-hidden="true"><b>{e(TIPS[p["slug"]][4])}</b></span>'),
+                desk(crm, f'Sample CRM: {p["business"]}, {d["role"]}', pk["crm_label"], False, "syb-crm", sizes="95vw", extra='<span class="syb-ring" aria-hidden="true"></span>'),
                 phone(cx.web_img(p, "m"), f'Sample website on a phone: {p["business"]}', pk["website_label"], True, "syb-web-m"),
-                phone(cx.crm_img(p["slug"], ms["file"]), f'Sample CRM on a phone: {p["business"]}, {ms["role"]}', pk["crm_label"], True, "syb-crm-m")]
+                phone(cx.crm_img(p["slug"], ms["file"]), f'Sample CRM on a phone: {p["business"]}, {ms["role"]}', pk["crm_label"], True, "syb-crm-m", extra='<span class="syb-ring" aria-hidden="true"></span>')]
         pics = [[re.search(r'<img src="([^"]+)"', f).group(1), srcset_of(f)] for f in four]
         line = ind_line(p["slug"])
         first = first or (p, four, line)
         chips.append(f'<button type="button" class="syb-chip" role="radio" aria-checked="{"true" if len(chips) == 0 else "false"}" '
                      f'tabindex="{0 if len(chips) == 0 else -1}" data-slug="{p["slug"]}" data-business="{e(p["business"])}" '
-                     f'data-line="{e(line)}" data-tip="{e(TIPS[p["slug"]][4])}" data-zoom="{zoom_css(p["slug"])}" data-pics="{e(json.dumps(pics))}">{e(p["industry_label"])}</button>')
+                     f'data-line="{e(line)}" data-tip="{e(TIPS[p["slug"]][4])}" data-tip-m="{e(TIPS_M[p["slug"]][5])}" data-zoom="{zoom_css(p["slug"])}" data-pics="{e(json.dumps(pics))}">{e(p["industry_label"])}</button>')
     p, four, line = first
     return f'''<section class="sec syb-sec" id="see-your-business" aria-labelledby="syb-h" hidden><div class="wrap">
 <h2 class="vh" id="syb-h">{e(pk["h"])}</h2>
 <div class="syb" data-picker>
-  <p class="syb-l" id="syb-l"><span class="vh">{e(pk["label"])}</span><select class="syb-sel" aria-label="{e(pk["label"])}">{"".join(f'<option value="{i}">{e(x)}</option>' for i, x in enumerate(re.findall(r">([^<]+)</button>", "".join(chips))))}</select><button type="button" class="syb-play" hidden>Show all 12</button></p>
+  <p class="syb-l" id="syb-l"><span class="vh">{e(pk["label"])}</span><select class="syb-sel" aria-label="{e(pk["label"])}">{"".join(f'<option value="{i}">{x}</option>' for i, x in enumerate(re.findall(r">([^<]+)</button>", "".join(chips))))}</select><button type="button" class="syb-play" hidden>Show all 12</button></p>
   <div class="syb-chips" role="radiogroup" aria-label="{e(pk["label"])}">{"".join(chips)}</div>
   <div class="syb-show" aria-live="polite">
     <div class="syb-top"><p class="syb-biz"><span class="h3" data-biz>{e(p["business"])}</span> <span data-line>{e(line)}</span></p>
       {ctas(cx, note=False).replace(e(B["cta_secondary"]), e(B["cta_website"])).replace(B["phone_href"], B["cta_website_href"])}</div>
-    <div class="syb-shots" style="{zoom_css(p["slug"])}">
+    <div class="syb-shots" style="{zoom_css(p["slug"])}"><p class="syb-tip"><b>{e(TIPS[p["slug"]][4])}</b><b>{e(TIPS_M[p["slug"]][5])}</b></p>
       {"".join(four)}
     </div>
     <p class="ind-links"><a class="btn btn-ghost btn-sm" data-crm-link href="industries/{p["slug"]}-crm.html">{e(pk["crm_link"])}</a><a class="btn btn-ghost btn-sm" data-web-link href="industries/{p["slug"]}-website.html">{e(pk["website_link"])}</a></p>
@@ -1336,8 +1354,9 @@ def contact():
     boxes = "".join(f'<label class="chk"><input type="checkbox" name="interests" value="{i["value"]}"><span>{e(i["label"])}</span></label>' for i in k["interests"])
     form = f'''<form id="contact-form" class="cform" action="{LEAD_URL}" method="post">
   <input type="hidden" name="source" value="website-form">
-  {field("c-name", k["name"], '<input id="c-name" name="name" autocomplete="name" required>')}
-  {field("c-business", k["business"], '<input id="c-business" name="business" autocomplete="organization">')}
+  <p class="cf-build" hidden></p>
+  <div class="cf-two">{field("c-name", k["name"], '<input id="c-name" name="name" autocomplete="name" required>')}
+  {field("c-business", k["business"], '<input id="c-business" name="business" autocomplete="organization">')}</div>
   <div class="cf-two">{field("c-phone", k["phone"], '<input id="c-phone" name="phone" type="tel" autocomplete="tel" required>')}
   {field("industry", k["industry"], f'<select id="industry" name="industry">{industries}</select>')}</div>
   <fieldset class="cf"><legend>{e(k["interests_h"])}</legend><div class="cf-checks">{boxes}</div></fieldset>
@@ -1347,7 +1366,6 @@ def contact():
   {field("need", k["need"], f'<textarea id="need" name="need" placeholder="{e(k["need_ph"])}" data-ph="{e(json.dumps(k["need_by"]))}"></textarea>', True)}</details>
   <div class="cf-consent"><input type="checkbox" id="sms-consent" name="sms_consent" value="yes"><label for="sms-consent">{e(k["consent"])} {e(k["consent_see"])} <a href="privacy.html">{e(k["consent_privacy"])}</a>, <a href="terms.html">{e(k["consent_terms"])}</a> {e(k["consent_and"])} <a href="privacy.html#sms-terms">{e(k["consent_sms"])}</a>.</label></div>
   <button type="submit" class="btn btn-main">{e(k["submit"])}</button>
-  <p class="contact-safe cf-safe">{e(k["fine"])}</p>
   <p id="form-error" class="cf-error" role="alert" hidden><span id="form-error-lead"></span> {reach(k["error_tail"])}</p>
 </form>'''
     cp = PANELS["contact"]
@@ -1362,7 +1380,7 @@ def contact():
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap contact-top"><div class="hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split for-crm">{split_words(k["h1"])}</h1><p class="h1 for-web" role="heading" aria-level="1">{e(k["h1_web"])}</p>
-  <p class="lede hero-sub for-crm">{e(k["sub"])}</p><p class="lede hero-sub for-web">{e(k["sub_web"].format(site=SITE_PRICE))}</p><div class="ctas"><a class="btn btn-ghost" href="{B["phone_href"]}">{e(B["cta_secondary"])}</a></div>
+  <p class="lede hero-sub for-crm">{e(k["sub"])}</p><p class="lede hero-sub for-web">{e(k["sub_web"].format(site=SITE_PRICE))}</p><div class="ctas"><a class="btn btn-ghost" href="{B["phone_href"]}">{e(B["cta_secondary"])}</a><a class="btn btn-ghost" href="booking.html">{e(k["book_link"][0].upper() + k["book_link"][1:])}</a></div>
   <p class="contact-move for-crm">{e(k["list_note"])}</p><p class="contact-safe">{e(k["fine"])}</p></div>
   <figure class="contact-shot for-web">{shots}<figcaption>Sample website</figcaption></figure>{heroes.contact()}<div id="form">{form}</div></div>
 </section>

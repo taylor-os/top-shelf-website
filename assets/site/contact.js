@@ -81,6 +81,12 @@ if (typeof document !== "undefined") {
       });
       var need = form.elements.need, ph = JSON.parse(need.getAttribute("data-ph"))[localStorage.getItem("ts-trade")];
       if (ph) need.placeholder = ph;
+      // the total they built on Pricing, with the same boxes ticked
+      var built = JSON.parse(sessionStorage.getItem("ts-build")), line = form.querySelector(".cf-build");
+      if (built && line && !/want=website/.test(location.search)) {
+        line.textContent = "Your total from Pricing: " + built.total; line.hidden = false;
+        built.want.forEach(function (k) { var b = form.querySelector('input[name="interests"][value="' + k + '"]'); if (b) b.checked = true; });
+      }
       // the sample website for that trade, next to the form
       var shots = document.querySelectorAll(".contact-shot img"), mine = document.querySelector('.contact-shot img[data-slug="' + localStorage.getItem("ts-trade") + '"]');
       if (mine) [].forEach.call(shots, function (x) { x.hidden = x !== mine; });

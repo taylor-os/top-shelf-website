@@ -38,17 +38,26 @@ if (typeof document !== "undefined") {
       });
     }
     var web = false;
+    // what they built comes along to the contact form
+    function keep() {
+      var want = ["crm"].concat(web ? "website" : [], form.phone.checked ? "phone" : [], form.ledgerpro.checked ? "ledgerpro" : []);
+      var t = bundleTotal({ users: form.users.value, phone: form.phone.checked, lines: form.lines.value, ledgerpro: form.ledgerpro.checked });
+      try {
+        localStorage.setItem("ts-size", form.users.value);
+        if (t === null) sessionStorage.removeItem("ts-build");
+        else sessionStorage.setItem("ts-build", JSON.stringify({ want: want, total: "$" + t + " a month" + (web ? " + $" + PRICES.website + " one time" : "") }));
+      } catch (e) {}
+    }
     [].forEach.call(document.querySelectorAll("[data-add]"), function (b) {
-      b.addEventListener("click", function () { var k = b.getAttribute("data-add"); if (k === "website") web = !web; else form[k].checked = !form[k].checked; update(); });
+      b.addEventListener("click", function () { var k = b.getAttribute("data-add"); if (k === "website") web = !web; else form[k].checked = !form[k].checked; update(); keep(); });
     });
     form.addEventListener("input", update);
-    form.addEventListener("change", update);
+    form.addEventListener("change", function () { update(); keep(); });
     form.addEventListener("submit", function (ev) { ev.preventDefault(); });
     // the team size picked in the animation up top sets the calculator
     [].forEach.call(document.querySelectorAll(".hs-team .hs-tabs button"), function (b, i) {
       b.addEventListener("click", function () {
-        form.users.value = ["1-10", "11-25"][i]; update();
-        try { localStorage.setItem("ts-size", form.users.value); } catch (e) {}
+        form.users.value = ["1-10", "11-25"][i]; update(); keep();
       });
     });
     update();

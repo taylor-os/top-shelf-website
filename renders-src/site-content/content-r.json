@@ -12,7 +12,7 @@
     "cta_website_href": "contact.html?want=website",
     "cta_primary_note": "Free setup. No contract. We call, then send a demo.",
     "cta_website": "Get a website, $499",
-    "cta_website_note": "We call you first. You own it, and pay upkeep such as the server directly.",
+    "cta_website_note": "Fill out a short form. We call you to talk it through.",
     "cta_secondary": "Call or text (469) 833-3033",
     "cta_secondary_href": "sms:+14698333033",
     "based_in": "Based in DFW, Texas."
@@ -362,7 +362,7 @@
 
   "crm": {
     "eyebrow": "The Top Shelf CRM",
-    "h1": "Everything your customers need from you, done from one app.", "h1_by": {"salon-spa": "Booked, reminded, paid and reviewed, all from one app.", "auto-repair": "Estimates approved and invoices paid, right from their phone."},
+    "h1": "Everything your customers need from you, done from one app.", "h1_by": {"salon-spa": "Tired of no-shows? Take the deposit, send the reminder.", "auto-repair": "Estimates approved and invoices paid, right from their phone."},
     "sub": "Book the job, send the estimate, get paid and ask for the review. $99 a month for 1 to 10 people, $199 for 11 to 25.", "sub_by": {"salon-spa": "Reminders go out on their own, clients confirm by text, and you get paid with the tip. $99 a month for 1 to 10 people, $199 for 11 to 25.", "auto-repair": "Book the car in, get the estimate approved on the customer's phone, and get paid there too. $99 a month for 1 to 10 people, $199 for 11 to 25."},
     "benefit_groups": [
       {
@@ -696,8 +696,8 @@
 
   "phone": {
     "eyebrow": "Top Shelf Phone",
-    "h1": "Miss a call and still catch the customer.",
-    "sub": "The AI answers when you can't. {price} a month per line includes up to {price} of usage, and anything over is billed as overage.", "usage_note": "One business number for your whole team. Our sample month comes to about $35 of usage.", "hero_note": "What {price} of usage covers: a month with 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI receptionist on the phone line and a low-volume texting campaign comes to about $35. Usage over the included {price} is billed as overage. One line covers a team with several extensions, and another number is another {price}.",
+    "h1": "Miss a call and still catch the customer.", "h1_by": {"salon-spa": "Hands in color? The phone still gets answered.", "auto-repair": "Under a car? The phone still gets answered."},
+    "sub": "{price} a month per line, with the CRM. That covers up to {price} of calls, texts and AI answering. Our sample month used about $35. Anything over is billed as overage.", "usage_note": "One business number for your whole team. For 1 to 10 people, the CRM and one line together are $198 a month.", "hero_note": "Our $35 sample month: 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI and a low-volume texting campaign. One line covers a team with several extensions, and another number is another {price}. Over the included {price}, you pay the overage.",
     "covers_h": "What one line covers",
     "covers": [
       "One business number for the whole team, with several extensions",
@@ -928,7 +928,7 @@
   "ledgerpro": {
     "eyebrow": "LedgerPro",
     "h1": "Paid in the CRM. Already in your books.",
-    "sub": "LedgerPro is bookkeeping for {price} a month, an add-on to your CRM. Your bank transactions, receipts and mileage sit in the same books.", "hero_note": "LedgerPro goes with the CRM and isn't sold on its own. For 1 to 10 people, the two together are $149 a month.",
+    "sub": "LedgerPro is bookkeeping for {price} a month, an add-on to your CRM. Your bank transactions, receipts and mileage sit in the same books.", "sub_by": {"salon-spa": "LedgerPro is bookkeeping for {price} a month, an add-on to your CRM. Your bank transactions and receipts sit in the same books."}, "hero_note": "LedgerPro goes with the CRM and isn't sold on its own. LedgerPro adds $50 to your plan: $149 a month in all for 1 to 10 people, or $199 plus $50 for LedgerPro for 11 to 25.",
     "feed": {
       "h": "Your CRM payments go into your books",
       "body": "Your CRM already holds what you billed and what got paid. The CRM feed sends those payments and invoices into LedgerPro, so you don't type them in twice."
@@ -1314,8 +1314,8 @@
     "title": "Top Shelf pricing: the CRM by team size, plus phone, LedgerPro and a $499 website",
     "desc": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 for 11 to 25. Phone is an add-on by the line, LedgerPro is $50, and a website is $499 one time. No setup fee, no contract.",
     "eyebrow": "Pricing",
-    "h1": "One flat price for your whole team. Not per person.", "covers": "Booking, texting, invoices, payments and reviews.", "usage_short": "Up to $99 of usage included. Anything over is billed as overage.",
-    "sub": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Add a phone line or LedgerPro if you want them. No setup fee and no contract.", "total_cta": "Add up your total",
+    "h1": "One flat price for your whole team. Not per person.", "covers": "Booking, texts, estimates, invoices, payments.", "usage_short": "Up to $99 of usage included. Anything over is billed as overage.",
+    "sub": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Leave any time with 30 days notice, and take your data free.", "total_cta": "Need more phone lines?",
     "bundle": {
       "h": "Your monthly total",
       "users_label": "Team size",
@@ -1451,7 +1451,7 @@
     "consent_terms": "Terms",
     "consent_and": "and",
     "consent_sms": "SMS Terms",
-    "submit": "Send it",
+    "submit": "Have Taylor call me",
     "fine": "We never sell your info. No credit card. No commitment.",
     "error_tail": "Please call or text {phone} or email {email}. We don't want to lose your request.",
     "direct_h": "Rather just talk?",

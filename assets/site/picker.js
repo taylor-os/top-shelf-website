@@ -12,7 +12,7 @@
   var webLink = root.querySelector("[data-web-link]");
   var cur = 0;
 
-  var sel = root.querySelector(".syb-sel"), tip = root.querySelector(".syb-ring b"), turn = 0, shots = root.querySelector(".syb-shots"), row = chips[0].parentNode;
+  var sel = root.querySelector(".syb-sel"), tips = root.querySelectorAll(".syb-tip b"), turn = 0, shots = root.querySelector(".syb-shots"), row = chips[0].parentNode;
 
   function wide(on) { shots.classList.toggle("wide", on === true); }
   function pick(i, focus) {
@@ -37,7 +37,7 @@
       wide(true); setTimeout(wide, 900); // the whole screen first, then it moves in to a part you can read
       biz.textContent = name;
       line.textContent = c.getAttribute("data-line");
-      tip.textContent = c.getAttribute("data-tip");
+      tips[0].textContent = c.getAttribute("data-tip"); tips[1].textContent = c.getAttribute("data-tip-m");
       shots.style.cssText = c.getAttribute("data-zoom");
       list.forEach(function (p, j) {
         pics[j].srcset = p[1];
