@@ -88,8 +88,12 @@ if (typeof document !== "undefined") {
         built.want.forEach(function (k) { var b = form.querySelector('input[name="interests"][value="' + k + '"]'); if (b) b.checked = true; });
       }
       // the sample website for that trade, next to the form
-      var shots = document.querySelectorAll(".contact-shot img"), mine = document.querySelector('.contact-shot img[data-slug="' + localStorage.getItem("ts-trade") + '"]');
-      if (mine) [].forEach.call(shots, function (x) { x.hidden = x !== mine; });
+      var sample = function (slug) {
+        var mine = document.querySelector('.contact-shot img[data-slug="' + slug + '"]');
+        if (mine) [].forEach.call(document.querySelectorAll(".contact-shot img"), function (x) { x.hidden = x !== mine; });
+      };
+      sample(localStorage.getItem("ts-trade"));
+      form.elements.industry.addEventListener("change", function () { sample(this.value); });
     } catch (e) {}
 
     function fail(msg) {

@@ -205,10 +205,15 @@ def shot(cx, slug, s, lazy=True, cls=""):
     return f(cx.crm_img(slug, s["file"]), alt, "Sample screens · " + s["role"], lazy, cls)
 
 
-def by_trade(cx, home, auto):
-    """The picture right below an animated hero follows the trade picked in it (heroes.js shows one)."""
+def by(d, key):
+    """Words that follow the trade picked in a scene (heroes.js swaps the text)."""
+    return f' data-by="{e(json.dumps(d[key]))}"' if d.get(key) else ""
+
+
+def by_trade(cx, home, **files):
+    """The picture right below an animated hero follows the trade picked in it (heroes.js shows one; a trade with no file keeps the first)."""
     return f'<div data-for="home-services">{home}</div>' + "".join(
-        f'<div data-for="{s}" hidden>{shot(cx, s, next(x for x in screens(s) if x["file"] == f))}</div>' for s, f in (("salon-spa", "fp-3-checkout-d.webp"), ("auto-repair", auto)))
+        f'<div data-for="{s}" hidden>{shot(cx, s, next(x for x in screens(s) if x["file"] == f))}</div>' for s, f in ((k.replace("_", "-"), v) for k, v in files.items()))
 
 
 def hero_stage(cx, slug, d, m):
@@ -733,7 +738,7 @@ def crm():
         sc = by_n.get(HINT.get(hint))
         if sc and sc["file"] in BEAT_VIDEO:
             vis = live_shot(cx, BEAT_VIDEO[sc["file"]], sc["device"], sc["role"])
-            vis = by_trade(cx, vis, "fp-3-repair-order-d.webp") if not gi else vis
+            vis = by_trade(cx, vis, salon_spa="fp-3-checkout-d.webp", auto_repair="fp-3-repair-order-d.webp") if not gi else vis
         elif sc:
             vis = shot(cx, hs, sc)
         elif hint in ("website", "booking-page"):
@@ -745,7 +750,7 @@ def crm():
         bens = "".join(f'<li class="reveal"><h4>{e(b["title"])}</h4><p>{e(b["body"])}</p></li>' for b in g["benefits"])
         stats = f'<div class="stats">{"".join(stat(x) for x in g["stats"])}</div>' if g.get("stats") else ""
         groups.append(f'''<article class="group{" flip" if gi % 2 else ""}">
-<div class="group-copy"><p class="beat-n">0{gi + 1}</p><div class="group-h reveal"><h3 class="h3">{e(g["title"])}</h3>{more_btn(f"crm-{gi}", g["title"])}</div><p class="lede reveal">{e(g["intro"])}</p>{stats}<ul class="bens">{bens}</ul></div>
+<div class="group-copy"><p class="beat-n">0{gi + 1}</p><div class="group-h reveal"><h3 class="h3"{by(g, "title_by")}>{e(g["title"])}</h3>{more_btn(f"crm-{gi}", g["title"])}</div><p class="lede reveal">{e(g["intro"])}</p>{stats}<ul class="bens">{bens}</ul></div>
 <div class="group-vis">{vis}</div></article>''')
     panels = "".join(side_panel(cx, f"crm-{gi}", cp[gi], cp[gi].get("lead", g["intro"])) for gi, g in enumerate(c["benefit_groups"]))
     moments, day, trap = ticks(c["phone_moments"]["items"]), ticks(c["day_one"]["items"]), ticks(c["anti_trap"]["items"])
@@ -872,7 +877,7 @@ def phone_page():
   {heroes.phone_line(e(px(ph["hero_note"])))}
 </section>
 <section class="sec" id="covers"><div class="wrap two"><div><h2 class="h2 reveal">{e(ph["covers_h"])}</h2><ul class="ticks">{ticks([px(i) for i in ph["covers"]])}</ul></div>
-  <div class="group-vis">{by_trade(cx, live_shot(cx, "fp-inbox-open-d", inbox["device"], inbox["role"]), "fp-1-owner-home-d.webp")}</div></div></section>
+  <div class="group-vis">{by_trade(cx, live_shot(cx, "fp-inbox-open-d", inbox["device"], inbox["role"]), auto_repair="fp-6-ai-call-thread-m.webp")}</div></div></section>
 <section class="sec" id="features"><div class="wrap"><h2 class="h2 reveal">{e(ph["features_h"])}</h2><p class="lede reveal">{e(ph["features_sub"])}</p>
   <div class="incs">{feats}</div>{panels}</div></section>
 <section class="sec" id="price"><div class="wrap narrow"><h2 class="h2 reveal">{e(px(ph["price_h"]))}</h2>
@@ -905,7 +910,7 @@ def ledgerpro():
     body = f'''
 <section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap hero-in">{eyebrow(lp["eyebrow"])}<h1 class="h1 h-split">{split_words(lp["h1"])}</h1>
+  <div class="wrap hero-in">{eyebrow(lp["eyebrow"])}<h1 class="h1 h-split"{by(lp, "h1_by")}>{split_words(lp["h1"])}</h1>
   <div class="hero-side"><p class="lede hero-sub" data-by="{e(json.dumps({k: px(v) for k, v in lp["sub_by"].items()}))}">{e(px(lp["sub"]))}</p>{ctas(cx, crm_href=LEDGER_WANT)}</div></div>
   {heroes.ledgerpro(e(lp["hero_note"]))}
 </section>
@@ -945,7 +950,7 @@ def websites():
     body = f'''
 <section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap hero-in">{eyebrow(w["eyebrow"])}<h1 class="h1 h-split">{split_words(w["h1"])}</h1>
+  <div class="wrap hero-in">{eyebrow(w["eyebrow"])}<h1 class="h1 h-split"{by(w, "h1_by")}>{split_words(w["h1"])}</h1>
   <div class="hero-side"><p class="lede hero-sub">{e(w["sub"])}</p>{ctas(cx, site=True)}</div></div>
   {heroes.websites(lambda f: cx.pre + ver("assets/img/heroes/" + f), e(w["chat_note"].format(crm=B_CRM, big=C["pricing"]["plan"]["tiers"][1]["price"], site=web_price)), e(web_price))}
 </section>
@@ -989,7 +994,7 @@ def pricing_page():
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-duo hero-team"><div class="wrap hero-in">{eyebrow(pp["eyebrow"])}<h1 class="h1 h-split">{split_words(pp["h1"])}</h1>
-  <p class="lede hero-sub">{e(pp["sub"])}</p>{ctas(cx)}</div>{heroes.pricing(*(t["price"] for t in pr["plan"]["tiers"][:2]), ADDON["phone"]["label"], ADDON["ledgerpro"]["label"], SITE_PRICE, pp["usage_short"], pp["covers"], pp["total_cta"])}</div>
+  <p class="lede hero-sub"{by(pp, "sub_by")}>{e(pp["sub"])}</p>{ctas(cx)}</div>{heroes.pricing(*(t["price"] for t in pr["plan"]["tiers"][:2]), ADDON["phone"]["label"], ADDON["ledgerpro"]["label"], SITE_PRICE, pp["usage_short"], pp["covers"], pp["covers_by"], pp["total_cta"])}</div>
 </section>
 <section class="sec" id="bundle-sec"><div class="wrap narrow">
   <h2 class="h2 reveal" id="bundle-h">{e(bd["h"])}</h2>
@@ -1031,7 +1036,7 @@ HUB_CRM = {"fitness": "fp-2-classes-week-d.webp", "home-services": "fp-schedule-
 PICK_CRM = {"salon-spa": "fp-2-day-by-chair-d.webp"}  # the picker alone: that industry's row below already opens this one in its panel
 # The picker zooms in on one readable part of that screen: how far, then the left and top edge (0 to 1) of what shows.
 PICK_CRM_M = {"auto-repair": "fp-5-customer-estimate-m.webp"}  # on a phone: the estimate the customer approves, not the mechanic's clock
-HUB_ZOOM = {"home-services": (1.36, .213, 0), "car-lots": (2.6, .165, .24), "auto-repair": (2.08, .165, .13), "auto-detailing": (2.1, .16, .335),
+HUB_ZOOM = {"home-services": (1.36, .213, 0), "car-lots": (2.6, .165, .24), "auto-repair": (2.0, .165, .15), "auto-detailing": (2.1, .16, .335),
             "real-estate": (1.93, .17, .17), "fitness": (2.35, .17, .186), "salon-spa": (1.97, .198, .188), "restaurants": (2.35, .172, .24),
             "medical-dental": (2.3, .178, .34), "legal": (2.75, .462, .365), "retail": (2.05, .174, .26), "vet": (2.25, .172, .47)}
 
@@ -1061,11 +1066,13 @@ def ind_panel(cx, p):
                       CAPS[p["slug"]]["built_around"])
 
 
+AI_SHOWN = ("home-services", "restaurants", "medical-dental", "legal", "vet")  # their sample screens show the AI answering calls
+
 # one thing worth pointing at in each of those crops: x, y, width, height (parts of the whole screen), and what it is
-TIPS = {"home-services": (.497, .312, .216, .16, "On the job right now"), "car-lots": (.424, .286, .12, .08, "Who to call about a payment"),
-        "auto-repair": (.488, .176, .146, .28, "Waiting on a part, with the date it lands"), "auto-detailing": (.175, .545, .462, .115, "Sent, waiting on their OK"),
+TIPS = {"home-services": (.275, .395, .22, .16, "Booked by AI at 2 AM"), "car-lots": (.424, .286, .12, .08, "Who to call about a payment"),
+        "auto-repair": (.177, .41, .143, .215, "2 of 3 repairs approved"), "auto-detailing": (.175, .545, .462, .115, "Sent, waiting on their OK"),
         "real-estate": (.176, .2, .506, .1, "Deadlines, soonest first"), "fitness": (.286, .296, .08, .074, "On now, and full"),
-        "salon-spa": (.5, .19, .103, .5, "A booth renter's own column"), "restaurants": (.405, .41, .095, .19, "Full at 7:00 and 7:30"),
+        "salon-spa": (.5, .19, .103, .5, "A booth renter's booked times, beside yours"), "restaurants": (.405, .41, .095, .19, "Full at 7:00 and 7:30"),
         "medical-dental": (.187, .578, .26, .054, "An open hour to fill"), "legal": (.477, .395, .262, .068, "Missed call, texted back"),
         "retail": (.565, .322, .085, .05, "Send a pay link"), "vet": (.18, .637, .43, .054, "Missed call, then booked")}
 
@@ -1081,7 +1088,7 @@ def zoom_css(slug):
 
 PH = 100 * 1266 / 800  # the phone shows the top 800 of a 585 by 1266 picture (classic.css)
 # the same on the phone screen: how far it slides up, then x, y, width, height (parts of the whole picture) and what it is
-TIPS_M = {"home-services": (0, .035, .115, .925, .27, "Take the card at the door"), "car-lots": (0, .035, .12, .93, .105, "A lead nobody has called yet"),
+TIPS_M = {"home-services": (0, .035, .115, .925, .27, "That 2 AM call, paid at the door"), "car-lots": (0, .035, .12, .93, .105, "A lead nobody has called yet"),
           "auto-repair": (.12, .035, .297, .925, .247, "They approve it job by job"), "auto-detailing": (0, .055, .303, .89, .062, "The clock on this job"),
           "real-estate": (0, .05, .42, .46, .06, "One tap to the buyer"), "fitness": (0, .03, .192, .94, .058, "Someone's first class"),
           "salon-spa": (0, .06, .292, .88, .095, "The client's color formula, saved"), "restaurants": (.1, .03, .35, .94, .056, "An allergy, seen before they order"),
@@ -1113,7 +1120,7 @@ def picker(cx):
         first = first or (p, four, line)
         chips.append(f'<button type="button" class="syb-chip" role="radio" aria-checked="{"true" if len(chips) == 0 else "false"}" '
                      f'tabindex="{0 if len(chips) == 0 else -1}" data-slug="{p["slug"]}" data-business="{e(p["business"])}" '
-                     f'data-line="{e(line)}" data-tip="{e(TIPS[p["slug"]][4])}" data-tip-m="{e(TIPS_M[p["slug"]][5])}" data-zoom="{zoom_css(p["slug"])}" data-pics="{e(json.dumps(pics))}">{e(p["industry_label"])}</button>')
+                     f'data-line="{e(line)}" data-tip="{e(TIPS[p["slug"]][4])}" data-tip-m="{e(TIPS_M[p["slug"]][5])}"{" data-ai" if p["slug"] in AI_SHOWN else ""} data-zoom="{zoom_css(p["slug"])}" data-pics="{e(json.dumps(pics))}">{e(p["industry_label"])}</button>')
     p, four, line = first
     return f'''<section class="sec syb-sec" id="see-your-business" aria-labelledby="syb-h" hidden><div class="wrap">
 <h2 class="vh" id="syb-h">{e(pk["h"])}</h2>
@@ -1122,11 +1129,12 @@ def picker(cx):
   <div class="syb-chips" role="radiogroup" aria-label="{e(pk["label"])}">{"".join(chips)}</div>
   <div class="syb-show" aria-live="polite">
     <div class="syb-top"><p class="syb-biz"><span class="h3" data-biz>{e(p["business"])}</span> <span data-line>{e(line)}</span></p>
-      {ctas(cx, note=False).replace(e(B["cta_secondary"]), e(B["cta_website"])).replace(B["phone_href"], B["cta_website_href"])}</div>
+      <div class="ctas"><a class="btn btn-main" href="{B["cta_primary_href"]}">{e(B["cta_primary"])}</a><a class="more" data-crm-link href="industries/{p["slug"]}-crm.html">{e(pk["crm_link"])} →</a></div>
+      <p class="syb-ai">{e(pk["ai_note"])}</p></div>
     <div class="syb-shots" style="{zoom_css(p["slug"])}"><p class="syb-tip"><b>{e(TIPS[p["slug"]][4])}</b><b>{e(TIPS_M[p["slug"]][5])}</b></p>
       {"".join(four)}
     </div>
-    <p class="ind-links"><a class="btn btn-ghost btn-sm" data-crm-link href="industries/{p["slug"]}-crm.html">{e(pk["crm_link"])}</a><a class="btn btn-ghost btn-sm" data-web-link href="industries/{p["slug"]}-website.html">{e(pk["website_link"])}</a></p>
+    <div class="syb-site"><p class="h3">{e(pk["site_h"])}</p><p>{e(pk["site_body"])}</p><p class="ctas"><a class="btn btn-ghost" href="{B["cta_website_href"]}">{e(B["cta_website"])}</a><a class="more" data-web-link href="industries/{p["slug"]}-website.html">{e(pk["website_link"])} →</a></p></div>
   </div>
 </div>
 </div></section>'''
@@ -1376,6 +1384,7 @@ def contact():
     cu = k["customer"]
     shots = "".join(f'<img src="{cx.pre}{ver(f"assets/img/heroes/{f}-d.webp")}" alt="Sample website for {e(b)}" width="1632" height="2520" loading="lazy" data-slug="{s}"{" hidden" if i else ""}>'
                     for i, (s, f, b) in enumerate((("home-services", "everline", "a home services company"), ("salon-spa", "lumen", "a salon"), ("auto-repair", "apex", "an auto shop"))))
+    shots += "".join(f'<img src="{cx.web_img(p, "d")}" alt="Sample website: {e(p["business"])}" loading="lazy" data-slug="{p["slug"]}" hidden>' for p in PAIRS if p["slug"] not in heroes.TRADES)
     body = f'''
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>

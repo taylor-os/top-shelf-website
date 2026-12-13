@@ -34,7 +34,10 @@ if (typeof document !== "undefined") {
       [].forEach.call(document.querySelectorAll("[data-add]"), function (b) { var k = b.getAttribute("data-add"); b.setAttribute("aria-pressed", String(k === "website" ? web : form[k].checked)); });
       [].forEach.call(document.querySelectorAll("[data-sum]"), function (b, i) {
         var s = bundleTotal({ users: ["1-10", "11-25"][i], phone: form.phone.checked, lines: form.lines.value, ledgerpro: form.ledgerpro.checked });
-        b.textContent = (s === null ? "Call for pricing" : "$" + s + " a month") + (web ? "\n+ $" + PRICES.website + " one time" : "");
+        var mine = b.parentNode, n = mine.querySelector("[data-sum-note]");
+        mine.hidden = s === null || !(web || form.phone.checked || form.ledgerpro.checked);
+        b.textContent = "$" + s;
+        n.textContent = "a month in all" + (web ? ", plus $" + PRICES.website + " one time" : " for " + ["1 to 10", "11 to 25"][i] + " people");
       });
     }
     var web = false;
@@ -51,6 +54,7 @@ if (typeof document !== "undefined") {
     [].forEach.call(document.querySelectorAll("[data-add]"), function (b) {
       b.addEventListener("click", function () { var k = b.getAttribute("data-add"); if (k === "website") web = !web; else form[k].checked = !form[k].checked; update(); keep(); });
     });
+    [].forEach.call(document.querySelectorAll("[data-go]"), function (a) { a.addEventListener("click", keep); });
     form.addEventListener("input", update);
     form.addEventListener("change", function () { update(); keep(); });
     form.addEventListener("submit", function (ev) { ev.preventDefault(); });

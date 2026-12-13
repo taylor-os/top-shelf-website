@@ -362,11 +362,11 @@
 
   "crm": {
     "eyebrow": "The Top Shelf CRM",
-    "h1": "Everything your customers need from you, done from one app.", "h1_by": {"salon-spa": "Tired of no-shows? Take the deposit, send the reminder.", "auto-repair": "Estimates approved and invoices paid, right from their phone."},
+    "h1": "Booked, approved and paid, all by text.", "h1_by": {"salon-spa": "Tired of no-shows? Take the deposit, send the reminder.", "auto-repair": "Estimates approved and invoices paid, right from their phone."},
     "sub": "Book the job, send the estimate, get paid and ask for the review. $99 a month for 1 to 10 people, $199 for 11 to 25.", "sub_by": {"salon-spa": "Reminders go out on their own, clients confirm by text, and you get paid with the tip. $99 a month for 1 to 10 people, $199 for 11 to 25.", "auto-repair": "Book the car in, get the estimate approved on the customer's phone, and get paid there too. $99 a month for 1 to 10 people, $199 for 11 to 25."},
     "benefit_groups": [
       {
-        "title": "Never miss a job",
+        "title": "Never miss a job", "title_by": {"salon-spa": "Never miss a booking"},
         "intro": "Most work starts with a phone call. The CRM makes sure that call goes somewhere, even when your hands are full or the shop is closed.",
         "benefits": [
           {"title": "An AI receptionist on your phone line", "body": "On your phone line, it answers 24/7, takes the caller's details and puts the job on your calendar. It tells callers it's an AI. It takes a message, and only a keypad extension reaches a person on your team.", "screen_hint": "ai-call-texts"},
@@ -644,8 +644,8 @@
 
   "websites": {
     "eyebrow": "Professional websites",
-    "h1": "A custom website for your business, $499 one time.",
-    "sub": "It looks right on a phone, you own it, and it works on its own. Add the CRM, and an AI chat on your site answers questions and books appointments.",
+    "h1": "A custom website for your business, $499 one time.", "h1_by": {"salon-spa": "A website as good as your work, $499 one time.", "auto-repair": "A website your shop can be proud of, $499 one time."},
+    "sub": "No monthly fee to us. You own it and pay its upkeep, such as the server, directly. Add the CRM, and an AI chat on your site answers questions and books appointments.",
     "includes": [
       {"title": "A custom design, built by us", "body": "We design the site around your business, and it works on any phone."},
       {"title": "Built so Google can read it", "body": "Clear page titles, descriptions, headings and structure, so Google can tell what you do. This is part of the build. It isn't an ongoing SEO service."},
@@ -697,7 +697,7 @@
   "phone": {
     "eyebrow": "Top Shelf Phone",
     "h1": "Miss a call and still catch the customer.", "h1_by": {"salon-spa": "Hands in color? The phone still gets answered.", "auto-repair": "Under a car? The phone still gets answered."},
-    "sub": "{price} a month per line, with the CRM. That covers up to {price} of calls, texts and AI answering. Our sample month used about $35. Anything over is billed as overage.", "usage_note": "One business number for your whole team. For 1 to 10 people, the CRM and one line together are $198 a month.", "hero_note": "Our $35 sample month: 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI and a low-volume texting campaign. One line covers a team with several extensions, and another number is another {price}. Over the included {price}, you pay the overage.",
+    "sub": "The AI answers when you can't and puts the booking on your calendar. {price} a month per line with the CRM, up to {price} of usage included. Anything over is billed as overage.", "usage_note": "One business number for your whole team. For 1 to 10 people, the CRM and one line together are $198 a month.", "hero_note": "Our $35 sample month: 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI and a low-volume texting campaign. One line covers a team with several extensions, and another number is another {price}. Over the included {price}, you pay the overage.",
     "covers_h": "What one line covers",
     "covers": [
       "One business number for the whole team, with several extensions",
@@ -927,8 +927,8 @@
 
   "ledgerpro": {
     "eyebrow": "LedgerPro",
-    "h1": "Paid in the CRM. Already in your books.",
-    "sub": "LedgerPro is bookkeeping for {price} a month, an add-on to your CRM. Your bank transactions, receipts and mileage sit in the same books.", "sub_by": {"salon-spa": "LedgerPro is bookkeeping for {price} a month, an add-on to your CRM. Your bank transactions and receipts sit in the same books."}, "hero_note": "LedgerPro goes with the CRM and isn't sold on its own. LedgerPro adds $50 to your plan: $149 a month in all for 1 to 10 people, or $199 plus $50 for LedgerPro for 11 to 25.",
+    "h1": "Paid in the CRM. Already in your books.", "h1_by": {"salon-spa": "Cuts, color and tips. Already in your books.", "auto-repair": "Brakes paid for. Already in your books."},
+    "sub": "LedgerPro is bookkeeping for {price} a month on top of your CRM: $149 a month in all for 1 to 10 people. Your bank transactions, receipts and mileage sit in the same books.", "sub_by": {"salon-spa": "LedgerPro is bookkeeping for {price} a month on top of your CRM: $149 a month in all for 1 to 10 people. Your bank transactions and receipts sit in the same books."}, "hero_note": "LedgerPro goes with the CRM and isn't sold on its own. It's the same $50 for LedgerPro on either plan, whatever your team size.",
     "feed": {
       "h": "Your CRM payments go into your books",
       "body": "Your CRM already holds what you billed and what got paid. The CRM feed sends those payments and invoices into LedgerPro, so you don't type them in twice."
@@ -1046,6 +1046,9 @@
     "h1": "See it set up for your kind of business.",
     "sub": "Pick your business. See a sample website and CRM for your trade.", "line": "Pick your business. The CRM is {crm} a month for 1 to 10 people, {big} for 11 to 25. A custom website is {site} one time.",
     "picker": {
+      "ai_note": "The AI receptionist needs the phone line: $99 a month per line, up to $99 of usage included. Anything over is billed as overage.",
+      "site_h": "And a website to match",
+      "site_body": "$499 one time, with or without the CRM. You own it.",
       "label": "Pick your industry",
       "h": "See your business",
       "body": "Pick an industry and the sample website and CRM below switch to match.",
@@ -1157,7 +1160,7 @@
         ]
       },
       "salon-spa": {
-        "headline": "Salon and spa: every chair, deposit and booth renter on one calendar",
+        "headline": "Salon and spa: every chair, color formula and booth renter in one place",
         "crm_intro": "Lumen Wellness's CRM lays out the day chair by chair, with the open gaps easy to spot. Clients book online at 9 PM, texts with the salon stay in one thread, and a follow-up reminder shows who's due to come back.",
         "website_intro": "Lumen's sample site feels calm, with hair, skin and studio services under one roof. It makes booking the obvious next step, and each booking lands in the CRM.",
         "what_owners_get": [
@@ -1314,17 +1317,17 @@
     "title": "Top Shelf pricing: the CRM by team size, plus phone, LedgerPro and a $499 website",
     "desc": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 for 11 to 25. Phone is an add-on by the line, LedgerPro is $50, and a website is $499 one time. No setup fee, no contract.",
     "eyebrow": "Pricing",
-    "h1": "One flat price for your whole team. Not per person.", "covers": "Booking, texts, estimates, invoices, payments.", "usage_short": "Up to $99 of usage included. Anything over is billed as overage.",
-    "sub": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Leave any time with 30 days notice, and take your data free.", "total_cta": "Need more phone lines?",
+    "h1": "One flat price for your whole team. Not per person.", "covers": "Booking, texts, estimates, invoices, payments.", "covers_by": {"salon-spa": "Booking, deposits, reminders, checkout, tips.", "auto-repair": "Booking, estimates, approvals, invoices, payments."}, "usage_short": "Up to $99 of usage included. Anything over is billed as overage.",
+    "sub": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Only people who log in count. Leave any time with 30 days notice, and take your data free.", "sub_by": {"salon-spa": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Only people who log in count, booth renters too. Leave any time with 30 days notice, and take your data free."}, "total_cta": "Need more phone lines?",
     "bundle": {
       "h": "Your monthly total",
       "users_label": "Team size",
       "users": {
-        "1-10": "1 to 10 users",
-        "11-25": "11 to 25 users",
-        "26+": "26 or more users"
+        "1-10": "1 to 10 people",
+        "11-25": "11 to 25 people",
+        "26+": "26 or more people"
       },
-      "crm_note": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 a month for 11 to 25. With 26 or more users, or more than one location, call for pricing.",
+      "crm_note": "Top Shelf CRM is $99 a month for 1 to 10 people and $199 a month for 11 to 25. With 26 or more people, or more than one location, call for pricing.",
       "phone_label": "Top Shelf Phone",
       "phone_body": "{phone} a month per line. One number with several extensions is included, and each new number is another $99. Includes up to $99 of phone usage a month, and anything over is billed as overage.",
       "lines_label": "Phone lines",
@@ -1332,8 +1335,8 @@
       "ledgerpro_body": "LedgerPro is {ledgerpro} a month. It's bookkeeping that goes with the CRM, so you need the CRM and can't buy it on its own.",
       "total_label": "Per month",
       "total_note": "That's the CRM plus whatever you ticked. The website below is a separate, one-time price.",
-      "call_note": "26 or more users, or more than one location? Call {office} and we'll price it.",
-      "example": "Example: the CRM for up to 10 users plus one phone line is $198 a month, the $99 plan and the $99 line."
+      "call_note": "26 or more people, or more than one location? Call {office} and we'll price it.",
+      "example": "Example: the CRM for up to 10 people plus one phone line is $198 a month, the $99 plan and the $99 line."
     },
     "website": {
       "h": "A website, $499 one time",
@@ -1374,12 +1377,12 @@
         "a": "$499, one time, with or without the CRM. You own it and pay its upkeep directly, and we set everything up."
       },
       {
-        "q": "What if I have more than 25 users, or more than one location?",
-        "a": "Call us for pricing. The CRM price covers 1 to 25 users at one location."
+        "q": "What if I have more than 25 people, or more than one location?",
+        "a": "Call us for pricing. The CRM price covers 1 to 25 people at one location."
       },
       {
         "q": "Does the CRM price go up when I add people?",
-        "a": "Not until you pass 10 users. $99 a month covers 1 to 10 users, and 11 to 25 users is $199 a month."
+        "a": "Not until you pass 10 people. $99 a month covers 1 to 10 people, and 11 to 25 people is $199 a month."
       }
     ],
     "closing": {

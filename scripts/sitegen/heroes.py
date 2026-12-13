@@ -15,12 +15,12 @@ at = lambda t, out=None: f' data-at="{t}"' + (f' data-out="{out}"' if out else "
 seq = lambda *p: f'<span data-seq="{js(p)}">{e(p[-1][1])}</span>'
 
 
-def stage(key, label, variants, *, ask="", note="", cls="", tag="Sample data", role="img", height, narrow):
+def stage(key, label, variants, *, ask="", note="", cls="", tag="Sample data", role="img", aside="", height, narrow):
     """`variants` is [(tab name, seconds, html)]. The first one plays; the rest play when their tab is picked.
     With `ask`, the tabs are kinds of business and heroes.js remembers the pick on the next page."""
     slug = lambda i: f' data-slug="{TRADES[i]}"' if ask else ""
     tabs = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}"{slug(i)}>{e(n)}</button>' for i, (n, _, _) in enumerate(variants))
-    tabs = f'<div class="hs-tabs" role="group" aria-label="{e(ask or "Team size")}">{f"<p>{e(ask)}</p>" if ask else ""}{tabs}</div>' if len(variants) > 1 else ""
+    tabs = f'<div class="hs-tabs" role="group" aria-label="{e(ask or "Team size")}">{f"<p>{e(ask)}</p>" if ask else ""}{tabs}{f"<span class=hs-aside>{aside}</span>" if aside else ""}</div>' if len(variants) > 1 else ""
     st = "".join(f'<div class="hs-st"{slug(i)} data-dur="{d}"{" hidden" if i else ""}>{h}</div>' for i, (_, d, h) in enumerate(variants))
     return (f'<div class="hero-stage hs hs-{key}{" " + cls if cls else ""}"{" data-biz" if ask else ""} style="--h:{height};--nh:{narrow}">{tabs}'
             f'<div class="hs-f"><div class="hs-box" role="{role}" aria-label="{e(label)}">{st}</div></div>'
@@ -43,18 +43,18 @@ link = lambda x, tap="": f'<u{f" data-tap={chr(34)}{tap}{chr(34)}" if tap else "
 
 def crm():
     """One customer, start to finish: what lands on their phone, and the same job moving along in the CRM."""
-    def one(biz, day, who, need, when, texts, steps, sheets):
+    def one(biz, day, who, need, when, texts, steps, sheets, also):
         sheet = ""
         for t, tap, out, title, lines, ask, done in sheets:  # the estimate, then the payment, open on the customer's phone and they tap
-            sheet += (f'<div class="hs-sheet tmp"{at(t, out)}><b>{e(title)}</b>{"<small>With your prices on every line</small>" if title == "Your estimate" else ""}<ul>' + "".join(f"<li>{x}</li>" for x in lines)
+            sheet += (f'<div class="hs-sheet tmp"{at(t, out)}><b>{e(title)}</b>{"<small>Your prices go on each line</small>" if title == "Your estimate" else ""}<ul>' + "".join(f"<li>{x}</li>" for x in lines)
                       + f'</ul><span class="hs-ok" data-tap="{tap}">{seq([0, ask], [round(tap + .4, 1), done])}</span></div>')
         msgs = "".join((me if who_ == "me" else them)(t, x) for who_, t, x in texts)
         rows = "".join(f'<li data-cls="{js([[t, "on"]] + ([[t, "hot", t + 2]] if a == "Deposit paid" else []))}" class="on"><i></i><b>{e(a)}</b><span{at(t)}>{e(b)}</span></li>' for t, a, b in steps)
         return (phone(head(biz, "Text messages") + f'<div class="hs-msgs">{msgs}</div>' + sheet, "What your customer gets")
-                + win(biz, day, f'<div class="hs-job"><span class="hs-av">{e(who[0])}</span><p><b>{e(who)}</b>{e(need)}</p><em>{e(when)}</em></div><ol class="hs-steps">{rows}</ol>', "What you see"))
+                + win(biz, day, f'<div class="hs-job"><span class="hs-av">{e(who[0])}</span><p><b>{e(who)}</b>{e(need)}</p><em>{e(when)}</em></div><ol class="hs-steps">{rows}</ol><p class="hs-also keep"{at(also[0])}>{also[1]}</p>', "What you see"))
     def pick(name, t, yes=True, pic=""):  # one job on the estimate, with the customer's own answer
         hit = lambda a: f' data-tap="{t}" data-cls="{js([[round(t + .3, 1), "on"]])}" class="on"' if a == yes else ""
-        return (f'<img src="assets/img/heroes/{pic}" alt="" width="737" height="308">' if pic else "") + f'<b>{e(name)}</b><span{hit(True)}>Approve</span><span{hit(False)}>Decline</span>'
+        return (f'<img src="assets/img/heroes/{pic}" alt="" width="737" height="308"><small>Pads worn thin</small>' if pic else "") + f'<b>{e(name)}</b><span{hit(True)}>Approve</span><span{hit(False)}>Decline</span>'
     home = one("Everline Home Services", "Thursday", "Gloria Banks", "Furnace, no heat", "8:00 AM, Kyle", [
         ("", 0, "You're booked for Thursday, 8:00 to 10:00. Reply C to confirm."), ("me", 1.3, "C"),
         ("", 2.5, "Kyle from Everline is on the way, about 20 minutes out."),
@@ -63,30 +63,33 @@ def crm():
         ("", 13.4, "Paid, thank you! " + link("Leave us a Google review"))],
         [(0, "Booked", "Thursday, 8:00 AM"), (2.5, "On the way", "Kyle, one tap"), (7.8, "Estimate approved", "Online"), (12.6, "Paid", "By card"), (13.5, "Review request sent", "On its own")],
         [(5.1, 7.4, 8.8, "Your estimate", [f'<b>Option 1: repair it</b><span data-tap="6.3" data-cls="{js([[6.6, "on"]])}" class="on">Pick</span>', "<b>Option 2: replace it</b><span>Pick</span>"], "Approve option 1", "Approved"),
-         (11.1, 12.2, 13.3, "Your invoice", ["Replace inducer motor", "Labor"], "Pay by card", "Paid")])
+         (11.1, 12.2, 13.3, "Your invoice", ["Replace inducer motor", "Labor"], "Pay by card", "Paid")],
+        (14.2, "Also on your board: <b>Marcus</b>, 3 jobs. <b>Tia</b>, 3 jobs."))
     salon = one("Lumen Wellness", "Friday", "Maya Torres", "Balayage and gloss", "10:00 AM, Ava", [
-        ("", 0, "You're booked with Ava for Friday at 10:00. Your deposit is paid."),
-        ("", 3.2, "Reminder: you're with Ava tomorrow at 10:00. Reply C to confirm."), ("me", 5.0, "C"),
-        ("", 5.8, "Thanks, Maya. See you tomorrow."),
-        ("", 7.8, "You look great! " + link("View and pay", 8.6)),
-        ("", 11.8, "Paid, thank you! " + link("Leave us a Google review"))],
-        [(0, "Booked", "Friday, 10:00 AM"), (.8, "Deposit paid", "At booking"), (5.4, "Confirmed", "Reply to a reminder"), (11.1, "Paid", "By card, with tip"), (11.9, "Review request sent", "On its own")],
-        [(9.0, 10.7, 11.7, "Your visit", ["Balayage and gloss", '<b>Add a tip</b><span>No tip</span><span data-tap="9.9" class="on">Tip added</span>'], "Pay by card", "Paid")])
+        ("", 0, "We're holding Friday at 10:00 with Ava. " + link("Pay your deposit", .9)),
+        ("", 4.0, "Deposit paid. You're booked with Ava for Friday at 10:00."),
+        ("", 5.6, "Reminder: you're with Ava tomorrow at 10:00. Reply C to confirm."), ("me", 7.2, "C"),
+        ("", 8.8, "You look great! " + link("View and pay", 9.6)),
+        ("", 12.8, "Paid, thank you! " + link("Leave us a Google review"))],
+        [(3.3, "Deposit paid", "Holds the spot"), (3.9, "Booked", "Friday, 10:00 AM"), (7.6, "Confirmed", "Reply to a reminder"), (12.1, "Paid", "By card, with tip"), (12.9, "Review request sent", "On its own")],
+        [(1.3, 2.8, 3.9, "Hold your spot", ["Friday at 10:00, with Ava", "Balayage and gloss"], "Pay deposit", "Deposit paid"), (10.0, 11.7, 12.7, "Your visit", ["Balayage and gloss", '<b>Add a tip</b><span>No tip</span><span data-tap="10.9" class="on">Tip added</span>'], "Pay by card", "Paid")],
+        (13.6, "Also in your book: <b>Ava</b>, 5 clients. <b>Jade</b>, 6 clients."))
     auto = one("Apex Auto Werks", "Thursday", "Brenda Ormsby", "2018 BMW, brakes", "8:00 AM, Dana", [
         ("", 0, "You're booked to drop off Thursday at 8:00. Reply C to confirm."), ("me", 1.3, "C"),
         ("", 2.6, "Your estimate is ready. " + link("View and approve", 3.3)), ("me", 8.1, "Do the brakes. I'll wait on the flush."),
         ("", 9.5, "Your car is ready. " + link("View and pay your invoice", 10.3)),
         ("", 13.0, "Paid, thank you! " + link("Leave us a Google review"))],
-        [(0, "Booked", "Thursday, 8:00 AM"), (7.0, "Estimate approved", "Online, job by job"), (9.5, "Ready for pickup", "Text sent"), (12.2, "Paid", "By card"), (13.1, "Review request sent", "On its own")],
-        [(3.7, 6.6, 8.0, "Your estimate", [pick("Front brakes", 4.8, True, "brake-pads.webp"), pick("Fluid flush", 5.7, False)], "Send my answer", "Sent"), (10.7, 11.8, 12.9, "Your invoice", ["Front brake pads and rotors", "Labor"], "Pay by card", "Paid")])
+        [(0, "Booked", "Thursday, 8:00 AM"), (7.0, "Brakes approved", "Flush declined"), (9.5, "Ready for pickup", "Text sent"), (12.2, "Paid", "By card"), (13.1, "Review request sent", "On its own")],
+        [(3.7, 6.6, 8.0, "Your estimate", [pick("Front brakes", 4.8, True, "brake-pads.webp"), pick("Fluid flush", 5.7, False)], "Send my answer", "Sent"), (10.7, 11.8, 12.9, "Your invoice", ["Front brake pads and rotors", "Labor"], "Pay by card", "Paid")],
+        (13.9, "Also on your board: <b>Wade</b>, 4 cars. <b>Caleb</b>, 3 cars."))
     return stage("crm", "Sample: on the left, the texts a customer gets on their phone. On the right, the same job in the CRM, from booked to paid to the review request.",
-                 [("Home services", 14.7, home), ("Salon", 13.2, salon), ("Auto shop", 14.4, auto)], ask=ASK, height=484, narrow=568,
+                 [("Home services", 15.4, home), ("Salon", 14.8, salon), ("Auto shop", 15.1, auto)], ask=ASK, height=498, narrow=580,
                  note=follow("See more CRM screens for this business", [f"industries/{t}-crm.html" for t in TRADES]))
 
 
 def websites(img, note, site_price):
     """The website by itself first. Then the chat on that sample website answers a question and books the visitor into an open slot on the CRM schedule."""
-    def one(key, biz, hello, q1, a1, q2, a2, slots, name, done, day, first, new):
+    def one(key, biz, hello, q1, a1, q2, a2, slots, name, done, day, first, new, books="appointments"):
         lazy = ' loading="lazy"' if key != "everline" else ""
         pills = "".join(f'<span{f" data-tap=12.8 data-cls={chr(34)}{js([[13.1, 'on']])}{chr(34)} class=on" if i == 0 else ""}>{e(s)}</span>' for i, s in enumerate(slots))
         chat = (f'<div class="hs-chat"{at(6.4)}><div class="hs-chh"><span class="hs-av">{e(biz[0])}</span><p><b>{e(biz)}</b>AI assistant</p></div><div class="hs-msgs">'
@@ -95,15 +98,16 @@ def websites(img, note, site_price):
         day_row = lambda t, n, x: f'<li><b>{e(t)}</b><p><b>{e(n)}</b>{e(x)}</p></li>'
         sched = (day_row(*first) + f'<li class="open tmp"{at(0, 15.9)}><b>{e(new[0])}</b><p><b>Open</b>Nobody booked yet</p></li>'
                  + f'<li class="new"{at(15.9)}><b>{e(new[0])}</b><p><b>{e(new[1])}</b>{e(new[2])}</p><em>Booked by chat</em></li>')
-        return (f'<div class="hs-dev hs-site"><p class="hs-lb">Your {site_price} website</p><div class="hs-winb short" data-cls="{js([[6.2, "short"]])}"><p class="hs-dotsbar"><i></i><i></i><i></i></p><img src="{img(key + "-d.webp")}" alt="" width="1632" height="2520" data-cls="{js([[.9, "scr", 4.6], [2.7, "far", 4.6]])}"{lazy}></div></div>'
-                + phone(f'<img class="hs-shot" src="{img(key + "-m.webp")}" alt="" width="663" height="3230" data-cls="{js([[.9, "scr", 4.6], [2.7, "far", 4.6]])}"{lazy}><span class="hs-bub" data-tap="5.7"></span>' + chat,
-                        seq([0, f"Your {site_price} website, on a phone"], [6.4, "Add the CRM: its AI chat books jobs"]), f' data-cls="{js([[0, "tall", 6.2]])}"')
+        return (f'<div class="hs-dev hs-site"><p class="hs-lb">Your {site_price} website</p><div class="hs-winb short" data-cls="{js([[6.2, "short"]])}"><p class="hs-dotsbar"><i></i><i></i><i></i></p><img src="{img(key + "-d.webp")}" alt="" width="1632" height="2520" data-cls="{js([[2.6, "scr", 4.7]])}"{lazy}></div></div>'
+                + phone(f'<img class="hs-shot" src="{img(key + "-m.webp")}" alt="" width="663" height="3230" data-cls="{js([[2.6, "scr", 4.7]])}"{lazy}><span class="hs-bub" data-tap="5.7"></span>' + chat,
+                        seq([0, f"Your {site_price} website, on a phone"], [6.4, f"Add the CRM: AI chat books {books}"]), f' data-cls="{js([[0, "tall", 6.2]])}"')
                 + win("Your CRM schedule", day, f'<ol class="hs-day">{sched}</ol>', "", "hs-cal", at(6.4)))
+    site = follow("Open this sample site", [f"websites/{d}/index.html" for d in ("everline-home-services", "lumen-wellness", "apex-auto-werks")])
     home = one("everline", "Everline Home Services", "Hi, I'm the AI assistant for Everline. Ask me anything, or I can book a visit.",
                "Do you fix water heaters?", "Yes. We repair and install them, tankless too.",
                "Mine quit. Can someone come today?", "Yes. Today has two openings:", ["10:00 AM", "2:00 PM"], "Renee Walsh, ••• ••• ••34",
                "You're booked for today at 10:00 AM. See you then, Renee.", "Today",
-               ("8:00 AM", "Gloria Banks", "Furnace, no heat"), ("10:00 AM", "Renee Walsh", "Water heater"))
+               ("8:00 AM", "Gloria Banks", "Furnace, no heat"), ("10:00 AM", "Renee Walsh", "Water heater"), "jobs")
     lumen = one("lumen", "Lumen Wellness", "Hi, I'm the AI assistant for Lumen. Ask me anything, or I can book you in.",
                 "Do you do balayage?", "Yes. Ava and Jade both do balayage.",
                 "Can I come in Saturday?", "Yes. Saturday has two openings:", ["10:00 AM", "1:30 PM"], "Nora Blake, ••• ••• ••71",
@@ -115,66 +119,68 @@ def websites(img, note, site_price):
                "You're booked for Thursday at 8:00 AM. See you then, Will.", "Thursday",
                ("7:30 AM", "Renee Walsh", "Brake service"), ("8:00 AM", "Will Harmon", "Check engine light"))
     return stage("web", "Sample: a visitor asks a question in the AI chat on a website, gets an answer, picks a time, and the appointment fills an open spot on the business's CRM schedule.",
-                 [("Home services", 17.4, home), ("Salon", 17.4, lumen), ("Auto shop", 17.4, apex)], ask=ASK, height=560, narrow=588,
-                 note=note + " " + follow("Open this sample site", [f"websites/{d}/index.html" for d in ("everline-home-services", "lumen-wellness", "apex-auto-werks")]))
+                 [("Home services", 17.4, home), ("Salon", 17.4, lumen), ("Auto shop", 17.4, apex)], ask=ASK, height=560, narrow=588, note=f'{note} <span class="hs-only-m">{site}</span>', aside=site)
 
 
 def phone_line(price_note):
     """Two calls, one after the other: the CRM texts a missed caller back and the team books them. Then, with the phone line added, the AI answers and books the next one."""
-    def one(biz, who, short, need, reply, yes, done, day, first, new, tag, ai):
-        A = 10.4  # the AI's call starts here
+    def one(biz, who, short, need, reply, yes, done, day, first, new, tag, ai, asks):
+        A = 9.8  # the AI's call starts here
         T = lambda t: round(A + t, 1)
+        BK = 7.8  # booked, this long after it rings
         call = lambda t, over, out, state: f'<div class="hs-call{" tmp" if out else ""}"{at(t, out)}><span class="hs-av">{e(biz[0])}</span><b>{e(biz)}</b>{state}<i class="keep{"" if out else " gone"}"{at(0, over)}></i></div>'
         when = day.split("'")[0]
-        heard = seq([A, ""], [T(1.4), f"\"Thanks for calling {biz.split()[0]}. I'm the AI receptionist. How can I help?\""], [T(3.6), f"\"{when} at {ai[1]} is open. Should I book your {ai[2].split(',')[0].lower()}?\""], [T(5.8), f"\"You're booked for {day.split("'")[0].lower() if when == "Today" else when} at {ai[1]}.\""])
+        says = [(1.4, "AI receptionist", f"Thanks for calling {biz.split()[0]}. I'm the AI receptionist. How can I help?"), (3.5, ai[0], asks), (5.1, "AI receptionist", f"{when} at {ai[1]} is open. Want me to book it?"), (6.7, ai[0], "Yes, please."), (BK, "AI receptionist", f"You're booked for {when.lower() if when == "Today" else when} at {ai[1]}.")]
+        heard = (f'<p class="hs-heard keep"{at(T(1.4))} data-cls="{js([[T(3.5), "you", T(5.1)], [T(6.7), "you2", T(BK)]])}"><small>{seq(*[[T(t), w] for t, w, _ in says])}</small>{seq(*[[T(t), x] for t, _, x in says])}</p>')
         thread = (call(0, 1.2, 2.3, f'<small data-cls="{js([[1.2, "no"]])}">{seq([0, "Calling"], [1.2, "Missed call"])}</small>')
-                  + call(A, T(5.8), None, f'<small data-cls="{js([[T(1.2), "ai"], [T(5.8), "ok"]])}" class="ai ok">{seq([A, "Calling"], [T(1.2), "AI receptionist answered"], [T(5.8), f"Booked for {ai[1]}"])}</small><span class="hs-wave" data-cls="{js([[T(1.2), "go", T(5.8)]])}">{"<s></s>" * 7}</span><p class="hs-heard"><small>What the caller hears</small>{heard}</p>')
+                  + call(A, T(BK), None, f'<small data-cls="{js([[T(1.2), "ai"], [T(BK), "ok"]])}" class="ai ok">{seq([A, "Calling"], [T(1.2), "AI receptionist answered"], [T(BK), f"Booked for {ai[1]}"])}</small><span class="hs-wave" data-cls="{js([[T(1.2), "go", T(BK)]])}">{"<s></s>" * 7}</span>{heard}')
                   + head(biz, "Text messages") + '<div class="hs-msgs">'
                   + them(2.5, "Sorry we missed your call. What can we help with?") + me(4.0, need) + them(6.0, e(reply)) + me(7.6, yes) + them(8.6, e(done)) + "</div>")
         day_row = lambda t, n, x: f'<li><b>{e(t)}</b><p><b>{e(n)}</b>{e(x)}</p></li>'
-        inbox = (f'<div class="hs-row"{at(1.3)} data-cls="{js([[1.3, "live", T(-.4)], [A, "past", T(6.4)]])}"><span class="hs-av">{seq([0, "?"], [4.3, who[0]])}</span><p><b>{seq([0, "New caller"], [4.3, who])}</b>{seq([0, "Missed call, just now"], [4.3, short], [7.8, yes])}</p>'
+        inbox = (f'<div class="hs-row"{at(1.3)} data-cls="{js([[1.3, "live", T(-.4)], [A, "past", T(BK + .6)]])}"><span class="hs-av">{seq([0, "?"], [4.3, who[0]])}</span><p><b>{seq([0, "New caller"], [4.3, who])}</b>{seq([0, "Missed call, just now"], [4.3, short], [7.8, yes])}</p>'
                  f'<em data-cls="{js([[5.2, "g"]])}" class="g">{seq([0, "Missed call"], [2.6, "Texted back"], [5.2, "Tia is replying"], [8.8, "Booked"])}</em></div>'
-                 f'<div class="hs-row"{at(T(.3))} data-cls="{js([[T(.3), "live"]])}"><span class="hs-av">{e(ai[0][0])}</span><p><b>{e(ai[0])}</b>{seq([A, "Calling now"], [T(1.2), "Answered by the AI"])}</p><em data-cls="{js([[T(5.8), "g"]])}" class="g">{seq([A, "Incoming call"], [T(1.2), "AI is on the call"], [T(5.8), "Booked by AI"])}</em></div>'
+                 f'<div class="hs-row"{at(T(.3))} data-cls="{js([[T(.3), "live"]])}"><span class="hs-av">{e(ai[0][0])}</span><p><b>{e(ai[0])}</b>{seq([A, "Calling now"], [T(1.2), "Answered by the AI"])}</p><em data-cls="{js([[T(BK), "g"]])}" class="g">{seq([A, "Incoming call"], [T(1.2), "AI is on the call"], [T(BK), "Booked by AI"])}</em></div>'
                  f'<h5>{e(day)}</h5><ol class="hs-day">{day_row(*first)}'
                  f'<li class="open tmp"{at(0, 8.9)}><b>{e(new[0])}</b><p><b>Open</b>Nobody booked yet</p></li>'
-                 f'<li class="new"{at(8.9)} data-cls="{js([[A, "past", T(6.4)]])}"><b>{e(new[0])}</b><p><b>{e(who)}</b>{e(new[1])}</p><em>{e(tag)}</em></li>'
-                 f'<li class="open tmp"{at(0, T(6.0))}><b>{e(ai[1])}</b><p><b>Open</b>Nobody booked yet</p></li>'
-                 f'<li class="new ai"{at(T(6.0))}><b>{e(ai[1])}</b><p><b>{e(ai[0])}</b>{e(ai[2])}</p><em>Booked by AI</em></li></ol>')
+                 f'<li class="new"{at(8.9)} data-cls="{js([[A, "past", T(BK + .6)]])}"><b>{e(new[0])}</b><p><b>{e(who)}</b>{e(new[1])}</p><em>{e(tag)}</em></li>'
+                 f'<li class="open tmp"{at(0, T(BK + .2))}><b>{e(ai[1])}</b><p><b>Open</b>Nobody booked yet</p></li>'
+                 f'<li class="new ai"{at(T(BK + .2))}><b>{e(ai[1])}</b><p><b>{e(ai[0])}</b>{e(ai[2])}</p><em>Booked by AI</em></li></ol>')
         return phone(thread, seq([0, "Just the CRM: they get a text back"], [A, "Add the phone line: the AI answers"])) + win("Inbox", "Shared by the team", inbox, "What your team sees")
     home = one("Everline Home Services", "Renee Walsh", "My water heater is leaking", "My water heater is leaking. This is Renee Walsh.",
                "Hi Renee, this is Tia at Everline. Marcus can be there today at 2:00. Does that work?", "Yes, thank you!", "You're booked for today at 2:00.",
-               "Today's schedule", ("9:00 AM", "Rachel Stein", "Weak airflow, Kyle"), ("2:00 PM", "Water heater, Marcus"), "New job", ("Andre Mitchell", "4:00 PM", "Tune-up, Kyle"))
+               "Today's schedule", ("9:00 AM", "Rachel Stein", "Weak airflow, Kyle"), ("2:00 PM", "Water heater, Marcus"), "New job", ("Andre Mitchell", "4:00 PM", "Tune-up, Kyle"), "My heat pump needs a tune-up.")
     salon = one("Lumen Wellness", "Nora Blake", "A cut on Saturday?", "Hi, it's Nora Blake. Do you have anything for a cut Saturday?",
                 "Hi Nora, this is Tia at Lumen. Ava has 2:00 on Saturday. Want it?", "Yes please!", "You're booked with Ava, Saturday at 2:00.",
-                "Saturday's book", ("9:00 AM", "Elise Grant", "Gloss, Ava"), ("2:00 PM", "Cut, Ava"), "New booking", ("Priya Raman", "3:30 PM", "Blowout, Jade"))
+                "Saturday's book", ("9:00 AM", "Elise Grant", "Gloss, Ava"), ("2:00 PM", "Cut, Ava"), "New booking", ("Priya Raman", "3:30 PM", "Blowout, Jade"), "Can I get a blowout Saturday?")
     auto = one("Apex Auto Werks", "Omar Reyes", "My brakes are grinding", "My brakes are grinding. This is Omar Reyes.",
                "Hi Omar, this is Tia at Apex. Can you drop it off today at 2:00?", "Yes, thank you!", "You're set for today at 2:00.",
-               "Today's drop-offs", ("8:00 AM", "Will Harmon", "Engine light, Dana"), ("2:00 PM", "Brakes grinding, Wade"), "New job", ("Gwen Ivey", "3:30 PM", "Oil service, Dana"))
+               "Today's drop-offs", ("8:00 AM", "Will Harmon", "Engine light, Dana"), ("2:00 PM", "Brakes grinding, Wade"), "New job", ("Gwen Ivey", "3:30 PM", "Oil service, Dana"), "Can I drop my car off for an oil change?")
     return stage("phone", "Sample: a call is missed, the CRM texts the caller back right away, the team replies from the shared inbox, and the job fills an open spot at 2:00. Then, with the phone line added, the AI receptionist answers the next call and books it.",
-                 [("Home services", 18.4, home), ("Salon", 18.4, salon), ("Auto shop", 18.4, auto)], ask=ASK,
+                 [("Home services", 19.4, home), ("Salon", 19.4, salon), ("Auto shop", 19.4, auto)], ask=ASK,
                  note=price_note, height=520, narrow=592)
 
 
 def ledgerpro(note):
     """Paid in the CRM, in the books a moment later, with card fees on their own line. The bank deposit lands, and is matched, the next day."""
-    def one(biz, jobs, fees, receipt):
+    def one(biz, jobs, third):
         T = [0.8, 1.9]  # each payment leaves the CRM here and lands in the books .6 later
         left = "".join(f'<div class="hs-row"><span class="hs-av">{e(n[0])}</span><p><b>{e(n)}</b>{e(x)}</p><em class="g">{seq([0, "Paid by card"], [t, "Sent to your books"])}</em></div>' for t, (n, x) in zip(T, jobs)) + '<p class="hs-foot2">Nobody types a payment in twice.</p>'
         fly = "".join(f'<span class="hs-fly tmp"{at(t, round(t + .7, 1))} style="--y:{i}">{e(n)}</span>' for i, (t, (n, x)) in enumerate(zip(T, jobs)))
         book = "".join(f'<div class="hs-row keep"{at(round(t + .6, 1))}><p><b>{e(n)}</b>{e(x)}</p><em class="g">Card payment</em></div>' for t, (n, x) in zip(T, jobs))
-        right = (f'<div class="hs-paid">{book}</div>'
-                 f'<div class="hs-row keep hs-dim"{at(2.9)}><p><b>{e(fees[0])}</b>{e(fees[1])}</p><em class="g">Recorded</em></div>'
-                 f'<div class="hs-row hs-bank keep hs-dim on"{at(6.5)} data-tap="7.8" data-cls="{js([[8.2, "on"]])}"><i></i><p><b>{seq([0, "Equals 1 bank deposit"], [6.5, "Match found"], [8.2, "Equals 1 bank deposit"])}</b>{seq([0, "Lands the next day"], [6.5, "Tap to confirm"], [8.2, "Matched. Same as your bank."])}</p></div>'
-                 f'<div class="hs-row hs-rec keep hs-dim"{at(3.6)}><i></i><p><b>{e(receipt)}</b>{seq([0, "Snap it on your phone"], [5.2, "You approved it, so it's in"])}</p><em data-tap="4.8" data-cls="{js([[5.2, "g"]])}" class="g">{seq([0, "Approve"], [5.2, "Approved"])}</em></div>')
+        fees = f'<div class="hs-row keep"{at(2.9 if third else 3.9)}><p><b>Less card fees</b>On their own line</p><em class="g">Recorded</em></div>'
+        tips = f'<div class="hs-row keep"{at(2.9)}><p><b>Tips</b>On their own line too</p><em class="g">Recorded</em></div>'
+        rec = (f'<div class="hs-row hs-rec keep"{at(3.6)}><i></i><p><b>{e(third)}</b>{seq([0, "Snap it on your phone"], [5.2, "You approved it, so it's in"])}</p><em data-tap="4.8" data-cls="{js([[5.2, "g"]])}" class="g">{seq([0, "Approve"], [5.2, "Approved"])}</em></div>') if third else ""
+        right = (f'<div class="hs-paid" data-cls="{js([[6.3, "sum"]])}">{book}{"" if third else tips}{fees}</div>'
+                 f'<div class="hs-row hs-bank keep on"{at(6.5)} data-tap="7.8" data-cls="{js([[8.2, "on"]])}"><i></i><p><b>{seq([0, "Match found"], [8.2, "Equals 1 bank deposit"])}</b>{seq([0, "Tap to confirm"], [8.2, "Matched to your bank. Monday is done."])}</p></div>' + rec)
         return (win(f"{biz} CRM", "Paid Monday", left, "Your CRM", "hs-a") + '<span class="hs-arrow" aria-hidden="true"></span>' + fly + win("LedgerPro", "", right, "Your books", "hs-b").replace("<span></span></p>", f'<span class="hs-date">{seq([0, "Monday"], [6.1, "Tuesday"])}</span></p>'))
-    return stage("books", "Sample: two card payments in the CRM go into LedgerPro on Monday, the card fees are recorded on their own line, and the owner approves a receipt. On Tuesday the owner confirms the match with the bank deposit.",
-                 [("Home services", 10, one("Everline", [("Renee Walsh", "Water heater"), ("Gloria Banks", "Furnace repair")], ("Less card fees", "On their own line"), "Supply house receipt")),
-                  ("Salon", 10, one("Lumen", [("Maya Torres", "Balayage and gloss"), ("Nora Blake", "Precision cut")], ("Less card fees", "Tips get their own line too"), "Color supply receipt")),
-                  ("Auto shop", 10, one("Apex Auto Werks", [("Brenda Ormsby", "Front brakes"), ("Omar Reyes", "Battery")], ("Less card fees", "On their own line"), "Parts store receipt"))],
-                 ask=ASK, note=note, height=466, narrow=566)
+    return stage("books", "Sample: two card payments in the CRM go into LedgerPro on Monday, and the card fees are recorded on their own line. On Tuesday the owner confirms the match with the bank deposit.",
+                 [("Home services", 10, one("Everline", [("Renee Walsh", "Water heater"), ("Gloria Banks", "Furnace repair")], "Supply house receipt")),
+                  ("Salon", 10, one("Lumen", [("Maya Torres", "Balayage and gloss"), ("Nora Blake", "Precision cut")], "")),
+                  ("Auto shop", 10, one("Apex Auto Werks", [("Brenda Ormsby", "Front brakes"), ("Omar Reyes", "Battery")], "Parts store receipt"))],
+                 ask=ASK, note=note, height=466, narrow=592)
 
 
-def pricing(small, big, phone_price, ledger_price, site_price, usage, covers, total):
+def pricing(small, big, phone_price, ledger_price, site_price, usage, covers, covers_by, total):
     """People join one at a time and the price holds through the tenth. The second tab carries on past it."""
     def one(people, start, price, step, price_now):
         seats = "".join(f'<li{at(step * (i - start + 1)) if i >= start else ""} class="keep"><span class="hs-av">{c}</span></li>' for i, c in enumerate("RKTMAJSDLCWP"[:people]))
@@ -184,11 +190,11 @@ def pricing(small, big, phone_price, ledger_price, site_price, usage, covers, to
         end = step * (people - start) + .6
         adds = "".join(f'<li><button type="button" aria-pressed="false" data-add="{k}" data-cls="{js([[round(end + i * .5, 2), "lit", round(end + i * .5 + .5, 2)]])}"><b>{e(a)}</b><span>{e(b)}</span>{f"<small>{e(u)}</small>" if u else ""}</button></li>'
                        for i, (k, a, u, b) in enumerate([("phone", "Phone line", usage, f"+{phone_price} a month"), ("ledgerpro", "LedgerPro books", "", f"+{ledger_price} a month"), ("website", "Website", "", f"{site_price} one time")]))
-        return (f'<p class="hs-team-l">Your team</p><ol class="hs-seats">{seats}</ol><p class="hs-price"><b>{price}</b>{seq(*n)}</p><p class="hs-more"><b>Top Shelf CRM. Free setup. No contract.</b>{e(covers)}</p><p class="hs-opt">Add only what you want. Tap to see your total.</p><ul class="hs-adds">{adds}</ul><p class="hs-sum">Your total <b data-sum>{price_now} a month</b></p>', round(end + 1.9, 1))
+        return (f'<p class="hs-team-l">Only people who log in count</p><ol class="hs-seats">{seats}</ol><p class="hs-price"><b>{price}</b>{seq(*n)}</p><p class="hs-mine" aria-live="polite" hidden><b data-sum>{price_now}</b><span data-sum-note>a month in all</span></p><p class="hs-more"><b>Top Shelf CRM. Free setup. No contract.</b><span data-by="{e(json.dumps(covers_by))}">{e(covers)}</span></p><p class="hs-opt">Add only what you want. Tap to see your total.</p><ul class="hs-adds">{adds}</ul><p class="hs-go"><a class="btn btn-main" href="contact.html?want=crm" data-go>Start with this total</a></p>', round(end + 1.9, 1))
     a, da = one(10, 4, f"<span>{small}</span>", .4, small)
     b, db = one(12, 10, seq([0, small], [1.2, big]), 1.2, big)
     return stage("team", f"Sample: the CRM is {small} a month for a team of 1 to 10 people and {big} a month for 11 to 25. A phone line adds {phone_price} a month, LedgerPro adds {ledger_price} a month, and a website is {site_price} one time.",
-                 [("1 to 10 people", da, a), ("11 to 25 people", db, b)], cls="hs-duo", tag="", note=f'<a class="btn btn-ghost" href="#bundle-sec" data-total>{e(total)}</a>', role="group", height=612, narrow=612)
+                 [("1 to 10 people", da, a), ("11 to 25 people", db, b)], cls="hs-duo", tag="", note=f'<a class="btn btn-ghost" href="#bundle-sec" data-total>{e(total)}</a>', role="group", height=578, narrow=578)
 
 
 def contact():
@@ -204,4 +210,4 @@ def contact():
                  [("Home services", 4.9, one([("Maria Okafor", "34", "Dog in yard"), ("Derrick Owens", "71", "Text first"), ("Alan Whitfield", "26", "Gate code")])),
                   ("Salon", 4.9, one([("Maya Torres", "34", "Formula 9N"), ("Nora Blake", "71", "Text first"), ("Elise Grant", "26", "Wants Ava")])),
                   ("Auto shop", 4.9, one([("Will Harmon", "34", "2016 Audi A4"), ("Gwen Ivey", "71", "Text first"), ("Omar Reyes", "26", "Ford F-150")]))],
-                 ask=ASK, cls="hs-duo", height=244, narrow=244)
+                 ask=ASK, cls="hs-duo", height=244, narrow=244, note="We move your customer list over for you, free, notes and all. We never sell your info.")
