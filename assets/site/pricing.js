@@ -40,7 +40,7 @@ if (typeof document !== "undefined") {
         var sum = ["$" + PRICES.crm[["1-10", "11-25"][i]]].concat(form.phone.checked ? "$" + (s - PRICES.crm[["1-10", "11-25"][i]] - (form.ledgerpro.checked ? PRICES.ledgerpro : 0)) : [], form.ledgerpro.checked ? "$" + PRICES.ledgerpro : []);
         n.textContent = "a month" + (sum.length > 1 ? ": " + sum.join(" + ") : "") + (web ? ", plus $" + PRICES.website + " one time" : "");
         var go = b.closest(".hs-st").querySelector("[data-go]");
-        go.textContent = mine.hidden ? "Start with the CRM, " + sum[0] + " a month" : "Start with this total";
+        go.textContent = mine.hidden ? "Start with the CRM, " + sum[0] + " a month" : "Start with $" + s + " a month";
       });
     }
     var web = false;
@@ -51,13 +51,17 @@ if (typeof document !== "undefined") {
       try {
         localStorage.setItem("ts-size", form.users.value);
         if (t === null) sessionStorage.removeItem("ts-build");
-        else sessionStorage.setItem("ts-build", JSON.stringify({ want: want, total: "$" + t + " a month" + (web ? " + $" + PRICES.website + " one time" : "") }));
+        else sessionStorage.setItem("ts-build", JSON.stringify({ want: want, size: form.users.value, lines: form.lines.value, total: "$" + t + " a month" + (web ? " + $" + PRICES.website + " one time" : "") }));
       } catch (e) {}
     }
     [].forEach.call(document.querySelectorAll("[data-add]"), function (b) {
       b.addEventListener("click", function () { var k = b.getAttribute("data-add"); if (k === "website") web = !web; else form[k].checked = !form[k].checked; update(); keep(); });
     });
-    [].forEach.call(document.querySelectorAll("[data-go]"), function (a) { a.addEventListener("click", keep); });
+    // the button in the animation stands for the team size showing there, whatever the calculator below was left on
+    [].forEach.call(document.querySelectorAll("[data-go]"), function (a) { a.addEventListener("click", function () {
+      var st = a.closest(".hs-st"); if (st) { form.users.value = ["1-10", "11-25"][[].indexOf.call(st.parentNode.children, st)]; update(); }
+      keep();
+    }); });
     form.addEventListener("input", function () { update(); keep(); });
     form.addEventListener("change", function () { update(); keep(); });
     form.addEventListener("submit", function (ev) { ev.preventDefault(); });
@@ -67,8 +71,16 @@ if (typeof document !== "undefined") {
         form.users.value = ["1-10", "11-25"][i]; update(); keep();
       });
     });
-    // a team size picked before is still picked, and the link up top opens the full calculator
-    try { if (localStorage.getItem("ts-size") === "11-25") document.querySelectorAll(".hs-team .hs-tabs button")[1].click(); } catch (e) {}
+    // coming back to the page, the team size and the boxes ticked before are still there (after heroes.js has started)
+    document.addEventListener("DOMContentLoaded", function () {
+      try {
+        var size = localStorage.getItem("ts-size"), old = JSON.parse(sessionStorage.getItem("ts-build")), hero = document.querySelector(".hs-team").hero;
+        form.users.value = PRICES.crm[size] ? size : "1-10";
+        if (old) { web = old.want.indexOf("website") > 0; ["phone", "ledgerpro"].forEach(function (k) { form[k].checked = old.want.indexOf(k) > 0; }); form.lines.value = old.lines || 1; }
+        if (size === "11-25" && hero) hero.show(1);
+      } catch (e) {}
+      update();
+    });
     var more = document.querySelector(".bmore"), open = function () { more.open = true; };
     [].forEach.call(document.querySelectorAll("[data-total]"), function (a) { a.addEventListener("click", open); });
     if (location.hash === "#bundle-sec") open();

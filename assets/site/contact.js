@@ -84,7 +84,8 @@ if (typeof document !== "undefined") {
       // the total they built on Pricing, with the same boxes ticked
       var built = JSON.parse(sessionStorage.getItem("ts-build")), line = form.querySelector(".cf-build");
       if (built && line && !/want=website/.test(location.search)) {
-        line.textContent = "Your total from Pricing: " + built.total; line.hidden = false;
+        var names = { crm: "CRM", phone: "phone line", ledgerpro: "LedgerPro", website: "website" };
+        line.textContent = "Your total from Pricing: " + built.total + " (" + built.want.map(function (k) { return names[k]; }).join(", ") + ")"; line.hidden = false;
         built.want.forEach(function (k) { var b = form.querySelector('input[name="interests"][value="' + k + '"]'); if (b) b.checked = true; });
       }
       // the sample website for that trade, next to the form

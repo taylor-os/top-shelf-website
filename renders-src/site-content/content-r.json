@@ -363,7 +363,7 @@
   "crm": {
     "eyebrow": "The Top Shelf CRM",
     "h1": "Booked, approved and paid, all by text.", "h1_by": {"salon-spa": "Tired of no-shows? Take the deposit, send the reminder.", "auto-repair": "Estimates approved and invoices paid, right from their phone."},
-    "sub": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo.", "sub_by": {"salon-spa": "Clients confirm by text and pay with the tip. $99 a month for 1 to 10 people, $199 for 11 to 25. We call you, then send a demo.", "auto-repair": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo."},
+    "sub": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo.", "sub_by": {"salon-spa": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo.", "auto-repair": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo."},
     "benefit_groups": [
       {
         "title": "Never miss a job", "title_by": {"salon-spa": "Never miss a booking"},
@@ -697,7 +697,7 @@
   "phone": {
     "eyebrow": "Top Shelf Phone",
     "h1": "Miss a call and still catch the customer.", "h1_by": {"salon-spa": "Hands in color? The phone still gets answered.", "auto-repair": "Under a car? The phone still gets answered."},
-    "sub": "The AI answers when you can't and puts the booking on your calendar. {price} a month per line with the CRM, up to {price} of usage included. Anything over is billed as overage.", "usage_note": "One business number for your whole team. The CRM and one line together are $198 a month for 1 to 10 people. For 11 to 25, it's $199 plus $99.", "hero_note": "Our sample month used about $35 of the $99: 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI and a small texting campaign. Anything over the $99 is billed as overage. One line covers a team with several extensions, and another number is another $99.",
+    "sub": "The AI answers when you can't and books it on your calendar. The CRM and one line are $198 a month for 1 to 10 people. Up to {price} of usage included, and anything over is billed as overage.", "usage_note": "One business number for your whole team.", "hero_note": "For 11 to 25 people, the CRM is $199 plus $99 per line. Our sample month used about $35 of the $99: 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI and a small texting campaign. Anything over the $99 is billed as overage. One line covers a team with several extensions, and another number is another $99.",
     "covers_h": "What one line covers",
     "covers": [
       "One business number for the whole team, with several extensions",
@@ -928,7 +928,7 @@
   "ledgerpro": {
     "eyebrow": "LedgerPro",
     "h1": "Paid in the CRM. Already in your books.", "h1_by": {"salon-spa": "Cuts, color and tips. Already in your books.", "auto-repair": "Brakes paid for. Already in your books."},
-    "sub": "LedgerPro is {price} a month on top of your CRM, whatever your team size. Your accountant gets a read-only login.", "sub_by": {"salon-spa": "LedgerPro is {price} a month on top of your CRM, whatever your team size. Your accountant gets a read-only login."}, "hero_note": "That's $149 a month in all for 1 to 10 people. For 11 to 25, it's $199 plus $50 for LedgerPro. It goes with the CRM and isn't sold on its own.",
+    "sub": "LedgerPro is {price} a month on top of your CRM. That's $149 in all for 1 to 10 people. Your accountant gets a read-only login.", "sub_by": {"salon-spa": "LedgerPro is {price} a month on top of your CRM. That's $149 in all for 1 to 10 people. Your accountant gets a read-only login."}, "hero_note": "For 11 to 25 people, it's $199 plus $50 for LedgerPro. It isn't sold on its own.",
     "feed": {
       "h": "Your CRM payments go into your books",
       "body": "Your CRM already holds what you billed and what got paid. The CRM feed sends those payments and invoices into LedgerPro, so you don't type them in twice."
@@ -1413,7 +1413,7 @@
     "title": "Contact Top Shelf: tell us about your business and get a demo",
     "desc": "Fill out a short form. We call you to hear how you run things, then send you a demo of the Top Shelf CRM.",
     "eyebrow": "Contact",
-    "h1": "Tell us about your business. We'll set up your CRM free.",
+    "h1": "Tell us about your business. We'll set up your CRM free.", "h1_by": {"salon-spa": "Tell us about your salon. We'll set up your CRM free.", "auto-repair": "Tell us about your shop. We'll set up your CRM free."},
     "h1_web": "Tell us about your business. We'll call to talk through your website.",
     "sub_web": "Fill out the form and Taylor calls you. A custom website is {site} one time, and you own it.", "list_note": "We move your customer list over for you, free, notes and all.", "list_by": {"salon-spa": "We move your client list over for you, free, notes and all."},
     "sub": "Fill out the form. Taylor calls you to hear how you run things, then sends you a demo.",
@@ -1448,7 +1448,7 @@
     ],
     "need": "Anything we should know?",
     "need_ph": "For example, we miss calls on jobs, or we want a new website too", "need_by": {"salon-spa": "For example, we get no-shows, or some of my stylists rent their booth", "auto-repair": "For example, customers take too long to approve estimates"}, "more": "Add more, if you like",
-    "consent": "Yes, text me. By checking this box, I agree to receive SMS text messages from Top Shelf Business Solutions (follow-ups about my request, appointment reminders, account updates, and occasional offers) at the number provided. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.",
+    "texts_opt": "Texts are optional. Leave this unchecked and we just call.", "consent": "Yes, text me. By checking this box, I agree to receive SMS text messages from Top Shelf Business Solutions (follow-ups about my request, appointment reminders, account updates, and occasional offers) at the number provided. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.",
     "consent_see": "See our",
     "consent_privacy": "Privacy Policy",
     "consent_terms": "Terms",

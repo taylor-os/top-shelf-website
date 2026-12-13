@@ -42,5 +42,5 @@ def test_hero_prices_come_from_the_plan():
 def test_chat_hero_says_ai_and_needs_the_crm():
     doc = check.read("websites.html")
     hero = html.unescape(doc[doc.index("hs hs-web"):doc.index('id="just-a-website"')])
-    assert hero.count("I'm the AI assistant") == 3 and hero.count("Add the CRM: AI chat books jobs") == 2 and hero.count("Add the CRM: AI chat books appointments") == 4  # the timing and the final frame, three trades
+    assert hero.count("I'm the AI assistant") == 3 and hero.count("Add the CRM, $99 a month, for AI chat") == 6  # the timing and the final frame, three trades
     assert "The AI chat comes with the CRM, $99 a month for 1 to 10 people or $199 for 11 to 25" in hero and "works without it" in hero

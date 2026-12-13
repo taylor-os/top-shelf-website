@@ -227,3 +227,31 @@ p.h1.for-web{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter
 @media (max-width:1023px){.contact-top .contact-move.for-crm{display:block;margin:10px 0 0;font-size:.97rem}html.want-web .contact-top .contact-move.for-crm{display:none}}
 .hs-heard>span{text-wrap:balance}
 @container (max-width:900px){.hs-a .hs-foot2{display:none}.hs-st .hs-b{top:206px}.hs-st .hs-arrow{top:202px}}
+/* round nine */
+.hs-sheet li em{margin-left:auto;font-style:normal;color:#5d5a50;letter-spacing:.06em}.hs-sheet li b+em{margin-left:0}.hs-ok{transition:background .3s}.hs-ok.wait{background:#c9c9c2;color:#4b4942}
+@media (min-width:1024px){.classic .hero-page:has(.hs)+.sec.groups{padding-top:44px}.hs-tabs+*+.hs-ctl .hs-no-m{display:inline}}
+@media (max-width:1023px){.hs-no-m{display:none}.hs-ctl .hs-only-m a{display:inline-flex;align-items:center;min-height:44px;color:var(--acc-hi);text-underline-offset:4px;white-space:nowrap}}
+.hs-end{margin:6px 0 0;font-size:18px;line-height:1.35;color:#f1f5f6;text-align:center}.hs-end b{display:block;font-size:22px;color:var(--hi)}.hs-st .hs-end.keep.off{display:block}
+@container (max-width:900px){.hs-end{margin:0;font-size:14.5px;line-height:1.25}.hs-end b{font-size:16px}}
+/* the books: only the payments have a waiting place, everything else shows up when it happens */
+.hs-st .hs-b:has(.hs-paid) .hs-row.hs-late.keep.off{display:none}.hs-b:has(.hs-paid) .hs-winb{height:auto}.hs-books .hs-note{max-width:none}
+.hs-foot2{transition:font-size .4s}.hs-foot2.fin{font:400 34px/1.1 var(--disp)}
+.hs-drop{position:absolute;right:18px;top:calc(var(--y)*33.3% + 10px);z-index:6;padding:7px 14px;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 8px 24px #0008}
+.hs.run .hs-drop[data-at]{animation:hs-drop .8s cubic-bezier(.5,0,.3,1) both}@keyframes hs-drop{0%{opacity:0;transform:none}20%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translateY(calc((3 - var(--y))*58px))}}
+@container (max-width:900px){.hs-a .hs-foot2{display:block;font-size:15px;line-height:1.2}.hs-a .hs-foot2.fin{font-size:19px}.hs-st .hs-b{top:234px}.hs-st .hs-arrow{top:230px}.hs-drop{font-size:13px;padding:4px 11px}}
+/* pricing: a wider card beside the headline on a computer */
+.hs-team-l{font-weight:600;color:var(--text);font-size:15.5px}.hs-more span{color:var(--text)}
+@media (min-width:1024px){
+  .hero-team{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}.hero-page .hero-duo .hs-team.hero-stage{max-width:clamp(480px,calc((100svh - 212px)*560/var(--h)),660px)}
+  .hs-duo.hs-team .hs-box{aspect-ratio:560/var(--h);--dw:560px}.hs-duo.hs-team .hs-st{height:calc(var(--h)*1px)}
+  .hs-team .hs-team-l{font-size:17px}.hs-team .hs-seats{left:10px;top:32px;width:540px;flex-wrap:nowrap;gap:6px}.hs-team .hs-seats .hs-av{width:38px;height:38px}
+  .hs-team :is(.hs-price,.hs-mine){top:80px}.hs-team .hs-more{top:212px;font-size:17px}.hs-team .hs-more b{font-size:18px}.hs-team .hs-opt{top:270px;font-size:16px}
+  .hs-team .hs-adds{left:20px;top:298px;width:520px}.hs-team .hs-adds button{font-size:17px}.hs-team .hs-adds small{font-size:15px}.hs-team .hs-go{left:20px;top:518px;width:520px}
+}
+@media (max-width:1023px){.hs-go{top:566px}}
+/* contact: the list moves over above the form on a phone, in fewer pixels */
+.cf-opt{margin:0 0 -6px;font-weight:600;color:var(--text)}
+@media (max-width:1023px){.contact-top>.hs-list{order:0}.hs-list{--nh:186!important}.hs-list .hs-xl{top:24px}.hs-list .hs-xl li span{min-height:37px;padding:1px 8px;line-height:1.2}.hs-list .hs-xl .hd span{min-height:26px}.hs-list .hs-cust .hs-bar1{padding:6px 11px}.hs-list .hs-cust .hs-in{padding:5px;gap:4px}.hs-list .hs-cust .hs-row{min-height:35px;padding:0 9px}.hs-list .hs-note{display:none}
+  .classic .contact-top .cf-consent label{font-size:.82rem;line-height:1.4}}
+.hs-sheet li span span{margin:0;padding:0;border:0;background:none;color:inherit;font-size:inherit}.hs-steps b span{margin:0;font:inherit;color:inherit}
+@container (max-width:900px){.hs-sheet li:has(img){padding-top:4px}.hs-sheet li img{height:56px}}
