@@ -43,7 +43,7 @@ best = " and ".join(n for p, n in NAMES.items() if AVG[p] == top)
 <li>Picking an industry no longer moves the buttons under your finger.</li>
 <li>A law firm, gym or restaurant now sees its own name in the Contact headline.</li></ul></div>
 <div><h3>What only you can give them</h3><ul>
-<li><b>A real photo of you,</b> one line about who you are, and how soon you call back. All four brought this up on Contact, which scored 7.6.</li>
+<li><b>A real photo of you,</b> one line about who you are, and how soon you call back. Three of the four asked for some of this on Contact, which scored 7.6.</li>
 <li><b>Real customers.</b> Ray said every company on the site is a sample.</li>
 <li><b>What website hosting costs a month.</b> Marcus called it the one open cost.</li>
 <li><b>Whether a deposit can go out by itself</b> after the AI or the website chat books someone. Denise wants to see that.</li>
