@@ -71,12 +71,17 @@ if (typeof document !== "undefined") {
       var box = form.querySelector('input[name="interests"][value="' + k + '"]');
       if (box) box.checked = true;
     });
+    // someone who came for a website reads about the website, not the free CRM setup
+    if (/[?&]want=website(&|$)/.test(location.search)) document.documentElement.classList.add("want-web");
     // the trade and team size picked on another page come along
     try {
       [["industry", "ts-trade"], ["users", "ts-size"]].forEach(function (p) {
         var v = localStorage.getItem(p[1]), s = form.elements[p[0]];
         if (v && [].some.call(s.options, function (o) { return o.value === v; })) s.value = v;
       });
+      // the sample website for that trade, next to the form
+      var shots = document.querySelectorAll(".contact-shot img"), mine = document.querySelector('.contact-shot img[data-slug="' + localStorage.getItem("ts-trade") + '"]');
+      if (mine) [].forEach.call(shots, function (x) { x.hidden = x !== mine; });
     } catch (e) {}
 
     function fail(msg) {

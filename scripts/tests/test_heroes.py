@@ -10,7 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sitegen import build, check  # noqa: E402
 
-PAGES = {"crm.html": 3, "websites.html": 3, "phone.html": 3, "ledgerpro.html": 3, "pricing.html": 2, "contact.html": 1}
+PAGES = {"crm.html": 3, "websites.html": 3, "phone.html": 3, "ledgerpro.html": 3, "pricing.html": 2, "contact.html": 3}
 
 
 @pytest.mark.parametrize("page", PAGES)
@@ -33,14 +33,14 @@ def test_hero_prices_come_from_the_plan():
     doc = check.read("pricing.html")
     hero = doc[doc.index('class="hs-seats"'):doc.index('class="hs-ctl"')]
     a, b = re.split(r'class="hs-seats">', hero)[-2:]
-    adds = [str(build.ADDON[k]["price"]) for k in ("phone", "phone", "ledgerpro")]  # the line, the usage it includes, the books
-    assert re.findall(r"\$(\d+)", check.visible_text(a)) == [*tiers[:2], *adds]          # 10 people, then what 11 to 25 costs
-    assert re.findall(r"\$(\d+)", check.visible_text(b)) == [tiers[1], tiers[0], *adds]  # 12 people
+    adds = [str(build.ADDON[k]["price"]) for k in ("phone", "phone", "ledgerpro")] + [build.SITE_PRICE.lstrip("$")]  # the line, the usage it includes, the books, the website
+    assert re.findall(r"\$(\d+)", check.visible_text(a)) == [tiers[0], *adds]  # 10 people
+    assert re.findall(r"\$(\d+)", check.visible_text(b)) == [tiers[1], *adds]  # 12 people
     assert "Sample data" not in hero
 
 
 def test_chat_hero_says_ai_and_needs_the_crm():
     doc = check.read("websites.html")
     hero = html.unescape(doc[doc.index("hs hs-web"):doc.index('id="just-a-website"')])
-    assert hero.count("I'm the AI assistant") == 3 and hero.count("AI chat: add the CRM, $99 a month") == 6  # the timing and the final frame, three trades
-    assert "The AI chat comes with the CRM" in hero and "works without it" in hero
+    assert hero.count("I'm the AI assistant") == 3 and hero.count("AI chat: comes with the CRM") == 6  # the timing and the final frame, three trades
+    assert "The AI chat comes with the CRM, $99 a month for 1 to 10 people or $199 for 11 to 25" in hero and "works without it" in hero

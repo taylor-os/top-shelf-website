@@ -37,6 +37,7 @@
       stages.forEach(function (s, j) { s.hidden = j !== i; });
       tabs.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
       if (by) by.textContent = JSON.parse(by.getAttribute("data-by"))[tabs[i].getAttribute("data-slug")] || first;
+      each(root, "[data-hrefs]", function (a) { a.href = JSON.parse(a.getAttribute("data-hrefs"))[tabs[i].getAttribute("data-slug")] || a.href; });
     };
     var fit = function () { var w = box.clientWidth; stages.forEach(function (s) { if (s.offsetWidth) s.style.scale = w / s.offsetWidth; }); };
     function tick(now) {
@@ -68,7 +69,7 @@
     new ResizeObserver(fit).observe(box);
     if (!calm) { root.classList.add("run"); draw(0); }
     label();
-    new IntersectionObserver(function (x) { seen = x[0].intersectionRatio >= (t ? 0.2 : 0.55); if (seen && !paused) go(); }, { threshold: [0, 0.2, 0.4, 0.55, 0.7] }).observe(box);
+    new IntersectionObserver(function (x) { seen = x[0].intersectionRatio >= (t ? 0.15 : innerWidth < 1024 ? 0.3 : 0.5); if (seen && !paused) go(); }, { threshold: [0, 0.15, 0.3, 0.5, 0.7] }).observe(box);
     root.hero = { draw: draw, show: show, stop: function () { paused = true; } }; // used by the page checks
   }
   each(document, ".hs", Hero);

@@ -30,6 +30,7 @@ ADDON = {a["key"]: a for a in C["pricing"]["addons"]}
 for _a in ADDON.values():  # the price is stored once, as a number; the label is derived (a bare "$50" string would trip the LedgerPro-only rule)
     _a["label"] = f"${_a['price']}"
 
+SITE_PRICE = C["pricing"]["website"]["price"]
 B_CRM = f'${C["pricing"]["plan"]["tiers"][0]["price"]}' if isinstance(C["pricing"]["plan"]["tiers"][0]["price"], int) else C["pricing"]["plan"]["tiers"][0]["price"]
 
 
@@ -899,7 +900,7 @@ def ledgerpro():
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(lp["eyebrow"])}<h1 class="h1 h-split">{split_words(lp["h1"])}</h1>
   <div class="hero-side"><p class="lede hero-sub">{e(px(lp["sub"]))}</p>{ctas(cx, crm_href=LEDGER_WANT)}</div></div>
-  {heroes.ledgerpro()}
+  {heroes.ledgerpro(e(lp["hero_note"]))}
 </section>
 <section class="sec" id="feed"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["feed"]["h"])}</h2><p class="lede reveal">{e(lp["feed"]["body"])}</p></div></section>
 {feats}
@@ -919,7 +920,7 @@ ONGOING_SEO_Q = "Do you do ongoing SEO?"  # shown only when websites.show_ongoin
 def websites():
     cx = Ctx(0)
     w = C["websites"]
-    web_price = C["pricing"]["website"]["price"]
+    web_price = SITE_PRICE
     wp = PANELS["websites"]
     assert [p["h"] for p in wp] == [i["title"] for i in w["includes"]] + [w["ownership"]["h"]], "website panels out of step with the includes"
     inc = "".join(f'<li class="inc reveal">{more_btn("web-" + p["key"], i["title"])}<h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>'
@@ -939,7 +940,7 @@ def websites():
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(w["eyebrow"])}<h1 class="h1 h-split">{split_words(w["h1"])}</h1>
   <div class="hero-side"><p class="lede hero-sub">{e(w["sub"])}</p>{ctas(cx, site=True)}</div></div>
-  {heroes.websites(lambda f: cx.pre + ver("assets/img/heroes/" + f), e(w["chat_note"].format(crm=B_CRM, site=web_price)), B_CRM)}
+  {heroes.websites(lambda f: cx.pre + ver("assets/img/heroes/" + f), e(w["chat_note"].format(crm=B_CRM, big=C["pricing"]["plan"]["tiers"][1]["price"], site=web_price)))}
 </section>
 <section class="sec" id="just-a-website"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["standalone"]["h"])}</h2><p class="lede reveal">{e(w["standalone"]["body"])}</p>{ctas(cx, note=False, site=True)}</div></section>
 <section class="sec"><div class="wrap"><h2 class="h2 reveal">What the {e(web_price)} site includes</h2><ul class="incs">{inc}</ul>{panels}</div></section>
@@ -981,7 +982,7 @@ def pricing_page():
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-duo hero-team"><div class="wrap hero-in">{eyebrow(pp["eyebrow"])}<h1 class="h1 h-split">{split_words(pp["h1"])}</h1>
-  <p class="lede hero-sub">{e(pp["sub"])}</p>{ctas(cx)}</div>{heroes.pricing(*(t["price"] for t in pr["plan"]["tiers"][:2]), ADDON["phone"]["label"], ADDON["ledgerpro"]["label"], pp["usage_short"], pp["total_cta"])}</div>
+  <p class="lede hero-sub">{e(pp["sub"])}</p>{ctas(cx)}</div>{heroes.pricing(*(t["price"] for t in pr["plan"]["tiers"][:2]), ADDON["phone"]["label"], ADDON["ledgerpro"]["label"], SITE_PRICE, pp["usage_short"], pp["covers"], pp["total_cta"])}</div>
 </section>
 <section class="sec" id="bundle-sec"><div class="wrap narrow">
   <h2 class="h2 reveal" id="bundle-h">{e(bd["h"])}</h2>
@@ -1022,8 +1023,9 @@ def pricing_page():
 HUB_CRM = {"fitness": "fp-2-classes-week-d.webp", "home-services": "fp-schedule-d.webp", "auto-repair": "fp-2-shop-board-d.webp"}
 PICK_CRM = {"salon-spa": "fp-2-day-by-chair-d.webp"}  # the picker alone: that industry's row below already opens this one in its panel
 # The picker zooms in on one readable part of that screen: how far, then the left and top edge (0 to 1) of what shows.
-HUB_ZOOM = {"home-services": (1.32, .2, .03), "auto-repair": (2, .165, .04), "salon-spa": (1.75, .045, .06), "fitness": (1.9, .16, .06)}
-ZOOM = (1.9, .166, .02)
+HUB_ZOOM = {"home-services": (1.36, .213, 0), "car-lots": (2.6, .165, .24), "auto-repair": (2.08, .165, .13), "auto-detailing": (2.1, .16, .335),
+            "real-estate": (1.93, .17, .17), "fitness": (1.73, .17, .186), "salon-spa": (1.5, .045, .008), "restaurants": (2.35, .172, .24),
+            "medical-dental": (1.84, .175, .25), "legal": (1.77, .175, .33), "retail": (2.05, .174, .26), "vet": (2.25, .172, .47)}
 
 
 def hub_desktop(slug):
@@ -1052,7 +1054,7 @@ def ind_panel(cx, p):
 
 
 def zoom_css(slug):
-    z, x, y = HUB_ZOOM.get(slug, ZOOM)
+    z, x, y = HUB_ZOOM[slug]
     return f"--z:{z};--x:{x};--y:{y}"
 
 
@@ -1085,7 +1087,7 @@ def picker(cx):
     return f'''<section class="sec syb-sec" id="see-your-business" aria-labelledby="syb-h" hidden><div class="wrap">
 <h2 class="vh" id="syb-h">{e(pk["h"])}</h2>
 <div class="syb" data-picker>
-  <p class="syb-l" id="syb-l">{e(pk["label"])} <button type="button" class="syb-play" hidden>Pause</button></p>
+  <p class="syb-l" id="syb-l">{e(pk["label"])} <button type="button" class="syb-play" hidden>Show all 12</button></p>
   <div class="syb-chips" role="radiogroup" aria-label="{e(pk["label"])}">{"".join(chips)}</div>
   <div class="syb-show" aria-live="polite">
     <div class="syb-top"><p class="syb-biz"><span class="h3" data-biz>{e(p["business"])}</span> <span data-line>{e(line)}</span></p>
@@ -1330,7 +1332,6 @@ def contact():
   <fieldset class="cf"><legend>{e(k["interests_h"])}</legend><div class="cf-checks">{boxes}</div></fieldset>
   {field("need", k["need"], f'<textarea id="need" name="need" placeholder="{e(k["need_ph"])}"></textarea>', True)}
   <div class="cf-consent"><input type="checkbox" id="sms-consent" name="sms_consent" value="yes"><label for="sms-consent">{e(k["consent"])} {e(k["consent_see"])} <a href="privacy.html">{e(k["consent_privacy"])}</a>, <a href="terms.html">{e(k["consent_terms"])}</a> {e(k["consent_and"])} <a href="privacy.html#sms-terms">{e(k["consent_sms"])}</a>.</label></div>
-  <p class="fine">{e(k["fine"])}</p>
   <button type="submit" class="btn btn-main">{e(k["submit"])}</button>
   <p id="form-error" class="cf-error" role="alert" hidden><span id="form-error-lead"></span> {reach(k["error_tail"])}</p>
 </form>'''
@@ -1340,12 +1341,15 @@ def contact():
     panels = "".join(side_panel(cx, f"next-{i['step']}", p, p["lead"]) for i, p in zip(k["next"], cp))
     est = next(s for s in screens("home-services") if s["file"] == "fp-estimate-hub-m.webp")  # the customer's side
     cu = k["customer"]
+    shots = "".join(f'<img src="{cx.pre}{ver(f"assets/img/heroes/{f}-d.webp")}" alt="Sample website for {e(b)}" width="1632" height="2520" loading="lazy" data-slug="{s}"{" hidden" if i else ""}>'
+                    for i, (s, f, b) in enumerate((("home-services", "everline", "a home services company"), ("salon-spa", "lumen", "a salon"), ("auto-repair", "apex", "an auto shop"))))
     body = f'''
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap contact-top"><div class="hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split">{split_words(k["h1"])}</h1>
-  <p class="lede hero-sub">{e(k["sub"])}</p><div class="ctas"><a class="btn btn-ghost" href="{B["phone_href"]}">{e(B["cta_secondary"])}</a></div></div>
-  {heroes.contact(k["list_note"])}<div id="form">{form}</div></div>
+  <div class="wrap contact-top"><div class="hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split for-crm">{split_words(k["h1"])}</h1><p class="h1 for-web" role="heading" aria-level="1">{e(k["h1_web"])}</p>
+  <p class="lede hero-sub for-crm">{e(k["sub"])}</p><p class="lede hero-sub for-web">{e(k["sub_web"].format(site=SITE_PRICE))}</p><div class="ctas"><a class="btn btn-ghost" href="{B["phone_href"]}">{e(B["cta_secondary"])}</a></div>
+  <p class="contact-move for-crm">{e(k["list_note"])}</p><p class="contact-safe">{e(k["fine"])}</p></div>
+  <figure class="contact-shot for-web">{shots}<figcaption>Sample website</figcaption></figure>{heroes.contact()}<div id="form">{form}</div></div>
 </section>
 <section class="sec" id="next"><div class="wrap">
   <div class="contact-aside">

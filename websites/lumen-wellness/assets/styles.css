@@ -118,6 +118,8 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 .hero__media::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(251,247,241,.78) 0%,rgba(251,247,241,.35) 45%,rgba(251,247,241,.72) 100%),
              linear-gradient(90deg,rgba(251,247,241,.85) 0%,rgba(251,247,241,.2) 55%)}
+/* the hair salon photo shows through on the right; the words keep a clear background on the left */
+@media (min-width:900px){.hero__media::after{background:linear-gradient(90deg,rgba(251,247,241,.96) 0%,rgba(251,247,241,.88) 38%,rgba(251,247,241,.1) 68%),linear-gradient(180deg,rgba(251,247,241,.7) 0%,rgba(251,247,241,0) 22%)}}
 .hero__inner{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
 .hero__ey{margin-bottom:1.6rem}
 .hero h1{font-size:var(--fs-hero);font-weight:500;letter-spacing:-.02em;max-width:15ch;color:var(--ink)}

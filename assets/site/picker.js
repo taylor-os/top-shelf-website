@@ -14,6 +14,7 @@
 
   var turn = 0, shots = root.querySelector(".syb-shots"), row = chips[0].parentNode;
 
+  function wide(on) { shots.classList.toggle("wide", on === true); }
   function pick(i, focus) {
     cur = i;
     var c = chips[i], mine = ++turn;
@@ -33,6 +34,7 @@
     })).then(function () {
       if (mine !== turn) return;
       var name = c.getAttribute("data-business"), slug = c.getAttribute("data-slug");
+      wide(true); setTimeout(wide, 900); // the whole screen first, then it moves in to a part you can read
       biz.textContent = name;
       line.textContent = c.getAttribute("data-line");
       shots.style.cssText = c.getAttribute("data-zoom");
@@ -47,23 +49,24 @@
     });
   }
 
-  // Until someone picks, it walks through the industries by itself. A pick stays put.
-  var play = root.querySelector(".syb-play"), show = root.querySelector(".syb-show"), timer = 0, left = chips.length, seen = false;
-  function stop() { clearInterval(timer); timer = 0; show.setAttribute("aria-live", "polite"); play.textContent = "Play"; }
+  // It stays on one business. "Show all 12" walks through them.
+  var play = root.querySelector(".syb-play"), show = root.querySelector(".syb-show"), timer = 0, left = 0, seen = false;
+  function stop() { clearInterval(timer); timer = 0; show.setAttribute("aria-live", "polite"); play.textContent = "Show all 12"; }
   function start() {
     if (timer || !left || !seen) return;
     show.setAttribute("aria-live", "off");
-    play.textContent = "Pause";
+    play.textContent = "Stop";
     timer = setInterval(function () {
       if (document.hidden) return;
       pick((cur + 1) % chips.length);
       if (!--left) stop();
-    }, 9000);
+    }, 5000);
   }
-  play.addEventListener("click", function () { if (timer) { left = 0; stop(); } else { left = chips.length; seen = true; start(); } });
+  play.addEventListener("click", function () { if (timer) { left = 0; stop(); } else { left = chips.length; seen = true; pick((cur + 1) % chips.length); left--; start(); } });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     play.hidden = false;
-    new IntersectionObserver(function (x) { seen = x[0].isIntersecting; if (seen) start(); else if (timer) { clearInterval(timer); timer = 0; } }, { threshold: 0.3 }).observe(show);
+    wide(true); var first = 1;
+    new IntersectionObserver(function (x) { seen = x[0].isIntersecting; if (seen && first) { first = 0; setTimeout(wide, 1100); } if (seen) start(); else if (timer) { clearInterval(timer); timer = 0; } }, { threshold: 0.3 }).observe(show);
   }
 
   // keep the floating buttons off the pictures, and open on the trade picked on another page
