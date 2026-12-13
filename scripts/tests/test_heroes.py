@@ -33,7 +33,7 @@ def test_hero_prices_come_from_the_plan():
     doc = check.read("pricing.html")
     hero = doc[doc.index('class="hs-seats"'):doc.index('class="hs-ctl"')]
     a, b = re.split(r'class="hs-seats">', hero)[-2:]
-    adds = [str(build.ADDON[k]["price"]) for k in ("phone", "phone", "ledgerpro")] + [build.SITE_PRICE.lstrip("$")]  # the line, the usage it includes, the books, the website
+    adds = [str(build.ADDON[k]["price"]) for k in ("phone", "phone")] + ["35", str(build.ADDON["ledgerpro"]["price"]), build.SITE_PRICE.lstrip("$")]  # the line, the usage it includes, what the sample month used, the books, the website
     assert re.findall(r"\$(\d+)", check.visible_text(a)) == [tiers[0], tiers[0], *adds, tiers[0]]  # 10 people, the total before any are tapped, the add-ons, the button
     assert re.findall(r"\$(\d+)", check.visible_text(b)) == [tiers[1], tiers[1], *adds, tiers[1]]  # 12 people
     assert "Sample data" not in hero
@@ -42,5 +42,6 @@ def test_hero_prices_come_from_the_plan():
 def test_chat_hero_says_ai_and_needs_the_crm():
     doc = check.read("websites.html")
     hero = html.unescape(doc[doc.index("hs hs-web"):doc.index('id="just-a-website"')])
-    assert hero.count("I'm the AI assistant") == 3 and hero.count("Add the CRM, $99 a month, for AI chat") == 6  # the timing and the final frame, three trades
+    assert hero.count("I'm the AI assistant") == 3 and hero.count("Add the CRM, $99 a month, for AI chat") == 3 and hero.count("Add the CRM, $199 a month, for AI chat") == 3  # each team size, three trades
+    assert hero.count("$499 site. AI chat comes with the CRM</span>") == 3  # what it rests on
     assert "The AI chat comes with the CRM, $99 a month for 1 to 10 people or $199 for 11 to 25" in hero and "works without it" in hero

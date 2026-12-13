@@ -873,8 +873,9 @@ def phone_page():
 <section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(ph["eyebrow"])}<h1 class="h1 h-split" data-by="{e(json.dumps(ph["h1_by"]))}">{split_words(ph["h1"])}</h1>
-  <div class="hero-side"><p class="lede hero-sub">{e(px(ph["sub"]))}</p>{ctas(cx, note=False, crm_href=PHONE_WANT)}<p class="cta-note">{e(ph["usage_note"])}</p></div></div>
-  {heroes.phone_line(e(px(ph["hero_note"])))}
+  <div class="hero-side"><p class="lede hero-sub">{e(ph["sub"])}</p><p class="cta-note hs-cost" data-big="{e(px(ph["price_big"]))}">{e(px(ph["price_note"]))}</p>{ctas(cx, note=False, crm_href=PHONE_WANT)}</div></div>
+  {heroes.phone_line()}
+  <div class="hs-usage"><p><b>{e(ph["usage_lead"])}</b> {e(ph["usage_over"])}</p><ul>{"".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in ph["usage_month"])}</ul><p>{e(px(ph["hero_note"]))}</p></div>
 </section>
 <section class="sec" id="covers"><div class="wrap two"><div><h2 class="h2 reveal">{e(ph["covers_h"])}</h2><ul class="ticks">{ticks([px(i) for i in ph["covers"]])}</ul></div>
   <div class="group-vis">{by_trade(cx, live_shot(cx, "fp-inbox-open-d", inbox["device"], inbox["role"]), salon_spa="fp-6-text-thread-m.webp", auto_repair="fp-6-ai-call-thread-m.webp")}</div></div></section>
@@ -911,7 +912,7 @@ def ledgerpro():
 <section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(lp["eyebrow"])}<h1 class="h1 h-split"{by(lp, "h1_by")}>{split_words(lp["h1"])}</h1>
-  <div class="hero-side"><p class="lede hero-sub" data-by="{e(json.dumps({k: px(v) for k, v in lp["sub_by"].items()}))}">{e(px(lp["sub"]))}</p>{ctas(cx, crm_href=LEDGER_WANT)}</div></div>
+  <div class="hero-side"><p class="lede hero-sub" data-big="{e(px(lp["sub_big"]))}">{e(px(lp["sub"]))}</p>{ctas(cx, crm_href=LEDGER_WANT)}</div></div>
   {heroes.ledgerpro(e(lp["hero_note"]))}
 </section>
 <section class="sec" id="feed"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["feed"]["h"])}</h2><p class="lede reveal">{e(lp["feed"]["body"])}</p></div></section>
@@ -952,7 +953,7 @@ def websites():
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(w["eyebrow"])}<h1 class="h1 h-split"{by(w, "h1_by")}>{split_words(w["h1"])}</h1>
   <div class="hero-side"><p class="lede hero-sub">{e(w["sub"])}</p>{ctas(cx, site=True)}</div></div>
-  {heroes.websites(lambda f: cx.pre + ver("assets/img/heroes/" + f), e(w["chat_note"].format(crm=B_CRM, big=C["pricing"]["plan"]["tiers"][1]["price"], site=web_price)), e(web_price), e(B_CRM))}
+  {heroes.websites(lambda f: cx.pre + ver("assets/img/heroes/" + f), e(w["chat_note"].format(crm=B_CRM, big=C["pricing"]["plan"]["tiers"][1]["price"], site=web_price)), e(web_price), e(B_CRM), e(C["pricing"]["plan"]["tiers"][1]["price"]))}
 </section>
 <section class="sec" id="just-a-website"><div class="wrap narrow"><h2 class="h2 reveal">{e(w["standalone"]["h"])}</h2><p class="lede reveal">{e(w["standalone"]["body"])}</p>{ctas(cx, note=False, site=True)}</div></section>
 <section class="sec"><div class="wrap"><h2 class="h2 reveal">What the {e(web_price)} site includes</h2><ul class="incs">{inc}</ul>{panels}</div></section>
@@ -1035,10 +1036,10 @@ def pricing_page():
 HUB_CRM = {"fitness": "fp-2-classes-week-d.webp", "home-services": "fp-schedule-d.webp", "auto-repair": "fp-2-shop-board-d.webp"}
 PICK_CRM = {"salon-spa": "fp-2-day-by-chair-d.webp"}  # the picker alone: that industry's row below already opens this one in its panel
 # The picker zooms in on one readable part of that screen: how far, then the left and top edge (0 to 1) of what shows.
-PICK_CRM_M = {"auto-repair": "fp-5-customer-estimate-m.webp"}  # on a phone: the estimate the customer approves, not the mechanic's clock
-HUB_ZOOM = {"home-services": (1.36, .213, 0), "car-lots": (2.6, .165, .24), "auto-repair": (2.1, .168, .13), "auto-detailing": (2.1, .16, .335),
-            "real-estate": (1.93, .17, .17), "fitness": (2.39, .17, .186), "salon-spa": (1.97, .198, .188), "restaurants": (2.35, .172, .24),
-            "medical-dental": (1.85, .178, .3), "legal": (3.6, .475, .325), "retail": (2.05, .174, .26), "vet": (2.25, .172, .47)}
+PICK_CRM_M = {"home-services": "fp-texts-m.webp", "auto-repair": "fp-5-customer-estimate-m.webp"}  # on a phone: the booking at 2 AM and everything after it; the estimate the customer approves, not the mechanic's clock
+HUB_ZOOM = {"home-services": (1.33, .213, 0), "car-lots": (2.6, .165, .24), "auto-repair": (2.1, .168, .13), "auto-detailing": (2.1, .16, .335),
+            "real-estate": (1.93, .17, .17), "fitness": (2.39, .17, .186), "salon-spa": (1.76, .398, 0), "restaurants": (2.35, .172, .24),
+            "medical-dental": (2.5, .178, .335), "legal": (3.6, .475, .325), "retail": (2.05, .174, .26), "vet": (2.25, .172, .47)}
 
 
 def hub_desktop(slug):
@@ -1073,7 +1074,7 @@ AI_SHOWN = ("home-services", "restaurants", "medical-dental", "legal", "vet")  #
 TIPS = {"home-services": (.275, .395, .22, .16, "Booked by AI at 2 AM"), "car-lots": (.424, .286, .12, .08, "Who to call about a payment"),
         "auto-repair": (.489, .168, .143, .287, "Waiting on a part, with the day it lands"), "auto-detailing": (.175, .545, .462, .115, "Sent, waiting on their OK"),
         "real-estate": (.176, .2, .506, .1, "Deadlines, soonest first"), "fitness": (.286, .296, .08, .074, "On now, and full"),
-        "salon-spa": (.5, .19, .103, .5, "A booth renter's booked times, beside yours"), "restaurants": (.4085, .41, .087, .19, "Full at 7:00 and 7:30"),
+        "salon-spa": (.722, .3, .235, .067, "Her color formula, saved from last time"), "restaurants": (.4085, .41, .087, .19, "Full at 7:00 and 7:30"),
         "medical-dental": (.187, .578, .26, .054, "An open hour to fill"), "legal": (.481, .391, .259, .076, "Missed call, texted back"),
         "retail": (.565, .322, .085, .05, "Send a pay link"), "vet": (.18, .637, .43, .054, "Missed call, then booked")}
 
@@ -1089,7 +1090,7 @@ def zoom_css(slug):
 
 PH = 100 * 1266 / 800  # the phone shows the top 800 of a 585 by 1266 picture (classic.css)
 # the same on the phone screen: how far it slides up, then x, y, width, height (parts of the whole picture) and what it is
-TIPS_M = {"home-services": (0, .035, .115, .925, .27, "That 2 AM call, ready to pay at the door"), "car-lots": (0, .035, .12, .93, .105, "A lead nobody has called yet"),
+TIPS_M = {"home-services": (0, .13, .146, .85, .156, "Booked at 2:17 AM, while you slept"), "car-lots": (0, .035, .12, .93, .105, "A lead nobody has called yet"),
           "auto-repair": (.12, .035, .297, .925, .247, "They approve it job by job"), "auto-detailing": (0, .055, .303, .89, .062, "The clock on this job"),
           "real-estate": (0, .05, .42, .46, .06, "One tap to the buyer"), "fitness": (0, .03, .192, .94, .058, "Someone's first class"),
           "salon-spa": (0, .06, .292, .88, .095, "The client's color formula, saved"), "restaurants": (.1, .03, .35, .94, .056, "An allergy, seen before they order"),

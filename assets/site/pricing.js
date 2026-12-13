@@ -37,10 +37,10 @@ if (typeof document !== "undefined") {
         var mine = b.parentNode, n = mine.querySelector("[data-sum-note]");
         mine.hidden = s === null || !(web || form.phone.checked || form.ledgerpro.checked);
         b.textContent = "$" + s;
-        var sum = ["$" + PRICES.crm[["1-10", "11-25"][i]]].concat(form.phone.checked ? "$" + (s - PRICES.crm[["1-10", "11-25"][i]] - (form.ledgerpro.checked ? PRICES.ledgerpro : 0)) : [], form.ledgerpro.checked ? "$" + PRICES.ledgerpro : []);
-        n.textContent = "a month" + (sum.length > 1 ? ": " + sum.join(" + ") : "") + (web ? ", plus $" + PRICES.website + " one time" : "");
+        var crm = PRICES.crm[["1-10", "11-25"][i]], books = form.ledgerpro.checked ? PRICES.ledgerpro : 0, sum = ["CRM $" + crm].concat(form.phone.checked ? "phone $" + (s - crm - books) : [], books ? "LedgerPro $" + books : []);
+        n.textContent = "a month" + (sum.length > 1 ? ": " + sum.join(" + ") : "");
         var go = b.closest(".hs-st").querySelector("[data-go]");
-        go.textContent = mine.hidden ? "Start with the CRM, " + sum[0] + " a month" : "Start with $" + s + " a month";
+        go.textContent = mine.hidden ? "Start with the CRM, $" + crm + " a month" : "Start with $" + s + " a month" + (web ? " + $" + PRICES.website + " one time" : "");
       });
     }
     var web = false;

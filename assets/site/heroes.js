@@ -2,6 +2,8 @@
    (draw(t)), so pausing, replaying and jumping to the end are all the same call. */
 (function () {
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var big = false; // a visitor who picked 11 to 25 people on Pricing sees that price everywhere
+  try { big = localStorage.getItem("ts-size") === "11-25"; } catch (e) {}
   var each = function (r, s, f) { [].forEach.call(r.querySelectorAll(s), f); };
 
   function parts(st) {
@@ -14,7 +16,7 @@
       JSON.parse(a).forEach(function (s) { out.push(function (t) { el.classList.toggle(s[1], t >= s[0] && t < (s[2] || 1e9)); }); });
     });
     add("seq", function (el, a) {
-      var list = JSON.parse(a);
+      var list = JSON.parse(big && el.getAttribute("data-seq-big") || a);
       out.push(function (t) {
         var v = list[0][1];
         list.forEach(function (s) { if (t >= s[0]) v = s[1]; });
@@ -91,6 +93,7 @@
       if (seen && !paused) go(); }, { threshold: [0, 0.15, 0.3, 0.5, 0.7, 0.97, 1] }).observe(box);
     root.hero = { draw: draw, show: show, stop: function () { paused = true; } }; // used by the page checks
   }
+  if (big) each(document, "[data-big]", function (el) { el.textContent = el.getAttribute("data-big"); });
   each(document, ".hs", Hero);
   setTimeout(function () { document.documentElement.classList.remove("hs-wait"); }, 300); // after the observer has had its first look
   // the floating chat and "What do you pay now?" buttons stay off the scene and the form while those are on screen
