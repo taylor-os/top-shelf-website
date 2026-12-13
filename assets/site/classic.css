@@ -49,12 +49,14 @@
 @media (max-width:1300px){.hs-on .tsc-fab:not([aria-expanded=true]){visibility:hidden}}
 /* industries */
 .syb-biz [data-line]{display:block;margin-top:6px;color:var(--text2);font:400 1.02rem/1.5 var(--body)}
-.syb-shots .dev-phone{display:none}
+.syb-shots .dev-phone{display:none}.syb-chip{transition:border-color .2s,background-color .2s,color .2s}
+.syb-crm .lap-screen{overflow:hidden}.syb-crm img{transform-origin:0 0;transform:scale(var(--z)) translate(calc(var(--x)*-100%),calc(var(--y)*-100%))}
 .syb-top{display:grid;gap:16px}.syb-top .ctas{margin:0}
 @media (min-width:860px){.syb-top{grid-template-columns:1fr auto;align-items:end}
   .classic .hero-pick.hero-page:not(:has(.hero-stage)){padding-top:clamp(22px,2.2vw,32px)}.classic .hero-pick.hero-page h1{font-size:clamp(2.3rem,3.5vw,3.3rem)}}
 @media (max-width:859px){.syb-shots .dev-lap{display:none}.syb-shots .dev-phone{display:block;width:min(300px,80vw);margin:0 auto}.syb-shots .phone-body{aspect-ratio:585/800;overflow:hidden}}
-@media (max-width:700px){.hero-pick+.syb-sec .syb-chips{gap:7px}.hero-pick+.syb-sec .syb-chip{padding:11px 13px;font-size:.88rem}}
+@media (max-width:859px){.hero-pick+.syb-sec .syb-chips{position:relative;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -20px 0;padding:2px 44px 2px 20px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}.syb-chips::-webkit-scrollbar{display:none}.hero-pick+.syb-sec .syb-chip{flex:none}.hero-pick+.syb-sec .syb-show{margin-top:14px}
+  .hero-pick .eyebrow{display:none}.hero-pick .lede{font-size:1rem;line-height:1.5;margin-top:10px}.classic .hero-pick h1{font-size:1.9rem}}
 @media (min-width:960px){#next .contact-aside{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:64px;align-items:start}}
 .syb-show{scroll-margin-top:84px}
-@media (max-width:859px){.hero-pick.hero-page{padding-top:34px}.syb-top .ctas{flex-wrap:nowrap;gap:8px}.syb-top .ctas .btn{padding-left:15px;padding-right:15px;white-space:nowrap;font-size:.86rem;letter-spacing:0}}
+@media (max-width:859px){.hero-pick.hero-page{padding-top:22px}.syb-top .ctas{flex-wrap:nowrap;gap:8px}.syb-top .ctas .btn{padding-left:15px;padding-right:15px;white-space:nowrap;font-size:.86rem;letter-spacing:0}}

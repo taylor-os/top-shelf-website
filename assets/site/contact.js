@@ -71,6 +71,13 @@ if (typeof document !== "undefined") {
       var box = form.querySelector('input[name="interests"][value="' + k + '"]');
       if (box) box.checked = true;
     });
+    // the trade and team size picked on another page come along
+    try {
+      [["industry", "ts-trade"], ["users", "ts-size"]].forEach(function (p) {
+        var v = localStorage.getItem(p[1]), s = form.elements[p[0]];
+        if (v && [].some.call(s.options, function (o) { return o.value === v; })) s.value = v;
+      });
+    } catch (e) {}
 
     function fail(msg) {
       lead.textContent = msg;

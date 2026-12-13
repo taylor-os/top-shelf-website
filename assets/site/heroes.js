@@ -11,7 +11,7 @@
       out.push(function (t) { el.classList.toggle("off", t < from || t >= to); });
     });
     add("cls", function (el, a) {
-      JSON.parse(a).forEach(function (s) { out.push(function (t) { el.classList.toggle(s[1], t >= s[0]); }); });
+      JSON.parse(a).forEach(function (s) { out.push(function (t) { el.classList.toggle(s[1], t >= s[0] && t < (s[2] || 1e9)); }); });
     });
     add("seq", function (el, a) {
       var list = JSON.parse(a);
@@ -28,7 +28,7 @@
   function Hero(root) {
     var stages = [].slice.call(root.querySelectorAll(".hs-st")), tabs = [].slice.call(root.querySelectorAll(".hs-tabs button"));
     var btn = root.querySelector(".hs-play"), bar = root.querySelector(".hs-bar i"), box = root.querySelector(".hs-box");
-    var draws = stages.map(parts), cur = 0, t = 0, last = 0, seen = false, paused = calm, raf = 0;
+    var by = document.querySelector("[data-by]"), first = by && by.textContent, draws = stages.map(parts), cur = 0, t = 0, last = 0, seen = false, paused = calm, raf = 0;
     var dur = function () { return +stages[cur].getAttribute("data-dur"); };
     var draw = function (x) { draws[cur].forEach(function (f) { f(x); }); bar.style.transform = "scaleX(" + Math.min(1, x / dur()) + ")"; };
     var label = function () { btn.textContent = t >= dur() ? "Play again" : paused ? "Play" : "Pause"; };
@@ -36,6 +36,7 @@
       cur = i; t = 0;
       stages.forEach(function (s, j) { s.hidden = j !== i; });
       tabs.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
+      if (by) by.textContent = JSON.parse(by.getAttribute("data-by"))[tabs[i].getAttribute("data-slug")] || first;
     };
     var fit = function () { var w = box.clientWidth; stages.forEach(function (s) { if (s.offsetWidth) s.style.scale = w / s.offsetWidth; }); };
     function tick(now) {
@@ -54,7 +55,7 @@
     });
     tabs.forEach(function (b, i) {
       b.addEventListener("click", function () {
-        if (trade) try { localStorage.setItem("ts-trade", b.textContent); } catch (e) {}
+        if (trade) try { localStorage.setItem("ts-trade", b.getAttribute("data-slug")); } catch (e) {}
         show(i); fit();
         if (calm) { draw(1e6); bar.style.transform = ""; } else { paused = false; draw(0); go(); }
         label();
@@ -63,16 +64,20 @@
     // a visitor who said "Salon" on one page gets the salon scene on the next
     var trade = root.hasAttribute("data-biz"), was = "";
     if (trade) try { was = localStorage.getItem("ts-trade"); } catch (e) {}
-    tabs.forEach(function (b, i) { if (trade && b.textContent === was) show(i); });
+    tabs.forEach(function (b, i) { if (trade && b.getAttribute("data-slug") === was) show(i); });
     new ResizeObserver(fit).observe(box);
     if (!calm) { root.classList.add("run"); draw(0); }
     label();
-    new IntersectionObserver(function (x) { seen = x[0].isIntersecting; if (seen && !paused) go(); }, { threshold: 0.3 }).observe(box);
+    new IntersectionObserver(function (x) { seen = x[0].intersectionRatio >= (t ? 0.2 : 0.55); if (seen && !paused) go(); }, { threshold: [0, 0.2, 0.4, 0.55, 0.7] }).observe(box);
     root.hero = { draw: draw, show: show, stop: function () { paused = true; } }; // used by the page checks
   }
   each(document, ".hs", Hero);
-  // the floating chat and "What do you pay now?" buttons stay off the scene while it is on screen
-  each(document, ".hs-box", function (box) {
-    new IntersectionObserver(function (x) { document.documentElement.classList.toggle("hs-on", x[0].isIntersecting); }).observe(box);
+  // the floating chat and "What do you pay now?" buttons stay off the scene and the form while those are on screen
+  var up = [];
+  each(document, ".hs-box, #contact-form", function (box) {
+    new IntersectionObserver(function (x) {
+      up = up.filter(function (b) { return b !== box; }).concat(x[0].isIntersecting ? box : []);
+      document.documentElement.classList.toggle("hs-on", up.length > 0);
+    }).observe(box);
   });
 })();

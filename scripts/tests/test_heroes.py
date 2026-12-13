@@ -16,7 +16,7 @@ PAGES = {"crm.html": 3, "websites.html": 3, "phone.html": 3, "ledgerpro.html": 3
 @pytest.mark.parametrize("page", PAGES)
 def test_hero_timings_and_final_frame(page):
     doc = check.read(page)
-    parts = re.split(r'<div class="hs-st" data-dur="([\d.]+)"(?: hidden)?>', doc)[1:]
+    parts = re.split(r'<div class="hs-st"(?: data-slug="[a-z-]+")? data-dur="([\d.]+)"(?: hidden)?>', doc)[1:]
     assert len(parts) // 2 == PAGES[page] and "assets/site/heroes.js" in doc and "assets/site/heroes.css" in doc
     for dur, body in zip(map(float, parts[::2]), parts[1::2]):
         body = body.split('class="hs-ctl"')[0]
@@ -32,8 +32,8 @@ def test_hero_prices_come_from_the_plan():
     tiers = [str(t["price"]).lstrip("$") for t in build.C["pricing"]["plan"]["tiers"]]
     doc = check.read("pricing.html")
     hero = doc[doc.index('class="hs-seats"'):doc.index('class="hs-ctl"')]
-    a, b = re.split(r'<ol class="hs-seats">', hero)[-2:]
-    adds = [str(build.ADDON[k]["price"]) for k in ("phone", "ledgerpro")]
+    a, b = re.split(r'class="hs-seats">', hero)[-2:]
+    adds = [str(build.ADDON[k]["price"]) for k in ("phone", "phone", "ledgerpro")]  # the line, the usage it includes, the books
     assert re.findall(r"\$(\d+)", check.visible_text(a)) == [*tiers[:2], *adds]          # 10 people, then what 11 to 25 costs
     assert re.findall(r"\$(\d+)", check.visible_text(b)) == [tiers[1], tiers[0], *adds]  # 12 people
     assert "Sample data" not in hero
@@ -42,5 +42,5 @@ def test_hero_prices_come_from_the_plan():
 def test_chat_hero_says_ai_and_needs_the_crm():
     doc = check.read("websites.html")
     hero = html.unescape(doc[doc.index("hs hs-web"):doc.index('id="just-a-website"')])
-    assert hero.count("I'm the AI assistant") == 3 and hero.count("AI chat, comes with the CRM") == 3
+    assert hero.count("I'm the AI assistant") == 3 and hero.count("AI chat: add the CRM, $99 a month") == 6  # the timing and the final frame, three trades
     assert "The AI chat comes with the CRM" in hero and "works without it" in hero

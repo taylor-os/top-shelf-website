@@ -34,6 +34,15 @@ if (typeof document !== "undefined") {
     form.addEventListener("input", update);
     form.addEventListener("change", update);
     form.addEventListener("submit", function (ev) { ev.preventDefault(); });
+    // the team size picked in the animation up top sets the calculator, and its link ticks both add-ons it shows
+    [].forEach.call(document.querySelectorAll(".hs-team .hs-tabs button"), function (b, i) {
+      b.addEventListener("click", function () {
+        form.users.value = ["1-10", "11-25"][i]; update();
+        try { localStorage.setItem("ts-size", form.users.value); } catch (e) {}
+      });
+    });
+    var both = document.querySelector("[data-total]");
+    if (both) both.addEventListener("click", function () { form.phone.checked = form.ledgerpro.checked = true; update(); });
     update();
   })();
 }

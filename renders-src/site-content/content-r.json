@@ -10,9 +10,9 @@
     "cta_primary": "Try the CRM",
     "cta_primary_href": "contact.html?want=crm",
     "cta_website_href": "contact.html?want=website",
-    "cta_primary_note": "Fill out a short form. We call you, then send you a demo.",
+    "cta_primary_note": "Free setup. Fill out a short form, we call you, then send you a demo.",
     "cta_website": "Get a website, $499",
-    "cta_website_note": "Fill out a short form and say you want a website. We call you to talk it through.",
+    "cta_website_note": "Fill out a short form. We call you to talk it through.",
     "cta_secondary": "Call or text (469) 833-3033",
     "cta_secondary_href": "sms:+14698333033",
     "based_in": "Based in DFW, Texas."
@@ -363,7 +363,7 @@
   "crm": {
     "eyebrow": "The Top Shelf CRM",
     "h1": "Everything your customers need from you, done from one app.",
-    "sub": "Answer the call, send the estimate, text the invoice, get paid on the customer's phone and ask for the review. It's $99 a month for 1 to 10 people, month to month.",
+    "sub": "Book the job, send the estimate, text the invoice, get paid on the customer's phone and ask for the review. $99 a month for 1 to 10 people, $199 for 11 to 25.", "sub_by": {"salon-spa": "Take the booking, send the reminder, get paid with the tip and ask for the review. $99 a month for 1 to 10 people, $199 for 11 to 25.", "auto-repair": "Book the car in, text the estimate, send the invoice, get paid on the customer's phone and ask for the review. $99 a month for 1 to 10 people, $199 for 11 to 25."},
     "benefit_groups": [
       {
         "title": "Never miss a job",
@@ -645,7 +645,7 @@
   "websites": {
     "eyebrow": "Professional websites",
     "h1": "A custom website for your business, $499 one time.",
-    "sub": "It looks right on a phone and you own it. Add the CRM, and an AI chat on your site answers questions and books appointments.",
+    "sub": "It looks right on a phone, you own it, and it works on its own. Add the CRM, and an AI chat on your site answers questions and books appointments.",
     "includes": [
       {"title": "A custom design, built by us", "body": "We design the site around your business, and it works on any phone."},
       {"title": "Built so Google can read it", "body": "Clear page titles, descriptions, headings and structure, so Google can tell what you do. This is part of the build. It isn't an ongoing SEO service."},
@@ -697,7 +697,7 @@
   "phone": {
     "eyebrow": "Top Shelf Phone",
     "h1": "Miss a call and still catch the customer.",
-    "sub": "One business number for your whole team. The AI answers when you can't, and every call and text lands in one shared inbox.", "hero_note": "{price} a month per line, added to your CRM. One line covers a team with several extensions, and another number is another {price}. Usage up to {price} a month is included, and anything over is billed as overage. Texting and missed-call text back already come with the CRM.",
+    "sub": "One business number for your whole team, and the AI answers when you can't. {price} a month per line, added to your CRM. That includes up to {price} of usage, and anything over is billed as overage.", "hero_note": "One line covers a team with several extensions, and another number is another {price}. Usage over the included {price} is billed as overage. Texting and missed-call text back already come with the CRM.",
     "covers_h": "What one line covers",
     "covers": [
       "One business number for the whole team, with several extensions",
@@ -928,7 +928,7 @@
   "ledgerpro": {
     "eyebrow": "LedgerPro",
     "h1": "Paid in the CRM. Already in your books.",
-    "sub": "Nobody types it in twice. LedgerPro is bookkeeping for {price} a month, added to your CRM. It isn't sold on its own.",
+    "sub": "LedgerPro is bookkeeping for {price} a month, added to your CRM. Nobody types a payment in twice, and your bank transactions, receipts and mileage sit in the same books. It isn't sold on its own.",
     "feed": {
       "h": "Your CRM payments go into your books",
       "body": "Your CRM already holds what you billed and what got paid. The CRM feed sends those payments and invoices into LedgerPro, so you don't type them in twice."
@@ -1044,7 +1044,7 @@
 
   "industries": {
     "h1": "See it set up for your kind of business.",
-    "sub": "Pick yours to see a sample website and a sample CRM with the same name and look, the way yours would have.",
+    "sub": "Pick your business. See a sample website and CRM that match, the way yours will.",
     "picker": {
       "label": "Pick your industry",
       "h": "See your business",
@@ -1314,7 +1314,7 @@
     "title": "Top Shelf pricing: the CRM by team size, plus phone, LedgerPro and a $499 website",
     "desc": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 for 11 to 25. Phone is an add-on by the line, LedgerPro is $50, and a website is $499 one time. No setup fee, no contract.",
     "eyebrow": "Pricing",
-    "h1": "One price for your whole team.",
+    "h1": "One price for your team, not per person.", "usage_short": "Includes up to $99 of usage. Anything over is billed as overage.",
     "sub": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Add a phone line or LedgerPro if you want them. No setup fee and no contract.", "total_cta": "Add up your total",
     "bundle": {
       "h": "Your monthly total",
@@ -1410,8 +1410,8 @@
     "title": "Contact Top Shelf: tell us about your business and get a demo",
     "desc": "Fill out a short form. We call you to hear how you run things, then send you a demo of the Top Shelf CRM.",
     "eyebrow": "Contact",
-    "h1": "Tell us about your business.",
-    "sub": "Setup is free, and we move your customer list over for you. Fill out the form and we call you, then send you a demo.",
+    "h1": "Tell us about your business. We'll set it up free.", "list_note": "We move your customer list over for you, notes and all.",
+    "sub": "Fill out the form and we call you, then send you a demo.",
     "form_h": "Your details",
     "name": "Your name",
     "business": "Business name",

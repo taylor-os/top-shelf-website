@@ -12,27 +12,39 @@
   var webLink = root.querySelector("[data-web-link]");
   var cur = 0;
 
+  var turn = 0, shots = root.querySelector(".syb-shots"), row = chips[0].parentNode;
+
   function pick(i, focus) {
     cur = i;
-    var c = chips[i];
+    var c = chips[i], mine = ++turn;
     chips.forEach(function (b, j) {
       b.setAttribute("aria-checked", j === i ? "true" : "false");
       b.tabIndex = j === i ? 0 : -1;
     });
     if (focus) c.focus({ preventScroll: true });
-    var name = c.getAttribute("data-business");
-    biz.textContent = name;
-    line.textContent = c.getAttribute("data-line");
+    row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; // phones: one row that swipes
+    // the old pictures stay up until the new ones are ready, so a screen is never empty.
     // srcset goes with src: on its own, src leaves the old picture up on big and sharp screens
-    JSON.parse(c.getAttribute("data-pics")).forEach(function (p, j) {
-      pics[j].srcset = p[1];
-      pics[j].src = p[0];
-      pics[j].closest(".dev").classList.remove("is-missing");
-      pics[j].alt = (j % 2 ? "Sample CRM" : "Sample website") + (j > 1 ? " on a phone: " : ": ") + name;
+    var list = JSON.parse(c.getAttribute("data-pics"));
+    Promise.all(list.map(function (p, j) {
+      if (!pics[j].offsetWidth) return 0; // hidden at this size
+      var im = new Image(); im.sizes = pics[j].sizes; im.srcset = p[1]; im.src = p[0];
+      return im.decode().catch(function () {});
+    })).then(function () {
+      if (mine !== turn) return;
+      var name = c.getAttribute("data-business"), slug = c.getAttribute("data-slug");
+      biz.textContent = name;
+      line.textContent = c.getAttribute("data-line");
+      shots.style.cssText = c.getAttribute("data-zoom");
+      list.forEach(function (p, j) {
+        pics[j].srcset = p[1];
+        pics[j].src = p[0];
+        pics[j].closest(".dev").classList.remove("is-missing");
+        pics[j].alt = (j % 2 ? "Sample CRM" : "Sample website") + (j > 1 ? " on a phone: " : ": ") + name;
+      });
+      crmLink.href = "industries/" + slug + "-crm.html";
+      webLink.href = "industries/" + slug + "-website.html";
     });
-    var slug = c.getAttribute("data-slug");
-    crmLink.href = "industries/" + slug + "-crm.html";
-    webLink.href = "industries/" + slug + "-website.html";
   }
 
   // Until someone picks, it walks through the industries by itself. A pick stays put.
@@ -46,7 +58,7 @@
       if (document.hidden) return;
       pick((cur + 1) % chips.length);
       if (!--left) stop();
-    }, 6000);
+    }, 9000);
   }
   play.addEventListener("click", function () { if (timer) { left = 0; stop(); } else { left = chips.length; seen = true; start(); } });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -56,15 +68,17 @@
 
   // keep the floating buttons off the pictures, and open on the trade picked on another page
   new IntersectionObserver(function (x) { document.documentElement.classList.toggle("hs-on", x[0].isIntersecting); }).observe(show);
-  var TRADE = { "home-services": "Home services", "salon-spa": "Salon", "auto-repair": "Auto shop" }, was = "";
+  // the picked trade also leads the list further down the page
+  function lead(slug) { var r = document.getElementById(slug); if (r) r.parentNode.prepend(r); }
+  var was = "";
   try { was = localStorage.getItem("ts-trade"); } catch (e) {}
-  chips.forEach(function (b, i) { if (was && TRADE[b.getAttribute("data-slug")] === was) { left = 0; pick(i); } });
+  chips.forEach(function (b, i) { if (was && b.getAttribute("data-slug") === was) { left = 0; pick(i); lead(was); } });
 
   chips.forEach(function (b, i) {
     b.addEventListener("click", function () { left = 0; stop(); pick(i, true);
-      // on a phone the pictures sit below the twelve chips, so a tap brings them up
+      // on a phone the pictures can sit below the fold, so a tap brings them up
       if (show.getBoundingClientRect().top > innerHeight * 0.55) show.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      var t = TRADE[b.getAttribute("data-slug")]; try { if (t) localStorage.setItem("ts-trade", t); } catch (e) {} });
+      var t = b.getAttribute("data-slug"); lead(t); try { localStorage.setItem("ts-trade", t); } catch (e) {} });
   });
   root.querySelector('[role="radiogroup"]').addEventListener("keydown", function (e) {
     var last = chips.length - 1, i = cur;
