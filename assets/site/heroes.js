@@ -2,10 +2,6 @@
    (draw(t)), so pausing, replaying and jumping to the end are all the same call. */
 (function () {
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var FMT = {
-    usd: function (n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); },
-    int: function (n) { return String(Math.round(n)); }
-  };
   var each = function (r, s, f) { [].forEach.call(r.querySelectorAll(s), f); };
 
   function parts(st) {
@@ -26,11 +22,11 @@
       });
     });
     add("num", function (el, a) {
-      var list = JSON.parse(a), f = FMT[el.getAttribute("data-fmt")];
+      var list = JSON.parse(a);
       out.push(function (t) {
         var v = list[0][1];
         list.forEach(function (s) { if (t >= s[0]) { var k = Math.min(1, (t - s[0]) / 0.5); v = s[1] + (s[2] - s[1]) * k; } });
-        el.textContent = f(v);
+        el.textContent = Math.round(v);
       });
     });
     add("tap", function (el, a) { out.push(function (t) { el.classList.toggle("tap", t >= +a && t < +a + 0.6); }); });
