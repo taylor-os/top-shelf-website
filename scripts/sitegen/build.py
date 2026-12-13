@@ -768,7 +768,7 @@ def crm():
 <section class="hero hero-page hero-split">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(c["eyebrow"])}<h1 class="h1 h-split" data-by="{e(json.dumps(c["h1_by"]))}">{split_words(c["h1"])}</h1>
-  <div class="hero-side"><p class="lede hero-sub" data-by="{e(json.dumps(c["sub_by"]))}">{e(c["sub"])}</p>{ctas(cx)}</div></div>
+  <div class="hero-side"><p class="lede hero-sub" data-by="{e(json.dumps(c["sub_by"]))}">{e(c["sub"])}</p>{ctas(cx, note=False)}</div></div>
   {heroes.crm()}
 </section>
 <section class="sec groups"><div class="wrap">{"".join(groups)}{panels}</div></section>
@@ -877,7 +877,7 @@ def phone_page():
   {heroes.phone_line(e(px(ph["hero_note"])))}
 </section>
 <section class="sec" id="covers"><div class="wrap two"><div><h2 class="h2 reveal">{e(ph["covers_h"])}</h2><ul class="ticks">{ticks([px(i) for i in ph["covers"]])}</ul></div>
-  <div class="group-vis">{by_trade(cx, live_shot(cx, "fp-inbox-open-d", inbox["device"], inbox["role"]), auto_repair="fp-6-ai-call-thread-m.webp")}</div></div></section>
+  <div class="group-vis">{by_trade(cx, live_shot(cx, "fp-inbox-open-d", inbox["device"], inbox["role"]), salon_spa="fp-6-text-thread-m.webp", auto_repair="fp-6-ai-call-thread-m.webp")}</div></div></section>
 <section class="sec" id="features"><div class="wrap"><h2 class="h2 reveal">{e(ph["features_h"])}</h2><p class="lede reveal">{e(ph["features_sub"])}</p>
   <div class="incs">{feats}</div>{panels}</div></section>
 <section class="sec" id="price"><div class="wrap narrow"><h2 class="h2 reveal">{e(px(ph["price_h"]))}</h2>
@@ -916,7 +916,7 @@ def ledgerpro():
 </section>
 <section class="sec" id="feed"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["feed"]["h"])}</h2><p class="lede reveal">{e(lp["feed"]["body"])}</p></div></section>
 {feats}
-<section class="sec" id="isnt"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["isnt"]["h"])}</h2><ul class="ticks">{ticks(lp["isnt"]["items"])}</ul></div></section>
+<section class="sec" id="isnt"><div class="wrap narrow"><h2 class="h2 reveal">{e(lp["isnt"]["h"])}</h2><ul class="ticks">{"".join(f'<li><span class="x" aria-hidden="true"></span><span>{e(i)}</span></li>' for i in lp["isnt"]["items"])}</ul></div></section>
 <section class="sec" id="connects"><div class="wrap two"><div><h2 class="h2 reveal">{e(lp["connects"]["h"])}</h2><p class="lede reveal">{e(lp["connects"]["body"])}</p>
   <p class="reveal"><a class="more" href="crm.html">See the CRM →</a></p></div>
   <div class="group-vis">{live_shot(cx, "fp-ledgerpro-bank-live-d", "desktop", "LedgerPro · Banking")}</div></div></section>
@@ -994,10 +994,9 @@ def pricing_page():
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-duo hero-team"><div class="wrap hero-in">{eyebrow(pp["eyebrow"])}<h1 class="h1 h-split">{split_words(pp["h1"])}</h1>
-  <p class="lede hero-sub"{by(pp, "sub_by")}>{e(pp["sub"])}</p>{ctas(cx)}</div>{heroes.pricing(*(t["price"] for t in pr["plan"]["tiers"][:2]), ADDON["phone"]["label"], ADDON["ledgerpro"]["label"], SITE_PRICE, pp["usage_short"], pp["covers"], pp["covers_by"], pp["total_cta"])}</div>
+  <p class="lede hero-sub"{by(pp, "sub_by")}>{e(pp["sub"])}</p>{ctas(cx, note=False).replace("btn btn-main", "btn btn-ghost")}</div>{heroes.pricing(*(t["price"] for t in pr["plan"]["tiers"][:2]), ADDON["phone"]["label"], ADDON["ledgerpro"]["label"], SITE_PRICE, pp["usage_short"], pp["covers"], pp["covers_by"], pp["total_cta"])}</div>
 </section>
-<section class="sec" id="bundle-sec"><div class="wrap narrow">
-  <h2 class="h2 reveal" id="bundle-h">{e(bd["h"])}</h2>
+<section class="sec" id="bundle-sec"><div class="wrap narrow"><details class="bmore"><summary><h2 class="h2" id="bundle-h">{e(bd["h"])}</h2></summary>
   <p class="lede reveal">{e(bd["crm_note"])}</p>
   <form id="bundle" class="bundle reveal" aria-labelledby="bundle-h">
     <div class="bopt bopt-plan"><div class="bopt-h"><p class="bopt-name">{e(pr["plan"]["name"])}</p>{plus("crm")}</div>
@@ -1008,11 +1007,12 @@ def pricing_page():
     <div class="bopt"><div class="bopt-h"><label class="chk"><input type="checkbox" name="ledgerpro"><span>{e(bd["ledgerpro_label"])}</span></label>{plus("ledgerpro")}</div>
       <p>{e(fill(bd["ledgerpro_body"]))}</p></div>
     <p class="btotal"><output id="bundle-total" aria-live="polite">{e(first)}</output> <span>{e(bd["total_label"])}</span></p>
+    <p><a class="btn btn-main" href="contact.html?want=crm" data-go>Start with this total</a></p>
   </form>{panels}
   <noscript><ul class="ticks">{ns}</ul></noscript>
   <p class="fine reveal">{e(bd["total_note"])}</p>
   <p class="example reveal">{e(bd["example"])}</p>
-  <p class="fine reveal">{fill(e(bd["call_note"]))}</p>
+  <p class="fine reveal">{fill(e(bd["call_note"]))}</p></details>
 </div></section>
 <section class="sec" id="website"><div class="wrap narrow">
   <div class="group-h reveal"><h2 class="h2">{e(wb["h"])}</h2>{plus("website")}</div><p class="lede reveal">{e(wb["lede"])}</p>
@@ -1072,7 +1072,7 @@ AI_SHOWN = ("home-services", "restaurants", "medical-dental", "legal", "vet")  #
 TIPS = {"home-services": (.275, .395, .22, .16, "Booked by AI at 2 AM"), "car-lots": (.424, .286, .12, .08, "Who to call about a payment"),
         "auto-repair": (.177, .41, .143, .215, "2 of 3 repairs approved"), "auto-detailing": (.175, .545, .462, .115, "Sent, waiting on their OK"),
         "real-estate": (.176, .2, .506, .1, "Deadlines, soonest first"), "fitness": (.286, .296, .08, .074, "On now, and full"),
-        "salon-spa": (.5, .19, .103, .5, "A booth renter's booked times, beside yours"), "restaurants": (.405, .41, .095, .19, "Full at 7:00 and 7:30"),
+        "salon-spa": (.5, .19, .103, .5, "A booth renter's booked times, beside yours"), "restaurants": (.4085, .41, .087, .19, "Full at 7:00 and 7:30"),
         "medical-dental": (.187, .578, .26, .054, "An open hour to fill"), "legal": (.477, .395, .262, .068, "Missed call, texted back"),
         "retail": (.565, .322, .085, .05, "Send a pay link"), "vet": (.18, .637, .43, .054, "Missed call, then booked")}
 
@@ -1088,7 +1088,7 @@ def zoom_css(slug):
 
 PH = 100 * 1266 / 800  # the phone shows the top 800 of a 585 by 1266 picture (classic.css)
 # the same on the phone screen: how far it slides up, then x, y, width, height (parts of the whole picture) and what it is
-TIPS_M = {"home-services": (0, .035, .115, .925, .27, "That 2 AM call, paid at the door"), "car-lots": (0, .035, .12, .93, .105, "A lead nobody has called yet"),
+TIPS_M = {"home-services": (0, .035, .115, .925, .27, "That 2 AM call, ready to pay at the door"), "car-lots": (0, .035, .12, .93, .105, "A lead nobody has called yet"),
           "auto-repair": (.12, .035, .297, .925, .247, "They approve it job by job"), "auto-detailing": (0, .055, .303, .89, .062, "The clock on this job"),
           "real-estate": (0, .05, .42, .46, .06, "One tap to the buyer"), "fitness": (0, .03, .192, .94, .058, "Someone's first class"),
           "salon-spa": (0, .06, .292, .88, .095, "The client's color formula, saved"), "restaurants": (.1, .03, .35, .94, .056, "An allergy, seen before they order"),
@@ -1129,7 +1129,7 @@ def picker(cx):
   <div class="syb-chips" role="radiogroup" aria-label="{e(pk["label"])}">{"".join(chips)}</div>
   <div class="syb-show" aria-live="polite">
     <div class="syb-top"><p class="syb-biz"><span class="h3" data-biz>{e(p["business"])}</span> <span data-line>{e(line)}</span></p>
-      <div class="ctas"><a class="btn btn-main" href="{B["cta_primary_href"]}">{e(B["cta_primary"])}</a><a class="more" data-crm-link href="industries/{p["slug"]}-crm.html">{e(pk["crm_link"])} →</a></div>
+      <div class="ctas"><a class="btn btn-main" href="{B["cta_primary_href"]}">{e(B["cta_primary"])}</a><a class="more" data-crm-link href="industries/{p["slug"]}-crm.html"><span data-ind>See the {e(p["industry_label"])} CRM →</span></a></div>
       <p class="syb-ai">{e(pk["ai_note"])}</p></div>
     <div class="syb-shots" style="{zoom_css(p["slug"])}"><p class="syb-tip"><b>{e(TIPS[p["slug"]][4])}</b><b>{e(TIPS_M[p["slug"]][5])}</b></p>
       {"".join(four)}
@@ -1373,7 +1373,7 @@ def contact():
   {field("users", k["users"], f'<select id="users" name="users">{users}</select>')}</div>
   {field("need", k["need"], f'<textarea id="need" name="need" placeholder="{e(k["need_ph"])}" data-ph="{e(json.dumps(k["need_by"]))}"></textarea>', True)}</details>
   <div class="cf-consent"><input type="checkbox" id="sms-consent" name="sms_consent" value="yes"><label for="sms-consent">{e(k["consent"])} {e(k["consent_see"])} <a href="privacy.html">{e(k["consent_privacy"])}</a>, <a href="terms.html">{e(k["consent_terms"])}</a> {e(k["consent_and"])} <a href="privacy.html#sms-terms">{e(k["consent_sms"])}</a>.</label></div>
-  <button type="submit" class="btn btn-main">{e(k["submit"])}</button>
+  <button type="submit" class="btn btn-main">{e(k["submit"])}</button><p class="cf-safe">{e(k["fine"])}</p>
   <p id="form-error" class="cf-error" role="alert" hidden><span id="form-error-lead"></span> {reach(k["error_tail"])}</p>
 </form>'''
     cp = PANELS["contact"]
@@ -1390,7 +1390,7 @@ def contact():
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap contact-top"><div class="hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split for-crm">{split_words(k["h1"])}</h1><p class="h1 for-web" role="heading" aria-level="1">{e(k["h1_web"])}</p>
   <p class="lede hero-sub for-crm">{e(k["sub"])}</p><p class="lede hero-sub for-web">{e(k["sub_web"].format(site=SITE_PRICE))}</p><div class="ctas"><a class="btn btn-ghost" href="{B["phone_href"]}">{e(B["cta_secondary"])}</a><a class="btn btn-ghost" href="booking.html">{e(k["book_link"][0].upper() + k["book_link"][1:])}</a></div>
-  <p class="contact-move for-crm">{e(k["list_note"])}</p><p class="contact-safe">{e(k["fine"])}</p></div>
+  <p class="contact-move for-crm"{by(k, "list_by")}>{e(k["list_note"])}</p><p class="contact-safe">{e(k["fine"])}</p></div>
   <figure class="contact-shot for-web">{shots}<figcaption>Sample website</figcaption></figure>{heroes.contact()}<div id="form">{form}</div></div>
 </section>
 <section class="sec" id="next"><div class="wrap">
@@ -1402,8 +1402,8 @@ def contact():
   </div>
 </div></section>
 <section class="sec" id="customer-side"><div class="wrap two">
-  <div><h2 class="h2 reveal">{e(cu["h"])}</h2><p class="lede reveal">{e(cu["body"])}</p><p class="reveal"><a class="more" href="crm.html">{e(cu["link"])} →</a></p></div>
-  <div class="group-vis">{live_shot(cx, "fp-estimate-hub-live-m", est["device"], est["role"])}</div></div></section>
+  <div><h2 class="h2 reveal">{e(cu["h"])}</h2><p class="lede reveal"{by(cu, "body_by")}>{e(cu["body"])}</p><p class="reveal"><a class="more" href="crm.html">{e(cu["link"])} →</a></p></div>
+  <div class="group-vis">{by_trade(cx, live_shot(cx, "fp-estimate-hub-live-m", est["device"], est["role"]), salon_spa="fp-5-booking-m.webp", auto_repair="fp-5-customer-estimate-m.webp")}</div></div></section>
 '''
     return shell(cx, "contact.html", k["title"], k["desc"], body, "contact.html", scripts=["assets/site/contact.js"])
 

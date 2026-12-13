@@ -34,8 +34,8 @@ def test_hero_prices_come_from_the_plan():
     hero = doc[doc.index('class="hs-seats"'):doc.index('class="hs-ctl"')]
     a, b = re.split(r'class="hs-seats">', hero)[-2:]
     adds = [str(build.ADDON[k]["price"]) for k in ("phone", "phone", "ledgerpro")] + [build.SITE_PRICE.lstrip("$")]  # the line, the usage it includes, the books, the website
-    assert re.findall(r"\$(\d+)", check.visible_text(a)) == [tiers[0], tiers[1], tiers[0], *adds]  # 10 people, what 11 to 25 costs, the total before any are tapped, the add-ons
-    assert re.findall(r"\$(\d+)", check.visible_text(b)) == [tiers[1], tiers[1], *adds]  # 12 people
+    assert re.findall(r"\$(\d+)", check.visible_text(a)) == [tiers[0], tiers[0], *adds, tiers[0]]  # 10 people, the total before any are tapped, the add-ons, the button
+    assert re.findall(r"\$(\d+)", check.visible_text(b)) == [tiers[1], tiers[1], *adds, tiers[1]]  # 12 people
     assert "Sample data" not in hero
 
 

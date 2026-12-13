@@ -71,6 +71,7 @@ ul{margin:0;padding:0;list-style:none}button{font-family:inherit;cursor:pointer;
 .btn--plum{background:var(--plum);color:var(--cream);box-shadow:0 10px 26px rgba(91,59,94,.22)}
 .btn--plum:hover{background:var(--plum-600);transform:translateY(-2px);box-shadow:0 16px 36px rgba(91,59,94,.3)}
 .btn--ghost{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--line)}
+.hero .btn--ghost{background:var(--cream)}
 .btn--ghost:hover{box-shadow:inset 0 0 0 1.5px var(--plum);transform:translateY(-2px)}
 .btn--on-plum{background:var(--cream);color:var(--plum)}
 .btn--on-plum:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}

@@ -36,7 +36,7 @@
       var name = c.getAttribute("data-business"), slug = c.getAttribute("data-slug");
       wide(true); setTimeout(wide, 900); // the whole screen first, then it moves in to a part you can read
       biz.textContent = name;
-      line.textContent = c.getAttribute("data-line"); root.querySelector(".syb-ai").hidden = !c.hasAttribute("data-ai");
+      line.textContent = c.getAttribute("data-line"); root.querySelector("[data-ind]").textContent = "See the " + c.textContent + "\u00a0CRM\u00a0→"; root.querySelector(".syb-ai").hidden = !c.hasAttribute("data-ai");
       tips[0].textContent = c.getAttribute("data-tip"); tips[1].textContent = c.getAttribute("data-tip-m");
       shots.style.cssText = c.getAttribute("data-zoom");
       list.forEach(function (p, j) {

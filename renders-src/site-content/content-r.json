@@ -363,7 +363,7 @@
   "crm": {
     "eyebrow": "The Top Shelf CRM",
     "h1": "Booked, approved and paid, all by text.", "h1_by": {"salon-spa": "Tired of no-shows? Take the deposit, send the reminder.", "auto-repair": "Estimates approved and invoices paid, right from their phone."},
-    "sub": "Book the job, send the estimate, get paid and ask for the review. $99 a month for 1 to 10 people, $199 for 11 to 25.", "sub_by": {"salon-spa": "Reminders go out on their own, clients confirm by text, and you get paid with the tip. $99 a month for 1 to 10 people, $199 for 11 to 25.", "auto-repair": "Book the car in, get the estimate approved on the customer's phone, and get paid there too. $99 a month for 1 to 10 people, $199 for 11 to 25."},
+    "sub": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo.", "sub_by": {"salon-spa": "Clients confirm by text and pay with the tip. $99 a month for 1 to 10 people, $199 for 11 to 25. We call you, then send a demo.", "auto-repair": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo."},
     "benefit_groups": [
       {
         "title": "Never miss a job", "title_by": {"salon-spa": "Never miss a booking"},
@@ -645,7 +645,7 @@
   "websites": {
     "eyebrow": "Professional websites",
     "h1": "A custom website for your business, $499 one time.", "h1_by": {"salon-spa": "A website as good as your work, $499 one time.", "auto-repair": "A website your shop can be proud of, $499 one time."},
-    "sub": "No monthly fee to us. You own it and pay its upkeep, such as the server, directly. Add the CRM, and an AI chat on your site answers questions and books appointments.",
+    "sub": "No monthly fee to us. You own it and pay for its hosting directly. With the CRM, an AI chat answers questions and books.",
     "includes": [
       {"title": "A custom design, built by us", "body": "We design the site around your business, and it works on any phone."},
       {"title": "Built so Google can read it", "body": "Clear page titles, descriptions, headings and structure, so Google can tell what you do. This is part of the build. It isn't an ongoing SEO service."},
@@ -658,7 +658,7 @@
       "h": "Just want a website?",
       "body": "You can buy the website on its own. It's $499, paid once, and you don't need the CRM."
     },
-    "chat_note": "The AI chat comes with the CRM, {crm} a month for 1 to 10 people or {big} for 11 to 25. The website is {site} one time and works without it.",
+    "chat_note": "Yours is built for your business; these are samples. The AI chat comes with the CRM, {crm} a month for 1 to 10 people or {big} for 11 to 25. The website is {site} one time and works without it.",
     "with_crm": {
       "h": "Pair it with the CRM",
       "body": "With the CRM, every request someone sends from your site lands in it, ready for a call back. The AI chat on your website can book appointments into the CRM too, and that works without the phone plan. AI call answering needs the phone line."
@@ -697,7 +697,7 @@
   "phone": {
     "eyebrow": "Top Shelf Phone",
     "h1": "Miss a call and still catch the customer.", "h1_by": {"salon-spa": "Hands in color? The phone still gets answered.", "auto-repair": "Under a car? The phone still gets answered."},
-    "sub": "The AI answers when you can't and puts the booking on your calendar. {price} a month per line with the CRM, up to {price} of usage included. Anything over is billed as overage.", "usage_note": "One business number for your whole team. For 1 to 10 people, the CRM and one line together are $198 a month.", "hero_note": "Our $35 sample month: 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI and a low-volume texting campaign. One line covers a team with several extensions, and another number is another {price}. Over the included {price}, you pay the overage.",
+    "sub": "The AI answers when you can't and puts the booking on your calendar. {price} a month per line with the CRM, up to {price} of usage included. Anything over is billed as overage.", "usage_note": "One business number for your whole team. The CRM and one line together are $198 a month for 1 to 10 people. For 11 to 25, it's $199 plus $99.", "hero_note": "Our sample month used about $35 of the $99: 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI and a small texting campaign. Anything over the $99 is billed as overage. One line covers a team with several extensions, and another number is another $99.",
     "covers_h": "What one line covers",
     "covers": [
       "One business number for the whole team, with several extensions",
@@ -928,7 +928,7 @@
   "ledgerpro": {
     "eyebrow": "LedgerPro",
     "h1": "Paid in the CRM. Already in your books.", "h1_by": {"salon-spa": "Cuts, color and tips. Already in your books.", "auto-repair": "Brakes paid for. Already in your books."},
-    "sub": "LedgerPro is bookkeeping for {price} a month on top of your CRM: $149 a month in all for 1 to 10 people. Your bank transactions, receipts and mileage sit in the same books.", "sub_by": {"salon-spa": "LedgerPro is bookkeeping for {price} a month on top of your CRM: $149 a month in all for 1 to 10 people. Your bank transactions and receipts sit in the same books."}, "hero_note": "LedgerPro goes with the CRM and isn't sold on its own. It's the same $50 for LedgerPro on either plan, whatever your team size.",
+    "sub": "LedgerPro is {price} a month on top of your CRM, whatever your team size. Your accountant gets a read-only login.", "sub_by": {"salon-spa": "LedgerPro is {price} a month on top of your CRM, whatever your team size. Your accountant gets a read-only login."}, "hero_note": "That's $149 a month in all for 1 to 10 people. For 11 to 25, it's $199 plus $50 for LedgerPro. It goes with the CRM and isn't sold on its own.",
     "feed": {
       "h": "Your CRM payments go into your books",
       "body": "Your CRM already holds what you billed and what got paid. The CRM feed sends those payments and invoices into LedgerPro, so you don't type them in twice."
@@ -1318,9 +1318,9 @@
     "desc": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 for 11 to 25. Phone is an add-on by the line, LedgerPro is $50, and a website is $499 one time. No setup fee, no contract.",
     "eyebrow": "Pricing",
     "h1": "One flat price for your whole team. Not per person.", "covers": "Booking, texts, estimates, invoices, payments.", "covers_by": {"salon-spa": "Booking, deposits, reminders, checkout, tips.", "auto-repair": "Booking, estimates, approvals, invoices, payments."}, "usage_short": "Up to $99 of usage included. Anything over is billed as overage.",
-    "sub": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Only people who log in count. Leave any time with 30 days notice, and take your data free.", "sub_by": {"salon-spa": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Only people who log in count, booth renters too. Leave any time with 30 days notice, and take your data free."}, "total_cta": "Need more phone lines?",
+    "sub": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Leave any time with 30 days notice, and take your data free.", "sub_by": {"salon-spa": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Leave any time with 30 days notice, and take your data free."}, "total_cta": "Need more than one phone line?",
     "bundle": {
-      "h": "Your monthly total",
+      "h": "Need more than one phone line?",
       "users_label": "Team size",
       "users": {
         "1-10": "1 to 10 people",
@@ -1415,7 +1415,7 @@
     "eyebrow": "Contact",
     "h1": "Tell us about your business. We'll set up your CRM free.",
     "h1_web": "Tell us about your business. We'll call to talk through your website.",
-    "sub_web": "Fill out the form and Taylor calls you. A custom website is {site} one time, and you own it.", "list_note": "We move your customer list over for you, free, notes and all.",
+    "sub_web": "Fill out the form and Taylor calls you. A custom website is {site} one time, and you own it.", "list_note": "We move your customer list over for you, free, notes and all.", "list_by": {"salon-spa": "We move your client list over for you, free, notes and all."},
     "sub": "Fill out the form. Taylor calls you to hear how you run things, then sends you a demo.",
     "form_h": "Your details",
     "name": "Your name",
@@ -1483,6 +1483,7 @@
     "customer": {
       "h": "What your customers see",
       "body": "In the demo you see both sides of the CRM. This is your customer's side: the estimate comes by text, and they pick an option and approve it on their phone.",
+      "body_by": {"salon-spa": "In the demo you see both sides of the CRM. This is your client's side: they pick a time, see your deposit rules, and book from their phone.", "auto-repair": "In the demo you see both sides of the CRM. This is your customer's side: the estimate comes with photos, and they approve or decline each job on their phone."},
       "link": "See everything the CRM does"
     }
   },

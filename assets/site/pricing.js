@@ -37,7 +37,10 @@ if (typeof document !== "undefined") {
         var mine = b.parentNode, n = mine.querySelector("[data-sum-note]");
         mine.hidden = s === null || !(web || form.phone.checked || form.ledgerpro.checked);
         b.textContent = "$" + s;
-        n.textContent = "a month in all" + (web ? ", plus $" + PRICES.website + " one time" : " for " + ["1 to 10", "11 to 25"][i] + " people");
+        var sum = ["$" + PRICES.crm[["1-10", "11-25"][i]]].concat(form.phone.checked ? "$" + (s - PRICES.crm[["1-10", "11-25"][i]] - (form.ledgerpro.checked ? PRICES.ledgerpro : 0)) : [], form.ledgerpro.checked ? "$" + PRICES.ledgerpro : []);
+        n.textContent = "a month" + (sum.length > 1 ? ": " + sum.join(" + ") : "") + (web ? ", plus $" + PRICES.website + " one time" : "");
+        var go = b.closest(".hs-st").querySelector("[data-go]");
+        go.textContent = mine.hidden ? "Start with the CRM, " + sum[0] + " a month" : "Start with this total";
       });
     }
     var web = false;
@@ -55,7 +58,7 @@ if (typeof document !== "undefined") {
       b.addEventListener("click", function () { var k = b.getAttribute("data-add"); if (k === "website") web = !web; else form[k].checked = !form[k].checked; update(); keep(); });
     });
     [].forEach.call(document.querySelectorAll("[data-go]"), function (a) { a.addEventListener("click", keep); });
-    form.addEventListener("input", update);
+    form.addEventListener("input", function () { update(); keep(); });
     form.addEventListener("change", function () { update(); keep(); });
     form.addEventListener("submit", function (ev) { ev.preventDefault(); });
     // the team size picked in the animation up top sets the calculator
@@ -64,6 +67,11 @@ if (typeof document !== "undefined") {
         form.users.value = ["1-10", "11-25"][i]; update(); keep();
       });
     });
+    // a team size picked before is still picked, and the link up top opens the full calculator
+    try { if (localStorage.getItem("ts-size") === "11-25") document.querySelectorAll(".hs-team .hs-tabs button")[1].click(); } catch (e) {}
+    var more = document.querySelector(".bmore"), open = function () { more.open = true; };
+    [].forEach.call(document.querySelectorAll("[data-total]"), function (a) { a.addEventListener("click", open); });
+    if (location.hash === "#bundle-sec") open();
     update();
   })();
 }

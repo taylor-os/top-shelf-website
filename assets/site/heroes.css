@@ -15,7 +15,7 @@
 @media (max-width:700px){.hs-tabs p{flex-basis:100%;margin:0;text-align:center}.hs-tabs{gap:7px}.hs-tabs button{padding:0 14px!important;font-size:.88rem!important}}
 .hs-tabs button{font:500 .92rem/1 var(--body);min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line2);background:none;color:var(--text);cursor:pointer}
 .hs-tabs button:hover{border-color:var(--acc-hi)}
-.hs-tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.hs-tabs button[aria-pressed=true]{background:rgba(201,168,106,.14);border-color:var(--acc-hi);box-shadow:inset 0 0 0 1px var(--acc-hi);color:var(--acc-hi);font-weight:600}
 .hs button:focus-visible{outline:2px solid var(--acc-hi);outline-offset:3px}
 .hs-ctl{display:flex;align-items:center;gap:14px;margin:14px auto 0;max-width:420px;font-size:.86rem;color:var(--muted)}
 .hs-play{flex:none;min-height:44px;min-width:104px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:none;color:var(--text2);font:400 .88rem/1 var(--body);cursor:pointer}
@@ -144,7 +144,7 @@
   .hs-row{min-height:52px;padding:5px 11px;gap:10px}.hs-row .hs-av{width:34px;height:34px;font-size:15px}.hs-row p{font-size:14px}.hs-row p b,.hs-row strong{font-size:16px}.hs-row em,.hs-day em{font-size:14px;padding:5px 8px}.hs-phone .hs-win .hs-row p{font-size:14px}
   .hs-st h5{font-size:16px;margin-top:4px}
   .hs-day,.hs-cal .hs-day{grid-template-columns:1fr;gap:6px}.hs-day li,.hs-cal .hs-day li{grid-template-columns:70px 1fr auto;min-height:50px;padding:5px 10px;gap:8px}.hs-day li>b{font-size:14.5px}.hs-day p{font-size:14px}.hs-day p b{font-size:16px}
-  .hs-phone .hs-day li:first-child,.hs-site{display:none}.hs-web .hs-phb{height:366px;transition:height .7s cubic-bezier(.2,.8,.2,1)}.hs-web .hs-phb.tall{height:552px}.hs-web .hs-chat{inset:70px 0 0}.hs-cal{left:10px;top:404px;width:370px}.hs-cal .hs-in{padding:9px 10px 10px;gap:6px}.hs-cal .hs-bar1{padding:9px 14px}
+  .hs-phone .hs-day li:first-child,.hs-site{display:none}.hs-web .hs-phb{height:290px;transition:height .7s cubic-bezier(.2,.8,.2,1)}.hs-web .hs-phb.tall{height:476px}.hs-web .hs-chat{inset:70px 0 0}.hs-cal{left:10px;top:328px;width:370px}.hs-cal .hs-in{padding:9px 10px 10px;gap:6px}.hs-cal .hs-bar1{padding:9px 14px}
   .hs-a .hs-winb,.hs-b .hs-winb,.hs-a .hs-in{height:auto}.hs-b .hs-in{gap:7px;padding:10px 12px 12px}.hs-a{left:10px;width:370px}.hs-a .hs-in{gap:7px}.hs-a .hs-row p{font-size:14px}.hs-a .hs-row p b{font-size:16px}.hs-foot2{display:none}.hs-a .hs-in{grid-template-rows:none}.hs-a .hs-row{min-height:46px;padding:2px 11px}.hs-b{left:10px;top:208px;width:370px}.hs-arrow{left:182px;top:204px;width:22px;rotate:90deg}.hs-fly{display:none}
   .hs-paid{gap:7px}.hs-total{font-size:16px}.hs-total b{font-size:20px}.hs-b .hs-in{gap:6px}.hs-paid{gap:6px}.hs-b .hs-row{min-height:45px;padding:2px 11px}.hs-b .hs-row p{font-size:14px}.hs-b .hs-row p b{font-size:15px}.hs-b .hs-row.hs-bank{min-height:58px}.hs-bank i{width:32px;height:32px}.hs-bank.on i::after{left:10px;top:5px;width:7px;height:13px;border-width:0 3px 3px 0}.hs-b .hs-bank p b{font-size:17px}.hs-b .hs-bank p{font-size:14px}
 }
@@ -159,7 +159,7 @@
   .classic .hero-split:has(.hs){padding-top:clamp(20px,2.2vw,32px)}.hero-split:has(.hs) .hero-in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.hero-split:has(.hs) .ctas{flex-wrap:nowrap}.hero-split:has(.hs) .hero-side .ctas{margin-top:16px}
   .classic .hero-page:has(.hero-team,.contact-top){padding-top:clamp(30px,3vw,48px)}
   .hero-team .h1{font-size:clamp(2.4rem,4.2vw,3.9rem)}.classic .contact-top .h1{font-size:clamp(2.2rem,3.3vw,3.1rem)}
-  .hero-page .hs.hero-stage{margin-top:20px}.hs-tabs{margin-bottom:12px}.hero-split:has(.hs) .eyebrow{display:none}.hs-phone{--top:400px}.hs-web{--top:404px}
+  .hero-page .hs.hero-stage{margin-top:20px}.hs-tabs{margin-bottom:12px}.hero-split:has(.hs) .eyebrow{display:none}.hs-phone{--top:400px}.hs-web{--top:328px}
 }
 @media (min-width:1024px) and (max-height:800px){.hero-page:has(.hs) .eyebrow{display:none}.classic .hero-split:has(.hs) .hero-in>.h1{font-size:2.2rem}.hero-split:has(.hs) .lede{font-size:1rem;line-height:1.5}
   /* short laptops: the tabs sit under the headline, so the scene starts higher */
@@ -212,5 +212,18 @@ p.h1.for-web{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter
 /* the longest label is wider than the sample phone, so it centers on the whole scene */
 @container (max-width:900px){.hs-web .hs-ph .hs-lb{margin-left:-40px;margin-right:-40px}}
 /* every line in the books waits in a dashed place until its turn */
-.hs-st .hs-b:has(.hs-paid) .hs-row.keep.off{visibility:visible;display:flex;opacity:1;transform:none;background:none;box-shadow:none;border:1px dashed #4a5d64}.hs-b:has(.hs-paid) .hs-row.keep.off>*{visibility:hidden}
+.hs-b .hs-row[data-w]::after{content:attr(data-w);position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--am);opacity:0}.hs-b .hs-row[data-w]{position:relative}.hs-b .hs-row.keep.off::after{opacity:.75}
+.hs-st .hs-b:has(.hs-paid) .hs-row.keep.off{visibility:visible;display:flex;opacity:1;transform:none;background:none;box-shadow:none;border:1px dashed #4a5d64}.hs-b:has(.hs-paid) .hs-row.keep.off>*{visibility:hidden}.hs-b .hs-rec{margin-top:8px}
 @container (min-width:901px){.hs-web .hs-ph .hs-lb{margin-left:-24px;margin-right:-24px}}
+.hs-m.cut,.hs-slots.cut{visibility:hidden}
+.hs.cold *,.hs.cold *::before,.hs.cold *::after{transition:none!important;animation:none!important}
+.hs-st .hs-bub{background-color:#f5a623}.hs-st[data-slug=salon-spa] .hs-bub{background-color:#5b3a5e;filter:none}.hs-st[data-slug=auto-repair] .hs-bub{background-color:#c8281e}
+@container (max-width:900px){.hs-phone .hs-row.aside{display:none}.hs-web .hs-chat{inset:56px 0 0}.hs-b .hs-rec{margin-top:6px}}
+@container (min-width:901px){.hs-heard>span{font-size:17px}.hs-heard small{font-size:16px}}
+/* pricing: the reassurance under the button */
+.hs-go small{display:block;margin-top:5px;text-align:center;font-size:14.5px;color:var(--text2)}.hs-mine span{font-size:17px}
+@media (max-width:1023px){.hero-team .hero-in>.ctas{display:none}}
+/* contact on a phone: the promise comes before the form */
+@media (max-width:1023px){.contact-top .contact-move.for-crm{display:block;margin:10px 0 0;font-size:.97rem}html.want-web .contact-top .contact-move.for-crm{display:none}}
+.hs-heard>span{text-wrap:balance}
+@container (max-width:900px){.hs-a .hs-foot2{display:none}.hs-st .hs-b{top:206px}.hs-st .hs-arrow{top:202px}}

@@ -10,6 +10,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "img", "websites")
 dirs = sys.argv[1:] or sorted(d for d in os.listdir(os.path.join(ROOT, "websites")) if os.path.isfile(os.path.join(ROOT, "websites", d, "index.html")))
 REVEAL = "[data-reveal],.reveal,.rv{opacity:1!important;transform:none!important}*{animation-duration:0s!important;transition:none!important}"
+# the pictures show the design, not a made-up star rating, a stand-in phone number or a scroll hint
+CLEAN = ".hero__rating,.hero__scroll,.hero__meta>span:last-child,.hero__badge:has(.stars){display:none!important}"
+CALL = "(()=>{const w=document.createTreeWalker(document.body,4);while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/(Call )?123-456-7890/,'Call us')})()"
 with sync_playwright() as p:
     b = p.chromium.launch()
     for d in dirs:
@@ -18,7 +21,7 @@ with sync_playwright() as p:
             pg = b.new_page(viewport={"width": vp[0], "height": vp[1]}, device_scale_factor=scale)
             pg.emulate_media(reduced_motion="reduce")
             pg.goto(Path(ROOT, "websites", d, "index.html").as_uri(), wait_until="load")
-            pg.add_style_tag(content=REVEAL); pg.wait_for_timeout(1200)
+            pg.add_style_tag(content=REVEAL + CLEAN); pg.evaluate(CALL); pg.wait_for_timeout(1200)
             raw = os.path.join(OUT, f"_{d}-{tag}.png"); pg.screenshot(path=raw); pg.close()
             full = Image.open(raw).convert("RGB"); os.makedirs(os.path.join(OUT, "4k"), exist_ok=True)
             for wd, dest in ((width, os.path.join(OUT, f"{d}-home-{tag}.webp")), (w4, os.path.join(OUT, "4k", f"{d}-home-{tag}.webp"))):

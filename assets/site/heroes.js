@@ -34,7 +34,7 @@
     try { was = localStorage.getItem("ts-trade"); } catch (e) {}
     var words = function (slug) { by.forEach(function (b) { var v = b[2][slug] || b[1]; if (b[0].textContent !== v) b[0].textContent = v; }); };
     var dur = function () { return +stages[cur].getAttribute("data-dur"); };
-    var draw = function (x) { draws[cur].forEach(function (f) { f(x); }); bar.style.transform = "scaleX(" + Math.min(1, x / dur()) + ")"; };
+    var draw = function (x) { draws[cur].forEach(function (f) { f(x); }); bar.style.transform = "scaleX(" + Math.min(1, x / dur()) + ")"; whole(); };
     var label = function () { btn.textContent = t >= dur() ? "Play again" : paused ? "Play" : "Pause"; };
     var show = function (i) {
       cur = i; t = 0;
@@ -45,6 +45,11 @@
       if (trade) each(document, "[data-for]", function (d) { var own = d.parentNode.querySelector(':scope > [data-for="' + tabs[i].getAttribute("data-slug") + '"]') || d.parentNode.querySelector("[data-for]"); d.hidden = d !== own; });
       each(root, "[data-hrefs]", function (a) { a.href = JSON.parse(a.getAttribute("data-hrefs"))[tabs[i].getAttribute("data-slug")] || a.href; });
     };
+    // a text that is only half in view would be a sliver at the top, so it waits out of sight
+    var whole = function () {
+      each(stages[cur], ".hs-msgs", function (m) { var top = m.getBoundingClientRect().top; each(m, ".hs-m,.hs-slots", function (x) { x.classList.toggle("cut", x.getBoundingClientRect().top < top - 1); }); });
+    };
+    root.addEventListener("transitionend", whole);
     var fit = function () { var w = box.clientWidth; stages.forEach(function (s) { if (s.offsetWidth) s.style.scale = w / s.offsetWidth; }); };
     function tick(now) {
       raf = 0;
@@ -64,12 +69,15 @@
     tabs.forEach(function (b, i) {
       b.addEventListener("click", function () {
         if (trade) try { localStorage.setItem("ts-trade", b.getAttribute("data-slug")); } catch (e) {}
-        show(i); fit();
+        root.classList.add("cold"); show(i); fit(); // the first frame appears at once, with no flash of the finished one
         if (calm) { draw(1e6); bar.style.transform = ""; } else { paused = false; draw(0); go(); }
+        void box.offsetWidth; root.classList.remove("cold");
         label();
         // on a phone, bring the whole scene up, with the buttons still showing
-        var more = Math.min(box.getBoundingClientRect().bottom - innerHeight + 16, b.getBoundingClientRect().top - 76);
-        if (innerWidth < 1024 && more > 8) scrollBy({ top: more, behavior: calm ? "auto" : "smooth" });
+        // (or leave the page alone when only a sliver is missing: the headline stays whole)
+        var more = box.getBoundingClientRect().bottom - innerHeight + 16, h1 = document.querySelector(".h1").getBoundingClientRect();
+        if (more > 48) more = Math.min(Math.max(more, h1.bottom - 64), b.getBoundingClientRect().top - 76);
+        if (innerWidth < 1024 && more > 48) scrollBy({ top: more, behavior: calm ? "auto" : "smooth" });
       });
     });
     if (!trade && was) words(was);

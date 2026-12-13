@@ -74,3 +74,8 @@
 /* small phones: the logo, the button and the menu stay on one row */
 @media (max-width:420px){.top-in{flex-wrap:nowrap;gap:8px}.classic .top .btn-sm{padding:0 .95rem;white-space:nowrap;letter-spacing:.02em}.top .menu-btn{padding:0 11px;gap:6px}.top .logo{gap:7px;font-size:1rem;white-space:nowrap}.top .logo img{width:30px;height:30px}}
 @media (max-width:345px){.top .logo span{position:absolute;clip-path:inset(50%)}}
+.bmore summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}.bmore summary::-webkit-details-marker{display:none}.bmore summary::after{content:"+";flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--acc);border-radius:50%;color:var(--acc-hi);font-size:1.5rem;line-height:1}.bmore[open] summary::after{content:"\2212"}.bmore summary .h2{margin:0}
+
+.cf-safe{margin:10px 0 0;text-align:center;font-size:.92rem;color:var(--text2)}.classic .cf-consent label{font-size:.9rem;line-height:1.5;color:var(--text2)}
+@media (min-width:1024px){.contact-shot img{max-height:calc(100svh - 470px);min-height:220px;object-fit:cover;object-position:top}}
+@media (min-width:1024px){.cf-safe{display:none}}
