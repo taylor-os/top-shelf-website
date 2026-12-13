@@ -62,3 +62,19 @@ def test_saved_frame_is_the_last_frame(page):
         wrong += [(c, "missing", tag[:140]) for c in ends - have]
         wrong += [(c, "left on", tag[:140]) for c in {r[1] for r in runs} - ends if c in have]
     assert not wrong, wrong
+
+
+def test_one_phone_and_one_laptop_everywhere():
+    """Every scene uses the site's own two frames, and no page sets a phone width of its own (only the thumbnails in cards are smaller)."""
+    root = Path(build.__file__).resolve().parents[2]
+    for page in ("crm.html", "websites.html", "phone.html", "ledgerpro.html"):
+        body = (root / page).read_text(encoding="utf-8")
+        scenes = body.split('class="hs-st"')[1:]
+        assert len(scenes) == 3, page
+        for x in scenes:
+            x = x.split('class="hs-ctl"')[0]
+            assert x.count('class="phone-body"') == 1 and x.count('class="lap-screen"') == 1 and x.count('class="lap-base"') == 1, page
+    css = "".join((root / "assets/site" / f).read_text(encoding="utf-8") for f in ("style.css", "classic.css", "heroes.css"))
+    own = [m[0] for m in re.finditer(r"([^{}]*\.(?:dev|sc|hero)-phone\s*)\{[^}]*(?<![-\w])width:(?!var\(--dp\))[^}]*\}", css)]
+    own = [x for x in own if not re.search(r"\.fan |data-sh|data-ly=", x)]  # the old looks nothing on the site uses
+    assert not own, own

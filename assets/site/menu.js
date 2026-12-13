@@ -34,7 +34,7 @@
     els.forEach(function (el) {
       var p = el.parentElement, cs = getComputedStyle(p);
       var w = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      el.style.zoom = wide.matches && w > 0 ? (w / +el.dataset.fit).toFixed(4) : "";
+      el.style.zoom = (wide.matches || el.dataset.fit < 400) && w > 0 ? (w / +el.dataset.fit).toFixed(4) : "";
     });
   }
   fit();

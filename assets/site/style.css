@@ -134,14 +134,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 .proof li{display:flex;align-items:center;gap:8px}
 .proof li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
 
-/* devices: the owner's approved Laptop C + Phone C (gold hairline); labels sit outside the screen */
+/* devices: the owner's approved Laptop C + Phone C (gold hairline); labels sit outside the screen.
+   One phone (585 by 1266) and one laptop (16:9) at one size on every page: --dp and --dl. Only the thumbnails in cards are smaller. */
+:root{--dp:min(250px,64vw);--dl:100%}
+@media (min-width:960px){:root{--dp:max(200px,min(100vh - 300px,620px)*.462);--dl:min(940px,calc(100vw - 240px),max(760px,calc((100vh - 450px)*1.97)))}}
 .dev{position:relative;margin:0}
 .dev img{display:block;width:100%}
 .lap-screen{margin:0 6%;padding:7px 7px 10px;background:#060606;border-radius:13px 13px 3px 3px;box-shadow:0 0 0 1px rgba(201,168,106,.6),0 40px 80px -40px rgba(0,0,0,.9)}
-.lap-screen img{border-radius:3px}
+.lap-screen img{border-radius:3px}@media (max-width:959px){.lap-screen{margin:0 3%}}
 .lap-base{position:relative;height:9px;margin-top:2px;background:linear-gradient(#2c2721,#120f0c 60%,#080706);border-top:1px solid rgba(201,168,106,.65);border-radius:1px 1px 12px 12px/1px 1px 8px 8px;box-shadow:0 30px 60px -22px rgba(201,168,106,.28)}
 .lap-base::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:15%;height:3px;border-radius:0 0 7px 7px;background:#050505}
-.dev-phone{max-width:300px;z-index:2}
+.dev-phone{width:var(--dp);z-index:2}.dev-lap{width:100%}
 .phone-body{padding:4px;border-radius:20px;background:#040404;box-shadow:0 0 0 1px rgba(201,168,106,.75),0 36px 70px -28px rgba(0,0,0,.85)}
 .phone-body img{border-radius:16px}
 .chip{display:block;width:max-content;max-width:88%;margin:12px 0 0 6%;font:500 .68rem/1.25 var(--mono);letter-spacing:.04em;color:var(--text);background:rgb(var(--bg-rgb) / .82);border:1px solid var(--line2);border-radius:99px;padding:6px 10px}
@@ -158,10 +161,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero:has(.hero-stage){padding-bottom:clamp(68px,8vw,112px)}
 /* the hero phone is small, so its label sits under it in one line instead of covering its screen */
 .hero-phone .chip{position:absolute;top:calc(100% + 10px);left:auto;right:0;margin:0;width:max-content;max-width:none;white-space:nowrap}
-.hero-desk{transform-origin:50% 100%;display:flex;flex-direction:column}
+.hero-desk{transform-origin:50% 100%;display:flex;flex-direction:column;max-width:var(--dl)}
 /* the desk label goes above the desk, so it never meets the phone label hanging under the phone */
 .hero-desk .chip{order:-1;margin:0 0 12px 6%;max-width:55%}
-.hero-phone{position:absolute;right:clamp(8px,4vw,60px);bottom:-8%;width:clamp(120px,21%,250px)}
+.hero-phone{margin:0 auto}
+@media (max-width:959px){.hero-stage:has(.hero-phone){display:grid;gap:30px}.hero-phone .chip{position:static;margin:12px auto 0}}
+@media (min-width:960px){.hero-stage:has(.hero-phone){max-width:calc(var(--dl) + var(--dp)*.7);min-height:calc(var(--dp)*2.17)}.hero-phone{position:absolute;right:20px;bottom:-34px}}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(22%,150px);background:linear-gradient(transparent,var(--bg));pointer-events:none}
 /* Linear-style hero (CRM pages): headline left, the pitch and buttons right, so the product shot
    starts inside the first screen instead of below the fold */
@@ -186,7 +191,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .beat-sub{color:var(--text);font-weight:600;margin:16px 0 6px}
 .beat-copy p:last-child{max-width:44ch}
 .beat-shot{display:flex;justify-content:center}
-.beat-shot .dev-phone{width:min(260px,72vw)}
 @media (min-width:860px){
   .beat{grid-template-columns:5fr 7fr}
 }
@@ -194,7 +198,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .stage.is-live .beats{position:relative;height:min(78vh,720px);margin-top:0}
 .stage.is-live .beat{position:absolute;inset:0 20px;grid-template-columns:5fr 7fr}
 /* phone sized from the viewport height so the whole device and its label fit the pinned stage */
-.stage.is-live .beat-shot .dev-phone{width:calc(min(70vh,640px) * .462);max-width:none}
+.stage.is-live .beat-shot .dev-phone{width:var(--dp)}
 .stage.is-live .beat-shot .dev-desk{width:100%}
 .stage.is-live .rail{display:flex;flex-direction:column;gap:14px;position:absolute;left:max(20px,calc((100vw - var(--wrap))/2 + 20px));bottom:7vh;font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);z-index:2}
 .stage.is-live .rail li{display:flex;align-items:center;gap:10px;transition:color .3s}
@@ -276,12 +280,11 @@ ul,ol{margin:0;padding:0;list-style:none}
   .group-vis{position:sticky;top:110px}
 }
 .group-vis{display:flex;flex-direction:column;align-items:center}
-.group-vis .dev-phone{width:min(280px,72vw)}
 .bens{display:grid;gap:20px;margin-top:30px}
 .bens li{border-left:2px solid var(--acc);padding-left:18px}
 .bens h4{font-size:1.08rem;letter-spacing:-.01em}
 .bens p{margin-top:6px}
-.wall{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.wall{display:grid;gap:20px;width:100%}@media (min-width:640px){.wall{grid-template-columns:1fr 1fr;gap:12px}}
 .two{display:grid;gap:56px}
 @media (min-width:900px){.two{grid-template-columns:1fr 1fr;gap:72px}}
 .ticks,.xs{display:grid;gap:14px;margin-top:28px}
@@ -310,7 +313,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .inc:has(> .more-btn){position:relative}
 .inc > .more-btn ~ h3,.inc-vis h3{padding-right:44px}
 /* a card with a phone screen beside its list (phone page: the shared text inbox) */
-.inc-vis .dev-phone{width:min(250px,64vw);margin:26px auto 0}
+.inc-vis .dev-phone{margin:26px auto 0}
 @media (min-width:760px){.inc-vis{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center}.inc-vis .dev-phone{margin:44px 0 0}}  /* clear of the + in the corner */
 @media (min-width:1100px){.inc-vis{grid-row:span 2}}
 .site-grid{display:grid;gap:28px;margin-top:44px}
@@ -321,8 +324,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .site-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.92rem}
 .site-links a{padding:6px 0}
 .web-pair{display:grid;gap:28px;align-items:end}
-@media (min-width:900px){.web-pair{grid-template-columns:3fr 1fr}}
-.web-m{justify-self:center;width:min(260px,70vw)}
+@media (min-width:900px){.web-pair{grid-template-columns:minmax(0,1fr) var(--dp)}}
+.web-m{justify-self:center}
 
 /* industries hub */
 .ind{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line);scroll-margin-top:96px}
@@ -334,7 +337,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (min-width:860px){.ind-vis{grid-template-columns:1fr 1fr;gap:26px}}
 .ind-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:24px}
 .ind-head .group-h h2{margin-left:0;margin-right:0}
-.ind-vis > .dev-phone{width:min(260px,64vw);justify-self:center}
+.ind-vis > .dev-phone{justify-self:center}
 .hero-in .ind-links{position:relative;z-index:1}  /* keep the sample links above the hero's bottom fade */
 .ind-live{font-weight:600;text-decoration:none;margin-left:6px}
 .ind-live:hover{text-decoration:underline}
@@ -343,7 +346,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .shots-d{display:grid;gap:36px;margin-top:36px}
 .shots-m{display:grid;gap:36px;margin-top:56px;justify-items:center}
 @media (min-width:760px){.shots-m{grid-template-columns:repeat(3,1fr);align-items:start}}
-.shots-m .dev-phone{width:min(280px,76vw)}
 .cap{margin-top:14px;max-width:60ch;font-size:.95rem}
 .shots-m .cap{max-width:30ch}
 
@@ -624,11 +626,12 @@ main,.foot{position:relative}
   :root[data-fx] .group:has(.group-vis .dev-phone):not(:has(.group-vis .dev-desk)) .group-lead{grid-column:1;grid-row:1}
   :root[data-fx] .group:has(.group-vis .dev-phone):not(:has(.group-vis .dev-desk)) .bens{grid-column:3;grid-row:1}
   :root[data-fx] .group:has(.group-vis .dev-phone):not(:has(.group-vis .dev-desk)) .group-vis{grid-column:2;grid-row:1;position:static}
-  :root[data-fx] .group:has(.group-vis .dev-phone):not(:has(.group-vis .dev-desk)) .group-vis .dev-phone{width:min(330px,calc((100vh - 160px) * .462))}
   /* CRM page, computer-screen features: the screens big on top, the story and the features underneath */
   :root[data-fx] .group:has(.group-vis .dev-desk){grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(36px,4vw,80px);row-gap:32px;align-items:start}
   :root[data-fx] .group:has(.group-vis .dev-desk) .group-copy{display:contents}
   :root[data-fx] .group:has(.group-vis .dev-desk) .group-vis{grid-column:1 / -1;grid-row:1;position:static;width:100%;max-width:1180px;justify-self:center}
+  .group-vis > div:has(> .dev-desk){width:100%}
+  .group-vis .dev-desk:only-of-type:not(.wall *),.shots-d .dev-desk{width:100%;max-width:var(--dl);margin-left:auto;margin-right:auto}
   :root[data-fx] .group:has(.group-vis .dev-desk) .group-lead{grid-column:1;grid-row:2}
   :root[data-fx] .group:has(.group-vis .dev-desk) .bens{grid-column:2;grid-row:2}
   :root[data-fx] .groups > .wrap{max-width:1400px}
@@ -646,12 +649,11 @@ main,.foot{position:relative}
   :root[data-fx] .shots-d > li{width:100%;max-width:1180px;display:grid;justify-items:center;text-align:center}
   :root[data-fx] .shots-d .dev{width:100%}
   :root[data-fx] .shots-d .cap{margin-left:auto;margin-right:auto;font-size:1rem}
-  :root[data-fx] .shots-m .dev-phone{width:min(300px,26vw)}
 
   /* Websites: two sample sites per row, so each screen is bigger */
   :root[data-fx] .site-grid{grid-template-columns:repeat(2,1fr);gap:40px 36px}
   /* industry website pages: the desktop site big and centered, the phone beside it */
-  :root[data-fx] .web-pair{grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:40px;max-width:1300px;margin-left:auto;margin-right:auto}
+  :root[data-fx] .web-pair{grid-template-columns:minmax(0,var(--dl)) var(--dp);justify-content:center;gap:40px;max-width:1300px;margin-left:auto;margin-right:auto}
 }
 :root[data-fx] main{overflow-x:clip}
 /* review fixes: brighter note on the $499 band, lone phones and cards centered, balanced headings */
@@ -791,7 +793,6 @@ main,.foot{position:relative}
 .wt{padding:clamp(36px,5vw,64px) 0 0}
 .wt-shots{display:grid;gap:36px;margin-top:28px;align-items:start}
 @media (min-width:860px){.wt-shots{grid-template-columns:2fr 1fr}.wt-shots:has(li:only-child){grid-template-columns:minmax(0,300px)}}
-.wt-shots .dev-phone{width:min(280px,72vw)}
 
 /* pricing page: the bundle picker */
 .bundle{display:grid;gap:18px;margin-top:28px;border:1px solid var(--line2);border-radius:var(--r);padding:26px;background:rgb(var(--surf-rgb) / .8)}
@@ -946,8 +947,8 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 @media (min-width:960px){.sc-grid{grid-template-columns:214px minmax(0,1fr);gap:clamp(22px,2.6vw,36px);align-items:start}}
 
 /* the phone: the caller's side of the call */
-.sc-phone{position:relative;margin:0 auto;width:min(270px,78vw)}
-@media (min-width:960px){.sc-phone{width:214px}.sc-app{height:437px}}
+.sc-phone{position:relative;margin:0 auto;width:var(--dp)}
+@media (min-width:960px){.sc-app{height:437px}}
 .sc-ph{position:relative;display:flex;flex-direction:column;aspect-ratio:9/18.4;padding:10px 12px 14px;border-radius:38px;background:#07080a;color:#eef2f3;font:400 .8rem/1.4 var(--body);overflow:hidden;
   box-shadow:0 0 0 1px #2c2f33,0 0 0 5px #111316,0 0 0 6px rgb(201 168 106 / .45),0 40px 80px -30px rgb(0 0 0 / .9),0 0 90px -30px var(--glow)}
 .sc-phone::before,.sc-phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#1d2024}
@@ -1040,25 +1041,14 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
 .sc-toast p + p{margin-top:4px;color:#cbd6d9}
 .sc-mini{display:none}
 
-/* phones: the phone and the tech's day sit side by side, so the booking lands where you're looking */
+/* phones: the same phone, then the same laptop under it with the tech's day, so the booking lands in view */
 @media (max-width:959px){
-  .sc-grid{position:relative;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:10px;align-items:end}
-  .sc-phone{width:auto;margin:0;z-index:1}
-  .sc-ph{border-radius:30px;padding:8px 9px 10px;font-size:.72rem}
-  .sc-status{height:20px;padding:0 4px;font-size:.62rem}
-  .sc-call{padding:8px 0}
-  .sc-avatar{width:34px;height:34px;font-size:.95rem}
-  .sc-biz{font-size:.78rem}
-  .sc-state{font-size:.58rem}
-  .sc-b{font-size:.64rem;padding:5px 8px;max-width:92%}
-  .sc-end{font-size:.6rem;padding:6px 4px}
-  .sc-keys{display:none}
-  .sc-cap{position:absolute;left:0;right:0;top:calc(100% + 8px);margin:0 auto}
-  .sc-app{margin:0 0 4%;box-shadow:0 0 0 1px rgb(201 168 106 / .5),0 30px 60px -20px rgb(0 0 0 / .9)}
+  .sc-grid{gap:26px}
   .sc-bar,.sc-body{display:none}
-  .sc-mini{display:block;padding:12px 10px 10px}
-  .sc-mini-h{font:600 .74rem/1.25 var(--disp);color:#fff;padding:0 2px 9px;border-bottom:1px solid var(--ap-line)}
-  .sc-list{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+  .sc-app{aspect-ratio:16/9;box-shadow:none}
+  .sc-mini{display:block;padding:10px 12px}
+  .sc-mini-h{font:600 .74rem/1.25 var(--disp);color:#fff;padding:0 2px 7px;border-bottom:1px solid var(--ap-line)}
+  .sc-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
   .sc-li{position:relative;display:flex;flex-direction:column;gap:1px;padding:6px 8px 6px 10px;border-radius:8px;background:var(--ap-card);border:1px solid var(--ap-line);font-size:.62rem;color:var(--ap-mut);line-height:1.3}
   .sc-li::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:var(--ap-hv)}
   .sc-li b{font-weight:500}
@@ -1113,8 +1103,8 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
   :root[data-ly] .stage.is-live .beat.beat .beat-sub{margin:16px 0 6px;font-size:1rem;white-space:normal}
   :root[data-ly] .stage.is-live .beat.beat .beat-copy p:last-child{max-width:none;font-size:.95rem;line-height:1.5}
   :root[data-ly] .stage.is-live .beat.beat .beat-shot{order:0;grid-column:2;grid-row:1;align-self:stretch;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  :root[data-ly] .stage.is-live .beat.beat .beat-shot .dev-desk{width:min(100%,calc((100vh - 330px) * 1.6));max-width:none}
-  :root[data-ly] .stage.is-live .beat.beat .beat-shot .dev-phone{width:calc(min(100vh - 300px,620px) * .462);max-width:none}
+  :root[data-ly] .stage.is-live .beat.beat .beat-shot .dev-desk{width:min(100%,var(--dl));max-width:none}
+  :root[data-ly] .stage.is-live .beat.beat .beat-shot .dev-phone{width:var(--dp)}
 }
 @media (min-width:960px) and (min-height:620px){:root[data-ly] .stage.is-live .beat.beat .beat-n{justify-self:start;grid-column:auto;grid-row:auto}}
 /* home hero: keep only the top glow, so the hero doesn't end on a hard edge where the bottom glow is cut off */
@@ -1168,26 +1158,23 @@ fieldset.cf{border:0;padding:0;margin:0;min-width:0}
    phone frame (585x1266) laid over the laptop's bottom right, the same pairing as the screens further down */
 .sc-phone::before,.sc-phone::after{display:none}
 .sc-phone .phone-body{position:relative}
-.sc-ph{aspect-ratio:585/1266;border-radius:16px;box-shadow:none}
+.sc-ph{aspect-ratio:585/1266;border-radius:16px;box-shadow:none}.fit .sc-ph{width:236px}
 .sc-lap .lap-screen{position:relative}
 .sc-lap .sc-app{border-radius:3px}
 @media (min-width:960px){
-  .sc-grid{--ph:calc(min(100vh - 300px,620px) * .462);display:block;position:relative;width:fit-content;margin:0 auto 32px;padding:calc(var(--ph) * .42) calc(var(--ph) * .7 - 46px) 0 0}
-  .sc-lap{width:min(940px,calc(100vw - 240px),max(760px,calc((100vh - 450px) * 1.97)))}
+  .sc-grid{display:block;position:relative;width:fit-content;margin:0 auto 32px;padding:calc(var(--dp) * .42) calc(var(--dp) * .7 - 46px) 0 0}
+  .sc-lap{width:var(--dl)}
   /* without JS the screens reflow to the frame; with JS (html.fit) they are laid out at one
      design width and menu.js zooms them to the frame, so they shrink like a screenshot */
   .sc-lap .sc-app{height:auto;aspect-ratio:16/9;zoom:.76}
   .fit .sc-lap .sc-app{width:1000px;height:562.5px;aspect-ratio:auto}
-  .fit .sc-ph{width:236px}
   /* the same size as the approved phones in the CRM stage below */
-  .sc-phone{position:absolute;z-index:3;right:0;bottom:calc(var(--ph) * -.2);width:var(--ph);margin:0}
+  .sc-phone{position:absolute;z-index:3;right:0;bottom:calc(var(--dp) * -.2);width:var(--dp);margin:0}
   .sc-phone .sc-cap{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);margin:0;max-width:none;white-space:nowrap}
   .sc-toast{right:220px}
 }
 @media (max-width:959px){
   .sc-lap{margin:0}
-  .sc-lap .lap-screen{margin:0;padding:0;background:none;box-shadow:none;border-radius:14px}
-  .sc-lap .lap-base{display:none}
 }
 
 /* + buttons and side panels (home product cards and team cards) */
@@ -1212,7 +1199,7 @@ dialog.sp[open]{animation:sp-in .4s cubic-bezier(.2,.8,.2,1)}
 .sp-x:hover{border-color:var(--acc)}
 .sp-vis{margin:6px 0 34px}
 .sp-vis .dev{width:100%;margin:0}
-.sp-vis-m .dev{width:min(250px,62%);margin:0 auto}
+.sp-vis-m .dev{width:var(--dp);margin:0 auto}
 .sp-vis .chip{position:static;display:table;margin:14px auto 0;transform:none}
 .sp-h{font-family:var(--disp);font-size:1.6rem;line-height:1.2;margin:0 0 10px}
 .sp-lead{color:var(--text2);font-size:1.05rem;line-height:1.55;margin:0 0 18px}

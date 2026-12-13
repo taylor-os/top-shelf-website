@@ -53,7 +53,7 @@
       each(stages[cur], ".hs-msgs", function (m) { var top = m.getBoundingClientRect().top; each(m, ".hs-m,.hs-slots", function (x) { x.classList.toggle("cut", x.getBoundingClientRect().top < top - 1); }); });
     };
     root.addEventListener("transitionend", whole);
-    var fit = function () { var w = box.clientWidth; stages.forEach(function (s) { if (s.offsetWidth) s.style.scale = w / s.offsetWidth; }); };
+    var fit = function () { each(box, ".hs-scn", function (x) { if (x.offsetWidth) x.style.scale = x.parentNode.clientWidth / x.offsetWidth; }); if (root.classList.contains("hs-dv")) return; var w = box.clientWidth; stages.forEach(function (s) { if (s.offsetWidth) s.style.scale = w / s.offsetWidth; }); };
     function tick(now) {
       raf = 0;
       if (paused || !seen) return;

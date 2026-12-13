@@ -1087,13 +1087,12 @@ def zoom_css(slug):
     z, x, y = HUB_ZOOM[slug]
     a, b, w, h, _ = TIPS[slug]
     l, t, w, h = (round(v * z * 100, 2) for v in (a - x, b - y, w, h))
-    my, mx, mt, mw, mh, _ = TIPS_M[slug]
+    _, mx, mt, mw, mh, _ = TIPS_M[slug]
     return (f"--z:{z};--x:{x};--y:{y};--rl:{l}%;--rt:{t}%;--rw:{w}%;--rh:{h}%;--tl:{min(max(l + w / 2, 26), 74)}%;"
-            f"--my:{my * -100:g}%;--ml:{mx * 100:g}%;--mt:{(mt - my) * PH:.1f}%;--mw:{mw * 100:g}%;--mh:{mh * PH:.1f}%")
+            f"--ml:{mx * 100:g}%;--mt:{mt * 100:.1f}%;--mw:{mw * 100:g}%;--mh:{mh * 100:.1f}%")
 
 
-PH = 100 * 1266 / 800  # the phone shows the top 800 of a 585 by 1266 picture (classic.css)
-# the same on the phone screen: how far it slides up, then x, y, width, height (parts of the whole picture) and what it is
+# the same on the phone screen, which shows the whole picture: (unused), then x, y, width, height (parts of the whole picture) and what it is
 TIPS_M = {"home-services": (0, .13, .146, .85, .156, "Booked at 2:17 AM, while you slept"), "car-lots": (0, .035, .12, .93, .105, "A lead nobody has called yet"),
           "auto-repair": (.12, .035, .297, .925, .247, "They approve it job by job"), "auto-detailing": (0, .055, .303, .89, .062, "The clock on this job"),
           "real-estate": (0, .05, .42, .46, .06, "One tap to the buyer"), "fitness": (0, .03, .192, .94, .058, "Someone's first class"),
