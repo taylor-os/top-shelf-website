@@ -12,11 +12,11 @@
   var webLink = root.querySelector("[data-web-link]");
   var cur = 0;
 
-  var turn = 0, shots = root.querySelector(".syb-shots"), row = chips[0].parentNode;
+  var sel = root.querySelector(".syb-sel"), tip = root.querySelector(".syb-ring b"), turn = 0, shots = root.querySelector(".syb-shots"), row = chips[0].parentNode;
 
   function wide(on) { shots.classList.toggle("wide", on === true); }
   function pick(i, focus) {
-    cur = i;
+    cur = i; sel.value = i;
     var c = chips[i], mine = ++turn;
     chips.forEach(function (b, j) {
       b.setAttribute("aria-checked", j === i ? "true" : "false");
@@ -37,6 +37,7 @@
       wide(true); setTimeout(wide, 900); // the whole screen first, then it moves in to a part you can read
       biz.textContent = name;
       line.textContent = c.getAttribute("data-line");
+      tip.textContent = c.getAttribute("data-tip");
       shots.style.cssText = c.getAttribute("data-zoom");
       list.forEach(function (p, j) {
         pics[j].srcset = p[1];
@@ -77,6 +78,7 @@
   try { was = localStorage.getItem("ts-trade"); } catch (e) {}
   chips.forEach(function (b, i) { if (was && b.getAttribute("data-slug") === was) { left = 0; pick(i); lead(was); } });
 
+  sel.addEventListener("change", function () { chips[+sel.value].click(); }); // phones: one menu instead of twelve buttons
   chips.forEach(function (b, i) {
     b.addEventListener("click", function () { left = 0; stop(); pick(i, true);
       // on a phone the pictures can sit below the fold, so a tap brings them up

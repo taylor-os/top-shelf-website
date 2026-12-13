@@ -79,6 +79,8 @@ if (typeof document !== "undefined") {
         var v = localStorage.getItem(p[1]), s = form.elements[p[0]];
         if (v && [].some.call(s.options, function (o) { return o.value === v; })) s.value = v;
       });
+      var need = form.elements.need, ph = JSON.parse(need.getAttribute("data-ph"))[localStorage.getItem("ts-trade")];
+      if (ph) need.placeholder = ph;
       // the sample website for that trade, next to the form
       var shots = document.querySelectorAll(".contact-shot img"), mine = document.querySelector('.contact-shot img[data-slug="' + localStorage.getItem("ts-trade") + '"]');
       if (mine) [].forEach.call(shots, function (x) { x.hidden = x !== mine; });

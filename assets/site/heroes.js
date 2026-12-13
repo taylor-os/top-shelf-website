@@ -28,7 +28,7 @@
   function Hero(root) {
     var stages = [].slice.call(root.querySelectorAll(".hs-st")), tabs = [].slice.call(root.querySelectorAll(".hs-tabs button"));
     var btn = root.querySelector(".hs-play"), bar = root.querySelector(".hs-bar i"), box = root.querySelector(".hs-box");
-    var by = document.querySelector("[data-by]"), first = by && by.textContent, draws = stages.map(parts), cur = 0, t = 0, last = 0, seen = false, paused = calm, raf = 0;
+    var by = [].slice.call(document.querySelectorAll("[data-by]")).map(function (el) { return [el, el.textContent, JSON.parse(el.getAttribute("data-by"))]; }), draws = stages.map(parts), cur = 0, t = 0, last = 0, seen = false, paused = calm, raf = 0;
     var dur = function () { return +stages[cur].getAttribute("data-dur"); };
     var draw = function (x) { draws[cur].forEach(function (f) { f(x); }); bar.style.transform = "scaleX(" + Math.min(1, x / dur()) + ")"; };
     var label = function () { btn.textContent = t >= dur() ? "Play again" : paused ? "Play" : "Pause"; };
@@ -36,14 +36,17 @@
       cur = i; t = 0;
       stages.forEach(function (s, j) { s.hidden = j !== i; });
       tabs.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
-      if (by) by.textContent = JSON.parse(by.getAttribute("data-by"))[tabs[i].getAttribute("data-slug")] || first;
+      by.forEach(function (b) { var v = b[2][tabs[i].getAttribute("data-slug")] || b[1]; if (b[0].textContent !== v) b[0].textContent = v; });
       each(root, "[data-hrefs]", function (a) { a.href = JSON.parse(a.getAttribute("data-hrefs"))[tabs[i].getAttribute("data-slug")] || a.href; });
     };
     var fit = function () { var w = box.clientWidth; stages.forEach(function (s) { if (s.offsetWidth) s.style.scale = w / s.offsetWidth; }); };
     function tick(now) {
       raf = 0;
       if (paused || !seen) return;
-      t += Math.min(0.1, (now - (last || now)) / 1000); last = now;
+      // on a phone the second half waits until the visitor has scrolled the whole scene into view
+      var wait = innerWidth < 1024 && t > dur() * 0.45 && box.getBoundingClientRect().bottom > innerHeight + 24;
+      if (!wait) t += Math.min(0.1, (now - (last || now)) / 1000);
+      last = now;
       draw(t);
       if (t >= dur()) { paused = true; label(); return; }
       raf = requestAnimationFrame(tick);

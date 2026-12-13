@@ -30,19 +30,27 @@ if (typeof document !== "undefined") {
       form.lines.disabled = !form.phone.checked;
       var t = bundleTotal({ users: form.users.value, phone: form.phone.checked, lines: form.lines.value, ledgerpro: form.ledgerpro.checked });
       out.textContent = t === null ? "Call for pricing" : "$" + t;
+      // the rows in the animation up top tick the same boxes, and each team size shows its own total
+      [].forEach.call(document.querySelectorAll("[data-add]"), function (b) { var k = b.getAttribute("data-add"); b.setAttribute("aria-pressed", String(k === "website" ? web : form[k].checked)); });
+      [].forEach.call(document.querySelectorAll("[data-sum]"), function (b, i) {
+        var s = bundleTotal({ users: ["1-10", "11-25"][i], phone: form.phone.checked, lines: form.lines.value, ledgerpro: form.ledgerpro.checked });
+        b.textContent = (s === null ? "Call for pricing" : "$" + s + " a month") + (web ? " + $" + PRICES.website + " one time" : "");
+      });
     }
+    var web = false;
+    [].forEach.call(document.querySelectorAll("[data-add]"), function (b) {
+      b.addEventListener("click", function () { var k = b.getAttribute("data-add"); if (k === "website") web = !web; else form[k].checked = !form[k].checked; update(); });
+    });
     form.addEventListener("input", update);
     form.addEventListener("change", update);
     form.addEventListener("submit", function (ev) { ev.preventDefault(); });
-    // the team size picked in the animation up top sets the calculator, and its link ticks both add-ons it shows
+    // the team size picked in the animation up top sets the calculator
     [].forEach.call(document.querySelectorAll(".hs-team .hs-tabs button"), function (b, i) {
       b.addEventListener("click", function () {
         form.users.value = ["1-10", "11-25"][i]; update();
         try { localStorage.setItem("ts-size", form.users.value); } catch (e) {}
       });
     });
-    var both = document.querySelector("[data-total]");
-    if (both) both.addEventListener("click", function () { form.phone.checked = form.ledgerpro.checked = true; update(); });
     update();
   })();
 }

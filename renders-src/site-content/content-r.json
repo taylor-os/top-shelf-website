@@ -12,7 +12,7 @@
     "cta_website_href": "contact.html?want=website",
     "cta_primary_note": "Free setup. No contract. We call, then send a demo.",
     "cta_website": "Get a website, $499",
-    "cta_website_note": "Fill out a short form. We call you to talk it through.",
+    "cta_website_note": "We call you first. You own it, and pay upkeep such as the server directly.",
     "cta_secondary": "Call or text (469) 833-3033",
     "cta_secondary_href": "sms:+14698333033",
     "based_in": "Based in DFW, Texas."
@@ -362,7 +362,7 @@
 
   "crm": {
     "eyebrow": "The Top Shelf CRM",
-    "h1": "Everything your customers need from you, done from one app.",
+    "h1": "Everything your customers need from you, done from one app.", "h1_by": {"salon-spa": "Booked, reminded, paid and reviewed, all from one app.", "auto-repair": "Estimates approved and invoices paid, right from their phone."},
     "sub": "Book the job, send the estimate, get paid and ask for the review. $99 a month for 1 to 10 people, $199 for 11 to 25.", "sub_by": {"salon-spa": "Reminders go out on their own, clients confirm by text, and you get paid with the tip. $99 a month for 1 to 10 people, $199 for 11 to 25.", "auto-repair": "Book the car in, get the estimate approved on the customer's phone, and get paid there too. $99 a month for 1 to 10 people, $199 for 11 to 25."},
     "benefit_groups": [
       {
@@ -697,7 +697,7 @@
   "phone": {
     "eyebrow": "Top Shelf Phone",
     "h1": "Miss a call and still catch the customer.",
-    "sub": "One business number for your whole team, and the AI answers when you can't. {price} a month per line, added to your CRM. That includes up to {price} of usage, and anything over is billed as overage.", "hero_note": "What {price} of usage covers: a month with 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI receptionist on the phone line and a low-volume texting campaign comes to about $35. Usage over the included {price} is billed as overage. One line covers a team with several extensions, and another number is another {price}.",
+    "sub": "The AI answers when you can't. {price} a month per line includes up to {price} of usage, and anything over is billed as overage.", "usage_note": "One business number for your whole team. Our sample month comes to about $35 of usage.", "hero_note": "What {price} of usage covers: a month with 500 minutes of outgoing calls, 2,000 texts, 200 minutes answered by the AI receptionist on the phone line and a low-volume texting campaign comes to about $35. Usage over the included {price} is billed as overage. One line covers a team with several extensions, and another number is another {price}.",
     "covers_h": "What one line covers",
     "covers": [
       "One business number for the whole team, with several extensions",
@@ -928,7 +928,7 @@
   "ledgerpro": {
     "eyebrow": "LedgerPro",
     "h1": "Paid in the CRM. Already in your books.",
-    "sub": "LedgerPro is bookkeeping for {price} a month, an add-on to your CRM. Your bank transactions, receipts and mileage sit in the same books.", "hero_note": "LedgerPro goes with the CRM and isn't sold on its own.",
+    "sub": "LedgerPro is bookkeeping for {price} a month, an add-on to your CRM. Your bank transactions, receipts and mileage sit in the same books.", "hero_note": "LedgerPro goes with the CRM and isn't sold on its own. For 1 to 10 people, the two together are $149 a month.",
     "feed": {
       "h": "Your CRM payments go into your books",
       "body": "Your CRM already holds what you billed and what got paid. The CRM feed sends those payments and invoices into LedgerPro, so you don't type them in twice."
@@ -1044,7 +1044,7 @@
 
   "industries": {
     "h1": "See it set up for your kind of business.",
-    "sub": "Pick your business. See a sample website and CRM for your trade.",
+    "sub": "Pick your business. See a sample website and CRM for your trade.", "line": "Pick your business. The CRM is {crm} a month for 1 to 10 people, {big} for 11 to 25. A custom website is {site} one time.",
     "picker": {
       "label": "Pick your industry",
       "h": "See your business",
@@ -1157,7 +1157,7 @@
         ]
       },
       "salon-spa": {
-        "headline": "Salon and spa: the whole book at a glance",
+        "headline": "Salon and spa: every chair, deposit and booth renter on one calendar",
         "crm_intro": "Lumen Wellness's CRM lays out the day chair by chair, with the open gaps easy to spot. Clients book online at 9 PM, texts with the salon stay in one thread, and a follow-up reminder shows who's due to come back.",
         "website_intro": "Lumen's sample site feels calm, with hair, skin and studio services under one roof. It makes booking the obvious next step, and each booking lands in the CRM.",
         "what_owners_get": [
@@ -1221,7 +1221,7 @@
         ]
       },
       "retail": {
-        "headline": "Retail and local shops: the notebook under the counter, on a screen",
+        "headline": "Retail and local shops: every hold, special order and pay link in one place",
         "crm_intro": "Field & Fawn's CRM keeps track of what's on the hold shelf, who asked for what and which regulars deserve a personal text. One tap tells a customer their order is in, and with a phone line, \"do you have it?\" calls get answered after hours.",
         "website_intro": "Field & Fawn's sample site feels like walking into the shop, with makers, collections and visiting info easy to find. Questions and requests from the site land in the CRM.",
         "what_owners_get": [
@@ -1314,7 +1314,7 @@
     "title": "Top Shelf pricing: the CRM by team size, plus phone, LedgerPro and a $499 website",
     "desc": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 for 11 to 25. Phone is an add-on by the line, LedgerPro is $50, and a website is $499 one time. No setup fee, no contract.",
     "eyebrow": "Pricing",
-    "h1": "One flat price for your whole team. Not per person.", "covers": "Booking, texting, invoices, payments and reviews.", "usage_short": "Includes up to $99 of usage. Anything over is billed as overage.",
+    "h1": "One flat price for your whole team. Not per person.", "covers": "Booking, texting, invoices, payments and reviews.", "usage_short": "Up to $99 of usage included. Anything over is billed as overage.",
     "sub": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Add a phone line or LedgerPro if you want them. No setup fee and no contract.", "total_cta": "Add up your total",
     "bundle": {
       "h": "Your monthly total",
@@ -1412,8 +1412,8 @@
     "eyebrow": "Contact",
     "h1": "Tell us about your business. We'll set up your CRM free.",
     "h1_web": "Tell us about your business. We'll call to talk through your website.",
-    "sub_web": "Fill out the form and we call you. A custom website is {site} one time, and you own it.", "list_note": "We move your customer list over for you, free, notes and all.",
-    "sub": "Fill out the form and we call you, then send you a demo.",
+    "sub_web": "Fill out the form and Taylor calls you. A custom website is {site} one time, and you own it.", "list_note": "We move your customer list over for you, free, notes and all.",
+    "sub": "Fill out the form. Taylor calls you to hear how you run things, then sends you a demo.",
     "form_h": "Your details",
     "name": "Your name",
     "business": "Business name",
@@ -1444,7 +1444,7 @@
       }
     ],
     "need": "Anything we should know?",
-    "need_ph": "For example, we miss calls on jobs, or we want a new website too",
+    "need_ph": "For example, we miss calls on jobs, or we want a new website too", "need_by": {"salon-spa": "For example, we get no-shows, or some of my stylists rent their booth", "auto-repair": "For example, customers take too long to approve estimates"}, "more": "Add more, if you like",
     "consent": "Yes, text me. By checking this box, I agree to receive SMS text messages from Top Shelf Business Solutions (follow-ups about my request, appointment reminders, account updates, and occasional offers) at the number provided. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.",
     "consent_see": "See our",
     "consent_privacy": "Privacy Policy",
