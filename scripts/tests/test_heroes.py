@@ -45,3 +45,20 @@ def test_chat_hero_says_ai_and_needs_the_crm():
     assert hero.count("I'm the AI assistant") == 3 and hero.count("Add the CRM, from $99 a month, for AI chat") == 3 and hero.count("Add the CRM, $199 a month, for AI chat") == 3  # each team size, three trades
     assert hero.count("$499 site. AI chat comes with the CRM</span>") == 3  # what it rests on
     assert "The AI chat comes with the CRM, $99 a month for 1 to 10 people or $199 for 11 to 25" in hero and "works without it" in hero
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_saved_frame_is_the_last_frame(page):
+    """Without motion or JavaScript a visitor sees the saved markup, so it needs every class the animation ends with."""
+    body = (Path(build.__file__).resolve().parents[2] / page).read_text(encoding="utf-8")
+    wrong = []
+    for tag in re.findall(r"<[a-z0-9]+\b[^>]*\bdata-cls=[^>]*>", body):
+        cls = re.search(r'\sclass="([^"]*)"|\sclass=([\w-]+)', tag)
+        have = set((cls[1] or cls[2]).split()) if cls else set()
+        if "tmp" in have:
+            continue  # gone by then
+        runs = json.loads(html.unescape(re.search(r'data-cls="([^"]*)"', tag)[1]))
+        ends = {c for _, c, *until in runs if not until or until[0] >= 1e8}
+        wrong += [(c, "missing", tag[:140]) for c in ends - have]
+        wrong += [(c, "left on", tag[:140]) for c in {r[1] for r in runs} - ends if c in have]
+    assert not wrong, wrong

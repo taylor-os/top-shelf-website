@@ -35,13 +35,18 @@ best = " and ".join(n for p, n in NAMES.items() if AVG[p] == top)
 <section><h2>Overall</h2><div class="who four">{who}</div><p class="note">All four are AI reviewers playing a part, not real customers. Each was new to the site and wasn't shown earlier scores. The same page can move about half a point between reviewers.</p></section>
 <section><h2>After the scores</h2><div class="two"><div><h3>Mistakes they found, now fixed</h3><p class="ask">The scores above are from before these fixes.</p><ul>
 <li>On Contact, the total from Pricing stayed the same when you unticked a box. Now it goes away and links you back to Pricing for a new one.</li>
-<li>On the salon board, green now only means paid, booked or confirmed. "Not confirmed" and "Deposit asked" stand out.</li>
+<li>On the salon board, green now means a visit is on track: booked, confirmed, in the chair or paid. "Not confirmed" and "Deposit asked" stand out.</li>
 <li>Scenes no longer flash their finished frame when the page loads.</li>
 <li>The team inbox on the Phone page no longer jumps on a phone.</li>
 <li>A leftover label no longer shows behind the tap circle on LedgerPro.</li>
 <li>The estimate and the invoice on the CRM page now name the job the same way.</li>
 <li>Picking an industry no longer moves the buttons under your finger.</li>
-<li>A law firm, gym or restaurant now sees its own name in the Contact headline.</li></ul></div>
+<li>A law firm, gym or restaurant now sees its own name in the Contact headline.</li></ul>
+<h3 class="sp">Suggestions I left out</h3><ul>
+<li>Shorter CRM, Websites and Phone scenes. They run 15 to 19 seconds. Cutting more would drop the parts other reviewers liked.</li>
+<li>Everyday cars on the auto board. The sample shop, Apex, is a European specialist on its sample site and CRM screens, so that means redoing those too.</li>
+<li>A "just the website" link in the Pricing opening. The Websites page already has its own button for that.</li>
+<li>A different opening for LedgerPro. It's still the weakest page, and the next one I'd rework.</li></ul></div>
 <div><h3>What only you can give them</h3><ul>
 <li><b>A real photo of you,</b> one line about who you are, and how soon you call back. Three of the four asked for some of this on Contact, which scored 7.6.</li>
 <li><b>Real customers.</b> Ray said every company on the site is a sample.</li>

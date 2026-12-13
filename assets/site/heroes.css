@@ -326,3 +326,5 @@ html:has(#contact-form){scroll-padding-top:130px}#contact-form :is(input,select,
 .hs-foot2.fin{text-wrap:balance}
 /* round thirteen */
 .hs-b .hs-row.tap[data-w]::after{content:""}/* the tap ring, without the empty slot's label */
+@media (min-width:1024px) and (max-height:800px){/* the whole list scene shows on a laptop */
+  .classic .contact-top .h1{font-size:2.1rem}.contact-top{row-gap:10px}.classic .hero-page:has(.contact-top){padding-top:18px}.contact-top .ctas{margin-top:14px}.contact-top .contact-move{margin-top:12px}}

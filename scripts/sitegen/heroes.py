@@ -8,11 +8,25 @@ data-tap    seconds at which a finger taps it
 class "tmp" marks a part that is gone by the final frame, so it stays hidden when nothing plays"""
 import html
 import json
+import re
 
 e = lambda s: html.escape(str(s), quote=True)
 js = lambda v: e(json.dumps(v, ensure_ascii=False, separators=(",", ":")))
 at = lambda t, out=None: f' data-at="{t}"' + (f' data-out="{out}"' if out else "")
 seq = lambda *p: f'<span data-seq="{js(p)}">{e(p[-1][1])}</span>'
+
+
+def settle(h):
+    """Give every data-cls part the classes its animation ends with, so the saved frame is the last frame."""
+    def end(m):
+        tag = m[0]
+        cls = re.search(r'\sclass=(?:"([^"]*)"|([\w-]+))', tag)
+        runs = json.loads(html.unescape(re.search(r'data-cls="([^"]*)"', tag)[1]))
+        last = [c for _, c, *until in runs if not until or until[0] >= 1e8]
+        have = (cls[1] or cls[2] or "").split() if cls else []
+        names = " ".join(dict.fromkeys([c for c in have if c in last or c not in {r[1] for r in runs}] + last))
+        return (tag.replace(cls[0], f' class="{names}"', 1) if cls else tag[:-1] + f' class="{names}">') if names else tag
+    return re.sub(r"<[a-z0-9]+\b[^>]*\bdata-cls=[^>]*>", end, h)
 
 
 def stage(key, label, variants, *, ask="", note="", cls="", tag="Sample data", role="img", aside="", height, narrow):
@@ -21,7 +35,7 @@ def stage(key, label, variants, *, ask="", note="", cls="", tag="Sample data", r
     slug = lambda i: f' data-slug="{TRADES[i]}"' if ask else ""
     tabs = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}"{slug(i)}>{e(n)}</button>' for i, (n, _, _) in enumerate(variants))
     tabs = f'<div class="hs-tabs" role="group" aria-label="{e(ask or "Team size")}">{f"<p>{e(ask)}</p>" if ask else ""}{tabs}{f"<span class=hs-aside>{aside}</span>" if aside else ""}</div>' if len(variants) > 1 else ""
-    st = "".join(f'<div class="hs-st"{slug(i)} data-dur="{d}"{" hidden" if i else ""}>{h}</div>' for i, (_, d, h) in enumerate(variants))
+    st = "".join(f'<div class="hs-st"{slug(i)} data-dur="{d}"{" hidden" if i else ""}>{settle(h)}</div>' for i, (_, d, h) in enumerate(variants))
     return (f'<div class="hero-stage hs hs-{key}{" " + cls if cls else ""}"{" data-biz" if ask else ""} style="--h:{height};--nh:{narrow}">{tabs}'
             f'<div class="hs-f"><div class="hs-box" role="{role}" aria-label="{e(label)}">{st}</div></div>'
             f'<div class="hs-ctl"><button type="button" class="hs-play" hidden>Pause</button><span class="hs-bar" aria-hidden="true"><i></i></span>{f"<span>{tag}</span>" if tag else ""}</div>'
