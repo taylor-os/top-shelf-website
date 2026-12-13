@@ -315,7 +315,7 @@
       "pricing": {
         "h": "One flat plan price. No contract.",
         "body": "Month to month, with no setup fee. We set it up and bring your customer list over for free. You pay by team size, and everyone gets the whole CRM.",
-        "example": "A crew of 6 with one phone line pays $99 a month for the plan, plus $99 a month for the line.",
+        "example": "A crew of 6 with one phone line pays $99 a month for the plan, plus $99 a month for the line. The line includes up to $99 of usage, and anything over is billed as overage.",
         "link_label": "See the full pricing",
         "addons": "Optional: LedgerPro bookkeeping, $50 a month. Card processing runs through Helcim, or your own processor if it can be ported in. Rates on request."
       },

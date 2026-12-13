@@ -141,7 +141,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .dev{position:relative;margin:0}
 .dev img{display:block;width:100%}
 .lap-screen{margin:0 6%;padding:7px 7px 10px;background:#060606;border-radius:13px 13px 3px 3px;box-shadow:0 0 0 1px rgba(201,168,106,.6),0 40px 80px -40px rgba(0,0,0,.9)}
-.lap-screen img{border-radius:3px}@media (max-width:959px){.lap-screen{margin:0 3%}}
+.lap-screen img{border-radius:3px}.lap-screen>img{aspect-ratio:16/9;object-fit:cover;object-position:top}@media (max-width:959px){.lap-screen{margin:0 3%}}
 .lap-base{position:relative;height:9px;margin-top:2px;background:linear-gradient(#2c2721,#120f0c 60%,#080706);border-top:1px solid rgba(201,168,106,.65);border-radius:1px 1px 12px 12px/1px 1px 8px 8px;box-shadow:0 30px 60px -22px rgba(201,168,106,.28)}
 .lap-base::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:15%;height:3px;border-radius:0 0 7px 7px;background:#050505}
 .dev-phone{width:var(--dp);z-index:2}.dev-lap{width:100%}
@@ -330,6 +330,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* industries hub */
 .ind{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line);scroll-margin-top:96px}
 #main{scroll-margin-top:110px}
+@media (max-width:859px){.wt-shots .dev-phone{margin:0 auto}}
 .ind:first-child{border-top:0;padding-top:0}
 .ind-head{max-width:760px}
 .ind-head h2{margin-top:10px}
@@ -792,7 +793,7 @@ main,.foot{position:relative}
 .ind-else .lede{margin-bottom:6px}
 .wt{padding:clamp(36px,5vw,64px) 0 0}
 .wt-shots{display:grid;gap:36px;margin-top:28px;align-items:start}
-@media (min-width:860px){.wt-shots{grid-template-columns:2fr 1fr}.wt-shots:has(li:only-child){grid-template-columns:minmax(0,300px)}}
+@media (min-width:860px){.wt-shots{grid-template-columns:minmax(0,var(--dl)) var(--dp)}.wt-shots:has(li:only-child){grid-template-columns:minmax(0,300px)}}
 
 /* pricing page: the bundle picker */
 .bundle{display:grid;gap:18px;margin-top:28px;border:1px solid var(--line2);border-radius:var(--r);padding:26px;background:rgb(var(--surf-rgb) / .8)}

@@ -1397,7 +1397,7 @@ def contact():
   <div class="wrap contact-top"><div class="hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split for-crm"{by(trade_h1(k, "h1"), "h1_by")}>{split_words(k["h1"])}</h1><p class="h1 for-web" role="heading" aria-level="1"{by(trade_h1(k, "h1_web"), "h1_web_by")}>{e(k["h1_web"])}</p>
   <p class="lede hero-sub for-crm">{e(k["sub"])}</p><p class="lede hero-sub for-web">{e(k["sub_web"].format(site=SITE_PRICE))}</p><div class="ctas"><a class="btn btn-ghost" href="{B["phone_href"]}">{e(B["cta_secondary"])}</a><a class="btn btn-ghost" href="booking.html">{e(k["book_link"][0].upper() + k["book_link"][1:])}</a></div>
   <p class="contact-move for-crm"{by(k, "list_by")}>{e(k["list_note"])}</p><p class="contact-safe">{e(k["fine"])}</p></div>
-  <figure class="contact-shot for-web">{shots}<figcaption>Sample website</figcaption></figure>{heroes.contact()}<div id="form">{form}</div></div>
+  <figure class="contact-shot for-web"><div class="lap-screen">{shots}</div><div class="lap-base" aria-hidden="true"></div><figcaption>Sample website</figcaption></figure>{heroes.contact()}<div id="form">{form}</div></div>
 </section>
 <section class="sec" id="next"><div class="wrap">
   <div class="contact-aside">

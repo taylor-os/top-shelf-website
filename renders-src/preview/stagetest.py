@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         p.goto(R+'contact.html'); p.wait_for_timeout(600)
         print(m,p.locator('.h1.for-crm').inner_text(),'|',p.locator('.cf-build').inner_text().replace('\n',' / '),'|',p.locator('#industry').input_value(),p.locator('#users').input_value()if 1 else'',p.locator('input[name=interests]:checked').count())
         p.fill('#c-name','Test'); p.fill('#c-phone','5555550100'); p.locator('#contact-form button[type=submit]').click(); p.wait_for_timeout(600); print('  send ->',p.locator('#contact-form button[type=submit]').inner_text(),p.url.split('/')[-1])
-        p.goto(R+'websites.html'); p.wait_for_timeout(400); p.locator('.hs-tabs button').nth(0).click(); l=p.locator('a:visible',has_text='Open this sample site').first; l.click(); p.wait_for_timeout(1200); print('  sample ->',p.url.replace(R,''),p.title())
+        p.goto(R+'websites.html'); p.wait_for_timeout(400); p.locator('.hs-tabs button').nth(0).click(); l=p.locator('a:visible',has_text='Open sample site').first; l.click(); p.wait_for_timeout(1200); print('  sample ->',p.url.replace(R,''),p.title())
         p.goto(R+'contact.html?want=website'); p.wait_for_timeout(500); print('  website buyer ->',p.locator('.h1.for-web').inner_text(),p.locator('.h1.for-crm').is_visible())
         p.goto(R+'industries.html'); p.wait_for_timeout(500)
         for i in range(12): p.locator('.syb-chip').nth(i).evaluate('b=>b.click()'); p.wait_for_timeout(350)

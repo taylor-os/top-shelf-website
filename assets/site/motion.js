@@ -39,13 +39,9 @@
     onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.07, overwrite: true }); }
   });
 
-  // Hero: the screen lifts from a tilt to flat as you scroll, the phone drifts.
+  // Hero: the phone drifts up a little over the laptop as you scroll.
   var hd = document.querySelector(".hero-desk");
   if (hd) {
-    gsap.fromTo(hd, { rotateX: 24, scale: 0.92, y: 30 }, {
-      rotateX: 0, scale: 1, y: 0, ease: "none",
-      scrollTrigger: { trigger: ".hero-stage", start: "top 95%", end: "top 25%", scrub: 0.6 }
-    });
     gsap.fromTo(".hero-phone", { y: 0 }, {
       y: -100, ease: "none",
       scrollTrigger: { trigger: ".hero-stage", start: "top 90%", end: "bottom top", scrub: 0.6 }
