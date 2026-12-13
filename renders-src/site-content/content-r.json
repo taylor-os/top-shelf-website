@@ -362,7 +362,7 @@
 
   "crm": {
     "eyebrow": "The Top Shelf CRM",
-    "h1": "Booked, approved and paid, all by text.", "h1_by": {"salon-spa": "Tired of no-shows? Take the deposit, send the reminder.", "auto-repair": "Estimates approved and invoices paid, right from their phone."},
+    "h1": "Booked, approved and paid, all by text.", "h1_by": {"salon-spa": "Tired of no-shows? Take the deposit, send the reminder.", "auto-repair": "Estimates approved and cars paid for, all by text."},
     "sub": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo.", "sub_by": {"salon-spa": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo.", "auto-repair": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo."},
     "benefit_groups": [
       {

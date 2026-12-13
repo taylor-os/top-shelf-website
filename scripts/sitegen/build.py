@@ -873,7 +873,7 @@ def phone_page():
 <section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(ph["eyebrow"])}<h1 class="h1 h-split" data-by="{e(json.dumps(ph["h1_by"]))}">{split_words(ph["h1"])}</h1>
-  <div class="hero-side"><p class="lede hero-sub">{e(ph["sub"])}</p><p class="cta-note hs-cost" data-big="{e(px(ph["price_big"]))}">{e(px(ph["price_note"]))}</p>{ctas(cx, note=False, crm_href=PHONE_WANT)}</div></div>
+  <div class="hero-side"><p class="lede hero-sub">{e(ph["sub"])}</p><p class="cta-note hs-cost" data-big="{e(px(ph["price_big"]))}"><b>{e(px(ph["price_note"]).split(". ", 1)[0])}.</b> {e(px(ph["price_note"]).split(". ", 1)[1])}</p>{ctas(cx, note=False, crm_href=PHONE_WANT)}</div></div>
   {heroes.phone_line()}
   <div class="hs-usage"><p><b>{e(ph["usage_lead"])}</b> {e(ph["usage_over"])}</p><ul>{"".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in ph["usage_month"])}</ul><p>{e(px(ph["hero_note"]))}</p></div>
 </section>
@@ -1038,7 +1038,7 @@ PICK_CRM = {"salon-spa": "fp-2-day-by-chair-d.webp"}  # the picker alone: that i
 # The picker zooms in on one readable part of that screen: how far, then the left and top edge (0 to 1) of what shows.
 PICK_CRM_M = {"home-services": "fp-texts-m.webp", "auto-repair": "fp-5-customer-estimate-m.webp"}  # on a phone: the booking at 2 AM and everything after it; the estimate the customer approves, not the mechanic's clock
 HUB_ZOOM = {"home-services": (1.33, .213, 0), "car-lots": (2.6, .165, .24), "auto-repair": (2.1, .168, .13), "auto-detailing": (2.1, .16, .335),
-            "real-estate": (1.93, .17, .17), "fitness": (2.39, .17, .186), "salon-spa": (2.3, .565, .02), "restaurants": (2.35, .172, .24),
+            "real-estate": (1.93, .17, .17), "fitness": (2.39, .17, .186), "salon-spa": (2.1, .51, .02), "restaurants": (2.35, .172, .24),
             "medical-dental": (2.5, .178, .335), "legal": (3.6, .475, .325), "retail": (2.05, .174, .26), "vet": (2.25, .172, .47)}
 
 

@@ -295,8 +295,6 @@ p.h1.for-web{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter
   .hs.run .hs-fly[data-at]{animation-name:hs-fly-m}
 }
 @keyframes hs-fly-m{0%{opacity:0;transform:none}15%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateY(254px)}}
-/* industries on a short laptop: less above the screen, more of the screen */
-@media (min-width:860px) and (max-height:800px){.classic .hero-pick.hero-page:not(:has(.hero-stage)){padding-top:14px}.classic .hero-pick.hero-page h1{font-size:2rem}.hero-pick .lede{margin-top:4px;font-size:1rem}.hero-pick+.syb-sec{padding-top:12px!important}.syb-chip{min-height:38px;padding:8px 13px;font-size:.88rem}.syb-show{--lw:min(100%,max(620px,(100svh - 285px)*1.72));margin-top:10px!important}}
 @media (min-width:1024px) and (max-height:800px){.classic .hero-split .hs-crm .hs-tabs{margin-top:-42px}}
 .hs-st .hs-b:has(.hs-paid) .hs-winb{min-height:432px}
 @container (max-width:900px){.hs-st .hs-b:has(.hs-paid) .hs-winb{min-height:336px}.hs-go .btn{letter-spacing:0;font-size:.95rem;padding-left:10px;padding-right:10px;white-space:nowrap}}
@@ -305,17 +303,24 @@ p.h1.for-web{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter
 .hs-row u{flex:none;text-decoration:none;font-weight:600;font-size:21px;line-height:1;color:var(--bt);margin-right:-6px}.hs-bank.on u{color:#fff}.hs-st[data-slug=salon-spa] .hs-b:has(.hs-paid) .hs-row{min-height:52px;padding-top:4px;padding-bottom:4px}
 .hs-list .hs-ctl{display:none}/* the list moves in under five seconds */
 .cf-build{font-size:1.15rem;line-height:1.35}.cf-build small{display:block;margin-top:3px;font-size:.86rem;font-weight:400;line-height:1.4;color:var(--text2)}
-.syb-tip b{font-size:1.12rem;padding:9px 18px;box-shadow:0 6px 20px #000a}.syb-tip b::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:inherit;transform:translateX(-50%) rotate(45deg)}
 @media (min-width:1024px){.groups .bens{padding-right:clamp(0px,calc(60px - (100vw - 1400px)/2),60px)}}
 @media (max-width:1023px){
   .hs-tabs .hs-aside{display:none}.hs-team-l .hs-no-m{display:none}
   .hero-page:has(.hs-phone) .hs-cost{order:0;margin-top:8px;font-size:.92rem;line-height:1.4}
-  .hs-seats{flex-wrap:nowrap;left:15px;width:360px;gap:4px}.hs-seats .hs-av{width:26px;height:26px;font-size:13px}.hs-seats .out{display:none}
+  .hs-seats{flex-wrap:nowrap;left:15px;width:360px;gap:4px}.hs-seats .hs-av{width:26px;height:26px;font-size:13px}
   .hs-price,.hs-mine{top:62px}.hs-more{top:200px}.hs-opt{top:258px}.hs-adds{top:284px}.hs-go{top:538px}
-  .contact-top>.hs-list{order:4}.want-web .contact-top>.contact-shot{order:0}.contact-shot img{aspect-ratio:16/6}
-  .syb-shots .syb-tip b{position:relative}.syb-shots .syb-tip b+b{font-size:1.02rem;padding:8px 16px}}
+  .want-web .contact-top>.contact-shot{order:0}.contact-shot img{aspect-ratio:16/6}
+}
 @container (max-width:900px){
   .hs-crew div>span{display:none}.hs-crm .hs-steps li{min-height:27px}
   .hs-a .hs-bar1{display:none}.hs-st .hs-b{top:198px}.hs-st .hs-arrow{top:194px}.hs-fly{top:calc(32px + var(--y)*53px)}.hs-row u{font-size:17px;margin-right:-4px}
   .hs-st[data-slug=salon-spa] .hs-b:has(.hs-paid) .hs-row{min-height:37px;padding-top:1px;padding-bottom:1px}}
 .hs-mine b{font-size:80px}@media (min-width:1024px){.hs-team .hs-team-l{font-size:15px;white-space:nowrap}}
+/* round twelve */
+.hs-crew em.done{background:var(--gb);color:var(--gc);font-weight:600}
+.hs-st[data-slug=salon-spa] .hs-bub{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z'/%3E%3C/svg%3E")}
+.hs-cost b{color:var(--acc-hi);font-weight:600}
+html:has(#contact-form){scroll-padding-top:130px}#contact-form :is(input,select,textarea){scroll-margin-top:130px}/* a missed field stops below the top bar */
+@media (min-width:1024px){.hs-site .hs-winb{height:518px}.hs-site .hs-winb.short{height:375px}
+}
+.hs-foot2.fin{text-wrap:balance}
