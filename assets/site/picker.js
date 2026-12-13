@@ -6,8 +6,8 @@
   if (!root) return;
   var chips = [].slice.call(root.querySelectorAll('[role="radio"]'));
   var biz = root.querySelector("[data-biz]");
-  var web = root.querySelector(".syb-web img");
-  var crm = root.querySelector(".syb-crm img");
+  var line = root.querySelector(".syb-show [data-line]");
+  var pics = [".syb-web", ".syb-crm", ".syb-web-m", ".syb-crm-m"].map(function (s) { return root.querySelector(s + " img"); });
   var crmLink = root.querySelector("[data-crm-link]");
   var webLink = root.querySelector("[data-web-link]");
   var cur = 0;
@@ -20,16 +20,16 @@
       b.tabIndex = j === i ? 0 : -1;
     });
     if (focus) c.focus({ preventScroll: true });
-    var row = c.parentElement;  // phones show the chips in one row that scrolls sideways
-    row.scrollTo({ left: c.offsetLeft - row.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: "smooth" });
     var name = c.getAttribute("data-business");
     biz.textContent = name;
-    web.src = c.getAttribute("data-web");
-    web.closest(".dev").classList.remove("is-missing");
-    web.alt = "Sample website: " + name;
-    crm.src = c.getAttribute("data-crm");
-    crm.closest(".dev").classList.remove("is-missing");
-    crm.alt = "Sample CRM: " + name + ", " + c.getAttribute("data-role");
+    line.textContent = c.getAttribute("data-line");
+    // srcset goes with src: on its own, src leaves the old picture up on big and sharp screens
+    JSON.parse(c.getAttribute("data-pics")).forEach(function (p, j) {
+      pics[j].srcset = p[1];
+      pics[j].src = p[0];
+      pics[j].closest(".dev").classList.remove("is-missing");
+      pics[j].alt = (j % 2 ? "Sample CRM" : "Sample website") + (j > 1 ? " on a phone: " : ": ") + name;
+    });
     var slug = c.getAttribute("data-slug");
     crmLink.href = "industries/" + slug + "-crm.html";
     webLink.href = "industries/" + slug + "-website.html";
@@ -46,7 +46,7 @@
       if (document.hidden) return;
       pick((cur + 1) % chips.length);
       if (!--left) stop();
-    }, 3200);
+    }, 6000);
   }
   play.addEventListener("click", function () { if (timer) { left = 0; stop(); } else { left = chips.length; seen = true; start(); } });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -54,8 +54,17 @@
     new IntersectionObserver(function (x) { seen = x[0].isIntersecting; if (seen) start(); else if (timer) { clearInterval(timer); timer = 0; } }, { threshold: 0.3 }).observe(show);
   }
 
+  // keep the floating buttons off the pictures, and open on the trade picked on another page
+  new IntersectionObserver(function (x) { document.documentElement.classList.toggle("hs-on", x[0].isIntersecting); }).observe(show);
+  var TRADE = { "home-services": "Home services", "salon-spa": "Salon", "auto-repair": "Auto shop" }, was = "";
+  try { was = localStorage.getItem("ts-trade"); } catch (e) {}
+  chips.forEach(function (b, i) { if (was && TRADE[b.getAttribute("data-slug")] === was) { left = 0; pick(i); } });
+
   chips.forEach(function (b, i) {
-    b.addEventListener("click", function () { left = 0; stop(); pick(i, true); });
+    b.addEventListener("click", function () { left = 0; stop(); pick(i, true);
+      // on a phone the pictures sit below the twelve chips, so a tap brings them up
+      if (show.getBoundingClientRect().top > innerHeight * 0.55) show.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      var t = TRADE[b.getAttribute("data-slug")]; try { if (t) localStorage.setItem("ts-trade", t); } catch (e) {} });
   });
   root.querySelector('[role="radiogroup"]').addEventListener("keydown", function (e) {
     var last = chips.length - 1, i = cur;

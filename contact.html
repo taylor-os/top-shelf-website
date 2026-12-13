@@ -18,8 +18,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap">
 <script src="assets/site/theme.js?v=7fce3819"></script>
 <link rel="stylesheet" href="assets/site/style.css?v=3cf42786">
-<link rel="stylesheet" href="assets/site/classic.css?v=6e535657">
-<link rel="stylesheet" href="assets/site/heroes.css?v=b99aab51">
+<link rel="stylesheet" href="assets/site/classic.css?v=543f13e6">
+<link rel="stylesheet" href="assets/site/heroes.css?v=b31be657">
 <link rel="icon" href="assets/logo-mark.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4QCCJ3HP11"></script>
 <script>
@@ -50,11 +50,9 @@
 
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-duo"><div class="wrap hero-in"><p class="eyebrow">Contact</p><h1 class="h1 h-split"><span class="wl"><span class="w">Tell</span></span> <span class="wl"><span class="w">us</span></span> <span class="wl"><span class="w">about</span></span> <span class="wl"><span class="w">your</span></span> <span class="wl"><span class="w">business.</span></span></h1>
-  <p class="lede hero-sub">Fill out a short form. We call you, then send you a demo.</p><div class="ctas"><a class="btn btn-main" href="#form">Fill out the form</a></div></div><div class="hero-stage hs hs-list hs-duo" style="--h:600;--nh:600"><div class="hs-f"><div class="hs-box" role="img" aria-label="Sample: a customer spreadsheet is moved into the CRM row by row, with each customer&#x27;s name, phone number and notes."><div class="hs-st" data-dur="7.5"><p class="hs-lb hs-lx">Your spreadsheet</p><div class="hs-xl"><h5>customers.xlsx</h5><ol><li class="hd"><span>Name</span><span>Phone</span><span>Notes</span></li><li data-cls="[[0.9,&quot;gone&quot;]]" class="gone"><span>Maria Okafor</span><span>••• ••• ••42</span><span>Text first</span></li><li data-cls="[[2.2,&quot;gone&quot;]]" class="gone"><span>Derrick Owens</span><span>••• ••• ••19</span><span>Weekends only</span></li><li data-cls="[[3.5,&quot;gone&quot;]]" class="gone"><span>Priya Raman</span><span>••• ••• ••76</span><span>Two dogs</span></li><li data-cls="[[4.800000000000001,&quot;gone&quot;]]" class="gone"><span>Alan Whitfield</span><span>••• ••• ••08</span><span>Side gate</span></li></ol></div><div class="hs-dev hs-win hs-cust"><p class=hs-lb>Your CRM</p><div class="hs-winb"><p class="hs-bar1"><b>Customers</b><span><i data-num="[[1.2,0,1],[2.5,1,2],[3.8,2,3],[5.1000000000000005,3,4]]">4</i> moved over</span></p><div class="hs-in"><div class="hs-row keep" data-at="1.2"><span class="hs-av">M</span><p><b>Maria Okafor</b>••• ••• ••42</p><em>Text first</em></div><div class="hs-row keep" data-at="2.5"><span class="hs-av">D</span><p><b>Derrick Owens</b>••• ••• ••19</p><em>Weekends only</em></div><div class="hs-row keep" data-at="3.8"><span class="hs-av">P</span><p><b>Priya Raman</b>••• ••• ••76</p><em>Two dogs</em></div><div class="hs-row keep" data-at="5.1000000000000005"><span class="hs-av">A</span><p><b>Alan Whitfield</b>••• ••• ••08</p><em>Side gate</em></div></div></div></div></div></div></div><div class="hs-ctl"><button type="button" class="hs-play" hidden>Pause</button><span class="hs-bar" aria-hidden="true"><i></i></span><span>Sample data</span></div><p class=hs-note>When you sign up, we move your customer list over for free.</p></div></div>
-</section>
-<section class="sec" id="form"><div class="wrap contact-grid">
-  <div><form id="contact-form" class="cform reveal" action="https://top-shelf-production.up.railway.app/api/website-lead" method="post">
+  <div class="wrap contact-top"><div class="hero-in"><p class="eyebrow">Contact</p><h1 class="h1 h-split"><span class="wl"><span class="w">Tell</span></span> <span class="wl"><span class="w">us</span></span> <span class="wl"><span class="w">about</span></span> <span class="wl"><span class="w">your</span></span> <span class="wl"><span class="w">business.</span></span></h1>
+  <p class="lede hero-sub">Setup is free, and we move your customer list over for you. Fill out the form and we call you, then send you a demo.</p><div class="ctas"><a class="btn btn-ghost" href="tel:+14698333033">Call or text (469) 833-3033</a></div></div>
+  <div id="form"><form id="contact-form" class="cform" action="https://top-shelf-production.up.railway.app/api/website-lead" method="post">
   <input type="hidden" name="source" value="website-form">
   <div class="cf"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
   <div class="cf"><label for="c-business">Business name</label><input id="c-business" name="business" autocomplete="organization"></div>
@@ -68,7 +66,9 @@
   <button type="submit" class="btn btn-main">Send it</button>
   <p id="form-error" class="cf-error" role="alert" hidden><span id="form-error-lead"></span> Please call or text <a href="tel:+14698333033">(469) 833-3033</a> or email <a href="mailto:contact@topshelfsolutions.io">contact@topshelfsolutions.io</a>. We don&#x27;t want to lose your request.</p>
   <p class="fine">We never sell your info. No credit card. No commitment.</p>
-</form></div>
+</form></div><div class="hero-stage hs hs-list hs-duo" style="--h:600;--nh:600"><div class="hs-f"><div class="hs-box" role="img" aria-label="Sample: a customer spreadsheet is moved into the CRM row by row, with each customer&#x27;s name, phone number and notes."><div class="hs-st" data-dur="7.0"><p class="hs-lb hs-lx">Your spreadsheet</p><div class="hs-xl"><h5>customers.xlsx</h5><ol><li class="hd"><span>Name</span><span>Phone</span><span>Notes</span></li><li data-cls="[[0.9,&quot;gone&quot;]]" class="gone"><span>Maria Okafor</span><span>••• ••• ••42</span><span>Text first</span></li><li data-cls="[[2.2,&quot;gone&quot;]]" class="gone"><span>Derrick Owens</span><span>••• ••• ••19</span><span>Weekends only</span></li><li data-cls="[[3.5,&quot;gone&quot;]]" class="gone"><span>Priya Raman</span><span>••• ••• ••76</span><span>Prefers Fridays</span></li><li data-cls="[[4.800000000000001,&quot;gone&quot;]]" class="gone"><span>Alan Whitfield</span><span>••• ••• ••08</span><span>Call the office</span></li></ol></div><div class="hs-dev hs-win hs-cust"><p class=hs-lb>Your CRM</p><div class="hs-winb"><p class="hs-bar1"><b>Customers</b><span data-seq="[[0,&quot;0 moved over&quot;],[0.9,&quot;1 moved over&quot;],[2.2,&quot;2 moved over&quot;],[3.5,&quot;3 moved over&quot;],[4.800000000000001,&quot;4 moved over&quot;]]">4 moved over</span></p><div class="hs-in"><div class="hs-row keep" data-at="0.9"><span class="hs-av">M</span><p><b>Maria Okafor</b>••• ••• ••42</p><em>Text first</em></div><div class="hs-row keep" data-at="2.2"><span class="hs-av">D</span><p><b>Derrick Owens</b>••• ••• ••19</p><em>Weekends only</em></div><div class="hs-row keep" data-at="3.5"><span class="hs-av">P</span><p><b>Priya Raman</b>••• ••• ••76</p><em>Prefers Fridays</em></div><div class="hs-row keep" data-at="4.800000000000001"><span class="hs-av">A</span><p><b>Alan Whitfield</b>••• ••• ••08</p><em>Call the office</em></div></div></div></div></div></div></div><div class="hs-ctl"><button type="button" class="hs-play" hidden>Pause</button><span class="hs-bar" aria-hidden="true"><i></i></span><span>Sample data</span></div></div></div>
+</section>
+<section class="sec" id="next"><div class="wrap">
   <div class="contact-aside">
     <div class="contact-direct reveal"><h2 class="h3">Rather just talk?</h2><p>Call or text <a href="tel:+14698333033">(469) 833-3033</a>, or email <a href="mailto:contact@topshelfsolutions.io">contact@topshelfsolutions.io</a>.</p>
       <p>Want to pick a time instead? <a href="booking.html">Book a demo call</a></p></div>
@@ -98,6 +98,6 @@
 <script src="assets/site/concierge.js?v=25bb6f93" defer></script>
 <script src="assets/events.js?v=1" defer></script>
 <script src="assets/site/contact.js?v=8f8dde20" defer></script>
-<script src="assets/site/heroes.js?v=301163f1" defer></script>
+<script src="assets/site/heroes.js?v=8042f300" defer></script>
 </body>
 </html>

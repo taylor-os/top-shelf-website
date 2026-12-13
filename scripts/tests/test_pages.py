@@ -2,6 +2,7 @@
 import html
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -277,8 +278,12 @@ def test_industries_picker():
     assert len(chips) == 12 and 'aria-checked="true"' in chips[0]
     assert all('aria-checked="false"' in c for c in chips[1:])
     for c in chips:
-        for attr in ("data-web", "data-crm"):
-            assert (build.ROOT / re.search(attr + r'="([^"?]+)', c).group(1)).is_file()
+        pics = json.loads(html.unescape(re.search(r'data-pics="([^"]+)"', c).group(1)))  # website, CRM, then both on a phone
+        assert len(pics) == 4
+        for src, srcset in pics:
+            names = [src] + [x.split()[0] for x in srcset.split(", ")]
+            assert all((build.ROOT / n.split("?")[0]).is_file() for n in names)
+            assert len({Path(n.split("?")[0]).name for n in names}) == 1, "the 4K copy must be the same picture"
     assert 'id="your-business"' in s and 'href="crm.html#your-business"' in s
     assert "assets/site/picker.js" in s
     assert len(re.findall(r'<article class="ind"', s)) == 12            # the no-JS rows stay
@@ -288,14 +293,14 @@ def test_industries_picker():
 def test_industries_picker_panel_is_a_labelled_sample():
     s = check.read("industries.html")
     panel = re.search(r'<div class="syb-show".*?</section>', s, re.S).group(0)
-    assert panel.count("<img") == 2 and all(a.startswith("Sample") for a in re.findall(r'<img[^>]*alt="([^"]*)"', panel))
+    assert panel.count("<img") == 4 and all(a.startswith("Sample") for a in re.findall(r'<img[^>]*alt="([^"]*)"', panel))
     assert "Sample" in check.visible_text(panel)
 
 
 def test_picker_js_swaps_images_and_handles_arrow_keys():
     js = (build.ROOT / "assets/site/picker.js").read_text(encoding="utf-8")
     for needle in ("function pick", "ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", "Home", "End",
-                   "aria-checked", "data-web", "data-crm", "alt"):
+                   "aria-checked", "data-pics", ".srcset", "alt"):
         assert needle in js, needle
 
 

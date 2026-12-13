@@ -363,7 +363,7 @@
   "crm": {
     "eyebrow": "The Top Shelf CRM",
     "h1": "Everything your customers need from you, done from one app.",
-    "sub": "Answer the call, send the estimate, text the invoice, get paid on the customer's phone and ask for the review. It all happens in one place for one flat plan price, month to month.",
+    "sub": "Answer the call, send the estimate, text the invoice, get paid on the customer's phone and ask for the review. It's $99 a month for 1 to 10 people, month to month.",
     "benefit_groups": [
       {
         "title": "Never miss a job",
@@ -644,8 +644,8 @@
 
   "websites": {
     "eyebrow": "Professional websites",
-    "h1": "A website that works on a phone, and sends every lead into your CRM when you have one.",
-    "sub": "We design and build a custom site for your business for $499, one time. It's built so Google can read it, and with the CRM, every request someone sends from it lands in the Top Shelf CRM.",
+    "h1": "A custom website for your business, $499 one time.",
+    "sub": "It looks right on a phone and you own it. Add the CRM, and an AI chat on your site answers questions and books appointments.",
     "includes": [
       {"title": "A custom design, built by us", "body": "We design the site around your business, and it works on any phone."},
       {"title": "Built so Google can read it", "body": "Clear page titles, descriptions, headings and structure, so Google can tell what you do. This is part of the build. It isn't an ongoing SEO service."},
@@ -696,8 +696,8 @@
 
   "phone": {
     "eyebrow": "Top Shelf Phone",
-    "h1": "One business number for your whole team, inside the CRM.",
-    "sub": "Top Shelf Phone is {price} a month per line. One line covers a team with several extensions, and another number is another {price}.",
+    "h1": "Miss a call and still catch the customer.",
+    "sub": "One business number for your whole team. The AI answers when you can't, and every call and text lands in one shared inbox.", "hero_note": "{price} a month per line, added to your CRM. One line covers a team with several extensions, and another number is another {price}. Usage up to {price} a month is included, and anything over is billed as overage. Texting and missed-call text back already come with the CRM.",
     "covers_h": "What one line covers",
     "covers": [
       "One business number for the whole team, with several extensions",
@@ -927,8 +927,8 @@
 
   "ledgerpro": {
     "eyebrow": "LedgerPro",
-    "h1": "Bookkeeping built to go with your Top Shelf CRM.",
-    "sub": "LedgerPro is {price} a month, added to your CRM. It isn't sold on its own.",
+    "h1": "Paid in the CRM. Already in your books.",
+    "sub": "Nobody types it in twice. LedgerPro is bookkeeping for {price} a month, added to your CRM. It isn't sold on its own.",
     "feed": {
       "h": "Your CRM payments go into your books",
       "body": "Your CRM already holds what you billed and what got paid. The CRM feed sends those payments and invoices into LedgerPro, so you don't type them in twice."
@@ -1043,8 +1043,8 @@
   },
 
   "industries": {
-    "h1": "One business, one website, one CRM.",
-    "sub": "Pick your industry to see a sample business with its website and its CRM side by side. They share a name and a look, the way yours would.",
+    "h1": "See it set up for your kind of business.",
+    "sub": "Pick yours to see a sample website and a sample CRM with the same name and look, the way yours would have.",
     "picker": {
       "label": "Pick your industry",
       "h": "See your business",
@@ -1314,8 +1314,8 @@
     "title": "Top Shelf pricing: the CRM by team size, plus phone, LedgerPro and a $499 website",
     "desc": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 for 11 to 25. Phone is an add-on by the line, LedgerPro is $50, and a website is $499 one time. No setup fee, no contract.",
     "eyebrow": "Pricing",
-    "h1": "Pick your team size and watch the total add up.",
-    "sub": "The CRM is one flat price by team size. Tick the phone line or LedgerPro if you want them and the monthly total updates. No setup fee and no contract.",
+    "h1": "One price for your whole team.",
+    "sub": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Add a phone line or LedgerPro if you want them. No setup fee and no contract.", "total_cta": "Add up your total",
     "bundle": {
       "h": "Your monthly total",
       "users_label": "Team size",
@@ -1411,8 +1411,7 @@
     "desc": "Fill out a short form. We call you to hear how you run things, then send you a demo of the Top Shelf CRM.",
     "eyebrow": "Contact",
     "h1": "Tell us about your business.",
-    "sub": "Fill out a short form. We call you, then send you a demo.",
-    "to_form": "Fill out the form",
+    "sub": "Setup is free, and we move your customer list over for you. Fill out the form and we call you, then send you a demo.",
     "form_h": "Your details",
     "name": "Your name",
     "business": "Business name",
