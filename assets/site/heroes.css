@@ -260,7 +260,7 @@ p.h1.for-web{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter
 .hs.run :is(.hs-sheet,.hs-chat,.hs-call,.hs-cut)[data-at]:not(.keep){animation:hs-up .45s cubic-bezier(.2,.8,.2,1)}@keyframes hs-up{from{transform:translateY(100%)}}
 /* CRM: the crew's board, with this job moving along on it */
 .hs-crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hs-crew small{display:block;font-size:15px;color:var(--am);margin:0 0 5px 3px}.hs-crew div{padding:9px 12px 10px;border-radius:12px;background:var(--card);border:1px solid var(--al);border-left:4px solid var(--ln);font-size:15.5px;line-height:1.3;color:var(--am);white-space:nowrap}.hs-crew b{display:block;font-size:17.5px;overflow:hidden;text-overflow:ellipsis}
-.hs-crew em{display:block;width:max-content;max-width:100%;margin-top:6px;padding:3px 10px;border-radius:99px;background:var(--eb);color:var(--ec);font-size:14px;font-weight:500}.hs-crew .mine div{border-color:var(--hi);box-shadow:0 0 0 1px var(--hi)}.hs-crew .mine em{background:var(--gb);color:var(--gc);font-weight:600}
+.hs-crew em{display:block;width:max-content;max-width:100%;margin-top:6px;padding:3px 10px;border-radius:99px;background:var(--eb);color:var(--ec);font-size:14px;font-weight:500}.hs-crew .mine div{border-color:var(--hi);box-shadow:0 0 0 1px var(--hi)}
 .hs-crm .hs-steps{margin-top:0}.hs-crm .hs-steps li{min-height:47px}
 .hs-steps .hold b{color:var(--hi);font-weight:600}.hs-steps .hold i{border-color:var(--hi);background:var(--hi);box-shadow:0 0 0 5px color-mix(in srgb,var(--hi) 28%,transparent)}
 .hs-steps .on.hot{background:color-mix(in srgb,var(--ok) 20%,transparent);box-shadow:0 0 0 2px var(--ok)}.hs-steps .on.hot b{font-weight:600}
@@ -324,3 +324,5 @@ html:has(#contact-form){scroll-padding-top:130px}#contact-form :is(input,select,
 @media (min-width:1024px){.hs-site .hs-winb{height:518px}.hs-site .hs-winb.short{height:375px}
 }
 .hs-foot2.fin{text-wrap:balance}
+/* round thirteen */
+.hs-b .hs-row.tap[data-w]::after{content:""}/* the tap ring, without the empty slot's label */

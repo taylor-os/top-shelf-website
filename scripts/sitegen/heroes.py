@@ -53,13 +53,14 @@ def crm():
             sheet += (f'<div class="hs-sheet tmp"{at(t, out)}><b>{e(title)}</b>{"<small>Comes off your bill</small>" if title == "Hold your spot" else ""}<ul>' + "".join(f"<li>{x}</li>" for x in lines)
                       + f'</ul><span class="hs-ok" data-tap="{tap}"{f""" data-cls="{js([[0, "wait", ask[0]]])}" """ if type(ask) is tuple else ""}>{seq(*([[0, ask[1]], [ask[0], ask[2]]] if type(ask) is tuple else [[0, ask]]), [round(tap + .4, 1), done])}</span></div>')
         msgs = "".join((me if who_ == "me" else them)(t, x) for who_, t, x in texts)
+        GOOD = ("Booked", "Confirmed", "Approved", "Paid", "Done", "In the chair", "Part is in", "Ready")  # green on the board; anything still open is not
         HOT = ("Deposit paid", "Confirmed") if person == "client" else ("Paid",)  # what it rests on
 
         def step(t, a, b, wait=None):  # wait: from when, what it says while the customer decides, what it ends as
             cls = [[t, "on"]] + ([[t, "hot"]] if a in HOT else []) + ([[wait[0], "hold", t]] if wait else [])
             return f'<li data-cls="{js(cls)}" class="on{" hot" if a in HOT else ""}"><i></i><b>{seq([0, a], [wait[0], wait[1]], [t, wait[2]]) if wait else e(a)}</b><span{at(t)}>{e(b)}</span></li>'
         rows = "".join(step(*x) for x in steps)
-        board = "".join(f'<li{" class=mine" if i == 0 else ""}><small>{e(n)}</small><div><b>{e(c)}</b><span>{e(x)}</span><em{f""" class="done" data-cls="{js([[st[-1][0], "done"]])}" """ if type(st) is list else ""}>{seq(*st) if type(st) is list else e(st)}</em></div></li>' for i, (n, c, x, st) in enumerate(crew))
+        board = "".join(f'<li{" class=mine" if i == 0 else ""}><small>{e(n)}</small><div><b>{e(c)}</b><span>{e(x)}</span><em{f""" class="done" """ if st[-1][1] in GOOD else ""} data-cls="{js([[t, "done", nxt] for (t, w), nxt in zip(st, [x[0] for x in st[1:]] + [1e9]) if w in GOOD and w])}">{seq(*st)}</em></div></li>' for i, (n, c, x, st) in enumerate(crew))
         return (phone(head(biz, "Text messages") + f'<div class="hs-msgs">{msgs}</div>' + sheet, f"What your {person} gets")
                 + win(biz, day, f'<ul class="hs-crew">{board}</ul><ol class="hs-steps">{rows}</ol>', "What you see"))
     def pick(name, t, yes=True, pic=""):  # one job on the estimate, with the customer's own answer
@@ -73,7 +74,7 @@ def crm():
         ("", 14.2, "Paid, thank you! " + link("Leave us a Google review"))],
         [(0, "Booked", "Thursday, 8:00 AM"), (2.5, "On the way", "Kyle, one tap"), (8.9, "Estimate approved", "Online", (4.9, "Waiting on Gloria", "Estimate approved")), (13.4, "Paid", "By card, before Kyle left"), (14.3, "Review request sent", "On its own")],
         [(5.9, 8.5, 9.7, "Your estimate", [f'<img src="assets/img/heroes/furnace.webp" alt="" width="737" height="308"><small>Photo from Kyle</small><b>1. Replace motor</b>{COST}<span data-tap="7.1" data-cls="{js([[7.4, "on"]])}" class="on">{seq([0, "Pick"], [7.4, "Picked"])}</span>', f"<b>2. New furnace</b>{COST}<span>Pick</span>"], (7.4, "Pick an option", "Approve the repair"), "Approved"),
-         (11.9, 13.0, 14.1, "Your invoice", ["Replace inducer motor" + COST, "Labor" + COST, f"<b>Total</b>{COST}"], "Pay by card", "Paid")])
+         (11.9, 13.0, 14.1, "Your invoice", ["Replace motor" + COST, "Labor" + COST, f"<b>Total</b>{COST}"], "Pay by card", "Paid")])
     salon = one("Lumen Wellness", "Friday", [("Ava", "Maya Torres", "10:00, balayage", [[0, "Deposit asked"], [3.3, "Booked"], [7.6, "Confirmed"], [12.1, "Paid"]]), ("Jade", "Rosa Diaz", "11:30, color", [[0, "Not confirmed"], [6.6, "Confirmed"]]), ("Lena", "Claire Blakely", "9:00, highlights", [[0, "Booked"], [5.0, "Confirmed"], [8.8, "In the chair"]])], [
         ("", 0, "We're holding Friday at 10:00 with Ava. " + link("Pay your deposit", .9)),
         ("", 4.0, "Deposit paid. You're booked with Ava for Friday at 10:00."),
@@ -149,7 +150,7 @@ def phone_line():
                   + f'<div class="hs-cut tmp"{at(7.6, 9.2)}><b>Now add the phone line</b>The AI answers the next call.<small>+$99 a month with up to $99 of usage. Anything over is billed as overage.</small></div>')
         day_row = lambda t, n, x: f'<li><b>{e(t)}</b><p><b>{e(n)}</b>{e(x)}</p></li>'
         inbox = (f'<div class="hs-row"{at(1.3)} data-cls="{js([[1.3, "live", T(-.4)], [A, "past", T(BK + .6)], [A, "aside"]])}"><span class="hs-av">{seq([0, "?"], [3.5, who[0]])}</span><p><b>{seq([0, "New caller"], [3.5, who])}</b>{seq([0, "Missed call, just now"], [3.5, short], [6.2, yes])}</p>'
-                 f'<em data-cls="{js([[4.0, "g"]])}" class="g">{seq([0, "Missed call"], [2.6, "Auto text sent"], [4.0, "Carla is replying"], [4.6, "Carla replied"], [6.8, "Booked"])}</em></div>'
+                 f'<em data-cls="{js([[4.0, "g"]])}" class="g">{seq([0, "Missed call"], [2.6, "Auto text sent"], [4.0, "Carla replying"], [4.6, "Carla replied"], [6.8, "Booked"])}</em></div>'
                  f'<div class="hs-row"{at(T(.3))} data-cls="{js([[T(.3), "live"]])}"><span class="hs-av">{e(ai[0][0])}</span><p><b>{e(ai[0])}</b>{seq([A, "Calling now"], [T(1.2), "Answered by the AI"])}</p><em data-cls="{js([[T(BK), "g"]])}" class="g">{seq([A, "Incoming call"], [T(1.2), "AI is on the call"], [T(BK), "Booked by AI"])}</em></div>'
                  f'<h5>{e(day)}</h5><ol class="hs-day">{day_row(*first)}'
                  f'<li class="open tmp"{at(0, 6.9)}><b>{e(new[0])}</b><p><b>Open</b>Nobody booked yet</p></li>'
@@ -197,7 +198,7 @@ def pricing(small, big, phone_price, ledger_price, site_price, usage, covers, co
         n = [[0, f"a month for {start} {'person' if start == 1 else 'people'}"]] + [[step * (i - start + 1), f"a month for {i + 1} people"] for i in range(start, people)]
         end = step * (people - start) + .6
         adds = "".join(f'<li><button type="button" aria-pressed="false" data-add="{k}" data-cls="{js([[round(end + i * .5, 2), "lit", round(end + i * .5 + .5, 2)]])}"><b>{e(a)}</b><span>{e(b)}</span>{f"<small>{e(u)}</small>" if u else ""}</button></li>'
-                       for i, (k, a, u, b) in enumerate([("phone", "Phone line", usage, f"+{phone_price} a month"), ("ledgerpro", "LedgerPro books", "Payments go to your books on their own.", f"+{ledger_price} a month"), ("website", "Website", "Custom built. You own it.", f"{site_price} one time")]))
+                       for i, (k, a, u, b) in enumerate([("phone", "Phone line", usage, f"+{phone_price} a month"), ("ledgerpro", "LedgerPro books", "Payments go to your books on their own.", f"+{ledger_price} a month"), ("website", "Website", "You own it and pay hosting directly.", f"{site_price} one time")]))
         return (f'<p class="hs-team-l">{"""<span data-by="%s">Only people who log in count. </span>""" % e(json.dumps(dict(zip(TRADES[1:2], ["Booth renters count only if they log in. "])))) if extra else f"Only 10 of your 12 log in? Pick 1 to 10 and pay {small}."}{f"<span class=hs-no-m>12 on the team, 10 log in? Still {small}.</span>" if extra else ""}</p><ol class="hs-seats">{seats}</ol><p class="hs-price"><b>{price}</b>{seq(*n)}</p><p class="hs-mine" aria-live="polite" hidden><b data-sum>{price_now}</b><span data-sum-note>a month in all</span></p><p class="hs-more"><b>Top Shelf CRM. Free setup. No contract.</b><span data-by="{e(json.dumps(covers_by))}">{e(covers)}</span></p><p class="hs-opt">Add only what you want. Tap to see your total.</p><ul class="hs-adds">{adds}</ul><p class="hs-go"><a class="btn btn-main" href="contact.html?want=crm" data-go>Start with the CRM, {price_now} a month</a><small>No credit card. We call you first.</small></p>', round(end + 1.9, 1))
     a, da = one(10, 4, f"<span>{small}</span>", .4, small, 2)
     b, db = one(12, 10, seq([0, small], [1.2, big]), 1.2, big)

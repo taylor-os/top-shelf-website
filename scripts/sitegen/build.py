@@ -869,11 +869,13 @@ def phone_page():
     only = ph["only_with_crm"]
     rates = table({**C["compare"]["phone_line"], "h": ph["rates_h"]}, ["What", "Telnyx rate", "Source"])
     pl = C["compare"]["phone_line"]
+    small, big = (px(ph[k]).split(". ", 1) for k in ("price_note", "price_big"))  # the total in bold, then what the line includes
+    cost = f'<b data-big="{e(big[0])}.">{e(small[0])}.</b> <span data-big="{e(big[1])}">{e(small[1])}</span>'
     body = f'''
 <section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow(ph["eyebrow"])}<h1 class="h1 h-split" data-by="{e(json.dumps(ph["h1_by"]))}">{split_words(ph["h1"])}</h1>
-  <div class="hero-side"><p class="lede hero-sub">{e(ph["sub"])}</p><p class="cta-note hs-cost" data-big="{e(px(ph["price_big"]))}"><b>{e(px(ph["price_note"]).split(". ", 1)[0])}.</b> {e(px(ph["price_note"]).split(". ", 1)[1])}</p>{ctas(cx, note=False, crm_href=PHONE_WANT)}</div></div>
+  <div class="hero-side"><p class="lede hero-sub">{e(ph["sub"])}</p><p class="cta-note hs-cost">{cost}</p>{ctas(cx, note=False, crm_href=PHONE_WANT)}</div></div>
   {heroes.phone_line()}
   <div class="hs-usage"><p><b>{e(ph["usage_lead"])}</b> {e(ph["usage_over"])}</p><ul>{"".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in ph["usage_month"])}</ul><p>{e(px(ph["hero_note"]))}</p></div>
 </section>
@@ -1067,11 +1069,13 @@ def ind_panel(cx, p):
                       CAPS[p["slug"]]["built_around"])
 
 
+# the headline for a trade picked elsewhere; the long names stay "your business"
+trade_h1 = lambda k, key: {key + "_by": {**{s: k[key].replace("your business", "your " + n) for s, n in NOUN.items() if not n.endswith("business")}, **k[key + "_by"]}}
 NOUN = {"home-services": "home services business", "car-lots": "car lot", "auto-repair": "auto shop", "auto-detailing": "detail shop", "real-estate": "real estate business", "fitness": "gym", "salon-spa": "salon", "restaurants": "restaurant", "medical-dental": "practice", "legal": "law firm", "retail": "store", "vet": "vet clinic"}  # "See it set up for your law firm."
 AI_SHOWN = ("home-services", "restaurants", "medical-dental", "legal", "vet")  # their sample screens show the AI answering calls
 
 # one thing worth pointing at in each of those crops: x, y, width, height (parts of the whole screen), and what it is
-TIPS = {"home-services": (.275, .395, .22, .16, "Booked by AI at 2 AM"), "car-lots": (.424, .286, .12, .08, "Who to call about a payment"),
+TIPS = {"home-services": (.275, .395, .22, .16, "Booked by AI"), "car-lots": (.424, .286, .12, .08, "Who to call about a payment"),
         "auto-repair": (.489, .168, .143, .287, "Waiting on a part, with the day it lands"), "auto-detailing": (.175, .545, .462, .115, "Sent, waiting on their OK"),
         "real-estate": (.176, .2, .506, .1, "Deadlines, soonest first"), "fitness": (.286, .296, .08, .074, "On now, and full"),
         "salon-spa": (.722, .287, .235, .08, "Her color formula, saved from last time"), "restaurants": (.4085, .41, .087, .19, "Full at 7:00 and 7:30"),
@@ -1391,7 +1395,7 @@ def contact():
     body = f'''
 <section class="hero hero-page" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap contact-top"><div class="hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split for-crm"{by(k, "h1_by")}>{split_words(k["h1"])}</h1><p class="h1 for-web" role="heading" aria-level="1"{by(k, "h1_web_by")}>{e(k["h1_web"])}</p>
+  <div class="wrap contact-top"><div class="hero-in">{eyebrow(k["eyebrow"])}<h1 class="h1 h-split for-crm"{by(trade_h1(k, "h1"), "h1_by")}>{split_words(k["h1"])}</h1><p class="h1 for-web" role="heading" aria-level="1"{by(trade_h1(k, "h1_web"), "h1_web_by")}>{e(k["h1_web"])}</p>
   <p class="lede hero-sub for-crm">{e(k["sub"])}</p><p class="lede hero-sub for-web">{e(k["sub_web"].format(site=SITE_PRICE))}</p><div class="ctas"><a class="btn btn-ghost" href="{B["phone_href"]}">{e(B["cta_secondary"])}</a><a class="btn btn-ghost" href="booking.html">{e(k["book_link"][0].upper() + k["book_link"][1:])}</a></div>
   <p class="contact-move for-crm"{by(k, "list_by")}>{e(k["list_note"])}</p><p class="contact-safe">{e(k["fine"])}</p></div>
   <figure class="contact-shot for-web">{shots}<figcaption>Sample website</figcaption></figure>{heroes.contact()}<div id="form">{form}</div></div>

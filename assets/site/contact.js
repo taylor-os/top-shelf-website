@@ -89,6 +89,18 @@ if (typeof document !== "undefined") {
         line.textContent = built.total; line.hidden = false;
         line.appendChild(document.createElement("small")).textContent = "Your total from Pricing: " + items + "." + (built.want.indexOf("phone") > 0 ? " Phone usage over $99 is billed as overage." : "");
         built.want.forEach(function (k) { var b = form.querySelector('input[name="interests"][value="' + k + '"]'); if (b) b.checked = true; });
+        // the total only stands while the form still says what it was built from
+        var kept = [].slice.call(line.childNodes), same = true, boxes = [].slice.call(form.querySelectorAll('input[name="interests"]'));
+        var sync = function () {
+          var now = form.elements.users.value === built.size && boxes.every(function (b) { return b.checked === (built.want.indexOf(b.value) !== -1); });
+          if (now === same) return;
+          same = now; line.textContent = "";
+          if (now) { kept.forEach(function (n) { line.appendChild(n); }); return; }
+          var s = line.appendChild(document.createElement("small")), a = document.createElement("a");
+          a.href = "pricing.html"; a.textContent = "See your new total on Pricing";
+          s.append("You changed your picks. ", a);
+        };
+        form.addEventListener("change", sync); sync();
       }
       // the sample website for that trade, next to the form
       var sample = function (slug) {

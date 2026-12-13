@@ -37,7 +37,7 @@
       wide(true); setTimeout(wide, 900); // the whole screen first, then it moves in to a part you can read
       biz.textContent = name;
       var h1 = document.querySelector(".hero-pick .h1"); if (h1) h1.textContent = "See it set up for your " + c.getAttribute("data-noun") + ".";
-      var sub = document.querySelector(".hero-pick .hero-sub"); if (sub) sub.textContent = sub.textContent.replace(/^[^.]+\./, "A sample website and CRM for your " + c.getAttribute("data-noun") + ".");
+      var sub = document.querySelector(".hero-pick .hero-sub"); if (sub) sub.textContent = sub.textContent.replace(/^Pick [^.]+\.\s*/, ""); // picked: the prices stay, on one line, so the buttons don't move
       line.textContent = c.getAttribute("data-line"); root.querySelector("[data-ind]").textContent = "See the " + c.textContent + "\u00a0CRM\u00a0→"; root.querySelector(".syb-ai").hidden = !c.hasAttribute("data-ai");
       tips[0].textContent = c.getAttribute("data-tip"); tips[1].textContent = c.getAttribute("data-tip-m");
       shots.style.cssText = c.getAttribute("data-zoom");

@@ -13,7 +13,8 @@
       out.push(function (t) { el.classList.toggle("off", t < from || t >= to); });
     });
     add("cls", function (el, a) {
-      JSON.parse(a).forEach(function (s) { out.push(function (t) { el.classList.toggle(s[1], t >= s[0] && t < (s[2] || 1e9)); }); });
+      var list = JSON.parse(a); // a class can have several time ranges
+      list.forEach(function (s) { out.push(function (t) { el.classList.toggle(s[1], list.some(function (r) { return r[1] === s[1] && t >= r[0] && t < (r[2] || 1e9); })); }); });
     });
     add("seq", function (el, a) {
       var list = JSON.parse(big && el.getAttribute("data-seq-big") || a);
@@ -82,10 +83,10 @@
         if (innerWidth < 1024 && more > 48) scrollBy({ top: more, behavior: calm ? "auto" : "smooth" });
       });
     });
-    if (!trade && was) words(was);
+    if (was) words(was); // also the nine trades without a scene of their own
     tabs.forEach(function (b, i) { if (trade && b.getAttribute("data-slug") === was) show(i); });
     new ResizeObserver(fit).observe(box);
-    if (!calm) { root.classList.add("run"); draw(0); }
+    if (!calm) { root.classList.add("run", "cold"); draw(0); void box.offsetWidth; root.classList.remove("cold"); } // cold: no fade from the finished frame
     label();
     new IntersectionObserver(function (x) { seen = x[0].intersectionRatio >= (t ? 0.15 : innerWidth < 1024 ? 0.3 : 0.5); full = x[0].intersectionRatio >= 0.97;
       // it played while part of it was below the screen: once all of it shows, it plays again
