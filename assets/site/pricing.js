@@ -34,7 +34,7 @@ if (typeof document !== "undefined") {
       [].forEach.call(document.querySelectorAll("[data-add]"), function (b) { var k = b.getAttribute("data-add"); b.setAttribute("aria-pressed", String(k === "website" ? web : form[k].checked)); });
       [].forEach.call(document.querySelectorAll("[data-sum]"), function (b, i) {
         var s = bundleTotal({ users: ["1-10", "11-25"][i], phone: form.phone.checked, lines: form.lines.value, ledgerpro: form.ledgerpro.checked });
-        b.textContent = (s === null ? "Call for pricing" : "$" + s + " a month") + (web ? " + $" + PRICES.website + " one time" : "");
+        b.textContent = (s === null ? "Call for pricing" : "$" + s + " a month") + (web ? "\n+ $" + PRICES.website + " one time" : "");
       });
     }
     var web = false;
