@@ -11,11 +11,10 @@
   stage.addEventListener("pointerenter", wake, { once: true });
   stage.addEventListener("focusin", wake, { once: true });
   addEventListener("load", function () { setTimeout(wake, 1500); });
-  // on a phone, the floating quiz button would sit on the app's tab bar: tuck it away while the phone is on screen
-  var ph = stage.querySelector(".ah-phone");
-  if (ph && window.IntersectionObserver) new IntersectionObserver(function (es) {
+  // the floating quiz button would sit on the app's menu or tab bar: tuck it away while the app is on screen
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) {
     document.documentElement.classList.toggle("ah-in", es[0].isIntersecting);
-  }).observe(ph);
+  }).observe(stage);
   addEventListener("message", function (ev) {
     var d = ev.data, from = null;
     if (!d || !d.tsApp) return;

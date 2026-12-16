@@ -20,11 +20,11 @@
 .ah-scr{position:absolute;left:0;top:0;border:0;display:block;transform-origin:0 0;transform:scale(var(--s,1));
   opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
 .ah-scr.on{opacity:1;visibility:visible;transition:opacity .3s ease}
+.ah-in .sq-tab{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 @media (max-width:859px){
   .ah-hint{margin-top:32px}
   .ah-stage{--pw:min(290px,72vw);--ph-top:28px;width:100%;padding:0 0 0 16px;overflow:hidden}
   .ah-desk{width:760px;max-width:none}
   .ah-phone{right:16px}
-  .ah-in .sq-tab{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 }
 @media (prefers-reduced-motion:reduce){.ah-scr,.ah-scr.on{transition:none}.ah-hint span::before{animation:none}}
