@@ -99,7 +99,7 @@
 .sl-tl{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,3vw,40px);padding:26px 0;align-items:center}
 .sl-dot{width:23px;height:23px;border-radius:50%;border:1px solid var(--acc);background:var(--bg);box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 12px var(--acc)}
 .sl-tl .sl-tag{position:static;margin-bottom:14px}
-.sl-tl .sl-pic{height:250px;border:1px solid var(--line);border-radius:16px;background:var(--surf);--z:.95}
+.sl-tl .sl-pic{height:clamp(320px,32vw,440px);border:1px solid var(--line);border-radius:16px;background:var(--surf);--z:.95}
 
 @media (max-width:980px){
   .sl-bento-5{grid-template-columns:1fr 1fr}
