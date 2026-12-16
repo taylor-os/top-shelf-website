@@ -29,6 +29,9 @@ CROPS = {
     "invoices": ("assets/app/invoices-d.html", 1000, 931, 222, 404, 716, 248),
     "phone": ("assets/app/phone-m.html", 390, 780, 0, 50, 390, 600),
     "ledger": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 562, 0, 0, 1000, 562),
+    # tighter cuts for the small "how it fits together" cards: the conversation, and the matched deposit
+    "call-fit": ("assets/app/inbox-d.html", 1000, 562, 534, 58, 404, 402),
+    "ledger-fit": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 562, 686, 136, 298, 402),
     "site": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 560),
 }
 
@@ -83,7 +86,7 @@ def data():
     crm_items = [dict(img=i, title=t, body=cards[t]["body"], href="crm.html", tag=tag) for i, t, tag in story]
     pics = {"crm": "today", "website": "site", "phone": "phone", "ledgerpro": "ledger"}
     prods = [dict(img=pics[p["key"]], title=p["name"], body=p["body"], href=p["href"], addon=p["addon"]) for p in b.C["products"]]
-    fit_pics = ["site", "call", "invoices", "ledger"]
+    fit_pics = ["site", "call-fit", "invoices", "ledger-fit"]
     fit = [dict(img=fit_pics[i], title=x["title"], body=x["body"], tag=x["pill"]) for i, x in enumerate(s["fit"]["steps"])]
     return s, crm_items, prods, fit
 
