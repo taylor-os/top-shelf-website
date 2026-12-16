@@ -41,7 +41,7 @@ def test_home_sections_in_order():
 
 def test_home_four_products():
     sec = section("index.html", "products")
-    cards = re.findall(r'<li class="prod\b.*?</li>', sec, re.S)
+    cards = re.findall(r'<li class="sl-card\b.*?</li>', sec, re.S)
     assert [re.search(r'href="([^"]+)"', c).group(1) for c in cards] == ["crm.html", "websites.html", "phone.html", "ledgerpro.html"]
     for c, price in zip(cards, ["$99", "$499", "$99", "$50"]):
         assert price in check.visible_text(c)
@@ -111,7 +111,7 @@ def test_phone_price_always_has_overage_note():
     assert phone_price_without_overage(html) == []
     for pg in ("crm.html", "websites.html"):                        # pages that still use the older pricing block
         assert OVERAGE.search(check.visible_text(section(pg, "pricing"))), pg
-    card = re.search(r'<li class="prod prod-addon[^"]*">(?:(?!</li>).)*phone\.html.*?</li>', html, re.S).group(0)
+    card = re.search(r'<li class="sl-card[^"]*">(?:(?!</li>).)*phone\.html.*?</li>', html, re.S).group(0)
     assert PER_LINE.search(check.visible_text(card)) and OVERAGE.search(check.visible_text(card))
     box = pbox_markup(section("index.html", "pricing"))[1]
     assert PER_LINE.search(check.visible_text(box)) and "overage" in box
@@ -568,7 +568,7 @@ def test_every_phone_price_answer_and_meta_has_overage():
 
 
 def test_every_side_panel_opens_with_a_render():
-    for pg, n in (("index.html", 8), ("crm.html", 12)):
+    for pg, n in (("index.html", 4), ("crm.html", 12)):  # home product cards link to their pages, no side panels (version C)
         html = check.read(pg)
         dialogs = re.findall(r'<dialog class="sp".*?</dialog>', html, re.S)
         assert len(dialogs) == n == html.count("data-sp=\"sp-"), pg

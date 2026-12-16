@@ -25,15 +25,21 @@ CROPS = {
     "estimate": (BEATS + "fp-estimate-hub-m.html", 390, 844, 0, 0, 390, 470),
     "paid": (BEATS + "fp-get-paid-m.html", 390, 844, 0, 50, 390, 652),
     "review": (BEATS + "fp-review-request-m.html", 390, 844, 0, 395, 390, 375),
-    "today": ("assets/app/today-d.html", 1000, 562, 0, 0, 1000, 562),
-    "invoices": ("assets/app/invoices-d.html", 1000, 931, 222, 404, 716, 248),
-    "phone": ("assets/app/phone-m.html", 390, 780, 0, 50, 390, 600),
-    "ledger": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 562, 0, 0, 1000, 562),
+    "today": ("assets/app/today-d.html", 1000, 760, 0, 0, 1000, 760),
+    "invoices": ("assets/app/invoices-d.html", 1000, 931, 222, 404, 716, 360),
+    "phone": ("assets/app/phone-m.html", 390, 844, 0, 50, 390, 794),
+    "ledger": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 760, 0, 0, 1000, 760),
     # tighter cuts for the small "how it fits together" cards: the conversation, and the matched deposit
-    "call-fit": ("assets/app/inbox-d.html", 1000, 562, 534, 58, 404, 402),
-    "ledger-fit": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 562, 686, 136, 298, 402),
-    "site": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 560),
+    "call-fit": ("assets/app/inbox-d.html", 1000, 700, 534, 58, 404, 560),
+    "ledger-fit": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 760, 686, 136, 298, 420),
+    "site": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 760),
+    "site-d": ("websites/everline-home-services/index.html", 1280, 800, 0, 0, 1280, 860),
 }
+
+
+# where the bottom fade starts (version C). Default 70%; the LedgerPro card sits on a white page, so only the
+# strip of page under the card fades, not the card.
+SOLID = {"ledger-fit": 93}
 
 
 def shots():
@@ -61,7 +67,7 @@ def box(name):
 
 def img(name, cls="", alt=""):
     _, _, _, _, _, cw, ch = CROPS[name]
-    return (f'<img class="sl-img {cls}" style="--cw:{cw};--ch:{ch}" src="{b.ver(f"assets/img/lab/{name}.webp")}" width="{cw}" height="{ch}" '
+    return (f'<img class="sl-img {cls}" style="--cw:{cw};--ch:{ch}{f';--solid:{SOLID[name]}%' if name in SOLID else ''}" src="{b.ver(f"assets/img/lab/{name}.webp")}" width="{cw}" height="{ch}" '
             f'alt="{b.e(alt)}" loading="lazy" decoding="async">')
 
 
@@ -85,7 +91,8 @@ def data():
              ("review", "The review request goes out while the job is fresh", "Delivered")]
     crm_items = [dict(img=i, title=t, body=cards[t]["body"], href="crm.html", tag=tag) for i, t, tag in story]
     pics = {"crm": "today", "website": "site", "phone": "phone", "ledgerpro": "ledger"}
-    prods = [dict(img=pics[p["key"]], title=p["name"], body=p["body"], href=p["href"], addon=p["addon"]) for p in b.C["products"]]
+    prods = [dict(img=pics[p["key"]], title=p["name"], body=p["body"], href=p["href"], addon=p["addon"], price=p["price"], period=p["period"],
+                  fine=b.ADDON[p["key"]]["overage"] if p["key"] == "phone" else "") for p in b.C["products"]]
     fit_pics = ["site", "call-fit", "invoices", "ledger-fit"]
     fit = [dict(img=fit_pics[i], title=x["title"], body=x["body"], tag=x["pill"]) for i, x in enumerate(s["fit"]["steps"])]
     fit[0]["tag"] = "Book online"  # Taylor's call: the website picture shows the Book online button, not a sent request
@@ -131,18 +138,41 @@ def version_b(s, crm, prods, fit):
 
 
 # ---------- Version C: editorial rows, the picture bleeds off the page edge ----------
-def version_c(s, crm, prods, fit):
+# The home page uses c_cards and c_time (Taylor picked C on 2026-12-16; the CRM section keeps its own layout there).
+def pic(x):
+    """The picture for a card. The website shows the desktop site with the phone site beside it, like the hero."""
+    if x["img"] == "site" and x.get("duo"):
+        return f'<div class="sl-pic sl-duo">{img("site-d", "sl-duo-d")}<div class="sl-duo-p">{img("site", "sl-duo-m")}</div></div>'
+    return f'<div class="sl-pic {box(x["img"])}">{img(x["img"])}</div>'
+
+
+def idattr(sid):
+    return f' id="{sid}"' if sid else ""
+
+
+def c_rows(s, crm):
     rows = "".join(f'''<li class="sl-row{" sl-flip" if i % 2 else ""} reveal"><div class="sl-copy"><p class="sl-n">0{i + 1}</p>
 <h3 class="sl-h3">{b.e(x["title"])}</h3><p>{b.e(x["body"])}</p><a class="sl-more" href="{x["href"]}">{b.e(s["crm"]["link_label"])} {ARROW}</a></div>
 <div class="sl-bleed {box(x["img"])}">{img(x["img"])}<span class="sl-tag">{b.e(x["tag"])}</span></div></li>''' for i, x in enumerate(crm))
-    pc = "".join(f'''<li class="sl-card reveal"><div class="sl-pic {box(x["img"])}">{img(x["img"])}</div>
-<p class="sl-pk">{b.e(s["products"]["add_label"]) if x["addon"] else "&nbsp;"}</p><h3 class="sl-h3"><a href="{x["href"]}">{b.e(x["title"])}</a></h3><p>{b.e(x["body"])}</p></li>''' for x in prods)
+    return f'<section class="sl-sec">{head(s["crm"]["eyebrow"], s["crm"]["h"], s["crm"]["body"])}<ol class="sl-rows">{rows}</ol></section>'
+
+
+def c_cards(s, prods, sid=""):
+    pc = "".join(f'''<li class="sl-card reveal">{pic(dict(x, duo=True))}
+<p class="sl-pk">{b.e(s["products"]["add_label"]) if x["addon"] else "&nbsp;"}</p><h3 class="sl-h3"><a href="{x["href"]}">{b.e(x["title"])}</a> <span class="sl-pp"><b>{b.e(x["price"])}</b> {b.e(x["period"])}</span></h3>
+<p>{b.e(x["body"])}</p>{f'<p class="sl-pf">{b.e(x["fine"])}</p>' if x["fine"] else ""}</li>''' for x in prods)
+    return f'<section class="sl-sec"{idattr(sid)}>{head(s["products"]["eyebrow"], s["products"]["h"], s["products"]["body"])}<ul class="sl-cards">{pc}</ul></section>'
+
+
+def c_time(s, fit, sid=""):
     tl = "".join(f'''<li class="sl-tl reveal"><span class="sl-dot" aria-hidden="true"></span><div class="sl-copy"><span class="sl-tag">{b.e(x["tag"])}</span>
-<h3 class="sl-h3">{b.e(x["title"])}</h3><p>{b.e(x["body"])}</p></div><div class="sl-pic {box(x["img"])}">{img(x["img"])}</div></li>''' for x in fit)
-    return f'''<section class="sl-sec">{head(s["crm"]["eyebrow"], s["crm"]["h"], s["crm"]["body"])}<ol class="sl-rows">{rows}</ol></section>
-<section class="sl-sec">{head(s["products"]["eyebrow"], s["products"]["h"], s["products"]["body"])}<ul class="sl-cards">{pc}</ul></section>
-<section class="sl-sec">{head(s["fit"]["eyebrow"], s["fit"]["h"], s["fit"]["body"])}<ol class="sl-time">{tl}</ol>
+<h3 class="sl-h3">{b.e(x["title"])}</h3><p>{b.e(x["body"])}</p></div>{pic(x)}</li>''' for x in fit)
+    return f'''<section class="sl-sec"{idattr(sid)}>{head(s["fit"]["eyebrow"], s["fit"]["h"], s["fit"]["body"])}<ol class="sl-time">{tl}</ol>
 <p class="sl-fine">{b.e(s["fit"]["fine"])}</p></section>'''
+
+
+def version_c(s, crm, prods, fit):
+    return c_rows(s, crm) + c_cards(s, prods) + c_time(s, fit)
 
 
 VERSIONS = [("a", "Version A", "Bento panels", version_a),

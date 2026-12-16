@@ -244,16 +244,6 @@ def eyebrow(t):
     return f'<p class="eyebrow">{e(t)}</p>'
 
 
-def flow(items, h, sid, eb, body, fine):
-    """How it fits together: four connected nodes; a light runs the line and each node lights as it passes."""
-    li = "".join(f'''<li class="fnode"><div class="fn-card"><span class="fn-n">{e(i["step"])}</span>
-<p class="fn-pill"><i aria-hidden="true"></i>{e(i["pill"])}</p></div><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p></li>''' for i in items)
-    return (f'<section class="sec fit" id="{sid}"><div class="wrap">{eyebrow(eb)}<h2 class="h2 reveal">{e(h)}</h2>'
-            f'<p class="lede reveal">{e(body)}</p><div class="flow"><div class="flow-track" aria-hidden="true">'
-            f'<span class="flow-fill"></span><span class="flow-dot"></span></div><ol class="flow-nodes">{li}</ol></div>'
-            f'<p class="fine reveal">{e(fine)}</p></div></section>')
-
-
 def faq(items, h="Straight answers", sub="", sid="faq"):
     more = lambda q: f'<p><a class="more" href="{q["more"]["href"]}">{e(q["more"]["text"])} →</a></p>' if q.get("more") else ""
     rows = "".join(f'<details class="qa reveal"><summary>{e(q["q"])}</summary><p>{e(q["a"])}</p>{more(q)}</details>' for q in items)
@@ -566,13 +556,11 @@ def home():
     cards.append(f'''<li class="else-card reveal">{eyebrow(ee["eyebrow"])}<h3 class="pair-biz"><a href="industries.html#your-business">{e(ee["h"])}</a></h3>
 <p>{e(ee["body"])}</p><p class="pair-link" aria-hidden="true">{e(ee["link_label"])} →</p></li>''')
 
-    pd = s["products"]
-    prods = "".join(f'''<li class="prod{" prod-addon" if p["addon"] else ""} reveal">{more_btn(p["key"], p["name"])}{f'<p class="prod-tag">{e(pd["add_label"])}</p>' if p["addon"] else ""}
-<h3 class="prod-h"><a href="{p["href"]}">{e(p["name"])} <span class="prod-p"><b>{e(p["price"])}</b> {e(p["period"])}</span></a></h3>
-<p>{e(p["body"])}</p>{f'<p class="prod-fine">{e(ADDON[p["key"]]["overage"])}</p>' if p["key"] == "phone" else ""}
-<span class="prod-link" aria-hidden="true">{e(pd["link_label"])} →</span></li>''' for p in C["products"])
-    prod_panels = "".join(side_panel(cx, p["key"], PANELS["products"][p["key"]], PANELS["products"][p["key"]]["lead"]) for p in C["products"])
-    fit = [dict(st, step=str(i + 1)) for i, st in enumerate(s["fit"]["steps"])]
+    try:  # the What we sell and How it fits together sections are version C of the sections lab
+        from . import sectionlab as sl
+    except ImportError:
+        import sectionlab as sl
+    _, _, lab_prods, lab_fit = sl.data()
     setup = [dict(st, step=str(i + 1)) for i, st in enumerate(s["setup"]["items"])]
 
     picks = [q for q in C["crm"]["faq"] if q["q"] in s["faq"]["pick"]]
@@ -584,6 +572,7 @@ def home():
                         f'<p class="cost-p">{e(r["price"])}</p><p>{e(r["note"])}</p></li>' for r in s["costs"]["rows"])
 
     body = f'''<link rel="stylesheet" href="{ver("assets/site/app-hero.css")}">
+<link rel="stylesheet" href="{ver("assets/site/sections-lab.css")}">
 <section class="hero hero-split hero-call app-hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">
@@ -596,15 +585,7 @@ def home():
   {hero_vis}
 </section>
 
-<section class="sec products" id="products">
-  <div class="wrap">
-    {eyebrow(pd["eyebrow"])}
-    <h2 class="h2 reveal">{e(pd["h"])}</h2>
-    <p class="lede reveal">{e(pd["body"])}</p>
-    <ul class="prod-grid">{prods}</ul>
-    {prod_panels}
-  </div>
-</section>
+<div class="sl-v-c">{sl.c_cards(s, lab_prods, "products")}</div>
 
 <section class="sec stage" id="crm" aria-labelledby="stage-h">
   <div class="wrap">
@@ -620,7 +601,7 @@ def home():
   <div class="wrap"><a class="more" href="crm.html">{e(s["crm"]["link_label"])} →</a></div>
 </section>
 
-{flow(fit, s["fit"]["h"], "fit", s["fit"]["eyebrow"], s["fit"]["body"], s["fit"]["fine"])}
+<div class="sl-v-c">{sl.c_time(s, lab_fit, "fit")}</div>
 
 <section class="sec pairs" id="pairs">
   <div class="wrap">
