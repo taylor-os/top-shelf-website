@@ -25,7 +25,7 @@
 .sl-cell .sl-fade{--fade-bg:var(--bg)}
 .sl-flip .sl-fade::after{background:linear-gradient(180deg,transparent 48%,var(--fade-bg) 97%),linear-gradient(270deg,transparent 74%,var(--fade-bg) 99.5%)}
 /* phone crops sit centred and a little smaller in the narrow boxes */
-.sl-lab .sl-ph .sl-img{left:50%;right:auto;margin-left:calc(var(--cw) * var(--z) * -.5px)}
+.sl-lab .sl-ph .sl-img{left:50%;right:auto;translate:-50% 0;width:min(calc(var(--cw) * var(--z) * 1px),calc(100% - 24px))}
 .sl-ph::after{background:linear-gradient(180deg,transparent 48%,var(--fade-bg) 97%)!important}
 .sl-cell .sl-pic.sl-ph{--z:1}
 .sl-step .sl-pic.sl-ph,.sl-tl .sl-pic.sl-ph{--z:.78}
