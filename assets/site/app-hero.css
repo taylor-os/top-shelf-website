@@ -1,0 +1,29 @@
+/* Hero lab (hero-lab.html, scripts/sitegen/applab.py): the sample CRM as a live app, desktop + phone,
+   fading into the page like a screenshot that runs off the bottom. Only the app's menu can be clicked.
+   The desktop screen keeps its own size and fades out over its bottom half. The phone shares its look
+   (dark frame, hairline edge, shadow), sits in front and does not fade, so its tab bar always shows. --pw: phone width. */
+.app-hero{padding-bottom:0}
+.ah-hint,.ah-stage{width:min(1240px,calc(100% - 40px));margin-left:auto;margin-right:auto}
+.ah-hint{margin-top:clamp(40px,5vw,72px);margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.92rem;color:var(--muted)}
+.ah-hint span{display:inline-flex;align-items:center;gap:8px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.ah-hint span::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9a86a;box-shadow:0 0 0 0 rgba(201,168,106,.6);animation:ah-ping 2.4s infinite}
+@keyframes ah-ping{70%{box-shadow:0 0 0 8px rgba(201,168,106,0)}100%{box-shadow:0 0 0 0 rgba(201,168,106,0)}}
+.ah-stage{--pw:clamp(210px,23vw,292px);--ph-top:56px;position:relative;padding-right:calc(var(--pw) * .42);
+  min-height:calc(var(--ph-top) + var(--pw) * 2 + 24px)}
+.ah-desk,.ah-phone{background:#08141a;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 0 0 6px rgba(255,255,255,.025),0 50px 120px -40px rgba(0,0,0,.95)}
+.ah-desk{position:relative;border-radius:14px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 52%,transparent 100%);mask-image:linear-gradient(#000 52%,transparent 100%)}
+.ah-phone{position:absolute;right:0;top:var(--ph-top);z-index:2;width:var(--pw);padding:7px;border-radius:38px}
+.ah-frame{position:relative;overflow:hidden}
+.ah-desk .ah-frame{aspect-ratio:1000/640}
+.ah-phone .ah-frame{aspect-ratio:390/780;border-radius:31px}
+.ah-scr{position:absolute;left:0;top:0;border:0;display:block;transform-origin:0 0;transform:scale(var(--s,1));
+  opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.ah-scr.on{opacity:1;visibility:visible;transition:opacity .3s ease}
+@media (max-width:859px){
+  .ah-hint{margin-top:32px}
+  .ah-stage{--pw:min(290px,72vw);--ph-top:28px;width:100%;padding:0 0 0 16px;overflow:hidden}
+  .ah-desk{width:760px;max-width:none}
+  .ah-phone{right:16px}
+}
+@media (prefers-reduced-motion:reduce){.ah-scr,.ah-scr.on{transition:none}.ah-hint span::before{animation:none}}

@@ -1,0 +1,127 @@
+"""Hero lab: one page with the sample CRM as a live app (desktop + phone) that fades out at the bottom.
+
+  python scripts/sitegen/applab.py      writes hero-lab.html and assets/app/
+
+The app screens are the same HTML mockups the site's screenshots are rendered from
+(renders-src/industry-crm/screens/home-services/). Each one is copied into assets/app/ with its
+links fixed and a small script added: the menu (desktop sidebar, phone tab bar) switches screens,
+nothing inside a page can be clicked. The page is noindex and not linked from the site.
+"""
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from sitegen import build as b  # noqa: E402
+
+ROOT = b.ROOT
+SRC = ROOT / "renders-src/industry-crm/screens/home-services"
+KIT = ROOT / "renders-src/industry-crm/kit"
+OUT = ROOT / "assets/app"
+
+# menu label -> source screen. A label whose file doesn't exist yet stays unclickable.
+DESK = {"Today": "beats/fp-today-d.html", "Schedule": "beats/fp-schedule-d.html", "Jobs": "app/app-jobs-d.html",
+        "Customers": "app/app-customers-d.html", "Inbox": "beats/fp-inbox-open-d.html", "Estimates": "app/app-estimates-d.html",
+        "Invoices": "app/app-invoices-d.html", "Reviews": "app/app-reviews-d.html", "Automations": "app/app-automations-d.html",
+        "Team": "beats/fp-team-access-d.html"}
+PHONE = {"Today": "app/app-today-m.html", "Jobs": "app/app-jobs-m.html", "Schedule": "app/app-schedule-m.html",
+         "Inbox": "app/app-inbox-m.html"}
+FALLBACK = {"Jobs": "beats/fp-get-paid-m.html"}  # until the phone list screens exist
+SIZE = {"d": (1000, 640), "m": (390, 780)}
+
+# Inside a screen: the menu switches screens (the page above tells it which), the rest is inert.
+INJECT = """<style>html,body{overflow:hidden}body{user-select:none;-webkit-user-select:none}
+.app>.main,.phone>:not(.tabs){pointer-events:none}
+.nav a,.tabs a{cursor:default}.nav a[href],.tabs a[href]{cursor:pointer}
+.nav a[href]:not(.on):hover{background:rgba(255,255,255,.07)}.tabs a[href]:not(.on):hover{opacity:.85}
+.nav a[href]:focus-visible,.tabs a[href]:focus-visible{outline:2px solid var(--focus,#d4a07a);outline-offset:-2px}</style>
+<script>(function(){var go=%s;[].forEach.call(document.querySelectorAll(".nav a,.tabs a"),function(a){
+var l=(a.querySelector(".lbl")||a).textContent.trim();if(!go[l]||a.classList.contains("on"))return;a.href="#"+go[l];
+a.addEventListener("click",function(e){e.preventDefault();parent.postMessage({tsApp:go[l]},"*")})})})();</script>
+"""
+
+
+def slug(label, kind):
+    return f"{label.lower()}-{kind}"
+
+
+def copy_assets():
+    """One stylesheet for every screen: kit + themes (without its font list; kit.css loads Figtree) + FieldPro look + Everline palette."""
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    parts = [(KIT / "kit.css").read_text(encoding="utf-8"),
+             re.sub(r'@import url\([^)]*\);\s*', "", (KIT / "themes.css").read_text(encoding="utf-8"), count=1),
+             (KIT / "fp.css").read_text(encoding="utf-8"), (SRC / "beats/everline-dark.css").read_text(encoding="utf-8")]
+    (OUT / "app.css").write_text("\n".join(parts), encoding="utf-8", newline="\n")
+    shutil.copyfile(KIT / "icons.js", OUT / "icons.js")
+    shutil.copyfile(ROOT / "websites/everline-home-services/assets/logo-mark.svg", OUT / "logo-mark.svg")
+
+
+def screen(src, kind, menu):
+    html = (SRC / src).read_text(encoding="utf-8")
+    # app.css takes the place of the first kit link, so the screen's own <style> still comes after it
+    links = re.compile(r'<link rel="stylesheet" href="[^"]*(?:kit/kit|kit/themes|kit/fp|everline-dark)\.css">\n?')
+    html = links.sub("", links.sub('<link rel="stylesheet" href="app.css">\n', html, count=1))
+    html = re.sub(r'src="[./]*kit/icons\.js"', 'src="icons.js"', html)
+    html = re.sub(r'src="[./]*websites/everline-home-services/assets/logo-mark\.svg"', 'src="logo-mark.svg"', html)
+    assert '"../' not in html, f"{src}: a link still points outside assets/app"
+    go = {k: slug(k, kind) for k in menu}
+    return html.replace("</body>", INJECT % json.dumps(go) + "</body>", 1)
+
+
+def frames(menu, kind, first):
+    w, h = SIZE[kind]
+    out = []
+    for label in menu:
+        name = slug(label, kind)
+        attr = f'src="assets/app/{name}.html"' if label == first else f'data-src="assets/app/{name}.html"'
+        out.append(f'<iframe class="ah-scr{" on" if label == first else ""}" name="{name}" {attr} width="{w}" height="{h}" '
+                   f'title="Sample CRM, {"desktop" if kind == "d" else "phone"}: {label}" loading="lazy" scrolling="no"></iframe>')
+    return "".join(out)
+
+
+def page(desk, phone):
+    c = b.C["crm"]
+    cx = b.Ctx(0)
+    biz = next(p["business"] for p in b.PAIRS if p["slug"] == "home-services")
+    first_m = "Today" if "Today" in phone else next(iter(phone))
+    body = f'''<link rel="stylesheet" href="{b.ver("assets/site/app-hero.css")}">
+<section class="hero hero-page hero-split app-hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">{b.eyebrow(c["eyebrow"])}<h1 class="h1 h-split">{b.split_words(c["h1"])}</h1>
+  <div class="hero-side"><p class="lede hero-sub">{b.e(c["sub"])}</p>{b.ctas(cx, note=False)}</div></div>
+  <p class="ah-hint"><span>Sample app: {b.e(biz)}</span> The CRM with the phone line added. Click or tap the menu to look around.</p>
+  <div class="ah-stage">
+    <div class="ah-desk"><div class="ah-frame" data-w="1000">{frames(desk, "d", "Today")}</div></div>
+    <div class="ah-phone"><div class="ah-frame" data-w="390">{frames(phone, "m", first_m)}</div></div>
+  </div>
+</section>
+<section class="sec"><div class="wrap narrow center"><h2 class="h2">The page carries on here</h2>
+<p class="lede">Hero lab: this section is only here to show the app fading into the page.</p></div></section>
+'''
+    return b.shell(cx, "hero-lab.html", "Hero lab: the live sample app", c["sub"], body, "crm.html",
+                   robots="noindex,nofollow", scripts=("assets/site/app-hero.js",))
+
+
+def main():
+    copy_assets()
+    built = {}
+    for kind, menu in (("d", DESK), ("m", PHONE)):
+        have = {k: v if (SRC / v).is_file() else FALLBACK[k] for k, v in menu.items()
+                if (SRC / v).is_file() or k in FALLBACK and kind == "m"}
+        for label, src in have.items():
+            (OUT / f"{slug(label, kind)}.html").write_text(screen(src, kind, have), encoding="utf-8", newline="\n")
+        built[kind] = have
+    html = page(built["d"], built["m"])
+    for bad in ("—", "–"):
+        assert bad not in html
+    (ROOT / "hero-lab.html").write_text(html, encoding="utf-8", newline="\n")
+    print("desktop:", ", ".join(built["d"]), "| phone:", ", ".join(built["m"]) or "none yet")
+
+
+if __name__ == "__main__":
+    main()

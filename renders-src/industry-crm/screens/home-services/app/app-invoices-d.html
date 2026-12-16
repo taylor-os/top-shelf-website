@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices · Everline Home Services</title>
+<link rel="stylesheet" href="../../../kit/kit.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/fp.css">
+<link rel="stylesheet" href="../beats/everline-dark.css">
+<style>
+  /* Laid out for a 1000x640 CSS viewport: keep text >= 15px, labels >= 14px.
+     desktop chrome shared by the beat screens: grouped nav, owner/company block, search */
+  :root { --sidebar: 204px; --dock: 44px; }
+  .side .brand { height: auto; align-items: flex-start; gap: 10px; padding: 12px 14px 8px; font-size: 15px; line-height: 19px; }
+  .side .brand img { width: 30px; height: 30px; display: block; margin-top: 1px; }
+  .side .brand small { display: block; font-size: 14px; font-weight: 400; line-height: 19px; color: var(--on-em-dim); margin-top: 3px; }
+  .nav { gap: 0; padding: 0 8px; }
+  .nav a { gap: 10px; padding: 4px 10px; font-size: 15px; line-height: 21px; border-radius: 10px; }
+  .nav a svg.i { width: 18px; height: 18px; }
+  .nav .sec { padding: 7px 10px 1px; font-size: 13.5px; line-height: 18px; letter-spacing: .06em; }
+  .nav .badge { height: 20px; min-width: 20px; line-height: 20px; font-size: 13px; }
+  .dock { padding-top: 10px; }
+  .dock .ph { width: 32px; height: 32px; }
+  .band { align-items: center; gap: 12px; padding: 12px 20px 8px; }
+  .band h1 { font-size: 26px; line-height: 32px; }
+  .band .search { display: flex; align-items: center; gap: 8px; width: 290px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+  .band .search svg { width: 18px; height: 18px; }
+  .page { padding: 4px 20px 12px; }
+
+  /* shared by the app screens */
+  .band .sub { margin-top: 0; font-size: 15px; line-height: 20px; }
+  .band .btn { font-size: 15px; min-height: 36px; padding: 0 14px; gap: 6px; white-space: nowrap; }
+  .filters { display: flex; align-items: center; gap: 6px; margin-left: 10px; }
+  .filters a { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  .filters a.on { background: rgb(var(--b-500) / .16); border-color: rgb(var(--b-500) / .45); color: rgb(var(--b-700)); }
+  .filters .n { height: 20px; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--tint); color: var(--ink-2); font-size: 14px; font-weight: 600; line-height: 20px; text-align: center; }
+  .main .chip { font-size: 14px; line-height: 19px; padding: 1px 10px; white-space: nowrap; }
+  .chip.violet { background: var(--violet-soft); color: var(--violet); }
+  .lab { display: flex; align-items: center; gap: 8px; margin: 0 2px 6px; font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: .1em; color: var(--ink-2); }
+  .lab .count { padding: 0 7px; border-radius: 999px; background: var(--tint); font-size: 14px; letter-spacing: 0; }
+  .lab .go { margin-left: auto; font-size: 14px; letter-spacing: 0; font-weight: 500; color: rgb(var(--b-600)); }
+  .kpis { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .kpis .tile { padding: 9px 12px 10px; }
+  .kpis .l { font-size: 14px; line-height: 18px; color: var(--muted); }
+  .kpis .v { margin-top: 2px; font-size: 24px; line-height: 30px; }
+  .kpis .s { margin-top: 1px; font-size: 14px; line-height: 18px; color: var(--muted); }
+  .av2 { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; flex-shrink: 0; background: var(--tint); color: var(--ink-2); font-size: 14px; font-weight: 600; }
+  .av2.lg { width: 42px; height: 42px; font-size: 15px; background: rgb(var(--b-500) / .16); color: rgb(var(--b-700)); }
+  .sw { width: 38px; height: 22px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); position: relative; flex-shrink: 0; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 999px; background: var(--muted-2); }
+  .sw.on { background: rgb(var(--b-500)); border-color: rgb(var(--b-500)); }
+  .sw.on::after { left: 18px; background: var(--on-accent); }
+  .money { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+
+  .tbl2 { width: 100%; border-collapse: collapse; }
+  .tbl2 th { padding: 8px 14px; text-align: left; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .tbl2 td { padding: 7px 14px; border-top: 1px solid var(--line-soft); font-size: 15px; line-height: 20px; vertical-align: middle; }
+  .tbl2 .num { text-align: right; }
+  .tbl2 td b { display: block; font-size: 15.5px; font-weight: 600; }
+  .tbl2 td small { display: block; font-size: 14px; line-height: 19px; color: var(--muted); }
+  .tbl2 .grow { background: var(--head); }
+  .tbl2 .grow td { padding: 7px 14px; font-size: 14px; letter-spacing: .08em; font-weight: 600; color: var(--ink-2); border-top: 1px solid var(--line); }
+  .tbl2 .grow td span { float: right; letter-spacing: 0; font-weight: 500; color: var(--muted); }
+  .tbl2 .w { white-space: nowrap; color: var(--ink-2); }
+  .tbl2 .money { font-size: 15.5px; }
+  .tbl2 .chip svg { width: 15px; height: 15px; }
+  .kpis .v.amber { color: var(--amber); }
+
+</style>
+</head>
+<body class="t-everline">
+<script src="../../../kit/icons.js"></script>
+<div class="app has-dock">
+
+  <aside class="side">
+    <div class="brand"><img src="../../../../../websites/everline-home-services/assets/logo-mark.svg" alt=""><span>Everline Home Services<small>Ray Ellis · Owner</small></span></div>
+    <nav class="nav">
+      <p class="sec">Every day</p>
+      <a><svg class="i"><use href="#home"/></svg><span class="lbl">Today</span></a>
+      <a><svg class="i"><use href="#calendar-days"/></svg><span class="lbl">Schedule</span></a>
+      <a><svg class="i"><use href="#wrench-screwdriver"/></svg><span class="lbl">Jobs</span></a>
+      <a><svg class="i"><use href="#users"/></svg><span class="lbl">Customers</span></a>
+      <a><svg class="i"><use href="#inbox"/></svg><span class="lbl">Inbox</span><span class="badge">2</span></a>
+      <p class="sec">Money</p>
+      <a><svg class="i"><use href="#document-text"/></svg><span class="lbl">Estimates</span></a>
+      <a class="on"><svg class="i"><use href="#banknotes"/></svg><span class="lbl">Invoices</span></a>
+      <p class="sec">Grow</p>
+      <a><svg class="i"><use href="#star"/></svg><span class="lbl">Reviews</span></a>
+      <a><svg class="i"><use href="#bolt"/></svg><span class="lbl">Automations</span></a>
+      <p class="sec">Setup</p>
+      <a><svg class="i"><use href="#user-group"/></svg><span class="lbl">Team</span></a>
+      <a><svg class="i"><use href="#cog-6-tooth"/></svg><span class="lbl">Settings</span></a>
+      <a><svg class="i"><use href="#question-mark-circle"/></svg><span class="lbl">Help</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="band">
+      <h1>Invoices</h1>
+      <div class="filters"><a class="on">All</a><a>Unpaid<span class="n">3</span></a><a>Paid</a></div>
+      <div class="right"><span class="btn primary"><svg class="i s4"><use href="#plus"/></svg>New invoice</span></div>
+    </header>
+
+    <div class="page">
+      <div class="kpis">
+        <div class="tile"><p class="l">Unpaid</p><p class="v amber">$1,284.50</p><p class="s">3 invoices</p></div>
+        <div class="tile"><p class="l">Paid today</p><p class="v">$957.58</p><p class="s">3 invoices</p></div>
+        <div class="tile"><p class="l">Paid this week</p><p class="v">$4,224.33</p><p class="s">7 invoices</p></div>
+      </div>
+      <div class="card clip">
+        <table class="tbl2">
+          <thead><tr><th>Customer</th><th>Date</th><th>Status</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr class="grow"><td colspan="4">UNPAID<span>Reminders go out automatically</span></td></tr>
+            <tr><td><b>Priya Nair</b><small>Smart thermostat install</small></td><td class="w">Wed, Nov 26</td><td><span class="chip amber">Reminder sent Sat</span></td><td class="num money">$486.00</td></tr>
+            <tr><td><b>Terrence Hall</b><small>Garbage disposal replaced</small></td><td class="w">Fri, Nov 28</td><td><span class="chip amber">Reminder sent Mon</span></td><td class="num money">$412.00</td></tr>
+            <tr><td><b>Nina Castillo</b><small>Furnace igniter replaced</small></td><td class="w">Sat, Nov 29</td><td><span class="chip amber">Reminder sent today</span></td><td class="num money">$386.50</td></tr>
+            <tr class="grow"><td colspan="4">PAID THIS WEEK</td></tr>
+            <tr><td><b>Gloria Banks</b><small>Furnace repair · includes $58.77 tip</small></td><td class="w">Today 9:49 AM</td><td><span class="chip"><svg class="i "><use href="#credit-card"/></svg>Card</span></td><td class="num money">$450.58</td></tr>
+            <tr><td><b>Andre Mitchell</b><small>Heat pump tune-up</small></td><td class="w">Today 9:41 AM</td><td><span class="chip brand"><svg class="i "><use href="#device-phone-mobile"/></svg>Text to pay</span></td><td class="num money">$189.00</td></tr>
+            <tr><td><b>Owen Fischer</b><small>Water heater leaking</small></td><td class="w">Today 8:56 AM</td><td><span class="chip"><svg class="i "><use href="#credit-card"/></svg>Card</span></td><td class="num money">$318.00</td></tr>
+            <tr><td><b>Darnell Price</b><small>Water heater replacement, 50 gal</small></td><td class="w">Mon</td><td><span class="chip"><svg class="i "><use href="#credit-card"/></svg>Card</span></td><td class="num money">$2,140.00</td></tr>
+            <tr><td><b>Hannah Cole</b><small>Whole-home duct cleaning</small></td><td class="w">Mon</td><td><span class="chip brand"><svg class="i "><use href="#device-phone-mobile"/></svg>Text to pay</span></td><td class="num money">$549.00</td></tr>
+            <tr><td><b>Ben Whitaker</b><small>Heat pump not heating</small></td><td class="w">Mon</td><td><span class="chip"><svg class="i "><use href="#credit-card"/></svg>Card</span></td><td class="num money">$412.75</td></tr>
+            <tr><td><b>Luis Ramirez</b><small>Gas smell at furnace</small></td><td class="w">Mon</td><td><span class="chip brand"><svg class="i "><use href="#device-phone-mobile"/></svg>Text to pay</span></td><td class="num money">$165.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <aside class="dock"><span class="ph"><svg class="i s4"><use href="#phone"/></svg></span></aside>
+</div>
+</body>
+</html>

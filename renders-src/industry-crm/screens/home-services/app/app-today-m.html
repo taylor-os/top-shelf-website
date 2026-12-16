@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today · Everline Home Services (technician phone)</title>
+<link rel="stylesheet" href="../../../kit/kit.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/fp.css">
+<link rel="stylesheet" href="../beats/everline-dark.css">
+<style>
+  /* laid out for 390x844; text >= 15px. Shared phone-app chrome, same as fp-get-paid-m */
+  .statusbar { height: 40px; font-size: 17px; }
+  .phone { padding-bottom: 70px; }
+  .phone .band { padding: 8px 16px 12px; align-items: center; }
+  .phone .band h1 { font-size: 28px; line-height: 34px; }
+  .band .sub { font-size: 16px; line-height: 22px; }
+  .avatar-ring { width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center; font-size: 15px; font-weight: 600; }
+  .wrap { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+  .lab { display: flex; align-items: center; gap: 8px; margin: 4px 2px 0; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: .1em; color: var(--ink-2); }
+  .lab .count { padding: 0 8px; border-radius: 999px; background: var(--tint); font-size: 15px; letter-spacing: 0; }
+  .chip { font-size: 15px; line-height: 22px; padding: 1px 10px; font-weight: 500; }
+  .aitag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 10px; border-radius: 999px; background: rgb(var(--b-500) / .18); color: rgb(var(--b-700)); font-size: 15px; line-height: 22px; font-weight: 600; white-space: nowrap; }
+  .tm { width: 62px; flex-shrink: 0; text-align: center; padding: 7px 0; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line-soft); }
+  .tm b { display: block; font-size: 18px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tm small { display: block; font-size: 15px; line-height: 18px; font-weight: 600; color: var(--muted-2); }
+  .tabs { height: 66px; }
+  .tabs a { font-size: 16px; gap: 3px; }
+
+  /* today */
+  .next { padding: 16px; border-color: rgb(var(--b-500) / .4); }
+  .next .nrow { display: flex; gap: 14px; align-items: flex-start; }
+  .next .tm { background: rgb(var(--b-500) / .15); border-color: transparent; }
+  .next .tm b { color: rgb(var(--b-700)); }
+  .next .tm small { color: rgb(var(--b-600)); }
+  .next .what { font-size: 19px; line-height: 25px; font-weight: 600; }
+  .next .who { font-size: 17px; line-height: 23px; color: var(--ink-2); margin-top: 1px; }
+  .next .ln { display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 22px; color: var(--muted); margin-top: 3px; }
+  .next .ln svg { color: var(--muted-2); flex-shrink: 0; }
+  .next .chips { justify-content: flex-start; margin-top: 12px; }
+  .next .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .next .acts .primary { grid-column: 1 / -1; }
+  .btn.big { min-height: 54px; font-size: 19px; }
+  .btn.alt { min-height: 48px; font-size: 17px; background: var(--panel-2); border: 1px solid var(--line); color: var(--ink-2); }
+  .jr { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+  .jr + .jr { border-top: 1px solid var(--line-soft); }
+  .jr .tx { flex: 1; min-width: 0; }
+  .jr .n { display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 23px; font-weight: 600; }
+  .jr .n .chip { margin-left: auto; }
+  .jr .w { font-size: 16px; line-height: 22px; color: rgb(var(--b-600)); }
+  .jr .a { font-size: 15px; line-height: 20px; color: var(--muted); }
+</style>
+</head>
+<body class="t-everline">
+<script src="../../../kit/icons.js"></script>
+<div class="phone">
+  <div class="statusbar"><span>7:41</span><span class="icons"><svg class="i s4"><use href="#wifi"/></svg><svg class="i s6"><use href="#battery-100"/></svg></span></div>
+  <header class="band">
+    <div><h1>Good morning, Kyle</h1><p class="sub">Tue, Dec 2 · <b>3 jobs today</b></p></div>
+    <div class="right"><span class="avatar-ring">KD</span></div>
+  </header>
+
+  <div class="wrap">
+    <p class="lab">NEXT UP</p>
+    <div class="card next">
+      <div class="nrow">
+        <div class="tm"><b>8:00</b><small>AM</small></div>
+        <div style="min-width:0">
+          <p class="what">No heat, furnace won't light</p>
+          <p class="who">Gloria Banks</p>
+          <p class="ln"><svg class="i s4"><use href="#map-pin"/></svg>4418 Hollow Creek Dr, McKinney</p>
+          <p class="ln"><svg class="i s4"><use href="#clock"/></svg>8:00 to 10:00 AM</p>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip green"><svg class="i s4"><use href="#check-circle"/></svg>Confirmed</span>
+        <span class="aitag"><svg class="i s4"><use href="#globe-alt"/></svg>Booked online</span>
+      </div>
+      <div class="acts">
+        <span class="btn primary big block"><svg class="i"><use href="#paper-airplane"/></svg>On my way</span>
+        <span class="btn alt"><svg class="i"><use href="#phone"/></svg>Call</span>
+        <span class="btn alt"><svg class="i"><use href="#chat-bubble-left"/></svg>Text</span>
+      </div>
+    </div>
+
+    <p class="lab">LATER TODAY<span class="count">2</span></p>
+    <div class="card clip">
+      <div class="jr"><div class="tm"><b>10:30</b><small>AM</small></div><div class="tx"><p class="n">Raymond Ochoa<span class="chip blue">Scheduled</span></p><p class="w">Heat pump short cycling</p><p class="a">10:30 AM to 12:30 PM</p></div></div>
+      <div class="jr"><div class="tm"><b>1:00</b><small>PM</small></div><div class="tx"><p class="n">Carla Mendez<span class="chip blue">Scheduled</span></p><p class="w">Furnace tune-up</p><p class="a">1:00 to 3:00 PM</p></div></div>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <a class="on"><span class="ic"><svg class="i s6"><use href="#home"/></svg></span>Today</a>
+    <a><span class="ic"><svg class="i s6"><use href="#wrench-screwdriver"/></svg></span>Jobs</a>
+    <a><span class="ic"><svg class="i s6"><use href="#calendar-days"/></svg></span>Schedule</a>
+    <a><span class="ic"><svg class="i s6"><use href="#inbox"/></svg></span>Inbox</a>
+    <a><span class="ic"><svg class="i s6"><use href="#ellipsis-horizontal"/></svg></span>More</a>
+  </nav>
+</div>
+</body>
+</html>
