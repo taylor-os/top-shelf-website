@@ -17,8 +17,8 @@
 
   /* calls (approved phone design: call log + voicemail, filters Mine / Everyone / Missed / Voicemail) */
   .kp { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px; border-radius: 999px; background: rgb(var(--b-500)); color: var(--on-em); font-size: 16px; font-weight: 600; }
-  .fl { display: flex; gap: 7px; }
-  .fl a { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  .fl { display: flex; gap: 6px; }
+  .fl a { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
   .fl a.on { background: rgb(var(--b-500) / .16); border-color: rgb(var(--b-500) / .4); color: rgb(var(--b-700)); }
   .fl a span { font-size: 15px; color: var(--muted); }
   .day { margin: 4px 2px -4px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--muted-2); }
@@ -47,20 +47,18 @@
   </header>
 
   <div class="wrap">
-    <div class="fl"><a>Mine</a><a class="on">Everyone</a><a>Missed<span>1</span></a><a>Voicemail<span>1</span></a></div>
+    <div class="fl"><a class="on">Mine</a><a>Everyone</a><a>Missed<span>1</span></a><a>Voicemail<span>1</span></a></div>
 
     <p class="day">Today</p>
     <div class="card clip">
       <div class="cl"><span class="ic"><svg class="i s5"><use href="#phone-arrow-up-right"/></svg></span><div class="tx"><p class="nm">Gloria Banks<span class="when">7:38 AM</span></p><p class="pv">You called · 0:52</p></div></div>
-      <div class="cl"><span class="ic"><svg class="i s5"><use href="#phone-arrow-down-left"/></svg></span><div class="tx"><p class="nm">Andre Mitchell<span class="when">7:22 AM</span></p><p class="pv">Tia Brooks answered · 1:05</p></div></div>
       <div class="cl"><span class="ic miss"><svg class="i s5"><use href="#phone-x-mark"/></svg></span><div class="tx"><p class="nm miss">Derrick Owens<span class="when">6:56 AM</span></p><p class="pv">Missed · <span class="tag">Automatic</span> missed-call text sent</p></div></div>
       <div class="cl"><span class="ic vm"><svg class="i s5"><use href="#microphone"/></svg></span><div class="tx"><p class="nm">New caller · McKinney<span class="when">6:40 AM</span></p><p class="pv">Voicemail · 0:38</p><p class="vt">"Our upstairs AC is dripping through the ceiling. Can someone come out today?"</p></div></div>
     </div>
 
     <p class="day">Monday</p>
     <div class="card clip">
-      <div class="cl"><span class="ic"><svg class="i s5"><use href="#phone-arrow-up-right"/></svg></span><div class="tx"><p class="nm">Brenda Kowalski<span class="when">4:12 PM</span></p><p class="pv">Ray Ellis called · 2:30</p></div></div>
-      <div class="cl"><span class="ic"><svg class="i s5"><use href="#phone-arrow-down-left"/></svg></span><div class="tx"><p class="nm">Raymond Ochoa<span class="when">11:20 AM</span></p><p class="pv">Marcus Hale answered · 1:48</p></div></div>
+      <div class="cl"><span class="ic"><svg class="i s5"><use href="#phone-arrow-down-left"/></svg></span><div class="tx"><p class="nm">Raymond Ochoa<span class="when">11:20 AM</span></p><p class="pv">You answered · 1:48</p></div></div>
       <div class="cl"><span class="ic ai"><svg class="i s5"><use href="#sparkles"/></svg></span><div class="tx"><p class="nm">Gloria Banks<span class="when">2:14 AM</span></p><p class="pv"><span class="aitag">AI answered</span> 3:41 · Booked Tue 8:00 AM</p></div></div>
     </div>
   </div>
