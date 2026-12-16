@@ -78,7 +78,7 @@
 .sl-tab.on{background:var(--surf2);border-color:var(--line2)}
 .sl-tab.on b{color:var(--text)}
 .sl-tab.on .sl-tb{grid-template-rows:1fr;opacity:1;margin-top:8px}
-.sl-view{position:relative;min-height:clamp(400px,42vw,580px);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+.sl-view{scroll-margin-top:128px;position:relative;min-height:clamp(400px,42vw,580px);border:1px solid var(--line);border-radius:22px;overflow:hidden;
   background:radial-gradient(90% 70% at 70% 0%,rgb(201 168 106 / .12),transparent 65%),var(--surf)}
 .sl-frame{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.025);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
 .sl-frame.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
