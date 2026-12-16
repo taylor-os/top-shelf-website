@@ -29,8 +29,11 @@ DESK = {"Today": "beats/fp-today-d.html", "Schedule": "beats/fp-schedule-d.html"
         "Team": "beats/fp-team-access-d.html"}
 PHONE = {"Today": "app/app-today-m.html", "Jobs": "app/app-jobs-m.html", "Schedule": "app/app-schedule-m.html",
          "Inbox": "app/app-inbox-m.html"}
+# The hero shows the CRM with the phone line, where the AI receptionist booked Gloria (the Inbox screen says so).
+# The beats Today screen is shared with the site's screenshot, so the hero's copy is reworded here instead.
+WORDING = {"beats/fp-today-d.html": [("won't light · booked online", "won't light · booked by AI")]}
 FALLBACK = {"Jobs": "beats/fp-get-paid-m.html"}  # until the phone list screens exist
-SIZE = {"d": (1000, 640), "m": (390, 780)}
+SIZE = {"d": (1000, 562), "m": (390, 780)}
 
 # Inside a screen: the menu switches screens (the page above tells it which), the rest is inert.
 INJECT = """<style>html,body{overflow:hidden}body{user-select:none;-webkit-user-select:none}
@@ -69,6 +72,9 @@ def screen(src, kind, menu):
     html = re.sub(r'src="[./]*kit/icons\.js"', 'src="icons.js"', html)
     html = re.sub(r'src="[./]*websites/everline-home-services/assets/logo-mark\.svg"', 'src="logo-mark.svg"', html)
     assert '"../' not in html, f"{src}: a link still points outside assets/app"
+    for old, new in WORDING.get(src, ()):
+        assert old in html, f"{src}: {old!r} not found"
+        html = html.replace(old, new)
     go = {k: slug(k, kind) for k in menu}
     return html.replace("</body>", INJECT % json.dumps(go) + "</body>", 1)
 

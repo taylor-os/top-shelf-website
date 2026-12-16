@@ -79,6 +79,7 @@
   .ln.t { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line-soft); color: var(--ink); font-weight: 600; }
   .paid { display: flex; align-items: center; gap: 8px; margin: 10px 14px 14px; padding: 8px 12px; border-radius: 12px; background: var(--green-soft); font-size: 15px; color: var(--green-ink); }
   .paid svg { width: 18px; height: 18px; }
+  .paid.wait { background: var(--amber-soft); color: var(--amber-ink); }
 
 </style>
 </head>
@@ -111,43 +112,39 @@
   <main class="main">
     <header class="band">
       <h1>Estimates</h1>
-      <div class="filters"><a class="on">All</a><a>Open<span class="n">4</span></a><a>Drafts<span class="n">1</span></a><a>Approved</a></div>
+      <div class="filters"><a class="on">All</a><a>Open<span class="n">4</span></a><a>Drafts</a><a>Approved</a></div>
       <div class="right"><span class="btn primary"><svg class="i s4"><use href="#plus"/></svg>New estimate</span></div>
     </header>
 
     <div class="page">
       <div class="split">
         <div class="card clip">
-          <p class="grp">TODAY</p>
-          <div class="er sel"><div class="tx"><b>Gloria Banks</b><small>Furnace · 2 options · Kyle</small></div><div class="end"><span class="money">$391.81</span><span class="chip green">Approved</span></div></div>
-          <div class="er"><div class="tx"><b>Rachel Stein</b><small>Add upstairs return duct · Tia is writing it</small></div><div class="end"><span class="money">$1,240.00</span><span class="chip ">Draft</span></div></div>
-          <p class="grp mid">WAITING ON CUSTOMERS<span>4 open · $11,540</span></p>
-          <div class="er"><div class="tx"><b>Brenda Kowalski</b><small>Water softener · followed up Mon</small></div><div class="end"><span class="money">$2,180.00</span><span class="chip amber">Viewed</span></div></div>
+          <p class="grp">WAITING ON CUSTOMERS<span>4 open · $11,540</span></p>
+          <div class="er sel"><div class="tx"><b>Brenda Kowalski</b><small>Water softener · followed up Mon</small></div><div class="end"><span class="money">$2,180.00</span><span class="chip amber">Viewed</span></div></div>
           <div class="er"><div class="tx"><b>Kevin Park</b><small>AC replacement, 3 ton · sent Mon</small></div><div class="end"><span class="money">$6,200.00</span><span class="chip blue">Sent</span></div></div>
           <div class="er"><div class="tx"><b>Sofia Alvarez</b><small>Tankless water heater · viewed Sun</small></div><div class="end"><span class="money">$2,410.00</span><span class="chip amber">Viewed</span></div></div>
-          <div class="er"><div class="tx"><b>Doug Pruitt</b><small>Hose bibs and shutoff valves · sent Sat</small></div><div class="end"><span class="money">$750.00</span><span class="chip blue">Sent</span></div></div>
+          <div class="er"><div class="tx"><b>Doug Pruitt</b><small>Hose bibs, shutoffs · followed up Mon</small></div><div class="end"><span class="money">$750.00</span><span class="chip blue">Sent</span></div></div>
+          <p class="grp mid">RECENTLY APPROVED</p>
+          <div class="er"><div class="tx"><b>Darnell Price</b><small>50 gal water heater · approved Sat</small></div><div class="end"><span class="money">$2,140.00</span><span class="chip green">Approved</span></div></div>
+          <div class="er"><div class="tx"><b>Hannah Cole</b><small>Duct cleaning · approved Fri</small></div><div class="end"><span class="money">$549.00</span><span class="chip green">Approved</span></div></div>
         </div>
 
         <div class="card clip">
           <div class="det-h">
-            <p class="t1"><b>Gloria Banks</b><span class="chip green">Approved</span></p>
-            <small>Furnace, no heat · Kyle Danner · Tue</small>
+            <p class="t1"><b>Brenda Kowalski</b><span class="chip amber">Viewed</span></p>
+            <small>Water softener · Marcus Hale · Allen</small>
           </div>
-          <p class="steps2"><span><svg class="i s4"><use href="#check-circle"/></svg>Sent 9:14 AM</span><span><svg class="i s4"><use href="#check-circle"/></svg>Viewed 9:15</span><span><svg class="i s4"><use href="#check-circle"/></svg>Approved 9:21</span></p>
+          <p class="steps2"><span><svg class="i s4"><use href="#check-circle"/></svg>Sent Sat</span><span><svg class="i s4"><use href="#check-circle"/></svg>Viewed Sun</span><span><svg class="i s4"><use href="#check-circle"/></svg>Follow-up Mon, Automatic</span></p>
           <div class="opt pick">
-            <p class="oh">OPTION 1<span class="chip green">Chosen</span></p>
-            <p class="ot">Repair: replace inducer motor</p>
-            <p class="ln"><span>Inducer motor assembly</span><span>$228.00</span></p>
-            <p class="ln"><span>Labor, 1.5 hr</span><span>$145.00</span></p>
-            <p class="ln"><span>Tax (8.25% on parts)</span><span>$18.81</span></p>
-            <p class="ln t"><span>Total</span><span>$391.81</span></p>
+            <p class="oh">THE ESTIMATE</p>
+            <p class="ot">Install whole-home water softener</p>
+            <p class="ln"><span>Softener, 48,000 grain</span><span>$1,450.00</span></p>
+            <p class="ln"><span>Bypass valve and fittings</span><span>$150.00</span></p>
+            <p class="ln"><span>Labor, 4 hr</span><span>$448.00</span></p>
+            <p class="ln"><span>Tax (8.25% on parts)</span><span>$132.00</span></p>
+            <p class="ln t"><span>Total</span><span>$2,180.00</span></p>
           </div>
-          <div class="opt">
-            <p class="oh">OPTION 2</p>
-            <p class="ot">Replace furnace: 80% AFUE, 60,000 BTU, installed</p>
-            <p class="ln t"><span>Total</span><span>$4,107.80</span></p>
-          </div>
-          <p class="paid"><svg class="i "><use href="#check-circle"/></svg>Paid $450.58 by card at 9:49 AM</p>
+          <p class="paid wait"><svg class="i "><use href="#clock"/></svg>Not approved yet</p>
         </div>
       </div>
     </div>

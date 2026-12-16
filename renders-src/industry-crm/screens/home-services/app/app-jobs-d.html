@@ -67,7 +67,6 @@
   .jr .w em { font-style: normal; color: rgb(var(--b-600)); }
   .jr .end { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
   .jr .end .money { font-size: 15px; color: var(--ink-2); }
-  .jr.paid .tm b, .jr.paid .n { color: var(--ink-2); }
   .side-c + .lab { margin-top: 12px; }
   .wr { padding: 8px 12px; }
   .wr + .wr { border-top: 1px solid var(--line-soft); }
@@ -114,18 +113,18 @@
     </header>
 
     <div class="page">
-      <div class="stat"><span class="chip blue">3 Scheduled</span><span class="chip violet">1 En route</span><span class="chip amber">2 In progress</span><span class="chip green">3 Paid</span><span class="when">Tue, Dec 2</span></div>
+      <div class="stat"><span class="chip amber">1 Working</span><span class="chip violet">1 En route</span><span class="chip blue">7 Scheduled</span><span class="when">Tue, Dec 2 · 7:35 AM</span></div>
       <div class="cols">
         <div class="card clip">
-          <div class="jr paid"><div class="tm"><b>7:00</b><small>AM</small></div><div class="tx"><p class="n">Owen Fischer</p><p class="w"><em>Water heater leaking</em> · Marcus Hale</p></div><div class="end"><span class="chip green">Paid</span><span class="money">$318.00</span></div></div>
-          <div class="jr paid"><div class="tm"><b>7:30</b><small>AM</small></div><div class="tx"><p class="n">Andre Mitchell</p><p class="w"><em>Heat pump tune-up</em> · Tia Brooks</p></div><div class="end"><span class="chip green">Paid</span><span class="money">$189.00</span></div></div>
-          <div class="jr paid"><div class="tm"><b>8:00</b><small>AM</small></div><div class="tx"><p class="n">Gloria Banks</p><p class="w"><em>No heat, furnace won't light</em> · Kyle Danner</p></div><div class="end"><span class="chip green">Paid</span><span class="money">$450.58</span></div></div>
-          <div class="jr"><div class="tm"><b>9:30</b><small>AM</small></div><div class="tx"><p class="n">Priya Raman</p><p class="w"><em>Kitchen drain clogged</em> · Marcus Hale</p></div><div class="end"><span class="chip amber">In progress</span></div></div>
-          <div class="jr"><div class="tm"><b>10:00</b><small>AM</small></div><div class="tx"><p class="n">Rachel Stein</p><p class="w"><em>Weak airflow upstairs</em> · Tia Brooks</p></div><div class="end"><span class="chip amber">In progress</span></div></div>
-          <div class="jr"><div class="tm"><b>10:30</b><small>AM</small></div><div class="tx"><p class="n">Raymond Ochoa</p><p class="w"><em>Heat pump short cycling</em> · Kyle Danner</p></div><div class="end"><span class="chip violet">En route</span></div></div>
-          <div class="jr"><div class="tm"><b>12:00</b><small>PM</small></div><div class="tx"><p class="n">Megan Lowe</p><p class="w"><em>Tankless heater flush</em> · Marcus Hale</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
-          <div class="jr"><div class="tm"><b>12:30</b><small>PM</small></div><div class="tx"><p class="n">Alan Whitfield</p><p class="w"><em>Furnace inspection</em> · Tia Brooks</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
-          <div class="jr"><div class="tm"><b>1:00</b><small>PM</small></div><div class="tx"><p class="n">Carla Mendez</p><p class="w"><em>Furnace tune-up</em> · Kyle Danner</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>7:00</b><small>AM</small></div><div class="tx"><p class="n">Owen Fischer</p><p class="w"><em>Water heater leaking</em> · Marcus</p></div><div class="end"><span class="chip amber">Working</span></div></div>
+          <div class="jr"><div class="tm"><b>7:30</b><small>AM</small></div><div class="tx"><p class="n">Andre Mitchell</p><p class="w"><em>Heat pump tune-up</em> · Tia</p></div><div class="end"><span class="chip violet">En route</span></div></div>
+          <div class="jr"><div class="tm"><b>8:00</b><small>AM</small></div><div class="tx"><p class="n">Gloria Banks</p><p class="w"><em>No heat, furnace won't light</em> · Kyle</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>9:30</b><small>AM</small></div><div class="tx"><p class="n">Priya Raman</p><p class="w"><em>Kitchen drain clogged</em> · Marcus</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>10:00</b><small>AM</small></div><div class="tx"><p class="n">Rachel Stein</p><p class="w"><em>Weak airflow upstairs</em> · Tia</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>10:30</b><small>AM</small></div><div class="tx"><p class="n">Raymond Ochoa</p><p class="w"><em>Heat pump short cycling</em> · Kyle</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>12:00</b><small>PM</small></div><div class="tx"><p class="n">Megan Lowe</p><p class="w"><em>Tankless heater flush</em> · Marcus</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>12:30</b><small>PM</small></div><div class="tx"><p class="n">Alan Whitfield</p><p class="w"><em>Furnace inspection</em> · Tia</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>1:00</b><small>PM</small></div><div class="tx"><p class="n">Carla Mendez</p><p class="w"><em>Furnace tune-up</em> · Kyle</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
         </div>
         <div>
           <p class="lab">WAITING ON PAYMENT<span class="count">3</span></p>
