@@ -398,3 +398,9 @@ html:has(#contact-form){scroll-padding-top:130px}#contact-form :is(input,select,
 .hs-team .hs-note{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
 @media (min-width:1024px){.hero-team .h1{font-size:clamp(2.3rem,3vw,3rem)}}
 .hs-team .hs-go{top:568px}@media (max-width:1023px){.hs-team .hs-go{top:566px}}
+.hs-lap .hs-scn>img.hs-pg.go{transform:translateY(var(--pg,-51%))}
+/* Pricing on a laptop: a wider price column with bigger add-on text, and "Just the website?" right under the button */
+.hs-go small a{display:block;margin-top:6px;color:var(--acc-hi);text-underline-offset:3px;font-weight:600}
+@media (min-width:1024px){.hero-team{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}.hero-page .hero-duo .hs-team.hero-stage{max-width:clamp(480px,calc((100svh - 150px)*560/var(--h)),640px)}
+  .hs-team .hs-adds button{font-size:18px}.hs-team .hs-adds small{font-size:16px}.hs-team .hs-go .btn{font-size:17px}}
+@media (min-width:1024px){.hs-duo.hs-team .hs-box{--w:min(100cqw,620px);max-width:620px}}

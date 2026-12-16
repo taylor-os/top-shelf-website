@@ -86,5 +86,5 @@
 .syb-tip b{font-size:1.12rem;padding:9px 18px;box-shadow:0 6px 20px #000a}.syb-tip b::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:inherit;transform:translateX(-50%) rotate(45deg)}
 @media (max-width:1023px){.syb-shots .syb-tip b{position:relative;left:0}.syb-shots .syb-tip b+b{font-size:1.02rem;padding:8px 16px}}
 /* industries: a second ring a few seconds in (salon deposit, then her formula; the paid text after the 2 AM booking) */
-.syb-shots.two .syb-ring{left:var(--rl2,var(--rl));top:var(--rt2,var(--rt));width:var(--rw2,var(--rw));height:var(--rh2,var(--rh));transition:left .6s,top .6s,width .6s,height .6s}.syb-shots.two .syb-tip b{left:var(--tl2,var(--tl))}
+.syb-shots.two .syb-ring{left:var(--rl2,var(--rl));top:var(--rt2,var(--rt));width:var(--rw2,var(--rw));height:var(--rh2,var(--rh));transition:left .6s,top .6s,width .6s,height .6s}@media (min-width:1024px){.syb-shots.two .syb-tip b{left:var(--tl2,var(--tl))}}
 @media (max-width:859px){.syb-shots.two .syb-crm-m .syb-ring{left:var(--ml2,var(--ml));top:var(--mt2,var(--mt));width:var(--mw2,var(--mw));height:var(--mh2,var(--mh))}.hero-pick .pk-price{display:none}}

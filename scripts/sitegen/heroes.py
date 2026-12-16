@@ -126,17 +126,18 @@ def crm():
         ("", 15.0, "Paid, thank you! " + link("Leave us a Google review"))],
         [(0, "Booked", "Thursday, 8:00 AM"), (9.0, "Estimate answered", "Answered in 12 min", (2.6, "Waiting on Brenda", "Brakes yes, flush no")), (11.5, "Ready for pickup", "Text sent"), (14.2, "Paid", "By card, before pickup"), (15.1, "Review request sent", "On its own")],
         [(3.7, 8.6, 10.0, "Your estimate", [pick("Front brakes", 6.0, True, "brake-pads.webp"), pick("Fluid flush", 7.3, False)], (7.6, "Answer each one", "Send my answer"), "Sent"), (12.7, 13.8, 14.9, "Your invoice", ["Front brake pads and rotors" + COST, "Labor" + COST, f"<b>Total</b>{COST}"], "Pay by card", "Paid")], end=("Brakes approved by text.", "Paid before pickup."))
-    T_HOME = [(0, 0), (1.3, 1.0), (2.5, 1.8), (4.9, 3.1), (9.8, 8.3), (10.8, 9.0), (11.9, 9.6), (16.2, 13.4)]
+    T_HOME = [(0, 0), (1.3, 1.0), (2.5, 1.8), (4.9, 3.1), (7.4, 5.7), (9.8, 9.6), (10.8, 10.3), (11.9, 10.9), (16.2, 14.7)]  # the picked estimate stays up about four seconds
     T_SALON = [(0, 0), (4.0, 4.0), (7.6, 6.4), (14.8, 13.6)]
     T_AUTO = [(0, 0), (1.3, 1.0), (2.6, 2.0), (10.1, 9.6), (11.5, 10.4), (12.7, 11.0), (15.1, 13.1), (17.1, 14.9)]
     home, salon, auto = retime(home, T_HOME), retime(salon, T_SALON), retime(auto, T_AUTO)
     return stage("crm", "Sample: on the phone, the texts a customer gets. On the laptop, the same job in the CRM, from booked to paid to the review request.",
-                 [("Home services", 13.4, home), ("Salon", 13.6, salon), ("Auto shop", 14.9, auto)], ask=ASK, cls="hs-dv", height=0, narrow=0,
+                 [("Home services", 14.7, home), ("Salon", 13.6, salon), ("Auto shop", 14.9, auto)], ask=ASK, cls="hs-dv", height=0, narrow=0,
                  note=follow("See more CRM screens for this business", [f"industries/{t}-crm.html" for t in TRADES]))
 
 
 def websites(img, note, site_price, crm_price, big_price):
     """The sample website on a laptop and on a phone. The visitor opens the AI assistant button and books, and the visit lands on the CRM schedule."""
+    PG = {"everline": "-51%", "lumen": "-45%", "apex": "-60%"}  # how far each laptop site scrolls: down to its services
     O, BK = 2.4, 10.4  # the chat is open, the visit is booked
     tag = lambda price: [[0, f"Your {site_price} website, on a phone"], [1.4, f"Add the CRM, {price} a month, for AI chat"], [11.4, f"{site_price} site. AI chat comes with the CRM"]]
     label = f'<span data-seq="{js(tag("from " + crm_price))}" data-seq-big="{js(tag(big_price))}">{e(tag(crm_price)[-1][1])}</span>'
@@ -151,7 +152,7 @@ def websites(img, note, site_price, crm_price, big_price):
         sched = (day_row(*first) + f'<li class="open tmp"{at(0, BK + .3)}><b>{e(new[0])}</b><p><b>Open</b>Nobody booked yet</p></li>'
                  + f'<li class="new"{at(BK + .3)}><b>{e(new[0])}</b><p><b>{e(new[1])}</b>{e(new[2])}</p><em>Booked by AI chat</em></li>')
         return (phone(f'<img class="hs-shot" src="{img(key + "-m.webp")}" alt="" width="663" height="3230"{lazy}><span class="hs-bub" data-tap="1.7">AI assistant</span>' + chat, label)
-                + laptop(f'<img class="hs-pg" data-cls="{js([[.3, "go"]])}" src="{img(key + "-d.webp")}" alt="" width="1632" height="2520"{lazy}>' + app("Schedule", f'<em class="hs-tagc">Comes with the CRM</em>{e(day)}', f'<ol class="hs-day">{sched}</ol>', "hs-cal", at(O + .3)), seq([0, f"Your {site_price} website"], [O + .3, "Site and CRM schedule"])))
+                + laptop(f'<img class="hs-pg" style="--pg:{PG[key]}" data-cls="{js([[.3, "go"]])}" src="{img(key + "-d.webp")}" alt="" width="1632" height="2520"{lazy}>' + app("Schedule", f'<em class="hs-tagc">Comes with the CRM</em>{e(day)}', f'<ol class="hs-day">{sched}</ol>', "hs-cal", at(O + .3)), seq([0, f"Your {site_price} website"], [O + .3, "Site and CRM schedule"])))
     site = follow("Open sample site", [f"websites/{d}/index.html" for d in ("everline-home-services", "lumen-wellness", "apex-auto-werks")])
     home = one("everline", "Everline Home Services", "Hi, I'm the AI assistant. Want to book a visit?",
                "My water heater quit. Can someone come today?", "Yes. Today has two openings:", ["10:00 AM", "2:00 PM"], "Renee Walsh, ••• ••• ••34, 212 Cedar Street",
@@ -238,11 +239,11 @@ def pricing(small, big, phone_price, ledger_price, site_price, usage, covers, co
         end = step * (people - start) + .6
         adds = "".join(f'<li><button type="button" aria-pressed="false" data-add="{k}" data-cls="{js([[round(end + i * .5, 2), "lit", round(end + i * .5 + .5, 2)]])}"><b>{e(a)}</b><span>{e(b)}</span>{f"<small>{e(u)}</small>" if u else ""}</button></li>'
                        for i, (k, a, u, b) in enumerate([("phone", "Phone line", usage, f"+{phone_price} a month"), ("ledgerpro", "LedgerPro books", "Payments go to your books on their own.", f"+{ledger_price} a month"), ("website", "Website", "You own it and pay hosting directly.", f"{site_price} one time")]))
-        return (f'<p class="hs-team-l">{"""<span data-by="%s">Only people who log in count. </span>""" % e(json.dumps(dict(zip(TRADES[1:2], ["Booth renters count only if they log in. "])))) if extra else f"Only 10 of your 12 log in? Pick 1 to 10 and pay {small}."}{f"<span class=hs-no-m>12 on the team, 10 log in? Still {small}.</span>" if extra else ""}</p><ol class="hs-seats">{seats}</ol><p class="hs-price"><b>{price}</b>{seq(*n)}</p><p class="hs-mine" aria-live="polite" hidden><b data-sum>{price_now}</b><span data-sum-note>a month in all</span></p><p class="hs-more"><b>Top Shelf CRM. Free setup. No contract.</b><span data-by="{e(json.dumps(covers_by))}">{e(covers)}</span></p><p class="hs-opt">Add only what you want. Tap to see your total.</p><ul class="hs-adds">{adds}</ul><p class="hs-go"><a class="btn btn-main" href="contact.html?want=crm" data-go>Start with the CRM, {price_now} a month</a><small>No credit card. We call you first.</small></p>', round(end + 1.9, 1))
+        return (f'<p class="hs-team-l">{"""<span data-by="%s">Only people who log in count. </span>""" % e(json.dumps(dict(zip(TRADES[1:2], ["Booth renters count only if they log in. "])))) if extra else f"Only 10 of your 12 log in? Pick 1 to 10 and pay {small}."}{f"<span class=hs-no-m>12 on the team, 10 log in? Still {small}.</span>" if extra else ""}</p><ol class="hs-seats">{seats}</ol><p class="hs-price"><b>{price}</b>{seq(*n)}</p><p class="hs-mine" aria-live="polite" hidden><b data-sum>{price_now}</b><span data-sum-note>a month in all</span></p><p class="hs-more"><b>Top Shelf CRM. Free setup. No contract.</b><span data-by="{e(json.dumps(covers_by))}">{e(covers)}</span></p><p class="hs-opt">Add only what you want. Tap to see your total.</p><ul class="hs-adds">{adds}</ul><p class="hs-go"><a class="btn btn-main" href="contact.html?want=crm" data-go>Start with the CRM, {price_now} a month</a><small>No credit card. We call you first.<a href="contact.html?want=website">Just the website? {site_price}, no CRM needed</a></small></p>', round(end + 1.9, 1))
     a, da = one(10, 4, f"<span>{small}</span>", .4, small, 2)
     b, db = one(12, 10, seq([0, small], [1.2, big]), 1.2, big)
     return stage("team", f"Sample: the CRM is {small} a month for a team of 1 to 10 people and {big} a month for 11 to 25. A phone line adds {phone_price} a month, LedgerPro adds {ledger_price} a month, and a website is {site_price} one time.",
-                 [("1 to 10 people", da, a), ("11 to 25 people", db, b)], cls="hs-duo", tag="", note=f'<a href="#bundle-sec" data-total>{e(total)}</a><a href="contact.html?want=website">Just the website? {site_price}, no CRM needed</a>', role="group", height=640, narrow=648)
+                 [("1 to 10 people", da, a), ("11 to 25 people", db, b)], cls="hs-duo", tag="", note=f'<a href="#bundle-sec" data-total>{e(total)}</a>', role="group", height=676, narrow=680)
 
 
 def contact():

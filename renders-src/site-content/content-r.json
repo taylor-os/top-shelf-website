@@ -729,7 +729,7 @@
         "title": "Your numbers",
         "items": [
           "Keep the number you have now, and we port it over. Or get a new number.",
-          "Add a main number and more numbers: a marketing number, a direct line for one person. Each new number is another {price} a month.",
+          "Add a main number and more numbers: a marketing number, a direct line for one person. Each new number is another {price} a month, with up to {price} of usage included and anything over billed as overage.",
           "Every number has its own call flow.",
           "Outgoing calls show your business name as the caller ID."
         ]
@@ -1321,7 +1321,7 @@
     "title": "Top Shelf pricing: the CRM by team size, plus phone, LedgerPro and a $499 website",
     "desc": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 for 11 to 25. Phone is an add-on by the line, LedgerPro is $50, and a website is $499 one time. No setup fee, no contract.",
     "eyebrow": "Pricing",
-    "h1": "One flat price for your whole team. Not per person.", "covers": "Booking, texts, estimates, invoices, payments.", "covers_by": {"salon-spa": "Booking, deposits, reminders, checkout, tips.", "auto-repair": "Booking, estimates, approvals, invoices, payments."}, "usage_short": "Up to $99 of usage included. Anything over is billed as overage. Our sample month used about $35: 500 minutes of calls, 200 answered by the AI, 2,000 texts.",
+    "h1": "One flat price for your whole team. Not per person.", "covers": "Booking, texts, estimates, invoices, payments.", "covers_by": {"salon-spa": "Booking, deposits, reminders, checkout, tips.", "auto-repair": "Booking, estimates, approvals, invoices, payments."}, "usage_short": "Up to $99 of usage included. Anything over is billed as overage. Our sample month used about $35: 500 minutes of outgoing calls, 200 minutes answered by the AI, 2,000 texts.",
     "sub": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Leave any time with 30 days notice, and take your data free.", "sub_by": {"salon-spa": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Leave any time with 30 days notice, and take your data free."}, "total_cta": "Need more than one phone line?",
     "bundle": {
       "h": "Need more than one phone line?",
@@ -1340,7 +1340,7 @@
       "total_label": "Per month",
       "total_note": "That's the CRM plus whatever you ticked. The website below is a separate, one-time price.",
       "call_note": "26 or more people, or more than one location? Call {office} and we'll price it.",
-      "example": "Example: the CRM for up to 10 people plus one phone line is $198 a month, the $99 plan and the $99 line."
+      "example": "Example: the CRM for up to 10 people plus one phone line is $198 a month, the $99 plan and the $99 line. The line includes up to $99 of usage, and anything over is billed as overage."
     },
     "website": {
       "h": "A website, $499 one time",
@@ -2106,7 +2106,7 @@
         "lead": "Keep the number your customers already know, or start with a new one.",
         "items": [
           "We port your current number over, or you get a new number.",
-          "Add a marketing number or a direct line for one person. Each new number is another {price} a month.",
+          "Add a marketing number or a direct line for one person. Each new number is another {price} a month, with up to {price} of usage included and anything over billed as overage.",
           "Every number has its own call flow.",
           "Outgoing calls show your business name as the caller ID."
         ],

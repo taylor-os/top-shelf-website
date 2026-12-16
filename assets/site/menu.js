@@ -52,7 +52,7 @@
     if (!on) { v.pause(); return; }
     if (still.matches) return;
     v.preload = "auto";
-    try { v.currentTime = +v.getAttribute("data-from") || 0; } catch (e) {}
+    var t = +v.getAttribute("data-from") || 0; if (v.readyState > 0) { try { v.currentTime = t; } catch (e) {} } else if (t) v.addEventListener("loadedmetadata", function () { v.currentTime = t; }, { once: true }); else try { v.currentTime = 0; } catch (e) {}  // seek once it knows its length, or loading undoes it
     var p = v.play();
     if (p && p.catch) p.catch(function () {});
   }
