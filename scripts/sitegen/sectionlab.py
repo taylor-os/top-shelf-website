@@ -20,15 +20,15 @@ BEATS = "renders-src/industry-crm/screens/home-services/beats/"
 OUT = ROOT / "assets/img/lab"
 # name: (source page, viewport w, viewport h, crop x, y, w, h in CSS px)
 CROPS = {
-    "call": ("assets/app/inbox-d.html", 1000, 562, 512, 52, 428, 246),
-    "board": ("assets/app/schedule-d.html", 1000, 562, 204, 126, 760, 392),
+    "call": ("assets/app/inbox-d.html", 1000, 562, 222, 10, 716, 450),
+    "board": ("assets/app/schedule-d.html", 1000, 562, 210, 6, 734, 530),
     "estimate": (BEATS + "fp-estimate-hub-m.html", 390, 844, 0, 0, 390, 470),
-    "paid": (BEATS + "fp-get-paid-m.html", 390, 844, 0, 86, 390, 600),
-    "review": (BEATS + "fp-review-request-m.html", 390, 844, 0, 160, 390, 580),
-    "today": ("assets/app/today-d.html", 1000, 562, 206, 0, 794, 562),
-    "invoices": ("assets/app/invoices-d.html", 1000, 931, 208, 52, 748, 400),
+    "paid": (BEATS + "fp-get-paid-m.html", 390, 844, 0, 50, 390, 652),
+    "review": (BEATS + "fp-review-request-m.html", 390, 844, 0, 395, 390, 375),
+    "today": ("assets/app/today-d.html", 1000, 562, 0, 0, 1000, 562),
+    "invoices": ("assets/app/invoices-d.html", 1000, 931, 222, 404, 716, 248),
     "phone": ("assets/app/phone-m.html", 390, 780, 0, 50, 390, 600),
-    "ledger": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 562, 206, 56, 794, 506),
+    "ledger": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 562, 0, 0, 1000, 562),
     "site": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 560),
 }
 
@@ -51,17 +51,14 @@ def shots():
         br.close()
 
 
-PHONES = {"estimate", "paid", "review", "phone", "site"}
-
-
 def box(name):
-    """Classes for the box a crop sits in: which crop it is, and whether it's a phone screen."""
-    return f'sl-fade sl-pic-{name}{" sl-ph" if name in PHONES else ""}'
+    """Class for the box a crop sits in."""
+    return f'sl-pic-{name}'
 
 
 def img(name, cls="", alt=""):
     _, _, _, _, _, cw, ch = CROPS[name]
-    return (f'<img class="sl-img {cls}" style="--cw:{cw}" src="{b.ver(f"assets/img/lab/{name}.webp")}" width="{cw}" height="{ch}" '
+    return (f'<img class="sl-img {cls}" style="--cw:{cw};--ch:{ch}" src="{b.ver(f"assets/img/lab/{name}.webp")}" width="{cw}" height="{ch}" '
             f'alt="{b.e(alt)}" loading="lazy" decoding="async">')
 
 

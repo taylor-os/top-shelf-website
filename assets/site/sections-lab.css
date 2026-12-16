@@ -14,32 +14,17 @@
 .sl-h2 span{color:var(--muted)}
 .sl-fine{margin-top:22px;color:var(--muted);font-size:.9rem;max-width:70ch}
 
-/* the crop: absolutely placed, blown up, cut by its box, faded out at the bottom and the far side */
-.sl-pic,.sl-frame,.sl-bleed{position:relative;overflow:hidden}
-.sl-img{position:absolute;left:var(--x,7%);top:var(--y,11%);width:calc(var(--cw) * var(--z) * 1px);max-width:none;height:auto;
-  border-radius:14px;box-shadow:0 0 0 1px rgb(255 255 255 / .08),0 40px 90px -30px rgb(0 0 0 / .9);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-/* the fade is a gradient laid over the crop (not a mask), so the tag above it stays crisp */
-.sl-fade{--fade-bg:var(--surf)}
-.sl-fade::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,transparent 48%,var(--fade-bg) 97%),linear-gradient(90deg,transparent 74%,var(--fade-bg) 99.5%)}
-.sl-cell .sl-fade{--fade-bg:var(--bg)}
-.sl-flip .sl-fade::after{background:linear-gradient(180deg,transparent 48%,var(--fade-bg) 97%),linear-gradient(270deg,transparent 74%,var(--fade-bg) 99.5%)}
-/* phone crops sit centred and a little smaller in the narrow boxes */
-.sl-lab .sl-ph .sl-img{left:50%;right:auto;translate:-50% 0;width:min(calc(var(--cw) * var(--z) * 1px),calc(100% - 24px))}
-.sl-ph::after{background:linear-gradient(180deg,transparent 48%,var(--fade-bg) 97%)!important}
-.sl-cell .sl-pic.sl-ph{--z:1}
-.sl-step .sl-pic.sl-ph,.sl-tl .sl-pic.sl-ph{--z:.78}
-.sl-card .sl-pic.sl-ph{--z:.7}
+/* the crop: the whole screenshot always fits inside its box (blown up to --z when there's room), so nothing the
+   caption names is ever cut off or faded out. Box size comes from container units; --cw/--ch are the crop's size. */
+.sl-pic,.sl-frame,.sl-bleed{position:relative;overflow:hidden;container-type:size}
+.sl-img{--pad:22px;position:absolute;left:50%;top:calc(50% - var(--tagh,0px) / 2);translate:-50% -50%;max-width:none;height:auto;
+  width:min(calc(var(--cw) * var(--z) * 1px),calc(100cqw - 2 * var(--pad)),calc((100cqh - 2 * var(--pad) - var(--tagh,0px)) * var(--cw) / var(--ch)));
+  border-radius:12px;box-shadow:0 0 0 1px rgb(255 255 255 / .08),0 40px 90px -30px rgb(0 0 0 / .9);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+/* boxes with a label keep a strip free under the picture, so the label never covers it */
+.sl-step .sl-pic,.sl-frame,.sl-bleed{--tagh:40px}
 .sl-tag{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
   background:rgb(201 168 106 / .16);border:1px solid var(--line2);color:var(--acc-hi);font:600 .8rem/1 var(--body);backdrop-filter:blur(8px)}
 .sl-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc-hi);box-shadow:0 0 10px var(--acc-hi)}
-/* where each crop sits so its subject is in view */
-.sl-pic-board{--x:5%;--y:9%}
-.sl-pic-call{--x:8%;--y:10%}
-.sl-pic-today,.sl-pic-ledger,.sl-pic-invoices{--x:6%;--y:10%}
-.sl-pic-reviews{--x:10%;--y:9%}
-.sl-ph{--y:9%}
-
 .sl-cap{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;padding:22px 26px 26px;margin-top:auto}
 .sl-cap p{color:var(--muted);font-size:.98rem;line-height:1.55;max-width:46ch}
 .sl-cap b{color:var(--text);font-weight:600}
@@ -57,12 +42,13 @@
 .sl-bento-4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sl-cell{display:flex;flex-direction:column;background:radial-gradient(120% 80% at 20% 0%,rgb(201 168 106 / .07),transparent 60%),var(--bg)}
 .sl-cell .sl-pic{height:clamp(240px,26vw,360px)}
+.sl-bento-5 .sl-c2 .sl-pic,.sl-bento-5 .sl-c3 .sl-pic,.sl-bento-5 .sl-c4 .sl-pic{height:clamp(300px,31vw,440px)}
 .sl-cell:hover .sl-img{transform:translateY(-6px)}
 .sl-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
 .sl-flow::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:1px dashed var(--line2)}
 .sl-n{position:relative;display:inline-block;padding-right:12px;background:var(--bg);font:500 .8rem/1.2 var(--mono);letter-spacing:.1em;color:var(--acc-hi)}
 .sl-step .sl-pic{height:240px;margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--surf);--z:.95}
-.sl-step .sl-tag{left:14px;bottom:14px}
+.sl-step .sl-tag{left:12px;bottom:12px}
 .sl-step .sl-cap{padding:16px 2px 0}
 
 /* ---------- B: one big zoomed screen, the list picks what it shows ---------- */
@@ -82,7 +68,7 @@
   background:radial-gradient(90% 70% at 70% 0%,rgb(201 168 106 / .12),transparent 65%),var(--surf)}
 .sl-frame{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.025);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
 .sl-frame.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.sl-frame .sl-tag{right:22px;top:22px}
+.sl-frame .sl-tag{left:22px;bottom:18px}
 
 /* ---------- C: editorial rows, pictures bleed off the page ---------- */
 .sl-v-c{--z:1.3;overflow:hidden}
@@ -99,10 +85,8 @@
 .sl-more svg{transition:transform .2s}
 .sl-bleed{height:clamp(320px,34vw,470px);margin-right:calc((min(1200px,100vw - 40px) - 100vw) / 2);border-radius:20px 0 0 20px;
   background:radial-gradient(80% 70% at 30% 10%,rgb(201 168 106 / .1),transparent 65%),var(--surf);border:1px solid var(--line);border-right:0}
-.sl-flip .sl-bleed{--z:1;margin-right:0;margin-left:calc((min(1200px,100vw - 40px) - 100vw) / 2);border-radius:0 20px 20px 0;border:1px solid var(--line);border-left:0}
-.sl-flip .sl-bleed:not(.sl-ph) .sl-img{left:auto;right:var(--x,7%)}
-.sl-flip .sl-fade{-webkit-mask-image:linear-gradient(#000 45%,transparent 96%),linear-gradient(270deg,#000 70%,transparent 99%);mask-image:linear-gradient(#000 45%,transparent 96%),linear-gradient(270deg,#000 70%,transparent 99%)}
-.sl-bleed .sl-tag{left:24px;bottom:24px}
+.sl-flip .sl-bleed{margin-right:0;margin-left:calc((min(1200px,100vw - 40px) - 100vw) / 2);border-radius:0 20px 20px 0;border:1px solid var(--line);border-left:0}
+.sl-bleed .sl-tag{left:24px;bottom:14px}
 .sl-flip .sl-bleed .sl-tag{left:auto;right:24px}
 .sl-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .sl-card{border:1px solid var(--line);border-radius:18px;background:var(--surf);overflow:hidden;padding-bottom:22px;transition:border-color .25s,transform .25s}
@@ -135,9 +119,6 @@
   .sl-row,.sl-flip{grid-template-columns:1fr}
   .sl-flip .sl-copy{order:0}
   .sl-bleed,.sl-flip .sl-bleed{margin-right:-20px;margin-left:0;border-radius:18px 0 0 18px;border:1px solid var(--line);border-right:0;height:320px}
-  .sl-flip .sl-bleed:not(.sl-ph) .sl-img{left:var(--x,7%);right:auto}
-  .sl-lab .sl-pic.sl-ph,.sl-lab .sl-ph{--z:.8}
-  .sl-flip .sl-fade::after{background:linear-gradient(180deg,transparent 48%,var(--fade-bg) 97%),linear-gradient(90deg,transparent 74%,var(--fade-bg) 99.5%)}
   .sl-flip .sl-bleed .sl-tag{left:24px;right:auto}
   .sl-tl{grid-template-columns:24px minmax(0,1fr)}
   .sl-tl .sl-pic{grid-column:2}
