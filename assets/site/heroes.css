@@ -375,3 +375,26 @@ html:has(#contact-form){scroll-padding-top:130px}#contact-form :is(input,select,
 @keyframes hs-fly-m{0%{opacity:0;transform:translateX(-50%)}15%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(var(--dp)*1.9))}}
 /* narrow phones: both buttons fit the row, or wrap */
 @media (max-width:399px){.hero-page.hero-page:has(.hs) .ctas{flex-wrap:wrap}.hero-page.hero-page:has(.hs) .ctas .btn{padding-left:9px;padding-right:9px;font-size:.81rem}}
+/* round fourteen: on phones the buttons come before the scene, the sample site sits under the business buttons, and Contact starts with the form */
+@media (max-width:1023px){
+  .hero-page:has(.hs-dv) .ctas{order:0;margin-top:14px}.hero-page:has(.hs-dv) .cta-note{order:0}
+  .hs-tabs .hs-aside{display:block;flex-basis:100%;text-align:center;margin:-4px 0 -6px}.hs-ctl .hs-only-m{display:none}
+  .contact-top>.hs-list{order:3}.want-web .contact-top>.contact-shot{order:2}
+  .classic .contact-top .ctas a[href^="tel:"]{background:linear-gradient(180deg,#E4C98A,#C9A86A);color:#160f06;border:1px solid rgba(228,201,138,.6)}
+}
+/* Websites: the laptop's site scrolls slowly down to its services while the visit is booked; the schedule says what it comes with */
+.hs-lap .hs-scn>img.hs-pg{transition:transform 11s linear}.hs-lap .hs-scn>img.hs-pg.go{transform:translateY(-51%)}
+.hs-chat .hs-end{color:inherit}.hs-chat .hs-end b{color:var(--bt,inherit)}
+@media (prefers-reduced-motion:reduce){.hs-lap .hs-scn>img.hs-pg{transition:none}}
+.hs-tagc{margin-right:10px;padding:2px 9px;border-radius:99px;background:rgba(228,201,138,.16);border:1px solid rgba(228,201,138,.5);color:var(--hi);font-style:normal;font-size:12px;font-weight:600;white-space:nowrap}
+.hs-phone .hs-end{font-size:20px}.hs-phone .hs-end b{font-size:27px;line-height:1.15}
+/* LedgerPro: open on what it saves you, not on empty boxes; say what the two taps were */
+.hs-st .hs-lap .hs-row[data-w].keep.off{visibility:hidden}.hs-row.keep.off[data-w]::after{opacity:0}
+.hs-books .hs-lap .hs-in{position:relative}.hs-pain{position:absolute;inset:0;display:grid;place-content:center;gap:6px;margin:0;padding:0 30px;text-align:center;font-size:20px;line-height:1.3;color:var(--am)}.hs-pain b{font:400 38px/1.1 var(--disp);color:var(--hi)}
+.hs-foot3{margin:6px 0 0;text-align:center;font-size:15px;line-height:1.35;color:var(--am)}
+/* Pricing: all twelve seats show faintly from the start, the sum sits on its own lines, and the website alone is one link away */
+.hs-st .hs-seats li.keep.off{visibility:visible;opacity:1;transform:none}.hs-seats li.keep.off .hs-av{background:none;border:2px dashed rgba(228,201,138,.38);color:transparent;box-shadow:none}
+.hs-mine span{display:block;margin-top:4px;white-space:pre-line;font-size:19px;line-height:1.35}.hs-mine:not([hidden])~.hs-more{visibility:hidden}
+.hs-team .hs-note{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+@media (min-width:1024px){.hero-team .h1{font-size:clamp(2.3rem,3vw,3rem)}}
+.hs-team .hs-go{top:568px}@media (max-width:1023px){.hs-team .hs-go{top:566px}}

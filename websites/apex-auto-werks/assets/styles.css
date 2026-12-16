@@ -142,7 +142,7 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 
 /* ---- MAKES MARQUEE ---- */
 .marquee{border-block:1px solid var(--line);background:var(--ink1);overflow:hidden;padding-block:1.1rem}
-.marquee__track{display:flex;gap:3.5rem;width:max-content;animation:marquee 26s linear infinite}
+.marquee__track{display:flex;gap:3.5rem;width:max-content;animation:marquee 46s linear infinite}
 .marquee:hover .marquee__track{animation-play-state:paused}
 .marquee__item{font-family:var(--font-head);font-weight:700;font-size:1.15rem;letter-spacing:.02em;color:var(--silver);display:flex;align-items:center;gap:3.5rem;white-space:nowrap}
 .marquee__item::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}

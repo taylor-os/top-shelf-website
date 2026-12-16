@@ -14,7 +14,19 @@
 
   var sel = root.querySelector(".syb-sel"), tips = root.querySelectorAll(".syb-tip b"), turn = 0, shots = root.querySelector(".syb-shots"), row = chips[0].parentNode;
 
-  function wide(on) { shots.classList.toggle("wide", on === true); }
+  function wide(on) { shots.classList.toggle("wide", on === true); if (on === true) shots.classList.remove("two"); }
+  // a few seconds after it moves in: a second thing to look at, or (on a board) back out to the whole screen
+  function later(c, mine) {
+    var two = c.hasAttribute("data-tip2") || c.hasAttribute("data-tip-m2"), back = c.hasAttribute("data-back");
+    if (!two && !back) return;
+    setTimeout(function () {
+      if (mine !== turn) return;
+      if (back) return wide(true);
+      if (c.hasAttribute("data-tip2")) tips[0].textContent = c.getAttribute("data-tip2");
+      if (c.hasAttribute("data-tip-m2")) tips[1].textContent = c.getAttribute("data-tip-m2");
+      shots.classList.add("two");
+    }, 6200);
+  }
   function pick(i, focus) {
     cur = i; sel.value = i;
     var c = chips[i], mine = ++turn;
@@ -34,10 +46,10 @@
     })).then(function () {
       if (mine !== turn) return;
       var name = c.getAttribute("data-business"), slug = c.getAttribute("data-slug");
-      wide(true); setTimeout(wide, 900); // the whole screen first, then it moves in to a part you can read
+      wide(true); setTimeout(wide, 1600); later(c, mine); // the whole screen first, then it moves in to a part you can read
       biz.textContent = name;
       var h1 = document.querySelector(".hero-pick .h1"); if (h1) h1.textContent = "See it set up for your " + c.getAttribute("data-noun") + ".";
-      var sub = document.querySelector(".hero-pick .hero-sub"); if (sub) sub.textContent = sub.textContent.replace(/^Pick [^.]+\.\s*/, ""); // picked: the prices stay, on one line, so the buttons don't move
+      var pk = document.querySelector(".hero-pick .pk-pick"); if (pk) pk.remove(); // picked: the prices stay, on one line, so the buttons don't move
       line.textContent = c.getAttribute("data-line"); root.querySelector("[data-ind]").textContent = "See the " + c.textContent + "\u00a0CRM\u00a0→"; root.querySelector(".syb-ai").hidden = !c.hasAttribute("data-ai");
       tips[0].textContent = c.getAttribute("data-tip"); tips[1].textContent = c.getAttribute("data-tip-m");
       shots.style.cssText = c.getAttribute("data-zoom");
@@ -63,13 +75,13 @@
       if (document.hidden) return;
       pick((cur + 1) % chips.length);
       if (!--left) stop();
-    }, 5000);
+    }, 9000);
   }
   play.addEventListener("click", function () { if (timer) { left = 0; stop(); } else { left = chips.length; seen = true; pick((cur + 1) % chips.length); left--; start(); } });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     play.hidden = false;
     wide(true); var first = 1;
-    new IntersectionObserver(function (x) { seen = x[0].isIntersecting; if (seen && first) { first = 0; setTimeout(wide, 1100); } if (seen) start(); else if (timer) { clearInterval(timer); timer = 0; } }, { threshold: 0.3 }).observe(show);
+    new IntersectionObserver(function (x) { seen = x[0].isIntersecting; if (seen && first) { first = 0; setTimeout(wide, 1800); later(chips[cur], turn); } if (seen) start(); else if (timer) { clearInterval(timer); timer = 0; } }, { threshold: 0.3 }).observe(show);
   }
 
   // keep the floating buttons off the pictures, and open on the trade picked on another page

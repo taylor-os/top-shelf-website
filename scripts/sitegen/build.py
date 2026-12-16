@@ -181,8 +181,11 @@ BEAT_VIDEO = {"fp-inbox-open-d.webp": "fp-inbox-open-d", "fp-schedule-d.webp": "
 REVIEW_TEXT = {"file": "fp-review-request-m.webp", "device": "phone", "role": "Homeowner · Review request text"}
 
 
+VID_FROM = {"fp-inbox-open-d": 2.6}  # skip the empty panel before the call opens, so it never starts looking unfinished
+
+
 def live_vid(cx, stem):
-    return (f'<video class="beat-vid" muted playsinline preload="none" aria-hidden="true" tabindex="-1">'
+    return (f'<video class="beat-vid" muted playsinline preload="none" aria-hidden="true" tabindex="-1"{f' data-from="{VID_FROM[stem]}"' if stem in VID_FROM else ""}>'
             f'<source src="{cx.pre}{ver(f"assets/video/crm/home-services/{stem}.mp4")}" type="video/mp4"></video>')
 
 
@@ -870,7 +873,7 @@ def phone_page():
     rates = table({**C["compare"]["phone_line"], "h": ph["rates_h"]}, ["What", "Telnyx rate", "Source"])
     pl = C["compare"]["phone_line"]
     small, big = (px(ph[k]).split(". ", 1) for k in ("price_note", "price_big"))  # the total in bold, then what the line includes
-    cost = f'<b data-big="{e(big[0])}.">{e(small[0])}.</b> <span data-big="{e(big[1])}">{e(small[1])}</span>'
+    cost = f'<b data-big="{e(big[0])}.">{e(small[0])}.</b> <span data-big="{e(big[1])}">{e(small[1])}</span> <span class="hs-no-m">{e(ph["example_120"])}</span>'
     body = f'''
 <section class="hero hero-page hero-split" id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
@@ -1078,18 +1081,26 @@ AI_SHOWN = ("home-services", "restaurants", "medical-dental", "legal", "vet")  #
 TIPS = {"home-services": (.275, .395, .22, .16, "Booked by AI"), "car-lots": (.424, .286, .12, .08, "Who to call about a payment"),
         "auto-repair": (.489, .168, .143, .287, "Waiting on a part, with the day it lands"), "auto-detailing": (.175, .545, .462, .115, "Sent, waiting on their OK"),
         "real-estate": (.176, .2, .506, .1, "Deadlines, soonest first"), "fitness": (.286, .296, .08, .074, "On now, and full"),
-        "salon-spa": (.722, .287, .235, .08, "Her color formula, saved from last time"), "restaurants": (.4085, .41, .087, .19, "Full at 7:00 and 7:30"),
+        "salon-spa": (.775, .076, .081, .032, "Deposit paid before she sits down"), "restaurants": (.4085, .41, .087, .19, "Full at 7:00 and 7:30"),
         "medical-dental": (.187, .578, .26, .054, "An open hour to fill"), "legal": (.481, .391, .259, .076, "Missed call, texted back"),
         "retail": (.565, .322, .085, .05, "Send a pay link"), "vet": (.18, .637, .43, .054, "Missed call, then booked")}
 
 
+# a second thing to look at a few seconds later: on the laptop (TWO) or on the phone (TWO_M), same shape as TIPS and TIPS_M
+TWO = {"salon-spa": (.722, .287, .235, .08, "Her color formula, saved from last time")}
+TWO_M = {"home-services": (0, .13, .628, .85, .12, "Paid by card, receipt sent")}
+BACK = {"auto-repair"}  # these pull back to the whole screen at the end
+
+
 def zoom_css(slug):
     z, x, y = HUB_ZOOM[slug]
-    a, b, w, h, _ = TIPS[slug]
-    l, t, w, h = (round(v * z * 100, 2) for v in (a - x, b - y, w, h))
-    _, mx, mt, mw, mh, _ = TIPS_M[slug]
-    return (f"--z:{z};--x:{x};--y:{y};--rl:{l}%;--rt:{t}%;--rw:{w}%;--rh:{h}%;--tl:{min(max(l + w / 2, 26), 74)}%;"
-            f"--ml:{mx * 100:g}%;--mt:{mt * 100:.1f}%;--mw:{mw * 100:g}%;--mh:{mh * 100:.1f}%")
+    def ring(a, b, w, h, n=""):
+        l, t, w, h = (round(v * z * 100, 2) for v in (a - x, b - y, w, h))
+        return f"--rl{n}:{l}%;--rt{n}:{t}%;--rw{n}:{w}%;--rh{n}:{h}%;--tl{n}:{min(max(l + w / 2, 26), 74)}%;"
+    def ring_m(mx, mt, mw, mh, n=""):
+        return f"--ml{n}:{mx * 100:g}%;--mt{n}:{mt * 100:.1f}%;--mw{n}:{mw * 100:g}%;--mh{n}:{mh * 100:.1f}%;"
+    return (f"--z:{z};--x:{x};--y:{y};" + ring(*TIPS[slug][:4]) + ring_m(*TIPS_M[slug][1:5])
+            + (ring(*TWO[slug][:4], n="2") if slug in TWO else "") + (ring_m(*TWO_M[slug][1:5], n="2") if slug in TWO_M else "")).rstrip(";")
 
 
 # the same on the phone screen, which shows the whole picture: (unused), then x, y, width, height (parts of the whole picture) and what it is
@@ -1125,7 +1136,7 @@ def picker(cx):
         first = first or (p, four, line)
         chips.append(f'<button type="button" class="syb-chip" role="radio" aria-checked="{"true" if len(chips) == 0 else "false"}" '
                      f'tabindex="{0 if len(chips) == 0 else -1}" data-slug="{p["slug"]}" data-noun="{NOUN[p["slug"]]}" data-business="{e(p["business"])}" '
-                     f'data-line="{e(line)}" data-tip="{e(TIPS[p["slug"]][4])}" data-tip-m="{e(TIPS_M[p["slug"]][5])}"{" data-ai" if p["slug"] in AI_SHOWN else ""} data-zoom="{zoom_css(p["slug"])}" data-pics="{e(json.dumps(pics))}">{e(p["industry_label"])}</button>')
+                     f'data-line="{e(line)}" data-tip="{e(TIPS[p["slug"]][4])}" data-tip-m="{e(TIPS_M[p["slug"]][5])}"{f' data-tip2="{e(TWO[p["slug"]][4])}"' if p["slug"] in TWO else ""}{f' data-tip-m2="{e(TWO_M[p["slug"]][5])}"' if p["slug"] in TWO_M else ""}{" data-back" if p["slug"] in BACK else ""}{" data-ai" if p["slug"] in AI_SHOWN else ""} data-zoom="{zoom_css(p["slug"])}" data-pics="{e(json.dumps(pics))}">{e(p["industry_label"])}</button>')
     p, four, line = first
     return f'''<section class="sec syb-sec" id="see-your-business" aria-labelledby="syb-h" hidden><div class="wrap">
 <h2 class="vh" id="syb-h">{e(pk["h"])}</h2>
@@ -1169,11 +1180,12 @@ def industries():
 <div class="ind-head">{eyebrow(yb["eyebrow"])}<h2 class="h3" id="h-your-business">{e(C["custom"]["h"])}</h2><p class="lede">{e(C["custom"]["body"])}</p>
 <p><a class="more" href="crm.html#your-business">{e(yb["link_label"])} →</a></p>{ctas(cx)}</div>
 </article>''')
+    pick, price = ind["line"].format(crm=B_CRM, big=C["pricing"]["plan"]["tiers"][1]["price"], site=SITE_PRICE).split(". ", 1)
     body = f'''
 <section class="hero hero-page hero-split hero-pick">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{eyebrow("Industries")}<h1 class="h1 h-split">{split_words(ind["h1"])}</h1>
-  <p class="lede hero-sub">{e(ind["line"].format(crm=B_CRM, big=C["pricing"]["plan"]["tiers"][1]["price"], site=SITE_PRICE))}</p></div>
+  <p class="lede hero-sub"><span class="pk-pick">{e(pick)}. </span><span class="pk-price">{e(price)}</span></p></div>
 </section>
 {picker(cx)}
 <section class="sec inds"><div class="wrap">{"".join(rows)}</div></section>
