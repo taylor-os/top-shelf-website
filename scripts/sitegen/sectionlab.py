@@ -88,6 +88,7 @@ def data():
     prods = [dict(img=pics[p["key"]], title=p["name"], body=p["body"], href=p["href"], addon=p["addon"]) for p in b.C["products"]]
     fit_pics = ["site", "call-fit", "invoices", "ledger-fit"]
     fit = [dict(img=fit_pics[i], title=x["title"], body=x["body"], tag=x["pill"]) for i, x in enumerate(s["fit"]["steps"])]
+    fit[0]["tag"] = "Book online"  # Taylor's call: the website picture shows the Book online button, not a sent request
     return s, crm_items, prods, fit
 
 
