@@ -27,9 +27,9 @@
 /* phone crops sit centred and a little smaller in the narrow boxes */
 .sl-lab .sl-ph .sl-img{left:50%;right:auto;margin-left:calc(var(--cw) * var(--z) * -.5px)}
 .sl-ph::after{background:linear-gradient(180deg,transparent 48%,var(--fade-bg) 97%)!important}
-.sl-cell .sl-ph{--z:.92}
-.sl-step .sl-ph,.sl-tl .sl-ph{--z:.78}
-.sl-card .sl-ph{--z:.7}
+.sl-cell .sl-pic.sl-ph{--z:1}
+.sl-step .sl-pic.sl-ph,.sl-tl .sl-pic.sl-ph{--z:.78}
+.sl-card .sl-pic.sl-ph{--z:.7}
 .sl-tag{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
   background:rgb(201 168 106 / .16);border:1px solid var(--line2);color:var(--acc-hi);font:600 .8rem/1 var(--body);backdrop-filter:blur(8px)}
 .sl-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc-hi);box-shadow:0 0 10px var(--acc-hi)}
@@ -136,7 +136,7 @@
   .sl-flip .sl-copy{order:0}
   .sl-bleed,.sl-flip .sl-bleed{margin-right:-20px;margin-left:0;border-radius:18px 0 0 18px;border:1px solid var(--line);border-right:0;height:320px}
   .sl-flip .sl-bleed:not(.sl-ph) .sl-img{left:var(--x,7%);right:auto}
-  .sl-lab .sl-ph{--z:.8}
+  .sl-lab .sl-pic.sl-ph,.sl-lab .sl-ph{--z:.8}
   .sl-flip .sl-fade::after{background:linear-gradient(180deg,transparent 48%,var(--fade-bg) 97%),linear-gradient(90deg,transparent 74%,var(--fade-bg) 99.5%)}
   .sl-flip .sl-bleed .sl-tag{left:24px;right:auto}
   .sl-tl{grid-template-columns:24px minmax(0,1fr)}

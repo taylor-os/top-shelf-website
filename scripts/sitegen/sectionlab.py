@@ -20,12 +20,11 @@ BEATS = "renders-src/industry-crm/screens/home-services/beats/"
 OUT = ROOT / "assets/img/lab"
 # name: (source page, viewport w, viewport h, crop x, y, w, h in CSS px)
 CROPS = {
-    "call": ("assets/app/inbox-d.html", 1000, 562, 512, 52, 428, 372),
+    "call": ("assets/app/inbox-d.html", 1000, 562, 512, 52, 428, 246),
     "board": ("assets/app/schedule-d.html", 1000, 562, 204, 126, 760, 392),
     "estimate": (BEATS + "fp-estimate-hub-m.html", 390, 844, 0, 0, 390, 470),
     "paid": (BEATS + "fp-get-paid-m.html", 390, 844, 0, 86, 390, 600),
     "review": (BEATS + "fp-review-request-m.html", 390, 844, 0, 160, 390, 580),
-    "reviews": ("assets/app/reviews-d.html", 1000, 688, 618, 168, 340, 430),
     "today": ("assets/app/today-d.html", 1000, 562, 206, 0, 794, 562),
     "invoices": ("assets/app/invoices-d.html", 1000, 931, 208, 52, 748, 400),
     "phone": ("assets/app/phone-m.html", 390, 780, 0, 50, 390, 600),
@@ -80,7 +79,7 @@ def data():
     cards = {c["title"]: c for c in crm["cards"]}
     # the job told in order (the same order the home page uses), each with its picture
     story = [("call", "The call gets answered", "AI receptionist answered"),
-             ("board", "Nobody calls around for the schedule", "Booked by AI"),
+             ("board", "Nobody calls around for the schedule", "Scheduled"),
              ("estimate", "The estimate is in their texts", "Approve"),
              ("paid", "Paid before you leave", "Take the card"),
              ("review", "The review request goes out while the job is fresh", "Delivered")]
