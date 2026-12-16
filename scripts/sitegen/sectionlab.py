@@ -1,0 +1,176 @@
+"""Sections lab: three versions of a few home page sections in a Linear-style look, where each feature
+is shown as a blown-up crop of the sample app.
+
+  python scripts/sitegen/sectionlab.py           writes sections-lab.html (noindex, not linked)
+  python scripts/sitegen/sectionlab.py --shots   also re-renders the crops into assets/img/lab/
+
+The crops come from the same HTML screens as the hero (renders-src/.../home-services and assets/app),
+rendered at 3x so they stay sharp when shown larger than life. All words come from content-r.json.
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from sitegen import applab, build as b  # noqa: E402
+
+BEATS = "renders-src/industry-crm/screens/home-services/beats/"
+OUT = ROOT / "assets/img/lab"
+# name: (source page, viewport w, viewport h, crop x, y, w, h in CSS px)
+CROPS = {
+    "call": ("assets/app/inbox-d.html", 1000, 562, 512, 52, 428, 372),
+    "board": ("assets/app/schedule-d.html", 1000, 562, 204, 126, 760, 392),
+    "estimate": (BEATS + "fp-estimate-hub-m.html", 390, 844, 0, 0, 390, 470),
+    "paid": (BEATS + "fp-get-paid-m.html", 390, 844, 0, 86, 390, 600),
+    "review": (BEATS + "fp-review-request-m.html", 390, 844, 0, 160, 390, 580),
+    "reviews": ("assets/app/reviews-d.html", 1000, 688, 618, 168, 340, 430),
+    "today": ("assets/app/today-d.html", 1000, 562, 206, 0, 794, 562),
+    "invoices": ("assets/app/invoices-d.html", 1000, 931, 208, 52, 748, 400),
+    "phone": ("assets/app/phone-m.html", 390, 780, 0, 50, 390, 600),
+    "ledger": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 562, 206, 56, 794, 506),
+    "site": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 560),
+}
+
+
+def shots():
+    from playwright.sync_api import sync_playwright
+    from PIL import Image
+    import io
+    OUT.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as pw:
+        br = pw.chromium.launch()
+        for name, (src, w, h, x, y, cw, ch) in CROPS.items():
+            p = br.new_context(viewport={"width": w, "height": h}, device_scale_factor=3).new_page()
+            p.goto((ROOT / src).as_uri())
+            p.wait_for_timeout(700)
+            p.add_style_tag(content="html,body{overflow:visible!important}")
+            png = p.screenshot(clip={"x": x, "y": y, "width": cw, "height": ch}, full_page=True)
+            Image.open(io.BytesIO(png)).convert("RGB").save(OUT / f"{name}.webp", quality=86, method=6)
+            p.context.close()
+        br.close()
+
+
+PHONES = {"estimate", "paid", "review", "phone", "site"}
+
+
+def box(name):
+    """Classes for the box a crop sits in: which crop it is, and whether it's a phone screen."""
+    return f'sl-fade sl-pic-{name}{" sl-ph" if name in PHONES else ""}'
+
+
+def img(name, cls="", alt=""):
+    _, _, _, _, _, cw, ch = CROPS[name]
+    return (f'<img class="sl-img {cls}" style="--cw:{cw}" src="{b.ver(f"assets/img/lab/{name}.webp")}" width="{cw}" height="{ch}" '
+            f'alt="{b.e(alt)}" loading="lazy" decoding="async">')
+
+
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
+
+def head(eyebrow, h, body):
+    """Linear's two-tone heading: the claim in white, the explanation in grey right after it."""
+    return f'<div class="sl-head">{b.eyebrow(eyebrow)}<h2 class="h2 sl-h2">{b.e(h if h[-1] in ".!?" else h + ".")} <span>{b.e(body)}</span></h2></div>'
+
+
+def data():
+    s = b.C["home"]["sections"]
+    crm = s["crm"]
+    cards = {c["title"]: c for c in crm["cards"]}
+    # the job told in order (the same order the home page uses), each with its picture
+    story = [("call", "The call gets answered", "AI receptionist answered"),
+             ("board", "Nobody calls around for the schedule", "Booked by AI"),
+             ("estimate", "The estimate is in their texts", "Approve"),
+             ("paid", "Paid before you leave", "Take the card"),
+             ("review", "The review request goes out while the job is fresh", "Delivered")]
+    crm_items = [dict(img=i, title=t, body=cards[t]["body"], href="crm.html", tag=tag) for i, t, tag in story]
+    pics = {"crm": "today", "website": "site", "phone": "phone", "ledgerpro": "ledger"}
+    prods = [dict(img=pics[p["key"]], title=p["name"], body=p["body"], href=p["href"], addon=p["addon"]) for p in b.C["products"]]
+    fit_pics = ["site", "call", "invoices", "ledger"]
+    fit = [dict(img=fit_pics[i], title=x["title"], body=x["body"], tag=x["pill"]) for i, x in enumerate(s["fit"]["steps"])]
+    return s, crm_items, prods, fit
+
+
+def cap(x, link=True):
+    a = (f'<a class="sl-go" href="{x["href"]}" aria-label="{b.e(x["title"])}">{ARROW}</a>' if link and x.get("href") else "")
+    return f'<div class="sl-cap"><p><b>{b.e(x["title"])}.</b> {b.e(x["body"])}</p>{a}</div>'
+
+
+# ---------- Version A: bento panels (closest to Linear) ----------
+def version_a(s, crm, prods, fit):
+    cells = "".join(f'<li class="sl-cell sl-c{i}"><div class="sl-pic {box(x["img"])}">{img(x["img"])}</div>{cap(x)}</li>'
+                    for i, x in enumerate(crm))
+    pc = "".join(f'<li class="sl-cell"><div class="sl-pic {box(x["img"])}">{img(x["img"])}</div>{cap(x)}</li>' for x in prods)
+    steps = "".join(f'<li class="sl-step"><p class="sl-n">0{i + 1}</p><div class="sl-pic {box(x["img"])}">{img(x["img"])}'
+                    f'<span class="sl-tag">{b.e(x["tag"])}</span></div>{cap(x, False)}</li>' for i, x in enumerate(fit))
+    return f'''<section class="sl-sec">{head(s["crm"]["eyebrow"], s["crm"]["h"], s["crm"]["body"])}
+<ul class="sl-bento sl-bento-5">{cells}</ul></section>
+<section class="sl-sec">{head(s["products"]["eyebrow"], s["products"]["h"], s["products"]["body"])}
+<ul class="sl-bento sl-bento-4">{pc}</ul></section>
+<section class="sl-sec">{head(s["fit"]["eyebrow"], s["fit"]["h"], s["fit"]["body"])}
+<ol class="sl-flow">{steps}</ol><p class="sl-fine">{b.e(s["fit"]["fine"])}</p></section>'''
+
+
+# ---------- Version B: one big zoomed stage, the list picks what it shows ----------
+def tabs(key, items, numbered=False):
+    btns = "".join(f'<li><button type="button" class="sl-tab{" on" if i == 0 else ""}" aria-pressed="{str(i == 0).lower()}" data-i="{i}">'
+                   f'{f"<span class=sl-tn>0{i + 1}</span>" if numbered else ""}<b>{b.e(x["title"])}</b><span class="sl-tb"><span>{b.e(x["body"])}</span></span></button></li>'
+                   for i, x in enumerate(items))
+    pics = "".join(f'<div class="sl-frame {box(x["img"])}{" on" if i == 0 else ""}">{img(x["img"])}'
+                   + (f'<span class="sl-tag">{b.e(x["tag"])}</span>' if x.get("tag") else "") + '</div>'
+                   for i, x in enumerate(items))
+    return f'<div class="sl-stage" data-tabs="{key}"><ul class="sl-tabs">{btns}</ul><div class="sl-view" aria-live="polite">{pics}</div></div>'
+
+
+def version_b(s, crm, prods, fit):
+    return f'''<section class="sl-sec">{head(s["crm"]["eyebrow"], s["crm"]["h"], s["crm"]["body"])}{tabs("crm", crm, True)}</section>
+<section class="sl-sec">{head(s["products"]["eyebrow"], s["products"]["h"], s["products"]["body"])}{tabs("prod", prods)}</section>
+<section class="sl-sec">{head(s["fit"]["eyebrow"], s["fit"]["h"], s["fit"]["body"])}{tabs("fit", fit, True)}
+<p class="sl-fine">{b.e(s["fit"]["fine"])}</p></section>'''
+
+
+# ---------- Version C: editorial rows, the picture bleeds off the page edge ----------
+def version_c(s, crm, prods, fit):
+    rows = "".join(f'''<li class="sl-row{" sl-flip" if i % 2 else ""} reveal"><div class="sl-copy"><p class="sl-n">0{i + 1}</p>
+<h3 class="sl-h3">{b.e(x["title"])}</h3><p>{b.e(x["body"])}</p><a class="sl-more" href="{x["href"]}">{b.e(s["crm"]["link_label"])} {ARROW}</a></div>
+<div class="sl-bleed {box(x["img"])}">{img(x["img"])}<span class="sl-tag">{b.e(x["tag"])}</span></div></li>''' for i, x in enumerate(crm))
+    pc = "".join(f'''<li class="sl-card reveal"><div class="sl-pic {box(x["img"])}">{img(x["img"])}</div>
+<p class="sl-pk">{b.e(s["products"]["add_label"]) if x["addon"] else "&nbsp;"}</p><h3 class="sl-h3"><a href="{x["href"]}">{b.e(x["title"])}</a></h3><p>{b.e(x["body"])}</p></li>''' for x in prods)
+    tl = "".join(f'''<li class="sl-tl reveal"><span class="sl-dot" aria-hidden="true"></span><div class="sl-copy"><span class="sl-tag">{b.e(x["tag"])}</span>
+<h3 class="sl-h3">{b.e(x["title"])}</h3><p>{b.e(x["body"])}</p></div><div class="sl-pic {box(x["img"])}">{img(x["img"])}</div></li>''' for x in fit)
+    return f'''<section class="sl-sec">{head(s["crm"]["eyebrow"], s["crm"]["h"], s["crm"]["body"])}<ol class="sl-rows">{rows}</ol></section>
+<section class="sl-sec">{head(s["products"]["eyebrow"], s["products"]["h"], s["products"]["body"])}<ul class="sl-cards">{pc}</ul></section>
+<section class="sl-sec">{head(s["fit"]["eyebrow"], s["fit"]["h"], s["fit"]["body"])}<ol class="sl-time">{tl}</ol>
+<p class="sl-fine">{b.e(s["fit"]["fine"])}</p></section>'''
+
+
+VERSIONS = [("a", "Version A", "Bento panels", version_a),
+            ("b", "Version B", "One big zoomed screen, the list picks what it shows", version_b),
+            ("c", "Version C", "Editorial rows, pictures bleed off the page", version_c)]
+
+
+def page():
+    cx = b.Ctx(0)
+    parts = data()
+    nav = "".join(f'<a href="#v-{k}">{n}</a>' for k, n, _, _ in VERSIONS)
+    vs = "".join(f'''<div class="sl-v sl-v-{k}" id="v-{k}"><p class="sl-vlabel"><b>{n}</b> {t}</p>{fn(*parts)}</div>''' for k, n, t, fn in VERSIONS)
+    body = f'''<link rel="stylesheet" href="{b.ver("assets/site/sections-lab.css")}">
+<nav class="sl-switch" aria-label="Versions">{nav}</nav>
+<div class="sl-lab">{vs}</div>'''
+    return b.shell(cx, "sections-lab.html", "Sections lab: three versions", b.C["home"]["sub"], body, "index.html",
+                   robots="noindex,nofollow", scripts=("assets/site/sections-lab.js",))
+
+
+def main():
+    if "--shots" in sys.argv or not OUT.exists():
+        shots()
+    html = page()
+    for bad in ("—", "–"):
+        assert bad not in html
+    (ROOT / "sections-lab.html").write_text(html, encoding="utf-8", newline="\n")
+    print("sections-lab.html:", len(CROPS), "crops")
+
+
+if __name__ == "__main__":
+    main()
