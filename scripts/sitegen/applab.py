@@ -31,7 +31,11 @@ PHONE = {"Today": "app/app-today-m.html", "Jobs": "app/app-jobs-m.html", "Phone"
          "Inbox": "app/app-inbox-m.html"}
 # The hero shows the CRM with the phone line, where the AI receptionist booked Gloria (the Inbox screen says so).
 # The beats Today screen is shared with the site's screenshot, so the hero's copy is reworded here instead.
-WORDING = {"beats/fp-today-d.html": [("won't light · booked online", "won't light · booked by AI")]}
+# Owner wording: "On the way", not "En route".
+WORDING = {"beats/fp-today-d.html": [("won't light · booked online", "won't light · booked by AI"),
+                                     ('class="chip violet">En route<', 'class="chip violet">On the way<')],
+           "beats/fp-schedule-d.html": [('</i>En route<', '</i>On the way<'),
+                                        ('class="chip violet">En route<', 'class="chip violet">On the way<')]}
 FALLBACK = {"Jobs": "beats/fp-get-paid-m.html"}  # until the phone list screens exist
 SIZE = {"d": (1000, 562), "m": (390, 780)}
 
