@@ -27,7 +27,7 @@ DESK = {"Today": "beats/fp-today-d.html", "Schedule": "beats/fp-schedule-d.html"
         "Customers": "app/app-customers-d.html", "Inbox": "beats/fp-inbox-open-d.html", "Estimates": "app/app-estimates-d.html",
         "Invoices": "app/app-invoices-d.html", "Reviews": "app/app-reviews-d.html", "Automations": "app/app-automations-d.html",
         "Team": "beats/fp-team-access-d.html"}
-PHONE = {"Today": "app/app-today-m.html", "Jobs": "app/app-jobs-m.html", "Schedule": "app/app-schedule-m.html",
+PHONE = {"Today": "app/app-today-m.html", "Jobs": "app/app-jobs-m.html", "Phone": "app/app-phone-m.html",
          "Inbox": "app/app-inbox-m.html"}
 # The hero shows the CRM with the phone line, where the AI receptionist booked Gloria (the Inbox screen says so).
 # The beats Today screen is shared with the site's screenshot, so the hero's copy is reworded here instead.

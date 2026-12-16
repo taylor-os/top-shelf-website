@@ -89,7 +89,7 @@
   <nav class="tabs">
     <a class="on"><span class="ic"><svg class="i s6"><use href="#home"/></svg></span>Today</a>
     <a><span class="ic"><svg class="i s6"><use href="#wrench-screwdriver"/></svg></span>Jobs</a>
-    <a><span class="ic"><svg class="i s6"><use href="#calendar-days"/></svg></span>Schedule</a>
+    <a><span class="ic"><svg class="i s6"><use href="#phone"/></svg></span>Phone</a>
     <a><span class="ic"><svg class="i s6"><use href="#inbox"/></svg></span>Inbox</a>
     <a><span class="ic"><svg class="i s6"><use href="#ellipsis-horizontal"/></svg></span>More</a>
   </nav>
@@ -99,7 +99,7 @@
 .nav a,.tabs a{cursor:default}.nav a[href],.tabs a[href]{cursor:pointer}
 .nav a[href]:not(.on):hover{background:rgba(255,255,255,.07)}.tabs a[href]:not(.on):hover{opacity:.85}
 .nav a[href]:focus-visible,.tabs a[href]:focus-visible{outline:2px solid var(--focus,#d4a07a);outline-offset:-2px}</style>
-<script>(function(){var go={"Today": "today-m", "Jobs": "jobs-m", "Schedule": "schedule-m", "Inbox": "inbox-m"};[].forEach.call(document.querySelectorAll(".nav a,.tabs a"),function(a){
+<script>(function(){var go={"Today": "today-m", "Jobs": "jobs-m", "Phone": "phone-m", "Inbox": "inbox-m"};[].forEach.call(document.querySelectorAll(".nav a,.tabs a"),function(a){
 var l=(a.querySelector(".lbl")||a).textContent.trim();if(!go[l]||a.classList.contains("on"))return;a.href="#"+go[l];
 a.addEventListener("click",function(e){e.preventDefault();parent.postMessage({tsApp:go[l]},"*")})})})();</script>
 </body>
