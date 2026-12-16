@@ -133,5 +133,10 @@
   .sl-tl{grid-template-columns:24px minmax(0,1fr)}
   .sl-tl .sl-pic{grid-column:2}
 }
-@media (max-width:560px){.sl-flow,.sl-cards{grid-template-columns:1fr}}
+@media (max-width:560px){.sl-flow,.sl-cards{grid-template-columns:1fr}
+  /* website pictures on phones: the desktop site runs full width, the phone site sits big over its lower right */
+  .sl-card .sl-pic.sl-duo{--pw:40cqw;height:calc((100vw - 40px) * 1.2)}
+  .sl-duo .sl-duo-d{top:16px;left:16px;width:calc(100cqw - 32px)}
+  .sl-duo-p{top:auto;right:16px;bottom:16px}
+  .sl-tl .sl-pic-site{height:min(480px,calc((100vw - 82px) * 1.45))}}
 @media (prefers-reduced-motion:reduce){.sl-img,.sl-frame,.sl-tb,.sl-card,.sl-more svg{transition:none}.sl-cell:hover .sl-img,.sl-card:hover{transform:none}}
