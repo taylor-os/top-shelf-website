@@ -137,7 +137,7 @@ def crm():
 
 def websites(img, note, site_price, crm_price, big_price):
     """The sample website on a laptop and on a phone. The visitor opens the AI assistant button and books, and the visit lands on the CRM schedule."""
-    PG = {"everline": "-51%", "lumen": "-45%", "apex": "-60%"}  # how far each laptop site scrolls: down to its services
+    PG = {"everline": "-51%", "lumen": "-54%", "apex": "-60%"}  # how far each laptop site scrolls: down to its services
     O, BK = 2.4, 10.4  # the chat is open, the visit is booked
     tag = lambda price: [[0, f"Your {site_price} website, on a phone"], [1.4, f"Add the CRM, {price} a month, for AI chat"], [11.4, f"{site_price} site. AI chat comes with the CRM"]]
     label = f'<span data-seq="{js(tag("from " + crm_price))}" data-seq-big="{js(tag(big_price))}">{e(tag(crm_price)[-1][1])}</span>'

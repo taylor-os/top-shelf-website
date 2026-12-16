@@ -547,7 +547,7 @@
     "ours": {
       "name": "Top Shelf",
       "price": "$198 a month",
-      "math": "$99 plan (1 to 10 users) + $99 for one phone line",
+      "math": "$99 plan (1 to 10 users) + $99 for one phone line, which includes up to $99 of usage (anything over is billed as overage)",
       "items": [
         "Month to month, no contract, no setup fee",
         "Free setup, and we bring your customer list over",
@@ -880,7 +880,7 @@
       "No setup fee, and we handle your texting registration.",
       "Keep your number or get a new one.",
       "AI call answering, AI booking and call recordings come with the line.",
-      "One line covers a team with several extensions. A completely new number is another {price}."
+      "One line covers a team with several extensions. A completely new number is another {price}, with up to {price} of usage included and anything over billed as overage."
     ],
     "rates_h": "Telnyx rates",
     "rates_body": "Your usage is measured at the published rates of Telnyx, the phone carrier we use. Here are those rates.",
@@ -1024,7 +1024,7 @@
     },
     "addons": [
       {"key": "phone", "name": "Top Shelf Phone", "price": 99, "period": "a month per line",
-       "body": "One number for the whole team with several extensions is included. A completely new number is another $99. Call and text customers from the app, and keep your number or get a new one. A phone line also covers AI call answering and booking, and call recordings.",
+       "body": "One number for the whole team with several extensions is included. A completely new number is another $99, with up to $99 of usage included and anything over billed as overage. Call and text customers from the app, and keep your number or get a new one. A phone line also covers AI call answering and booking, and call recordings.",
        "overage": "Includes up to $99 of phone usage a month. Anything over is billed as overage, and you can see your usage on a page."},
       {"key": "ledgerpro", "name": "LedgerPro", "price": 50, "period": "a month",
        "body": "Bookkeeping that goes with the CRM. It's an add-on to the CRM and isn't sold on its own."}

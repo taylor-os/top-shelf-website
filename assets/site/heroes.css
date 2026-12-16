@@ -404,3 +404,6 @@ html:has(#contact-form){scroll-padding-top:130px}#contact-form :is(input,select,
 @media (min-width:1024px){.hero-team{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}.hero-page .hero-duo .hs-team.hero-stage{max-width:clamp(480px,calc((100svh - 150px)*560/var(--h)),640px)}
   .hs-team .hs-adds button{font-size:18px}.hs-team .hs-adds small{font-size:16px}.hs-team .hs-go .btn{font-size:17px}}
 @media (min-width:1024px){.hs-duo.hs-team .hs-box{--w:min(100cqw,620px);max-width:620px}}
+/* Pricing on a short laptop (1366x768): less space above the scene so the scene can be bigger */
+@media (min-width:1024px) and (max-height:800px){.hero-page:has(.hs-team){padding-top:6px}.hs-team .hs-tabs{margin-bottom:6px}.hs-team .hs-tabs button{min-height:34px;padding-top:4px;padding-bottom:4px}
+  .hero-page .hero-duo .hs-team.hero-stage{max-width:clamp(480px,calc((100svh - 118px)*560/var(--h)),640px)}.hs-duo.hs-team .hs-box{--w:min(100cqw,620px);max-width:620px}}
