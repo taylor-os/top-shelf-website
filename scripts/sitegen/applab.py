@@ -1,6 +1,7 @@
-"""Hero lab: one page with the sample CRM as a live app (desktop + phone) that fades out at the bottom.
+"""The live app hero: the sample CRM (desktop + phone) as a clickable app that fades out at the bottom.
 
-  python scripts/sitegen/applab.py      writes hero-lab.html and assets/app/
+The home page uses it (build.home calls build_screens and stage). On its own:
+  python scripts/sitegen/applab.py      also writes hero-lab.html, a noindex test page
 
 The app screens are the same HTML mockups the site's screenshots are rendered from
 (renders-src/industry-crm/screens/home-services/). Each one is copied into assets/app/ with its
@@ -11,13 +12,11 @@ import json
 import re
 import shutil
 import sys
+from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from sitegen import build as b  # noqa: E402
-
-ROOT = b.ROOT
+ROOT = HERE.parents[1]
 SRC = ROOT / "renders-src/industry-crm/screens/home-services"
 KIT = ROOT / "renders-src/industry-crm/kit"
 OUT = ROOT / "assets/app"
@@ -94,21 +93,39 @@ def frames(menu, kind, first):
     return "".join(out)
 
 
-def page(desk, phone):
+def stage(desk, phone, biz):
+    """The hint line and the desk + phone stage, placed right after a hero's .wrap (the section gets class app-hero)."""
+    first_m = "Today" if "Today" in phone else next(iter(phone))
+    return f'''<p class="ah-hint"><span>Sample app: {escape(biz)}</span> The CRM with the phone line added. Click or tap the menu to look around.</p>
+  <div class="ah-stage">
+    <div class="ah-desk"><div class="ah-frame" data-w="1000">{frames(desk, "d", "Today")}</div></div>
+    <div class="ah-phone"><div class="ah-frame" data-w="390">{frames(phone, "m", first_m)}</div></div>
+  </div>'''
+
+
+def build_screens():
+    """Writes assets/app/ (one page per menu item) and returns the desktop and phone menus that got a screen."""
+    copy_assets()
+    built = {}
+    for kind, menu in (("d", DESK), ("m", PHONE)):
+        have = {k: v if (SRC / v).is_file() else FALLBACK[k] for k, v in menu.items()
+                if (SRC / v).is_file() or k in FALLBACK and kind == "m"}
+        for label, src in have.items():
+            (OUT / f"{slug(label, kind)}.html").write_text(screen(src, kind, have), encoding="utf-8", newline="\n")
+        built[kind] = have
+    return built["d"], built["m"]
+
+
+def page(b, desk, phone):
     c = b.C["crm"]
     cx = b.Ctx(0)
     biz = next(p["business"] for p in b.PAIRS if p["slug"] == "home-services")
-    first_m = "Today" if "Today" in phone else next(iter(phone))
     body = f'''<link rel="stylesheet" href="{b.ver("assets/site/app-hero.css")}">
 <section class="hero hero-page hero-split app-hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">{b.eyebrow(c["eyebrow"])}<h1 class="h1 h-split">{b.split_words(c["h1"])}</h1>
   <div class="hero-side"><p class="lede hero-sub">{b.e(c["sub"])}</p>{b.ctas(cx, note=False)}</div></div>
-  <p class="ah-hint"><span>Sample app: {b.e(biz)}</span> The CRM with the phone line added. Click or tap the menu to look around.</p>
-  <div class="ah-stage">
-    <div class="ah-desk"><div class="ah-frame" data-w="1000">{frames(desk, "d", "Today")}</div></div>
-    <div class="ah-phone"><div class="ah-frame" data-w="390">{frames(phone, "m", first_m)}</div></div>
-  </div>
+  {stage(desk, phone, biz)}
 </section>
 <section class="sec"><div class="wrap narrow center"><h2 class="h2">The page carries on here</h2>
 <p class="lede">Hero lab: this section is only here to show the app fading into the page.</p></div></section>
@@ -118,19 +135,14 @@ def page(desk, phone):
 
 
 def main():
-    copy_assets()
-    built = {}
-    for kind, menu in (("d", DESK), ("m", PHONE)):
-        have = {k: v if (SRC / v).is_file() else FALLBACK[k] for k, v in menu.items()
-                if (SRC / v).is_file() or k in FALLBACK and kind == "m"}
-        for label, src in have.items():
-            (OUT / f"{slug(label, kind)}.html").write_text(screen(src, kind, have), encoding="utf-8", newline="\n")
-        built[kind] = have
-    html = page(built["d"], built["m"])
+    sys.path.insert(0, str(HERE.parent))
+    from sitegen import build as b
+    desk, phone = build_screens()
+    html = page(b, desk, phone)
     for bad in ("—", "–"):
         assert bad not in html
     (ROOT / "hero-lab.html").write_text(html, encoding="utf-8", newline="\n")
-    print("desktop:", ", ".join(built["d"]), "| phone:", ", ".join(built["m"]) or "none yet")
+    print("desktop:", ", ".join(desk), "| phone:", ", ".join(phone) or "none yet")
 
 
 if __name__ == "__main__":

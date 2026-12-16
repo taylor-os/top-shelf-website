@@ -14,9 +14,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 try:
-    from . import heroes
+    from . import heroes, applab
 except ImportError:  # run as a script
-    import heroes
+    import heroes, applab
 ROOT = HERE.parents[1]
 SITE = "https://www.topshelfsolutions.io"
 LOGIN = "https://crm.topshelfsolutions.io/login"
@@ -242,63 +242,6 @@ def ctas(cx, note=True, site=False, crm_href=None):
 
 def eyebrow(t):
     return f'<p class="eyebrow">{e(t)}</p>'
-
-
-def call_scene(sc, biz):
-    """Home hero: a 9pm call on the phone line becomes a job on the CRM schedule. The markup is the
-    final frame, so it reads fine without JS or with reduced motion; motion.js plays it from the dial."""
-    who = {"ai": sc["ai"], "caller": sc["caller"]}
-    lines = "".join(f'<li class="sc-b sc-{x["who"]}"><span class="vh">{e(who[x["who"]])}: </span>{e(x["text"])}</li>'
-                    for x in sc["lines"])
-    c, j, t = sc["crm"], sc["crm"]["job"], sc["crm"]["toast"]
-    span = len(c["hours"]) - 1  # hours on the board; jobs sit at their real start and length
-    pos = lambda x: f'style="--s:{x["s"] / span:.4f};--d:{x["d"] / span:.4f}"'
-    card = lambda x, cls="": (f'<p class="sc-job{cls}" {pos(x)}><b>{e(x["time"])}</b>'
-                              f'<span class="sc-jn">{e(x["name"])}</span><span>{e(x["need"])}</span></p>')
-    nav = "".join(f'<li{" class=is-on" if n == c["title"] else ""}><i style="--ic:url(../icons/{ic}.svg)"></i>{e(n)}</li>'
-                  for n, ic in c["nav"])
-    hours = "".join(f'<span style="--s:{i / span:.4f}">{e(h)}</span>' for i, h in enumerate(c["hours"]))
-    rows = ""
-    for tech in c["techs"]:
-        mine = tech["name"] == j["tech"]
-        slot = (f'<p class="sc-slot" {pos(j)}>{e(c["open"])}</p>' + card(j, " sc-new") +
-                f'<span class="sc-tag" {pos(j)}>{e(j["tag"])}</span>') if mine else ""
-        rows += (f'<div class="sc-row"><p class="sc-tech">{e(tech["name"])}<span>{e(tech["role"])}</span></p>'
-                 f'<div class="sc-lane">{"".join(card(x) for x in tech["jobs"])}{slot}</div></div>')
-    kyle = next(x for x in c["techs"] if x["name"] == j["tech"])["jobs"]
-    items = sorted(kyle + [dict(j, new=True)], key=lambda x: x["s"])
-    lst = "".join(f'<li class="{"sc-li sc-li-new" if x.get("new") else "sc-li"}"><b>{e(x["time"])}</b>'
-                  f'<span class="sc-jn">{e(x["name"])}</span><span>{e(x["need"])}</span>'
-                  + (f'<em>{e(j["tag"])}</em>' if x.get("new") else "") + "</li>" for x in items)
-    views = "".join(f'<span{" class=is-on" if i == 0 else ""}>{e(v)}</span>' for i, v in enumerate(c["views"]))
-    initial = biz[0]
-    return f'''<div class="hero-stage scene-call" role="group" aria-label="{e(sc["label"])}, {e(biz)}">
-  <div class="sc-grid">
-    <figure class="dev dev-phone sc-phone"><div class="phone-body"><div class="sc-ph" data-fit="236">
-      <div class="sc-status" aria-hidden="true"><span class="sc-clock">{e(sc["time"].split()[0])}</span>
-        <span class="sc-icons"><span class="sc-sig"><i></i><i></i><i></i><i></i></span><span class="sc-bat"></span></span></div>
-      <div class="sc-call"><span class="sc-avatar" aria-hidden="true">{e(initial)}</span><p class="sc-biz">{e(biz)}</p>
-        <p class="sc-state"><span class="sc-in">{e(sc["incoming"])}</span><span class="sc-on"><i aria-hidden="true"></i>{e(sc["answered"])} · <span class="sc-timer">{e(sc["duration"])}</span></span></p></div>
-      <p class="sc-tx">{e(sc["transcript"])}</p>
-      <ol class="sc-chat">{lines}<li class="sc-typing" aria-hidden="true"><i></i><i></i><i></i></li></ol>
-      <p class="sc-end">{e(sc["ended"])}</p>
-      <div class="sc-keys" aria-hidden="true"><span></span><span></span><span></span><span class="sc-hang"></span></div>
-    </div></div><figcaption class="chip sc-cap">{e(sc["label"])}</figcaption></figure>
-    <figure class="dev dev-lap dev-desk sc-lap"><div class="lap-screen"><div class="sc-app" aria-hidden="true" data-fit="1000">
-      <div class="sc-bar"><span class="sc-dots"><i></i><i></i><i></i></span><span>{e(c["window"])}</span></div>
-      <div class="sc-body">
-        <div class="sc-side"><p class="sc-co"><span>{e(initial)}</span>{e(biz)}</p><ul class="sc-nav">{nav}</ul></div>
-        <div class="sc-main">
-          <div class="sc-top"><p class="sc-search"><i></i>{e(c["search"])}</p><span class="sc-bell"></span></div>
-          <div class="sc-head"><p class="sc-h">{e(c["title"])} <span>{e(c["day"])}</span></p><p class="sc-views">{views}</p></div>
-          <div class="sc-board"><div class="sc-hours"><span class="sc-tech"></span><div class="sc-lane">{hours}</div></div>{rows}</div>
-        </div>
-      </div>
-      <div class="sc-mini"><p class="sc-mini-h">{e(c["list_h"])}</p><ol class="sc-list">{lst}</ol></div>
-      <div class="sc-toast"><p class="sc-toast-h">{e(t["h"])} <span>{e(t["time"])}</span></p><p>{e(t["body"])}</p></div>
-    </div></div><div class="lap-base" aria-hidden="true"></div></figure>
-  </div>
-</div>'''
 
 
 def flow(items, h, sid, eb, body, fine):
@@ -594,7 +537,8 @@ def home():
     caps = {x["file"]: x for x in screens(hs)}
     caps[REVIEW_TEXT["file"]] = REVIEW_TEXT  # step 05 only
     proof = "".join(f"<li>{e(p)}</li>" for p in h["proof_points"])
-    hero_vis = call_scene(h["scene"], PAIRS[0]["business"])
+    app_desk, app_phone = applab.build_screens()
+    hero_vis = applab.stage(app_desk, app_phone, next(p["business"] for p in PAIRS if p["slug"] == "home-services"))
 
     beats, rail = [], []
     for i, (title, card, file) in enumerate(STAGE):
@@ -639,8 +583,8 @@ def home():
     cost_rows = "".join(f'<li class="cost{" cost-ours" if r.get("ours") else ""} reveal"><h3>{e(r["name"])}</h3>'
                         f'<p class="cost-p">{e(r["price"])}</p><p>{e(r["note"])}</p></li>' for r in s["costs"]["rows"])
 
-    body = f'''
-<section class="hero hero-split hero-call">
+    body = f'''<link rel="stylesheet" href="{ver("assets/site/app-hero.css")}">
+<section class="hero hero-split hero-call app-hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">
     {eyebrow(h["eyebrow"])}
@@ -716,7 +660,8 @@ def home():
 {faq(picks, s["faq"]["h"], s["faq"]["body"])}
 {closing(cx, s["closing"])}
 '''
-    return shell(cx, "index.html", "Top Shelf CRM: one flat plan price, no contract, built for your team", h["sub"], body, "index.html", jsonld=home_jsonld())
+    return shell(cx, "index.html", "Top Shelf CRM: one flat plan price, no contract, built for your team", h["sub"], body, "index.html",
+                 jsonld=home_jsonld(), scripts=("assets/site/app-hero.js",))
 
 
 HINT = {"ai-call-texts": "fp-inbox-open-d.webp", "text-thread": "fp-texts-m.webp", "tech-get-paid": "fp-get-paid-m.webp",
