@@ -97,7 +97,8 @@ def stage(desk, phone, biz):
     """The hint line and the desk + phone stage, placed right after a hero's .wrap (the section gets class app-hero)."""
     first_m = "Today" if "Today" in phone else next(iter(phone))
     return f'''<p class="ah-hint"><span>Sample app: {escape(biz)}</span> The CRM with the phone line added. Click or tap the menu to look around.</p>
-  <div class="ah-stage">
+  <div class="ah-switch" role="group" aria-label="Show the sample app on"><button type="button" data-ah="phone" aria-pressed="true">Phone</button><button type="button" data-ah="desk" aria-pressed="false">Computer</button></div>
+  <div class="ah-stage" data-view="phone">
     <div class="ah-desk"><div class="ah-frame" data-w="1000">{frames(desk, "d", "Today")}</div></div>
     <div class="ah-phone"><div class="ah-frame" data-w="390">{frames(phone, "m", first_m)}</div></div>
   </div>'''

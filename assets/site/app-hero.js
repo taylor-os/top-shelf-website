@@ -8,6 +8,14 @@
   fit();
   if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else addEventListener("resize", fit);
   var wake = function () { each("iframe[data-src]", function (fr) { fr.src = fr.getAttribute("data-src"); fr.removeAttribute("data-src"); }); };
+  // phones: the Phone / Computer switch shows one device at a time
+  [].forEach.call(document.querySelectorAll(".ah-switch button"), function (b, i, all) {
+    b.addEventListener("click", function () {
+      stage.setAttribute("data-view", b.getAttribute("data-ah"));
+      [].forEach.call(all, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      wake(); fit();
+    });
+  });
   stage.addEventListener("pointerenter", wake, { once: true });
   stage.addEventListener("focusin", wake, { once: true });
   addEventListener("load", function () { setTimeout(wake, 1500); });

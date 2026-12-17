@@ -23,10 +23,19 @@
   opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
 .ah-scr.on{opacity:1;visibility:visible;transition:opacity .3s ease}
 .ah-in .sq-tab{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+/* phones: one device at a time. A Phone / Computer switch picks which; the phone shows first. */
+.ah-switch{display:none}
 @media (max-width:859px){
   .ah-hint{margin-top:32px}
-  .ah-stage{--pw:min(290px,72vw);--ph-top:28px;width:100%;padding:0 0 0 16px;overflow:hidden}
-  .ah-desk{width:760px;max-width:none}
-  .ah-phone{right:16px}
+  .ah-switch{display:flex;width:max-content;margin:0 auto 18px;padding:4px;gap:4px;border:1px solid var(--line2);border-radius:999px;background:rgb(255 255 255 / .03)}
+  .ah-switch button{min-height:40px;padding:0 20px;border:0;border-radius:999px;background:none;color:var(--text2);font:600 .95rem/1 var(--body);cursor:pointer}
+  .ah-switch button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
+  .ah-switch button:focus-visible{outline:2px solid var(--acc-hi);outline-offset:2px}
+  .ah-stage{--pw:min(300px,calc(100vw - 80px));width:calc(100% - 40px);min-height:0;padding:0}
+  .ah-stage[data-view="phone"] .ah-desk,.ah-stage[data-view="desk"] .ah-phone{display:none}
+  .ah-phone{position:relative;right:auto;top:auto;margin:0 auto}
+  /* the computer screen at a readable size, running off the right edge like the CRM card's dashboard */
+  .ah-stage[data-view="desk"]{width:auto;margin-left:20px;margin-right:0;overflow:hidden}
+  .ah-stage[data-view="desk"] .ah-desk{width:max(620px,100% - 20px);max-width:none}
 }
 @media (prefers-reduced-motion:reduce){.ah-scr,.ah-scr.on{transition:none}.ah-hint span::before{animation:none}}
