@@ -37,12 +37,24 @@ CROPS = {
     "site": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 760),
     "site-d": ("websites/everline-home-services/index.html", 1280, 720, 0, 0, 1280, 720),
     "site-p": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 844),  # the whole screen, for Phone C
+    # the same two screens for the "Book online" step, with the booking buttons ringed (MARK)
+    "book-d": ("websites/everline-home-services/index.html", 1280, 720, 0, 0, 1280, 720),
+    "book-p": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 844),
 }
+
+# extra CSS put on the page before a crop is taken: rings the site's Book online buttons. The screens show at
+# about a third of their size, so the ring is drawn thick (white ring, gold glow).
+def ring(w):
+    return (f'main a.btn--primary[href="contact.html"],.header__cta a.btn--primary{{outline:{w}px solid #fff;outline-offset:{w}px;'
+            f'box-shadow:0 0 0 {w * 2.2:g}px rgb(228 201 138 / .55),0 0 {w * 8}px {w * 2}px rgb(228 201 138 / .6)!important}}')
+
+
+MARK = {"book-d": ring(7), "book-p": ring(5)}
 
 
 # where the bottom fade starts (version C). Default 70%; the LedgerPro card sits on a white page, so only the
 # strip of page under the card fades, not the card.
-SOLID = {"ledger-fit": 88}
+SOLID = {"ledger-fit": 88, "book-d": 88}  # book-d: the ringed hero button sits low, keep it out of the fade
 
 
 def shots():
@@ -56,7 +68,7 @@ def shots():
             p = br.new_context(viewport={"width": w, "height": h}, device_scale_factor=3).new_page()
             p.goto((ROOT / src).as_uri())
             p.wait_for_timeout(700)
-            p.add_style_tag(content="html,body{overflow:visible!important}")
+            p.add_style_tag(content="html,body{overflow:visible!important}" + MARK.get(name, ""))
             png = p.screenshot(clip={"x": x, "y": y, "width": cw, "height": ch}, full_page=True)
             Image.open(io.BytesIO(png)).convert("RGB").save(OUT / f"{name}.webp", quality=86, method=6)
             p.context.close()
@@ -99,6 +111,7 @@ def data():
     fit_pics = ["site", "call-fit", "invoices", "ledger-fit"]
     fit = [dict(img=fit_pics[i], title=x["title"], body=x["body"], tag=x["pill"]) for i, x in enumerate(s["fit"]["steps"])]
     fit[0]["tag"] = "Book online"  # Taylor's call: the website picture shows the Book online button, not a sent request
+    fit[0]["pair"] = True  # Taylor's call: desktop and phone side by side, the booking buttons ringed
     return s, crm_items, prods, fit
 
 
@@ -146,6 +159,8 @@ def pic(x):
     """The picture for a card. The website shows the desktop site with the phone site beside it, like the hero."""
     if x["img"] == "site" and x.get("duo"):
         return f'<div class="sl-pic sl-duo">{img("site-d", "sl-duo-d")}<div class="sl-duo-p">{img("site-p", "sl-duo-m")}</div></div>'
+    if x.get("pair"):  # the Book online step: desktop and phone side by side, booking buttons ringed
+        return f'<div class="sl-pic sl-duo sl-pair">{img("book-d", "sl-duo-d")}<div class="sl-duo-p">{img("book-p", "sl-duo-m")}</div></div>'
     return f'<div class="sl-pic {box(x["img"])}">{img(x["img"])}</div>'
 
 
