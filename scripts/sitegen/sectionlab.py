@@ -18,29 +18,31 @@ from sitegen import applab, build as b  # noqa: E402
 
 BEATS = "renders-src/industry-crm/screens/home-services/beats/"
 OUT = ROOT / "assets/img/lab"
-# name: (source page, viewport w, viewport h, crop x, y, w, h in CSS px)
+# name: (source page, viewport w, viewport h, crop x, y, w, h in CSS px). The viewport is always the real
+# screen (desktop app 1000x562, website 1280x720, phone 390x844) and every crop sits inside it: the fade eats
+# the bottom of the real screen, the screen is never made taller to give the fade room.
 CROPS = {
     "call": ("assets/app/inbox-d.html", 1000, 562, 222, 10, 716, 450),
     "board": ("assets/app/schedule-d.html", 1000, 562, 210, 6, 734, 530),
     "estimate": (BEATS + "fp-estimate-hub-m.html", 390, 844, 0, 0, 390, 470),
     "paid": (BEATS + "fp-get-paid-m.html", 390, 844, 0, 50, 390, 652),
     "review": (BEATS + "fp-review-request-m.html", 390, 844, 0, 395, 390, 375),
-    "today": ("assets/app/today-d.html", 1000, 760, 0, 0, 1000, 760),
-    "invoices": ("assets/app/invoices-d.html", 1000, 931, 222, 404, 716, 360),
+    "today": ("assets/app/today-d.html", 1000, 562, 0, 0, 1000, 562),
+    "invoices": ("assets/app/invoices-d.html", 1000, 562, 222, 160, 716, 402),
     "phone": ("assets/app/phone-m.html", 390, 844, 0, 50, 390, 794),
-    "ledger": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 760, 0, 0, 1000, 760),
+    "ledger": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 562, 0, 0, 1000, 562),
     # tighter cuts for the small "how it fits together" cards: the conversation, and the matched deposit
-    "call-fit": ("assets/app/inbox-d.html", 1000, 700, 534, 58, 404, 560),
-    "ledger-fit": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 760, 686, 136, 298, 420),
+    "call-fit": ("assets/app/inbox-d.html", 1000, 562, 534, 58, 404, 504),
+    "ledger-fit": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 562, 686, 136, 298, 426),
     "site": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 760),
-    "site-d": ("websites/everline-home-services/index.html", 1280, 800, 0, 0, 1280, 860),
+    "site-d": ("websites/everline-home-services/index.html", 1280, 720, 0, 0, 1280, 720),
     "site-p": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 844),  # the whole screen, for Phone C
 }
 
 
 # where the bottom fade starts (version C). Default 70%; the LedgerPro card sits on a white page, so only the
 # strip of page under the card fades, not the card.
-SOLID = {"ledger-fit": 93}
+SOLID = {"ledger-fit": 88}
 
 
 def shots():

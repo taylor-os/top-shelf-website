@@ -97,8 +97,8 @@
 .sl-pp{display:block;margin-top:8px;font:400 .95rem/1.3 var(--body);letter-spacing:0;color:var(--muted)}
 .sl-pp b{color:var(--text);font-weight:600;font-size:1.15rem}
 .sl-card .sl-pf{margin-top:10px;font-size:.85rem}
-/* C pictures fade away at the bottom like the hero's desktop screen. Each crop carries extra screen below what
-   its caption names, so the fade only eats that extra. */
+/* C pictures fade away at the bottom like the hero's desktop screen. Each crop is cut from the real screen
+   and the fade eats its own bottom. */
 .sl-v-c .sl-img{-webkit-mask-image:linear-gradient(#000 var(--solid,70%),transparent);mask-image:linear-gradient(#000 var(--solid,70%),transparent)}
 /* the website: desktop site with the phone site in front of it, like the hero. The phone does not fade. */
 .sl-duo{--pw:min(26cqw,calc((100cqh - 66px) * 390 / 844))}
@@ -140,14 +140,14 @@
   .sl-duo .sl-duo-d{top:16px;left:16px;width:calc(100cqw - 32px)}
   .sl-duo-p{top:auto;right:16px;bottom:16px}
   .sl-tl .sl-pic-site{height:min(480px,calc((100vw - 82px) * 1.45))}
-  /* CRM pictures on phones: the dashboard runs off the card's right edge at a readable size, like the hero's desktop */
-  .sl-card .sl-pic-today{height:calc((100vw - 42px) * 1.292 + 16px)}
-  .sl-card .sl-pic-today .sl-img{left:16px;top:16px;translate:none;width:calc(170cqw)}
+  /* CRM and LedgerPro pictures on phones: the screen runs off the card's right edge at a readable size, like the hero's desktop */
+  .sl-card :is(.sl-pic-today,.sl-pic-ledger){height:calc((100vw - 42px) * 1.7 * 562 / 1000 + 16px)}
+  .sl-card :is(.sl-pic-today,.sl-pic-ledger) .sl-img{left:16px;top:16px;translate:none;width:calc(170cqw)}
   /* the phone line's screen: a tall box so the phone screen shows at about twice its old size */
   .sl-card .sl-pic-phone{height:calc((100vw - 42px) * 1.45)}
   /* how it fits together: the pictures use the full width under the dots, each box as tall as its picture */
   .sl-tl .sl-pic{grid-column:1/-1;--z:1.2}.sl-tl .sl-img{--pad:12px}
-  .sl-tl .sl-pic-call-fit{height:calc((100vw - 64px) * 560 / 404 + 24px)}
-  .sl-tl .sl-pic-invoices{height:calc((100vw - 64px) * 360 / 716 + 24px)}
-  .sl-tl .sl-pic-ledger-fit{height:calc((100vw - 64px) * 420 / 298 + 24px)}}
+  .sl-tl .sl-pic-call-fit{height:calc((100vw - 64px) * 504 / 404 + 24px)}
+  .sl-tl .sl-pic-invoices{height:calc((100vw - 64px) * 402 / 716 + 24px)}
+  .sl-tl .sl-pic-ledger-fit{height:calc((100vw - 64px) * 426 / 298 + 24px)}}
 @media (prefers-reduced-motion:reduce){.sl-img,.sl-frame,.sl-tb,.sl-card,.sl-more svg{transition:none}.sl-cell:hover .sl-img,.sl-card:hover{transform:none}}
