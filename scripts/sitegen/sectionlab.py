@@ -34,6 +34,7 @@ CROPS = {
     "ledger-fit": (BEATS + "fp-ledgerpro-bank-d.html", 1000, 760, 686, 136, 298, 420),
     "site": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 760),
     "site-d": ("websites/everline-home-services/index.html", 1280, 800, 0, 0, 1280, 860),
+    "site-p": ("websites/everline-home-services/index.html", 390, 844, 0, 0, 390, 844),  # the whole screen, for Phone C
 }
 
 
@@ -142,7 +143,7 @@ def version_b(s, crm, prods, fit):
 def pic(x):
     """The picture for a card. The website shows the desktop site with the phone site beside it, like the hero."""
     if x["img"] == "site" and x.get("duo"):
-        return f'<div class="sl-pic sl-duo">{img("site-d", "sl-duo-d")}<div class="sl-duo-p">{img("site", "sl-duo-m")}</div></div>'
+        return f'<div class="sl-pic sl-duo">{img("site-d", "sl-duo-d")}<div class="sl-duo-p">{img("site-p", "sl-duo-m")}</div></div>'
     return f'<div class="sl-pic {box(x["img"])}">{img(x["img"])}</div>'
 
 

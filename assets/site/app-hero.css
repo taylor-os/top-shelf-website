@@ -1,7 +1,7 @@
 /* Hero lab (hero-lab.html, scripts/sitegen/applab.py): the sample CRM as a live app, desktop + phone,
    fading into the page like a screenshot that runs off the bottom. Only the app's menu can be clicked.
-   The desktop screen keeps its own size and fades out over its bottom half. The phone shares its look
-   (dark frame, hairline edge, shadow), sits in front and does not fade, so its tab bar always shows. --pw: phone width. */
+   The desktop screen keeps its own size and fades out over its bottom half. The phone is Phone C
+   (black frame, gold hairline), sits in front and does not fade, so its tab bar always shows. --pw: phone width. */
 .app-hero{padding-bottom:0}
 .ah-hint,.ah-stage{width:min(1240px,calc(100% - 40px));margin-left:auto;margin-right:auto}
 .ah-hint{margin-top:clamp(40px,5vw,72px);margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.92rem;color:var(--muted)}
@@ -9,14 +9,16 @@
 .ah-hint span::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9a86a;box-shadow:0 0 0 0 rgba(201,168,106,.6);animation:ah-ping 2.4s infinite}
 @keyframes ah-ping{70%{box-shadow:0 0 0 8px rgba(201,168,106,0)}100%{box-shadow:0 0 0 0 rgba(201,168,106,0)}}
 .ah-stage{--pw:clamp(210px,23vw,292px);--ph-top:56px;position:relative;padding-right:calc(var(--pw) * .42);
-  min-height:calc(var(--ph-top) + var(--pw) * 2 + 24px)}
-.ah-desk,.ah-phone{background:#08141a;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 0 0 6px rgba(255,255,255,.025),0 50px 120px -40px rgba(0,0,0,.95)}
+  min-height:calc(var(--ph-top) + var(--pw) * 2.17 + 24px)}
+.ah-desk{background:#08141a;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 0 0 6px rgba(255,255,255,.025),0 50px 120px -40px rgba(0,0,0,.95)}
 .ah-desk{position:relative;border-radius:14px;overflow:hidden;
   -webkit-mask-image:linear-gradient(#000 40%,transparent 100%);mask-image:linear-gradient(#000 40%,transparent 100%)}
-.ah-phone{position:absolute;right:0;top:var(--ph-top);z-index:2;width:var(--pw);padding:7px;border-radius:38px}
+/* the phone is the owner's approved Phone C (style.css .phone-body): black, thin, gold hairline, 585 by 1266 screen */
+.ah-phone{position:absolute;right:0;top:var(--ph-top);z-index:2;width:var(--pw);padding:4px;border-radius:20px;background:#040404;
+  box-shadow:0 0 0 1px rgba(201,168,106,.75),0 36px 70px -28px rgba(0,0,0,.85)}
 .ah-frame{position:relative;overflow:hidden}
 .ah-desk .ah-frame{aspect-ratio:1000/562}
-.ah-phone .ah-frame{aspect-ratio:390/780;border-radius:31px}
+.ah-phone .ah-frame{aspect-ratio:390/844;border-radius:16px}
 .ah-scr{position:absolute;left:0;top:0;border:0;display:block;transform-origin:0 0;transform:scale(var(--s,1));
   opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
 .ah-scr.on{opacity:1;visibility:visible;transition:opacity .3s ease}

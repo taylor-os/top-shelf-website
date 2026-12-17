@@ -101,11 +101,12 @@
    its caption names, so the fade only eats that extra. */
 .sl-v-c .sl-img{-webkit-mask-image:linear-gradient(#000 var(--solid,70%),transparent);mask-image:linear-gradient(#000 var(--solid,70%),transparent)}
 /* the website: desktop site with the phone site in front of it, like the hero. The phone does not fade. */
-.sl-duo{--pw:min(26cqw,calc((100cqh - 66px) * 390 / 760))}
+.sl-duo{--pw:min(26cqw,calc((100cqh - 66px) * 390 / 844))}
 .sl-duo .sl-duo-d{top:22px;left:22px;translate:none;width:calc(100cqw - 44px - var(--pw) * .5)}
-.sl-duo-p{position:absolute;z-index:2;right:22px;top:44px;width:var(--pw);padding:5px;border-radius:24px;background:#08141a;
-  box-shadow:0 0 0 1px rgb(255 255 255 / .1),0 0 0 5px rgb(255 255 255 / .025),0 40px 90px -30px rgb(0 0 0 / .95)}
-.sl-v-c .sl-duo-p .sl-img{position:static;display:block;width:100%;translate:none;border-radius:19px;box-shadow:none;-webkit-mask-image:none;mask-image:none}
+/* the phone is the owner's approved Phone C (style.css .phone-body) */
+.sl-duo-p{position:absolute;z-index:2;right:22px;top:44px;width:var(--pw);padding:4px;border-radius:20px;background:#040404;
+  box-shadow:0 0 0 1px rgb(201 168 106 / .75),0 36px 70px -28px rgb(0 0 0 / .85)}
+.sl-v-c .sl-duo-p .sl-img{position:static;display:block;width:100%;translate:none;border-radius:16px;box-shadow:none;-webkit-mask-image:none;mask-image:none}
 .sl-time{list-style:none;margin:0;padding:0;position:relative}
 .sl-time::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--acc),var(--line))}
 .sl-tl{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,3vw,40px);padding:26px 0;align-items:center}
@@ -138,5 +139,13 @@
   .sl-card .sl-pic.sl-duo{--pw:40cqw;height:calc((100vw - 40px) * 1.2)}
   .sl-duo .sl-duo-d{top:16px;left:16px;width:calc(100cqw - 32px)}
   .sl-duo-p{top:auto;right:16px;bottom:16px}
-  .sl-tl .sl-pic-site{height:min(480px,calc((100vw - 82px) * 1.45))}}
+  .sl-tl .sl-pic-site{height:min(480px,calc((100vw - 82px) * 1.45))}
+  /* CRM pictures on phones: the dashboard runs off the card's right edge at a readable size, like the hero's desktop */
+  .sl-card .sl-pic-today{height:calc((100vw - 42px) * 1.292 + 16px)}
+  .sl-card .sl-pic-today .sl-img{left:16px;top:16px;translate:none;width:calc(170cqw)}
+  /* how it fits together: the pictures use the full width under the dots, each box as tall as its picture */
+  .sl-tl .sl-pic{grid-column:1/-1;--z:1.2}.sl-tl .sl-img{--pad:12px}
+  .sl-tl .sl-pic-call-fit{height:calc((100vw - 64px) * 560 / 404 + 24px)}
+  .sl-tl .sl-pic-invoices{height:calc((100vw - 64px) * 360 / 716 + 24px)}
+  .sl-tl .sl-pic-ledger-fit{height:calc((100vw - 64px) * 420 / 298 + 24px)}}
 @media (prefers-reduced-motion:reduce){.sl-img,.sl-frame,.sl-tb,.sl-card,.sl-more svg{transition:none}.sl-cell:hover .sl-img,.sl-card:hover{transform:none}}

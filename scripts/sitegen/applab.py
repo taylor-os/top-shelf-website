@@ -36,7 +36,7 @@ WORDING = {"beats/fp-today-d.html": [("won't light · booked online", "won't lig
            "beats/fp-schedule-d.html": [('</i>En route<', '</i>On the way<'),
                                         ('class="chip violet">En route<', 'class="chip violet">On the way<')]}
 FALLBACK = {"Jobs": "beats/fp-get-paid-m.html"}  # until the phone list screens exist
-SIZE = {"d": (1000, 562), "m": (390, 780)}
+SIZE = {"d": (1000, 562), "m": (390, 844)}  # the phone screen is Phone C's 585 by 1266
 
 # Inside a screen: the menu switches screens (the page above tells it which), the rest is inert.
 INJECT = """<style>html,body{overflow:hidden}body{user-select:none;-webkit-user-select:none}
