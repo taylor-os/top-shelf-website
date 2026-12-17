@@ -143,6 +143,8 @@
   /* CRM pictures on phones: the dashboard runs off the card's right edge at a readable size, like the hero's desktop */
   .sl-card .sl-pic-today{height:calc((100vw - 42px) * 1.292 + 16px)}
   .sl-card .sl-pic-today .sl-img{left:16px;top:16px;translate:none;width:calc(170cqw)}
+  /* the phone line's screen: a tall box so the phone screen shows at about twice its old size */
+  .sl-card .sl-pic-phone{height:calc((100vw - 42px) * 1.45)}
   /* how it fits together: the pictures use the full width under the dots, each box as tall as its picture */
   .sl-tl .sl-pic{grid-column:1/-1;--z:1.2}.sl-tl .sl-img{--pad:12px}
   .sl-tl .sl-pic-call-fit{height:calc((100vw - 64px) * 560 / 404 + 24px)}
