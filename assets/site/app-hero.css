@@ -23,7 +23,7 @@
   opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
 .ah-scr.on{opacity:1;visibility:visible;transition:opacity .3s ease}
 .ah-in .sq-tab{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
-/* phones: just the phone app, centered (the computer app is shown further down the page) */
+/* phones: just the phone app, centered (the live desktop app shows on computers only) */
 @media (max-width:859px){
   .ah-hint{margin-top:32px}
   .ah-stage{--pw:min(300px,calc(100vw - 80px));width:calc(100% - 40px);min-height:0;padding:0}
