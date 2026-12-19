@@ -49,26 +49,30 @@ var l=(a.querySelector(".lbl")||a).textContent.trim();if(!go[l]||a.classList.con
 a.addEventListener("click",function(e){e.preventDefault();parent.postMessage({tsApp:go[l]},"*")})})})();</script>
 """
 
-# The desktop app's first screen marks one menu item (Inbox) with a breathing gold ring and a small label, so it's
-# clear the app can be clicked. The first click on the menu (or the label) clears both for good.
-HINT = """<style>.nav a.ts-hint{background:rgb(201 168 106 / .12);color:#f3e6c8;animation:ts-breathe 2.4s ease-out infinite}
+# Each app's first screen marks one menu item (Inbox) with a breathing gold ring and a small label, so it's clear
+# the app can be clicked: beside the desktop menu item, above the phone tab (the phone's only when the desktop app
+# is hidden, i.e. on phones, so a computer shows one pointer). The first click on the menu (or the label) clears both.
+HINT = """<style>:is(.nav,.tabs) a.ts-hint{background:rgb(201 168 106 / .12);color:#f3e6c8;border-radius:12px;animation:ts-breathe 2.4s ease-out infinite}
 @keyframes ts-breathe{0%{box-shadow:inset 0 0 0 1.5px rgb(201 168 106 / .95),0 0 0 0 rgb(201 168 106 / .5)}
 70%,100%{box-shadow:inset 0 0 0 1.5px rgb(201 168 106 / .95),0 0 0 7px rgb(201 168 106 / 0)}}
 .ts-tip{position:fixed;z-index:50;padding:8px 13px;border:0;border-radius:10px;background:#C9A86A;color:#0B0906;font:600 13px/1.2 Figtree,system-ui,sans-serif;
-white-space:nowrap;cursor:pointer;box-shadow:0 12px 28px -10px rgb(0 0 0 / .7);opacity:0;transform:translate(-6px,-50%);transition:opacity .45s,transform .45s}
-.ts-tip::before{content:"";position:absolute;left:-5px;top:50%;width:10px;height:10px;margin-top:-5px;background:inherit;border-radius:2px;transform:rotate(45deg)}
-.ts-tip.in{opacity:1;transform:translate(0,-50%)}
-@media (prefers-reduced-motion:reduce){.nav a.ts-hint{animation:none;box-shadow:inset 0 0 0 1.5px rgb(201 168 106 / .95)}.ts-tip{transition:none}}</style>
-<script>(function(){var a=[].filter.call(document.querySelectorAll(".nav a"),function(x){return(x.querySelector(".lbl")||x).textContent.trim()=="Inbox"})[0];
-if(!a||!a.href)return;a.classList.add("ts-hint");var t=document.createElement("button");t.type="button";t.className="ts-tip";t.tabIndex=-1;
-t.textContent="Click to look around";document.body.appendChild(t);
-var put=function(){var r=a.getBoundingClientRect();t.style.left=(r.right+14)+"px";t.style.top=(r.top+r.height/2)+"px"};put();addEventListener("resize",put);
-setTimeout(function(){t.classList.add("in")},900);
+white-space:nowrap;cursor:pointer;box-shadow:0 12px 28px -10px rgb(0 0 0 / .7);opacity:0;transition:opacity .45s,transform .45s}
+.ts-tip::before{content:"";position:absolute;width:10px;height:10px;background:inherit;border-radius:2px;transform:rotate(45deg)}
+.ts-tip.ts-side{transform:translate(-6px,-50%)}.ts-tip.ts-side.in{transform:translate(0,-50%)}.ts-tip.ts-side::before{left:-5px;top:50%;margin-top:-5px}
+.ts-tip.ts-up{font-size:15px;padding:10px 15px;transform:translateY(6px)}.ts-tip.ts-up.in{transform:none}.ts-tip.ts-up::before{bottom:-5px;left:var(--ax);margin-left:-5px}
+.ts-tip.in{opacity:1}
+@media (prefers-reduced-motion:reduce){:is(.nav,.tabs) a.ts-hint{animation:none;box-shadow:inset 0 0 0 1.5px rgb(201 168 106 / .95)}.ts-tip{transition:none}}</style>
+<script>(function(){var a=[].filter.call(document.querySelectorAll(".nav a,.tabs a"),function(x){return(x.querySelector(".lbl")||x).textContent.trim()=="Inbox"})[0];
+if(!a||!a.href)return;var tab=!!a.closest(".tabs");
+if(tab)try{var d=parent.document.querySelector(".ah-desk");if(d&&d.offsetParent)return}catch(e){}a.classList.add("ts-hint");var t=document.createElement("button");t.type="button";
+t.className="ts-tip "+(tab?"ts-up":"ts-side");t.tabIndex=-1;t.textContent=(tab?"Tap":"Click")+" to look around";document.body.appendChild(t);
+var put=function(){var r=a.getBoundingClientRect();if(!tab){t.style.left=(r.right+14)+"px";t.style.top=(r.top+r.height/2)+"px";return}
+var c=r.left+r.width/2,w=t.offsetWidth,l=Math.max(10,Math.min(c-w/2,innerWidth-w-10));t.style.left=l+"px";t.style.top=(r.top-t.offsetHeight-12)+"px";t.style.setProperty("--ax",(c-l)+"px")};
+put();addEventListener("resize",put);setTimeout(function(){put();t.classList.add("in")},900);
 var done=function(){a.classList.remove("ts-hint");t.remove();document.removeEventListener("click",off,true)};
-var off=function(e){if(e.target.closest(".nav a[href]"))done()};document.addEventListener("click",off,true);
+var off=function(e){if(e.target.closest(".nav a[href],.tabs a[href]"))done()};document.addEventListener("click",off,true);
 t.addEventListener("click",function(){done();a.click()})})();</script>
 """
-
 
 def slug(label, kind):
     return f"{label.lower()}-{kind}"
@@ -99,7 +103,7 @@ def screen(src, kind, menu):
         assert old in html, f"{src}: {old!r} not found"
         html = html.replace(old, new)
     go = {k: slug(k, kind) for k in menu}
-    hint = HINT if kind == "d" and src == DESK["Today"] else ""
+    hint = HINT if src in (DESK["Today"], PHONE["Today"]) else ""
     return html.replace("</body>", INJECT % json.dumps(go) + hint + "</body>", 1)
 
 
@@ -118,8 +122,7 @@ def stage(desk, phone, biz):
     """The hint line and the desk + phone stage, placed right after a hero's .wrap (the section gets class app-hero)."""
     first_m = "Today" if "Today" in phone else next(iter(phone))
     return f'''<p class="ah-hint"><span>Sample app: {escape(biz)}</span> The CRM with the phone line added. Click or tap the menu to look around.</p>
-  <div class="ah-switch" role="group" aria-label="Show the sample app on"><button type="button" data-ah="phone" aria-pressed="true">Phone</button><button type="button" data-ah="desk" aria-pressed="false">Computer</button></div>
-  <div class="ah-stage" data-view="phone">
+  <div class="ah-stage">
     <div class="ah-desk"><div class="ah-frame" data-w="1000">{frames(desk, "d", "Today")}</div></div>
     <div class="ah-phone"><div class="ah-frame" data-w="390">{frames(phone, "m", first_m)}</div></div>
   </div>'''

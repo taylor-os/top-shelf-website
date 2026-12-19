@@ -556,7 +556,7 @@ def home():
     cards.append(f'''<li class="else-card reveal">{eyebrow(ee["eyebrow"])}<h3 class="pair-biz"><a href="industries.html#your-business">{e(ee["h"])}</a></h3>
 <p>{e(ee["body"])}</p><p class="pair-link" aria-hidden="true">{e(ee["link_label"])} →</p></li>''')
 
-    try:  # the What we sell and How it fits together sections are version C of the sections lab
+    try:  # the What we offer and How it fits together sections are version C of the sections lab
         from . import sectionlab as sl
     except ImportError:
         import sectionlab as sl
