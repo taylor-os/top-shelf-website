@@ -49,6 +49,26 @@ var l=(a.querySelector(".lbl")||a).textContent.trim();if(!go[l]||a.classList.con
 a.addEventListener("click",function(e){e.preventDefault();parent.postMessage({tsApp:go[l]},"*")})})})();</script>
 """
 
+# The desktop app's first screen marks one menu item (Inbox) with a breathing gold ring and a small label, so it's
+# clear the app can be clicked. The first click on the menu (or the label) clears both for good.
+HINT = """<style>.nav a.ts-hint{background:rgb(201 168 106 / .12);color:#f3e6c8;animation:ts-breathe 2.4s ease-out infinite}
+@keyframes ts-breathe{0%{box-shadow:inset 0 0 0 1.5px rgb(201 168 106 / .95),0 0 0 0 rgb(201 168 106 / .5)}
+70%,100%{box-shadow:inset 0 0 0 1.5px rgb(201 168 106 / .95),0 0 0 7px rgb(201 168 106 / 0)}}
+.ts-tip{position:fixed;z-index:50;padding:8px 13px;border:0;border-radius:10px;background:#C9A86A;color:#0B0906;font:600 13px/1.2 Figtree,system-ui,sans-serif;
+white-space:nowrap;cursor:pointer;box-shadow:0 12px 28px -10px rgb(0 0 0 / .7);opacity:0;transform:translate(-6px,-50%);transition:opacity .45s,transform .45s}
+.ts-tip::before{content:"";position:absolute;left:-5px;top:50%;width:10px;height:10px;margin-top:-5px;background:inherit;border-radius:2px;transform:rotate(45deg)}
+.ts-tip.in{opacity:1;transform:translate(0,-50%)}
+@media (prefers-reduced-motion:reduce){.nav a.ts-hint{animation:none;box-shadow:inset 0 0 0 1.5px rgb(201 168 106 / .95)}.ts-tip{transition:none}}</style>
+<script>(function(){var a=[].filter.call(document.querySelectorAll(".nav a"),function(x){return(x.querySelector(".lbl")||x).textContent.trim()=="Inbox"})[0];
+if(!a||!a.href)return;a.classList.add("ts-hint");var t=document.createElement("button");t.type="button";t.className="ts-tip";t.tabIndex=-1;
+t.textContent="Click to look around";document.body.appendChild(t);
+var put=function(){var r=a.getBoundingClientRect();t.style.left=(r.right+14)+"px";t.style.top=(r.top+r.height/2)+"px"};put();addEventListener("resize",put);
+setTimeout(function(){t.classList.add("in")},900);
+var done=function(){a.classList.remove("ts-hint");t.remove();document.removeEventListener("click",off,true)};
+var off=function(e){if(e.target.closest(".nav a[href]"))done()};document.addEventListener("click",off,true);
+t.addEventListener("click",function(){done();a.click()})})();</script>
+"""
+
 
 def slug(label, kind):
     return f"{label.lower()}-{kind}"
@@ -79,7 +99,8 @@ def screen(src, kind, menu):
         assert old in html, f"{src}: {old!r} not found"
         html = html.replace(old, new)
     go = {k: slug(k, kind) for k in menu}
-    return html.replace("</body>", INJECT % json.dumps(go) + "</body>", 1)
+    hint = HINT if kind == "d" and src == DESK["Today"] else ""
+    return html.replace("</body>", INJECT % json.dumps(go) + hint + "</body>", 1)
 
 
 def frames(menu, kind, first):
