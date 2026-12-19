@@ -29,7 +29,8 @@
   .ah-stage{--pw:min(300px,calc(100vw - 80px));width:calc(100% - 40px);min-height:0;padding:0}
   .ah-desk{display:none}
   .ah-phone{position:relative;right:auto;top:auto;margin:0 auto}
-  /* the chat button would sit on the phone app's tab bar: tuck it away while the app is on screen (owner's call) */
-  .ah-in .tsc-fab{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+  /* the chat button would sit on the phone app's tab bar: tuck it away while the app is on screen (owner's call).
+     Faded, not visibility:hidden, so closing the chat can still hand it focus; it shows while it has focus. */
+  .ah-in .tsc-fab:not(:focus){opacity:0;pointer-events:none;transition:opacity .2s}
 }
 @media (prefers-reduced-motion:reduce){.ah-scr,.ah-scr.on{transition:none}.ah-hint span::before{animation:none}}
