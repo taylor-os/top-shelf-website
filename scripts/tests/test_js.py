@@ -192,3 +192,12 @@ def test_forms_post_same_origin_only_on_localhost(host, origin, want):
     prod = "https://top-shelf-production.up.railway.app/api/website-lead"
     assert js("assets/site/contact.js", f"leadUrl({json.dumps(prod)}, {loc})") == want
     assert js("assets/site/concierge.js", f"crmUrl('/api/website-lead', {loc})") == want
+
+
+@pytest.mark.parametrize("host,live", [
+    ("topshelfsolutions.io", True), ("www.topshelfsolutions.io", True),
+    ("localhost", False), ("127.0.0.1", False), ("", False),
+    ("topshelfsolutions.io.example.com", False), ("eviltopshelfsolutions.io", False),
+])
+def test_contact_form_sends_only_from_the_live_site(host, live):
+    assert js("assets/site/contact.js", f"isLiveHost({json.dumps(host)})") is live

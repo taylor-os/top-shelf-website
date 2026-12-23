@@ -36,6 +36,10 @@ function leadUrl(action, loc) {
   return local ? loc.origin + String(action).replace(/^https?:\/\/[^\/]+/, "") : action;
 }
 
+function isLiveHost(hostname) {
+  return /(^|\.)topshelfsolutions\.io$/.test(String(hostname || ""));
+}
+
 function leadPayload(fields, spend, page) {
   var note = (fields.need || "").trim();
   var picked = fields.interests || [];
@@ -56,7 +60,7 @@ function leadPayload(fields, spend, page) {
   return payload;
 }
 
-if (typeof module === "object" && module.exports) module.exports = { leadUrl: leadUrl, leadPayload: leadPayload, wantFromQuery: wantFromQuery, readReply: readReply };
+if (typeof module === "object" && module.exports) module.exports = { isLiveHost: isLiveHost, leadUrl: leadUrl, leadPayload: leadPayload, wantFromQuery: wantFromQuery, readReply: readReply };
 
 if (typeof document !== "undefined") {
   (function () {
@@ -132,6 +136,13 @@ if (typeof document !== "undefined") {
         users: f.get("users"), need: f.get("need"), industry: f.get("industry"),
         sms_consent: f.get("sms_consent"), interests: f.getAll("interests")
       }, spend, location.pathname);
+
+      // Only the live site sends a real lead. Anywhere else (localhost, a file, a preview) nothing leaves the page.
+      if (!isLiveHost(location.hostname)) {
+        console.info("Contact form: not on topshelfsolutions.io, so nothing was sent.", payload);
+        location.href = "thank-you.html";
+        return;
+      }
 
       fetch(leadUrl(form.action, location), {
         method: "POST",

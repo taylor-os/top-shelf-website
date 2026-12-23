@@ -1,0 +1,122 @@
+// Autoplay for the scroll-driven stages. When a visitor stops on a stage it hasn't seen, the page scrolls itself through that one
+// stage, resting on each step, then stops at the stage's end. Any wheel, touch, key, click or outside scroll hands control back at once,
+// and that stage stays the visitor's until they press Play. Reduced motion: nothing here runs.
+//
+// Markup: <section data-autoplay="0-.55 1-1.55 3"> stops along the stage, in the page's own units, divided by data-ap-k (default 1).
+//   "a"   rest at a          "a-b"  rest by drifting slowly from a to b          "~ms"  time to move into this stop          ":ms" rest/drift time
+// data-ap-when="hm"   only while <html> has that class ("!hm" = only without it)
+// data-ap-row         the element itself scrolls sideways (a phone-width card row); each card is a stop
+// data-ap-pick        on a row: press each card's button as autoplay reaches it (a picker that changes a preview)
+// data-ap-btn="end:.sel"   the button sits above the right end of that line;  "after:.sel"  just right of it;
+//   "before:.sel"  just left of it;  "below:.sel"  under its right end;  "top"  top right, under the header;  none = bottom right of the stage
+// data-ap-delay="ms"  wait this long after load before playing a stage that is already on screen (an opener that is still running)
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+// HOLD: a page's opening screen stays put this long after load, so its headline can be read; card rows rest longer on each card
+const R=document.documentElement,MOVE=1000,DWELL=2600,ROW_DWELL=4500,IDLE=700,VCAP=8000,HOLD=5500;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const items=[...document.querySelectorAll('[data-autoplay],[data-ap-row]')].map(el=>({el,row:el.hasAttribute('data-ap-row'),st:'fresh'}));
+if(!items.length)return;
+
+/* geometry: a position is a fraction of the stage's scroll span (window stages) or a scrollLeft (rows) ---------------------------- */
+const on=it=>{const w=it.el.dataset.apWhen;return !w||(w[0]==='!'?!R.classList.contains(w.slice(1)):R.classList.contains(w))};
+const span=it=>it.row?1:Math.max(1,it.el.offsetHeight-innerHeight);
+const top=it=>it.el.getBoundingClientRect().top+scrollY;
+const pos=it=>it.row?it.el.scrollLeft:(scrollY-top(it))/span(it);
+const toPx=(it,f)=>it.row?f:top(it)+f*span(it);
+function stops(it){
+  if(it.row){const e=it.el,max=e.scrollWidth-e.clientWidth,l=e.getBoundingClientRect().left,pl=parseFloat(getComputedStyle(e).scrollPaddingLeft)||0,seen=new Set();
+    return [...(e.children.length>1?e:e.firstElementChild).children].map(c=>Math.round(Math.min(max,Math.max(0,c.getBoundingClientRect().left-l+e.scrollLeft-pl))))
+      .map((x,i)=>[x,i]).filter(([x])=>e.hasAttribute('data-ap-pick')||!seen.has(x)&&seen.add(x)).map(([x,i])=>({a:x,b:x,move:MOVE,dwell:ROW_DWELL,i}))}   // a picker keeps every card, even two that end at the same spot
+  const k=+it.el.dataset.apK||1;
+  return it.el.dataset.autoplay.trim().split(/\s+/).map(t=>{const m=/^([\d.]+)(?:-([\d.]+))?(?:~(\d+))?(?::(\d+))?$/.exec(t);if(!m)return null;
+    const a=+m[1]/k,b=m[2]!=null?+m[2]/k:a;return{a:Math.min(1,a),b:Math.min(1,b),move:m[3]?+m[3]:MOVE,dwell:m[4]?+m[4]:DWELL}}).filter(Boolean)}
+
+/* the plan: a list of moves (eased), drifts (linear) and rests, starting from wherever the page is now ----------------------------- */
+function plan(it,manual,hold){const S=stops(it);if(!S.length)return null;const eps=it.row?2:2/span(it);let p=pos(it),i=S.findIndex(s=>s.b>p+eps);
+  if(i<0){if(!manual)return null;i=0}   // at the end: Play starts the stage over
+  const pk=it.row&&it.el.hasAttribute('data-ap-pick'),out=hold>0?[{k:'rest',at:p,dur:hold}]:[];let first=!(hold>0);
+  for(;i<S.length;i++){const s=S[i],last=i===S.length-1;
+    const far=p<s.a-eps||p>s.b+eps;if(far||pk&&out.length){out.push({k:'move',from:p,to:s.a,dur:far?s.move:1,i:s.i});p=s.a;first=false}
+    if(s.b>s.a+eps){out.push({k:'drift',from:Math.max(p,s.a),to:s.b,dur:s.dwell*(s.b-Math.max(p,s.a))/(s.b-s.a)});p=s.b}
+    else if(!last)out.push({k:'rest',at:p,dur:first?s.dwell/2:s.dwell});
+    first=false}
+  return out.length?out:null}
+
+/* running ------------------------------------------------------------------------------------------------------------------- */
+let run=null,raf=0,lastSet=null,idle=0,loaded=false;
+const playing=it=>[...it.el.querySelectorAll('video')].some(v=>!v.loop&&!v.paused&&!v.ended&&v.readyState>2);
+function set(it,px){if(it.row){it.el.scrollLeft=px;lastSet=it.el.scrollLeft}else{scrollTo({top:px,behavior:'instant'});lastSet=scrollY}}
+function frame(now){raf=0;if(!run)return;const r=run,it=r.it;
+  if(R.classList.contains('mopen')||!on(it))return stop('user');
+  // a background tab or a stalled frame never skips steps: the clock moves at most 50ms a frame
+  r.t+=Math.min(50,now-(r.last||now));r.last=now;
+  let g=r.segs[r.i];
+  while(g&&r.t>=g.dur&&!(g.k==='rest'&&playing(it)&&r.t<g.dur+VCAP)){r.t-=g.dur;if(g.k!=='rest'){set(it,toPx(it,g.to));pick(it,g)}g=r.segs[++r.i];r.t=Math.min(r.t,50)}
+  if(!g)return stop('done');
+  const q=Math.min(1,r.t/g.dur);
+  set(it,toPx(it,g.k==='rest'?g.at:g.k==='move'?g.from+(g.to-g.from)*ease(q):g.from+(g.to-g.from)*q));
+  raf=requestAnimationFrame(frame)}
+function pick(it,g){const c=g.i!=null&&it.el.hasAttribute('data-ap-pick')&&[...(it.el.children.length>1?it.el:it.el.firstElementChild).children][g.i],b=c&&(c.matches('button')?c:c.querySelector('button'));if(b)b.click()}
+function start(it,manual,hold){const segs=plan(it,manual,hold);if(!segs){if(!manual)it.st='done';return}
+  stop();run={it,segs,i:0,t:0};it.st='run';if(it.row)it.el.classList.add('ap-run');raf=requestAnimationFrame(frame);ui()}
+function stop(why){if(!run)return;const it=run.it;run=null;cancelAnimationFrame(raf);raf=0;lastSet=null;
+  if(it.row)it.el.classList.remove('ap-run');it.st=why==='done'?'done':'user';ui()}
+
+/* hand-off: the visitor's first input wins, before the next frame is drawn -------------------------------------------------------- */
+const mine=e=>btn.contains(e.target);
+const user=e=>{if(run&&!mine(e))stop('user')};
+['wheel','touchstart','touchmove','pointerdown'].forEach(t=>addEventListener(t,user,{capture:true,passive:true}));
+addEventListener('keydown',e=>{if(!run||/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key))return;if(mine(e)&&(e.key===' '||e.key==='Enter'))return;stop('user')},true);
+// a deep link or an anchor jump is the visitor choosing where to be: every stage it lands in or passes through stays theirs until Play
+function claim(hash,from){let t=null;try{t=hash.length>1&&document.getElementById(decodeURIComponent(hash.slice(1)))}catch(e){}if(!t)return;stop('user');
+  const a=t.getBoundingClientRect().top+scrollY,lo=Math.min(from,a),hi=Math.max(from,a)+innerHeight;
+  items.forEach(it=>{const r=it.el.getBoundingClientRect(),y=r.top+scrollY;if(it.el.contains(t)||(r.height&&y<hi&&y+r.height>lo))it.st='user'})}
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.origin===location.origin&&a.pathname===location.pathname)claim(a.hash,scrollY)},true);
+addEventListener('hashchange',()=>claim(location.hash,scrollY));
+// a click into an embedded app (an iframe) never reaches this page, but this window loses focus: stop then too
+addEventListener('blur',()=>stop('user'));
+// anything else that moves the page (scrollbar drag, find in page, focus jumps) shows up as a position we didn't set
+const moved=(it,v)=>run&&run.it===it&&lastSet!=null&&Math.abs(v-lastSet)>3;
+addEventListener('scroll',()=>{if(run&&!run.it.row){if(moved(run.it,scrollY))stop('user')}else{clearTimeout(idle);idle=setTimeout(wake,IDLE)}ui()},{passive:true});
+items.filter(i=>i.row).forEach(it=>it.el.addEventListener('scroll',()=>{if(moved(it,it.el.scrollLeft))stop('user')},{passive:true}));
+
+/* which stage is on screen, and starting one when the visitor rests on it ----------------------------------------------------------- */
+function current(){if(run)return run.it;const H=innerHeight;
+  for(const it of items){if(!on(it))continue;const r=it.el.getBoundingClientRect();
+    if(it.row?(r.top>=-r.height*.3&&r.bottom<=H+r.height*.3):(r.top<=H*.3&&r.bottom>=H*.7))return it}
+  return null}
+function wake(hold){if(!loaded||run||R.classList.contains('mopen'))return;const H=innerHeight;
+  for(const it of items){if(it.st!=='fresh'||!on(it))continue;const r=it.el.getBoundingClientRect();
+    const here=it.row?(r.top>=0&&r.bottom<=H):(r.top<=H*.15&&r.bottom>=H*.85);if(here){start(it,false,hold?HOLD-(performance.now()-loadAt-(+it.el.dataset.apDelay||0)):0);return}}}
+
+/* the button ----------------------------------------------------------------------------------------------------------------------- */
+const btn=document.createElement('button');btn.type='button';btn.className='ap-btn';
+btn.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path class="ap-play" d="M4.5 2.6v10.8L13.2 8z"/><path class="ap-pause" d="M4 2.5h2.8v11H4zM9.2 2.5H12v11H9.2z"/></svg>';
+document.body.appendChild(btn);
+btn.addEventListener('click',()=>{const it=current();if(!it)return;if(run)stop('user');else start(it,true)});
+function ui(){const it=current(),vis=!!it&&!R.classList.contains('mopen')&&place(it);btn.classList.toggle('on',vis);
+  const p=!!run;if(btn.dataset.p!==String(p)){btn.dataset.p=p;btn.setAttribute('aria-label',p?'Pause':'Play');btn.title=p?'Pause':'Play';btn.setAttribute('aria-pressed',p)}}
+function place(it){const W=R.clientWidth,H=innerHeight,pad=W>=1600?48:W<=760?20:32,s=44,spec=it.el.dataset.apBtn||'',m=/^(end|after|before|below):(.+)$/.exec(spec);
+  let x=W-pad-s,y=H-pad-s;
+  const under=()=>{const r=it.el.getBoundingClientRect();x=Math.min(W-pad-s,r.right-pad-s);y=r.bottom+6;return y+s<=H-8};   // under a card row; never on top of it
+  // the anchor is the matching element on screen (below the header) nearest the middle (stacked bays each have one); none: the stage's own spot instead
+  let a=null,ar=null;if(m){let l=[...it.el.querySelectorAll(m[2])];if(!l.length)l=[...document.querySelectorAll(m[2])];const hb=document.querySelector('.hd').getBoundingClientRect().bottom;
+    for(const e of l){const q=e.getBoundingClientRect();if(q.width&&q.top>hb+24&&q.top<H&&(!ar||Math.abs(q.top+q.height/2-H/2)<Math.abs(ar.top+ar.height/2-H/2))){a=e;ar=q}}}
+  if(it.row&&!a){if(!under())return false}
+  // phones: the device fills the middle, so the button sits in the narrow margin beside it
+  else if(spec==='top'){y=document.querySelector('.hd').getBoundingClientRect().bottom+4;if(W<=760)x=W-10-s}
+  else if(a){{const r=ar,k=a.children,stack=k.length>1&&k[k.length-1].getBoundingClientRect().top>=k[0].getBoundingClientRect().bottom-1,
+      // a stacked list (tabs, a checklist): sit just past its longest line of text, not out at the column's far edge
+      l=k.length>1&&m[1]==='after'?stack?{right:Math.max(...[...k].map(c=>{const g=document.createRange();g.selectNodeContents(c);return g.getBoundingClientRect().right}))}:a.lastElementChild.getBoundingClientRect():r;
+    if(m[1]==='after'||m[1]==='before'){x=m[1]==='after'?l.right+16:r.left-16-s;y=r.top+r.height/2-s/2}else{x=m[1]==='end'&&W<=760?W-6-s:r.right-s;y=m[1]==='below'?r.bottom+12:r.top-12-s}}}   // phones: past the device's edge, in the margin
+  // never on top of the strip that rides along the bottom of the industries bays
+  const strip=document.querySelector('.i-idx');if(strip&&getComputedStyle(strip).visibility!=='hidden'){const r=strip.getBoundingClientRect();if(r.top<H&&r.bottom>0&&y+s>r.top-12)y=r.top-12-s}
+  x=Math.min(Math.max(x,6),W-6-s);btn.style.transform=`translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`;return true}
+addEventListener('resize',()=>{ui()});
+new MutationObserver(()=>{if(R.classList.contains('mopen'))stop('user');ui()}).observe(R,{attributes:true,attributeFilter:['class']});
+
+// a stage already on screen at load plays once the page (and any opener) has settled
+let loadAt=0;addEventListener('load',()=>{loadAt=performance.now();claim(location.hash,0);const it=current(),d=it&&+it.el.dataset.apDelay||0;setTimeout(()=>{loaded=true;ui();wake(true)},Math.max(IDLE,d))});
+ui();
+})();

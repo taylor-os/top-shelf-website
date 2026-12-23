@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs · Everline Home Services</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  /* Laid out for a 1000x640 CSS viewport: keep text >= 15px, labels >= 14px.
+     desktop chrome shared by the beat screens: grouped nav, owner/company block, search */
+  :root { --sidebar: 204px; --dock: 44px; }
+  .side .brand { height: auto; align-items: flex-start; gap: 10px; padding: 12px 14px 8px; font-size: 15px; line-height: 19px; }
+  .side .brand img { width: 30px; height: 30px; display: block; margin-top: 1px; }
+  .side .brand small { display: block; font-size: 14px; font-weight: 400; line-height: 19px; color: var(--on-em-dim); margin-top: 3px; }
+  .nav { gap: 0; padding: 0 8px; }
+  .nav a { gap: 10px; padding: 4px 10px; font-size: 15px; line-height: 21px; border-radius: 10px; }
+  .nav a svg.i { width: 18px; height: 18px; }
+  .nav .sec { padding: 7px 10px 1px; font-size: 13.5px; line-height: 18px; letter-spacing: .06em; }
+  .nav .badge { height: 20px; min-width: 20px; line-height: 20px; font-size: 13px; }
+  .dock { padding-top: 10px; }
+  .dock .ph { width: 32px; height: 32px; }
+  .band { align-items: center; gap: 12px; padding: 12px 20px 8px; }
+  .band h1 { font-size: 26px; line-height: 32px; }
+  .band .search { display: flex; align-items: center; gap: 8px; width: 290px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+  .band .search svg { width: 18px; height: 18px; }
+  .page { padding: 4px 20px 12px; }
+
+  /* shared by the app screens */
+  .band .sub { margin-top: 0; font-size: 15px; line-height: 20px; }
+  .band .btn { font-size: 15px; min-height: 36px; padding: 0 14px; gap: 6px; white-space: nowrap; }
+  .filters { display: flex; align-items: center; gap: 6px; margin-left: 10px; }
+  .filters a { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  .filters a.on { background: rgb(var(--b-500) / .16); border-color: rgb(var(--b-500) / .45); color: rgb(var(--b-700)); }
+  .filters .n { height: 20px; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--tint); color: var(--ink-2); font-size: 14px; font-weight: 600; line-height: 20px; text-align: center; }
+  .main .chip { font-size: 14px; line-height: 19px; padding: 1px 10px; white-space: nowrap; }
+  .chip.violet { background: var(--violet-soft); color: var(--violet); }
+  .lab { display: flex; align-items: center; gap: 8px; margin: 0 2px 6px; font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: .1em; color: var(--ink-2); }
+  .lab .count { padding: 0 7px; border-radius: 999px; background: var(--tint); font-size: 14px; letter-spacing: 0; }
+  .lab .go { margin-left: auto; font-size: 14px; letter-spacing: 0; font-weight: 500; color: rgb(var(--b-600)); }
+  .kpis { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .kpis .tile { padding: 9px 12px 10px; }
+  .kpis .l { font-size: 14px; line-height: 18px; color: var(--muted); }
+  .kpis .v { margin-top: 2px; font-size: 24px; line-height: 30px; }
+  .kpis .s { margin-top: 1px; font-size: 14px; line-height: 18px; color: var(--muted); }
+  .av2 { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; flex-shrink: 0; background: var(--tint); color: var(--ink-2); font-size: 14px; font-weight: 600; }
+  .av2.lg { width: 42px; height: 42px; font-size: 15px; background: rgb(var(--b-500) / .16); color: rgb(var(--b-700)); }
+  .sw { width: 38px; height: 22px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); position: relative; flex-shrink: 0; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 999px; background: var(--muted-2); }
+  .sw.on { background: rgb(var(--b-500)); border-color: rgb(var(--b-500)); }
+  .sw.on::after { left: 18px; background: var(--on-accent); }
+  .money { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 246px; gap: 12px; align-items: start; }
+  .stat { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 15px; color: var(--ink-2); }
+  .stat .chip { font-size: 14px; }
+  .stat .when { margin-left: auto; color: var(--muted); }
+  .jr { display: flex; align-items: center; gap: 12px; padding: 8px 12px; }
+  .jr + .jr { border-top: 1px solid var(--line-soft); }
+  .jr .tm { width: 56px; flex-shrink: 0; text-align: center; padding: 4px 0; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line-soft); }
+  .jr .tm b { display: block; font-size: 16px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .jr .tm small { display: block; font-size: 14px; line-height: 16px; color: var(--muted-2); font-weight: 600; }
+  .jr .tx { flex: 1; min-width: 0; }
+  .jr .n { font-size: 15.5px; line-height: 20px; font-weight: 600; }
+  .jr .w { font-size: 15px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jr .w em { font-style: normal; color: rgb(var(--b-600)); }
+  .jr .end { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .jr .end .money { font-size: 15px; color: var(--ink-2); }
+  .side-c + .lab { margin-top: 12px; }
+  .wr { padding: 8px 12px; }
+  .wr + .wr { border-top: 1px solid var(--line-soft); }
+  .wr .top { display: flex; align-items: center; gap: 8px; font-size: 15.5px; line-height: 20px; font-weight: 600; }
+  .wr .top .money { margin-left: auto; }
+  .wr .s { display: flex; align-items: center; gap: 8px; font-size: 14.5px; line-height: 20px; color: var(--muted); margin-top: 2px; }
+  .wr .s .chip { margin-left: auto; }
+  .tot { display: flex; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .tot b { margin-left: auto; color: var(--amber); font-weight: 600; }
+
+</style>
+</head>
+<body class="t-everline">
+<script src="icons.js"></script>
+<div class="app has-dock">
+
+  <aside class="side">
+    <div class="brand"><img src="logo-mark.svg" alt=""><span>Everline Home Services<small>Ray Ellis · Owner</small></span></div>
+    <nav class="nav">
+      <p class="sec">Every day</p>
+      <a><svg class="i"><use href="#home"/></svg><span class="lbl">Today</span></a>
+      <a><svg class="i"><use href="#calendar-days"/></svg><span class="lbl">Schedule</span></a>
+      <a class="on"><svg class="i"><use href="#wrench-screwdriver"/></svg><span class="lbl">Jobs</span></a>
+      <a><svg class="i"><use href="#users"/></svg><span class="lbl">Customers</span></a>
+      <a><svg class="i"><use href="#inbox"/></svg><span class="lbl">Inbox</span><span class="badge">2</span></a>
+      <p class="sec">Money</p>
+      <a><svg class="i"><use href="#document-text"/></svg><span class="lbl">Estimates</span></a>
+      <a><svg class="i"><use href="#banknotes"/></svg><span class="lbl">Invoices</span></a>
+      <p class="sec">Grow</p>
+      <a><svg class="i"><use href="#star"/></svg><span class="lbl">Reviews</span></a>
+      <a><svg class="i"><use href="#bolt"/></svg><span class="lbl">Automations</span></a>
+      <p class="sec">Setup</p>
+      <a><svg class="i"><use href="#user-group"/></svg><span class="lbl">Team</span></a>
+      <a><svg class="i"><use href="#cog-6-tooth"/></svg><span class="lbl">Settings</span></a>
+      <a><svg class="i"><use href="#question-mark-circle"/></svg><span class="lbl">Help</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="band">
+      <h1>Jobs</h1>
+      <div class="filters"><a class="on">Today<span class="n">9</span></a><a>Upcoming</a><a>Waiting on payment<span class="n">3</span></a></div>
+      <div class="right"><span class="btn primary"><svg class="i s4"><use href="#plus"/></svg>New job</span></div>
+    </header>
+
+    <div class="page">
+      <div class="stat"><span class="chip amber">1 Working</span><span class="chip violet">1 On the way</span><span class="chip blue">7 Scheduled</span><span class="when">Tue, Dec 2 · 7:35 AM</span></div>
+      <div class="cols">
+        <div class="card clip">
+          <div class="jr"><div class="tm"><b>7:00</b><small>AM</small></div><div class="tx"><p class="n">Owen Fischer</p><p class="w"><em>Water heater leaking</em> · Marcus</p></div><div class="end"><span class="chip amber">Working</span></div></div>
+          <div class="jr"><div class="tm"><b>7:30</b><small>AM</small></div><div class="tx"><p class="n">Andre Mitchell</p><p class="w"><em>Heat pump tune-up</em> · Tia</p></div><div class="end"><span class="chip violet">On the way</span></div></div>
+          <div class="jr"><div class="tm"><b>8:00</b><small>AM</small></div><div class="tx"><p class="n">Gloria Banks</p><p class="w"><em>No heat, furnace won't light</em> · Kyle</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>9:30</b><small>AM</small></div><div class="tx"><p class="n">Priya Raman</p><p class="w"><em>Kitchen drain clogged</em> · Marcus</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>10:00</b><small>AM</small></div><div class="tx"><p class="n">Rachel Stein</p><p class="w"><em>Weak airflow upstairs</em> · Tia</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>10:30</b><small>AM</small></div><div class="tx"><p class="n">Raymond Ochoa</p><p class="w"><em>Heat pump short cycling</em> · Kyle</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>12:00</b><small>PM</small></div><div class="tx"><p class="n">Megan Lowe</p><p class="w"><em>Tankless heater flush</em> · Marcus</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>12:30</b><small>PM</small></div><div class="tx"><p class="n">Alan Whitfield</p><p class="w"><em>Furnace inspection</em> · Tia</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+          <div class="jr"><div class="tm"><b>1:00</b><small>PM</small></div><div class="tx"><p class="n">Carla Mendez</p><p class="w"><em>Furnace tune-up</em> · Kyle</p></div><div class="end"><span class="chip blue">Scheduled</span></div></div>
+        </div>
+        <div>
+          <p class="lab">WAITING ON PAYMENT<span class="count">3</span></p>
+          <div class="card clip side-c">
+            <div class="wr"><p class="top">Priya Nair<span class="money">$486.00</span></p><p class="s">Smart thermostat install<span class="chip">Done</span></p></div>
+            <div class="wr"><p class="top">Terrence Hall<span class="money">$412.00</span></p><p class="s">Disposal replaced<span class="chip">Done</span></p></div>
+            <div class="wr"><p class="top">Nina Castillo<span class="money">$386.50</span></p><p class="s">Furnace igniter replaced<span class="chip">Done</span></p></div>
+            <p class="tot">Unpaid<b>$1,284.50</b></p>
+          </div>
+          <p class="lab">TOMORROW · WED, DEC 3</p>
+          <div class="card clip">
+            <div class="wr"><p class="top">Lisa Moreno<span class="money" style="font-weight:500">8:00 AM</span></p><p class="s">Thermostat not responding · Kyle</p></div>
+            <div class="wr"><p class="top">Victor Huang<span class="money" style="font-weight:500">9:00 AM</span></p><p class="s">Toilet keeps running · Marcus</p></div>
+            <div class="wr"><p class="top">Janelle Ward<span class="money" style="font-weight:500">10:30 AM</span></p><p class="s">Furnace tune-up · Tia</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="dock"><span class="ph"><svg class="i s4"><use href="#phone"/></svg></span></aside>
+</div>
+<style>html,body{overflow:hidden}body{user-select:none;-webkit-user-select:none}
+.app>.main,.phone>:not(.tabs){pointer-events:none}
+.nav a,.tabs a{cursor:default}.nav a[href],.tabs a[href]{cursor:pointer}
+.nav a[href]:not(.on):hover{background:rgba(255,255,255,.07)}.tabs a[href]:not(.on):hover{opacity:.85}
+.nav a[href]:focus-visible,.tabs a[href]:focus-visible{outline:2px solid var(--focus,#d4a07a);outline-offset:-2px}</style>
+<script>(function(){var go={"Today": "today-d", "Schedule": "schedule-d", "Jobs": "jobs-d", "Customers": "customers-d", "Inbox": "inbox-d", "Estimates": "estimates-d", "Invoices": "invoices-d", "Reviews": "reviews-d", "Automations": "automations-d", "Team": "team-d"};[].forEach.call(document.querySelectorAll(".nav a,.tabs a"),function(a){
+var l=(a.querySelector(".lbl")||a).textContent.trim();if(!go[l]||a.classList.contains("on"))return;a.href="#"+go[l];
+a.addEventListener("click",function(e){e.preventDefault();parent.postMessage({tsApp:go[l]},"*")})})})();</script>
+</body>
+</html>
