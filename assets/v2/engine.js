@@ -170,8 +170,8 @@ function frame(){
     let a=SW.devs[0],b=null,s=0;
     for(let k=1;k<SW.devs.length;k++){if(SW.devs[k]===SW.devs[k-1])continue;const t=ease(map(p,k-.32,k+.04));if(t<=0)break;if(t>=1){a=SW.devs[k];continue}a=SW.devs[k-1];b=SW.devs[k];s=t;break}
     // the idle sway turns the device itself here (gentler on the laptop, whose deep deck swings out), and the fit below allows for it
-    // the sway eases out on every screen drawn live from the sample app (not just the last one), for the whole time it is on screen (it fades or slides in from k-.22 and is covered by k+1): a turned device resamples its text and blurs it, which the 4K videos survive but live text does not
-    const FL=(C.side&&C.live?1-ease(map(p,N+.5,N+.75)):1)*SW.items.reduce((f,it)=>!it.live&&it.el.querySelector('iframe,img')?f*ease(map(Math.abs(p-(it.k+.39)),.61,1.1)):f,1),g=SW.g,solo=SW.was,ry=Math.sin(p*1.7)*6*FL,rx=(2-Math.cos(p*1.1)*2)*FL;
+    // the sway eases out on every screen drawn live from the sample app (not just the last one), for the whole time it is on screen (it fades or slides in from k-.22 and is covered by k+1): a turned device resamples its text and blurs it, even on 4K stills and videos
+    const FL=(C.side&&C.live?1-ease(map(p,N+.5,N+.75)):1)*SW.items.reduce((f,it)=>!it.live&&it.el.querySelector('iframe,img,video')?f*ease(map(Math.abs(p-(it.k+.39)),.61,1.1)):f,1),g=SW.g,solo=SW.was,ry=Math.sin(p*1.7)*6*FL,rx=(2-Math.cos(p*1.1)*2)*FL;
     // where a device's corners land on screen: its own turn about pz and scale, then the tilt's lean, then the perspective
     const ext=(lap,ang,sc,lean)=>{const hx=lap?g.lw/2:g.pw/2,pz=lap?g.D/2:solo?-g.T/2:-g.D/2,cy=lap?0:g.pt,h2=(lap?g.lh:g.ph)/2,Pp=g.P;
       const pts=lap?[[1,-h2,0],[1,h2-10,0],[1,h2,g.D]]:[[1,-h2,0],[1,h2,0],[1,-h2,-g.T],[1,h2,-g.T]];

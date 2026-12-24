@@ -47,8 +47,6 @@ O.reset=()=>{O.pin.style.removeProperty('--colw');O.ghost.forEach(g=>g.removeAtt
 const form=$('#contact-form'),sel=form.elements.industry,boxes=$$('input[name="interests"]',form),need=form.elements.need;
 // ?want=crm,phone ticks the boxes, like the live site
 try{const m=/[?&]want=([^&]*)/.exec(location.search);if(m){const w=decodeURIComponent(m[1]).toLowerCase().split(',').map(s=>s.trim());boxes.forEach(b=>{if(w.includes(b.value))b.checked=true})}}catch(e){}
-// prototype: nothing is sent anywhere
-form.addEventListener('submit',e=>{e.preventDefault();$('.cf-proto',form).hidden=false});
 // phone shows as (469) 555-0123 while typed; edits mid-number are left alone so the caret never jumps
 const ph=$('#c-phone',form);ph.addEventListener('input',()=>{if(ph.selectionStart!==ph.value.length)return;
   const d=ph.value.replace(/\D/g,'').replace(/^1(?=\d{10})/,'').slice(0,10);
@@ -56,10 +54,10 @@ const ph=$('#c-phone',form);ph.addEventListener('input',()=>{if(ph.selectionStar
 const byEls=$$('[data-by]');byEls.forEach(e=>e.dataset.def=e.textContent);
 const phs=JSON.parse(need.dataset.ph),phDef=need.placeholder;
 // sample CRM screen and sample website for each industry in the form's list
-const IND={'home-services':['home-services/fp-today-d','everline-home-services'],'car-lots':['car-lots/fp-1-home-d','bramlett-motor-co'],'auto-repair':['auto-repair/fp-1-owner-home-d','apex-auto-werks'],
-  'auto-detailing':['auto-detailing/fp-1-owner-home-d','kestrel-lane-detail'],'real-estate':['real-estate/fp-1-today-d','elena-marsh-realty'],fitness:['fitness/fp-1-dashboard-d','larkspur-strength-club'],
-  'salon-spa':['salon-spa/fp-1-owner-today-d','lumen-wellness'],restaurants:['restaurants/fp-1-tonight-d','ember-and-oak'],'medical-dental':['medical-dental/fp-1-today-d','brightwater-dental'],
-  legal:['legal/fp-1-today-d','halcourt-vale'],retail:['retail/fp-1-today-d','field-and-fawn'],vet:['vet/fp-1-today-d','wellspring-animal-hospital']};
+const IND={'home-services':['home-services/fp-today-d','everline-home-services'],'car-lots':['car-lots/fx-1-home-d','bramlett-motor-co'],'auto-repair':['auto-repair/fx-1-owner-home-d','apex-auto-werks'],
+  'auto-detailing':['auto-detailing/fx-1-owner-home-d','kestrel-lane-detail'],'real-estate':['real-estate/fx-1-today-d','elena-marsh-realty'],fitness:['fitness/fx-2-classes-week-d','larkspur-strength-club'],
+  'salon-spa':['salon-spa/fx-1-owner-today-d','lumen-wellness'],restaurants:['restaurants/fx-2-floor-plan-d','ember-and-oak'],'medical-dental':['medical-dental/fx-3-front-desk-d','brightwater-dental'],
+  legal:['legal/fx-2-matters-d','halcourt-vale'],retail:['retail/fx-2-hold-shelf-d','field-and-fawn'],vet:['vet/fx-1-today-d','wellspring-animal-hospital']};
 const D={dock:$('.c-dock')};
 Object.assign(D,{nodes:$$('.c-dn',D.dock),crm:$('.c-dn-crm',D.dock),scr:$('.c-dn-crm .h-scr',D.dock),web:$('.c-dn-web .h-pscr',D.dock),ind:$('.c-dind',D.dock),
   glow:$$('.c-tg path',D.dock),core:$$('.c-tc path',D.dock),sparks:$$('.c-spark',D.dock),cur:'home-services',v:[0,0,0],raf:[0,0,0]});
@@ -81,10 +79,10 @@ D.sync=()=>boxes.forEach(b=>{const n=D.k(b.value);if(b.value==='crm'){n.classLis
 // the CRM screen wipes up to the new industry behind a gold line, like the home page's products stage
 let wipe=0;
 D.swap=k=>{const [crm,web]=IND[k];
-  const im=new Image();im.alt='';im.decoding='async';im.sizes='(min-width:1000px) 44vw, 90vw';
-  im.srcset=`assets/img/crm/industries/${crm}.webp 1600w, assets/img/crm/industries/${crm.replace('/','/4k/')}.webp 3840w`;im.src=`assets/img/crm/industries/${crm}.webp`;
-  const wi=new Image();wi.alt='';wi.decoding='async';wi.sizes='200px';
-  wi.srcset=`assets/img/websites/${web}-home-m.webp 585w, assets/img/websites/4k/${web}-home-m.webp 1774w`;wi.src=`assets/img/websites/${web}-home-m.webp`;
+  const im=new Image();im.alt='';im.decoding='async';im.sizes='(min-width:1000px) 27vw, 56vw';
+  const c4=crm.replace('/','/4k/'),cw=crm.replace('/','/4k/w/');im.srcset=`assets/img/crm/industries/${cw}-640.webp 640w, assets/img/crm/industries/${cw}-1600.webp 1600w, assets/img/crm/industries/${c4}.webp 3840w`;im.src=`assets/img/crm/industries/${cw}-1600.webp`;
+  const wi=new Image();wi.alt='';wi.decoding='async';wi.sizes='(min-width:1000px) 7vw, 13vw';
+  wi.srcset=`assets/img/websites/4k/w/${web}-home-m-320.webp 320w, assets/img/websites/4k/w/${web}-home-m-900.webp 900w, assets/img/websites/4k/${web}-home-m.webp 1774w`;wi.src=`assets/img/websites/4k/w/${web}-home-m-900.webp`;
   const id=++wipe;
   im.decode().catch(()=>{}).then(()=>{if(id!==wipe)return;const old=$$('img',D.scr);
     const done=()=>{$$('img',D.scr).forEach(x=>{if(x!==im)x.remove()});im.style.clipPath='';D.scr.style.setProperty('--wo',0)};

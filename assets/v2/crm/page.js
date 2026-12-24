@@ -42,9 +42,9 @@ TO.render=p=>{const g=TO.g,a=ease(map(p,0,1));
   const ro=map(p,.55,.9);TO.rail.style.opacity=ro.toFixed(3);TO.fine.style.opacity=(.5*ro).toFixed(3);TO.rail.style.visibility=ro>0?'visible':'hidden';
   TO.cue.style.opacity=(.6*(1-map(p,0,.15))).toFixed(3);
   // screens change by a quick dip: the old one fades out, then the new one fades in, so two screens never mix and
-  // nothing sweeps across the text; the rail lights the new screen at the same moment it starts to appear
+  // nothing sweeps across the text (it never dips to nothing, so stopping halfway doesn't leave a blank laptop); the rail lights the new screen at the same moment it starts to appear
   let c=0;for(let k=1;k<TO.N;k++)if(p>=k+.6)c=k;
-  TO.shots.forEach((s,k)=>{const v=k!==c?0:Math.min(k?ease(map(p,k+.6,k+.78)):1,k<TO.N-1?1-ease(map(p,k+1.42,k+1.6)):1);
+  TO.shots.forEach((s,k)=>{const v=k!==c?0:Math.max(.35,Math.min(k?ease(map(p,k+.6,k+.78)):1,k<TO.N-1?1-ease(map(p,k+1.42,k+1.6)):1));
     s.style.visibility=v>0?'visible':'hidden';s.style.opacity=v<1?v.toFixed(3):'';s.style.clipPath=''});
   TO.caps.forEach((c2,k)=>{const inn=k?map(p,k+.6,k+.82):map(p,.55,.95),out=k<TO.N-1?map(p,k+1.38,k+1.6):0;T(c2,0,(1-inn)*18-out*12,inn*(1-out))});
   TO.btns.forEach((b,i)=>b.toggleAttribute('aria-current',i===c));

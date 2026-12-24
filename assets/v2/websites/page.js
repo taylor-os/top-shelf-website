@@ -106,8 +106,8 @@ B.reset=()=>{};
 /* 3. samples viewer: tap a site, it wipes onto the laptop and the phone ------------------------- */
 const V={sec:$('#samples')};
 Object.assign(V,{btns:$$('.w-th',V.sec),lscr:$('.w-vlap .h-scr',V.sec),pscr:$('.w-vph .h-pscr',V.sec),ind:$('.w-vind',V.sec),name:$('.w-vname',V.sec),go:$('.w-vgo',V.sec),cur:0,busy:0});
-const src=(s,m)=>m?{src:`assets/img/websites/${s}-home-m.webp`,srcset:`assets/img/websites/${s}-home-m.webp 585w, assets/img/websites/4k/${s}-home-m.webp 1774w`}
-  :{src:`assets/img/websites/${s}-home-d.webp`,srcset:`assets/img/websites/${s}-home-d.webp 1200w, assets/img/websites/4k/${s}-home-d.webp 3840w`};
+const W4='assets/img/websites/4k/',vs=(s,k,ws,full)=>[...ws.map(w=>`${W4}w/${s}-home-${k}-${w}.webp ${w}w`),`${W4}${s}-home-${k}.webp ${full}w`].join(', ');
+const src=(s,m)=>m?{src:`${W4}w/${s}-home-m-900.webp`,srcset:vs(s,'m',[320,900],1774)}:{src:`${W4}w/${s}-home-d-1600.webp`,srcset:vs(s,'d',[640,1600],3840)};
 function load(scr,o){const a=$('.w-va',scr),b=$('.w-vb',scr);b.sizes=a.sizes;b.srcset=o.srcset;b.src=o.src;return b.decode().catch(()=>{}).then(()=>[a,b])}
 function swap([a,b]){a.alt=b.dataset.alt||'';a.sizes=b.sizes;a.srcset=b.srcset;a.src=b.src;return a.decode().catch(()=>{}).then(()=>{b.classList.remove('go');b.style.clipPath='';b.removeAttribute('srcset');b.removeAttribute('src')})}
 V.show=i=>{if(i===V.cur||V.busy)return;V.busy=1;V.cur=i;const s=SITES[i];
