@@ -10,8 +10,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "img", "websites")
 dirs = sys.argv[1:] or sorted(d for d in os.listdir(os.path.join(ROOT, "websites")) if os.path.isfile(os.path.join(ROOT, "websites", d, "index.html")))
 REVEAL = "[data-reveal],.reveal,.rv{opacity:1!important;transform:none!important}*{animation-duration:0s!important;transition:none!important}"
-# the pictures show the design, not a made-up star rating, a stand-in phone number or a scroll hint
-CLEAN = ".hero__rating,.hero__scroll,.hero__meta>span:last-child,.hero__badge:has(.stars){display:none!important}"
+# the pictures show the design, not a made-up star rating, a stand-in phone number, a scroll hint or Everline's emergency chip
+CLEAN = ".hero__rating,.hero__scroll,.hero__meta>span:last-child,.hero__badge:has(.stars),.hero__chips .chip:has([href='#i-phone']){display:none!important}"
 CALL = "(()=>{const w=document.createTreeWalker(document.body,4);while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/(Call )?123-456-7890/,'Call us')})()"
 with sync_playwright() as p:
     b = p.chromium.launch()
