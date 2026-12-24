@@ -15,52 +15,6 @@ R.classList.add('hjs');if(!RM)R.classList.add('hrv');
 const wantHM=()=>!RM&&innerWidth>=1000&&innerHeight>=560&&innerWidth>innerHeight;
 let HM=null;
 
-/* 1. the tour ----------------------------------------------------------------- */
-const TO={sec:$('#tour')};
-Object.assign(TO,{pin:$('.c-tpin',TO.sec),head:$('.c-thead',TO.sec),rail:$('.c-rail',TO.sec),btns:$$('.c-rail button',TO.sec),lap:$('.c-tlap',TO.sec),scr:$('.c-tscr',TO.sec),
-  shots:$$('.c-tshot',TO.sec),capsBox:$('.c-tcaps',TO.sec),caps:$$('.c-tcap',TO.sec),spot:$('.c-tspot',TO.sec),cue:$('.c-cue',TO.sec),fine:$('.c-tdesk .c-tfine',TO.sec),
-  track:$('.c-mtrack',TO.sec),slides:$$('.c-mslide',TO.sec),cols:['#0B0906','#121a22','#0d2a3f','#13100c','#121a22','#2a1c12','#0d2a3f','#0B0906','#121a22']});
-TO.N=TO.shots.length;TO.K=TO.N+1; // 1 unit to rise, N-1 swaps, 1 unit of hold at the end
-TO.layout=()=>{const W=innerWidth,H=innerHeight,pad=W>=1600?48:32;
-  TO.sec.style.height=Math.round(H+TO.K*.25*H)+'px';
-  let capH=120,aT=140,aH,lw1,g1;
-  for(let pass=0;pass<2;pass++){aH=H-capH-58-aT;lw1=Math.min(Math.floor(W*.9)-2*pad,2300,lwForH(aH));g1=lapGeo(lw1);
-    TO.capsBox.style.width=Math.round(g1.sw)+'px';capH=Math.max(...TO.caps.map(c=>c.offsetHeight))||120}
-  const hy=Math.round(Math.max(118,Math.min(170,H*.15)));TO.head.style.setProperty('--hy',hy+'px');
-  const hb=hy+TO.head.offsetHeight;
-  const lw0=Math.round(Math.min(lw1*.8,W-2*pad));
-  TO.g={lw0,lw1,lm1:g1.lm,x1:Math.round((W-lw1)/2),y1:Math.round(aT+(aH-g1.h)/2),y0:Math.round(Math.max(hb+52,H*.52)),W,H};
-  Object.assign(TO.capsBox.style,{left:Math.round((W-g1.sw)/2)+'px',width:Math.round(g1.sw)+'px',top:Math.round(TO.g.y1+g1.h+30)+'px'});
-  Object.assign(TO.fine.style,{left:Math.round((W-g1.sw)/2)+'px',width:Math.round(g1.sw*.4)+'px'});
-  TO.spot.style.left=Math.round(W/2-900)+'px';TO.spot.style.top=Math.round(TO.g.y1+g1.h/2-600)+'px';TO.lw=null};
-TO.setLap=(lw,x,y)=>{if(lw!==TO.lw){TO.lw=lw;TO.lap.style.width=lw+'px';TO.lap.style.setProperty('--lm',Math.round(lw*.06)+'px')}
-  TO.lap.style.left=x+'px';TO.lap.style.top=y+'px'};
-TO.render=p=>{const g=TO.g,a=ease(map(p,0,1));
-  // the laptop rises out from under the headline and grows into the whole screen (its real width, never a scale)
-  const lw=Math.round(g.lw0+(g.lw1-g.lw0)*a),x=Math.round((g.W-lw)/2),y=Math.round(g.y0+(g.y1-g.y0)*a);TO.setLap(lw,x,y);
-  const ho=1-map(p,0,.5);T(TO.head,0,-120*ease(map(p,0,.7)),ho);TO.head.style.pointerEvents=ho>.5?'':'none';
-  const ro=map(p,.55,.9);TO.rail.style.opacity=ro.toFixed(3);TO.fine.style.opacity=(.5*ro).toFixed(3);TO.rail.style.visibility=ro>0?'visible':'hidden';
-  TO.cue.style.opacity=(.6*(1-map(p,0,.15))).toFixed(3);
-  // screens change by a quick dip: the old one fades out, then the new one fades in, so two screens never mix and
-  // nothing sweeps across the text (it never dips to nothing, so stopping halfway doesn't leave a blank laptop); the rail lights the new screen at the same moment it starts to appear
-  let c=0;for(let k=1;k<TO.N;k++)if(p>=k+.6)c=k;
-  TO.shots.forEach((s,k)=>{const v=k!==c?0:Math.max(.35,Math.min(k?ease(map(p,k+.6,k+.78)):1,k<TO.N-1?1-ease(map(p,k+1.42,k+1.6)):1));
-    s.style.visibility=v>0?'visible':'hidden';s.style.opacity=v<1?v.toFixed(3):'';s.style.clipPath=''});
-  TO.caps.forEach((c2,k)=>{const inn=k?map(p,k+.6,k+.82):map(p,.55,.95),out=k<TO.N-1?map(p,k+1.38,k+1.6):0;T(c2,0,(1-inn)*18-out*12,inn*(1-out))});
-  TO.btns.forEach((b,i)=>b.toggleAttribute('aria-current',i===c));
-  const w=[1];for(let k=1;k<TO.N;k++)w[k]=ease(map(p,k+.42,k+.78));
-  const k=Math.min(TO.N-2,Math.max(0,Math.floor(p-.32))),f=w[k+1]||0,bg=mix(TO.cols[k],TO.cols[k+1],f);
-  TO.pin.style.backgroundColor=bg;TO.sec.dataset.cur=bg;
-  TO.spot.style.opacity=(.75+.25*Math.sin(Math.PI*cl(f))).toFixed(3)};
-TO.reset=()=>{TO.sec.style.height='';clr([TO.lap],['width','left','top','--lm']);clr([TO.fine],['left','width','opacity']);clr([TO.head,TO.rail,TO.cue,...TO.caps,...TO.shots,TO.pin],['transform','opacity','visibility','clip-path','pointer-events','background-color']);delete TO.sec.dataset.cur};
-TO.btns.forEach((b,i)=>b.addEventListener('click',()=>{
-  if(HM){const H=innerHeight,top=TO.sec.getBoundingClientRect().top+scrollY;scrollTo({top:top+(i?i+.95:1)/TO.K*(TO.sec.offsetHeight-H),behavior:RM?'auto':'smooth'})}
-  else{const s=TO.slides[i];TO.track.scrollTo({left:s.offsetLeft-TO.track.offsetLeft-parseFloat(getComputedStyle(TO.track).paddingLeft),behavior:RM?'auto':'smooth'})}}));
-// phones: the rail follows the swipe
-const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!HM){const i=+e.target.dataset.i;TO.btns.forEach((b,j)=>b.toggleAttribute('aria-current',j===i));
-  const b=TO.btns[i];TO.rail.scrollTo({left:b.offsetLeft-TO.rail.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}}),{root:TO.track,threshold:.6});
-TO.slides.forEach(s=>tio.observe(s));
-
 /* 2. one job, two screens ------------------------------------------------------- */
 const S={sec:$('#same')};
 Object.assign(S,{col:$('.c-scol',S.sec),stage:$('.c-sstage',S.sec),sts:$$('.hs-st',S.sec),tabs:$$('.c-stabs button',S.sec),bar:$('.c-sbar i',S.sec),play:$('.c-splay',S.sec),note:$('.c-snote',S.sec),
@@ -112,7 +66,7 @@ S.pick=i=>{S.cur=i;const g=S.tabs[i].dataset.slug;S.sec.dataset.brand=g;S.sec.da
   // autoplay (assets/v2/site/autoplay.js) drifts through this story at its own speed
   S.sec.dataset.autoplay=`0-1:${Math.round(S.data[i].dur*1120)}`;
   if(RM)S.setT(S.data[i].dur+.01);else if(HM)tick();else{S.t=0;S.setT(0)}};
-S.tabs.forEach((b,i)=>b.addEventListener('click',()=>{S.pick(i);L.pick(b.dataset.slug);if(HM&&window.tsReplay)tsReplay(S.sec)}));// Look around follows the business picked here
+S.tabs.forEach((b,i)=>b.addEventListener('click',()=>{S.pick(i);if(HM&&window.tsReplay)tsReplay(S.sec)}));
 // redraw the thread once anything it depends on finishes moving: a sheet sliding, a bubble popping in, a font arriving, the page loading
 const sRedraw=()=>{if(HM&&!RM)S.thread(S.data[S.cur])};
 S.sts.forEach(st=>{st.addEventListener('transitionend',e=>{if(e.target.classList.contains('hs-sheet'))sRedraw()});st.addEventListener('animationend',sRedraw)});
@@ -134,7 +88,7 @@ const vstop=v=>{if(v&&!v.paused)v.pause()};
 D.set=i=>{if(i===D.cur)return;D.cur=i;D.devs.forEach((d,k)=>{const on=k===i;if(on&&!d.classList.contains('is-on')){d.classList.remove('is-rest');d.classList.add('is-on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.add('is-rest'),1050)}
     if(!on){d.classList.remove('is-on','is-rest');clearTimeout(d._t)}$$('video',d).forEach(v=>on&&!RM?vplay(v):vstop(v))});
   D.pips.forEach((p,k)=>p.classList.toggle('on',k===i));D.sec.style.backgroundColor=D.grps[i].dataset.bg;D.sec.dataset.cur=D.grps[i].dataset.bg};
-D.tick=H=>{const r=D.sec.getBoundingClientRect();// the 01-08 counter fades out as the section scrolls away, so it never trails into Look around
+D.tick=H=>{const r=D.sec.getBoundingClientRect();// the 01-08 counter fades out as the section scrolls away
   D.pipBox.style.opacity=cl((r.bottom-H*.6)/(H*.35)).toFixed(3);if(!D.ld&&r.top<H*2.5){D.ld=1;$$('.c-dstage img',D.sec).forEach(m=>m.loading='eager')}
   if(r.bottom<0||r.top>H){if(D.cur>=0){D.devs.forEach(d=>$$('video',d).forEach(vstop))}return}
   let i=0;D.grps.forEach((g,k)=>{if(g.getBoundingClientRect().top<H*.55)i=k});D.set(i)};
@@ -143,39 +97,35 @@ D.reset=()=>{D.cur=-1;D.pipBox.style.opacity='';D.devs.forEach(d=>{d.classList.r
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(HM||RM)return;e.isIntersecting?vplay(v):vstop(v)}),{threshold:.4});
 $$('.c-gdm video',D.sec).forEach(v=>vio.observe(v));
 
-/* 4. the live app ------------------------------------------------------------------ */
-const L={duo:$('.c-lduo'),frames:$$('.c-lduo iframe')};
-L.fit=()=>{L.frames.forEach(f=>{const P=f.parentNode,k=P.clientWidth/(+f.dataset.w);if(!k)return;f.style.zoom=k;f.style.height=P.clientHeight/k+'px'});
-  // the hint sits just above the first device on show, pointing into it
-  const h=$('.c-lhint'),dv=L.frames.map(f=>f.closest('figure')).find(g=>g.offsetParent);if(!h||!dv)return;
-  const o=h.offsetParent.getBoundingClientRect(),r=dv.getBoundingClientRect();h.style.left=Math.round(r.left-o.left+r.width/2-h.offsetWidth/2)+'px';h.style.top=Math.round(r.top-o.top-h.offsetHeight-12)+'px'};
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();L.frames.forEach(f=>{if(f.offsetParent)f.src=f.dataset.src})}},{rootMargin:'600px 0px'}).observe(L.duo);
-// the sample app's menu and tabs post the screen to open; the page swaps that frame's page (same contract as engine.js)
-addEventListener('message',e=>{const n=e.data&&e.data.tsApp;if(typeof n!=='string'||!/^[a-z]+-[dm]$/.test(n))return;
-  L.frames.forEach(f=>{if(f.contentWindow===e.source)f.src='assets/v2/app/'+n+'.html'});lUsed()});
-// the look-around hint lives above the devices (never over the rows) and goes away for good after the first screen change;
-// inside the frames the app's own floating tip is off, and menu items with no screen behind them (Settings, Help, More) are dimmed and inert
-L.sec=$('#live');L.tabs=$$('.c-lpick button',L.sec);
-// only Everline is the clickable sample app; the other businesses show their own real screens in the same devices
-L.pick=k=>{const b=L.tabs.find(t=>t.dataset.slug===k);if(!b)return;L.tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));$('.c-lbiz',L.sec).textContent=b.dataset.biz;
-  $$('.c-lduo',L.sec).forEach(d=>d.hidden=(d.dataset.slug||'home-services')!==k);L.sec.classList.toggle('alt',k!=='home-services');L.fit();
-  const alt={'real-estate':'What it looks like for real estate.','auto-repair':'What it looks like for an auto shop.','salon-spa':'What it looks like for a salon.'}[k];   // still screens: don't promise a click-around
-  $('#live-h').textContent=alt||'Look around.';$('.c-lkind',L.sec).textContent=alt?'Sample CRM':'Sample app';const m=$('.c-lmore',L.sec);m.hidden=!alt;m.href='industries.html#'+k};
-L.tabs.forEach(t=>t.addEventListener('click',()=>L.pick(t.dataset.slug)));try{if(sessionStorage.tsLook)L.sec.classList.add('used')}catch(_){}
-const lCalm=d=>d.querySelectorAll('.ts-hint').forEach(a=>a.classList.remove('ts-hint'));
-function lUsed(){L.sec.classList.add('used');try{sessionStorage.tsLook=1}catch(_){}L.frames.forEach(f=>{try{lCalm(f.contentDocument)}catch(_){}})}
-L.frames.forEach(f=>f.addEventListener('load',()=>{try{const d=f.contentDocument,st=d.createElement('style');
-  st.textContent='.ts-tip{display:none!important}:is(.nav,.tabs) a:not([href]):not(.on){opacity:.3;cursor:default;pointer-events:none}';d.head.appendChild(st);
-  if(L.sec.classList.contains('used'))lCalm(d)}catch(_){}}));
+/* 1. Try the CRM -------------------------------------------------------------------- */
+// two frames show the same sample app (assets/v2/app/try.html); this keeps them on the same business and menu item, and walks the menu until a visitor takes over
+const Y={sec:$('#try'),biz:'home-services',tab:'Today',on:!RM,vis:false};
+Object.assign(Y,{frames:$$('iframe',Y.sec),tabs:$$('.c-trytabs button',Y.sec),sel:$('select',Y.sec),play:$('.c-tryplay',Y.sec)});
+Y.fit=()=>Y.frames.forEach(f=>{const P=f.parentNode,k=P.clientWidth/(+f.dataset.w);if(!k)return;f.style.zoom=k;f.style.height=P.clientHeight/k+'px'});
+Y.menu=()=>{for(const f of Y.frames)try{const t=f.contentWindow.TRY;if(t)return t}catch(_){}return null};   // the frames are on this site; the menus live in their data
+Y.send=()=>Y.frames.forEach(f=>f.contentWindow&&f.contentWindow.postMessage({tsTry:{biz:Y.biz,tab:Y.tab,more:false}},'*'));
+Y.items=k=>{const t=Y.menu();return t?t[k].nav.filter(n=>n[0]!=='-').map(n=>n.split(':')[0]):[]};
+Y.pick=k=>{const b=Y.tabs.find(t=>t.dataset.slug===k);if(!b)return;Y.biz=k;Y.tab=Y.items(k)[0]||null;
+  Y.tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));Y.sel.value=k;const t=Y.menu();if(t)$('.c-trybiz',Y.sec).textContent=t[k].biz;Y.send()};
+Y.run=on=>{Y.on=on;clearTimeout(Y.t);Y.play.dataset.p=on;Y.play.setAttribute('aria-pressed',on);Y.play.setAttribute('aria-label',on?'Pause':'Play');Y.play.title=on?'Pause':'Play';if(on&&Y.vis)Y.t=setTimeout(Y.next,Y.first?3400:900)};
+Y.next=()=>{const l=Y.items(Y.biz),i=l.indexOf(Y.tab);if(l.length){if(i<l.length-1){Y.tab=l[i+1];Y.send()}else Y.pick(Y.tabs[(Y.tabs.findIndex(t=>t.dataset.slug===Y.biz)+1)%Y.tabs.length].dataset.slug)}
+  Y.t=setTimeout(Y.next,3400)};
+Y.first=true;Y.play.addEventListener('click',()=>{Y.first=false;Y.run(!Y.on)});
+Y.user=k=>{Y.run(false);Y.pick(k);if(S.tabs.some(b=>b.dataset.slug===k))S.pick(S.tabs.findIndex(b=>b.dataset.slug===k))};
+Y.tabs.forEach(t=>t.addEventListener('click',()=>Y.user(t.dataset.slug)));Y.sel.addEventListener('change',()=>Y.user(Y.sel.value));
+addEventListener('message',e=>{const d=e.data;if(!d||!Y.frames.some(f=>f.contentWindow===e.source))return;
+  if(d.tsTryTouch)Y.run(false);if(d.tsTryPick){Y.tab=d.tsTryPick;Y.send()}if(d.tsTryReady){if(!Y.tab)Y.tab=Y.items(Y.biz)[0];Y.pick2()}});
+Y.pick2=()=>{const t=Y.tab;Y.pick(Y.biz);if(t&&Y.items(Y.biz).includes(t)&&t!==Y.tab){Y.tab=t;Y.send()}};
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v===Y.vis)return;Y.vis=v;if(Y.on)Y.run(true)},{threshold:.35}).observe($('.c-trydev',Y.sec));
 
 /* layout + scroll ----------------------------------------------------------------- */
-const SC=[[TO,'k'],[S,1]];
-function layout(){S.fit();L.fit();if(!HM)return;TO.layout();S.layout();S.fit();
+const SC=[[S,1]];
+function layout(){S.fit();Y.fit();if(!HM)return;S.layout();S.fit();
   // autoplay rests on each group once it is the one on show (it switches when its top passes 55% of the screen); the first rest is where the devices pin
   const H=innerHeight,t0=D.sec.getBoundingClientRect().top,sp=Math.max(1,D.sec.offsetHeight-H),pin=$('.c-dside',D.sec).getBoundingClientRect().top-t0;
   D.sec.dataset.autoplay=D.grps.map((g,k)=>cl((k?g.getBoundingClientRect().top-t0-H*.4:pin)/sp).toFixed(4)+(k?'~1200:3000':'')).join(' ')+' 1'}
 function mode(){const m=wantHM();if(m!==HM){HM=m;R.classList.toggle('hm',m);
-    if(m)$$('.c-spin .h-rv,.c-dlist .h-rv').forEach(e=>e.classList.add('in'));else{TO.reset();S.reset();S.svg.style.opacity=0;D.reset()}
+    if(m)$$('.c-spin .h-rv,.c-dlist .h-rv').forEach(e=>e.classList.add('in'));else{S.reset();S.svg.style.opacity=0;D.reset()}
     if(!m){S.t=0;S.setT(RM?S.data[S.cur].dur+.01:0);if(sVis&&!RM)requestAnimationFrame(sLoop)}}
   layout();tick()}
 const checks=$$('.c-check li'),incl=$$('.c-incl li'),boot=$('.c-how .h-boot'),steps=$$('.c-how .h-step'),hd=$('.hd'),hs=$$('.h-sec');
@@ -183,7 +133,7 @@ function header(){let s=null,r;for(const e of hs){r=e.getBoundingClientRect();if
   const bg=s?(s.dataset.cur||s.dataset.bg):'#0B0906',light=!!(s&&s.dataset.light);
   R.classList.toggle('hlight',light);hd.style.setProperty('--hdbg',bg);hd.style.setProperty('--ink',light?'#16100a':'#f4f0e8')}
 function tick(){const H=innerHeight;
-  if(HM){for(const[s,k]of SC){const r=s.sec.getBoundingClientRect();if(r.bottom<-40||r.top>H+40)continue;const q=cl(-r.top/(s.sec.offsetHeight-H));s.render(k==='k'?q*TO.K:q)}}
+  if(HM){for(const[s]of SC){const r=s.sec.getBoundingClientRect();if(r.bottom<-40||r.top>H+40)continue;const q=cl(-r.top/(s.sec.offsetHeight-H));s.render(q)}}
   if(HM)D.tick(H);
   if(!RM){checks.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<H*.72));
     incl.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<H*.78));
@@ -194,8 +144,8 @@ addEventListener('scroll',req,{passive:true});
 let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(mode,120)});
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
-$$('.c-main .h-rv,.c-secgrid,.c-lduo').forEach(e=>io.observe(e));
-{const q=/[?&]biz=([a-z-]+)/.exec(location.search),i=q?S.tabs.findIndex(b=>b.dataset.slug===q[1]):-1;S.pick(Math.max(0,i));if(i>0)L.pick(q[1])}mode();
+$$('.c-main .h-rv,.c-secgrid').forEach(e=>io.observe(e));
+{const q=/[?&]biz=([a-z-]+)/.exec(location.search),i=q?S.tabs.findIndex(b=>b.dataset.slug===q[1]):-1;S.pick(Math.max(0,i));if(q&&Y.tabs.some(b=>b.dataset.slug===q[1])){Y.tab=null;Y.pick(q[1])}}Y.run(Y.on);if(RM)Y.play.hidden=true;mode();
 document.fonts.ready.then(()=>{layout();tick()});
 addEventListener('load',()=>{layout();tick()});
 })();
