@@ -1,4 +1,4 @@
-// The chat button lifts itself above a Play button, link or button that would sit under it.
+// The chat button lifts itself above a Play button, link, button or caption that would sit under it.
 (()=>{let up=0;const G=12;
 const tick=()=>{const f=document.getElementById('tsChatFab');if(!f||document.hidden)return;const ph=innerWidth<761,hero=document.querySelector('.vt')||document.querySelector('main section');
   // on a phone the first screen is all offer, so the button waits until it is scrolled past
@@ -6,7 +6,7 @@ const tick=()=>{const f=document.getElementById('tsChatFab');if(!f||document.hid
   f.style.visibility=wait?'hidden':'';if(wait)return;
   const b=f.getBoundingClientRect();if(!b.width)return;
   const x0=b.left,x1=b.right,h=b.height,base=innerHeight-parseFloat(getComputedStyle(f).bottom);let want=0;
-  const R=[...document.querySelectorAll('a,button,input,select,textarea,label,summary')].filter(e=>e!==f&&!e.closest('.tsc-panel')&&!e.closest('header')).map(e=>[e,e.getBoundingClientRect()])
+  const R=[...document.querySelectorAll('a,button,input,select,textarea,label,summary,figcaption,.h-chip,.vt .cap p,.vt .cta-note')].filter(e=>e!==f&&!e.closest('.tsc-panel')&&!e.closest('header')).map(e=>[e,e.getBoundingClientRect()])
     .filter(([e,r])=>r.width&&r.right>x0-G&&r.left<x1+G&&r.bottom>innerHeight*.35&&r.top<innerHeight&&r.height<160&&(!ph||r.width<innerWidth*.5)&&(e.checkVisibility?e.checkVisibility({opacityProperty:true,visibilityProperty:true}):true)).map(e=>e[1]);
   for(let n=0;n<6;n++){const hit=R.find(r=>r.bottom>base-want-h-G&&r.top<base-want+G);if(!hit)break;want=base-hit.top+G}
   if(want>innerHeight*.55)want=0;
