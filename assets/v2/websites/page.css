@@ -227,3 +227,8 @@ html.hm .w-inc .h-pin{z-index:0}
 /* round 5: shorter phone flow (the samples above already show the sites) */
 @media (max-width:760px){.w-icards{gap:44px;margin-top:40px}.w-icard{grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}.w-icard>.w-iph{grid-area:1/1}.w-icard>.w-itx{grid-area:1/2}.w-iph{--phh:min(44svh,330px);margin:0 0 34px}.w-iph>.h-chip{font-size:10.5px;white-space:normal;width:100%;text-align:center;line-height:1.3}.w-itx h3{font-size:22px;margin-bottom:8px}.w-itx p{font-size:15px;line-height:1.5}.w-itx .h-pk{font-size:11px}.w-own .w-deal{display:none}.w-owngrid{gap:0}}
 @media (max-width:759px){.w-own .h-step{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:16px}.w-own .h-stn{grid-row:1/span 2}.w-own .h-step h3{margin:9px 0 4px}}
+/* customer review, Dec 24 */
+.w-tpill{left:50%;transform:translateX(-50%);white-space:nowrap}
+.w-how{margin-top:clamp(36px,5vh,56px);padding-top:clamp(28px,4vh,44px)}
+@media (max-width:999px){.w-closedev .h-duo .h-ph{right:2%}}
+@media (max-width:760px){.w-itx .h-pk{margin-bottom:10px}}

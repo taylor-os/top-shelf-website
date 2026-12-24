@@ -11,3 +11,8 @@
  b.addEventListener('click',()=>set(!R.classList.contains('mopen')));p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&R.classList.contains('mopen')){set(false);b.focus()}});
  matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)set(false)});})();
+// a link to a section (pricing.html#math): the browser jumps before the stages get their height, so land again once they have it
+(function(){if(location.hash.length<2||document.querySelector('.i-bays'))return;const t=document.getElementById(location.hash.slice(1));if(!t)return;
+ let moved=0;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>moved=1,{once:true,passive:true}));
+ const land=()=>{if(!moved)scrollTo({top:Math.max(0,Math.round(t.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(t).scrollMarginTop)||0))),behavior:'instant'})};
+ document.fonts.ready.then(()=>setTimeout(land));addEventListener('load',()=>setTimeout(land))})();

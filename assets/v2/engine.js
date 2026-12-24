@@ -62,13 +62,13 @@ if(C.device==='phone'||C.device==='duo'){const p=$('div','ph','<div class="scr">
 // in the duo, the phone must still show on mobile where the laptop is hidden
 if(C.device==='duo'){const m=matchMedia('(max-width:760px)');const fix=()=>{const p=tilt.querySelector('.ph');(m.matches?tilt:tilt.querySelector('.lap')).appendChild(p)};fix();m.addEventListener('change',fix)}
 // copy
-const intro=$('div','intro'+(C.intro.logo?' haslogo':''),`${C.intro.logo?`<img class="ilogo" src="assets/v2/a/${C.intro.logo}" alt="Top Shelf Business Solutions">`:''}<h1>${C.intro.h1}</h1>${C.intro.price?`<p class="price">${C.intro.price}</p>`:''}<p>${C.intro.lede}</p><div class="mctas"><a class="btn" href="#">${C.intro.cta}${C.rv?' <span aria-hidden="true">→</span>':''}</a>${C.rv?`<span class="cta-note">${C.intro.note}</span>`:''}</div>`);st.appendChild(intro);
-const ctas=$('div','ctas',`<a class="btn" href="#">${C.intro.cta} <span aria-hidden="true">→</span></a><span class="cta-note">${C.rv&&C.live.cap.note||C.intro.note}</span>`);st.appendChild(ctas);
+const intro=$('div','intro'+(C.intro.logo?' haslogo':''),`${C.intro.logo?`<img class="ilogo" src="assets/v2/a/${C.intro.logo}" alt="Top Shelf Business Solutions">`:''}<h1>${C.intro.h1}</h1>${C.intro.price?`<p class="price">${C.intro.price}</p>`:''}<p>${C.intro.lede}</p><div class="mctas"><a class="btn" href="contact.html?want=crm#c-move">${C.intro.cta}${C.rv?' <span aria-hidden="true">→</span>':''}</a>${C.rv?`<span class="cta-note">${C.intro.note}</span>`:''}</div>`);st.appendChild(intro);
+const ctas=$('div','ctas',`<a class="btn" href="contact.html?want=crm#c-move">${C.intro.cta} <span aria-hidden="true">→</span></a><span class="cta-note">${C.rv&&C.live.cap.note||C.intro.note}</span>`);st.appendChild(ctas);
 const caps=C.chapters.map(c=>{const e=$('div','cap',`<h2>${c.title}</h2><p class="tag"><span class="td">${c.tag}</span><span class="tm">${c.mtag||c.tag}</span></p><p>${c.body}</p>`);st.appendChild(e);return e});
 const gos=C.rv?[]:C.chapters.map(c=>{const e=$('a','capgo btn ghost',`${c.go||'See how it works'} <span aria-hidden="true">→</span>`);e.href='#';st.appendChild(e);return e});
 const hint=C.live?$('p','hint',C.live.hint):null;if(hint)st.appendChild(hint);
 // A: the last screen gets its own caption bottom left, inviting a look around, in place of the centred hint
-const lc=C.live&&C.live.cap,lcap=lc?$('div','cap',`<h2>${lc.title}</h2><p class="tag">${lc.tag}</p><p><span class="td">${lc.body}</span><span class="tm">${lc.mbody}</span></p>${C.rv?`<div class="lcta"><a class="btn" href="#">${C.intro.cta} <span aria-hidden="true">→</span></a><span class="cta-note">${lc.note}</span></div>`:''}`):null;if(lcap){st.appendChild(lcap);hint.style.display='none'}
+const lc=C.live&&C.live.cap,lcap=lc?$('div','cap',`<h2>${lc.title}</h2><p class="tag">${lc.tag}</p><p><span class="td">${lc.body}</span><span class="tm">${lc.mbody}</span></p>${C.rv?`<div class="lcta"><a class="btn" href="contact.html?want=crm#c-move">${C.intro.cta} <span aria-hidden="true">→</span></a><span class="cta-note">${lc.note}</span></div>`:''}`):null;if(lcap){st.appendChild(lcap);hint.style.display='none'}
 const pg=$('div','prog','<i></i>'),ph=$('div','progh',`<img src="${MK}" alt="">`);st.appendChild(pg);st.appendChild(ph);
 // the progress line split into the steps, each named under its stretch
 const segs=C.labels?$('div','segs'):null,segL=[];
@@ -133,7 +133,9 @@ if(C.device==='swap'){
   SW.build();document.fonts.ready.then(()=>{capH();geo();fits()});addEventListener('resize',fits);addEventListener('resize',()=>{capH();geo();if(SW.small()!==SW.was||C.rv&&SW.m!==SW.sm){SW.build();frame()}});
 }
 // only the live screen at the end is clickable, so its "look around" tip is the only one shown
-st.addEventListener('load',e=>{const f=e.target;if(f.tagName!=='IFRAME'||f.closest('.sc.live'))return;
+st.addEventListener('load',e=>{const f=e.target;if(f.tagName!=='IFRAME')return;
+  // on the laptop the tip would sit on the first customer; the lit menu item and the caption say the same thing. Menu items with no screen behind them are dimmed
+  if(f.closest('.sc.live')){try{const d=f.contentDocument,s=d.createElement('style');s.textContent='.ts-tip.ts-side{display:none!important}:is(.nav,.tabs) a:not([href]):not(.on){opacity:.3;cursor:default;pointer-events:none}';d.head.appendChild(s)}catch(_){}return}
   try{const d=f.contentDocument,s=d.createElement('style');s.textContent='.ts-tip{display:none!important}';d.head.appendChild(s);d.querySelectorAll('.ts-hint').forEach(a=>a.classList.remove('ts-hint'))}catch(_){}} ,true);
 // the live sample app's menu asks the page to open another screen
 addEventListener('message',e=>{const n=e.data&&e.data.tsApp;if(typeof n!=='string'||!/^[a-z]+-[dm]$/.test(n))return;
@@ -257,7 +259,7 @@ function frame(){
       it.el.querySelector('.dim').style.opacity=it.next==null||xpd||C.rv?0:.55*ease(map(p-it.next,-.22,0));
       if(it.live){it.el.querySelector('iframe').tabIndex=t>0?0:-1;
         // the still hands over to the live app once the device has stopped moving, so the first tap already lands in the app
-        if(it.el._lp)it.el.classList.toggle('on',!!it.el._on||t>.12&&!!it.el.closest('.flat'));it.el.style.pointerEvents=t>0?'auto':'none';hint.style.opacity=map(t,0,.12);if(lcap){const o=map(t,.22,.34);lcap.style.opacity=o;if(C.rv)ctas.style.opacity=o;lcap.style.transform=`translateY(${((1-o)*18).toFixed(1)}px)`}}});
+        if(it.el._lp)it.el.classList.toggle('on',!!it.el._on||t>.12&&!!it.el.closest('.flat'));it.el.style.pointerEvents=t>0?'auto':'none';hint.style.opacity=map(t,0,.12);if(lcap){const o=t>=-.045?1:0;lcap.style.opacity=o;lcap.classList.toggle('capon',!!o);if(C.rv)ctas.style.opacity=o}}});
     // the dim is four panels round the detail, moved by transform only, so nothing repaints as it zooms
     if(SW.spots)['lap','ph'].forEach(d=>{const z=zs[d],sp=SW.spots[d];sp.style.opacity=z[0].toFixed(3);if(!(z[0]>0))return;
       const x=z[1]-6,y=z[2]-6,w=z[3]+12,h=z[4]+12,W=sp.W,H=sp.H,k=(h/H).toFixed(4),[a,b,c,e]=sp.children,r=sp.lastChild;
@@ -272,13 +274,14 @@ function frame(){
   // live app at the end (phone concept)
   if(C.live&&!SW){const t=p-(N+1)+.25;const live=phS[phS.length-1];live.classList.add('live');live.style.transform=`translateY(${(1-ease(map(t,-.22,0)))*100}%)`;live.querySelector('iframe').tabIndex=t>0?0:-1;live.style.pointerEvents=t>0?'auto':'none';hint.style.opacity=map(t,0,.12)}
   // captions
-  caps.forEach((c,i)=>{const t=p-(i+1);const o=Math.min(map(t,-.03,.04),1-map(t,.82,.97));c.style.opacity=o;c.style.transform=`translateY(${(1-map(t,-.03,.04))*18}px)`;if(gos[i]){gos[i].style.opacity=o;gos[i].style.pointerEvents=o>.5?'auto':'none'}});
+  // they change on a clock, together with the picture and the step name on the line, so stopping between two steps never leaves one half faded
+  caps.forEach((c,i)=>{const t=p-(i+1);const o=t>=-.1&&t<(i===N-1&&lcap?.705:.9)?1:0;c.style.opacity=o;c.classList.toggle('capon',!!o);if(gos[i]){gos[i].style.opacity=o;gos[i].style.pointerEvents=o>.5?'auto':'none'}});
   // device life: a slow turn and a lift at the start
-  const ry=Math.sin(p*1.7)*6,rx=2-Math.cos(p*1.1)*2;let fy=0,fs=1;if(FI){const e1=ease(map(p0,.24,.55)),eL=FV?ease(map(p-(N+.75),.1,.34)):0;fs=FI.s+(1-FI.s)*e1;fy=FI.y*(1-e1);if(eL>0){fs=1+(FV.s-1)*eL;fy=FV.y*eL}}
+  const ry=Math.sin(p*1.7)*6,rx=2-Math.cos(p*1.1)*2;let fy=0,fs=1;if(FI){const e1=ease(map(p0,.24,.55)),eL=FV?ease(map(p-(N+.75),-.05,.12)):0;fs=FI.s+(1-FI.s)*e1;fy=FI.y*(1-e1);if(eL>0){fs=1+(FV.s-1)*eL;fy=FV.y*eL}}
   if(SW)SW.fs=+fs.toFixed(4);
   tilt.style.transform=`rotateY(${SW?0:ry}deg) rotateX(${SW?0:rx}deg) translateY(${Math.round((1-map(p0,0,.6))*.02*innerHeight*devicePixelRatio)/devicePixelRatio}px)${C.center&&SW&&!SW.was&&SW.m!=='short'?` scale(${(C.side?S0+(1-S0)*ease(map(p0,C.rv?.08:.1,C.rv?.58:.75)):.94+.06*map(p,.3,.75)).toFixed(4)})`:''}${FI?` translateY(${Math.round(fy*devicePixelRatio)/devicePixelRatio}px) scale(${fs.toFixed(4)})`:''}`;
   const prog=Math.min(1,p/(N+1));pg.firstChild.style.width=prog*100+'%';ph.style.left=`calc(32px + (100% - 64px)*${prog})`;if(mob())ph.style.left=`calc(18px + (100% - 36px)*${prog})`;
-  if(segs){const a=C.chapters.findIndex((c,i)=>{const t=p-(i+1);return t>=-.1&&t<.9}),W=segs.clientWidth;
+  if(segs){const a=C.chapters.findIndex((c,i)=>{const t=p-(i+1);return t>=-.1&&t<(i===N-1&&lcap?.705:.9)}),W=segs.clientWidth;
     segL.forEach((s,i)=>{s.classList.toggle('on',i===a);let x=(i+1.5)/(N+1)*W;if(mob()&&i===a){const hw=s.offsetWidth/2;x=Math.min(W-hw,Math.max(hw,x))}s.style.left=x+'px'})}
   // B: only the step on show plays its recording, from the start, and stops on its last frame; the next ones load a screen ahead
   if(C.rv&&SW){const a=C.chapters.findIndex((c,i)=>{const t=p-(i+1);return t>=-.1&&t<.9})+1;SW.items.forEach(it=>{const v=it.el.querySelector('video');if(!v)return;

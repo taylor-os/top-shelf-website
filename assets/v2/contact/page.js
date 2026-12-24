@@ -46,7 +46,9 @@ O.reset=()=>{O.pin.style.removeProperty('--colw');O.ghost.forEach(g=>g.removeAtt
 /* 2. the form and the dock ------------------------------------------------------ */
 const form=$('#contact-form'),sel=form.elements.industry,boxes=$$('input[name="interests"]',form),need=form.elements.need;
 // ?want=crm,phone ticks the boxes, like the live site
-try{const m=/[?&]want=([^&]*)/.exec(location.search);if(m){const w=decodeURIComponent(m[1]).toLowerCase().split(',').map(s=>s.trim());boxes.forEach(b=>{if(w.includes(b.value))b.checked=true})}}catch(e){}
+try{const m=/[?&]want=([^&]*)/.exec(location.search);if(m){const w=decodeURIComponent(m[1]).toLowerCase().split(',').map(s=>s.trim());boxes.forEach(b=>{if(w.includes(b.value))b.checked=true});
+  if(w.length&&!w.includes('crm')){const h=$('#c-move');h.textContent='Tell us about your business.';h.dataset.by='{}'}}   // the list-moving line is about the CRM
+  const u=/[?&]users=([^&#]*)/.exec(location.search),us=form.elements.users;if(u&&[...us.options].some(o=>o.value===u[1])){us.value=u[1];us.closest('details').open=true}}catch(e){}
 // phone shows as (469) 555-0123 while typed; edits mid-number are left alone so the caret never jumps
 const ph=$('#c-phone',form);ph.addEventListener('input',()=>{if(ph.selectionStart!==ph.value.length)return;
   const d=ph.value.replace(/\D/g,'').replace(/^1(?=\d{10})/,'').slice(0,10);
@@ -54,7 +56,7 @@ const ph=$('#c-phone',form);ph.addEventListener('input',()=>{if(ph.selectionStar
 const byEls=$$('[data-by]');byEls.forEach(e=>e.dataset.def=e.textContent);
 const phs=JSON.parse(need.dataset.ph),phDef=need.placeholder;
 // sample CRM screen and sample website for each industry in the form's list
-const IND={'home-services':['home-services/fp-today-d','everline-home-services'],'car-lots':['car-lots/fx-1-home-d','bramlett-motor-co'],'auto-repair':['auto-repair/fx-1-owner-home-d','apex-auto-werks'],
+const IND={'home-services':['home-services/today-d','everline-home-services'],'car-lots':['car-lots/fx-1-home-d','bramlett-motor-co'],'auto-repair':['auto-repair/fx-1-owner-home-d','apex-auto-werks'],
   'auto-detailing':['auto-detailing/fx-1-owner-home-d','kestrel-lane-detail'],'real-estate':['real-estate/fx-1-today-d','elena-marsh-realty'],fitness:['fitness/fx-2-classes-week-d','larkspur-strength-club'],
   'salon-spa':['salon-spa/fx-1-owner-today-d','lumen-wellness'],restaurants:['restaurants/fx-2-floor-plan-d','ember-and-oak'],'medical-dental':['medical-dental/fx-3-front-desk-d','brightwater-dental'],
   legal:['legal/fx-2-matters-d','halcourt-vale'],retail:['retail/fx-2-hold-shelf-d','field-and-fawn'],vet:['vet/fx-1-today-d','wellspring-animal-hospital']};

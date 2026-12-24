@@ -140,7 +140,7 @@ html.pm.p-narrow .p-sprog{bottom:10px}
 .p-lph>.h-chip{position:absolute;left:-40px;right:-40px;top:calc(100% + 12px);margin:0}
 .p-lph .h-pscr{border-radius:18px}
 .p-hl{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:12px;pointer-events:none}
-.p-hl i{position:absolute;left:-10px;top:-10px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#16100a;font:700 13px/24px "DM Sans",system-ui,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 3px rgba(11,9,6,.7)}
+.p-hl i{position:absolute;left:-7px;top:-10px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#16100a;font:700 13px/24px "DM Sans",system-ui,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 3px rgba(11,9,6,.7)}
 .p-notes{list-style:none;margin:0;padding:0;display:grid;gap:26px;align-content:center}
 .p-note{position:relative;padding-left:46px}
 .p-nn{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold);font:600 14px/30px "DM Sans",system-ui,sans-serif;text-align:center}
@@ -183,7 +183,7 @@ html.hrv .p-ring{animation:pRing2 1.8s ease-out infinite}
 @keyframes pRing2{0%{box-shadow:0 0 0 2px rgba(232,201,138,.95),0 0 0 0 rgba(201,168,106,.55)}100%{box-shadow:0 0 0 2px rgba(232,201,138,.95),0 0 0 18px rgba(201,168,106,0)}}
 
 /* ================= 5. call flows ================= */
-.p-flow{background:linear-gradient(#ece2cf,#0B0906 90px);overflow:hidden;padding-top:clamp(130px,16vh,170px)}
+.p-flow{background:linear-gradient(#0d2a3f,#0B0906 90px);overflow:hidden;padding-top:clamp(130px,16vh,170px)}
 .p-spot-flow{display:block;position:absolute;right:-200px;top:0;width:1100px;height:100%;pointer-events:none;background:radial-gradient(closest-side,rgba(201,168,106,.15),transparent)}
 .p-flowgrid{position:relative;display:grid;gap:56px;align-items:center}
 @media (min-width:1000px){.p-flowgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px}}
@@ -371,3 +371,11 @@ html.pm.p-narrow .p-scol{top:96px!important}
 html.pm.p-narrow.p-short .p-sbody{margin-top:3px;font-size:13px;line-height:1.35;letter-spacing:-.01em;min-height:4.05em}
 @media(min-width:360px){html.pm.p-narrow.p-short .p-sbody{min-height:2.7em}}
 html.pm.p-narrow.p-short .p-inds{margin-top:6px}
+/* customer review, Dec 24 */
+/* the number hangs off the phone's edge, level with its box, so it never covers the app */
+.p-lph .h-pscr{overflow:visible}.p-lph .h-pscr>img{border-radius:inherit}
+.p-hl>i{left:calc(var(--nl) - 34px);top:50%;margin-top:-12px}
+.p-hl:first-of-type>i{left:calc(100% + 14px)}
+@media (max-width:760px){.p-hl>i{width:20px;height:20px;font-size:11px;left:calc(var(--nl) - 30px);margin-top:-10px}.p-hl:first-of-type>i{left:calc(100% + 14px)}
+ .p-lph{margin-bottom:64px}.p-lph>.h-chip{left:50%;right:auto;width:max-content;transform:translateX(-50%)}
+ .p-close .h-closein{padding-bottom:64px}.p-close .h-ctas .btn.ghost{display:inline-flex}}

@@ -193,3 +193,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #C9
 .c-dn>.h-chip{position:relative;z-index:1;display:table;margin-left:auto;margin-right:auto;padding:3px 10px;border-radius:99px;background:rgba(14,18,22,.92)}
 /* phone: tighter gaps so the page stays short */
 @media (max-width:760px){.c-fsec{padding:64px 0 24px}.c-nsteps{gap:64px;margin-top:36px}.c-ndm{margin-bottom:32px}.c-ndm.h-ph{--phh:min(42svh,360px)}.c-ndm.h-lap{width:84%}.c-nn{font-size:48px}.c-dock{width:min(100%,330px)}.c-clap{width:86%}html:not(.cm) .c-npin{padding-top:72px;padding-bottom:64px}.c-close .c-closein{padding-top:80px;padding-bottom:72px}}
+/* customer review, Dec 24 */
+/* the four devices: both rows start level, and the phone's tag stays clear of the laptop beside it */
+@media (max-width:760px){.c-dn-phone{top:7%}.c-dn-web{top:63%}.c-dn.c-dn-phone>.h-chip{left:-6px;transform:none;padding:3px 5px}.c-dn>.h-chip{font-size:10.5px}}
+/* a tall screen: no empty half screen between the form and the next steps */
+@media (min-width:1000px) and (min-height:1100px){.c-fsec{padding-bottom:24px}.c-dcol{height:auto;align-items:flex-start;padding-top:8vh}.c-dock{width:min(100%,820px)}}
+@media (max-width:760px){.c-ndm{margin-bottom:64px}.c-dn>.h-chip{left:50%;margin-left:0;margin-right:0;transform:translateX(-50%)}.c-ndm>.h-chip{left:50%;right:auto;width:max-content;transform:translateX(-50%)}.c-intro .h-ctas .btn,.c-close .h-ctas .btn{justify-content:center;text-align:center}}

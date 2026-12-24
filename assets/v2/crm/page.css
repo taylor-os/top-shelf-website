@@ -389,3 +389,8 @@ html.hm .c-same .c-stabs{gap:4px}html.hm .c-same .c-stabs button{flex:0 0 auto;p
 
 /* phones: a phone picture's caption stays on one line instead of wrapping into the heading under it */
 @media (max-width:760px){.c-gdm .h-ph>.h-chip{width:max-content;margin-left:50%;transform:translateX(-50%);white-space:nowrap}}
+/* customer review, Dec 24 */
+.c-gbtn{align-self:flex-start;width:max-content;max-width:100%}
+.c-lmore{color:#E8C98A;white-space:nowrap;text-underline-offset:4px}
+@media (max-width:760px){.c-gdm{margin-bottom:60px}.c-tfine{padding-right:72px}}
+@media (max-width:999px){.c-closedev .h-duo .h-ph{right:2%}}

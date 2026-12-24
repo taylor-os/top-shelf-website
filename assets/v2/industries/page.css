@@ -166,3 +166,6 @@ html.im .i-bay.pl .i-cap{padding:0}
 /* only dim the other tiles while a tile itself is hovered, not the gaps */
 .i-wall:hover .i-tile:not(:hover){opacity:1}
 .i-wall:has(.i-tile:hover) .i-tile:not(:hover){opacity:.55}
+/* customer review, Dec 24 */
+@media (max-height:800px){html.im .i-col{top:84px;bottom:84px}html.im .i-li li{margin:3px 0;font-size:14px;line-height:1.38}html.im .i-h2{font-size:26px}}
+.i-bay.crm .i-go:not(.i-out){visibility:hidden}   /* the CRM is already on the screen */

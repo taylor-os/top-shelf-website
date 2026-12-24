@@ -82,6 +82,8 @@ F.render=p=>{const t=[0,1,2].map(i=>ease(map(p,i+.62,i+1)));
   F.tabs.forEach((e,i)=>e.classList.toggle('on',i===a));F.fps.forEach((c,i)=>c.classList.toggle('on',i===a));F.sec.dataset.cur=F.cols[a]};
 F.reset=()=>{F.a=-1;F.sec.style.marginTop='';F.fps.forEach(c=>c.classList.remove('on'));clr([F.stage],['left','top']);delete F.sec.dataset.cur};
 F.a=-1;
+// each name in the list goes to its step
+F.tabs.forEach((e,i)=>e.firstElementChild.addEventListener('click',()=>{const top=F.sec.getBoundingClientRect().top+scrollY;scrollTo({top:top+(i+.3)/3.6*(F.sec.offsetHeight-innerHeight),behavior:'smooth'})}));
 
 const SC=[[O,3],[F,3.6]];
 function layout(){if(HM)SC.forEach(([s])=>s.layout())}

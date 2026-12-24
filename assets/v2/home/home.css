@@ -277,3 +277,6 @@ html:not(.hm) .h-tp .h-tdm{margin:0 auto 52px}
 html:not(.hm) .h-tp .h-ph>.h-chip{left:50%;right:auto;width:max-content;max-width:min(84vw,520px);transform:translateX(-50%)}
 html:not(.hm) .h-tp .h-tdm.h-ph{height:300px}
 html:not(.hm) .h-tp .h-tdm.h-lap{width:min(100%,460px);margin-top:calc(280px - min(100%,460px) * .495)}
+/* customer review, Dec 24 */
+.h-bridge{height:16vh}
+.h-team{background:linear-gradient(#ece2cf,#0d2a3f 56px)}

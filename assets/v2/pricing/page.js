@@ -88,6 +88,7 @@ function update(pop){const s=B.st,crm=PRICES.crm[s.size],t=monthly(s),txt='$'+t;
   B.brk.textContent=['CRM $'+crm].concat(s.phone?'phone $'+PRICES.phone:[],s.ledgerpro?'LedgerPro $'+PRICES.ledgerpro:[]).join(' + ');
   B.web.hidden=!s.website;B.over.hidden=!s.phone;
   const any=s.phone||s.ledgerpro||s.website;B.go.textContent=any?`Start with $${t} a month`+(s.website?` + $${PRICES.website} one time`:''):`Start with the CRM, $${crm} a month`;
+  B.go.href='contact.html?want='+['crm','phone','ledgerpro','website'].filter(k=>k==='crm'||s[k]).join(',')+(s.size!=='1-10'?'&users='+s.size:'')+'#c-move';   // the form opens with these picks ticked
   $$('[data-size]',B.sec).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===s.size)));
   $('[data-small]').hidden=s.size!=='1-10';
   $$('.p-adds [data-add]',B.sec).forEach(b=>b.setAttribute('aria-pressed',String(s[b.dataset.add])));

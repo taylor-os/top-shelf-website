@@ -43,7 +43,7 @@ O.reset=()=>{clr([O.hero,...O.tiles,O.stage.lastElementChild],['transform','opac
 const Bw=$('#i-bays'),deck=$('.i-deck',Bw),run=$('.i-run',Bw),bays=$$('.i-bay').map((sec,i)=>{const b={i,sec,flip:sec.classList.contains('flip'),pl:sec.classList.contains('pl'),stage:$('.i-stage',sec),ghost:$('.i-ghost',sec),duo:$('.i-duo',sec),btns:$$('.i-tog button',sec),
   crm:$$('.i-crm',sec),line:$$('.i-line',sec),fig:$('.i-lap',sec),ov:null,cur:-1};
   b.btns.forEach((bt,k)=>bt.addEventListener('click',()=>go(b,k)));
-  $('.i-go',sec).addEventListener('click',e=>{e.preventDefault();go(b,1)});b.vis=$('.i-vis',sec);b.cap=$('.i-cap',sec);return b});
+  {const a=$('.i-go',sec);if(a.hash==='#'+sec.id)a.addEventListener('click',e=>{e.preventDefault();go(b,1)})}b.vis=$('.i-vis',sec);b.cap=$('.i-cap',sec);return b});
 const links=$$('.i-idx a'),idxin=$('.i-idxin');
 function layoutBays(){const W=innerWidth,H=innerHeight,pad=W>=1600?48:32,colW=Math.round(Math.min(600,Math.max(360,W*.26)));
   const vl=pad+colW+36,vw=W-vl-pad,aH=H-92-92;
@@ -73,6 +73,7 @@ function wipe(b,t){if(!b.crm.length)return;t.forEach((v,k)=>{const c=b.crm[k],l=
 function go(b,k){if(IM){scrollTo({top:Math.round(bayY(b,k)),behavior:'smooth'});return}
   reveal(b);const from=b.ov?b.ov.v:(b.last||0);b.ov={v:from,to:k};if(RM){b.ov.v=k;tick();return}
   const t0=performance.now(),step=n=>{if(!b.ov||b.ov.to!==k)return;const p=map(n-t0,0,650);b.ov.v=from+(k-from)*ease(p);tick();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function auto(b){const from=b.av,k=b.aw,t0=performance.now(),step=n=>{if(b.aw!==k)return;const p=map(n-t0,0,650);b.av=from+(k-from)*ease(p);tick();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 // on phones the screens sit above the toggle and the link: bring them into view so the switch can be seen
 function reveal(b){const r=b.vis.getBoundingClientRect(),top=hd.getBoundingClientRect().bottom+12,bot=innerHeight-idx.offsetHeight-8;
   if(r.top<top||r.bottom>bot)scrollTo({top:Math.round(scrollY+r.top-top),behavior:RM?'auto':'smooth'})}
@@ -97,7 +98,8 @@ function renderBays(){const H=innerHeight,W=innerWidth;let a=-1;
       const t=[ease(map(u,G,G+DW*.72)),ease(map(u,G+DW*.28,G+DW))];b.last=t[0];wipe(b,b.pl?[t[1],t[0]]:t)})}
   else bays.forEach((b,i)=>{const r=b.sec.getBoundingClientRect();if(r.top<=H*.5&&r.bottom>H*.5)a=i;
     if(r.bottom<-40||r.top>H+40){b.ov=null;return}
-    let t;if(RM)t=[0,0];else{const fr=b.fig.getBoundingClientRect(),c=fr.top+fr.height/2;t=[ease(map(c,H*.72,H*.38)),ease(map(c,H*.66,H*.32))]}
+    let t;if(RM)t=[0,0];else{const fr=b.fig.getBoundingClientRect(),w=fr.top+fr.height/2<H*.5?1:0;   // the switch runs on a clock, so a stopped scroll never leaves a half-wiped screen
+      if(b.aw==null)b.aw=b.av=w;else if(w!==b.aw){b.aw=w;auto(b)}t=[b.av,b.av]}
     b.last=t[0];if(b.ov)t=[b.ov.v,b.ov.v];wipe(b,b.pl?[t[1],t[0]]:t)});
   if(a!==act){act=a;links.forEach((l,i)=>l.toggleAttribute('aria-current',i===a));
     const l=links[a];if(l&&idxin.scrollWidth>idxin.clientWidth)idxin.scrollTo({left:l.offsetLeft-(idxin.clientWidth-l.offsetWidth)/2,behavior:RM?'auto':'smooth'})}}

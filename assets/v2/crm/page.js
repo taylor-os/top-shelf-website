@@ -112,7 +112,7 @@ S.pick=i=>{S.cur=i;const g=S.tabs[i].dataset.slug;S.sec.dataset.brand=g;S.sec.da
   // autoplay (assets/v2/site/autoplay.js) drifts through this story at its own speed
   S.sec.dataset.autoplay=`0-1:${Math.round(S.data[i].dur*1120)}`;
   if(RM)S.setT(S.data[i].dur+.01);else if(HM)tick();else{S.t=0;S.setT(0)}};
-S.tabs.forEach((b,i)=>b.addEventListener('click',()=>{S.pick(i);L.pick(b.dataset.slug)}));// Look around follows the business picked here
+S.tabs.forEach((b,i)=>b.addEventListener('click',()=>{S.pick(i);L.pick(b.dataset.slug);if(HM&&window.tsReplay)tsReplay(S.sec)}));// Look around follows the business picked here
 // redraw the thread once anything it depends on finishes moving: a sheet sliding, a bubble popping in, a font arriving, the page loading
 const sRedraw=()=>{if(HM&&!RM)S.thread(S.data[S.cur])};
 S.sts.forEach(st=>{st.addEventListener('transitionend',e=>{if(e.target.classList.contains('hs-sheet'))sRedraw()});st.addEventListener('animationend',sRedraw)});
@@ -158,7 +158,9 @@ addEventListener('message',e=>{const n=e.data&&e.data.tsApp;if(typeof n!=='strin
 L.sec=$('#live');L.tabs=$$('.c-lpick button',L.sec);
 // only Everline is the clickable sample app; the other businesses show their own real screens in the same devices
 L.pick=k=>{const b=L.tabs.find(t=>t.dataset.slug===k);if(!b)return;L.tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));$('.c-lbiz',L.sec).textContent=b.dataset.biz;
-  $$('.c-lduo',L.sec).forEach(d=>d.hidden=(d.dataset.slug||'home-services')!==k);L.sec.classList.toggle('alt',k!=='home-services');L.fit()};
+  $$('.c-lduo',L.sec).forEach(d=>d.hidden=(d.dataset.slug||'home-services')!==k);L.sec.classList.toggle('alt',k!=='home-services');L.fit();
+  const alt={'real-estate':'What it looks like for real estate.','auto-repair':'What it looks like for an auto shop.','salon-spa':'What it looks like for a salon.'}[k];   // still screens: don't promise a click-around
+  $('#live-h').textContent=alt||'Look around.';$('.c-lkind',L.sec).textContent=alt?'Sample CRM':'Sample app';const m=$('.c-lmore',L.sec);m.hidden=!alt;m.href='industries.html#'+k};
 L.tabs.forEach(t=>t.addEventListener('click',()=>L.pick(t.dataset.slug)));try{if(sessionStorage.tsLook)L.sec.classList.add('used')}catch(_){}
 const lCalm=d=>d.querySelectorAll('.ts-hint').forEach(a=>a.classList.remove('ts-hint'));
 function lUsed(){L.sec.classList.add('used');try{sessionStorage.tsLook=1}catch(_){}L.frames.forEach(f=>{try{lCalm(f.contentDocument)}catch(_){}})}
@@ -193,7 +195,7 @@ let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(mode,120)
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 $$('.c-main .h-rv,.c-secgrid,.c-lduo').forEach(e=>io.observe(e));
-S.pick(0);mode();
+{const q=/[?&]biz=([a-z-]+)/.exec(location.search),i=q?S.tabs.findIndex(b=>b.dataset.slug===q[1]):-1;S.pick(Math.max(0,i));if(i>0)L.pick(q[1])}mode();
 document.fonts.ready.then(()=>{layout();tick()});
 addEventListener('load',()=>{layout();tick()});
 })();

@@ -63,6 +63,9 @@ function start(it,manual,hold){const segs=plan(it,manual,hold);if(!segs){if(!man
 function stop(why){if(!run)return;const it=run.it;run=null;cancelAnimationFrame(raf);raf=0;lastSet=null;
   if(it.row)it.el.classList.remove('ap-run');it.st=why==='done'?'done':'user';ui()}
 
+// a page can play a stage again from its start (or from a fraction of it), e.g. when a picker changes the story
+window.tsReplay=(el,f=0)=>{const it=items.find(i=>i.el===el);if(!it||!on(it))return;stop('user');scrollTo({top:Math.ceil(toPx(it,f)),behavior:'instant'});start(it,true)};
+
 /* hand-off: the visitor's first input wins, before the next frame is drawn -------------------------------------------------------- */
 const mine=e=>btn.contains(e.target);
 const user=e=>{if(run&&!mine(e))stop('user')};
@@ -84,7 +87,7 @@ items.filter(i=>i.row).forEach(it=>it.el.addEventListener('scroll',()=>{if(moved
 /* which stage is on screen, and starting one when the visitor rests on it ----------------------------------------------------------- */
 function current(){if(run)return run.it;const H=innerHeight;
   for(const it of items){if(!on(it))continue;const r=it.el.getBoundingClientRect();
-    if(it.row?(r.top>=-r.height*.3&&r.bottom<=H+r.height*.3):(r.top<=H*.3&&r.bottom>=H*.7))return it}
+    if(it.row?(r.top>=-r.height*.3&&r.bottom<=H+r.height*.3):(r.top<=H*.15&&r.bottom>=H*.9))return it}
   return null}
 function wake(hold){if(!loaded||run||R.classList.contains('mopen'))return;const H=innerHeight;
   for(const it of items){if(it.st!=='fresh'||!on(it))continue;const r=it.el.getBoundingClientRect();

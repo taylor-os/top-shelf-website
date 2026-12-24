@@ -50,3 +50,9 @@
 }
 /* CRM #same on phones plays on its own clock: show its Play/Pause beside the progress bar (wide screens use the round autoplay button); !important beats crm/page.css .c-main [hidden] */
 @media (prefers-reduced-motion:no-preference){html:not(.hm) #same .c-splay[hidden]{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;min-width:78px;padding:0 18px;border-color:var(--gold,#C9A86A)}}
+/* customer review, Dec 24 */
+.hd nav a[aria-current]{opacity:1;text-decoration:underline;text-decoration-color:#C9A86A;text-decoration-thickness:1px;text-underline-offset:7px}
+a.nw{white-space:nowrap;color:inherit}
+/* the closing picture's phone stays on the screen */
+@media (max-width:999px){.h-close .h-duo .h-ph,.h-close .h-ph{right:0}}
+@media (max-width:760px){.h-close .h-duo .h-ph{right:2%}}
