@@ -37,7 +37,7 @@ html.hrv .h-rv.in{opacity:1;transform:none}
 .h-base{position:relative;height:9px;margin-top:2px;background:linear-gradient(#2c2721,#120f0c 60%,#080706);border-top:1px solid rgba(201,168,106,.65);border-radius:1px 1px 12px 12px/1px 1px 8px 8px;box-shadow:0 30px 60px -22px rgba(201,168,106,.28)}
 .h-base::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:15%;height:3px;border-radius:0 0 7px 7px;background:#050505}
 .h-ph{position:relative;height:var(--phh,min(70vh,560px));width:var(--phw,auto);aspect-ratio:585/1266;margin:0;border-radius:20px;background:#040404;padding:4px;box-shadow:0 0 0 1px rgba(201,168,106,.75),0 36px 70px -28px rgba(0,0,0,.85)}
-.h-ph-tall{aspect-ratio:390/794;height:var(--th,min(70vh,560px));width:var(--tw,auto)}
+.h-ph-tall{box-sizing:content-box;aspect-ratio:2340/5154;height:var(--th,min(70vh,560px));width:var(--tw,auto)}
 .h-pscr{position:relative;width:100%;height:100%;border-radius:16px;overflow:hidden;background:#111}
 .h-lap>.h-chip,.h-ph>.h-chip{position:absolute;left:0;right:0;top:calc(100% + 12px);margin:0}
 .h-shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;border-radius:inherit}

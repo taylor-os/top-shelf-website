@@ -105,7 +105,7 @@ html.pm .p-pstage{display:block;position:absolute;inset:0;z-index:2}
 .p-dk-led{right:-1%;bottom:6%;width:36%}
 .p-dk-ph{left:42.5%;bottom:2%;width:15%}
 .p-dk .h-lap{width:100%}
-.p-dk-ph .h-ph{height:auto;width:100%;aspect-ratio:390/794;border-radius:14px;padding:3px}
+.p-dk-ph .h-ph{height:auto;width:calc(100% - 6px);aspect-ratio:2340/5154;border-radius:14px;padding:3px}
 .p-dk-ph .h-pscr{border-radius:11px}
 .p-dk .h-bez{transition:box-shadow .6s}
 .p-dk img{transition:filter .7s,opacity .7s}

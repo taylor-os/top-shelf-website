@@ -23,7 +23,7 @@ Object.assign(P,{rows:$$('.h-prow',P.sec),figs:$$('.h-pfig',P.sec),cards:$$('.h-
   wipe:$('.h-wipe',P.sec),wscr:$('.h-clear',P.sec),duoPh:$('.h-duo-ph',P.sec),cols:['#0B0906','#0d2a3f','#121a22','#2a1c12']});
 P.layout=()=>{const W=innerWidth,H=innerHeight,pad=W>=1600?48:32,colW=Math.round(Math.min(420,W*.29)),aL=pad+colW+48,aW=W-pad-aL,aT=96,aH=H-96-84;
   const lw=Math.min(Math.floor(aW*.8),1150,lwForH(aH-56)),g=lapGeo(lw),dph=Math.round(g.h*.62),th=Math.round(Math.min(aH-48,780));
-  vars(P.sec,{'--colw':colW,'--lw':lw,'--lm':g.lm,'--dph':dph,'--dpw':Math.round(dph*390/844),'--th':th,'--tw':Math.round(th*390/794)});
+  vars(P.sec,{'--colw':colW,'--lw':lw,'--lm':g.lm,'--dph':dph,'--dpw':Math.round(dph*390/844),'--th':th-8,'--tw':Math.round((th-8)*2340/5154)});
   P.cx=aL+aW/2;P.cy=aT+aH/2;
   P.figs.forEach(f=>{f.style.left=Math.round(P.cx-f.offsetWidth/2)+'px';f.style.top=Math.round(P.cy-f.offsetHeight/2)+'px'});
   P.pcards.style.setProperty('--pch',Math.max(...P.cards.map(c=>c.offsetHeight))+'px');
