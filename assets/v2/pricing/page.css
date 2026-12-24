@@ -103,7 +103,7 @@ html.pm .p-pstage{display:block;position:absolute;inset:0;z-index:2}
 .p-dk-crm{cursor:default;left:16%;top:0;width:68%}
 .p-dk-web{left:-1%;bottom:6%;width:36%}
 .p-dk-led{right:-1%;bottom:6%;width:36%}
-.p-dk-ph{left:42.5%;bottom:2%;width:15%}
+.p-dk-ph{left:43.1%;bottom:2%;width:13.8%}
 .p-dk .h-lap{width:100%}
 .p-dk-ph .h-ph{height:auto;width:calc(100% - 6px);aspect-ratio:2340/5154;border-radius:14px;padding:3px}
 .p-dk-ph .h-pscr{border-radius:11px}
@@ -153,6 +153,7 @@ html.pm .p-pstage{display:block;position:absolute;inset:0;z-index:2}
 .p-bfine{max-width:760px;margin-left:auto;margin-right:auto}
 .p-bfine a{color:var(--gold)}
 @media (max-width:999px){.p-desk{max-width:720px;width:100%;margin:0 auto 30px}}
+@media (max-width:999px){.p-dk-ph .h-ph{border-radius:8px;padding:2px;width:calc(100% - 4px)}.p-dk-ph .h-pscr{border-radius:6px}}
 @media (max-width:760px){.p-panel{padding:22px 18px}.p-dkl{font-size:10px;letter-spacing:.1em}.p-dkchip{bottom:-40px}.p-bgrid{margin-top:40px}}
 
 /* 6. the math ---------------------------------------------------------------- */
@@ -215,7 +216,7 @@ html.pm .p-pstage{display:block;position:absolute;inset:0;z-index:2}
   .p-desk{max-width:380px;aspect-ratio:16/11.6}
   .p-desk>.p-dk-crm{left:23%;width:54%}
   .p-desk>.p-dk-web{width:31%;bottom:22px}.p-desk>.p-dk-led{width:31%;bottom:22px}
-  .p-desk>.p-dk-ph{left:43.5%;width:13%;bottom:22px}
+  .p-desk>.p-dk-ph{left:44.25%;width:11.5%;bottom:22px}
   .p-desk .p-dkl{font-size:9px}}
 .p-total.free{position:relative}
 /* laptops: a tighter panel, so the whole builder and its total fit on one screen */

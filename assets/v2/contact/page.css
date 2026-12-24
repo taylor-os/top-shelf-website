@@ -118,6 +118,7 @@ html.cm .c-cue::after{content:"";display:block;width:1px;height:26px;margin:8px 
 .c-dn-crm.lit .h-bez{box-shadow:0 0 0 1px rgba(232,201,138,.95),0 0 50px rgba(201,168,106,.5),0 40px 80px -40px rgba(0,0,0,.9);transition:box-shadow .7s}
 .c-dn-phone{left:0;top:4%}.c-dock .c-dn-phone .h-ph{height:40cqw;width:auto}
 .c-dn-web{left:6%;top:60%}.c-dock .c-dn-web .h-ph{height:35cqw;width:auto}
+@media (max-width:760px){.c-dock .h-ph{border-radius:10px;padding:3px}.c-dock .h-pscr{border-radius:7px}.c-dock .c-dn-web .h-ph{box-sizing:content-box}}
 .c-dn-led{left:44%;top:63%;width:42%}
 .c-wipe{background:#111}
 .c-wipe::after{content:"";position:absolute;z-index:3;left:0;right:0;top:calc(var(--wy,100%) - 1px);height:2px;background:linear-gradient(90deg,transparent,#FBE7B0 30%,#FBE7B0 70%,transparent);box-shadow:0 0 18px 3px rgba(232,201,138,.55);opacity:var(--wo,0);pointer-events:none}
