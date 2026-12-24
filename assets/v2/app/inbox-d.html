@@ -83,6 +83,9 @@
   .msg.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
   .msg.dots[hidden] { display: none; }
   .caret::after { content: ""; display: inline-block; width: 2px; height: 17px; margin-left: 1px; vertical-align: -3px; background: currentColor; }
+  /* at the laptop's 960 px the number and the three tags each stay on one line */
+  .th-h { gap: 9px; padding: 10px 12px; } .th-h b, .th-h small { white-space: nowrap; } .th-h .btn { padding: 0 10px; }
+  .ai-card .bd { font-size: 15px; } .ai-card .chip { padding: 2px 8px; }
 </style>
 </head>
 <body class="t-everline" data-scene="inbox">

@@ -16,11 +16,44 @@ const fitNames=()=>nms.forEach(n=>{n.style.fontSize='';const w=n.offsetWidth,W=i
 fitNames();document.fonts.ready.then(fitNames);addEventListener('resize',fitNames);
 // device
 const dev=$('div','dev '+C.device),tilt=$('div','tilt');dev.appendChild(tilt);st.appendChild(dev);
+// Every screen, still or playing, is drawn by the same high quality (Lanczos) resize to exactly the pixels it covers. Left to the
+// browser, big stills shrink softer than video does, so the screens would not match. Without WebGL the plain picture shows as before.
+const crisp=(()=>{const g=document.createElement('canvas'),gl=C.rv&&g.getContext('webgl',{alpha:false,antialias:false,depth:false});if(!gl)return ()=>{};
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));
+  // one pass per direction: k = source pixels per screen pixel, o = where the picture starts, n = source size, v = the vertical pass
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D t;uniform vec2 n;uniform float k,o,v,h;
+float L(float x){if(x<1e-4)return 1.;if(x>=3.)return 0.;x*=3.14159265;return 3.*sin(x)*sin(x/3.)/(x*x);}
+void main(){vec2 p=gl_FragCoord.xy;float i=v>.5?h-p.y:p.x,c=i*k+o,s=max(k,1.),a=floor(c-3.*s)+.5,m=v>.5?n.y:n.x,w=0.;vec3 r=vec3(0.);
+for(int j=0;j<96;j++){float q=a+float(j);if(q>c+3.*s)break;float f=L(abs(q-c)/s),u=clamp(q,.5,m-.5);r+=f*texture2D(t,(v>.5?vec2(p.x,u):vec2(u,p.y))/n).rgb;w+=f;}gl_FragColor=vec4(r/w,1.);}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return ()=>{};gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+  const U={};['n','k','o','v','h'].forEach(x=>U[x]=gl.getUniformLocation(pr,x));const max=gl.getParameter(gl.MAX_TEXTURE_SIZE),fb=gl.createFramebuffer();
+  const tex=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(a=>gl.texParameteri(gl.TEXTURE_2D,...a));return t};
+  // draws src (a picture or a video frame) into the canvas over el, cropped like object-fit: cover from the top; _s is how far a phone is scaled down at rest
+  const draw=(el,src,sw,shh)=>{const b=el.parentNode,cs=getComputedStyle(b),d=devicePixelRatio*(b._s?b._s():1),h=parseFloat(cs.height)*d,W=Math.round(parseFloat(cs.width)*d),H=Math.ceil(h);let c=el._c;if(!W||!H||!sw)return;
+    if(gl.isContextLost()||sw>max||shh>max||W>=sw){if(c)c.style.display='none';return}
+    if(g.width!==W||g.height!==H){g.width=W;g.height=H}
+    const k=Math.min(sw/W,shh/h),a=tex(),m=tex();
+    try{gl.bindTexture(gl.TEXTURE_2D,a);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+      gl.bindTexture(gl.TEXTURE_2D,m);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,shh,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,m,0);
+      gl.uniform1f(U.k,k);gl.bindTexture(gl.TEXTURE_2D,a);gl.viewport(0,0,W,shh);gl.uniform2f(U.n,sw,shh);gl.uniform1f(U.o,(sw-W*k)/2);gl.uniform1f(U.v,0);gl.drawArrays(gl.TRIANGLES,0,3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,m);gl.viewport(0,0,W,H);gl.uniform2f(U.n,W,shh);gl.uniform1f(U.o,0);gl.uniform1f(U.v,1);gl.uniform1f(U.h,H);gl.drawArrays(gl.TRIANGLES,0,3);
+      if(!c){c=el._c=$('canvas','crisp'+(el.classList.contains('lpost')?' lpost':''));c.setAttribute('aria-hidden','true');el.after(c)}
+      if(c.width!==W||c.height!==H){c.width=W;c.height=H}c.style.cssText=`width:${W/d}px;height:${H/d}px`;c.getContext('2d',{alpha:false}).drawImage(g,0,0)}
+    catch(_){if(c)c.style.display='none'}finally{gl.deleteTexture(a);gl.deleteTexture(m)}};
+  return d=>{const im=d.querySelector('img'),v=d.querySelector('video');let cur=()=>{};
+    if(im)cur=()=>im.decode().then(()=>draw(im,im,im.naturalWidth,im.naturalHeight)).catch(()=>{});
+    if(v){const p=new Image();p.src=v.poster;let on=0;cur=()=>on?draw(v,v,v.videoWidth,v.videoHeight):p.decode().then(()=>on||draw(v,p,p.naturalWidth,p.naturalHeight)).catch(()=>{});
+      const f=()=>{if(!v.isConnected)return;on=1;cur();v.requestVideoFrameCallback(f)};
+      if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(f);else cur=()=>{};v.addEventListener('ended',()=>{on=0;cur()});v.addEventListener('playing',()=>on=1)}
+    d._cr=()=>cur();let r=0;new ResizeObserver(()=>{cancelAnimationFrame(r);r=requestAnimationFrame(cur)}).observe(d)}})();
 function screen(s,host){const d=$('div','sc');
   if(s.video)d.innerHTML=`<video muted playsinline ${C.rv?'preload="none"':'loop preload="auto"'} poster="assets/v2/a/${s.poster}" aria-hidden="true"><source src="assets/v2/a/${s.video}" type="video/mp4"></video>`;
   else if(s.iframe)d.innerHTML=`<iframe src="${s.iframe}" title="${s.alt}" scrolling="no" tabindex="-1" data-w="${s.w||390}" style="width:${s.w||390}px;height:${s.h||844}px"></iframe>`;
   else d.innerHTML=`<img src="assets/v2/a/${s.img}" alt="${s.alt||''}">`;
-  d.appendChild($('i','dim'));host.appendChild(d);return d}
+  d.appendChild($('i','dim'));host.appendChild(d);if(!s.iframe)crisp(d);return d}
 let lapS=[],phS=[];
 if(C.device!=='phone'&&C.device!=='swap'){const l=$('div','lap','<div class="bez"><div class="scr"></div></div><div class="base"></div>');tilt.appendChild(l);
   const h=l.querySelector('.scr');lapS=[C.intro.lap,...C.chapters.map(c=>c.lap)].map(s=>screen(s,h))}
@@ -48,7 +81,7 @@ let iframes=[...st.querySelectorAll('iframe')];
 // swap: laptop for office steps, phone for field steps; it spins and changes shape edge-on
 let SH=0,SW=null,FI=null,FV=null;const S0=C.brand?1:C.rv?.86:.78;
 // B on phones: how far the phone shrinks and lifts so the opening text and the last screen's button sit below it, not over it
-function fits(){if(!C.rv||!mob()||!SW)return FI=FV=null;const H=st.clientHeight,cy=dev.offsetTop,h=SW.P.offsetHeight/2,f=el=>{const top=H-parseFloat(getComputedStyle(el).bottom)-el.offsetHeight-24,s=Math.min(1,(top-72)/(2*h));return{s,y:(72+top)/2-cy}};FI=f(intro);FV=lcap?f(lcap):null}
+function fits(){if(!C.rv||!mob()||!SW)return FI=FV=null;const H=st.clientHeight,cy=dev.offsetTop,h=SW.P.offsetHeight/2,f=el=>{const top=H-parseFloat(getComputedStyle(el).bottom)-el.offsetHeight-24,s=Math.min(1,(top-72)/(2*h));return{s,y:(72+top)/2-cy}},o=[FI,FV].map(x=>x&&x.s).join();FI=f(intro);FV=lcap?f(lcap):null;if(o!==[FI,FV].map(x=>x&&x.s).join())SW.items.forEach(i=>i.el._cr&&i.el._cr())}
 if(C.device==='swap'){
   const sp=$('div','spin'),L=$('div','lap','<div class="bez"><div class="scr"></div></div><div class="base"></div>'),P=$('div','ph','<div class="scr"></div>');
   sp.appendChild(L);sp.appendChild(P);tilt.appendChild(sp);const lh=L.querySelector('.scr'),hh=P.querySelector('.scr');
@@ -63,7 +96,13 @@ if(C.device==='swap'){
   P.appendChild($('i','glare','<b></b><s></s>'));bez.appendChild($('i','glare','<b></b><s></s>'));const gs=$('i','gshadow');dev.appendChild(gs);
   // sizes the model from the rendered frames: deck depth 62% of the lid, and a lens long enough that the deck's front edge
   // lands exactly where the approved flat base sits (it is drawn 12% wider than the lid)
-  const geo=()=>{const lw=bez.offsetWidth,pw=P.offsetWidth,T=.045*P.offsetHeight,D=.62*lw,Pp=lw?D/.12:3500;
+  // every edge of the device, its screen and where it hangs is put on a whole device pixel, so the screens are never drawn between two
+  const snap=()=>{const d=devicePixelRatio||1,q=v=>Math.round(v*d)/d,cs=(e,k)=>parseFloat(getComputedStyle(e)[k])||0,R=(e,o)=>Object.entries(o).forEach(([k,v])=>e.style[k]=v&&v+'px');
+    R(dev,{marginLeft:'',marginTop:''});R(L,{width:''});R(bez,{margin:'',padding:''});R(lh,{height:''});R(P,{width:'',height:'',padding:''});
+    if(L.offsetWidth){const[a,b,c]=[cs(bez,'paddingLeft'),cs(bez,'paddingTop'),cs(bez,'paddingBottom')].map(q),m=q(cs(bez,'marginLeft')),w=q(cs(lh,'width'));R(L,{width:w+2*a+2*m});bez.style.margin=`0 ${m}px`;bez.style.padding=`${b}px ${a}px ${c}px`;R(lh,{height:q(w*9/16)})}
+    if(P.offsetWidth){const a=q(cs(P,'paddingLeft'));R(P,{width:q(cs(P,'width')),height:q(cs(P,'height')),padding:a})}
+    const o=dev.style.transform;dev.style.transform='none';const r=dev.getBoundingClientRect(),s=st.getBoundingClientRect();dev.style.transform=o;const x=r.left-s.left,y=r.top-s.top;R(dev,{marginLeft:q(x)-x,marginTop:SW.my=q(y)-y})};
+  const geo=()=>{snap();const lw=bez.offsetWidth,pw=P.offsetWidth,T=.045*P.offsetHeight,D=.62*lw,Pp=lw?D/.12:3500;
     SW.g={lw,pw,T,D,P:Pp,W:L.offsetWidth,lh:L.offsetHeight,ph:P.offsetHeight,oy:lw?L.offsetHeight/2-10:0,pt:P.offsetTop};P.style.setProperty('--T',T+'px');
     L.style.setProperty('--D',D+'px');L.style.setProperty('--k',(Pp-D)/Pp);L.style.setProperty('--Tl',lw*.016+'px');
     dev.style.perspective=Pp+'px';dev.style.perspectiveOrigin=`0px ${lw?L.offsetHeight/2-10:0}px`;
@@ -79,8 +118,9 @@ if(C.device==='swap'){
     this.devs=all.map(o=>m?'ph':o.dev);this.items=all.map((o,k)=>{const d=this.devs[k],s=d==='lap'?o.lap:o.phone;return {k,d,el:screen(s,d==='lap'?lh:hh),src:shot(s),f:o.focus&&o.focus[d]}});
     if(C.live){const d=m?'ph':C.live.dev;this.devs.push(d);const el=screen(d==='lap'?{iframe:C.live.lap,alt:C.live.alt,w:C.live.w,h:C.live.h}:{iframe:C.live.src,alt:C.live.alt},d==='lap'?lh:hh);el.classList.add('live');
       // a 4K still of the same screen sits on top until the visitor reaches for it, then the live app underneath takes over
-      const lp=d==='lap'?C.live.lposter:C.live.mposter;if(lp){const im=$('img','lpost');im.src='assets/v2/a/'+lp;im.alt='';el.insertBefore(im,el.querySelector('.dim'));const on=()=>{el._on=1;el.classList.add('on')};['pointerenter','pointerdown','focusin'].forEach(e=>el.addEventListener(e,on));el._lp=1}
-      this.items.push({k:N+1-.25,d,el,live:true})}
+      const lp=d==='lap'?C.live.lposter:C.live.mposter;if(lp){const im=$('img','lpost');im.src='assets/v2/a/'+lp;im.alt='';el.insertBefore(im,el.querySelector('.dim'));crisp(el);const on=()=>{el._on=1;el.classList.add('on')};['pointerenter','pointerdown','focusin'].forEach(e=>el.addEventListener(e,on));el._lp=1}
+      this.items.push({k:N+1-.25,d,el,live:true});el._s=()=>FV?FV.s:1}
+    this.items[0].el._s=()=>FI?FI.s:1;
     this.items.forEach((it,i)=>{const prev=this.items.slice(0,i).reverse().find(o=>o.d===it.d);it.first=!prev;it.jump=!!prev&&this.devs[Math.ceil(it.k)-1]!==it.d;const nx=this.items.slice(i+1).find(o=>o.d===it.d);it.next=nx&&this.devs[Math.ceil(nx.k)-1]===it.d?nx.k:null;it.after=nx?nx.k:null});
     if(C.fx==='zoom'){const sp=()=>$('i','spot','<b></b><b></b><b></b><b></b><s></s>');this.spots={lap:sp(),ph:sp()};lh.appendChild(this.spots.lap);hh.appendChild(this.spots.ph)}
     if(C.fx==='explode'){this.items.forEach(it=>{if(it.src)new Image().src=it.src});this.xp={};[['lap',bez,lh,XL],['ph',P,hh,XP]].forEach(([d,host,scr,T])=>{host.querySelectorAll('.xpl').forEach(e=>e.remove());const x=$('div','xpl');x.scr=scr;
@@ -152,7 +192,7 @@ function frame(){
   // B and C: the logo opening sits alone in the middle, slides off left with the giant words' speed, and the centred laptop comes in behind it
   // A: the opening text sits left of the laptop; on scroll the text fades and lifts like the captions while the laptop glides from the right into the middle
   if(C.center&&C.side){const sh=SW&&SW.m==='short',on=!(SW&&SW.was)&&!sh,e=ease(map(p0,C.rv?.08:.1,C.rv?.58:.75)),dy=C.rv&&on&&!C.brand?(1-e)*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--capD'))/2+18):0;
-    dev.style.left=on?`calc(50% + ${((1-e)*SH).toFixed(1)}px)`:'';if(C.rv)dev.style.marginTop=dy.toFixed(1)+'px';if(C.brand&&on)intro.style.transform=`translateY(${(map(p0,0,.4)*24).toFixed(1)}px)`;else if(on||sh)intro.style.transform=`translateY(calc(-50% + ${(dy-map(p0,0,.4)*40).toFixed(1)}px))`}
+    dev.style.left=on?`calc(50% + ${((1-e)*SH).toFixed(1)}px)`:'';if(C.rv)dev.style.marginTop=(dy+(SW&&SW.my||0)).toFixed(4)+'px';if(C.brand&&on)intro.style.transform=`translateY(${(map(p0,0,.4)*24).toFixed(1)}px)`;else if(on||sh)intro.style.transform=`translateY(calc(-50% + ${(dy-map(p0,0,.4)*40).toFixed(1)}px))`}
   else if(C.center){const on=!(SW&&SW.was);dev.style.opacity=on?map(p,.42,.72):'';if(on){intro.style.opacity=1-map(p,.28,.44);intro.style.transform=`translate(calc(-50% - ${Math.min(p,.7)*86}vw),-50%)`}}
   else if(C.intro.logo&&!(SW&&SW.was)){intro.style.opacity=1-map(p,.5,.6);intro.style.transform=`translateX(${-Math.min(p,.7)*86}vw)`}
   // backgrounds and ink
@@ -189,8 +229,8 @@ function frame(){
       let sc=1;if(!ok(1)){let lo=.3,hi=1;for(let i=0;i<11;i++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}sc=lo}
       // at rest it is a plain whole-pixel shift, so the screen is drawn at full sharpness instead of as a 3D texture
       const flat=Math.abs(ang)<1e-3&&Math.abs(lean)<1e-3&&sc===1;el.classList.toggle('flat',flat);(el._dv||(el._dv=el.closest('.dev'))).style.perspective=flat?'none':g.P+'px';
-      // flat: no perspective (on a GPU it redraws the whole device resampled), the screen sits in the lid's plane and on whole device pixels, so the live sample screens draw 1:1 instead of resampled soft
-      if(flat){const bx=-(lap?g.W:g.pw)/2,by=-(lap?g.lh:g.ph)/2;if(el._fl){const r=el.querySelector('.scr').getBoundingClientRect(),d=devicePixelRatio||1,nx=r.left-el._tx,ny=r.top-el._ty;el._tx=Math.round((nx+bx)*d)/d-nx;el._ty=Math.round((ny+by)*d)/d-ny}else{el._tx=Math.round(bx);el._ty=Math.round(by);requestAnimationFrame(frame)}el.style.transform=`translate(${el._tx}px,${el._ty}px)`;
+      // flat: no perspective (on a GPU it redraws the whole device resampled), the screen sits on whole device pixels, so the live sample screens draw 1:1 instead of resampled soft
+      if(flat){const bx=-(lap?g.W:g.pw)/2,by=-(lap?g.lh:g.ph)/2;if(el._sp!==p||el._sf!==SW.fs){el._sp=p;el._sf=SW.fs;requestAnimationFrame(frame)}if(el._fl){const r=el.querySelector('.scr').getBoundingClientRect(),o=el._dv.getBoundingClientRect(),d=devicePixelRatio||1,S=SW.fs||1,sn=v=>Math.round(v*d)/d-v,nx=r.left-S*el._tx+sn(o.left),ny=r.top-S*el._ty+sn(o.top);el._tx=(Math.round((nx+S*bx)*d)/d-nx)/S;el._ty=(Math.round((ny+S*by)*d)/d-ny)/S}else{el._tx=Math.round(bx);el._ty=Math.round(by);requestAnimationFrame(frame)}el.style.transform=`translate(${el._tx}px,${el._ty}px)`;
         // with no lens the base would draw at its 3D size; shift it to where the lens put it so the approved base looks the same
         if(lap){const B=el._b||(el._b=el.querySelector('.base')),br=B.getBoundingClientRect(),dr=el._dv.getBoundingClientRect(),q=g.D/(g.P-g.D),cx=br.left+br.width/2-(el._bx||0),cy=br.top+br.height/2-(el._by||0);const nbx=(cx-dr.left)*q,nby=(cy-dr.top-g.oy)*q;if(el._pp!==p||Math.abs(nbx-(el._bx||0))+Math.abs(nby-(el._by||0))>.05){el._pp=p;requestAnimationFrame(frame)}el._bx=nbx;el._by=nby;el.style.setProperty('--bx',el._bx.toFixed(2)+'px');el.style.setProperty('--by',el._by.toFixed(2)+'px')}}
       else el.style.transform=`translate(-50%,-50%) translateZ(${pz}px) rotateX(${lean.toFixed(2)}deg) rotateY(${ang}deg) scale3d(${sc},${sc},${sc}) translateZ(${-pz}px)`;el._fl=flat;
@@ -235,7 +275,8 @@ function frame(){
   caps.forEach((c,i)=>{const t=p-(i+1);const o=Math.min(map(t,-.03,.04),1-map(t,.82,.97));c.style.opacity=o;c.style.transform=`translateY(${(1-map(t,-.03,.04))*18}px)`;if(gos[i]){gos[i].style.opacity=o;gos[i].style.pointerEvents=o>.5?'auto':'none'}});
   // device life: a slow turn and a lift at the start
   const ry=Math.sin(p*1.7)*6,rx=2-Math.cos(p*1.1)*2;let fy=0,fs=1;if(FI){const e1=ease(map(p0,.24,.55)),eL=FV?ease(map(p-(N+.75),.1,.34)):0;fs=FI.s+(1-FI.s)*e1;fy=FI.y*(1-e1);if(eL>0){fs=1+(FV.s-1)*eL;fy=FV.y*eL}}
-  tilt.style.transform=`rotateY(${SW?0:ry}deg) rotateX(${SW?0:rx}deg) translateY(${(1-map(p0,0,.6))*2}vh)${C.center&&SW&&!SW.was&&SW.m!=='short'?` scale(${(C.side?S0+(1-S0)*ease(map(p0,C.rv?.08:.1,C.rv?.58:.75)):.94+.06*map(p,.3,.75)).toFixed(4)})`:''}${FI?` translateY(${fy.toFixed(1)}px) scale(${fs.toFixed(4)})`:''}`;
+  if(SW)SW.fs=+fs.toFixed(4);
+  tilt.style.transform=`rotateY(${SW?0:ry}deg) rotateX(${SW?0:rx}deg) translateY(${Math.round((1-map(p0,0,.6))*.02*innerHeight*devicePixelRatio)/devicePixelRatio}px)${C.center&&SW&&!SW.was&&SW.m!=='short'?` scale(${(C.side?S0+(1-S0)*ease(map(p0,C.rv?.08:.1,C.rv?.58:.75)):.94+.06*map(p,.3,.75)).toFixed(4)})`:''}${FI?` translateY(${Math.round(fy*devicePixelRatio)/devicePixelRatio}px) scale(${fs.toFixed(4)})`:''}`;
   const prog=Math.min(1,p/(N+1));pg.firstChild.style.width=prog*100+'%';ph.style.left=`calc(32px + (100% - 64px)*${prog})`;if(mob())ph.style.left=`calc(18px + (100% - 36px)*${prog})`;
   if(segs){const a=C.chapters.findIndex((c,i)=>{const t=p-(i+1);return t>=-.1&&t<.9}),W=segs.clientWidth;
     segL.forEach((s,i)=>{s.classList.toggle('on',i===a);let x=(i+1.5)/(N+1)*W;if(mob()&&i===a){const hw=s.offsetWidth/2;x=Math.min(W-hw,Math.max(hw,x))}s.style.left=x+'px'})}
