@@ -303,3 +303,5 @@ html.b3 .intro{z-index:8}
 .bhand{position:absolute;left:50%;top:calc(77px + 2vh);width:min(520px,44vw);aspect-ratio:3033/1066;margin-left:calc(min(520px,44vw)/-2);z-index:7;transform-origin:50% 50%;pointer-events:none}
 @media (max-width:760px){.bhand{width:70vw;margin-left:-35vw;top:calc(64px + 2svh)}}
 @media (prefers-reduced-motion:reduce){.boot,.sheen,.bflash,.bfly,.bhand{display:none}html.b6 .hd .lg img{animation:none}}
+/* small phones: keep the logo clear of the call button */
+@media(max-width:379px){.hd .lg{font-size:17px;gap:7px}.hd .lg img{width:26px;height:26px}}

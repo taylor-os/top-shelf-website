@@ -330,3 +330,44 @@ html.pm.p-narrow .p-inds .ps{display:inline}
 @media (max-width:760px){.p-close .h-ctas .btn.ghost{display:none}.p-only{margin-top:16px;font-size:15px}}
 @media (max-width:760px){.p-close .h-closein{padding-top:100px}.p-close .cta-note{display:none}.p-close .h-lede{margin-top:12px}.p-close .h-ctas{margin-top:20px}}
 .p-only .h-more{display:inline;margin:0;padding:0}
+
+/* each sample business gets its own phone: colours from its sample website and CRM. The gold rim stays, it is our device. */
+.p-story{--sb:linear-gradient(170deg,#12293f,#0b1b2b 60%,#081522);--st:#f6f3ee;--hb:#0e2740;--ht:#fff;--in:#1b3a56;--me:#F6A623;--mt:#0B1B2B;--ac:#F9BC55;--cb:rgba(255,255,255,.09);
+ --bn:#1a3b58;--ms:#ffa08c;--cs:radial-gradient(120% 55% at 50% 12%,rgba(246,166,35,.26),transparent 70%),linear-gradient(180deg,#123250,#0b1b2b 62%,#081522);--ca:#F9BC55;--lg:#0B1B2B;--lr:#F6A623;--glow:246,166,35;--ta:#F6A623;--tt:#0B1B2B}
+.p-story[data-ind=re]{--sb:#FBFAF7;--st:#211F1B;--hb:#2E5C4A;--ht:#fff;--in:#E3EDE7;--me:#2E5C4A;--mt:#fff;--ac:#2E5C4A;--cb:#EFEBE2;
+ --bn:#fff;--ms:#b3261e;--cs:radial-gradient(120% 55% at 50% 12%,rgba(240,212,150,.1),transparent 70%),linear-gradient(180deg,#2E5C4A,#22493A 62%,#173429);--ca:#F0D496;--lg:#FBFAF7;--lr:#F0D496;--glow:110,180,150;--ta:#8CC7AE;--tt:#10261d}
+.p-story[data-ind=auto]{--sb:linear-gradient(170deg,#1d2026,#15171b 55%,#0E0F12);--st:#F5F7F9;--hb:#0E0F12;--ht:#fff;--in:#2c3038;--me:#C42E22;--mt:#fff;--ac:#FF8D83;--cb:#282b31;
+ --bn:#2c3038;--ms:#FF8D83;--cs:radial-gradient(120% 55% at 50% 12%,rgba(226,59,46,.38),transparent 70%),linear-gradient(180deg,#24272d,#15171b 55%,#0E0F12);--ca:#FF8D83;--lg:#0E0F12;--lr:#E23B2E;--glow:226,59,46;--ta:#E8574B;--tt:#140504}
+.p-story[data-ind=salon]{--sb:#F4EDE3;--st:#33262F;--hb:#5B3B5E;--ht:#FBF7F1;--in:#fff;--me:#5B3B5E;--mt:#fff;--ac:#7A4F7E;--cb:#fff;
+ --bn:#fff;--ms:#b3261e;--cs:radial-gradient(120% 55% at 50% 12%,rgba(228,200,138,.1),transparent 70%),linear-gradient(180deg,#5f3f63,#4d3150 55%,#3b253e);--ca:#EBD29C;--lg:#FBF7F1;--lr:#C1974E;--glow:190,140,195;--ta:#D7B7DA;--tt:#2b1a2d}
+.p-story .p-scr{background:var(--sb);color:var(--st)}
+.p-story .p-d1 .p-sb,.p-story .p-thead{background:var(--hb);color:var(--ht)}
+.p-story[data-ind=auto] .p-thead{border-bottom:2px solid #E23B2E}
+.p-story .p-thead small{opacity:.8}
+.p-story .p-in{background:var(--in)}.p-story .p-me{background:var(--me);color:var(--mt)}
+.p-story .p-bub small{color:var(--ac)}
+.p-story .p-comp{background:var(--cb)}.p-story .p-comp span{opacity:.72}
+.p-story .p-comp i{display:grid;place-items:center;background:var(--me);color:var(--mt)}
+.p-story .p-ban{background:var(--bn);color:var(--st)}.p-story .p-ban small{color:var(--ac)}.p-story .p-ban.no small{color:var(--ms)}
+.p-story .p-call{background:var(--cs);color:#fff}
+.p-story .p-ctop small{opacity:.85}.p-story .p-ctop small.ai,.p-story .p-wl,.p-story .p-call .p-done b{color:var(--ca)}.p-story .p-ctop small.ok{color:#a5efc4;opacity:1}
+.p-story .p-wave s{background:var(--ca)}
+.p-story .p-lg{background:var(--lg);box-shadow:0 0 0 1.5px var(--lr)}.p-lg svg{width:62%;height:62%}
+.p-story .p-ctop.ai2 .p-avl{box-shadow:0 0 0 1.5px var(--lr),0 0 0 .5em rgba(var(--glow),.22),0 0 0 1.1em rgba(var(--glow),.11),0 0 3em rgba(var(--glow),.45)}
+html.pm .p-story .p-spot{background:radial-gradient(closest-side,rgba(var(--glow),.26),rgba(var(--glow),.08) 55%,transparent)}
+.p-comp svg,.p-keys svg{fill:none;stroke:currentColor;stroke-width:1.7}
+.p-comp svg{width:62%;height:62%;stroke-width:2.4}
+.p-story .p-keys i{display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.17)}.p-story .p-keys .p-end{background:#d9372b}
+.p-keys svg{width:50%;height:50%}.p-keys .p-end svg{width:56%;height:56%}
+.p-team .p-av{background:var(--ta);color:var(--tt)}
+.p-story .p-row.live{background:rgba(var(--glow),.13);box-shadow:inset 0 0 0 1px rgba(var(--glow),.55)}
+.p-story .p-ctop small.ai{opacity:1}
+/* phones and tablets: the step heading starts below the header, never under it */
+html.pm.p-narrow .p-scol{top:96px!important}
+@media(min-width:390px){html.pm.p-narrow .p-step{min-height:1.15em}}
+@keyframes pRingT{0%{box-shadow:0 0 0 1.5px var(--lr),0 0 0 1.5px rgba(var(--glow),.75)}100%{box-shadow:0 0 0 1.5px var(--lr),0 0 0 1em rgba(var(--glow),0)}}
+.p-story .ringing .p-av{animation-name:pRingT}
+/* short phone screens: tighter copy, so the phone gets the room and its text stays readable */
+html.pm.p-narrow.p-short .p-sbody{margin-top:3px;font-size:13px;line-height:1.35;letter-spacing:-.01em;min-height:4.05em}
+@media(min-width:360px){html.pm.p-narrow.p-short .p-sbody{min-height:2.7em}}
+html.pm.p-narrow.p-short .p-inds{margin-top:6px}
