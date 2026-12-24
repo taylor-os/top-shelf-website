@@ -72,7 +72,7 @@ function wipe(b,t){if(!b.crm.length)return;t.forEach((v,k)=>{const c=b.crm[k],l=
 // The toggle: on the pinned stage it scrolls to the point where that screen is up; elsewhere it flips the screens in place.
 function go(b,k){if(IM){scrollTo({top:Math.round(bayY(b,k)),behavior:'smooth'});return}
   reveal(b);const from=b.ov?b.ov.v:(b.last||0);b.ov={v:from,to:k};if(RM){b.ov.v=k;tick();return}
-  const t0=performance.now(),step=n=>{const p=map(n-t0,0,650);b.ov.v=from+(k-from)*ease(p);tick();if(p<1&&b.ov&&b.ov.to===k)requestAnimationFrame(step)};requestAnimationFrame(step)}
+  const t0=performance.now(),step=n=>{if(!b.ov||b.ov.to!==k)return;const p=map(n-t0,0,650);b.ov.v=from+(k-from)*ease(p);tick();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 // on phones the screens sit above the toggle and the link: bring them into view so the switch can be seen
 function reveal(b){const r=b.vis.getBoundingClientRect(),top=hd.getBoundingClientRect().bottom+12,bot=innerHeight-idx.offsetHeight-8;
   if(r.top<top||r.bottom>bot)scrollTo({top:Math.round(scrollY+r.top-top),behavior:RM?'auto':'smooth'})}
