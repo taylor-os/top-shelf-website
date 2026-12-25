@@ -15,7 +15,7 @@ for(const s of ["There's no discount, it's $99 a month","No, it's not unlimited.
 for(const s of ['You get 250 talk minutes.','It has 2,000 AI minutes.','Setup is a one time fee of $499.','it syncs with QuickBooks','the AI will transfer the call to you','We have a discount.','You get unlimited calls.'])k(s,false,c.agrees(s,F));
 // While the AI takes details, a plain no answers its question; only these end it.
 for (const s of ['stop', 'please stop', 'not interested', "I'm not interested", 'never mind', 'nevermind', 'leave me alone', 'bye', 'just looking']) k(s, true, c.leaves(s));
-for (const s of ['no', 'nope', 'nah', 'no thanks', 'No.', 'stop by tomorrow, can you?', '940-555-0111', "don't text me"]) k(s, false, c.leaves(s));
+for (const s of ['no', 'nope', 'nah', 'no thanks', 'No.', 'stop by tomorrow, can you?', 'just looking for a quote', 'not interested in texts', 'Stop Leaks Plumbing', '940-555-0111', "don't text me"]) k(s, false, c.leaves(s));
 for (const s of ['please stop', 'please leave me alone', "please don't"]) k(s, false, c.isYes(s));
 for (const s of ['please', 'yes please', 'please do']) k(s, true, c.isYes(s));
 for (const s of ['please stop', 'stop', 'no']) k(s, true, c.isNo(s));

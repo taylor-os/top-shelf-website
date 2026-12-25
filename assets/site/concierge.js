@@ -15,7 +15,7 @@ function chatIsNo(text) {
 }
 // "stop", "not interested": done with us. A plain "no" may only be the answer to the last question.
 function chatLeaves(text) {
-  return /^\W*(please )?(stop|(i'?m )?(not interested|just looking)|never ?mind|forget it|leave me alone|go away|unsubscribe|bye|goodbye)\b[^?]{0,20}$/i.test(String(text || '').replace(/[\u2018\u2019]/g, "'"));
+  return /^\W*(please )?(stop|(i'?m )?(not interested|just looking)|never ?mind|forget it|leave me alone|go away|unsubscribe|bye|goodbye)[\s.,!]*(thanks?|thank you|bye|please|for now|right now)?[\s.!]*$/i.test(String(text || '').replace(/[\u2018\u2019]/g, "'"));
 }
 
 // Clear intent only: a question that merely contains "book" or "yes" does not start the details flow.
