@@ -246,7 +246,7 @@ html.rv.short .intro.haslogo p{font-size:15px}
 html.rv.short .mctas{margin-top:16px;flex-wrap:wrap}
 html.ctr.short .spin>.ph{top:0;height:min(760px,calc(100vh - 77px - 64px - 24px))}
 /* B phones: the header now holds two buttons, so the phone starts a little lower */
-@media (max-width:760px){html.rv .dev.swap{top:calc((100svh + 6px - var(--capH,140px))/2)}html.rv .spin>.ph{height:min(600px,calc(100svh - 136px - var(--capH,140px)))}}
+@media (max-width:760px){html.rv .dev.swap{top:calc((100svh + 6px - var(--capH,140px))/2)}html.rv .spin>.ph{height:min(600px,calc(100svh - 146px - var(--capH,140px)))}}
 /* B on tablets (the phone story on a wide screen): the last screen's button sits under its caption */
 html.rv.swap-ph .ctas{display:none}html.rv.swap-ph .lcta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px}
 /* B phones: the last screen keeps the phone big; its caption is just the title, one line and the button (the note about setup stays on laptops) */

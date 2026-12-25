@@ -79,9 +79,10 @@ const XP=[[0,0,1,.2,0,.02,20],[0,.2,1,.35,-.05,0,40],[0,.55,1,.35,.05,0,60],[0,.
 const shot=s=>s.iframe?'assets/v2/a/x_'+s.iframe.split('/').pop().slice(0,-5)+'.webp':'assets/v2/a/'+(s.img||s.poster);
 let iframes=[...st.querySelectorAll('iframe')];
 // swap: laptop for office steps, phone for field steps; it spins and changes shape edge-on
-let SH=0,SW=null,FI=null,FV=null;const S0=C.brand?1:C.rv?.86:.78;
+let SH=0,SW=null,FI=null,FV=null,FC=[];const S0=C.brand?1:C.rv?.86:.78;
 // B on phones: how far the phone shrinks and lifts so the opening text and the last screen's button sit below it, not over it
-function fits(){if(!C.rv||!mob()||!SW)return FI=FV=null;const H=st.clientHeight,cy=dev.offsetTop,h=SW.P.offsetHeight/2,f=el=>{const top=H-parseFloat(getComputedStyle(el).bottom)-el.offsetHeight-24,s=Math.min(1,(top-72)/(2*h));return{s,y:(72+top)/2-cy}},o=[FI,FV].map(x=>x&&x.s).join();FI=f(intro);FV=lcap?f(lcap):null;if(o!==[FI,FV].map(x=>x&&x.s).join())SW.items.forEach(i=>i.el._cr&&i.el._cr())}
+// phones: on every step the device sits halfway between the header bar and that step's first line of text, 12px or more from both
+function fits(){if(!C.rv||!mob()||!SW){FC=[];return FI=FV=null}const H=st.clientHeight,hd=document.querySelector('.hd').offsetHeight-8,cy=dev.offsetTop,h=SW.P.offsetHeight/2,f=el=>{const top=H-parseFloat(getComputedStyle(el).bottom)-el.offsetHeight,s=Math.min(1,(top-hd-24)/(2*h));return{s,y:(hd+top)/2-cy}},o=[FI,FV].map(x=>x&&x.s).join();FI=f(intro);FC=caps.map(f);FV=lcap?f(lcap):null;if(o!==[FI,FV].map(x=>x&&x.s).join())SW.items.forEach(i=>i.el._cr&&i.el._cr())}
 if(C.device==='swap'){
   const sp=$('div','spin'),L=$('div','lap','<div class="bez"><div class="scr"></div></div><div class="base"></div>'),P=$('div','ph','<div class="scr"></div>');
   sp.appendChild(L);sp.appendChild(P);tilt.appendChild(sp);const lh=L.querySelector('.scr'),hh=P.querySelector('.scr');
@@ -277,9 +278,9 @@ function frame(){
   // they change on a clock, together with the picture and the step name on the line, so stopping between two steps never leaves one half faded
   caps.forEach((c,i)=>{const t=p-(i+1);const o=t>=-.1&&t<(i===N-1&&lcap?.705:.9)?1:0;c.style.opacity=o;c.classList.toggle('capon',!!o);if(gos[i]){gos[i].style.opacity=o;gos[i].style.pointerEvents=o>.5?'auto':'none'}});
   // device life: a slow turn and a lift at the start
-  const ry=Math.sin(p*1.7)*6,rx=2-Math.cos(p*1.1)*2;let fy=0,fs=1;if(FI){const e1=ease(map(p0,.24,.55)),eL=FV?ease(map(p-(N+.75),-.05,.12)):0;fs=FI.s+(1-FI.s)*e1;fy=FI.y*(1-e1);if(eL>0){fs=1+(FV.s-1)*eL;fy=FV.y*eL}}
+  const ry=Math.sin(p*1.7)*6,rx=2-Math.cos(p*1.1)*2;let fy=0,fs=1;if(FI){const e1=ease(map(p0,.24,.55)),eL=FV?ease(map(p-(N+.75),-.05,.12)):0;let cy=FC[0].y;for(let i=1;i<FC.length;i++)cy+=(FC[i].y-FC[i-1].y)*ease(map(p,i+.78,i+1));fs=FI.s+(1-FI.s)*e1;fy=FI.y+(cy-FI.y)*e1;if(eL>0){fs=1+(FV.s-1)*eL;fy=cy+(FV.y-cy)*eL}}
   if(SW)SW.fs=+fs.toFixed(4);
-  tilt.style.transform=`rotateY(${SW?0:ry}deg) rotateX(${SW?0:rx}deg) translateY(${Math.round((1-map(p0,0,.6))*.02*innerHeight*devicePixelRatio)/devicePixelRatio}px)${C.center&&SW&&!SW.was&&SW.m!=='short'?` scale(${(C.side?S0+(1-S0)*ease(map(p0,C.rv?.08:.1,C.rv?.58:.75)):.94+.06*map(p,.3,.75)).toFixed(4)})`:''}${FI?` translateY(${Math.round(fy*devicePixelRatio)/devicePixelRatio}px) scale(${fs.toFixed(4)})`:''}`;
+  tilt.style.transform=`rotateY(${SW?0:ry}deg) rotateX(${SW?0:rx}deg) translateY(${Math.round((FI?0:1-map(p0,0,.6))*.02*innerHeight*devicePixelRatio)/devicePixelRatio}px)${C.center&&SW&&!SW.was&&SW.m!=='short'?` scale(${(C.side?S0+(1-S0)*ease(map(p0,C.rv?.08:.1,C.rv?.58:.75)):.94+.06*map(p,.3,.75)).toFixed(4)})`:''}${FI?` translateY(${Math.round(fy*devicePixelRatio)/devicePixelRatio}px) scale(${fs.toFixed(4)})`:''}`;
   const prog=Math.min(1,p/(N+1));pg.firstChild.style.width=prog*100+'%';ph.style.left=`calc(32px + (100% - 64px)*${prog})`;if(mob())ph.style.left=`calc(18px + (100% - 36px)*${prog})`;
   if(segs){const a=C.chapters.findIndex((c,i)=>{const t=p-(i+1);return t>=-.1&&t<(i===N-1&&lcap?.705:.9)}),W=segs.clientWidth;
     segL.forEach((s,i)=>{s.classList.toggle('on',i===a);let x=(i+1.5)/(N+1)*W;if(mob()&&i===a){const hw=s.offsetWidth/2;x=Math.min(W-hw,Math.max(hw,x))}s.style.left=x+'px'})}
