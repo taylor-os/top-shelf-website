@@ -40,7 +40,7 @@ function chatSiteTurns(faq) {
   var out = [], buf = '';
   function flush() { if (buf) out.push({ role: 'user', content: 'What does your website say today? Go by this, it is newer than your notes.' }, { role: 'assistant', content: buf.trim() }); buf = ''; }
   // what the chat is for, in front of the facts
-  out.push({ role: 'user', content: "How this chat works: your job is to get the visitor to leave their details for a call or text back, not to answer everything. Only answer questions about Top Shelf Business Solutions and its products, in one or two short sentences, using only what the website says. For anything else, do not answer it: give one short, dry, sarcastic line that is never mean and never about the visitor, then bring them back. No jokes about health, danger or loss. End every reply with one question that moves them toward a call or text back. If the website doesn't cover it, say the team will go over it on the call and offer the call or text back." }, { role: 'assistant', content: 'Got it. What does the website say today?' });
+  out.push({ role: 'user', content: "How this chat works: your job is to get the visitor to leave their details for a call or text back, not to answer everything. Only answer questions about Top Shelf Business Solutions and its products, in one or two short sentences, using only what the website says. For anything else, do not answer it: give one short, dry, sarcastic line that is never mean and never about the visitor, then bring them back. No jokes about health, danger or loss. End every reply with one question that moves them toward a call or text back. If the website doesn't cover it, say the team will go over it on the call and offer the call or text back. If the visitor gives more than one phone number, ask which one is best to reach them at: that one is their phone number, and the other goes with what they need." }, { role: 'assistant', content: 'Got it. What does the website say today?' });
   (faq || []).forEach(function (f) {
     var s = (f.q + ' ' + f.a).slice(0, 990) + '\n';
     if (buf.length + s.length > 1000) flush();
@@ -184,10 +184,41 @@ function chatCleanPhone(text) {
 }
 
 // A phone number or email inside a longer message ("call me at 940-555-0100").
-function chatFindContact(text) {
-  var t = String(text || ''), e = t.match(/[^\s@,;:<>()]+@[^\s@,;:<>()]+\.[a-z]{2,}/i), p = t.match(/(?:\+?1[\s.\-]*)?\(?\d{3}\)?[\s.\-]*\d{3}[\s.\-]*\d{4}(?!\d)/g);
-  if (p && p.length === 1) return chatCleanPhone(p[0]);
+function chatFindContact(text) { return chatPhones(text)[0] || chatEmail(text); }
+function chatEmail(text) {
+  var e = String(text || '').match(/[^\s@,;:<>()]+@[^\s@,;:<>()]+\.[a-z]{2,}/i);
   return e ? e[0].replace(/\.$/, '') : '';
+}
+// Every phone number in a message, each once, leaving out our own.
+var CHAT_PHONE = /(?:\+?1[\s.\-]*)?\(?\d{3}\)?[\s.\-]*\d{3}[\s.\-]*\d{4}(?!\d)/g;
+function chatPhones(text) {
+  var t = String(text || ''), whole = chatCleanPhone(t), out = [];
+  (whole ? [whole] : t.match(CHAT_PHONE) || []).forEach(function (n) {
+    var p = chatCleanPhone(n);
+    if (p && !chatHasPhone(out, p) && !chatHasPhone(['4698333033'], p)) out.push(p);
+  });
+  return out;
+}
+function chatHasPhone(list, p) { return list.some(function (o) { return o.slice(-10) === p.slice(-10); }); }
+function chatShowPhone(p) {
+  var m = /^\+?1?(\d{3})(\d{3})(\d{4})$/.exec(p);
+  return m ? '(' + m[1] + ') ' + m[2] + '-' + m[3] : p;
+}
+// "Which number is best?": the one of theirs an answer means, or '' when it isn't clear. The first is the one we'd use anyway.
+function chatPickPhone(text, phones) {
+  var t = String(text || '').toLowerCase().replace(/[\u2018\u2019]/g, "'"), said = chatPhones(t), d = (t.match(/\d{3,}/) || [''])[0];
+  var hit = phones.filter(function (p) { p = p.slice(-10); return said.length ? chatHasPhone(said, p) : d && (p.slice(0, d.length) === d || p.slice(-d.length) === d); });
+  if (said.length || d) return hit.length === 1 ? hit[0] : '';
+  if (/\b(either|both|any|whichever|no preference|(doesn'?t|don'?t) (matter|care))\b/.test(t)) return phones[0];
+  if (/\b(not|isn'?t|don'?t|except)\b/.test(t)) return '';
+  if (/\b(first|1st|original|old|same)\b|^\W*(1|one)\W*$/.test(t)) return phones[0];
+  if (/\b(last|new|newer|newest|latest|latter|this one|that one)\b/.test(t)) return phones[phones.length - 1];
+  return phones.length === 2 && /\b(second|2nd|other)\b|^\W*(2|two)\W*$/.test(t) ? phones[1] : '';
+}
+// A name or business typed along with a number or an email, without them: "Jane, call me at 940-555-0100" is "Jane".
+function chatWithoutContact(text) {
+  return String(text || '').replace(CHAT_PHONE, ' ').replace(chatEmail(text) || ' ', ' ')
+    .replace(/[\s,;:.\-]*\b(and |you can |please |just )*(my (\w+ )?(number|cell|phone|email)|(phone|cell|number|email)( number)?( is|:|\s*$)|(call|text|reach|email) (me|us))\b.*$/i, '').replace(/\s+/g, ' ').replace(/^[\s,;:.\-]+|[\s,;:\-]+$/g, '');
 }
 
 // Questions the site answers itself, word for word: our prices, what a phone line includes, and going without the AI.
@@ -210,13 +241,17 @@ function chatIsQuestion(text) {
 }
 
 function chatLeadPayload(lead, href) {
-  var payload = { name: lead.name, business: lead.business, need: lead.need, page: String(href || '').slice(0, 300), source: 'website-chat' };
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.contact)) payload.email = lead.contact; else payload.phone = lead.contact;
+  var others = (lead.phones || []).filter(function (p) { return p !== lead.contact; });
+  var need = [lead.need, lead.back && lead.back + ' back', others.length && 'Best number: ' + chatShowPhone(lead.contact) + '. Other number' + (others.length > 1 ? 's' : '') + ': ' + others.map(chatShowPhone).join(', ')];
+  var payload = { name: lead.name, business: lead.business, need: need.filter(Boolean).join('\n'), page: String(href || '').slice(0, 300), source: 'website-chat' };
+  if (lead.email) payload.email = lead.email;
+  if (lead.contact) payload.phone = lead.contact; // the best one: their main number
+  if (others.length) payload.other_phones = others.slice(0, 5);
   payload.sms_consent = lead.sms === true;
   return payload;
 }
 
-if (typeof module === 'object' && module.exports) module.exports = { wantsCapture: chatWantsCapture, readReply: chatReadReply, cleanPhone: chatCleanPhone, findContact: chatFindContact, instant: chatInstant, offTopic: chatOffTopic, isYes: chatIsYes, isNo: chatIsNo, leaves: chatLeaves, declines: chatDeclines, cleanName: chatCleanName, siteTurns: chatSiteTurns, faqMatch: chatFaqMatch, agrees: chatAgrees, isQuestion: chatIsQuestion, leadPayload: chatLeadPayload, crmUrl: chatCrmUrl };
+if (typeof module === 'object' && module.exports) module.exports = { wantsCapture: chatWantsCapture, readReply: chatReadReply, cleanPhone: chatCleanPhone, findContact: chatFindContact, instant: chatInstant, offTopic: chatOffTopic, isYes: chatIsYes, isNo: chatIsNo, leaves: chatLeaves, declines: chatDeclines, cleanName: chatCleanName, siteTurns: chatSiteTurns, faqMatch: chatFaqMatch, agrees: chatAgrees, isQuestion: chatIsQuestion, leadPayload: chatLeadPayload, phones: chatPhones, pickPhone: chatPickPhone, showPhone: chatShowPhone, withoutContact: chatWithoutContact, crmUrl: chatCrmUrl };
 
 if (typeof document !== 'undefined') {
 
@@ -376,15 +411,17 @@ if (typeof document !== 'undefined') {
   if (!window.__tsChatRespond) return;
   var panel = document.getElementById('tsChatPanel');
   var LEAD_ENDPOINT = chatCrmUrl('/api/website-lead', location);
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  var sending = false;
+  var sending = false, waiting = '';
 
-  var lead = { active: false, step: 0, name: '', business: '', contact: '', need: '', sms: false, back: '' };
+  // phones: every number they gave; contact: the best one; asked: the number the texting box was about; done: they've said what they need
+  function blank(more) { return Object.assign({ active: false, step: 0, name: '', business: '', phones: [], contact: '', picked: 0, email: '', need: '', asked: '', sms: false, back: '', done: false }, more); }
+  var lead = blank();
 
   function ask(q, delay) { window.__tsChatBotReply(q, delay || 450); }
 
   function start(need) {
-    lead = { active: true, step: 1, name: '', business: '', contact: '', need: need || '', sms: false, given: chatFindContact(need) };
+    lead = blank({ active: true, step: 1, need: need || '' });
+    take(need);
     window.__tsChatSetQuick(['Never mind']);
     ask("Great, I just need a few details. What's your name?");
   }
@@ -393,7 +430,7 @@ if (typeof document !== 'undefined') {
   // Leaves the scripted details flow and brings back the starter replies.
   function cancel() {
     if (!lead.active) return;
-    lead = { active: false, step: 0, name: '', business: '', contact: '', need: '', sms: false, back: '' };
+    lead = blank();
     window.__tsChatSetQuick(window.__tsChatDefaultQuick);
   }
   window.__tsChatCancelCapture = cancel;
@@ -402,32 +439,58 @@ if (typeof document !== 'undefined') {
      we say so and hand over the phone number, so a failed send never reads as success. */
   var saved = null; // who we already have, for when they add another number
   function submit() {
-    var who = { name: lead.name, business: lead.business };
     if (sending) return; // a second send while the POST is in flight does nothing
-    sending = true;
-    var payload = chatLeadPayload(lead, location.href);
+    sending = true; lead.step = 0; window.__tsChatSetQuick([]);
+    var payload = chatLeadPayload(lead, location.href), again = !!saved;
 
     fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(chatReadReply)
       .then(function (d) {
         if (!d || !d.ok) throw new Error('bad');
         sending = false;
-        if (window.tsTrack) window.tsTrack('generate_lead'); // confirmed chat lead
-        ask("You're all set, " + window.__tsChatEscape(lead.name.split(' ')[0]) + ". " + (EMAIL_RE.test(lead.contact) ? "We'll be in touch." : "We'll " + (lead.back === 'Text' ? 'text' : 'call') + " you back.") + " Prefer email? <a href='mailto:contact@topshelfsolutions.io'>contact@topshelfsolutions.io</a>", 500);
-        lead.active = false; captured = true; saved = who; // the AI knows not to ask for their details again
-        window.__tsChatSetQuick([]);
+        if (!again && window.tsTrack) window.tsTrack('generate_lead'); // confirmed chat lead
+        ask("You're all set, " + window.__tsChatEscape(lead.name.split(' ')[0]) + ". " + (!lead.contact ? "We'll be in touch." : "We'll " + (lead.back === 'Text' ? 'text' : 'call') + " you " + (lead.phones.length > 1 ? 'at ' + chatShowPhone(lead.contact) + ' first, and keep your other number' + (lead.phones.length > 2 ? 's' : '') + ' on file.' : 'back.')) + " Prefer email? <a href='mailto:contact@topshelfsolutions.io'>contact@topshelfsolutions.io</a>", 500);
+        lead.active = false; captured = true; saved = lead; // the AI knows not to ask for their details again
+        next();
       })
       .catch(function () {
         sending = false;
         ask("That didn't send, and I don't want your request to get lost. Call or text <a href='tel:+14698333033'>(469) 833-3033</a>, or email <a href='mailto:contact@topshelfsolutions.io'>contact@topshelfsolutions.io</a>, and we'll pick it up right away.", 500);
         lead.active = false;
+        next();
       });
   }
+  // what they typed while their details were on the way
+  function next() { var t = waiting; waiting = ''; if (t) window.__tsChatHandle(t); }
 
   // Same 10DLC wording as the Contact form. A ticked box is a yes, an unticked box is a no.
   var CONSENT_HTML =
     '<label class="tsc-consent"><input type="checkbox" name="sms_consent"><span>Yes, text me. By checking this box, I agree to receive SMS text messages from Top Shelf Business Solutions (follow-ups about my request, appointment reminders, account updates, and occasional offers) at the number provided. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms</a> and <a href="privacy.html#sms-terms">SMS Terms</a>.</span></label>'
     + '<button type="button" class="tsc-go">Continue</button>';
+
+  // Keeps any phone numbers and email in a message. Says whether there was a new one.
+  function take(text) {
+    var more = chatPhones(text).filter(function (p) { return !chatHasPhone(lead.phones, p); }), e = chatEmail(text), isNew = more.length > 0 || (!!e && e !== lead.email);
+    lead.phones = lead.phones.concat(more); if (e) lead.email = e;
+    return isNew;
+  }
+  // The next thing we still need to know: which number is best, may we text it, a call or a text, what it's about. Then it's sent.
+  function reach() {
+    window.__tsChatSetQuick([]);
+    if (lead.phones.length > 1 && lead.picked !== lead.phones.length) { lead.step = 33; askBest('Which number is best to reach you at?'); return; }
+    if (lead.phones.length === 1) lead.contact = lead.phones[0];
+    if (lead.contact && lead.asked !== lead.contact) {
+      // an earlier box was about another number
+      panel.querySelectorAll('.tsc-go, .tsc-consent input').forEach(function (b) { b.disabled = true; });
+      lead.sms = false; lead.back = ''; lead.step = 31;
+      ask((lead.phones.length > 1 ? 'Is it OK to text ' + chatShowPhone(lead.contact) + '?' : '') + CONSENT_HTML, 450); return;
+    }
+    // a text back is only offered to someone who just agreed to texts
+    if (lead.sms && !lead.back) { lead.step = 35; window.__tsChatSetQuick(['Call me back', 'Text me back']); ask("Would you rather get a call or a text back?"); return; }
+    if (!lead.done) { lead.step = 4; askNeed(); return; }
+    submit();
+  }
+  function askBest(q) { window.__tsChatSetQuick(lead.phones.map(chatShowPhone)); ask(q); }
 
   function askNeed() { ask("Last one: what would you like help with, and when is a good time to reach you? You can say 'not sure'."); }
 
@@ -435,12 +498,10 @@ if (typeof document !== 'undefined') {
     var go = e.target.closest && e.target.closest('.tsc-go');
     if (!go || lead.step !== 31) return;
     var box = go.parentNode.querySelector('input[name=sms_consent]');
-    lead.sms = !!(box && box.checked);
+    lead.sms = !!(box && box.checked); lead.asked = lead.contact;
     box.disabled = true; go.disabled = true;
     window.__tsChatUserMsg(lead.sms ? 'Yes, text me' : 'No texts, thanks');
-    // a text back is only offered to someone who just agreed to texts
-    if (lead.sms) { lead.step = 35; window.__tsChatSetQuick(['Call me back', 'Text me back']); ask("Would you rather get a call or a text back?"); return; }
-    lead.step = 4; askNeed();
+    reach();
   });
 
   function step(text) {
@@ -448,26 +509,33 @@ if (typeof document !== 'undefined') {
     // somebody in trouble is not a lead: stop asking
     var hard = chatOffTopic(text, 0);
     if (hard && (hard.crisis || (hard.stop && lead.step < 4))) { cancel(); ask(hard.a); return; }
+    if (lead.step === 0) { waiting = text; return; } // their details are on the way
+    var again = ['', "Now, what's your name?", "And what's your business or trade?", "What's the best email or phone number to reach you?"][lead.step], has = chatFindContact(text);
     // a question is not a name: answer it, then ask again
-    if (lead.step < 4 && chatIsQuestion(text)) {
+    if (lead.step < 4 && chatIsQuestion(text) && !has) {
       var side = chatOffTopic(text, 0);
       if (side && side.plain) window.__tsChatBotReply(side.a, 700); else window.__tsChatRespond(text);
-      ask(['', "Now, what's your name?", "And what's your business or trade?", "What's the best email or phone number to reach you?"][lead.step], 1100); return;
+      ask(again, 1100); return;
+    }
+    // a number typed along with (or in place of) their name or business
+    if (lead.step < 3 && has) {
+      take(text); var rest = chatIsQuestion(text) ? '' : chatWithoutContact(text);
+      if (!/[a-z]{2}/i.test(rest)) { ask('Thanks, got that. ' + again); return; }
+      text = rest;
     }
     if (lead.step === 1) { lead.name = chatCleanName(text); lead.step = 2; ask("Thanks, " + window.__tsChatEscape(lead.name.split(' ')[0]) + ". What's your business or trade?"); return; }
-    if (lead.step === 2) { lead.business = text.trim(); lead.step = 3; if (lead.given) { step(lead.given); return; } ask("Got it. What's the best email or phone number to reach you?"); return; }
-    if (lead.step === 3) {
-      var em = text.trim(), ph = EMAIL_RE.test(em) ? '' : chatCleanPhone(text), got = ph || EMAIL_RE.test(em) ? '' : chatFindContact(text);
-      if (got) { if (EMAIL_RE.test(got)) em = got; else ph = got; }
-      if (!EMAIL_RE.test(em) && !ph) { ask("That doesn't look like an email or a phone number on its own. Could you send just one so we can reach you?"); return; }
-      lead.contact = ph || em;
-      if (!ph) { lead.step = 4; askNeed(); return; }
-      lead.step = 31; ask(CONSENT_HTML, 450); return;
+    if (lead.step === 2) { lead.business = text.trim(); lead.step = 3; if (lead.phones.length || lead.email) { reach(); return; } ask("Got it. What's the best email or phone number to reach you?"); return; }
+    if (lead.step === 3) { take(text); if (lead.phones.length || lead.email) reach(); else ask("That doesn't look like a full email or phone number. Could you check it and send it again?"); return; }
+    if (lead.step === 33) {
+      take(text); var said = chatPhones(text), best = said.length === 1 ? said[0] : chatPickPhone(text, lead.phones);
+      if (!best) { askBest('Which one should we try first? Tap the best number.'); return; }
+      lead.contact = lead.phones.filter(function (p) { return chatHasPhone([p], best); })[0]; lead.picked = lead.phones.length; reach(); return;
     }
-    if (lead.step === 31) { ask("Tick the box above if you're OK with texts, then press Continue."); return; }
+    var more = take(text);
+    if (lead.step === 31) { if (more) reach(); else ask("Tick the box above if you're OK with texts, then press Continue."); return; }
     if (lead.step === 35) { if (/(don['\u2019]?t|do not|not?|stop)\s+(send\s+|want\s+)?(me\s+)?(a\s+|any\s+)?text/i.test(text)) lead.sms = false; // they changed their mind about texts
-      lead.back = !lead.sms ? 'Call' : /text/i.test(text) && !/(don['\u2019]?t|not?)\s+(a\s+)?text/i.test(text) ? 'Text' : 'Call'; lead.step = 4; window.__tsChatSetQuick([]); askNeed(); return; }
-    if (lead.step === 4) { lead.need = [lead.need, text.trim(), lead.back ? lead.back + ' back' : ''].filter(Boolean).join('\n'); lead.step = 0; submit(); return; }
+      lead.back = !lead.sms ? 'Call' : /text/i.test(text) && !/(don['\u2019]?t|not?)\s+(a\s+)?text/i.test(text) ? 'Text' : 'Call'; reach(); return; }
+    if (lead.step === 4) { lead.need = [lead.need, text.trim()].filter(Boolean).join('\n'); lead.done = true; reach(); return; }
   }
 
   // The scripted flow: keyword answers + step-by-step capture. It is the fallback
@@ -475,15 +543,35 @@ if (typeof document !== 'undefined') {
   // what they asked for goes on the lead
   function needOf(text) { return chatFindContact(text) || CHAT_REFUSE.test(text.replace(/[\u2018\u2019]/g, "'")) || /crm|website|phone line|ledger/i.test(text) ? text.trim() : ''; }
   // the replies that are the same with or without the AI: [text, off topic?], or null
+  // Another number or email from someone we already have: same person, nothing asked twice.
   function another(text) {
-    if (!captured || !saved || !chatFindContact(text)) return false;
-    lead = { active: true, step: 3, name: saved.name, business: saved.business, contact: '', need: 'Another way to reach them', sms: false };
-    step(text); return true;
+    if (!captured || !chatFindContact(text)) return false;
+    var had = saved || fromTurns();
+    lead = blank({ active: true, name: had.name, business: had.business, contact: had.contact, asked: had.asked, sms: had.sms, back: had.back, email: had.email, need: 'Another way to reach them', done: true,
+      phones: had.contact ? [had.contact].concat(had.phones.filter(function (p) { return p !== had.contact; })) : [], picked: had.phones.length });
+    if (!take(text)) { lead = blank(); window.__tsChatBotReply(CHAT_REFUSE.test(text.replace(/[\u2018\u2019]/g, "'")) ? WONT : ALLSET, 700); return true; }
+    if (lead.name) reach(); else { lead.step = 1; ask("Thanks, got that. What's your name?"); }
+    return true;
+  }
+  // The AI took their details: their name and numbers, read back from the conversation.
+  function fromTurns() {
+    var had = blank(), user = turns.filter(function (t) { return t.role === 'user'; }).map(function (t) { return t.content; });
+    turns.forEach(function (t, i) {
+      if (t.role === 'assistant' && turns[i + 1] && /\bname\b[^.!]*\?/i.test(t.content) && !/\b(business|company)( |'s )name\b/i.test(t.content)) {
+        var n = chatCleanName(chatWithoutContact(turns[i + 1].content));
+        if (!had.name && /[a-z]{2}/i.test(n) && n.split(' ').length < 5 && !chatIsYes(n) && !chatIsNo(n) && !chatIsQuestion(n)) had.name = n;
+      }
+    });
+    had.phones = chatPhones(user.join(' , ')); had.email = chatEmail(user.join(' , '));
+    // the one the AI read back to them last is the one it saved
+    var back = chatPhones(turns.filter(function (t) { return t.role === 'assistant'; }).map(function (t) { return t.content; }).reverse().join(' , '))[0];
+    had.contact = back && had.phones.filter(function (p) { return chatHasPhone([p], back); })[0] || had.phones[0] || '';
+    return had;
   }
   function fixed(text) {
     var off = chatOffTopic(text, jokes);
     if (off) { if (!off.plain) jokes++; return off.a; }
-    if (chatDeclines(text) && !chatFindContact(text)) return "Understood, we won't. If you have a question about Top Shelf, just ask it here.";
+    if (chatDeclines(text) && !chatFindContact(text)) return WONT;
     if (captured && (chatIsYes(text) || /^\W*(thanks?|thank you|thx|great|perfect|cool)\b.{0,20}$/i.test(text))) return ALLSET;
     return null;
   }
@@ -509,6 +597,7 @@ if (typeof document !== 'undefined') {
      the lead itself once the visitor confirms their details. Any failure switches
      this visit to the scripted flow, so the widget never goes dead. */
   var CHAT_ENDPOINT = chatCrmUrl('/api/website-chat', location);
+  var WONT = "Understood, we won't. If you have a question about Top Shelf, just ask it here.";
   var ALLSET = "You're all set, we have your details. What else would you like to know about Top Shelf before we talk?";
   var turns = [], told = {}, aiDown = false, captured = false, faqReady, jokes = 0, asking = false, typed = '';
 

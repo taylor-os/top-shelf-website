@@ -177,8 +177,47 @@ def test_concierge_lead_payload(sms, want):
     lead = {"name": "Sam", "business": "Roofing", "contact": "4695550100", "need": "x", "sms": sms}
     p = js(CONCIERGE, f"leadPayload({json.dumps(lead)}, 'https://x.test/a')")
     assert p["sms_consent"] is want and p["source"] == "website-chat" and p["phone"] == "4695550100" and "email" not in p
-    e = js(CONCIERGE, f"leadPayload({json.dumps({**lead, 'contact': 'a@b.co'})}, 'x')")
-    assert e["email"] == "a@b.co" and "phone" not in e
+    e = js(CONCIERGE, f"leadPayload({json.dumps({**lead, 'contact': '', 'email': 'a@b.co'})}, 'x')")
+    assert e["email"] == "a@b.co" and "phone" not in e and "other_phones" not in e
+
+
+def test_concierge_lead_with_two_numbers():
+    """The best number is the phone; the rest go along, and in the note too for a CRM that has no place for them."""
+    lead = {"name": "Sam", "contact": "9725550122", "phones": ["9405550100", "9725550122"], "need": "CRM", "back": "Call"}
+    p = js(CONCIERGE, f"leadPayload({json.dumps(lead)}, 'x')")
+    assert p["phone"] == "9725550122" and p["other_phones"] == ["9405550100"]
+    assert p["need"] == "CRM\nCall back\nBest number: (972) 555-0122. Other number: (940) 555-0100"
+
+
+@pytest.mark.parametrize("text,want", [
+    ("940-555-0100", ["9405550100"]),
+    ("cell 940-555-0100 or work (972) 555-0122", ["9405550100", "9725550122"]),
+    ("940-555-0100 972-555-0122", ["9405550100", "9725550122"]),
+    ("940-555-0100, that's +1 940 555 0100", ["9405550100"]),
+    ("is 469-833-3033 your number?", []),
+    ("+44 20 7946 0958", ["+442079460958"]),
+    ("we did 12 jobs in 2025", []),
+])
+def test_concierge_every_number_in_a_message(text, want):
+    assert js(CONCIERGE, f"phones({json.dumps(text)})") == want
+
+
+@pytest.mark.parametrize("text,want", [
+    ("(972) 555-0122", 1), ("the second one", 1), ("the 972 one", 1), ("the one ending in 0122", 1), ("the new one", 1), ("2", 1), ("the other one", 1),
+    ("the first one", 0), ("940", 0), ("either", 0), ("doesn't matter", 0),
+    ("yes", None), ("not the first one", None), ("555", None), ("469-555-0133", None),
+])
+def test_concierge_which_number_is_best(text, want):
+    phones = ["9405550100", "9725550122"]
+    assert js(CONCIERGE, f"pickPhone({json.dumps(text)}, {json.dumps(phones)})") == ("" if want is None else phones[want])
+
+
+@pytest.mark.parametrize("text,want", [
+    ("Jane Owner, 940-555-0100", "Jane Owner"), ("Jane, call me at 940-555-0100", "Jane"), ("Jane and my number is 940-555-0100", "Jane"),
+    ("940-555-0100", ""), ("my cell is 940-555-0100", ""), ("Joe's Plumbing jane@x.com", "Joe's Plumbing"), ("Cell Phone Repair Shop", "Cell Phone Repair Shop"),
+])
+def test_concierge_name_typed_with_a_number(text, want):
+    assert js(CONCIERGE, f"withoutContact({json.dumps(text)})") == want
 
 
 @pytest.mark.parametrize("host,origin,want", [
