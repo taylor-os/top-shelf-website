@@ -72,7 +72,7 @@ N.render=p=>{const t=[0,1,2].map(i=>ease(map(p,i+.55,i+1))),tp=[0,1,2].map(i=>ea
   const mv=t.find(v=>v>0&&v<1);N.scr.style.setProperty('--wy',(mv==null?100:(1-mv)*100).toFixed(2)+'%');N.scr.style.setProperty('--wo',mv==null?0:1);
   N.cards.forEach((c,i)=>cap(c,i===t.filter(v=>v>.5).length));
   N.names.forEach((n,i)=>{const d=p-i,x=(.5-map(d,-.5,1.2))*.6*N.W;n.style.transform=`translate3d(${(N.cx-N.nsz[i][0]/2+x).toFixed(1)}px,${(N.cy-N.nsz[i][1]/2-30).toFixed(1)}px,0)`;
-    n.style.opacity=(.07*Math.min(map(d,-.5,-.2),1-map(d,.75,1.05))).toFixed(3)});
+    n.style.opacity=(.07*Math.min(map(d,-.2,.05),1-map(d,.55,.78))).toFixed(3)});
   const a=t.filter(v=>v>.5).length;N.pips.forEach((s,i)=>s.classList.toggle('on',i===a));N.sec.dataset.cur=N.cols[a];
   if(N.chip.textContent!==N.chips[a])N.chip.textContent=N.chips[a]};
 N.reset=()=>{clr([N.pips[0].parentElement,N.sec.nextElementSibling],['top','bottom','margin-top']);clr([N.stage,N.scr,...N.cards,...N.limgs,...N.pimgs,...N.names,...N.bgs.slice(1)],['transform','opacity','visibility','left','top','clip-path','--wy','--wo']);N.chip.textContent=N.chips[0];delete N.sec.dataset.cur};

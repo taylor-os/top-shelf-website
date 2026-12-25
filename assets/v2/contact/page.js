@@ -6,6 +6,8 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),map=(x,a,b)=>cl((x-a)/(b-a)),eas
 const dp=()=>devicePixelRatio||1,snap=v=>Math.round(v*dp())/dp();
 const T=(el,x,y)=>{el.style.transform=(Math.abs(x)>.01||Math.abs(y)>.01)?`translate3d(${snap(x)}px,${snap(y)}px,0)`:''};
 const fade=(el,o)=>{el.style.opacity=o>=.999?'':o.toFixed(3);el.style.visibility=o>0?'':'hidden'};
+// one device swaps for the next on a short timer too, so a stage never rests on a dim or empty picture
+const swap=(d,on,now)=>{if(d._on===on&&d.style.opacity!=='')return;d._on=on;d.style.transition=now?'none':on?'opacity .3s ease .16s':'opacity .18s ease,visibility 0s linear .18s';d.style.opacity=on?'1':'0';d.style.visibility=on?'visible':'hidden'};
 // a step's text changes on a short timer, not with the scroll, so it never rests half faded
 const cap=(c,on)=>{if(c._on===on&&c.style.opacity!=='')return;c._on=on;c.style.transition=on?'opacity .26s ease .14s,transform .3s ease .14s':'opacity .14s ease,transform .14s ease,visibility 0s linear .14s';
   c.style.opacity=on?'1':'0';c.style.visibility=on?'visible':'hidden';c.style.transform=on?'none':'translateY(14px)'};
@@ -113,10 +115,8 @@ N.layout=()=>{const W=innerWidth,H=innerHeight,pad=W>=1600?48:32,colW=Math.round
   const cx=aL+aW/2,cy=aT+aH/2;N.devs.forEach(d=>{const w=d.offsetWidth,h=d.offsetHeight,x=Math.round(cx-w/2),y=Math.round(cy-h/2);d.style.left=x+'px';d.style.top=y+'px'});
   N.box.style.setProperty('--nsh',Math.max(...N.steps.map(s=>s.offsetHeight))+'px');N.spot.style.transform=`translate3d(${Math.round(cx-500)}px,${Math.round(cy-500)}px,0)`};
 N.render=p=>{const e=[0,1].map(i=>ease(map(p,i+.5,i+1)));
-  // hand-off, no overlap: the old screen fades out in the first half, the new one rises in during the second
-  N.devs.forEach((d,k)=>{const ein=k?map(e[k-1],.5,1):1,eout=k<2?map(e[k],0,.5):0,o=ein*(1-eout);
-    d.style.visibility=o>0?'visible':'hidden';d.style.opacity=o>=.999?'':o.toFixed(3);T(d,0,(1-ein)*28)});
-  const a=e.filter(v=>v>=.5).length;N.tabs.forEach((t,i)=>{t.classList.toggle('on',i===a);t.classList.toggle('done',i<a)});N.rail.style.setProperty('--np',map(p,0,2.2).toFixed(4));
+  const a=e.filter(v=>v>=.5).length;N.devs.forEach((d,k)=>{swap(d,k===a);T(d,0,(k?1-map(e[k-1],.5,1):0)*28)});
+  N.tabs.forEach((t,i)=>{t.classList.toggle('on',i===a);t.classList.toggle('done',i<a)});N.rail.style.setProperty('--np',map(p,0,2.2).toFixed(4));
   N.steps.forEach((c,i)=>cap(c,i===a));
   const vOn=N.devs[1].style.visibility==='visible';if(N.vid){if(vOn&&N.vid.paused)N.vid.play().catch(()=>{});else if(!vOn&&!N.vid.paused)N.vid.pause()}};
 N.reset=()=>{[...N.devs,...N.steps].forEach(e=>['transform','opacity','visibility','left','top'].forEach(k=>e.style.removeProperty(k)));if(N.vid)N.vid.pause()};

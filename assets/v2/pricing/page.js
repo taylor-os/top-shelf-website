@@ -9,6 +9,8 @@ const dp=()=>devicePixelRatio||1,snap=v=>Math.round(v*dp())/dp();
 function T(el,x,y,o){el.style.transform=(Math.abs(x)>.01||Math.abs(y)>.01)?`translate3d(${snap(x)}px,${snap(y)}px,0)`:'none';
   if(o!=null){el.style.opacity=o>=.999?'1':o.toFixed(3);el.style.visibility=o>0?'visible':'hidden'}}
 const clr=(els,props)=>els.forEach(e=>props.forEach(p=>e.style.removeProperty(p)));
+// one device swaps for the next on a short timer too, so a stage never rests on a dim or empty picture
+const swap=(d,on,now)=>{if(d._on===on&&d.style.opacity!=='')return;d._on=on;d.style.transition=now?'none':on?'opacity .3s ease .16s':'opacity .18s ease,visibility 0s linear .18s';d.style.opacity=on?'1':'0';d.style.visibility=on?'visible':'hidden'};
 const vars=(el,o)=>Object.entries(o).forEach(([k,v])=>el.style.setProperty(k,v+'px'));
 if(!RM)R.classList.add('hrv');
 const wantPM=()=>!RM&&innerWidth>=1000&&innerHeight>=560&&innerWidth>innerHeight;
@@ -57,7 +59,7 @@ L.layout=()=>{const W=innerWidth,H=innerHeight,pad=Math.max(W>=1600?48:32,Math.r
   L.spot.style.transform=`translate3d(${Math.round(cx-600)}px,${Math.round(cy-500)}px,0)`};
 L.render=p=>{const t=[0,1,2].map(i=>ease(map(p,i+.6,i+1)));
   L.fields.forEach((f,i)=>{if(i)f.style.opacity=t[i-1].toFixed(3)});
-  T(L.slap,0,60*t[0],1-map(t[0],0,.5));T(L.sph,0,(1-t[0])*90,map(t[0],.5,1));   // the laptop leaves before the phone arrives
+  T(L.slap,0,60*t[0]);swap(L.slap,t[0]<.5);T(L.sph,0,(1-t[0])*90);swap(L.sph,t[0]>=.5);
   [1,2].forEach(k=>{const v=t[k];L.layers[k].style.clipPath=v>=1?'none':`inset(${((1-v)*100).toFixed(2)}% 0 0 0)`});
   const w=t[1]>0&&t[1]<1?t[1]:t[2]>0&&t[2]<1?t[2]:-1;L.wipes.style.setProperty('--wy',w<0?'100%':((1-w)*100).toFixed(2)+'%');L.wipes.style.setProperty('--wo',w<0?0:1);
   const a=t.filter(v=>v>=.5).length;L.feats.forEach((f,i)=>{f.classList.toggle('on',i===a);f.classList.toggle('done',i<a)});

@@ -419,3 +419,4 @@ html.hrv .p-way li:nth-child(1){transition-delay:.15s}html.hrv .p-way li:nth-chi
 @media (max-width:1099px){.p-ghost{display:none}}
 @media (max-width:1339px){.p-new{padding-right:76px}}
 #faq.h-faq{background:linear-gradient(#2a1c12,#121a22 26vh)}
+@media (max-width:999px){html.pm .p-sprog{display:none}}

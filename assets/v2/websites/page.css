@@ -237,3 +237,4 @@ html.hm .w-inc .h-pin{z-index:0}
 .w-tile{overflow:visible;background:none}.w-tile img{border-radius:5px}.w-tpill{bottom:auto;top:calc(100% + 6px);padding:0;background:none;opacity:.7;font-size:11px}
 html:not(.hm) .w-wall{gap:32px}html:not(.hm) .w-ocap{margin-top:48px}
 .w-own+.h-price{background:linear-gradient(#ece2cf,#0B0906 90px);padding-top:clamp(130px,16vh,170px)}
+html.hm .w-blap>.h-chip,html.hm .w-blap .h-lap>.h-chip{text-align:right;padding-right:6%}

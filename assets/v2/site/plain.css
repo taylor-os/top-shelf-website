@@ -76,3 +76,4 @@
 @media (max-width:1319px){.pl .h-close .h-duo .h-ph{right:0}}@media (max-width:760px){.pl .h-close .h-duo .h-ph{right:2%}}/* Compare opens with the call list itself */
 .pl-hphone{display:none}
 @media (min-width:900px){.pl-hero .pl-hsplit{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(48px,8vw,140px);align-items:center}.pl-hphone{display:block;margin:0 clamp(0px,5vw,90px) 0 0}.pl-hphone .h-ph{height:min(62vh,560px)}.pl-hphone .h-chip{text-align:center}}
+.pl-hero{background:linear-gradient(transparent 55%,#0B0906),radial-gradient(900px 520px at 22% 38%,rgba(201,168,106,.2),transparent 70%),#0B0906}
