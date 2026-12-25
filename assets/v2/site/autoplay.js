@@ -9,7 +9,7 @@
 // data-ap-pick        on a row: press each card's button as autoplay reaches it (a picker that changes a preview)
 // data-ap-btn="end:.sel"   the button sits above the right end of that line;  "after:.sel"  just right of it;
 //   data-rp-fig / data-rp-from: see "phones: the page moves a card row" below
-//   "before:.sel"  just left of it;  "below:.sel"  under its right end;  "top"  top right, under the header;  none = bottom right, above the chat bubble
+//   "before:.sel"  just left of it;  "below:.sel"  under its right end;  "top"  top right, under the header;  none = bottom right, above the chat bubble (phones: top right)
 // data-ap-delay="ms"  wait this long after load before playing a stage that is already on screen (an opener that is still running)
 (function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -163,7 +163,7 @@ function ui(){const it=current(),vis=!!it&&!/\b[mq]open\b/.test(R.className)&&pl
 function place(it){const W=R.clientWidth,H=innerHeight,pad=W>=1600?48:W<=760?20:32,s=44,spec=it.pin?'top':it.el.dataset.apBtn||'',m=/^(end|after|before|below):(.+)$/.exec(spec);
   const c=Math.min(32,Math.max(16,W*.03)),
   chat=H-c-66-12-s;   // just above the chat bubble (66px, in the corner; chat.css)
-  let x=W-c-33-s/2,y=chat;
+  let x=W-c-33-s/2,y=chat;if(W<=760){x=W-10-s;y=document.querySelector('.hd').getBoundingClientRect().bottom+4}   // phones: in the margin under the header, off the words
   const under=()=>{const r=it.el.getBoundingClientRect();x=Math.min(W-pad-s,r.right-pad-s);y=r.bottom+6;return y+s<=H-8};   // under a card row; never on top of it
   // the anchor is the matching element on screen (below the header) nearest the middle (stacked bays each have one); none: the stage's own spot instead
   let a=null,ar=null;if(m){let l=[...it.el.querySelectorAll(m[2])];if(!l.length)l=[...document.querySelectorAll(m[2])];const hb=document.querySelector('.hd').getBoundingClientRect().bottom;
