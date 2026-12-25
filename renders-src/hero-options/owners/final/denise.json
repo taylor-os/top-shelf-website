@@ -1,0 +1,81 @@
+{
+ "who": "Denise, owner of a 9-person hair salon with some booth renters",
+ "overall": "Once I tap Salon this feels made for me. The headlines, the cream and purple screens and the balayage bookings look expensive, not like the usual cheap software site. The CRM page hits my no-show problem head on, and Pricing answers my booth renter question before I ask it. What bothers me is that the Websites and Phone scenes then book people with no deposit, which is how I end up with an empty chair. On my laptop the print inside the scenes is also too small. I would fill out the form, mostly because of CRM and Pricing.",
+ "pages": [
+  {
+   "page": "crm",
+   "score": 8.5,
+   "like": "\"Tired of no-shows? Take the deposit, send the reminder.\" is my exact problem, and I watch Maya pay to hold Friday at 10:00, reply C to the reminder, then pay with a tip, all in about 12 seconds on phone or desktop.",
+   "dislike": "The little status tags confuse me: Claire's \"Confirmed\" is dark purple, the same as Rosa's \"Not confirmed\", while Rosa's \"Confirmed\" a moment later is green, and Maya's unpaid \"Deposit asked\" is already green.",
+   "changes": [
+    "Give each status one color on the salon board: green only for paid or confirmed, and one clear warning color for \"Not confirmed\" and \"Deposit asked\", so I can spot the risky chair at a glance.",
+    "End on a big line about my problem, the way LedgerPro ends on \"Saturday's books, done in two taps.\" Something like \"Deposit paid. Reminder answered. Chair filled.\" Right now it just stops on five checkmarks.",
+    "Make the scene bigger on a laptop. At 1366 wide the texts and the notes like \"Reply to a reminder\" are tiny, with empty black on both sides."
+   ]
+  },
+  {
+   "page": "websites",
+   "score": 8,
+   "like": "The Lumen site is pretty, with the soft serif, the bright salon and the plum buttons, and \"$499 one time\" with \"You own it\" makes me want to open the sample.",
+   "dislike": "The chat books Nora a Saturday 10:00 balayage with only a name and number, no deposit, which is a no-show waiting to happen and goes against what the CRM page just promised me.",
+   "changes": [
+    "After \"You're booked with Ava\", show the CRM's deposit request going out, or a \"Deposit asked\" tag on Nora's spot in the schedule, if the product does that for chat bookings.",
+    "Show hair. The part that scrolls by is an empty room, a mirror and spa and studio photos. I sell color, so put a finished balayage or a stylist at work near the top.",
+    "On the phone, fade the photo more behind \"Lumen is one calm place for hair...\". The thin gray words run across the shelves and bottles and are hard to read."
+   ]
+  },
+  {
+   "page": "phone",
+   "score": 8,
+   "like": "\"Hands in color? The phone still gets answered.\" is my day exactly, and showing the text back first, then the AI answering, makes clear what comes with the CRM and what the extra $99 buys.",
+   "dislike": "It's a lot to follow, with two callers, two ways of answering and a price card in the middle, and on my phone there are five lines of price and overage text before I reach the Salon button.",
+   "changes": [
+    "Put the final line \"Two calls you couldn't take. Two visits booked.\" in much bigger type. It's the whole point, and it's small print at the bottom of the phone picture.",
+    "Show how those two Saturday spots are protected, with a deposit or reminder tag on Nora and Priya if the CRM does it. An AI filling my book with strangers worries me.",
+    "On the phone, shorten the top to one sentence and the $198 line with its overage note, so the scene starts higher."
+   ]
+  },
+  {
+   "page": "ledgerpro",
+   "score": 7,
+   "like": "\"Cuts, color and tips. Already in your books.\" is written for a salon, and tips on their own line plus the color supply receipt tell me somebody thought about my shop.",
+   "dislike": "It's a wall of small rows that all say $•••, so the adding up doesn't land, and nothing tells me what happens with my booth renters' money.",
+   "changes": [
+    "Use fewer, bigger rows on the salon tab and hold longer on tips and the green \"Equals 1 bank deposit\" bar. The salon version has an extra row, so it's the most cramped of the three.",
+    "Add one plain sentence about booth renters under the scene, saying what does and doesn't land in my books.",
+    "Fix the glitch on the phone: when \"Match found\" appears, a faded \"Bank deposit\" shows behind the circle and runs off the left edge for a moment. It looks broken."
+   ]
+  },
+  {
+   "page": "pricing",
+   "score": 8.5,
+   "like": "\"Booth renters count only if they log in\" answered my biggest question without a phone call, and ticking LedgerPro turned the big number into $149 with the math right under it.",
+   "dislike": "On a laptop the price side is squeezed into a narrow column of small print while the left half is mostly empty black, so the phone version looks better than the desktop one.",
+   "changes": [
+    "On desktop, make the price column wider and the add-on text larger, so the overage line and the booth renter line are easy to read.",
+    "Say what the sample month was next to \"Our sample month used about $35\", for example the 200 minutes answered by the AI and 2,000 texts listed on the Phone page. By itself $35 means nothing to me."
+   ]
+  },
+  {
+   "page": "contact",
+   "score": 7.5,
+   "like": "It remembered me: the headline says \"Tell us about your salon\", Salon & Spa is already picked, my $149 and boxes carried over, and the client list moves across with the gloss formula and \"Wants Ava\".",
+   "dislike": "On my 1366 by 768 laptop the moving client list is cut off at the bottom and the \"Have Taylor call me\" button is below the screen, pushed down by the total box and the long texting paragraph.",
+   "changes": [
+    "Tighten the laptop layout so the whole client list and the \"Have Taylor call me\" button show without scrolling, by making the headline smaller and the space above the scene shorter.",
+    "Tell me when Taylor will call, or let me pick a good time right there. I'm behind the chair all day and will miss a surprise call."
+   ]
+  },
+  {
+   "page": "industries",
+   "score": 8,
+   "like": "This one looks like real software: a full salon calendar with stylists, a booth renter column, processing time, and then \"Her color formula, saved from last time\" ringed in gold.",
+   "dislike": "It points at the color formula and skips my no-show problem, even though \"Deposit $55 paid\" sits right there in the same desktop picture with nothing pointing to it.",
+   "changes": [
+    "Ring \"Deposit $55 paid\" first with a label like \"Deposit paid before she sits down\", then move to the formula. On the phone, use a salon screen that shows a deposit, because the current one doesn't show one in the first view.",
+    "Hold the full calendar longer before zooming on desktop. The zoom chops the booth renter column down to \"ooked\" and I lose the part that shows my whole team.",
+    "On the phone, cut the four lines of intro text so more of the picture shows on the first screen."
+   ]
+  }
+ ]
+}

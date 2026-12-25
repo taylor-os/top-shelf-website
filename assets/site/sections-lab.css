@@ -1,0 +1,160 @@
+/* Sections lab: three Linear-style takes on home page sections. Each feature is a blown-up crop of the app.
+   A crop's real width is --cw (CSS px); each version sets its zoom --z, so every crop is shown larger than life. */
+.sl-lab{--z:1.3}
+.sl-switch{position:sticky;top:74px;z-index:30;display:flex;gap:8px;justify-content:center;padding:10px 0;margin-top:8px}
+.sl-switch a{padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:rgb(16 12 8 / .86);backdrop-filter:blur(10px);
+  color:var(--text2);font:500 .86rem/1 var(--body);text-decoration:none}
+.sl-switch a:hover{color:var(--text);border-color:var(--acc)}
+.sl-v{border-top:1px solid var(--line);scroll-margin-top:120px}
+.sl-vlabel{width:min(1200px,calc(100% - 40px));margin:56px auto 0;font:500 .82rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sl-vlabel b{color:var(--acc-hi);margin-right:10px}
+.sl-sec{width:min(1200px,calc(100% - 40px));margin:0 auto;padding:clamp(56px,8vw,112px) 0}
+.sl-head{margin-bottom:clamp(28px,4vw,52px)}
+.sl-h2{max-width:34ch;font-size:clamp(1.6rem,2.9vw,2.55rem);line-height:1.14}
+.sl-h2 span{color:var(--muted)}
+.sl-fine{margin-top:22px;color:var(--muted);font-size:.9rem;max-width:70ch}
+
+/* the crop: the whole screenshot always fits inside its box (blown up to --z when there's room), so nothing the
+   caption names is ever cut off or faded out. Box size comes from container units; --cw/--ch are the crop's size. */
+.sl-pic,.sl-frame,.sl-bleed{position:relative;overflow:hidden;container-type:size}
+.sl-img{--pad:22px;position:absolute;left:50%;top:calc(50% - var(--tagh,0px) / 2);translate:-50% -50%;max-width:none;height:auto;
+  width:min(calc(var(--cw) * var(--z) * 1px),calc(100cqw - 2 * var(--pad)),calc((100cqh - 2 * var(--pad) - var(--tagh,0px)) * var(--cw) / var(--ch)));
+  border-radius:12px;box-shadow:0 0 0 1px rgb(255 255 255 / .08),0 40px 90px -30px rgb(0 0 0 / .9);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+/* boxes with a label keep a strip free under the picture, so the label never covers it */
+.sl-step .sl-pic,.sl-frame,.sl-bleed{--tagh:40px}
+.sl-tag{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+  background:rgb(201 168 106 / .16);border:1px solid var(--line2);color:var(--acc-hi);font:600 .8rem/1 var(--body);backdrop-filter:blur(8px)}
+.sl-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc-hi);box-shadow:0 0 10px var(--acc-hi)}
+.sl-cap{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;padding:22px 26px 26px;margin-top:auto}
+.sl-cap p{color:var(--muted);font-size:.98rem;line-height:1.55;max-width:46ch}
+.sl-cap b{color:var(--text);font-weight:600}
+.sl-go{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);color:var(--text2);transition:border-color .2s,color .2s,background .2s}
+.sl-go svg,.sl-more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sl-go:hover{color:var(--acc-ink);background:var(--acc);border-color:var(--acc)}
+.sl-go:focus-visible,.sl-tab:focus-visible,.sl-more:focus-visible,.sl-card a:focus-visible{outline:2px solid var(--acc-hi);outline-offset:3px}
+
+/* ---------- A: bento panels ---------- */
+.sl-v-a{--z:1.22}
+.sl-bento{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.sl-bento-5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.sl-bento-5 .sl-c0,.sl-bento-5 .sl-c1{grid-column:span 3}
+.sl-bento-5 .sl-c2,.sl-bento-5 .sl-c3,.sl-bento-5 .sl-c4{grid-column:span 2}
+.sl-bento-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sl-cell{display:flex;flex-direction:column;background:radial-gradient(120% 80% at 20% 0%,rgb(201 168 106 / .07),transparent 60%),var(--bg)}
+.sl-cell .sl-pic{height:clamp(240px,26vw,360px)}
+.sl-bento-5 .sl-c2 .sl-pic,.sl-bento-5 .sl-c3 .sl-pic,.sl-bento-5 .sl-c4 .sl-pic{height:clamp(300px,31vw,440px)}
+.sl-cell:hover .sl-img{transform:translateY(-6px)}
+.sl-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px;position:relative}
+.sl-n{position:relative;display:inline-block;padding-right:12px;background:var(--bg);font:500 .8rem/1.2 var(--mono);letter-spacing:.1em;color:var(--acc-hi)}
+.sl-step .sl-pic{height:clamp(300px,30vw,400px);margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--surf);--z:.95}
+.sl-step .sl-tag{left:12px;bottom:12px}
+.sl-step .sl-cap{padding:16px 2px 0}
+
+/* ---------- B: one big zoomed screen, the list picks what it shows ---------- */
+.sl-v-b{--z:1.45}
+.sl-stage{display:grid;grid-template-columns:minmax(250px,350px) minmax(0,1fr);gap:28px;align-items:stretch}
+.sl-tabs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sl-tab{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:14px;border:1px solid transparent;background:none;color:var(--muted);font:inherit;cursor:pointer;transition:background .25s,border-color .25s}
+.sl-tab:hover{background:rgb(255 255 255 / .03)}
+.sl-tab b{display:block;color:var(--text2);font-weight:600;font-size:1.02rem;line-height:1.35}
+.sl-tn{display:block;margin-bottom:6px;font:500 .74rem/1 var(--mono);letter-spacing:.12em;color:var(--acc-hi)}
+.sl-tb{display:grid;grid-template-rows:0fr;opacity:0;font-size:.94rem;line-height:1.55;transition:grid-template-rows .35s,opacity .35s,margin .35s}
+.sl-tb>span{overflow:hidden}
+.sl-tab.on{background:var(--surf2);border-color:var(--line2)}
+.sl-tab.on b{color:var(--text)}
+.sl-tab.on .sl-tb{grid-template-rows:1fr;opacity:1;margin-top:8px}
+.sl-view{scroll-margin-top:128px;position:relative;min-height:clamp(400px,42vw,580px);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  background:radial-gradient(90% 70% at 70% 0%,rgb(201 168 106 / .12),transparent 65%),var(--surf)}
+.sl-frame{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.025);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
+.sl-frame.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.sl-frame .sl-tag{left:22px;bottom:18px}
+
+/* ---------- C: editorial rows, pictures bleed off the page ---------- */
+.sl-v-c{--z:1.3;overflow:hidden}
+.sl-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(56px,8vw,110px)}
+.sl-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center}
+.sl-flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.sl-flip .sl-copy{order:2}
+.sl-copy .sl-n{background:none;padding:0;margin-bottom:14px}
+.sl-h3{font-weight:600;font-size:clamp(1.35rem,2.2vw,1.85rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
+.sl-h3 a{color:inherit;text-decoration:none}
+.sl-copy p{color:var(--muted);line-height:1.6;max-width:44ch}
+.sl-more{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--acc-hi);text-decoration:none;font-weight:500}
+.sl-more:hover svg{transform:translateX(3px)}
+.sl-more svg{transition:transform .2s}
+.sl-bleed{height:clamp(320px,34vw,470px);margin-right:calc((min(1200px,100vw - 40px) - 100vw) / 2);border-radius:20px 0 0 20px;
+  background:radial-gradient(80% 70% at 30% 10%,rgb(201 168 106 / .1),transparent 65%),var(--surf);border:1px solid var(--line);border-right:0}
+.sl-flip .sl-bleed{margin-right:0;margin-left:calc((min(1200px,100vw - 40px) - 100vw) / 2);border-radius:0 20px 20px 0;border:1px solid var(--line);border-left:0}
+.sl-bleed .sl-tag{left:24px;bottom:14px}
+.sl-flip .sl-bleed .sl-tag{left:auto;right:24px}
+.sl-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sl-card{border:1px solid var(--line);border-radius:18px;background:var(--surf);overflow:hidden;padding-bottom:22px;transition:border-color .25s,transform .25s}
+.sl-card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.sl-card .sl-pic{height:clamp(280px,30vw,400px);--z:.9;border-bottom:1px solid var(--line)}
+.sl-card .sl-pk{margin:18px 20px 6px;font:500 .74rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc-hi);min-height:1em}
+.sl-card .sl-h3,.sl-card p{margin-left:20px;margin-right:20px}
+.sl-card p{color:var(--muted);line-height:1.55;font-size:.95rem}
+.sl-pp{display:block;margin-top:8px;font:400 .95rem/1.3 var(--body);letter-spacing:0;color:var(--muted)}
+.sl-pp b{color:var(--text);font-weight:600;font-size:1.15rem}
+.sl-card .sl-pf{margin-top:10px;font-size:.85rem}
+/* C pictures fade away at the bottom like the hero's desktop screen. Each crop is cut from the real screen
+   and the fade eats its own bottom. */
+.sl-v-c .sl-img{-webkit-mask-image:linear-gradient(#000 var(--solid,70%),transparent);mask-image:linear-gradient(#000 var(--solid,70%),transparent)}
+/* the website: desktop site with the phone site in front of it, like the hero. The phone does not fade. */
+.sl-duo{--pw:min(26cqw,calc((100cqh - 66px) * 390 / 844))}
+.sl-duo .sl-duo-d{top:22px;left:22px;translate:none;width:calc(100cqw - 44px - var(--pw) * .5)}
+/* the phone is the owner's approved Phone C (style.css .phone-body) */
+.sl-duo-p{position:absolute;z-index:2;right:22px;top:44px;width:var(--pw);padding:4px;border-radius:20px;background:#040404;
+  box-shadow:0 0 0 1px rgb(201 168 106 / .75),0 36px 70px -28px rgb(0 0 0 / .85)}
+.sl-v-c .sl-duo-p .sl-img{position:static;display:block;width:100%;translate:none;border-radius:16px;box-shadow:none;-webkit-mask-image:none;mask-image:none}
+.sl-time{list-style:none;margin:0;padding:0;position:relative}
+.sl-time::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--acc),var(--line))}
+.sl-tl{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,3vw,40px);padding:26px 0;align-items:center}
+.sl-dot{width:23px;height:23px;border-radius:50%;border:1px solid var(--acc);background:var(--bg);box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 12px var(--acc)}
+.sl-tl .sl-tag{position:static;margin-bottom:14px}
+.sl-tl .sl-pic{height:clamp(320px,32vw,440px);border:1px solid var(--line);border-radius:16px;background:var(--surf);--z:.95}
+/* the Book online step: desktop and phone side by side (not overlapping), the desktop centered on the phone */
+.sl-pair{--gap:14px;--pw:min(30cqw,calc((100cqh - 44px) * 390 / 844))}
+.sl-pair .sl-duo-d{top:50%;translate:0 -50%;width:calc(100cqw - 44px - var(--pw) - var(--gap))}
+.sl-pair .sl-duo-p{top:22px}
+
+@media (max-width:980px){
+  .sl-bento-5{grid-template-columns:1fr 1fr}
+  .sl-bento-5 .sl-c0,.sl-bento-5 .sl-c1,.sl-bento-5 .sl-c2,.sl-bento-5 .sl-c3{grid-column:span 1}
+  .sl-bento-5 .sl-c4{grid-column:span 2}
+  .sl-flow,.sl-cards{grid-template-columns:1fr 1fr}
+}
+@media (max-width:859px){
+  .sl-lab{--z:.82}.sl-v-a,.sl-v-b,.sl-v-c{--z:.82}
+  .sl-switch{top:64px}
+  .sl-bento-5,.sl-bento-4{grid-template-columns:1fr}
+  .sl-bento-5 .sl-c4{grid-column:span 1}
+  .sl-stage{grid-template-columns:1fr}
+  .sl-view{min-height:360px;order:-1}
+  .sl-row,.sl-flip{grid-template-columns:1fr}
+  .sl-flip .sl-copy{order:0}
+  .sl-bleed,.sl-flip .sl-bleed{margin-right:-20px;margin-left:0;border-radius:18px 0 0 18px;border:1px solid var(--line);border-right:0;height:320px}
+  .sl-flip .sl-bleed .sl-tag{left:24px;right:auto}
+  .sl-tl{grid-template-columns:24px minmax(0,1fr)}
+  .sl-tl .sl-pic{grid-column:2}
+}
+@media (max-width:560px){.sl-flow,.sl-cards{grid-template-columns:1fr}
+  /* website pictures on phones: the desktop site runs full width, the phone site sits big over its lower right */
+  .sl-card .sl-pic.sl-duo{--pw:40cqw;height:calc((100vw - 40px) * 1.2)}
+  .sl-duo .sl-duo-d{top:16px;left:16px;width:calc(100cqw - 32px)}
+  .sl-duo-p{top:auto;right:16px;bottom:16px}
+  .sl-tl .sl-pic-site{height:min(480px,calc((100vw - 82px) * 1.45))}
+  .sl-tl .sl-pic.sl-pair{--gap:10px;--pw:34cqw;height:calc((100vw - 40px) * .34 * 844 / 390 + 34px)}
+  .sl-pair .sl-duo-d{top:50%;left:16px;width:calc(100cqw - 32px - var(--pw) - var(--gap))}
+  .sl-pair .sl-duo-p{top:16px;right:16px;bottom:auto}
+  /* CRM and LedgerPro pictures on phones: the screen runs off the card's right edge at a readable size, like the hero's desktop */
+  .sl-card :is(.sl-pic-today,.sl-pic-ledger){height:calc((100vw - 42px) * 1.7 * 562 / 1000 + 16px)}
+  .sl-card :is(.sl-pic-today,.sl-pic-ledger) .sl-img{left:16px;top:16px;translate:none;width:calc(170cqw)}
+  /* the phone line's screen: a tall box so the phone screen shows at about twice its old size */
+  .sl-card .sl-pic-phone{height:calc((100vw - 42px) * 1.45)}
+  /* how it fits together: the pictures use the full width under the dots, each box as tall as its picture */
+  .sl-tl .sl-pic{grid-column:1/-1;--z:1.2}.sl-tl .sl-img{--pad:12px}
+  .sl-tl .sl-pic-call-fit{height:calc((100vw - 64px) * 504 / 404 + 24px)}
+  .sl-tl .sl-pic-invoices{height:calc((100vw - 64px) * 402 / 716 + 24px)}
+  .sl-tl .sl-pic-ledger-fit{height:calc((100vw - 64px) * 426 / 298 + 24px)}}
+@media (prefers-reduced-motion:reduce){.sl-img,.sl-frame,.sl-tb,.sl-card,.sl-more svg{transition:none}.sl-cell:hover .sl-img,.sl-card:hover{transform:none}}

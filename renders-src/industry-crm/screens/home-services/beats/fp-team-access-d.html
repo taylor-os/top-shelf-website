@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team · Everline Home Services</title>
+<link rel="stylesheet" href="../../../kit/kit.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<style>
+  /* Laid out for a 1000x547 CSS viewport (render_beats.py scales it to 1600x876): keep text >= 15px, labels >= 14px.
+     desktop chrome shared by the beat screens: grouped nav, owner/company block, search */
+  :root { --sidebar: 204px; --dock: 44px; }
+  .side .brand { height: auto; align-items: flex-start; gap: 10px; padding: 12px 14px 8px; font-size: 15px; line-height: 19px; }
+  .side .brand img { width: 30px; height: 30px; display: block; margin-top: 1px; }
+  .side .brand small { display: block; font-size: 14px; font-weight: 400; line-height: 19px; color: var(--on-em-dim); margin-top: 3px; }
+  .nav { gap: 0; padding: 0 8px; }
+  .nav a { gap: 10px; padding: 4px 10px; font-size: 15px; line-height: 21px; border-radius: 10px; }
+  .nav a svg.i { width: 18px; height: 18px; }
+  .nav .sec { padding: 7px 10px 1px; font-size: 13.5px; line-height: 18px; letter-spacing: .06em; }
+  .nav .badge { height: 20px; min-width: 20px; line-height: 20px; font-size: 13px; }
+  .dock { padding-top: 10px; }
+  .dock .ph { width: 32px; height: 32px; }
+  .band { align-items: center; gap: 12px; padding: 12px 20px 8px; }
+  .band h1 { font-size: 26px; line-height: 32px; }
+  .band .search { display: flex; align-items: center; gap: 8px; width: 290px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+  .band .search svg { width: 18px; height: 18px; }
+  .page { padding: 4px 20px 12px; }
+
+  /* team and access */
+  .band .seats { margin-left: 10px; font-size: 15px; color: var(--muted); white-space: nowrap; }
+  .band .btn { font-size: 15px; min-height: 36px; padding: 0 14px; gap: 6px; }
+  .split { display: grid; grid-template-columns: 1fr 330px; gap: 12px; height: 479px; }
+  .people { overflow: hidden; display: flex; flex-direction: column; }
+  .people-h { display: flex; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); font-weight: 500; }
+  .people-h span:last-child { margin-left: auto; }
+  .pr { flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 11px; border-left: 3px solid transparent; }
+  .pr + .pr { border-top: 1px solid var(--line-soft); }
+  .pr .av { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; background: var(--tint); color: var(--ink-2); font-size: 14px; font-weight: 600; flex-shrink: 0; }
+  .pr .tx { flex: 1; min-width: 0; }
+  .pr b { display: flex; align-items: center; gap: 6px; font-size: 15.5px; line-height: 21px; font-weight: 600; white-space: nowrap; }
+  .pr small { display: flex; align-items: center; gap: 5px; font-size: 14px; line-height: 19px; color: var(--muted); white-space: nowrap; }
+  .pr b svg { width: 16px; height: 16px; color: var(--green-ink); }
+  .pr .chip { font-size: 13.5px; line-height: 19px; padding: 2px 10px; white-space: nowrap; }
+  .pr.sel { background: rgb(var(--b-500) / .10); border-left-color: rgb(var(--b-500)); }
+  .perm { display: flex; flex-direction: column; overflow: hidden; }
+  .perm-h { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .perm-h .av { width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center; background: rgb(var(--b-500) / .16); color: rgb(var(--b-700)); font-size: 14.5px; font-weight: 600; }
+  .perm-h b { display: block; font-size: 17px; line-height: 22px; font-weight: 600; }
+  .perm-h small { display: block; font-size: 14.5px; line-height: 20px; color: var(--muted); }
+  .grp { padding: 7px 14px 2px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); font-weight: 500; }
+  .sw-row { display: flex; align-items: center; gap: 10px; padding: 6px 14px; font-size: 15px; line-height: 20px; color: var(--ink); }
+  .sw-row > span:first-child { flex: 1; }
+  .sw { width: 38px; height: 22px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); position: relative; flex-shrink: 0; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 999px; background: var(--muted-2); }
+  .sw.on { background: rgb(var(--b-500)); border-color: rgb(var(--b-500)); }
+  .sw.on::after { left: 18px; background: var(--on-accent); }
+  .seg2 { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; font-size: 14px; }
+  .seg2 i { font-style: normal; padding: 3px 9px; color: var(--muted); }
+  .seg2 i.on { background: rgb(var(--b-500) / .18); color: rgb(var(--b-700)); font-weight: 600; }
+  .perm-f { margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+  .perm-f svg { width: 18px; height: 18px; color: var(--green-ink); }
+</style>
+</head>
+<body class="t-everline">
+<script src="../../../kit/icons.js"></script>
+<div class="app has-dock">
+
+  <aside class="side">
+    <div class="brand"><img src="../../../../../websites/everline-home-services/assets/logo-mark.svg" alt=""><span>Everline Home Services<small>Ray Ellis · Owner</small></span></div>
+    <nav class="nav">
+      <p class="sec">Every day</p>
+      <a><svg class="i"><use href="#home"/></svg><span class="lbl">Today</span></a>
+      <a><svg class="i"><use href="#calendar-days"/></svg><span class="lbl">Schedule</span></a>
+      <a><svg class="i"><use href="#wrench-screwdriver"/></svg><span class="lbl">Jobs</span></a>
+      <a><svg class="i"><use href="#users"/></svg><span class="lbl">Customers</span></a>
+      <a><svg class="i"><use href="#inbox"/></svg><span class="lbl">Inbox</span><span class="badge">2</span></a>
+      <p class="sec">Money</p>
+      <a><svg class="i"><use href="#document-text"/></svg><span class="lbl">Estimates</span></a>
+      <a><svg class="i"><use href="#banknotes"/></svg><span class="lbl">Invoices</span></a>
+      <p class="sec">Grow</p>
+      <a><svg class="i"><use href="#star"/></svg><span class="lbl">Reviews</span></a>
+      <a><svg class="i"><use href="#bolt"/></svg><span class="lbl">Automations</span></a>
+      <p class="sec">Setup</p>
+      <a class="on"><svg class="i"><use href="#user-group"/></svg><span class="lbl">Team</span></a>
+      <a><svg class="i"><use href="#cog-6-tooth"/></svg><span class="lbl">Settings</span></a>
+      <a><svg class="i"><use href="#question-mark-circle"/></svg><span class="lbl">Help</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="band">
+      <h1>Team</h1>
+      <span class="seats">5 people · plan covers 1 to 10</span>
+      <div class="right"><span class="btn primary"><svg class="i s4"><use href="#plus"/></svg>Invite someone</span></div>
+    </header>
+
+    <div class="page">
+      <div class="split">
+        <div class="card people">
+          <p class="people-h"><span>Person</span><span>Can see</span></p>
+          <div class="pr"><span class="av">RE</span><div class="tx"><b>Ray Ellis<svg class="i" aria-label="Two-step login on"><use href="#shield-check"/></svg></b><small>Owner</small></div><span class="chip brand">Everything</span></div>
+          <div class="pr"><span class="av">DR</span><div class="tx"><b>Dana Reyes<svg class="i" aria-label="Two-step login on"><use href="#shield-check"/></svg></b><small>Office manager</small></div><span class="chip blue">Everything</span></div>
+          <div class="pr"><span class="av">KD</span><div class="tx"><b>Kyle Danner<svg class="i" aria-label="Two-step login on"><use href="#shield-check"/></svg></b><small>Technician · HVAC</small></div><span class="chip ">Own jobs</span></div>
+          <div class="pr"><span class="av">MH</span><div class="tx"><b>Marcus Hale<svg class="i" aria-label="Two-step login on"><use href="#shield-check"/></svg></b><small>Technician · Plumbing</small></div><span class="chip ">Own jobs</span></div>
+          <div class="pr sel"><span class="av">TB</span><div class="tx"><b>Tia Brooks<svg class="i" aria-label="Two-step login on"><use href="#shield-check"/></svg></b><small>Technician · HVAC</small></div><span class="chip ">Own jobs</span></div>
+        </div>
+
+        <div class="card perm">
+          <div class="perm-h"><span class="av">TB</span><div><b>Tia Brooks</b><small>Technician · HVAC</small></div></div>
+          <p class="grp">Jobs and customers</p>
+          <div class="sw-row"><span>Jobs she can see</span><span class="seg2"><i>All</i><i class="on">Her own</i></span></div>
+          <div class="sw-row"><span>Send estimates and invoices</span><i class="sw on"></i></div>
+          <div class="sw-row"><span>Take card payments</span><i class="sw on"></i></div>
+          <p class="grp">Phone</p>
+          <div class="sw-row"><span>Calls and texts</span><i class="sw on"></i></div>
+          <div class="sw-row"><span>Hear every call and recording</span><i class="sw"></i></div>
+          <div class="sw-row"><span>Change phone settings</span><i class="sw"></i></div>
+          <div class="perm-f"><svg class="i"><use href="#shield-check"/></svg>Two-step login is on for Tia</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="dock"><span class="ph"><svg class="i s4"><use href="#phone"/></svg></span></aside>
+</div>
+</body>
+</html>

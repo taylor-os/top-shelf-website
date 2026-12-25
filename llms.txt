@@ -1,6 +1,6 @@
 # Top Shelf Business Solutions
 
-> The Top Shelf CRM books the job, texts the estimate and the invoice, and asks for the review. $99 a month covers up to 10 people, with no contract and free setup. Add a phone line, a website or LedgerPro when you want them.
+> The Top Shelf CRM books the job, texts the estimate and the invoice, and asks for the review. $99 a month covers up to 10 people, with no contract and free setup. Add a phone line or LedgerPro when you want them. We build websites too, with or without the CRM.
 
 Top Shelf sells four products: the Top Shelf CRM, a website, Top Shelf Phone and LedgerPro. Month to month, no contract. Phone (469) 833-3033, email contact@topshelfsolutions.io.
 
@@ -8,7 +8,7 @@ Top Shelf sells four products: the Top Shelf CRM, a website, Top Shelf Phone and
 
 - [Top Shelf CRM](https://www.topshelfsolutions.io/crm.html): Booking, dispatch, estimates, invoices, card payments and review requests in one app, with free setup. Price: $99 a month for 1 to 10 users, $199 a month for 11 to 25 users, call for pricing at 26 or more users or more than one location.
 - [Website](https://www.topshelfsolutions.io/websites.html): A custom site that works on a phone; with the CRM, every request lands in it. Buy it on its own or with the CRM. Price: $499 one time, with or without the CRM.
-- [Top Shelf Phone](https://www.topshelfsolutions.io/phone.html): One number for your whole team, with several extensions, call recordings, and AI call answering and booking on the phone line. Price: $99 a month per line, includes up to $99 of phone usage a month; anything over is billed as overage.
+- [Top Shelf Phone](https://www.topshelfsolutions.io/phone.html): Your business phone inside the CRM app, so there is no second app to download and nothing to copy from one app to the other. One number for your whole team, with several extensions, call recordings, and AI call answering and booking on the phone line. Price: $99 a month per line for the whole team, with 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes included, then 2.5¢ a talk minute, 1.5¢ a text and 10¢ an AI minute.
 - [LedgerPro](https://www.topshelfsolutions.io/ledgerpro.html): Bookkeeping that goes with your CRM. It isn't sold on its own. Price: $50 a month, only with the CRM.
 
 ## Good to know
@@ -35,27 +35,3 @@ Top Shelf sells four products: the Top Shelf CRM, a website, Top Shelf Phone and
 - [booking.html](https://www.topshelfsolutions.io/booking)
 - [privacy.html](https://www.topshelfsolutions.io/privacy.html)
 - [terms.html](https://www.topshelfsolutions.io/terms.html)
-- [industries/home-services-crm.html](https://www.topshelfsolutions.io/industries/home-services-crm.html)
-- [industries/home-services-website.html](https://www.topshelfsolutions.io/industries/home-services-website.html)
-- [industries/car-lots-crm.html](https://www.topshelfsolutions.io/industries/car-lots-crm.html)
-- [industries/car-lots-website.html](https://www.topshelfsolutions.io/industries/car-lots-website.html)
-- [industries/auto-repair-crm.html](https://www.topshelfsolutions.io/industries/auto-repair-crm.html)
-- [industries/auto-repair-website.html](https://www.topshelfsolutions.io/industries/auto-repair-website.html)
-- [industries/auto-detailing-crm.html](https://www.topshelfsolutions.io/industries/auto-detailing-crm.html)
-- [industries/auto-detailing-website.html](https://www.topshelfsolutions.io/industries/auto-detailing-website.html)
-- [industries/real-estate-crm.html](https://www.topshelfsolutions.io/industries/real-estate-crm.html)
-- [industries/real-estate-website.html](https://www.topshelfsolutions.io/industries/real-estate-website.html)
-- [industries/fitness-crm.html](https://www.topshelfsolutions.io/industries/fitness-crm.html)
-- [industries/fitness-website.html](https://www.topshelfsolutions.io/industries/fitness-website.html)
-- [industries/salon-spa-crm.html](https://www.topshelfsolutions.io/industries/salon-spa-crm.html)
-- [industries/salon-spa-website.html](https://www.topshelfsolutions.io/industries/salon-spa-website.html)
-- [industries/restaurants-crm.html](https://www.topshelfsolutions.io/industries/restaurants-crm.html)
-- [industries/restaurants-website.html](https://www.topshelfsolutions.io/industries/restaurants-website.html)
-- [industries/medical-dental-crm.html](https://www.topshelfsolutions.io/industries/medical-dental-crm.html)
-- [industries/medical-dental-website.html](https://www.topshelfsolutions.io/industries/medical-dental-website.html)
-- [industries/legal-crm.html](https://www.topshelfsolutions.io/industries/legal-crm.html)
-- [industries/legal-website.html](https://www.topshelfsolutions.io/industries/legal-website.html)
-- [industries/retail-crm.html](https://www.topshelfsolutions.io/industries/retail-crm.html)
-- [industries/retail-website.html](https://www.topshelfsolutions.io/industries/retail-website.html)
-- [industries/vet-crm.html](https://www.topshelfsolutions.io/industries/vet-crm.html)
-- [industries/vet-website.html](https://www.topshelfsolutions.io/industries/vet-website.html)

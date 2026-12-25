@@ -1,0 +1,90 @@
+/* The site's look on every page (Taylor's pick 2026-12-12): the pre-redesign style over style.css.
+   Espresso ground, ivory text, gold as a precision accent, DM Serif Display + DM Sans.
+   Values from the old assets/site.css (commit 74936149). */
+:root.classic, :root.classic[data-theme]{
+  --bg:#0B0906; --bg2:#100C08; --surf:#100C08; --surf2:#15100B;
+  --line:rgba(201,168,106,.16); --line2:rgba(201,168,106,.30);
+  --text:#F4F0E8; --text2:#CFC7B8; --muted:#98907F;
+  --acc:#C9A86A; --acc-hi:#E4C98A; --acc-ink:#160f06;
+  --btn:#C9A86A; --btn-hi:#E4C98A; --btn-ink:#160f06;
+  --disp:"DM Serif Display",Georgia,serif; --body:"DM Sans",system-ui,sans-serif; --mono:"DM Sans",system-ui,sans-serif;
+  color-scheme:dark; font-synthesis-weight:none; /* DM Serif Display has one weight: never fake a bold */
+}
+.classic body{
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(201,168,106,.05), transparent 55%),
+    radial-gradient(100% 100% at 50% 120%, rgba(0,0,0,.5), transparent 60%),
+    #0B0906 fixed;
+  color:#CFC7B8; font-family:var(--body); font-weight:400; line-height:1.7; letter-spacing:.01em;
+}
+.classic :is(h1,h2,h3,h4,.tsc-head b){font-weight:400;letter-spacing:-.01em}
+.classic h1{line-height:1.04}
+.classic .eyebrow{font:400 .72rem/1 var(--body);letter-spacing:.34em;color:#C9A86A;display:inline-flex;align-items:center;gap:.9rem}
+.classic .eyebrow::before{content:"";width:26px;height:1px;background:#C9A86A;opacity:.6}
+.classic .btn{font:400 .9rem/1 var(--body);letter-spacing:.06em;padding:0 2rem}
+.classic .btn-sm{padding:0 1.35rem;font-size:.82rem}
+.classic .btn-main{color:#160f06;border:1px solid rgba(228,201,138,.6);
+  background:linear-gradient(180deg,#E4C98A,#C9A86A 58%,#A98A4E);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px -8px rgba(201,168,106,.5),0 2px 6px -2px rgba(0,0,0,.4)}
+.classic .btn-main:hover{border-color:#E4C98A;transform:translateY(-3px);filter:brightness(1.05);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 40px -10px rgba(201,168,106,.72),0 5px 12px -4px rgba(0,0,0,.45)}
+.classic .btn-ghost{background:rgba(233,228,218,.03);color:#F4F0E8;border-color:rgba(201,168,106,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.classic .btn-ghost:hover{color:#E4C98A;border-color:#C9A86A;transform:translateY(-3px);background:rgba(201,168,106,.09)}
+.classic .theme-btn{display:none} /* the old site was dark only */
+/* inner pages: the same label, sample name and button note as the homepage (they outrank .classic in style.css) */
+:root.classic[data-fx] .hero-page .eyebrow{font:400 .72rem/1.3 var(--body);letter-spacing:.34em}
+.classic [data-biz].h3{font-family:var(--disp);font-weight:400;letter-spacing:-.01em}
+.classic .hero:not(:has(.hero-stage)){padding-bottom:min(12vw,110px)} /* room at the foot of the hero */
+.classic .hero:not(:has(.hero-stage))>.wrap{position:relative;z-index:1} /* keeps the note under the buttons above the fade */
+.classic .hero-page:not(:has(.hero-stage)) h1{font-size:clamp(2.2rem,4.5vw,4rem);max-width:22ch} /* long headlines: keeps the buttons on the first screen */
+/* industries: the picker is the hero, so it sits right under the headline */
+.classic .hero-pick.hero-page:not(:has(.hero-stage)){padding-bottom:0}
+.classic .hero-pick+.syb-sec{padding-top:clamp(18px,2.4vw,34px)}
+.hero-pick+.syb-sec .syb-l{margin-top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;text-transform:none;letter-spacing:0;font-size:1rem;color:var(--text2)}
+.hero-pick+.syb-sec .syb-show{border-top:0;padding-top:0;margin-top:22px}
+.syb-play{min-height:44px;min-width:96px;border-radius:99px;border:1px solid var(--line2);background:none;color:var(--text2);font:400 .88rem/1 var(--body);cursor:pointer}
+.syb-play:hover{border-color:var(--acc-hi);color:var(--acc-hi)}
+/* the floating buttons stay off a scene while it is on screen (heroes.js, picker.js) */
+.hs-on .sq-tab{visibility:hidden}
+@media (max-width:1300px){.hs-on .tsc-fab:not([aria-expanded=true]){visibility:hidden}}
+/* industries */
+.syb-biz [data-line]{display:block;margin-top:6px;color:var(--text2);font:400 1.02rem/1.5 var(--body)}
+.syb-shots .dev-phone{display:none}.syb-chip{transition:border-color .2s,background-color .2s,color .2s}
+.hero-pick .eyebrow{display:none}.syb-crm .lap-screen{position:relative;overflow:hidden;padding:0;border:solid #060606;border-width:7px 7px 10px}.syb-crm img{-webkit-mask-image:none;transition:transform 1.4s cubic-bezier(.5,0,.15,1);transform-origin:0 0;transform:scale(var(--z)) translate(calc(var(--x)*-100%),calc(var(--y)*-100%))}
+.syb-shots.wide .syb-crm img{transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){.syb-crm img{transition:none}}
+/* the gold glow fades out instead of stopping in a line */
+.classic .hero.hero-pick{background:none}.hero-pick .lede{text-wrap:balance}.hero-pick::after{display:none}.hero-pick .hero-bg{-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+.syb-top{display:grid;gap:16px}.syb-top .ctas{margin:0;align-items:center}.syb-ai{margin:0;font-size:.92rem;line-height:1.5;color:var(--text2)}.syb-ai[hidden]{display:none}.syb-site{display:grid;gap:12px;align-content:start}.syb-site p{margin:0}.classic .syb-site .h3{font-family:var(--disp);font-weight:400}.syb .more{margin:0;color:var(--acc-hi);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}.classic .syb .sample-tag{font-size:.95rem;color:var(--text2)}.syb{position:relative}.syb-l{display:flex;gap:10px;margin:0}.syb-sel{display:none}
+/* what to look at, once the screen has moved in */
+.syb-ring{position:absolute;left:var(--rl);top:var(--rt);width:var(--rw);height:var(--rh);border:3px solid #E4C98A;border-radius:10px;box-shadow:0 0 0 2px #0008,0 0 26px #e4c98a88;transition:opacity .4s 1.2s;pointer-events:none}.syb-tip{position:relative;z-index:2;height:0;margin:0;pointer-events:none;transition:opacity .4s 1.2s}.syb-tip b{display:block;position:absolute;left:var(--tl);top:0;transform:translateX(-50%);padding:7px 14px;border-radius:99px;background:#E4C98A;color:#160f06;font:600 1rem/1.15 var(--body);white-space:nowrap}.syb-tip b+b{display:none}.syb-shots.wide .syb-tip{opacity:0;transition:none}.syb-shots.wide .syb-ring{opacity:0;transition:none}
+@media (min-width:860px){.hero-pick .hero-in{display:block}.classic .hero-pick h1.h1{max-width:none}.hero-pick .lede{margin-top:10px;max-width:none}.syb-sec{padding-top:18px}.syb-l{position:absolute;right:0;top:52px;margin:0;z-index:1}.hero-pick+.syb-sec .syb-chips{margin-top:0}
+  .syb-show{--lw:min(100%,var(--dl));display:grid;grid-template-columns:minmax(190px,1fr) min(100% - 218px,var(--dl));gap:56px 28px;margin-top:16px;padding-top:0;border:0}.classic .syb-shots{display:contents}.syb-top{align-content:start}.syb-top .ctas{display:grid;justify-items:start;gap:8px}.syb-crm{grid-column:2;grid-row:1;justify-self:end;width:var(--lw)}.syb-web{grid-column:2;grid-row:2;justify-self:end;width:var(--lw)}.syb-site{grid-column:1;grid-row:2;align-self:center}
+  .classic .hero-pick.hero-page:not(:has(.hero-stage)){padding-top:clamp(22px,2.2vw,32px)}.classic .hero-pick.hero-page h1{font-size:clamp(2.3rem,3.5vw,3.3rem)}}
+@media (max-width:859px){.syb-shots .dev-lap{display:none}.syb-shots .dev-phone{display:block;margin:0 auto}}
+@media (max-width:859px){.hero-pick+.syb-sec .syb-chips{display:none}.syb-sel{display:block;flex:1;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--acc);background:var(--bg,#0e0b07);color:var(--text);font:500 1.02rem/1 var(--body)}.syb-l{margin-top:6px}
+  .syb-show{display:flex;flex-direction:column}.syb-top,.syb-shots{display:contents}.syb-crm-m{order:2}.syb-top .ctas{order:3;margin-top:16px;align-items:center}.syb-ai{order:4;margin-top:12px}.syb-site{order:5;margin-top:34px}.syb-web-m{order:6;margin-top:16px!important}.hero-pick+.syb-sec .syb-show{margin-top:14px}
+  .hero-pick .lede{font-size:1rem;line-height:1.5;margin-top:10px}.classic .hero-pick h1{font-size:1.72rem}}
+@media (min-width:960px){#next .contact-aside{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:64px;align-items:start}}
+.syb-show{scroll-margin-top:84px}
+@media (max-width:859px){.hero-pick.hero-page{padding-top:22px}.syb-top .ctas{flex-wrap:nowrap;gap:8px}.syb-top .ctas .btn{padding-left:15px;padding-right:15px;white-space:nowrap;font-size:.86rem;letter-spacing:0}}
+@media (min-width:860px){.syb-shots .syb-tip{grid-column:2;grid-row:1;justify-self:end;align-self:start;width:var(--lw)}.syb-shots .syb-crm{margin-top:42px}}
+/* phones: the same ring and label on the phone screen */
+@media (max-width:859px){.syb-crm-m .phone-body{position:relative}.syb-crm-m .syb-ring{left:var(--ml);top:var(--mt);width:var(--mw);height:var(--mh)}.syb-shots .syb-tip{order:1;height:34px;margin:14px 0 12px;text-align:center}.syb-shots .syb-tip b{display:none;position:static;transform:none}.syb-shots .syb-tip b+b{display:inline-block}}
+/* small phones: the logo, the button and the menu stay on one row */
+@media (max-width:420px){.top-in{flex-wrap:nowrap;gap:8px}.classic .top .btn-sm{padding:0 .95rem;white-space:nowrap;letter-spacing:.02em}.top .menu-btn{padding:0 11px;gap:6px}.top .logo{gap:7px;font-size:1rem;white-space:nowrap}.top .logo img{width:30px;height:30px}}
+@media (max-width:345px){.top .logo span{position:absolute;clip-path:inset(50%)}}
+.bmore summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}.bmore summary::-webkit-details-marker{display:none}.bmore summary::after{content:"+";flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--acc);border-radius:50%;color:var(--acc-hi);font-size:1.5rem;line-height:1}.bmore[open] summary::after{content:"\2212"}.bmore summary .h2{margin:0}
+
+.cf-safe{margin:10px 0 0;text-align:center;font-size:.92rem;color:var(--text2)}.classic .cf-consent label{font-size:.9rem;line-height:1.5;color:var(--text2)}
+@media (min-width:1024px){.contact-shot img{max-height:calc(100svh - 470px);min-height:220px;object-fit:cover;object-position:top}}
+@media (min-width:1024px){.cf-safe{display:none}}
+/* industries: the visitor's kind of business is the headline, the sample's name is small */
+.classic .syb .syb-biz [data-biz]{display:block;font:500 .95rem/1.4 var(--body);color:var(--text2)}.classic .syb .syb-biz [data-line]{margin-top:2px;color:var(--text);font-size:1.12rem}
+/* industries on a short laptop: less above the screen, more of the screen */
+@media (min-width:860px) and (max-height:800px){.classic .hero-pick.hero-page:not(:has(.hero-stage)){padding-top:14px}.classic .hero-pick.hero-page h1{font-size:2rem}.hero-pick .lede{margin-top:4px;font-size:1rem}.hero-pick+.syb-sec{padding-top:12px!important}.syb-chip{min-height:38px;padding:8px 13px;font-size:.88rem}.syb-show{margin-top:10px!important}}
+.syb-tip b{font-size:1.12rem;padding:9px 18px;box-shadow:0 6px 20px #000a}.syb-tip b::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+@media (max-width:1023px){.syb-shots .syb-tip b{position:relative;left:0}.syb-shots .syb-tip b+b{font-size:1.02rem;padding:8px 16px}}
+/* industries: a second ring a few seconds in (salon deposit, then her formula; the paid text after the 2 AM booking) */
+.syb-shots.two .syb-ring{left:var(--rl2,var(--rl));top:var(--rt2,var(--rt));width:var(--rw2,var(--rw));height:var(--rh2,var(--rh));transition:left .6s,top .6s,width .6s,height .6s}@media (min-width:1024px){.syb-shots.two .syb-tip b{left:var(--tl2,var(--tl))}}
+@media (max-width:859px){.syb-shots.two .syb-crm-m .syb-ring{left:var(--ml2,var(--ml));top:var(--mt2,var(--mt));width:var(--mw2,var(--mw));height:var(--mh2,var(--mh))}.hero-pick .pk-price{display:none}}

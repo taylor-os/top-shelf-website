@@ -36,6 +36,10 @@ function leadUrl(action, loc) {
   return local ? loc.origin + String(action).replace(/^https?:\/\/[^\/]+/, "") : action;
 }
 
+function isLiveHost(hostname) {
+  return /(^|\.)topshelfsolutions\.io$/.test(String(hostname || ""));
+}
+
 function leadPayload(fields, spend, page) {
   var note = (fields.need || "").trim();
   var picked = fields.interests || [];
@@ -56,7 +60,7 @@ function leadPayload(fields, spend, page) {
   return payload;
 }
 
-if (typeof module === "object" && module.exports) module.exports = { leadUrl: leadUrl, leadPayload: leadPayload, wantFromQuery: wantFromQuery, readReply: readReply };
+if (typeof module === "object" && module.exports) module.exports = { isLiveHost: isLiveHost, leadUrl: leadUrl, leadPayload: leadPayload, wantFromQuery: wantFromQuery, readReply: readReply };
 
 if (typeof document !== "undefined") {
   (function () {
@@ -71,6 +75,45 @@ if (typeof document !== "undefined") {
       var box = form.querySelector('input[name="interests"][value="' + k + '"]');
       if (box) box.checked = true;
     });
+    // someone who came for a website reads about the website, not the free CRM setup
+    if (/[?&]want=website(&|$)/.test(location.search)) document.documentElement.classList.add("want-web");
+    // the trade and team size picked on another page come along
+    try {
+      [["industry", "ts-trade"], ["users", "ts-size"]].forEach(function (p) {
+        var v = localStorage.getItem(p[1]), s = form.elements[p[0]];
+        if (v && [].some.call(s.options, function (o) { return o.value === v; })) s.value = v;
+      });
+      var need = form.elements.need, ph = JSON.parse(need.getAttribute("data-ph"))[localStorage.getItem("ts-trade")];
+      if (ph) need.placeholder = ph;
+      // the total they built on Pricing, with the same boxes ticked
+      var built = JSON.parse(sessionStorage.getItem("ts-build")), line = form.querySelector(".cf-build");
+      if (built && line && !/want=website/.test(location.search)) {
+        var names = { crm: "CRM", phone: "phone line", ledgerpro: "LedgerPro", website: "website" };
+        var items = built.want.map(function (k) { return names[k]; }).join(", ");
+        line.textContent = built.total; line.hidden = false;
+        line.appendChild(document.createElement("small")).textContent = "Your total from Pricing: " + items + "." + (built.want.indexOf("phone") > 0 ? " Phone use past the included amounts costs extra. The rates are on the Pricing page." : "");
+        built.want.forEach(function (k) { var b = form.querySelector('input[name="interests"][value="' + k + '"]'); if (b) b.checked = true; });
+        // the total only stands while the form still says what it was built from
+        var kept = [].slice.call(line.childNodes), same = true, boxes = [].slice.call(form.querySelectorAll('input[name="interests"]'));
+        var sync = function () {
+          var now = form.elements.users.value === built.size && boxes.every(function (b) { return b.checked === (built.want.indexOf(b.value) !== -1); });
+          if (now === same) return;
+          same = now; line.textContent = "";
+          if (now) { kept.forEach(function (n) { line.appendChild(n); }); return; }
+          var s = line.appendChild(document.createElement("small")), a = document.createElement("a");
+          a.href = "pricing.html"; a.textContent = "See your new total on Pricing";
+          s.append("You changed your picks. ", a);
+        };
+        form.addEventListener("change", sync); sync();
+      }
+      // the sample website for that trade, next to the form
+      var sample = function (slug) {
+        var mine = document.querySelector('.contact-shot img[data-slug="' + slug + '"]');
+        if (mine) [].forEach.call(document.querySelectorAll(".contact-shot img"), function (x) { x.hidden = x !== mine; });
+      };
+      sample(localStorage.getItem("ts-trade"));
+      form.elements.industry.addEventListener("change", function () { sample(this.value); });
+    } catch (e) {}
 
     function fail(msg) {
       lead.textContent = msg;
@@ -93,6 +136,13 @@ if (typeof document !== "undefined") {
         users: f.get("users"), need: f.get("need"), industry: f.get("industry"),
         sms_consent: f.get("sms_consent"), interests: f.getAll("interests")
       }, spend, location.pathname);
+
+      // Only the live site sends a real lead. Anywhere else (localhost, a file, a preview) nothing leaves the page.
+      if (!isLiveHost(location.hostname)) {
+        console.info("Contact form: not on topshelfsolutions.io, so nothing was sent.", payload);
+        location.href = "thank-you.html";
+        return;
+      }
 
       fetch(leadUrl(form.action, location), {
         method: "POST",

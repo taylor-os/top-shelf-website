@@ -10,9 +10,9 @@
     "cta_primary": "Try the CRM",
     "cta_primary_href": "contact.html?want=crm",
     "cta_website_href": "contact.html?want=website",
-    "cta_primary_note": "Fill out a short form. We call you, then send you a demo.",
+    "cta_primary_note": "Free setup. No contract. We call, then send a demo.",
     "cta_website": "Get a website, $499",
-    "cta_website_note": "Fill out a short form and say you want a website. We call you to talk it through.",
+    "cta_website_note": "Fill out a short form. We call you to talk it through.",
     "cta_secondary": "Call or text (469) 833-3033",
     "cta_secondary_href": "sms:+14698333033",
     "based_in": "Based in DFW, Texas."
@@ -21,16 +21,203 @@
   "home": {
     "eyebrow": "The Top Shelf CRM, built in DFW",
     "h1": "One flat plan price. No contract. An app your whole team can use.",
-    "sub": "The Top Shelf CRM books the job, texts the estimate and the invoice, and asks for the review. $99 a month covers up to 10 people, with no contract and free setup. Add a phone line, a website or LedgerPro when you want them.",
+    "sub": "The Top Shelf CRM books the job, texts the estimate and the invoice, and asks for the review. $99 a month covers up to 10 people, with no contract and free setup. Add a phone line or LedgerPro when you want them. We build websites too, with or without the CRM.",
     "proof_points": [
       "One flat plan price",
       "Month to month, no contract",
       "Free setup",
       "We bring your customer list over"
     ],
+    "scene": {
+      "label": "Sample call on a Top Shelf Phone line",
+      "time": "9:04 PM",
+      "incoming": "Calling…",
+      "answered": "AI assistant answered",
+      "ai": "AI",
+      "caller": "Caller",
+      "lines": [
+        {
+          "who": "ai",
+          "text": "Hi, you've reached Everline Home Services. I'm an AI assistant, and I can get you on the schedule."
+        },
+        {
+          "who": "caller",
+          "text": "Our AC stopped blowing cold air tonight."
+        },
+        {
+          "who": "ai",
+          "text": "Sorry to hear that. What's the address?"
+        },
+        {
+          "who": "caller",
+          "text": "2716 Maple Bend Lane in Frisco."
+        },
+        {
+          "who": "ai",
+          "text": "I can send someone Thursday at 9 AM or 1 PM. Which works better?"
+        },
+        {
+          "who": "caller",
+          "text": "9 AM, please."
+        },
+        {
+          "who": "ai",
+          "text": "You're booked for Thursday at 9 AM. Thanks for calling Everline."
+        }
+      ],
+      "ended": "Call ended. Booked for Thursday, 9:00 AM.",
+      "crm": {
+        "window": "Everline Home Services · Top Shelf CRM",
+        "nav": [
+          [
+            "Today",
+            "gauge"
+          ],
+          [
+            "Schedule",
+            "calendar"
+          ],
+          [
+            "Jobs",
+            "wrench"
+          ],
+          [
+            "Customers",
+            "contact-card"
+          ],
+          [
+            "Inbox",
+            "chat-bubbles"
+          ],
+          [
+            "Estimates",
+            "file-text"
+          ],
+          [
+            "Invoices",
+            "receipt"
+          ],
+          [
+            "Reviews",
+            "star"
+          ]
+        ],
+        "title": "Schedule",
+        "day": "Thursday",
+        "search": "Search customers, jobs, addresses",
+        "views": [
+          "Day",
+          "Week"
+        ],
+        "hours": [
+          "8 AM",
+          "9 AM",
+          "10 AM",
+          "11 AM",
+          "12 PM",
+          "1 PM",
+          "2 PM"
+        ],
+        "open": "Open",
+        "job": {
+          "s": 1,
+          "d": 1,
+          "time": "9 to 10 AM",
+          "name": "Dana Ruiz",
+          "need": "AC not cooling",
+          "tag": "Booked by AI",
+          "addr": "2716 Maple Bend Ln, Frisco",
+          "tech": "Kyle Danner"
+        },
+        "techs": [
+          {
+            "name": "Kyle Danner",
+            "role": "HVAC",
+            "jobs": [
+              {
+                "s": 0,
+                "d": 1,
+                "time": "8 to 9 AM",
+                "name": "Luis Ramirez",
+                "need": "Furnace tune-up"
+              },
+              {
+                "s": 2.5,
+                "d": 1.5,
+                "time": "10:30 AM to 12 PM",
+                "name": "Elena Price",
+                "need": "Heat pump check"
+              },
+              {
+                "s": 4.5,
+                "d": 1.5,
+                "time": "12:30 to 2 PM",
+                "name": "Nina Patel",
+                "need": "AC tune-up"
+              }
+            ]
+          },
+          {
+            "name": "Tia Brooks",
+            "role": "HVAC",
+            "jobs": [
+              {
+                "s": 0,
+                "d": 1.5,
+                "time": "8 to 9:30 AM",
+                "name": "Ben Whitaker",
+                "need": "Furnace repair"
+              },
+              {
+                "s": 1.5,
+                "d": 1.5,
+                "time": "9:30 to 11 AM",
+                "name": "Victor Hayes",
+                "need": "Thermostat swap"
+              },
+              {
+                "s": 4,
+                "d": 1,
+                "time": "12 to 1 PM",
+                "name": "Grant Wallace",
+                "need": "AC tune-up"
+              }
+            ]
+          },
+          {
+            "name": "Marcus Hale",
+            "role": "Plumbing",
+            "jobs": [
+              {
+                "s": 0,
+                "d": 3,
+                "time": "8 to 11 AM",
+                "name": "Maria Okafor",
+                "need": "Water heater install"
+              },
+              {
+                "s": 3.5,
+                "d": 2,
+                "time": "11:30 AM to 1:30 PM",
+                "name": "Hannah Cole",
+                "need": "Disposal replacement"
+              }
+            ]
+          }
+        ],
+        "list_h": "Kyle Danner · Thursday",
+        "toast": {
+          "h": "AI answered a call",
+          "time": "9:04 PM",
+          "body": "Dana Ruiz's AC stopped cooling tonight. Booked with Kyle for Thursday at 9 AM."
+        }
+      },
+      "transcript": "On the call",
+      "duration": "1:12"
+    },
     "sections": {
       "products": {
-        "eyebrow": "What we sell",
+        "eyebrow": "What we offer",
         "h": "Four products. Start with the CRM.",
         "body": "The CRM is the plan. The website works on its own or with it. The phone line and LedgerPro are add-ons to the CRM.",
         "add_label": "Add to your CRM",
@@ -66,7 +253,7 @@
           },
           {
             "label": "Paid add-ons",
-            "problem": "Answering calls with AI costs extra. So do the review tool, the texting and the website chat.",
+            "problem": "The review tool costs extra. So do the texting and the website chat.",
             "answer": "Missed-call text back, booking, invoices by text, card payments, review requests and the website chatbot are all in the plan. Add-ons are your choice: a phone line, {phone_price} a month per line, with the AI receptionist included and up to {phone_price} of usage covered (anything over is billed as overage), and LedgerPro, {ledger_price} a month."
           }
         ],
@@ -89,10 +276,10 @@
         "h": "How the pieces connect.",
         "body": "Your website, your calls and texts, and your jobs all end up in the CRM.",
         "steps": [
-          {"title": "The website brings the lead", "body": "Every request someone sends from your site lands in the CRM."},
-          {"title": "Calls and texts land there too", "body": "With a phone line, the calls and texts from your customers sit in the same inbox as the rest of the job."},
-          {"title": "The job gets booked and paid", "body": "Put it on the schedule, text the estimate and the invoice, and take the card."},
-          {"title": "LedgerPro keeps the books", "body": "LedgerPro is the bookkeeping add-on for CRM customers. The feed that sends CRM payments and invoices into it is being built."}
+          {"title": "The website brings the lead", "pill": "Request sent", "body": "Every request someone sends from your site lands in the CRM."},
+          {"title": "Calls and texts land there too", "pill": "Call answered", "body": "With a phone line, the calls and texts from your customers sit in the same inbox as the rest of the job."},
+          {"title": "The job gets booked and paid", "pill": "Booked and paid", "body": "Put it on the schedule, text the estimate and the invoice, and take the card."},
+          {"title": "LedgerPro keeps the books", "pill": "In the books", "body": "LedgerPro is the bookkeeping add-on for CRM customers. Payments and invoices from the CRM flow into it, ready to match to your bank."}
         ],
         "fine": "The phone line and LedgerPro are add-ons to the CRM. The website works with or without it."
       },
@@ -128,7 +315,7 @@
       "pricing": {
         "h": "One flat plan price. No contract.",
         "body": "Month to month, with no setup fee. We set it up and bring your customer list over for free. You pay by team size, and everyone gets the whole CRM.",
-        "example": "A crew of 6 with one phone line pays $99 a month for the plan, plus $99 a month for the line.",
+        "example": "A crew of 6 with one phone line pays $99 a month for the plan, plus $99 a month for the line. The line includes up to $99 of usage, and anything over is billed as overage.",
         "link_label": "See the full pricing",
         "addons": "Optional: LedgerPro bookkeeping, $50 a month. Card processing runs through Helcim, or your own processor if it can be ported in. Rates on request."
       },
@@ -175,11 +362,11 @@
 
   "crm": {
     "eyebrow": "The Top Shelf CRM",
-    "h1": "Everything your customers need from you, done from one app.",
-    "sub": "Answer the call, send the estimate, text the invoice, get paid on the customer's phone and ask for the review. It all happens in one place for one flat plan price, month to month.",
+    "h1": "Booked, approved and paid, all by text.", "h1_by": {"salon-spa": "Tired of no-shows? Take the deposit, send the reminder.", "auto-repair": "Estimates approved and cars paid for, all by text."},
+    "sub": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo.", "sub_by": {"salon-spa": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo.", "auto-repair": "$99 a month for 1 to 10 people, $199 for 11 to 25. Free setup, no contract. We call you, then send a demo."},
     "benefit_groups": [
       {
-        "title": "Never miss a job",
+        "title": "Never miss a job", "title_by": {"salon-spa": "Never miss a booking"},
         "intro": "Most work starts with a phone call. The CRM makes sure that call goes somewhere, even when your hands are full or the shop is closed.",
         "benefits": [
           {"title": "An AI receptionist on your phone line", "body": "On your phone line, it answers 24/7, takes the caller's details and puts the job on your calendar. It tells callers it's an AI. It takes a message, and only a keypad extension reaches a person on your team.", "screen_hint": "ai-call-texts"},
@@ -243,7 +430,7 @@
           {"n": "74%", "text": "look for reviews from the last three months.", "src": "BrightLocal Local Consumer Review Survey, 2026", "href": "https://www.brightlocal.com/research/local-consumer-review-survey/"}
         ],
         "benefits": [
-          {"title": "Asked when the job is done", "body": "Set it up once and the CRM texts your review link as soon as a job is finalized, so nobody has to remember. You can still send one by hand with a tap.", "screen_hint": "reviews"},
+          {"title": "Asked when the job is done", "body": "Set it up once and the CRM texts your review link as soon as a job is finalized, so nobody has to remember. You can still send one by hand with a tap.", "screen_hint": "review-request"},
           {"title": "Reply to your reviews", "body": "Write your review replies right in the app.", "screen_hint": "owner-home"}
         ]
       },
@@ -360,7 +547,7 @@
     "ours": {
       "name": "Top Shelf",
       "price": "$198 a month",
-      "math": "$99 plan (1 to 10 users) + $99 for one phone line",
+      "math": "$99 plan (1 to 10 users) + $99 for one phone line, which includes up to $99 of usage (anything over is billed as overage)",
       "items": [
         "Month to month, no contract, no setup fee",
         "Free setup, and we bring your customer list over",
@@ -457,8 +644,8 @@
 
   "websites": {
     "eyebrow": "Professional websites",
-    "h1": "A website that works on a phone, and sends every lead into your CRM when you have one.",
-    "sub": "We design and build a custom site for your business for $499, one time. It's built so Google can read it, and with the CRM, every request someone sends from it lands in the Top Shelf CRM.",
+    "h1": "A custom website for your business, $499 one time.", "h1_by": {"salon-spa": "A website as good as your work, $499 one time.", "auto-repair": "A website your shop can be proud of, $499 one time."},
+    "sub": "No monthly fee to us. You own it and pay for its hosting directly. With the CRM, an AI chat answers questions and books.",
     "includes": [
       {"title": "A custom design, built by us", "body": "We design the site around your business, and it works on any phone."},
       {"title": "Built so Google can read it", "body": "Clear page titles, descriptions, headings and structure, so Google can tell what you do. This is part of the build. It isn't an ongoing SEO service."},
@@ -471,6 +658,7 @@
       "h": "Just want a website?",
       "body": "You can buy the website on its own. It's $499, paid once, and you don't need the CRM."
     },
+    "chat_note": "Yours is built for your business; these are samples. The AI chat comes with the CRM, {crm} a month for 1 to 10 people or {big} for 11 to 25. The website is {site} one time and works without it.",
     "with_crm": {
       "h": "Pair it with the CRM",
       "body": "With the CRM, every request someone sends from your site lands in it, ready for a call back. The AI chat on your website can book appointments into the CRM too, and that works without the phone plan. AI call answering needs the phone line."
@@ -508,8 +696,12 @@
 
   "phone": {
     "eyebrow": "Top Shelf Phone",
-    "h1": "One business number for your whole team, inside the CRM.",
-    "sub": "Top Shelf Phone is {price} a month per line. One line covers a team with several extensions, and another number is another {price}.",
+    "h1": "Miss a call and still catch the customer.", "h1_by": {"salon-spa": "Hands in color? The phone still gets answered.", "auto-repair": "Under a car? The phone still gets answered."},
+    "sub": "The AI answers when you can't and books it on your calendar.",
+    "price_note": "$198 a month for the CRM and one line, for 1 to 10 people. Up to {price} of usage included, and anything over is billed as overage.",
+    "price_big": "For 11 to 25 people, the CRM is $199 a month, plus {price} per line. Up to {price} of usage included, and anything over is billed as overage.",
+    "example_120": "If a month's usage comes to $120, you pay $120: the $99 plus the $21 overage.", "usage_lead": "Our sample month used about $35 of the $99 included.", "usage_over": "Anything over the $99 is billed as overage.",
+    "usage_month": [["500", "minutes of outgoing calls"], ["200", "minutes answered by the AI"], ["2,000", "texts"], ["1", "small texting campaign"]],  "hero_note": "For 11 to 25 people, the CRM is $199 plus $99 per line, and the overage works the same way. One business number for your whole team. One line covers a team with several extensions, and another number is another $99.",
     "covers_h": "What one line covers",
     "covers": [
       "One business number for the whole team, with several extensions",
@@ -537,7 +729,7 @@
         "title": "Your numbers",
         "items": [
           "Keep the number you have now, and we port it over. Or get a new number.",
-          "Add a main number and more numbers: a marketing number, a direct line for one person. Each new number is another {price} a month.",
+          "Add a main number and more numbers: a marketing number, a direct line for one person. Each new number is another {price} a month, with up to {price} of usage included and anything over billed as overage.",
           "Every number has its own call flow.",
           "Outgoing calls show your business name as the caller ID."
         ]
@@ -688,7 +880,7 @@
       "No setup fee, and we handle your texting registration.",
       "Keep your number or get a new one.",
       "AI call answering, AI booking and call recordings come with the line.",
-      "One line covers a team with several extensions. A completely new number is another {price}."
+      "One line covers a team with several extensions. A completely new number is another {price}, with up to {price} of usage included and anything over billed as overage."
     ],
     "rates_h": "Telnyx rates",
     "rates_body": "Your usage is measured at the published rates of Telnyx, the phone carrier we use. Here are those rates.",
@@ -739,13 +931,34 @@
 
   "ledgerpro": {
     "eyebrow": "LedgerPro",
-    "h1": "Bookkeeping built to go with your Top Shelf CRM.",
-    "sub": "LedgerPro is {price} a month, added to your CRM. It isn't sold on its own.",
+    "h1": "Paid in the CRM. Already in your books.", "h1_by": {"salon-spa": "Cuts, color and tips. Already in your books.", "auto-repair": "Brakes paid for. Already in your books."},
+    "sub": "LedgerPro is {price} a month on top of your CRM. That's $149 in all for 1 to 10 people. Your accountant gets a read-only login.", "sub_big": "LedgerPro is {price} a month on top of your CRM. For 11 to 25 people, that's $199 for the CRM plus $50 for LedgerPro. Your accountant gets a read-only login.", "hero_note": "For 11 to 25 people, it's $199 plus $50 for LedgerPro. It isn't sold on its own.",
     "feed": {
-      "h": "The CRM feed is being built",
-      "body": "Your CRM already holds what you billed and what got paid. We're building a feed that sends those payments and invoices into LedgerPro, for every CRM customer."
+      "h": "Your CRM payments go into your books",
+      "body": "Your CRM already holds what you billed and what got paid. The CRM feed sends those payments and invoices into LedgerPro, so you don't type them in twice."
     },
-    "features": [],
+    "features": [
+      {
+        "key": "bank",
+        "title": "Bank import and reconciliation",
+        "body": "Bring in your bank transactions, match or categorize each one, and reconcile so your double-entry books agree with the bank."
+      },
+      {
+        "key": "paper",
+        "title": "Receipts and invoices",
+        "body": "Snap a receipt and approve it before it posts. Your invoices sit in the same books."
+      },
+      {
+        "key": "tax",
+        "title": "Mileage and tax time",
+        "body": "Track mileage, and use the 1099 center and the tax center when tax time comes."
+      },
+      {
+        "key": "access",
+        "title": "Your accountant and your data",
+        "body": "Give your accountant a read-only login, run more than one company, and keep it safe with two-step login, an audit log and backups."
+      }
+    ],
     "isnt": {
       "h": "What LedgerPro isn't",
       "items": [
@@ -756,7 +969,7 @@
     },
     "connects": {
       "h": "How LedgerPro and the CRM fit together",
-      "body": "LedgerPro is the bookkeeping side of the CRM. When the feed reaches your account, your CRM payments and invoices go into your books."
+      "body": "LedgerPro is the bookkeeping side of the CRM. Through the CRM feed, your CRM payments and invoices go into your books."
     },
     "faq": [
       {
@@ -769,7 +982,7 @@
       },
       {
         "q": "Do my CRM payments and invoices go into LedgerPro?",
-        "a": "That's what the feed between the CRM and LedgerPro is for. It's being built for every CRM customer."
+        "a": "Yes. That's what the CRM feed is for. It sends your CRM payments and invoices into LedgerPro."
       },
       {
         "q": "Does LedgerPro sync with QuickBooks?",
@@ -811,7 +1024,7 @@
     },
     "addons": [
       {"key": "phone", "name": "Top Shelf Phone", "price": 99, "period": "a month per line",
-       "body": "One number for the whole team with several extensions is included. A completely new number is another $99. Call and text customers from the app, and keep your number or get a new one. A phone line also covers AI call answering and booking, and call recordings.",
+       "body": "One number for the whole team with several extensions is included. A completely new number is another $99, with up to $99 of usage included and anything over billed as overage. Call and text customers from the app, and keep your number or get a new one. A phone line also covers AI call answering and booking, and call recordings.",
        "overage": "Includes up to $99 of phone usage a month. Anything over is billed as overage, and you can see your usage on a page."},
       {"key": "ledgerpro", "name": "LedgerPro", "price": 50, "period": "a month",
        "body": "Bookkeeping that goes with the CRM. It's an add-on to the CRM and isn't sold on its own."}
@@ -834,9 +1047,12 @@
   },
 
   "industries": {
-    "h1": "One business, one website, one CRM.",
-    "sub": "Pick your industry to see a sample business with its website and its CRM side by side. They share a name and a look, the way yours would.",
+    "h1": "See it set up for your kind of business.",
+    "sub": "Pick your business. See a sample website and CRM for your trade.", "line": "Pick your business. The CRM is {crm} a month for 1 to 10 people, {big} for 11 to 25. A custom website is {site} one time.",
     "picker": {
+      "ai_note": "The AI receptionist needs the phone line: $99 a month per line, up to $99 of usage included. Anything over is billed as overage.",
+      "site_h": "And a website to match",
+      "site_body": "$499 one time, with or without the CRM. You own it.",
       "label": "Pick your industry",
       "h": "See your business",
       "body": "Pick an industry and the sample website and CRM below switch to match.",
@@ -948,7 +1164,7 @@
         ]
       },
       "salon-spa": {
-        "headline": "Salon and spa: the whole book at a glance",
+        "headline": "Salon and spa: every chair, color formula and booth renter in one place",
         "crm_intro": "Lumen Wellness's CRM lays out the day chair by chair, with the open gaps easy to spot. Clients book online at 9 PM, texts with the salon stay in one thread, and a follow-up reminder shows who's due to come back.",
         "website_intro": "Lumen's sample site feels calm, with hair, skin and studio services under one roof. It makes booking the obvious next step, and each booking lands in the CRM.",
         "what_owners_get": [
@@ -1012,7 +1228,7 @@
         ]
       },
       "retail": {
-        "headline": "Retail and local shops: the notebook under the counter, on a screen",
+        "headline": "Retail and local shops: every hold, special order and pay link in one place",
         "crm_intro": "Field & Fawn's CRM keeps track of what's on the hold shelf, who asked for what and which regulars deserve a personal text. One tap tells a customer their order is in, and with a phone line, \"do you have it?\" calls get answered after hours.",
         "website_intro": "Field & Fawn's sample site feels like walking into the shop, with makers, collections and visiting info easy to find. Questions and requests from the site land in the CRM.",
         "what_owners_get": [
@@ -1066,7 +1282,7 @@
         "screens": [
           {"file": "owner-desktop.webp", "kind": "desktop", "role": "Owner, Reports",
            "alt": "Sample screen: Mesquite Creek Motors, the Reports page on a computer, Sales tab",
-           "caption": "Reports, Sales tab: cars sold, gross, closing rate and days to sell for the month, each compared with the period before."},
+           "caption": "Reports, Sales tab: cars sold, gross and closing rate for the month, each compared with the period before."},
           {"file": "owner-phone.webp", "kind": "phone", "role": "Owner, Home",
            "alt": "Sample screen: Mesquite Creek Motors, Home on a phone, owner view",
            "caption": "Home on a phone: deals that need your OK, leads waiting, deals by stage, and new leads nobody has contacted yet."}
@@ -1105,17 +1321,17 @@
     "title": "Top Shelf pricing: the CRM by team size, plus phone, LedgerPro and a $499 website",
     "desc": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 for 11 to 25. Phone is an add-on by the line, LedgerPro is $50, and a website is $499 one time. No setup fee, no contract.",
     "eyebrow": "Pricing",
-    "h1": "Pick your team size and watch the total add up.",
-    "sub": "The CRM is one flat price by team size. Tick the phone line or LedgerPro if you want them and the monthly total updates. No setup fee and no contract.",
+    "h1": "One flat price for your whole team. Not per person.", "covers": "Booking, texts, estimates, invoices, payments.", "covers_by": {"salon-spa": "Booking, deposits, reminders, checkout, tips.", "auto-repair": "Booking, estimates, approvals, invoices, payments."}, "usage_short": "Up to $99 of usage included. Anything over is billed as overage. Our sample month used about $35: 500 minutes of outgoing calls, 200 minutes answered by the AI, 2,000 texts.",
+    "sub": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Leave any time with 30 days notice, and take your data free.", "sub_by": {"salon-spa": "The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25. Leave any time with 30 days notice, and take your data free."}, "total_cta": "Need more than one phone line?",
     "bundle": {
-      "h": "Your monthly total",
+      "h": "Need more than one phone line?",
       "users_label": "Team size",
       "users": {
-        "1-10": "1 to 10 users",
-        "11-25": "11 to 25 users",
-        "26+": "26 or more users"
+        "1-10": "1 to 10 people",
+        "11-25": "11 to 25 people",
+        "26+": "26 or more people"
       },
-      "crm_note": "Top Shelf CRM is $99 a month for 1 to 10 users and $199 a month for 11 to 25. With 26 or more users, or more than one location, call for pricing.",
+      "crm_note": "Top Shelf CRM is $99 a month for 1 to 10 people and $199 a month for 11 to 25. With 26 or more people, or more than one location, call for pricing.",
       "phone_label": "Top Shelf Phone",
       "phone_body": "{phone} a month per line. One number with several extensions is included, and each new number is another $99. Includes up to $99 of phone usage a month, and anything over is billed as overage.",
       "lines_label": "Phone lines",
@@ -1123,8 +1339,8 @@
       "ledgerpro_body": "LedgerPro is {ledgerpro} a month. It's bookkeeping that goes with the CRM, so you need the CRM and can't buy it on its own.",
       "total_label": "Per month",
       "total_note": "That's the CRM plus whatever you ticked. The website below is a separate, one-time price.",
-      "call_note": "26 or more users, or more than one location? Call {office} and we'll price it.",
-      "example": "Example: the CRM for up to 10 users plus one phone line is $198 a month, the $99 plan and the $99 line."
+      "call_note": "26 or more people, or more than one location? Call {office} and we'll price it.",
+      "example": "Example: the CRM for up to 10 people plus one phone line is $198 a month, the $99 plan and the $99 line. The line includes up to $99 of usage, and anything over is billed as overage."
     },
     "website": {
       "h": "A website, $499 one time",
@@ -1138,6 +1354,7 @@
       "link": "How the phone line works"
     },
     "terms_h": "On every plan",
+    "terms_lede": "Every plan is the full CRM, with card payments built in. Processing rates are on request. Here the tech takes the card at the door, and the customer adds a tip before paying.",
     "faq": [
       {
         "q": "Is there a setup fee?",
@@ -1164,12 +1381,12 @@
         "a": "$499, one time, with or without the CRM. You own it and pay its upkeep directly, and we set everything up."
       },
       {
-        "q": "What if I have more than 25 users, or more than one location?",
-        "a": "Call us for pricing. The CRM price covers 1 to 25 users at one location."
+        "q": "What if I have more than 25 people, or more than one location?",
+        "a": "Call us for pricing. The CRM price covers 1 to 25 people at one location."
       },
       {
         "q": "Does the CRM price go up when I add people?",
-        "a": "Not until you pass 10 users. $99 a month covers 1 to 10 users, and 11 to 25 users is $199 a month."
+        "a": "Not until you pass 10 people. $99 a month covers 1 to 10 people, and 11 to 25 people is $199 a month."
       }
     ],
     "closing": {
@@ -1200,8 +1417,10 @@
     "title": "Contact Top Shelf: tell us about your business and get a demo",
     "desc": "Fill out a short form. We call you to hear how you run things, then send you a demo of the Top Shelf CRM.",
     "eyebrow": "Contact",
-    "h1": "Tell us about your business.",
-    "sub": "Fill out a short form. We call you, then send you a demo.",
+    "h1": "Tell us about your business. We'll set up your CRM free.", "h1_by": {"salon-spa": "Tell us about your salon. We'll set up your CRM free.", "auto-repair": "Tell us about your shop. We'll set up your CRM free."},
+    "h1_web": "Tell us about your business. We'll call to talk through your website.", "h1_web_by": {"salon-spa": "Tell us about your salon. We'll call to talk through your website.", "auto-repair": "Tell us about your shop. We'll call to talk through your website."},
+    "sub_web": "Fill out the form and Taylor calls you. A custom website is {site} one time, and you own it.", "list_note": "We move your customer list over for you, free, notes and all.", "list_by": {"salon-spa": "We move your client list over for you, free, notes and all."},
+    "sub": "Fill out the form. Taylor calls you to hear how you run things, then sends you a demo.",
     "form_h": "Your details",
     "name": "Your name",
     "business": "Business name",
@@ -1232,14 +1451,14 @@
       }
     ],
     "need": "Anything we should know?",
-    "need_ph": "For example, we miss calls on jobs, or we want a new website too",
-    "consent": "Yes, text me. By checking this box, I agree to receive SMS text messages from Top Shelf Business Solutions (follow-ups about my request, appointment reminders, account updates, and occasional offers) at the number provided. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.",
+    "need_ph": "For example, we miss calls on jobs, or we want a new website too", "need_by": {"salon-spa": "For example, we get no-shows, or some of my stylists rent their booth", "auto-repair": "For example, customers take too long to approve estimates"}, "more": "Add more, if you like",
+    "texts_opt": "Texts are optional. Leave this unchecked and we just call.", "consent": "Yes, text me. By checking this box, I agree to receive SMS text messages from Top Shelf Business Solutions (follow-ups about my request, appointment reminders, account updates, and occasional offers) at the number provided. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.",
     "consent_see": "See our",
     "consent_privacy": "Privacy Policy",
     "consent_terms": "Terms",
     "consent_and": "and",
     "consent_sms": "SMS Terms",
-    "submit": "Send it",
+    "submit": "Have Taylor call me",
     "fine": "We never sell your info. No credit card. No commitment.",
     "error_tail": "Please call or text {phone} or email {email}. We don't want to lose your request.",
     "direct_h": "Rather just talk?",
@@ -1264,7 +1483,13 @@
         "body": "After the call, we send you a demo of the CRM so you can see it working on the kind of jobs you do. There is no pressure to sign up."
       }
     ],
-    "pricing_link": "See pricing"
+    "pricing_link": "See pricing",
+    "customer": {
+      "h": "What your customers see",
+      "body": "In the demo you see both sides of the CRM. This is your customer's side: the estimate comes by text, and they pick an option and approve it on their phone.",
+      "body_by": {"salon-spa": "In the demo you see both sides of the CRM. This is your client's side: they pick a time, see your deposit rules, and book from their phone.", "auto-repair": "In the demo you see both sides of the CRM. This is your customer's side: the estimate comes with photos, and they approve or decline each job on their phone."},
+      "link": "See everything the CRM does"
+    }
   },
   "thank_you": {
     "title": "Thanks for reaching out | Top Shelf Business Solutions",
@@ -1549,6 +1774,1006 @@
         "p": [
           "Top Shelf Business Solutions LLC, Denton, TX. Email {email} or call {phone}."
         ]
+      }
+    ]
+  },
+
+  "panels": {
+    "_note": "Side panels opened by the + buttons on the home product cards, the team cards, the CRM page feature groups (crm, in group order) and the Phone page feature cards (phone, in feature order, key = feature key) and the LedgerPro page features (ledgerpro, same rule). Industries hub: industries, one per industry section (see its _note). Contact page: contact, one per What happens next step (same order, h = step title). live: a recording stem played over img (img must be its still). img: [folder slug or 'web:<website dir>', file, 'd'|'m']. Copy only from approved facts.",
+    "close_label": "Close",
+    "more_label": "More about {name}",
+    "products": {
+      "crm": {
+        "h": "Top Shelf CRM", "img": ["home-services", "fp-today-d.webp", "d"], "cap": "Sample CRM · Everline Home Services, Today",
+        "lead": "One app for the front office: booking, dispatch, estimates, invoices, card payments and review requests. $99 a month covers 1 to 10 people, with free setup and no contract.",
+        "items": [
+          "Customers book online, and every job sits on one board your whole team can see.",
+          "Send the estimate by text before you leave the driveway. If they don't answer, a follow-up goes out on its own.",
+          "Take the card at the door, or text the invoice and let them pay from the link. They can add a tip before paying.",
+          "When a job is finalized, your review link goes out by text on its own."
+        ],
+        "link": [
+          "crm.html",
+          "See everything the CRM does"
+        ]
+      },
+      "website": {
+        "h": "Website", "img": ["web:everline-home-services", "everline-home-services-home-d.webp", "d"], "cap": "Sample website · Everline Home Services",
+        "lead": "We design and build a custom site for your business for $499, paid once. It works on any phone.",
+        "items": [
+          "It's built so Google can read it, with clear page titles, descriptions, headings and structure.",
+          "It has a contact and booking form. With the CRM, every request lands in it.",
+          "No logo yet? We make one as part of the build.",
+          "You own the website, and there's no monthly fee to Top Shelf for it."
+        ],
+        "link": [
+          "websites.html",
+          "See the website details"
+        ]
+      },
+      "phone": {
+        "h": "Top Shelf Phone", "img": ["home-services", "fp-inbox-open-d.webp", "d"], "cap": "Sample CRM · Everline Home Services, Inbox",
+        "lead": "One business number for your whole team, with several extensions, inside the CRM. It's $99 a month per line, with up to $99 of usage included, and anything over is billed as overage.",
+        "items": [
+          "Calls and texts from the CRM app, in your browser or on your cell.",
+          "AI call answering and AI booking on the phone line, plus call recordings.",
+          "Usage is counted at Telnyx's published rates, and you can see it in the app.",
+          "Keep the number you have now and we port it over, or get a new one. No setup fee."
+        ],
+        "link": [
+          "phone.html",
+          "See everything the phone does"
+        ]
+      },
+      "ledgerpro": {
+        "h": "LedgerPro",
+        "img": ["home-services", "fp-ledgerpro-bank-d.webp", "d"],
+        "cap": "Sample LedgerPro · Everline Home Services, Banking",
+        "lead": "LedgerPro is bookkeeping for $50 a month, added to your Top Shelf CRM. It isn't sold on its own.",
+        "items": [
+          "Payments and invoices from the CRM go into your books.",
+          "Bank import and reconciliation, with double-entry books.",
+          "Snap a receipt and approve it before it posts.",
+          "Mileage, a 1099 center and a tax center.",
+          "Give your accountant a read-only login."
+        ],
+        "fine": "LedgerPro doesn't sync with QuickBooks, and it isn't tax advice.",
+        "link": [
+          "ledgerpro.html",
+          "See LedgerPro"
+        ]
+      }
+    },
+    "team": [
+      {
+        "h": "In the field",
+        "img": [
+          "home-services",
+          "fp-get-paid-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · a tech's phone",
+        "items": [
+          "Your tech sends an on-my-way text with one tap.",
+          "Send the estimate before you leave the driveway.",
+          "Take the card at the door, or text the invoice and let them pay from the link.",
+          "The customer can add a tip before paying."
+        ],
+        "link": [
+          "crm.html",
+          "See everything the CRM does"
+        ]
+      },
+      {
+        "h": "At the front desk",
+        "img": [
+          "home-services",
+          "fp-schedule-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Schedule",
+        "items": [
+          "Every job sits on one board, so nobody calls around for the schedule.",
+          "Missed callers get a text back right away.",
+          "Appointment reminders go out on their own.",
+          "Estimate follow-ups and unpaid-invoice reminders go out on their own too."
+        ],
+        "link": [
+          "crm.html",
+          "See everything the CRM does"
+        ]
+      },
+      {
+        "h": "On their own phone",
+        "img": [
+          "home-services",
+          "fp-texts-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · texts on a phone",
+        "items": [
+          "Calls and texts from the CRM app, in your browser or on your cell.",
+          "Outgoing calls show your business name as the caller ID.",
+          "You turn calls and texts on for each person on your team.",
+          "Every call, text and voicemail lands on the customer's record."
+        ],
+        "link": [
+          "phone.html",
+          "See everything the phone does"
+        ]
+      },
+      {
+        "h": "Everyone gets a login",
+        "img": [
+          "home-services",
+          "fp-team-access-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Team",
+        "items": [
+          "$99 a month covers 1 to 10 people. 11 to 25 people is $199.",
+          "You choose what each person can see and do.",
+          "Let some people hear every call and recording, and keep everyone else to their own clients' calls.",
+          "Two-step login is built in."
+        ],
+        "link": [
+          "pricing.html",
+          "See pricing"
+        ]
+      }
+    ],
+    "crm": [
+      {
+        "h": "Never miss a job",
+        "img": ["home-services", "fp-inbox-open-d.webp", "d"],
+        "cap": "Sample CRM · Everline Home Services, Inbox",
+        "items": [
+          "On the phone line, an AI receptionist answers 24/7, takes the caller's details and books the job.",
+          "It tells callers it's an AI. Only a keypad extension reaches a person on your team.",
+          "If a call slips by, the caller gets a text back right away.",
+          "Call recordings are included, and you choose who can hear them."
+        ],
+        "link": [
+          "phone.html",
+          "See everything the phone does"
+        ]
+      },
+      {
+        "h": "Get paid from the customer's phone",
+        "img": [
+          "home-services",
+          "fp-get-paid-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · a tech's phone",
+        "items": [
+          "The invoice goes out by text the minute the work is done.",
+          "The customer pays by card from the link, or your tech takes the card at the door.",
+          "The customer can add a tip before paying.",
+          "If an invoice sits, a reminder goes out on its own."
+        ],
+        "fine": "Card payments run through Helcim, or through your own processor if it can be ported in. Rates on request.",
+        "link": [
+          "pricing.html",
+          "See pricing"
+        ]
+      },
+      {
+        "h": "Estimates people can read",
+        "img": [
+          "home-services",
+          "fp-estimates-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Estimates",
+        "items": [
+          "Build the estimate from the customer's record and text it before you leave.",
+          "The customer reads it on their phone, line by line.",
+          "Each customer gets one link with their estimates and invoices.",
+          "An open estimate gets a follow-up text on its own."
+        ],
+        "link": [
+          "contact.html?want=crm",
+          "Try the CRM"
+        ]
+      },
+      {
+        "h": "Everything in one place",
+        "img": [
+          "home-services",
+          "fp-today-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Today",
+        "items": [
+          "Names, numbers, notes and past jobs sit in one customer list.",
+          "Every new lead and open quote is on one board.",
+          "Reminders and follow-ups go out on their own, and you choose when and to whom.",
+          "Up to 10 people use it for $99 a month, and you choose what each person sees."
+        ],
+        "link": [
+          "pricing.html",
+          "See pricing"
+        ]
+      },
+      {
+        "h": "One schedule board",
+        "img": [
+          "salon-spa",
+          "fp-2-day-by-chair-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Lumen Wellness, day by person",
+        "items": [
+          "See which job goes to which person, and when, on one board.",
+          "Move a job and everyone sees the change.",
+          "Your tech taps once and the customer gets an on-my-way text.",
+          "We can change the layout to match how your business works."
+        ],
+        "link": [
+          "contact.html?want=crm",
+          "Try the CRM"
+        ]
+      },
+      {
+        "h": "Customers book themselves",
+        "img": [
+          "web:everline-home-services",
+          "everline-home-services-home-d.webp",
+          "d"
+        ],
+        "cap": "Sample website · Everline Home Services",
+        "items": [
+          "Customers pick a time from your real calendar, day or night.",
+          "The booking shows up in the CRM.",
+          "Appointment reminders go out by text at the time you choose.",
+          "Every request sent from a Top Shelf website goes straight into your CRM."
+        ],
+        "link": [
+          "websites.html",
+          "See the website details"
+        ]
+      },
+      {
+        "h": "More reviews",
+        "img": [
+          "home-services",
+          "fp-texts-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Everline Home Services, customer texts",
+        "items": [
+          "When a job is finalized, the CRM texts your review link on its own.",
+          "You can still send one by hand with a tap.",
+          "Write your review replies right in the app."
+        ],
+        "link": [
+          "contact.html?want=crm",
+          "Try the CRM"
+        ]
+      },
+      {
+        "h": "Built around your trade",
+        "img": [
+          "auto-repair",
+          "fp-3-repair-order-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Apex Auto Werks, repair order",
+        "items": [
+          "We can change the layout and screens to match your business.",
+          "Or we build a custom CRM for your industry.",
+          "Either way it's the same $99 a month for up to 10 users.",
+          "Some trades get their own features, like digital inspections for auto repair."
+        ],
+        "link": [
+          "industries.html",
+          "See every industry"
+        ]
+      }
+    ],
+    "phone": [
+      {
+        "key": "access",
+        "h": "Choose who can use the phone",
+        "img": [
+          "home-services",
+          "fp-team-access-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Team",
+        "lead": "You decide who on your team can call, text and hear recordings.",
+        "items": [
+          "Turn calls and texts on for each person.",
+          "Let some people hear every call and recording. Everyone else hears their own clients' calls.",
+          "Let trusted people change the phone settings.",
+          "Owners and managers start with everything."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "numbers",
+        "h": "Your numbers",
+        "img": [
+          "legal",
+          "fp-3-intake-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Halcourt & Vale, Intake",
+        "lead": "Keep the number your customers already know, or start with a new one.",
+        "items": [
+          "We port your current number over, or you get a new number.",
+          "Add a marketing number or a direct line for one person. Each new number is another {price} a month, with up to {price} of usage included and anything over billed as overage.",
+          "Every number has its own call flow.",
+          "Outgoing calls show your business name as the caller ID."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "groups",
+        "h": "Ring groups",
+        "live": "fp-schedule-d",
+        "img": [
+          "home-services",
+          "fp-schedule-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Everline Home Services, Day schedule",
+        "lead": "Calls ring the right people, the way you choose.",
+        "items": [
+          "Ring everyone at once, one person at a time, or take turns.",
+          "Build a group from a role, and a new hire in that role starts ringing on their own.",
+          "The group skips anyone who's paused.",
+          "Where you keep a booking schedule, ring only the people working today."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "flows",
+        "h": "Call flows with menus and extensions",
+        "img": [
+          "legal",
+          "fp-3-intake-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Halcourt & Vale, Intake",
+        "lead": "One page shows what happens to every call, step by step.",
+        "items": [
+          "Ring, play a menu, give a message, forward, or send to voicemail.",
+          "Menus take up to nine options. Each one is an extension that rings a person or a team.",
+          "Every flow ends in voicemail, a forward or a hang up, so no caller hits a dead end.",
+          "Test a draft with a call to your own phone before it goes live."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "caller",
+        "h": "Know who is calling",
+        "img": [
+          "vet",
+          "fp-3-front-desk-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Wellspring Animal Hospital, Front desk",
+        "lead": "Before you pick up, you see who it is and what they need.",
+        "items": [
+          "The call screen shows the caller's name and their next appointment or open job.",
+          "A new caller shows up as a new caller, with a button to create the contact.",
+          "A known client can ring their own person. A new caller goes to the front desk.",
+          "A missed call becomes a task for the right person."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "hours",
+        "h": "Hours and holidays",
+        "img": [
+          "medical-dental",
+          "fp-6-ai-receptionist-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Brightwater Dental, a lunch call",
+        "lead": "Your phone follows your hours, lunch breaks and days off included.",
+        "items": [
+          "Set weekly hours, with more than one stretch a day if you close for lunch.",
+          "Add the US holidays in one click, or your own dates.",
+          "Give Saturdays or evenings their own steps.",
+          "Switch to closed for a storm, until the time you choose."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "voicemail",
+        "h": "Voicemail",
+        "img": ["home-services", "fp-inbox-open-d.webp", "d"],
+        "cap": "Sample CRM · Everline Home Services, Inbox",
+        "lead": "Read your voicemails at a glance.",
+        "items": [
+          "A box for each person, each group if you want, and a shared box.",
+          "Every voicemail is transcribed. It shows up in your call list with the words next to it.",
+          "Voicemails can also email the transcript and a link to play it."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "blocked",
+        "h": "Blocked numbers", "img": ["home-services", "fp-inbox-open-d.webp", "d"], "cap": "Sample CRM · Everline Home Services, Inbox",
+        "lead": "Stop a number that keeps calling, from the call or the contact.",
+        "items": [
+          "Block a number from any call or contact.",
+          "Blocked callers hear a short message and the call ends, or go straight to voicemail.",
+          "Texts from blocked numbers are dropped.",
+          "One list shows who is blocked and lets you unblock them."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "calling",
+        "h": "Calling from the app or your cell",
+        "img": ["home-services", "fp-inbox-open-d.webp", "d"],
+        "cap": "Sample CRM · Everline Home Services, Inbox",
+        "lead": "Call a customer from wherever you are, on your business number.",
+        "items": [
+          "Take calls in the app, on your cell, or both. Each person picks.",
+          "Call from a contact, the keypad or your call list.",
+          "Every call is logged on the contact, and recorded if you turn recordings on.",
+          "Managers can listen in on a live call, or whisper to a team member."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "transfer",
+        "h": "Hold and transfer",
+        "img": [
+          "vet",
+          "fp-3-front-desk-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Wellspring Animal Hospital, Front desk",
+        "lead": "Pass a caller to the right person without losing them.",
+        "items": [
+          "Put a caller on hold with music.",
+          "Transfer straight to a person, a group or an outside number.",
+          "Or talk to the person first, then transfer. It works the same in the app and on a cell."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "texts",
+        "h": "A shared text inbox",
+        "img": [
+          "auto-detailing",
+          "fp-6-text-thread-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Kestrel Lane Detail Co., texts",
+        "lead": "Your whole team works from the same conversations.",
+        "items": [
+          "One thread per customer, and everyone sees the same thread.",
+          "Assign a thread to a person, and mark it done when it's handled.",
+          "Send a text back after a missed call, and an automatic reply after hours.",
+          "We handle your texting registration."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "usage",
+        "h": "A usage page", "img": ["home-services", "fp-inbox-open-d.webp", "d"], "cap": "Sample CRM · Everline Home Services, Inbox",
+        "lead": "See what each line has used, any day of the month.",
+        "items": [
+          "Calls, texts and AI minutes for each line this month.",
+          "AI receptionist minutes count toward the phone line's usage, like everything else.",
+          "Usage up to {price} a month is included. Anything over is billed as overage."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "ai-receptionist",
+        "h": "An AI receptionist on your phone line",
+        "img": [
+          "auto-repair",
+          "fp-6-ai-call-thread-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Apex Auto Werks, an AI-answered call",
+        "lead": "On the phone line, it picks up when you can't.",
+        "items": [
+          "You choose when it answers: every call, instead of voicemail, or never.",
+          "It tells callers it's an AI and asks your own questions.",
+          "It saves the answers to the CRM and sends a summary to the person who needs it.",
+          "Only a caller who presses an extension on the keypad reaches a person."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "ai-booking",
+        "h": "AI booking",
+        "img": [
+          "legal",
+          "fp-3-intake-d.webp",
+          "d"
+        ],
+        "cap": "Sample CRM · Halcourt & Vale, Intake",
+        "lead": "Callers book a time while they're still on the line.",
+        "items": [
+          "The AI books from your own calendar and open times.",
+          "Booked jobs land in the CRM.",
+          "AI booking also works from the chat on your website."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      },
+      {
+        "key": "desk-phones",
+        "h": "Desk phones", "img": ["vet", "fp-3-front-desk-d.webp", "d"], "cap": "Sample CRM · Wellspring Animal Hospital, Front desk",
+        "lead": "Keep a phone on the counter if your team likes one.",
+        "items": [
+          "A desk phone can ring like any other device in your flow.",
+          "You set it up by hand with a guide.",
+          "It rings alongside the app and your cell."
+        ],
+        "link": [
+          "contact.html?want=crm,phone",
+          "Try the CRM and the phone"
+        ]
+      }
+    ],
+    "ledgerpro": [
+      {
+        "key": "bank",
+        "h": "Bank import and reconciliation",
+        "img": [
+          "home-services",
+          "fp-ledgerpro-bank-d.webp",
+          "d"
+        ],
+        "cap": "Sample LedgerPro · Everline Home Services, Banking",
+        "lead": "Your bank and your books, side by side.",
+        "items": [
+          "Your bank transactions come into LedgerPro.",
+          "Match a deposit to the payments in it, or give a charge a category.",
+          "See how many transactions are left to review.",
+          "Reconcile so the balance in your books matches the bank.",
+          "Every entry is double-entry, so the books stay balanced."
+        ],
+        "link": [
+          "contact.html?want=crm,ledgerpro",
+          "Try the CRM with LedgerPro"
+        ]
+      },
+      {
+        "key": "paper",
+        "h": "Receipts and invoices",
+        "img": [
+          "home-services",
+          "fp-receipt-m.webp",
+          "m"
+        ],
+        "cap": "Sample CRM · Everline Home Services, a customer's receipt",
+        "lead": "The receipts you snap and the invoices you send end up in one set of books.",
+        "items": [
+          "Snap a receipt and approve it before it posts.",
+          "Invoices are part of your books.",
+          "The CRM feed sends payments and invoices from your CRM into your books."
+        ],
+        "link": [
+          "contact.html?want=crm,ledgerpro",
+          "Try the CRM with LedgerPro"
+        ]
+      },
+      {
+        "key": "tax",
+        "h": "Mileage and tax time",
+        "img": [
+          "home-services",
+          "fp-ledgerpro-bank-d.webp",
+          "d"
+        ],
+        "cap": "Sample LedgerPro · Everline Home Services, Banking",
+        "lead": "Mileage, 1099s and taxes sit in the same app as your books.",
+        "items": [
+          "Track mileage in LedgerPro.",
+          "Use the 1099 center for the contractors you pay.",
+          "The tax center helps you get ready for tax time."
+        ],
+        "fine": "LedgerPro is not tax advice.",
+        "link": [
+          "contact.html?want=crm,ledgerpro",
+          "Try the CRM with LedgerPro"
+        ]
+      },
+      {
+        "key": "access",
+        "h": "Your accountant and your data",
+        "img": [
+          "home-services",
+          "fp-ledgerpro-bank-d.webp",
+          "d"
+        ],
+        "cap": "Sample LedgerPro · Everline Home Services, Banking",
+        "lead": "Let your accountant in without handing over the keys.",
+        "items": [
+          "Give your accountant a read-only login.",
+          "Run more than one company in LedgerPro.",
+          "Sign in with two-step login.",
+          "An audit log records changes to your books.",
+          "Your books are backed up."
+        ],
+        "link": [
+          "contact.html?want=crm,ledgerpro",
+          "Try the CRM with LedgerPro"
+        ]
+      }
+    ],
+    "websites": [
+      {
+        "key": "design",
+        "h": "A custom design, built by us",
+        "img": [
+          "web:ember-and-oak",
+          "ember-and-oak-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Ember & Oak",
+        "lead": "We design the site around your business.",
+        "items": [
+          "It's laid out for your services and the way customers reach you.",
+          "It works on any phone.",
+          "Every sample on this page is a made-up business we built to show the kind of work we do."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      },
+      {
+        "key": "google",
+        "h": "Built so Google can read it",
+        "img": [
+          "web:brightwater-dental",
+          "brightwater-dental-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Brightwater Dental",
+        "lead": "Google can tell what you do from the page itself.",
+        "items": [
+          "Clear page titles, descriptions, headings and structure.",
+          "This is part of the build, not an ongoing SEO service."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      },
+      {
+        "key": "form",
+        "h": "A contact and booking form",
+        "img": [
+          "web:everline-home-services",
+          "everline-home-services-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Everline Home Services",
+        "lead": "Customers can send a request or book from your site.",
+        "items": [
+          "Every site has a contact and booking form.",
+          "If you have the CRM, every request lands there, ready for a call back.",
+          "With the CRM, the AI chat on your site can book appointments into it too.",
+          "You can buy the website without the CRM."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      },
+      {
+        "key": "logo",
+        "h": "A logo, if you need one",
+        "img": [
+          "web:halcourt-vale",
+          "halcourt-vale-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Halcourt & Vale",
+        "lead": "No logo yet, or one you've outgrown?",
+        "items": [
+          "We make one as part of the build.",
+          "It's included in the $499, paid once.",
+          "Have a logo you like? We use it."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      },
+      {
+        "key": "price",
+        "h": "One price, one time",
+        "img": [
+          "web:kestrel-lane-detail",
+          "kestrel-lane-detail-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Kestrel Lane Detail Co.",
+        "lead": "$499, paid once.",
+        "items": [
+          "There's no monthly bill from Top Shelf for the website.",
+          "Buy it with the CRM or on its own."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      },
+      {
+        "key": "own",
+        "h": "You own it, and we set it up",
+        "img": [
+          "web:wellspring-animal-hospital",
+          "wellspring-animal-hospital-home-m.webp",
+          "m"
+        ],
+        "cap": "Sample website · Wellspring Animal Hospital",
+        "lead": "The website is yours.",
+        "items": [
+          "You pay its upkeep, such as the server, directly.",
+          "We set everything up for you.",
+          "There's no monthly fee to Top Shelf for the website.",
+          "We go over the website terms with you when we deliver it."
+        ],
+        "link": [
+          "contact.html?want=website",
+          "Get a website"
+        ]
+      }
+    ],
+    "industries": {
+      "_note": "One panel per industry section on industries.html, keyed by slug. img: that industry's own CRM screen (a file from its captions.json screens) or 'web:<website dir>' when it has no clean screen. items: only from that industry's captions.json and content-r.json copy. cap, lead (its built_around) and link (its CRM page) are filled in by the builder.",
+      "home-services": {
+        "h": "The home services CRM",
+        "img": [
+          "home-services",
+          "fp-schedule-d.webp",
+          "d"
+        ],
+        "link_label": "See the home services CRM",
+        "items": [
+          "A dispatch board with every tech's day on one screen.",
+          "One row per tech. Drag a visit to change the time or hand it to someone else.",
+          "On-my-way texts in one tap."
+        ]
+      },
+      "car-lots": {
+        "h": "The car lot CRM",
+        "img": [
+          "car-lots",
+          "fp-5-pay-page-m.webp",
+          "m"
+        ],
+        "link_label": "See the car lot CRM",
+        "items": [
+          "Buyers pay by card from a texted link.",
+          "The lot's own pay page shows the buyer's first name and the amount due.",
+          "The car lot CRM handles buy-here-pay-here loans, with credit reporting."
+        ]
+      },
+      "auto-repair": {
+        "h": "The auto repair CRM",
+        "img": [
+          "web:apex-auto-werks",
+          "apex-auto-werks-home-m.webp",
+          "m"
+        ],
+        "link_label": "See the auto repair CRM",
+        "items": [
+          "Booking requests from the website go straight into the shop's CRM.",
+          "A shop board with every car by stage.",
+          "Estimates the customer reads line by line on their phone."
+        ]
+      },
+      "auto-detailing": {
+        "h": "The auto detailing CRM",
+        "img": [
+          "auto-detailing",
+          "fp-5-customer-booking-m.webp",
+          "m"
+        ],
+        "link_label": "See the auto detailing CRM",
+        "items": [
+          "Online booking for any hour.",
+          "The shop's booking page shows the price for the vehicle's size, the add-ons and the deposit due now.",
+          "A ready-for-pickup text that the customer can pay from."
+        ]
+      },
+      "real-estate": {
+        "h": "The real estate CRM",
+        "img": [
+          "real-estate",
+          "fp-5-listing-page-m.webp",
+          "m"
+        ],
+        "link_label": "See the real estate CRM",
+        "items": [
+          "Listings tied to what shows on your website.",
+          "Each listing page on her own website has Book a showing.",
+          "Every request from her website lands in her CRM."
+        ]
+      },
+      "fitness": {
+        "h": "The gym CRM",
+        "img": [
+          "fitness",
+          "fp-4-coach-roster-m.webp",
+          "m"
+        ],
+        "link_label": "See the gym CRM",
+        "items": [
+          "A class week with how full each class is.",
+          "Coaches mark here or no-show for the class on now.",
+          "No billing on the coach's screen."
+        ]
+      },
+      "salon-spa": {
+        "h": "The salon CRM",
+        "img": [
+          "salon-spa",
+          "fp-2-day-by-chair-d.webp",
+          "d"
+        ],
+        "link_label": "See the salon CRM",
+        "items": [
+          "A calendar by chair with the gaps easy to spot.",
+          "One column per person, so a client can be booked inside a color client's processing time.",
+          "Follow-up reminders for clients who are due back."
+        ]
+      },
+      "restaurants": {
+        "h": "The restaurant CRM",
+        "img": [
+          "restaurants",
+          "fp-2-floor-plan-d.webp",
+          "d"
+        ],
+        "link_label": "See the restaurant CRM",
+        "items": [
+          "A floor plan view for the host stand.",
+          "Tables by section: open, reserved, seated or clearing, with who's arriving next and the waitlist.",
+          "Tonight's covers and big parties at a glance."
+        ]
+      },
+      "medical-dental": {
+        "h": "The dental office CRM",
+        "img": [
+          "medical-dental",
+          "fp-3-front-desk-d.webp",
+          "d"
+        ],
+        "link_label": "See the dental office CRM",
+        "items": [
+          "Checkouts, tomorrow's confirmations, and the recall list that books families together.",
+          "Patient texts and calls in one place.",
+          "Appointment reminders go out by text on their own, at the time you choose."
+        ]
+      },
+      "legal": {
+        "h": "The law firm CRM",
+        "img": [
+          "legal",
+          "fp-5-client-page-m.webp",
+          "m"
+        ],
+        "link_label": "See the law firm CRM",
+        "items": [
+          "Each client gets the firm's own page: the next date, the fee and what's left, and the team.",
+          "Consult and retainer payments by text link.",
+          "A matters board for the whole firm."
+        ]
+      },
+      "retail": {
+        "h": "The shop CRM",
+        "img": [
+          "retail",
+          "fp-2-hold-shelf-d.webp",
+          "d"
+        ],
+        "link_label": "See the shop CRM",
+        "items": [
+          "A hold shelf you can see at a glance.",
+          "Each cubby shows who it's for, what they owe and how long it's held.",
+          "\"It's in\" texts in one tap."
+        ]
+      },
+      "vet": {
+        "h": "The vet clinic CRM",
+        "img": [
+          "vet",
+          "fp-4-drop-offs-m.webp",
+          "m"
+        ],
+        "link_label": "See the vet clinic CRM",
+        "items": [
+          "Each drop-off from check-in to ready, then a text to the owner with the pay link.",
+          "Invoices by text, paid from the owner's phone.",
+          "Follow-up reminders for pets who are due back."
+        ]
+      }
+    },
+    "contact": [
+      {
+        "h": "You send the form",
+        "img": ["web:everline-home-services", "everline-home-services-home-m.webp", "m"],
+        "cap": "Sample website · Everline Home Services",
+        "lead": "A short form is all it takes. If you'd rather talk, call or text (469) 833-3033.",
+        "items": [
+          "We only need your name, your number and what kind of business you run.",
+          "Tick what you want to hear about: the CRM, a website, the phone line or LedgerPro."
+        ],
+        "link": ["websites.html", "See the website details"]
+      },
+      {
+        "h": "We call you",
+        "img": ["home-services", "fp-inbox-open-d.webp", "d"],
+        "cap": "Sample CRM · Everline Home Services, Inbox",
+        "lead": "Taylor from Top Shelf calls you to hear how you run things today.",
+        "items": [
+          "How calls come in, how jobs get booked and how you get paid.",
+          "Ask anything. The CRM is $99 a month for 1 to 10 users, with no setup fee and no contract.",
+          "There is no pressure to sign up."
+        ],
+        "link": ["pricing.html", "See pricing"]
+      },
+      {
+        "h": "We send you a demo",
+        "img": ["home-services", "fp-today-d.webp", "d"],
+        "cap": "Sample CRM · Everline Home Services, Today",
+        "lead": "After the call, Taylor sends you a demo of the CRM working on the kind of jobs you do.",
+        "items": [
+          "If you sign up, setup is free and we bring your customer list over.",
+          "Keep the phone number you have and we port it over, or get a new one.",
+          "Month to month, with no contract. Give 30 days' notice to leave, and export your data free."
+        ],
+        "link": ["crm.html", "See everything the CRM does"]
       }
     ]
   }

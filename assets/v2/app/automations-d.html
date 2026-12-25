@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automations · Everline Home Services</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  /* Laid out for a 1000x640 CSS viewport: keep text >= 15px, labels >= 14px.
+     desktop chrome shared by the beat screens: grouped nav, owner/company block, search */
+  :root { --sidebar: 204px; --dock: 44px; }
+  .side .brand { height: auto; align-items: flex-start; gap: 10px; padding: 12px 14px 8px; font-size: 15px; line-height: 19px; }
+  .side .brand img { width: 30px; height: 30px; display: block; margin-top: 1px; }
+  .side .brand small { display: block; font-size: 14px; font-weight: 400; line-height: 19px; color: var(--on-em-dim); margin-top: 3px; }
+  .nav { gap: 0; padding: 0 8px; }
+  .nav a { gap: 10px; padding: 4px 10px; font-size: 15px; line-height: 21px; border-radius: 10px; }
+  .nav a svg.i { width: 18px; height: 18px; }
+  .nav .sec { padding: 7px 10px 1px; font-size: 13.5px; line-height: 18px; letter-spacing: .06em; }
+  .nav .badge { height: 20px; min-width: 20px; line-height: 20px; font-size: 13px; }
+  .dock { padding-top: 10px; }
+  .dock .ph { width: 32px; height: 32px; }
+  .band { align-items: center; gap: 12px; padding: 12px 20px 8px; }
+  .band h1 { font-size: 26px; line-height: 32px; }
+  .band .search { display: flex; align-items: center; gap: 8px; width: 290px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+  .band .search svg { width: 18px; height: 18px; }
+  .page { padding: 4px 20px 12px; }
+
+  /* shared by the app screens */
+  .band .sub { margin-top: 0; font-size: 15px; line-height: 20px; }
+  .band .btn { font-size: 15px; min-height: 36px; padding: 0 14px; gap: 6px; white-space: nowrap; }
+  .filters { display: flex; align-items: center; gap: 6px; margin-left: 10px; }
+  .filters a { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  .filters a.on { background: rgb(var(--b-500) / .16); border-color: rgb(var(--b-500) / .45); color: rgb(var(--b-700)); }
+  .filters .n { height: 20px; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--tint); color: var(--ink-2); font-size: 14px; font-weight: 600; line-height: 20px; text-align: center; }
+  .main .chip { font-size: 14px; line-height: 19px; padding: 1px 10px; white-space: nowrap; }
+  .chip.violet { background: var(--violet-soft); color: var(--violet); }
+  .lab { display: flex; align-items: center; gap: 8px; margin: 0 2px 6px; font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: .1em; color: var(--ink-2); }
+  .lab .count { padding: 0 7px; border-radius: 999px; background: var(--tint); font-size: 14px; letter-spacing: 0; }
+  .lab .go { margin-left: auto; font-size: 14px; letter-spacing: 0; font-weight: 500; color: rgb(var(--b-600)); }
+  .kpis { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .kpis .tile { padding: 9px 12px 10px; }
+  .kpis .l { font-size: 14px; line-height: 18px; color: var(--muted); }
+  .kpis .v { margin-top: 2px; font-size: 24px; line-height: 30px; }
+  .kpis .s { margin-top: 1px; font-size: 14px; line-height: 18px; color: var(--muted); }
+  .av2 { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; flex-shrink: 0; background: var(--tint); color: var(--ink-2); font-size: 14px; font-weight: 600; }
+  .av2.lg { width: 42px; height: 42px; font-size: 15px; background: rgb(var(--b-500) / .16); color: rgb(var(--b-700)); }
+  .sw { width: 38px; height: 22px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); position: relative; flex-shrink: 0; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 999px; background: var(--muted-2); }
+  .sw.on { background: rgb(var(--b-500)); border-color: rgb(var(--b-500)); }
+  .sw.on::after { left: 18px; background: var(--on-accent); }
+  .money { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; align-items: start; }
+  .note { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 15px; color: var(--muted); }
+  .note svg { width: 18px; height: 18px; color: rgb(var(--b-600)); }
+  .ar { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 11px; border-left: 3px solid transparent; }
+  .ar + .ar { border-top: 1px solid var(--line-soft); }
+  .ar .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; background: rgb(var(--b-500) / .14); color: rgb(var(--b-700)); }
+  .ar .ic svg { width: 18px; height: 18px; }
+  .ar .tx { flex: 1; min-width: 0; }
+  .ar b { display: flex; align-items: center; gap: 8px; font-size: 15.5px; line-height: 21px; font-weight: 600; }
+  .ar small { display: block; font-size: 14.5px; line-height: 19px; color: var(--muted); }
+  .ar small .tag { color: rgb(var(--b-600)); font-weight: 600; }
+  .ar.sel { background: rgb(var(--b-500) / .10); border-left-color: rgb(var(--b-500)); }
+  .det-h { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .det-h b { display: block; font-size: 17px; line-height: 22px; font-weight: 600; }
+  .det-h .sw { margin-left: auto; }
+  .kv2 { margin: 0; padding: 4px 14px 0; }
+  .kv2 dt { font-size: 14px; line-height: 18px; color: var(--muted); margin-top: 6px; }
+  .kv2 dd { margin: 0; font-size: 15px; line-height: 20px; color: var(--ink); }
+  .pv { padding: 10px 14px 4px; }
+  .pv .msg { max-width: 100%; font-size: 15px; line-height: 1.45; padding: 9px 12px; }
+  .pv .fld { white-space: nowrap; padding: 0 5px; border-radius: 6px; background: rgb(var(--b-500) / .3); color: var(--ink); font-weight: 600; }
+  .det-f { margin-top: 10px; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 20px; color: var(--muted); }
+
+</style>
+</head>
+<body class="t-everline">
+<script src="icons.js"></script>
+<div class="app has-dock">
+
+  <aside class="side">
+    <div class="brand"><img src="logo-mark.svg" alt=""><span>Everline Home Services<small>Ray Ellis · Owner</small></span></div>
+    <nav class="nav">
+      <p class="sec">Every day</p>
+      <a><svg class="i"><use href="#home"/></svg><span class="lbl">Today</span></a>
+      <a><svg class="i"><use href="#calendar-days"/></svg><span class="lbl">Schedule</span></a>
+      <a><svg class="i"><use href="#wrench-screwdriver"/></svg><span class="lbl">Jobs</span></a>
+      <a><svg class="i"><use href="#users"/></svg><span class="lbl">Customers</span></a>
+      <a><svg class="i"><use href="#inbox"/></svg><span class="lbl">Inbox</span><span class="badge">2</span></a>
+      <p class="sec">Money</p>
+      <a><svg class="i"><use href="#document-text"/></svg><span class="lbl">Estimates</span></a>
+      <a><svg class="i"><use href="#banknotes"/></svg><span class="lbl">Invoices</span></a>
+      <p class="sec">Grow</p>
+      <a><svg class="i"><use href="#star"/></svg><span class="lbl">Reviews</span></a>
+      <a class="on"><svg class="i"><use href="#bolt"/></svg><span class="lbl">Automations</span></a>
+      <p class="sec">Setup</p>
+      <a><svg class="i"><use href="#user-group"/></svg><span class="lbl">Team</span></a>
+      <a><svg class="i"><use href="#cog-6-tooth"/></svg><span class="lbl">Settings</span></a>
+      <a><svg class="i"><use href="#question-mark-circle"/></svg><span class="lbl">Help</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="band">
+      <div><h1>Automations</h1><p class="sub">6 automatic texts · all on</p></div>
+      <div class="right"><span class="btn primary"><svg class="i s4"><use href="#plus"/></svg>New automation</span></div>
+    </header>
+
+    <div class="page">
+      <p class="note"><svg class="i "><use href="#information-circle"/></svg>Rules you turned on. They text from your business number, in your words.</p>
+      <div class="split">
+        <div class="card clip">
+          <div class="ar"><span class="ic"><svg class="i"><use href="#check-badge"/></svg></span><div class="tx"><b>Booking confirmation</b><small><span class="tag">Automatic</span> · When a job is booked</small></div><i class="sw on"></i></div>
+          <div class="ar"><span class="ic"><svg class="i"><use href="#bell"/></svg></span><div class="tx"><b>Appointment reminder</b><small><span class="tag">Automatic</span> · 6 PM the day before, if booked 2+ days ahead</small></div><i class="sw on"></i></div>
+          <div class="ar"><span class="ic"><svg class="i"><use href="#truck"/></svg></span><div class="tx"><b>On-my-way text</b><small><span class="tag">Automatic</span> · When a tech taps On my way</small></div><i class="sw on"></i></div>
+          <div class="ar"><span class="ic"><svg class="i"><use href="#document-text"/></svg></span><div class="tx"><b>Estimate follow-up</b><small><span class="tag">Automatic</span> · 2 days after sending, if not approved</small></div><i class="sw on"></i></div>
+          <div class="ar sel"><span class="ic"><svg class="i"><use href="#star"/></svg></span><div class="tx"><b>Review request</b><small><span class="tag">Automatic</span> · When a job is finalized</small></div><i class="sw on"></i></div>
+          <div class="ar"><span class="ic"><svg class="i"><use href="#banknotes"/></svg></span><div class="tx"><b>Unpaid invoice reminder</b><small><span class="tag">Automatic</span> · 3 days after sending, then weekly</small></div><i class="sw on"></i></div>
+        </div>
+        <div class="card clip">
+          <div class="det-h"><div><b>Review request</b><span class="chip brand">Automatic</span></div><i class="sw on"></i></div>
+          <dl class="kv2">
+            <dt>When</dt><dd>A job is finalized</dd>
+            <dt>Sends to</dt><dd>The customer on the job</dd>
+          </dl>
+          <div class="pv"><div class="msg auto">Thanks for choosing Everline, <span class="fld">First name</span>. If <span class="fld">Tech</span> took good care of you, a quick Google review helps a small business a lot: everlinehome.com/review</div></div>
+          <dl class="kv2">
+            <dt>Since Mon</dt><dd>5 sent · 3 left a review</dd>
+            <dt>Last sent</dt><dd>Mon to Luis Ramirez</dd>
+          </dl>
+          <p class="det-f">Next: today's jobs, as each one is finalized.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="dock"><span class="ph"><svg class="i s4"><use href="#phone"/></svg></span></aside>
+</div>
+<style>html,body{overflow:hidden}body{user-select:none;-webkit-user-select:none}
+.app>.main,.phone>:not(.tabs){pointer-events:none}
+.nav a,.tabs a{cursor:default}.nav a[href],.tabs a[href]{cursor:pointer}
+.nav a[href]:not(.on):hover{background:rgba(255,255,255,.07)}.tabs a[href]:not(.on):hover{opacity:.85}
+.nav a[href]:focus-visible,.tabs a[href]:focus-visible{outline:2px solid var(--focus,#d4a07a);outline-offset:-2px}</style>
+<script>(function(){var go={"Today": "today-d", "Schedule": "schedule-d", "Jobs": "jobs-d", "Customers": "customers-d", "Inbox": "inbox-d", "Estimates": "estimates-d", "Invoices": "invoices-d", "Reviews": "reviews-d", "Automations": "automations-d", "Team": "team-d"};[].forEach.call(document.querySelectorAll(".nav a,.tabs a"),function(a){
+var l=(a.querySelector(".lbl")||a).textContent.trim();if(!go[l]||a.classList.contains("on"))return;a.href="#"+go[l];
+a.addEventListener("click",function(e){e.preventDefault();parent.postMessage({tsApp:go[l]},"*")})})})();</script>
+</body>
+</html>

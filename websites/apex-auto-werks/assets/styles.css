@@ -94,7 +94,6 @@ ul{margin:0;padding:0;list-style:none}button{font-family:inherit;cursor:pointer;
 .header__phone svg{width:1.05em;height:1.05em;color:var(--red-300)}
 .nav-toggle{display:none;width:44px;height:44px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
 .nav-toggle span,.nav-toggle::before,.nav-toggle::after{content:"";display:block;width:22px;height:2px;background:var(--white);transition:.3s}
-.nav-toggle::before{margin-bottom:-7px}.nav-toggle::after{margin-top:-7px}
 
 /* drawer */
 .drawer{position:fixed;inset:0 0 0 auto;width:min(86%,360px);background:var(--ink1);z-index:200;
@@ -143,7 +142,7 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 
 /* ---- MAKES MARQUEE ---- */
 .marquee{border-block:1px solid var(--line);background:var(--ink1);overflow:hidden;padding-block:1.1rem}
-.marquee__track{display:flex;gap:3.5rem;width:max-content;animation:marquee 26s linear infinite}
+.marquee__track{display:flex;gap:3.5rem;width:max-content;animation:marquee 46s linear infinite}
 .marquee:hover .marquee__track{animation-play-state:paused}
 .marquee__item{font-family:var(--font-head);font-weight:700;font-size:1.15rem;letter-spacing:.02em;color:var(--silver);display:flex;align-items:center;gap:3.5rem;white-space:nowrap}
 .marquee__item::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
@@ -265,7 +264,7 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 [data-form-ok] a{color:var(--red-300);text-decoration:underline}
 
 /* info rows */
-.info{display:flex;gap:1rem;align-items:flex-start}
+.info{display:flex;gap:1rem;align-items:flex-start}.info>div{min-width:0;overflow-wrap:anywhere}
 .info__ic{width:46px;height:46px;border-radius:var(--r-md);background:var(--ink2);border:1px solid var(--line);color:var(--red-300);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .info__ic svg{width:22px;height:22px}
 .info h3{font-size:1.02rem;margin-bottom:.25rem}
@@ -331,3 +330,18 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 .hero__call{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.02rem;color:inherit;text-decoration:none;letter-spacing:.01em;padding:.5rem .3rem;white-space:nowrap;transition:opacity .2s ease}
 .hero__call svg{width:1.05em;height:1.05em;opacity:.85}
 .hero__call:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Phones: let the logo text and button shrink so the menu button stays on the screen */
+@media (max-width:560px){
+  .steps,.grid:has(>.feature){grid-template-columns:1fr!important}
+  .footer__col{min-width:0;overflow-wrap:anywhere}
+  .footer .brand__name{font-size:1rem;overflow-wrap:normal}
+  .header__inner{gap:.5rem;padding-inline:14px}
+  .header__cta{gap:.3rem;flex-shrink:0;margin-left:auto}
+  .header__cta .btn{padding:.6rem .85rem;font-size:.8rem;white-space:nowrap}
+  .header .brand{flex-shrink:1;min-width:0;gap:.45rem}
+  .header .brand__name{font-size:1rem;min-width:0}
+  .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
+}
+@media (max-width:480px){.hero__scroll{display:none}} /* it ran into the phone number */
+.drawer a svg{width:19px;height:19px;flex:none} /* had no size, so it filled the menu */

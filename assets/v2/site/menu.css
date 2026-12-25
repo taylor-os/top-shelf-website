@@ -1,0 +1,65 @@
+/* shared phone menu: the header nav is hidden under 761px, this button opens the same links */
+.mbtn,.mpanel{display:none}
+@media (max-width:760px){
+ .hd nav{display:none!important}
+ .mbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:99px;border:1px solid rgba(244,240,232,.28);background:transparent;color:inherit;cursor:pointer;padding:0}
+ .mbtn i,.mbtn i::before,.mbtn i::after{display:block;width:16px;height:1.6px;background:currentColor;border-radius:2px;position:relative;transition:transform .3s,background .3s}
+ .mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0}.mbtn i::before{top:-5px}.mbtn i::after{top:5px}
+ .mopen .mbtn i{background:transparent}.mopen .mbtn i::before{transform:translateY(5px) rotate(45deg)}.mopen .mbtn i::after{transform:translateY(-5px) rotate(-45deg)}
+ .mpanel{position:fixed;inset:0;z-index:39;background:#0B0906;color:#f4f0e8;padding:96px 26px 32px;display:flex;flex-direction:column;gap:4px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+ .mopen .mpanel{opacity:1;visibility:visible}
+ .mpanel a{font:600 30px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:-.02em;color:inherit;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(244,240,232,.1)}
+ .mpanel a[aria-current]{color:#C9A86A}
+ .mpanel .mcall{margin-top:auto;font-size:18px;border:0;color:#C9A86A}
+ .mopen .hd{color:#f4f0e8}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.mpanel,.mbtn i,.mbtn i::before,.mbtn i::after{transition:none}}
+
+/* mid-size laptops: the 7-link nav plus the phone pill don't fit, so the phone becomes the round icon (same as phones) */
+.hd .hcta{white-space:nowrap}
+@media (min-width:761px) and (max-width:1279px){
+.hd .call{display:inline-flex;width:40px;height:40px;padding:0;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:99px}
+.hd .call span{display:none}.hd .tel svg{display:block;width:18px;height:18px}
+.hd .hr{display:flex;align-items:center;gap:12px}
+.hd nav{gap:18px}}
+@media (min-width:761px) and (max-width:1023px){.hd nav{gap:14px;font-size:14px}.hd{padding-left:20px;padding-right:20px}}
+@media (min-width:761px) and (max-width:899px){.hd nav{gap:11px;font-size:13px}.hd .lg{font-size:17px}.hd .hcta{padding:0 14px;font-size:14px}}
+/* hero pages (html.rv) strip the call link's ring in engine.css; give it back above phone width so all 8 headers match */
+@media (min-width:1280px){html.rv .hd .call{border:1px solid currentColor;padding:9px 16px}}
+@media (min-width:761px) and (max-width:1279px){html.rv .hd .call{display:inline-flex;width:40px;height:40px;padding:0;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:99px}}
+
+/* autoplay (site/autoplay.js): one round play/pause button, shown only while a scroll-driven stage is on screen */
+.ap-btn{position:fixed;left:0;top:0;z-index:38;width:44px;height:44px;padding:0;border-radius:99px;border:1.5px solid #C9A86A;background:rgba(11,9,6,.78);color:#C9A86A;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,background-color .2s}
+.ap-btn.on{opacity:1;visibility:visible}
+.ap-btn:hover{background:rgba(26,20,12,.92)}
+.ap-btn:focus-visible{outline:2px solid #C9A86A;outline-offset:3px}
+.ap-btn svg{width:16px;height:16px;fill:currentColor}
+.ap-btn .ap-pause,.ap-btn[data-p="true"] .ap-play{display:none}
+.ap-btn[data-p="true"] .ap-pause{display:inline}
+.mopen .ap-btn{display:none}
+.ap-run{scroll-snap-type:none!important}
+
+/* header: solid behind the logo, nav and buttons; it only fades out in the strip below them, so no page text reads through */
+.hd{background:linear-gradient(var(--hdbg,#0B0906) calc(100% - 18px),transparent)}
+/* phones: every page shows the same round call icon beside Try the CRM */
+@media (max-width:760px){
+ .hd .hr{display:flex;align-items:center;gap:10px}
+ .hd .call{display:inline-flex;width:36px;height:36px;padding:0;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:99px}
+ .hd .call span{display:none}.hd .tel svg{display:block}
+ .hd .hcta{min-height:36px;padding:0 14px;font-size:14px}
+}
+/* CRM #same on phones plays on its own clock: show its Play/Pause beside the progress bar (wide screens use the round autoplay button); !important beats crm/page.css .c-main [hidden] */
+@media (prefers-reduced-motion:no-preference){html:not(.hm) #same .c-splay[hidden]{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;min-width:78px;padding:0 18px;border-color:var(--gold,#C9A86A)}}
+/* customer review, Dec 24 */
+.hd nav a[aria-current]{opacity:1;text-decoration:underline;text-decoration-color:#C9A86A;text-decoration-thickness:1px;text-underline-offset:7px}
+a.nw{white-space:nowrap;color:inherit}
+/* the closing picture's phone stays on the screen */
+@media (max-width:999px){.h-close .h-duo .h-ph,.h-close .h-ph{right:0}}
+@media (max-width:760px){.h-close .h-duo .h-ph{right:2%}}
+
+/* full review, Dec 25 */
+.hd nav a{padding:13px 5px;margin:-13px -5px}
+/* the closing picture stays on the screen, and the chat button never sits on the last words */
+@media (min-width:761px) and (max-width:1319px){.h-sec.h-close .h-duo .h-ph{right:1%}}
+.foot{padding-bottom:104px}
+.tsc-fab.on-gold{background:#16100a;color:#E8C98A;border-color:rgba(232,201,138,.5)}

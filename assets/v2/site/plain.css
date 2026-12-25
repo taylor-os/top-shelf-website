@@ -1,0 +1,79 @@
+/* text pages (compare, faq, booking, privacy, terms, thank-you) in the showroom look. Uses engine.css + home.css for header, type, buttons, faq and footer. */
+.pl{background:#0B0906;color:#f4f0e8;--line2:rgba(244,240,232,.18);--line:rgba(244,240,232,.12)}
+.pl-hero{position:relative;padding:clamp(150px,22vh,230px) 0 clamp(56px,8vh,90px);background:radial-gradient(900px 520px at 22% 38%,rgba(201,168,106,.2),transparent 70%),#0B0906}
+.pl-hero h1{margin:0;max-width:960px;font:600 clamp(42px,5.6vw,88px)/1 "DM Sans",system-ui,sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.pl-hero .h-lede{margin-top:22px;opacity:.86}
+.pl .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pl .cta-note{margin:14px 0 0;font-size:14.5px;opacity:.7}
+.pl .sec{position:relative;padding:clamp(40px,6vh,64px) 0}
+.pl .sec+.sec{border-top:1px solid rgba(244,240,232,.09)}
+.pl .sec h2{margin:0 0 18px;font:600 clamp(28px,2.9vw,42px)/1.1 "DM Sans",system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.pl .sec h3{margin:34px 0 10px;font:600 clamp(20px,1.6vw,24px)/1.25 "DM Sans",system-ui,sans-serif;letter-spacing:-.015em}
+.pl .h-narrow p,.pl .h-narrow li{font-size:17px;line-height:1.65;color:rgba(244,240,232,.86)}
+.pl .sec p{margin:0 0 16px;max-width:760px}
+.pl .sec p:last-child{margin-bottom:0}
+.pl .sec .h-lede{margin-top:0;margin-bottom:30px;opacity:.84}
+.pl main a:not(.btn){color:#E8C98A;text-underline-offset:3px}
+.pl .fine{font-size:14.5px;opacity:.78}
+.pl .ticks{list-style:none;margin:18px 0;padding:0;max-width:760px}
+.pl .ticks li{position:relative;padding-left:24px;margin:10px 0;line-height:1.55}
+.pl .ticks li::before{content:"";position:absolute;left:0;top:.76em;width:12px;height:1px;background:var(--gold)}
+.pl .ticks .tick{display:none}
+.pl .h-qas{margin-top:26px}
+.pl .steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:28px}
+@media (min-width:800px){.pl .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
+.pl .step{border-top:1px solid rgba(201,168,106,.45);padding-top:20px}
+.pl .step-n{font:600 15px/1 "DM Sans",system-ui,sans-serif;color:var(--gold);letter-spacing:.1em}
+.pl .step h3{margin:14px 0 8px}.pl .step p{opacity:.84;font-size:16px}
+/* jump links on the long page */
+.pl-jump{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;padding:0;list-style:none}
+.pl main .pl-jump a{display:block;padding:11px 18px;border:1px solid rgba(201,168,106,.5);border-radius:99px;color:#f4f0e8;text-decoration:none;font-size:15px;font-weight:600}
+.pl .sec[id]{scroll-margin-top:90px}
+/* compare */
+.pl-tw{overflow-x:auto;margin-top:26px}.pl-tw table{width:100%;border-collapse:collapse;font-size:16px}
+.pl-tw caption{text-align:left;padding:0 0 14px;font-size:14px;opacity:.75}
+.pl-tw th,.pl-tw td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+.pl-tw tbody th{padding-left:0;font-weight:600}.pl-tw thead th{font-size:15px;font-weight:600;color:var(--gold)}
+.pl-tw .us{background:rgba(201,168,106,.13);color:#F0D59C;font-weight:600}
+.pl-tw a{overflow-wrap:anywhere}
+@media (max-width:760px){.pl-tw thead{display:none}.pl-tw tr{display:block;padding:16px 0;border-bottom:1px solid var(--line2)}.pl-tw tbody th{display:block;padding:0 0 8px;border:0;font-size:17px}.pl-tw td{display:grid;grid-template-columns:122px minmax(0,1fr);gap:12px;padding:8px 10px;border:0}.pl-tw td::before{content:attr(data-l);font-size:14px;opacity:.75;font-weight:500}.pl-tw td.us{border-radius:8px}}
+/* the booking calendar (booking.js writes the bk- markup) */
+.pl{--text:#f4f0e8;--text2:rgba(244,240,232,.86);--muted:rgba(244,240,232,.72);--acc-hi:#E8C98A}
+.pl .bk-card{margin:34px 0 22px;background:#15110c;border:1px solid rgba(201,168,106,.35);border-radius:22px;padding:clamp(20px,4vw,34px);max-width:560px}
+.pl .bk-cal-name{font-weight:600;font-size:22px;letter-spacing:-.015em}.pl .bk-cal-meta{font-size:14.5px;color:var(--muted);margin-top:4px}
+.pl .bk-divider{height:1px;background:var(--line);margin:18px 0}
+.pl .bk-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.pl .bk-month{font-weight:600}
+.pl .bk-nav-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line2);border-radius:12px;background:none;color:inherit;cursor:pointer}
+.pl .bk-nav-btn:disabled{opacity:.25;cursor:default}
+.pl .bk-dow,.pl .bk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.pl .bk-dow{margin-bottom:6px}
+.pl .bk-dow span{text-align:center;font-size:12.5px;color:var(--muted);padding:6px 0}
+.pl .bk-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid transparent;font:inherit;background:none;color:inherit}
+.pl .bk-day.is-open{border-color:rgba(201,168,106,.5);background:rgba(201,168,106,.12);cursor:pointer}
+.pl .bk-day.is-open:hover,.pl .bk-day.is-open:focus-visible{background:#C9A86A;color:#16100a}
+.pl .bk-day.is-closed{color:var(--muted);opacity:.5}
+.pl .bk-hint{text-align:center;font-size:14px;color:var(--muted);margin-top:14px}
+.pl .bk-back,.pl .bk-change{display:inline-flex;align-items:center;gap:6px;min-height:44px;background:none;border:0;color:var(--acc-hi);font:inherit;font-size:15px;cursor:pointer;padding:0}
+.pl .bk-times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:19rem;overflow-y:auto}
+@media (min-width:480px){.pl .bk-times{grid-template-columns:repeat(4,1fr)}}
+.pl .bk-time{min-height:44px;border:1px solid var(--line2);border-radius:12px;background:none;color:inherit;font:inherit;font-size:15px;cursor:pointer}
+.pl .bk-time:hover{border-color:var(--acc-hi);background:rgba(201,168,106,.12)}
+.pl .bk-selected{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line2);border-radius:12px;padding:6px 14px;margin-bottom:14px}
+.pl .bk-field{margin-bottom:10px}.pl .bk-field input{width:100%;font:inherit;color:inherit;background:#0B0906;border:1px solid rgba(244,240,232,.34);border-radius:12px;padding:12px 14px}
+.pl .bk-field input:focus-visible{outline:2px solid var(--acc-hi);outline-offset:2px}
+.pl .bk-consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:var(--muted);margin:14px 0}
+.pl .bk-consent input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:#C9A86A}
+.pl .bk-submit{width:100%;justify-content:center;margin-top:6px}.pl .bk-msg{min-height:1.1rem;font-size:14.5px;margin:8px 0 0}.pl .bk-msg.err{color:#E5A3A3}
+.pl .bk-state{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:32px 12px}.pl .bk-state svg{color:var(--acc-hi)}.pl .bk-state h3{margin:0}.pl .bk-state p{color:var(--muted);max-width:22rem}
+.pl .bk-spin{width:26px;height:26px;border:2px solid var(--line2);border-top-color:var(--acc-hi);border-radius:50%;animation:bk-rot .7s linear infinite}
+@keyframes bk-rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pl .bk-spin{animation:none}}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#f4f0e8;color:#16100a;padding:10px 16px;border-radius:10px}
+
+/* the gold ending is the CRM page's own closing section */
+.c-closedev .h-duo{margin-bottom:12%}.c-closedev .h-duo .h-ph{right:-5%;bottom:-18%;height:72%;width:auto}
+.c-close .h-ph{box-shadow:0 0 0 1px rgba(22,16,10,.55),0 36px 70px -28px rgba(22,16,10,.6)}
+.pl .h-close{background:linear-gradient(#0B0906,#C9A86A 90px);border:0;margin-top:40px}
+@media (max-width:1319px){.pl .h-close .h-duo .h-ph{right:0}}@media (max-width:760px){.pl .h-close .h-duo .h-ph{right:2%}}/* Compare opens with the call list itself */
+.pl-hphone{display:none}
+@media (min-width:900px){.pl-hero .pl-hsplit{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(48px,8vw,140px);align-items:center}.pl-hphone{display:block;margin:0 clamp(0px,5vw,90px) 0 0}.pl-hphone .h-ph{height:min(62vh,560px)}.pl-hphone .h-chip{text-align:center}}
+.pl-hero{background:linear-gradient(transparent 55%,#0B0906),radial-gradient(900px 520px at 22% 38%,rgba(201,168,106,.2),transparent 70%),#0B0906}

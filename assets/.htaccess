@@ -1,0 +1,6 @@
+# Serve the original pictures: the CDN shrinks anything wider than 1600 without this.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpe?g|png|webp)$">
+    Header set Cache-Control "no-cache, must-revalidate, no-transform"
+  </FilesMatch>
+</IfModule>

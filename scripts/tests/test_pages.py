@@ -2,6 +2,7 @@
 import html
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -40,7 +41,7 @@ def test_home_sections_in_order():
 
 def test_home_four_products():
     sec = section("index.html", "products")
-    cards = re.findall(r'<li class="prod\b.*?</li>', sec, re.S)
+    cards = re.findall(r'<li class="sl-card\b.*?</li>', sec, re.S)
     assert [re.search(r'href="([^"]+)"', c).group(1) for c in cards] == ["crm.html", "websites.html", "phone.html", "ledgerpro.html"]
     for c, price in zip(cards, ["$99", "$499", "$99", "$50"]):
         assert price in check.visible_text(c)
@@ -110,7 +111,7 @@ def test_phone_price_always_has_overage_note():
     assert phone_price_without_overage(html) == []
     for pg in ("crm.html", "websites.html"):                        # pages that still use the older pricing block
         assert OVERAGE.search(check.visible_text(section(pg, "pricing"))), pg
-    card = re.search(r'<li class="prod prod-addon[^"]*">(?:(?!</li>).)*phone\.html.*?</li>', html, re.S).group(0)
+    card = re.search(r'<li class="sl-card[^"]*">(?:(?!</li>).)*phone\.html.*?</li>', html, re.S).group(0)
     assert PER_LINE.search(check.visible_text(card)) and OVERAGE.search(check.visible_text(card))
     box = pbox_markup(section("index.html", "pricing"))[1]
     assert PER_LINE.search(check.visible_text(box)) and "overage" in box
@@ -243,13 +244,21 @@ def test_ledgerpro_page():
     assert 'href="contact.html?want=crm,ledgerpro"' in s
 
 
-def test_ledgerpro_feed_is_rolling_out_not_live():
-    """The owner gate: no invented feature list, and the feed is described as being built, never as live."""
-    assert build.C["ledgerpro"]["features"] == []
-    assert "features" not in ids("ledgerpro.html")
-    assert ids("ledgerpro.html") == ["hero", "feed", "isnt", "connects", "faq"]
+LP_APPROVED = ("double-entry", "bank", "reconcil", "receipt", "invoice", "mileage", "1099 center", "tax center",
+               "read-only", "more than one company", "two-step", "audit log", "backup")  # Taylor, 2026-12-09
+
+
+def test_ledgerpro_feed_named_without_coming_soon():
+    """Only the approved feature list (2026-12-09), each with its + panel. Taylor 2026-12-09: never say LedgerPro is coming soon or rolling out."""
+    feats = check.visible_text(section("ledgerpro.html", "features")).lower()
+    for w in LP_APPROVED:
+        assert w in feats, w
+    assert ids("ledgerpro.html") == ["hero", "feed", "features", "isnt", "connects", "faq"]
+    assert [p["key"] for p in build.PANELS["ledgerpro"]] == [f["key"] for f in build.C["ledgerpro"]["features"]]
     feed = check.visible_text(section("ledgerpro.html", "feed")).lower()
-    assert "being built" in feed and "rolling out" not in feed
+    assert "crm feed" in feed
+    for pg in ("ledgerpro.html", "faq.html"):
+        assert not re.search(r"being built|rolling out|coming soon", check.visible_text(check.read(pg)).lower()), pg
     assert not re.search(r"\b(is live|goes live|automatic(ally)?|fills? itself)\b", check.visible_text(check.read("ledgerpro.html")).lower())
 
 
@@ -269,8 +278,12 @@ def test_industries_picker():
     assert len(chips) == 12 and 'aria-checked="true"' in chips[0]
     assert all('aria-checked="false"' in c for c in chips[1:])
     for c in chips:
-        for attr in ("data-web", "data-crm"):
-            assert (build.ROOT / re.search(attr + r'="([^"]+)"', c).group(1)).is_file()
+        pics = json.loads(html.unescape(re.search(r'data-pics="([^"]+)"', c).group(1)))  # website, CRM, then both on a phone
+        assert len(pics) == 4
+        for src, srcset in pics:
+            names = [src] + [x.split()[0] for x in srcset.split(", ")]
+            assert all((build.ROOT / n.split("?")[0]).is_file() for n in names)
+            assert len({Path(n.split("?")[0]).name for n in names}) == 1, "the 4K copy must be the same picture"
     assert 'id="your-business"' in s and 'href="crm.html#your-business"' in s
     assert "assets/site/picker.js" in s
     assert len(re.findall(r'<article class="ind"', s)) == 12            # the no-JS rows stay
@@ -280,14 +293,14 @@ def test_industries_picker():
 def test_industries_picker_panel_is_a_labelled_sample():
     s = check.read("industries.html")
     panel = re.search(r'<div class="syb-show".*?</section>', s, re.S).group(0)
-    assert panel.count("<img") == 2 and all(a.startswith("Sample") for a in re.findall(r'<img[^>]*alt="([^"]*)"', panel))
+    assert panel.count("<img") == 4 and all(a.startswith("Sample") for a in re.findall(r'<img[^>]*alt="([^"]*)"', panel))
     assert "Sample" in check.visible_text(panel)
 
 
 def test_picker_js_swaps_images_and_handles_arrow_keys():
     js = (build.ROOT / "assets/site/picker.js").read_text(encoding="utf-8")
     for needle in ("function pick", "ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", "Home", "End",
-                   "aria-checked", "data-web", "data-crm", "alt"):
+                   "aria-checked", "data-pics", ".srcset", "alt"):
         assert needle in js, needle
 
 
@@ -552,3 +565,132 @@ def test_every_phone_price_answer_and_meta_has_overage():
     for p in check.page_paths():
         m = re.search(r'<meta name="description" content="([^"]*)"', check.read(p))
         assert not (m and price.search(m.group(1))) or OVERAGE.search(m.group(1)), p
+
+
+def test_every_side_panel_opens_with_a_render():
+    for pg, n in (("index.html", 4), ("crm.html", 12)):  # home product cards link to their pages, no side panels (version C)
+        html = check.read(pg)
+        dialogs = re.findall(r'<dialog class="sp".*?</dialog>', html, re.S)
+        assert len(dialogs) == n == html.count("data-sp=\"sp-"), pg
+        for d in dialogs:
+            assert re.search(r'^<dialog[^>]*>\s*<div class="sp-in">\s*<button[^>]*sp-x.*?</button>\s*<div class="sp-vis[^"]*">.*?<img ', d, re.S), d[:120]
+
+
+def test_srcset_files_exist_at_their_stated_width():
+    from pathlib import Path
+    from PIL import Image
+    root = Path(build.ROOT)
+    for pg in ("index.html", "crm.html"):
+        for ss in re.findall(r'srcset="([^"]+)"', check.read(pg)):
+            for part in ss.split(","):
+                url, w = part.split()
+                f = root / url.split("?")[0]
+                assert f.is_file(), url
+                assert Image.open(f).width == int(w[:-1]), url
+
+
+def test_home_step_videos_exist_with_a_still_of_their_last_frame():
+    from pathlib import Path
+    root, html = Path(build.ROOT), check.read("index.html")
+    vids = re.findall(r'<img src="([^"?]+)[^>]*>(<video class="beat-vid" muted playsinline[^>]*><source src="([^"?]+)[^"]*" type="video/mp4"></video>)', html)
+    assert len(vids) == len(build.BEAT_VIDEO) == 5, vids
+    for still, _, mp4 in vids:
+        assert (root / still).is_file() and (root / mp4).is_file(), (still, mp4)
+        assert Path(still).stem == Path(mp4).stem, (still, mp4)
+
+
+LIVE_VID = re.compile(r'<img src="([^"?]+)[^>]*>(<video class="beat-vid" muted playsinline[^>]*><source src="([^"?]+)[^"]*" type="video/mp4"></video>)')
+
+
+@pytest.mark.parametrize("pg", ["crm.html", "phone.html", "ledgerpro.html",
+                                "websites.html", "industries.html", "pricing.html", "contact.html"])
+def test_main_page_has_a_recording_and_every_plus_has_its_panel(pg):
+    from pathlib import Path
+    root, html = Path(build.ROOT), check.read(pg)
+    vids = LIVE_VID.findall(html)
+    assert vids, f"{pg} has no recording"
+    for still, _, mp4 in vids:
+        assert (root / still).is_file() and (root / mp4).is_file(), (still, mp4)
+        assert Path(still).stem == Path(mp4).stem, (still, mp4)
+    opens = re.findall(r'data-sp="(sp-[^"]+)"', html)
+    dialogs = re.findall(r'<dialog class="sp" id="(sp-[^"]+)"', html)
+    assert opens and sorted(opens) == sorted(set(opens)) == sorted(dialogs), pg
+
+
+def test_crm_page_recordings_are_its_feature_groups_and_never_repeat_a_screen():
+    """Each recording sits in the feature group it shows, and no screen shows twice outside the side panels."""
+    from pathlib import Path
+    doc = check.read("crm.html")
+    groups = re.findall(r'<article class="group.*?</article>', doc, re.S)
+    want = {"Never miss a job": "fp-inbox-open-d", "Get paid from the customer's phone": "fp-get-paid-live-m",
+            "Estimates people can read": "fp-estimate-hub-live-m", "One schedule board": "fp-schedule-d",
+            "More reviews": "fp-review-request-m"}
+    for title, stem in want.items():
+        g = next(g for g in groups if f">{html.escape(title, quote=True)}<" in g)
+        assert [Path(m).stem for _, _, m in LIVE_VID.findall(g)] == [stem], title
+    page = re.sub(r'<dialog class="sp".*?</dialog>', "", doc, flags=re.S)
+    shown = [Path(u).stem for u in re.findall(r'<img src="[^"]*/crm/industries/[^"?]+?/([^"/?]+)\.webp', page)]
+    assert len(shown) >= 10 and len(shown) == len(set(shown)), shown
+
+
+def test_websites_page_recording_pills_and_no_repeat_screen():
+    """The CRM pairing section plays the booked-job board; each include and the ownership block open a panel; no screen shows twice."""
+    from pathlib import Path
+    doc = check.read("websites.html")
+    assert [Path(m).stem for _, _, m in LIVE_VID.findall(section("websites.html", "with-crm"))] == ["fp-schedule-d"]
+    assert len(re.findall(r'<li class="inc reveal"><button class="more-btn"', doc)) == len(build.C["websites"]["includes"])
+    assert 'data-sp="sp-web-own"' in section("websites.html", "ownership")
+    page = re.sub(r'<dialog class="sp".*?</dialog>', "", doc, flags=re.S)
+    shown = re.findall(r'<img src="(assets/img/[^"?]+)', page)
+    assert len(shown) == len(set(shown)), shown
+    for d in re.findall(r'<dialog class="sp".*?</dialog>', doc, re.S):
+        assert "Sample website · " in html.unescape(d), d[:120]
+
+
+def test_industries_page_recording_pills_and_no_repeat_screen():
+    """Home services plays the paid-at-the-door recording; each industry row opens its own panel with its own picture; no screen shows twice."""
+    from pathlib import Path
+    doc = check.read("industries.html")
+    rows = re.findall(r'<article class="ind" id="([^"]+)".*?</article>', doc, re.S)
+    assert rows == [p["slug"] for p in build.PAIRS]
+    for slug in rows:
+        art = re.search(rf'<article class="ind" id="{slug}".*?</article>', doc, re.S).group(0)
+        assert f'data-sp="sp-ind-{slug}"' in art and f'<dialog class="sp" id="sp-ind-{slug}"' in art, slug
+        dlg = re.search(r'<dialog class="sp".*?</dialog>', art, re.S).group(0)
+        assert f'href="industries/{slug}-crm.html"' in dlg and len(re.findall(r"<li>", dlg)) == 3, slug
+        assert re.search(r'alt="Sample (CRM|website) · ', html.unescape(dlg)), slug
+        if slug == "home-services":
+            assert [Path(m).stem for _, _, m in LIVE_VID.findall(art)] == ["fp-get-paid-live-m"]
+    assert not re.search(r'data-sp="[^"]*"', section("industries.html", "see-your-business"))
+    rest = doc.replace(section("industries.html", "see-your-business"), "")  # the picker mirrors whichever row is picked
+    shown = re.findall(r'<img src="(assets/img/[^"?]+)', rest)  # panels included: no picture twice
+    assert len(shown) == len(set(shown)), [s for s in shown if shown.count(s) > 1]
+
+
+def test_pricing_page_recording_pills_and_no_repeat_screen():
+    """'On every plan' plays the card-at-the-door recording; the plan, each add-on and the website open a panel;
+    the + sits beside each checkbox, never inside its label; no screen shows twice."""
+    from pathlib import Path
+    doc = check.read("pricing.html")
+    assert [Path(m).stem for _, _, m in LIVE_VID.findall(section("pricing.html", "terms"))] == ["fp-get-paid-live-m"]
+    form = re.search(r'<form id="bundle".*?</form>', doc, re.S).group(0)
+    assert re.findall(r'data-sp="(sp-[^"]+)"', form) == ["sp-price-crm", "sp-price-phone", "sp-price-ledgerpro"]
+    assert not re.search(r'<label[^>]*>(?:(?!</label>).)*more-btn', form, re.S)
+    assert 'data-sp="sp-price-website"' in section("pricing.html", "website")
+    shown = re.findall(r'<img src="(assets/img/[^"?]+)', doc)  # panels included
+    assert len(shown) == len(set(shown)), [s for s in shown if shown.count(s) > 1]
+
+
+def test_contact_page_recording_pills_and_form_untouched():
+    """Each What happens next step opens a panel; the customer's side plays below the form; the form still posts the same fields."""
+    from pathlib import Path
+    doc = check.read("contact.html")
+    assert [Path(m).stem for _, _, m in LIVE_VID.findall(section("contact.html", "customer-side"))] == ["fp-estimate-hub-live-m"]
+    assert doc.index('id="contact-form"') < doc.index('class="beat-vid"')
+    assert re.findall(r'data-sp="(sp-[^"]+)"', doc) == [f"sp-next-{i['step']}" for i in build.C["contact"]["next"]]
+    form = re.search(r'<form id="contact-form".*?</form>', doc, re.S).group(0)
+    assert 'action="https://top-shelf-production.up.railway.app/api/website-lead" method="post"' in form
+    assert sorted(set(re.findall(r'name="([^"]+)"', form))) == ["business", "email", "industry", "interests", "name", "need", "phone", "sms_consent", "source", "users"]
+    assert "more-btn" not in form and "<video" not in form
+    shown = re.findall(r'<img src="(assets/img/[^"?]+)', doc)
+    assert len(shown) == len(set(shown)), [s for s in shown if shown.count(s) > 1]

@@ -32,8 +32,15 @@ def font(size):
     return ImageFont.load_default()
 
 
-def render(browser, page_path: Path, out: Path, device: str, strip: bool = True) -> None:
+# 4K copies (served to large and high-density screens through srcset): desktop 3840x2160, phone 3840 tall.
+FINAL_4K = {"d": (3840, 2160), "m": (1774, 3840)}
+
+
+def render(browser, page_path: Path, out: Path, device: str, strip: bool = True, out4k: Path = None) -> None:
     opts = dict(DEVICES[device])
+    if out4k:  # capture at least 4K, so the 4K copy is a real render, not an upscale
+        opts["device_scale_factor"] = max(opts["device_scale_factor"], FINAL_4K[device][1] / opts["viewport"]["height"],
+                                          FINAL_4K[device][0] / opts["viewport"]["width"])
     if strip:
         vp = opts["viewport"]
         opts["viewport"] = {"width": vp["width"], "height": vp["height"] - CSS_STRIP[device]}
@@ -46,18 +53,24 @@ def render(browser, page_path: Path, out: Path, device: str, strip: bool = True)
     page.screenshot(path=str(raw))
     ctx.close()
 
-    w, h = FINAL[device]
-    s = STRIP[device] if strip else 0
-    img = Image.open(raw).convert("RGB").resize((w, h - s), Image.LANCZOS)
-    final = Image.new("RGB", (w, h), (17, 24, 20))
-    final.paste(img, (0, 0))
-    if strip:
-        d = ImageDraw.Draw(final)
-        f = font(13 if device == "d" else 14)
-        tw = d.textlength(STRIP_TEXT, font=f)
-        d.text(((w - tw) / 2, h - s / 2), STRIP_TEXT, font=f, fill=(214, 226, 219), anchor="lm")
-    final.save(out, "JPEG", quality=85, optimize=True)
-    print(out, final.size)
+    src = Image.open(raw).convert("RGB")
+    sizes = [(FINAL[device], out)] + ([(FINAL_4K[device], out4k)] if out4k else [])
+    for (w, h), dest in sizes:
+        k = w / FINAL[device][0]
+        s = round(STRIP[device] * k) if strip else 0
+        final = Image.new("RGB", (w, h), (17, 24, 20))
+        final.paste(src.resize((w, h - s), Image.LANCZOS), (0, 0))
+        if strip:
+            d = ImageDraw.Draw(final)
+            f = font(round((13 if device == "d" else 14) * k))
+            tw = d.textlength(STRIP_TEXT, font=f)
+            d.text(((w - tw) / 2, h - s / 2), STRIP_TEXT, font=f, fill=(214, 226, 219), anchor="lm")
+        if dest == out:
+            final.save(out, "JPEG", quality=85, optimize=True)
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            final.save(dest, "WEBP", quality=82, method=6)
+        print(dest, final.size)
 
 
 def main(argv):

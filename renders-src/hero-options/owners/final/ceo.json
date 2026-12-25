@@ -1,0 +1,82 @@
+{
+ "who": "CEO of Top Shelf",
+ "overall": "I'd put my name on this. Every scene makes one plain point, the prices are on the screen, and the next step works: a business picked on CRM, Websites, Phone, LedgerPro or Industries, and a total built on Pricing, all arrived on the contact form already filled in. What holds it back is mostly time and small slips. CRM, Websites and Phone took about 17 to 19 seconds to finish when I timed them, so the best moment comes after a busy owner may have left. Nothing in the openings tells a stranger who Taylor is, and two labels point at something the screen doesn't show.",
+ "pages": [
+  {
+   "page": "crm",
+   "score": 8.5,
+   "like": "The customer's phone on the left moves the job along on the right, and it stops on 'Paid, By card, before Kyle left', which is exactly what an owner wants to see.",
+   "dislike": "It took about 17 seconds to finish on desktop, and the 'Paid' moment didn't show until about 14 seconds in, after some slow early beats like the 'C' reply and 'on the way'.",
+   "changes": [
+    "Shorten the booked, 'C' and 'on the way' part so 'Paid' lands by about 9 or 10 seconds, and keep the hold on the estimate and the last frame.",
+    "On desktop, the laptop picture right below the scene opened on an Inbox with a big empty panel on the right when I scrolled to it. Start it on a filled-in conversation so the first thing after the scene doesn't look unfinished.",
+    "Make the words match: the estimate says 'Replace motor' and the invoice says 'Replace inducer motor'."
+   ]
+  },
+  {
+   "page": "websites",
+   "score": 8.5,
+   "like": "The headline says $499 one time, the sample sites look like real businesses I'd hire, and 'Get a website, $499' leads to a contact page that talks about a website, not the CRM.",
+   "dislike": "About half of this scene sells the CRM's AI chat, so someone who only wants a website watches close to 19 seconds and ends on a chat and a schedule instead of the site.",
+   "changes": [
+    "Give the website more of the scene: scroll further down the page to services, reviews and the booking form, then cut the chat to the question, the time picked and 'Booked by chat'.",
+    "On desktop, 'Your CRM schedule' sits under the gold label 'Your $499 website', which can read as if the schedule is included. Put a small 'Comes with the CRM' tag on the schedule card.",
+    "On the phone, 'Open this sample site' is below the fold, squeezed next to Pause and 'Sample data'. Make it a clear button right under the scene."
+   ]
+  },
+  {
+   "page": "phone",
+   "score": 8,
+   "like": "'Two calls you couldn't take. Two jobs booked.' is the best closing line on the site, and the $198 total with the overage is stated honestly up top.",
+   "dislike": "The line under the headline promises the AI answers, but the AI didn't pick up until about 10 seconds in, after a whole text-back story, and the scene ran about 19 seconds.",
+   "changes": [
+    "Get to the AI call by about 5 seconds: cut the text-back part to missed call, auto text and booked, and shorten the 'Now add the phone line' card, which sat there about 2 seconds.",
+    "Fix a jump on the phone version. When the tag changes to 'Carla is replying', 'Water heater is leaking' wraps to two lines and pushes the schedule down, so the bottom of the card runs off the screen. Use a shorter tag like 'Replying' or keep that row one height."
+   ]
+  },
+  {
+   "page": "ledgerpro",
+   "score": 7.5,
+   "like": "Two payments, less the card fees, equals one bank deposit, with the green check at the end. My bookkeeper would get it right away, and at 11 seconds it's the right length.",
+   "dislike": "It's still the driest scene: the right side is a column of '$•••' with plus and minus signs, and five empty dashed boxes is a dull way to start.",
+   "changes": [
+    "Lead with the pain it takes away. Open with one short line like 'No typing it in twice' while the first payment slides over, so a non-bookkeeper knows why they should care before the math starts.",
+    "Make the two taps real: show a finger press on 'Approve' and on 'Match found', with a small 1 and 2, so 'done in two taps' is something I watched and not just a claim.",
+    "The left card barely changes after the payments go over. Shrink it and give 'Your books' more room on desktop."
+   ]
+  },
+  {
+   "page": "pricing",
+   "score": 8.5,
+   "like": "The price is the biggest thing in the card, I can tick what I want and watch $99 become $198 plus $499, and that exact total was waiting for me on the contact form.",
+   "dislike": "The website row only adds to the CRM, so someone who wants just the $499 site sees no way to buy it alone in the opening and has to scroll to find out.",
+   "changes": [
+    "Add a small link under the Website row: 'Just want the website? $499, no CRM needed', going straight to the website contact page.",
+    "On desktop the headline takes four big lines on the left while the rows I have to use are small type on the right. Shrink the headline a little and make the add-on rows and the gold button text bigger.",
+    "The team circles fill in from the left while everything else is centered, so it looks lopsided until they finish. Show all 12 as faint outlines from the start."
+   ]
+  },
+  {
+   "page": "contact",
+   "score": 8,
+   "like": "The form is short, it already knew my business and what I wanted, and the spreadsheet rows moving over with 'Dog in yard' still attached answers the biggest fear about switching.",
+   "dislike": "It asks me to let 'Taylor' call me but never says who Taylor is or when he'll call, and the long texting paragraph is the biggest block of words on the form.",
+   "changes": [
+    "Put a small real photo and one line by the button saying who Taylor is at Top Shelf, plus when he calls back, using only a time we can keep every day.",
+    "On the phone, the scene pushes the form down so the first screen ends at 'Your industry'. Make the scene shorter or put it under the form so people start typing sooner.",
+    "The headline says 'your salon' or 'your shop' for those picks, but a law firm still got 'your business' even though Law Firms was filled in. Carry all 12 over."
+   ]
+  },
+  {
+   "page": "industries",
+   "score": 8,
+   "like": "Twelve trades each get their own real-looking screen with one thing ringed in gold, and the salon color formula and the restaurant allergy alert show we understand how those people work.",
+   "dislike": "On desktop the home services callout says 'Booked by AI at 2 AM', but the ringed job shows 8:00 to 10:00 and a 'Booked by AI' tag with no 2 AM anywhere, so I have to take our word for it.",
+   "changes": [
+    "Make the callout match the ring: say 'Booked by AI' on desktop, or ring something that shows the 2:17 AM time the way the phone version does.",
+    "On desktop, the first pick turns the line under the headline into two lines and drops all 12 buttons about 30 pixels, so my mouse ended up over Car Lots right after I clicked Law Firms. Keep that space the same height from the start.",
+    "On the phone, the price paragraph and the menu push the CRM screen down so it's cut off at the bottom. Trim that paragraph to one short line and bring the screen and its 'Try the CRM' button up."
+   ]
+  }
+ ]
+}

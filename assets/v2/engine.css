@@ -1,0 +1,313 @@
+@font-face{font-family:"DM Sans";src:url(a/dmsans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0906;color:#f4f0e8;font:400 17px/1.55 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.hd{position:fixed;inset:0 0 auto;z-index:40;background:linear-gradient(var(--hdbg,#0B0906) 55%,transparent);padding-bottom:30px!important;display:flex;align-items:center;justify-content:space-between;padding:22px 32px;color:var(--ink,#f4f0e8);transition:color .4s}
+.hd .lg{display:flex;align-items:center;gap:10px;font:600 19px/1 "DM Sans",system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none}
+.hd .lg img{width:30px;height:30px}
+.hd nav{display:flex;gap:26px;font-size:15px}
+.hd nav a{text-decoration:none;opacity:.85}
+.hd .call{font-size:15px;text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:9px 16px;opacity:.9}
+
+.vt{position:relative;min-height:100svh;background:#0B0906}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.bg{position:absolute;inset:0;opacity:0}
+.bg:first-child{opacity:1}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* opening mark that zooms through */
+.mark{position:absolute;left:50%;top:50%;width:min(118vh,96vw);aspect-ratio:1;transform:translate(-45.9%,-50%);transform-origin:45.9% 50%;will-change:transform,opacity}
+.mark img{width:100%;height:100%;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+
+/* giant names behind the device */
+.names{position:absolute;inset:0;pointer-events:none}
+.nm{position:absolute;left:50%;top:50%;white-space:nowrap;font:600 clamp(96px,min(17vw,28vh),270px)/1 "DM Sans",system-ui,sans-serif;letter-spacing:-.055em;transform:translate(-50%,-50%);opacity:0;will-change:transform,opacity}
+
+/* devices */
+.dev{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);perspective:1400px;z-index:5}
+.dev .tilt{transform-style:preserve-3d;will-change:transform}
+/* the owner's approved Phone C and Laptop C, values copied from the live site (assets/site/style.css) */
+.ph{position:relative;height:min(80vh,780px);aspect-ratio:585/1266;border-radius:20px;background:#040404;padding:4px;box-shadow:0 0 0 1px rgba(201,168,106,.75),0 36px 70px -28px rgba(0,0,0,.85)}
+.ph .scr{position:relative;width:100%;height:100%;border-radius:16px;overflow:hidden;background:#111}
+.lap{position:relative;width:min(70.4vw,calc(68vh*16/9*1.1))}
+.lap .bez{margin:0 6%;padding:7px 7px 10px;background:#060606;border-radius:13px 13px 3px 3px;box-shadow:0 0 0 1px rgba(201,168,106,.6),0 40px 80px -40px rgba(0,0,0,.9)}
+.lap .scr{position:relative;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:#111}
+.lap .base{position:relative;height:9px;margin-top:2px;background:linear-gradient(#2c2721,#120f0c 60%,#080706);border-top:1px solid rgba(201,168,106,.65);border-radius:1px 1px 12px 12px/1px 1px 8px 8px;box-shadow:0 30px 60px -22px rgba(201,168,106,.28)}
+.lap .base::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:15%;height:3px;border-radius:0 0 7px 7px;background:#050505}
+.duo{top:44%}.duo .lap{width:min(59.4vw,calc(58vh*16/9*1.1))}
+.duo .ph{position:absolute;right:-9%;bottom:-12%;height:min(50vh,450px);width:calc(min(50vh,450px)*390/844);aspect-ratio:auto;z-index:3}
+.sc{position:absolute;inset:0;transform:translateY(100%);will-change:transform}
+.sc:first-child{transform:none}
+.sc img,.sc video,.sc iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border:0;display:block}
+.sc .crisp{position:absolute;left:0;top:0;display:block}
+.sc iframe{transform-origin:0 0}
+.sc .lpost{z-index:1;transition:opacity .25s}.sc.on .lpost{opacity:0;pointer-events:none}
+.sc{pointer-events:none}
+.sc .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+
+/* swap: one device that turns from laptop to phone and back */
+.dev.swap{left:64%;top:calc((100vh - 79px)/2)}
+/* the laptop base runs 6% wider than its screen each side, so the text column stops short of it */
+.dev.swap~.intro,.dev.swap~.cap{max-width:min(400px,26vw)}
+html.swap-ph .td{display:none}html.swap-ph .tm{display:inline}
+@media (min-width:761px){html.swap-ph .dev.swap~.intro,html.swap-ph .dev.swap~.cap{max-width:min(400px,32vw)}html.swap-ph .spin>.ph{height:min(calc(100vh - 330px),700px)}}
+@media (min-width:761px) and (orientation:landscape){html.swap-ph .dev.swap{left:50%}html.swap-ph .spin>.ph{height:min(calc(100vh - 240px),700px)}}
+.hd .lg,.hd .call,.hd nav a{white-space:nowrap}
+@media (min-width:761px) and (max-width:1000px){.hd .call{display:none}.hd nav{gap:18px}}
+.spin{position:relative;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+/* 3D model of the spinning devices: the front faces keep the approved Laptop C / Phone C look exactly */
+.spin .ph,.spin .lap,.spin .lap .bez{transform-style:preserve-3d}
+.spin>.ph{background:none;box-shadow:none}
+.spin .lap .bez{position:relative;background:none;box-shadow:none}
+.spin>.ph::before,.spin .lap .bez::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:var(--fo,1)}
+.spin>.ph::before{background:#040404;box-shadow:0 0 0 1px rgba(201,168,106,.75),0 36px 70px -28px rgba(0,0,0,.85)}
+.spin .lap .bez::before{background:#060606;box-shadow:0 0 0 1px rgba(201,168,106,.6),0 40px 80px -40px rgba(0,0,0,.9)}
+.spin .scr{transform:translateZ(.6px);opacity:var(--fo,1)}
+.spin .flat .scr{transform:none}
+.spin .lap.flat .base{transform:translate(var(--bx,0px),var(--by,0px))}
+.f3{position:absolute;display:block;pointer-events:none;opacity:var(--fo,1)}
+.spin .ph .sl{inset:0;border-radius:20px;transform:translateZ(calc(var(--T) * var(--z) * -1));background:hsl(32 7% calc(var(--l) * .8%))}
+.spin .ph .sl.rim{background:rgba(201,168,106,.8)}
+.spin .ph .key{z-index:1;top:24%;height:10%;width:calc(var(--T) * .55);border-radius:3px;background:hsl(34 8% calc(var(--el,1) * 24%))}
+.spin .ph .kp{left:calc(100% + 1px);transform-origin:left center;transform:translateZ(calc(var(--T) * -.22)) rotateY(90deg)}
+.spin .ph .kv1,.spin .ph .kv2{right:calc(100% + 1px);height:7%;transform-origin:right center;transform:translateZ(calc(var(--T) * -.22)) rotateY(-90deg)}
+.spin .ph .kv1{top:20%}.spin .ph .kv2{top:29%}
+.spin .side{top:20px;bottom:20px;width:var(--T);background:linear-gradient(90deg,rgba(201,168,106,.85) 0 1.5px,hsl(32 7% calc(var(--el,1) * 13%)) 3px,hsl(34 8% calc(var(--el,1) * 27%)) 50%,hsl(32 7% calc(var(--el,1) * 13%)) calc(100% - 3px),#0a0908 100%)}
+.spin .side.sr{left:100%;transform-origin:left center;transform:rotateY(90deg)}
+.spin .ph .side.cs{top:0;bottom:auto;left:0;height:15.3px;transform-origin:0 0}
+.spin .side.sl2{right:100%;transform-origin:right center;transform:rotateY(-90deg)}
+.spin .lap .side{top:10px;bottom:3px;width:var(--Tl);background:linear-gradient(90deg,rgba(201,168,106,.7) 0 1px,hsl(32 6% calc(var(--el,1) * 16%)) 2px,hsl(32 6% calc(var(--el,1) * 10%)) 100%)}
+.spin .lap .ls{inset:0;border-radius:13px 13px 3px 3px;transform:translateZ(calc(var(--Tl) * var(--z) * -1));background:hsl(32 6% 9%)}
+.spin .lap .ls:nth-child(2){background:rgba(201,168,106,.6)}
+.spin .lap .deck{left:6%;width:88%;top:calc(100% - 10px);height:var(--D);transform-origin:top center;transform:rotateX(90deg);border-radius:0 0 12px 12px;
+  background:linear-gradient(#171512,#171512) 50% 86%/34% 22% no-repeat,repeating-linear-gradient(90deg,#1b1916 0 5.6%,#0c0b0a 5.6% 6.3%) 50% 22%/88% 44% no-repeat,#0f0d0b}
+.spin .lap .dside{top:calc(100% - 10px);height:10px;width:var(--D);opacity:calc(var(--fo,1) * var(--ds,0));background:hsl(30 8% calc(var(--el,1) * 13%));border-top:1px solid rgba(201,168,106,.55)}
+.spin .lap .dr{left:94%;transform-origin:left center;transform:rotateY(-90deg)}
+.spin .lap .dl{left:calc(6% - var(--D));transform-origin:right center;transform:rotateY(90deg)}
+.spin .lap .base{transform:translateZ(var(--D)) scale(var(--k,1));opacity:var(--fo,1)}
+/* screen shading and glint change only opacity and position each frame, so the browser never repaints them */
+.spin .glare{position:absolute;pointer-events:none;transform:translateZ(1.2px);opacity:var(--fo,1);overflow:hidden}
+.spin .glare b{position:absolute;inset:0;background:#000;opacity:0}
+.spin .glare s{position:absolute;top:0;bottom:0;left:25%;width:50%;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.22) 50%,transparent 80%);opacity:0;text-decoration:none}
+.spin>.ph .glare{inset:4px;border-radius:16px}.spin .lap .glare{inset:7px 7px 10px;border-radius:3px}
+.gshadow{position:absolute;left:0;height:26px;transform:translate(-50%,0);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);opacity:0;pointer-events:none}
+
+.spin>.lap,.spin>.ph{position:absolute;left:0;transform:translate(-50%,-50%)}
+.spin>.lap{top:0;width:min(64vw,1100px,calc((100vh - 275px)*2.02))}
+.spin>.ph{top:23px;height:min(calc(100vh - 205px),760px)}
+
+/* captions */
+.intro,.cap{position:absolute;left:32px;bottom:64px;max-width:min(460px,30vw);z-index:6}
+.intro h1{margin:0 0 12px;font:600 clamp(36px,3.6vw,56px)/1.02 "DM Sans",system-ui,sans-serif;letter-spacing:-.035em}
+.intro p{margin:0;font-size:17px;opacity:.82}
+.intro .ilogo{display:block;width:100%;max-width:340px;height:auto;margin:0 0 20px}
+html:not(.swap-ph) .intro.haslogo h1{font-size:clamp(24px,2.2vw,34px);margin-bottom:10px}
+html:not(.swap-ph) .intro.haslogo p{font-size:15px}
+html.swap-ph .intro .ilogo{display:none}
+.ctas{position:absolute;right:32px;bottom:64px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:6}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;font:600 16px/1 "DM Sans",system-ui,sans-serif;text-decoration:none;background:#C9A86A;color:#140f08}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;font-weight:500}
+.cta-note{font-size:14px;opacity:.75}
+.cap{opacity:0}
+.cap h2{margin:0 0 6px;font:600 clamp(30px,2.7vw,42px)/1.05 "DM Sans",system-ui,sans-serif;letter-spacing:-.03em}
+.cap .tag{margin:0 0 10px;font-size:14px;opacity:.72;letter-spacing:.01em}
+.cap p{margin:0;font-size:17px;line-height:1.5;opacity:.88}
+.tm{display:none}
+html[data-lightbg] .hd .lg img,html[data-lightbg] .progh img{filter:brightness(.18)}
+.duo .lap .ph{display:none}
+.capgo{position:absolute;right:32px;bottom:64px;z-index:6;opacity:0}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;opacity:0;z-index:6;text-align:center;max-width:90vw}
+
+/* progress with the logo as the head */
+.prog{position:absolute;left:32px;right:32px;bottom:26px;height:2px;background:currentColor;opacity:.18;z-index:6}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:currentColor;opacity:1}
+.progh{position:absolute;bottom:17px;left:32px;width:20px;height:20px;z-index:7;transform:translateX(-50%)}
+.progh img{width:100%;height:100%}
+.ink{color:var(--ink)}
+
+.after{position:relative;z-index:2;background:#0B0906;padding:120px 32px 160px}
+.after h2{max-width:900px;margin:0;font:600 clamp(36px,4vw,60px)/1.05 "DM Sans",system-ui,sans-serif;letter-spacing:-.035em}
+.after p{max-width:620px;opacity:.8}
+
+/* short laptop windows: tighter header and buttons so the laptop can stay big enough to read */
+@media (min-width:761px) and (max-height:820px){.hd{padding-top:14px}.ctas{bottom:40px;flex-direction:row;align-items:center;gap:16px}.capgo{bottom:40px}
+  .dev.swap{top:calc((100vh - 30px)/2)}.spin>.lap{width:min(64vw,1100px,calc((100vh - 206px)*2.02))}
+  .nm{top:calc(50% - 6vh);font-size:clamp(80px,min(17vw,24vh),270px)}.spin>.ph{top:0;height:min(calc(100vh - 190px),760px)}}
+@media (max-width:760px){
+  .hd{padding:16px 18px}.hd nav,.hd .call{display:none}
+  .nm{top:21%;font-size:min(24vw,120px)}
+  .dev,.duo,.dev.swap{top:39%}
+  .dev.swap{left:50%}
+  .dev.swap~.intro,.dev.swap~.cap{max-width:none}
+  .dev.swap{top:calc((100svh - 6px - var(--capH,140px))/2)}
+  .spin>.ph{top:0;height:min(600px,calc(100svh - 124px - var(--capH,140px)))}
+  .ph{height:min(64vh,600px)}
+  .mark{top:39%;width:104vw}
+  .lap{display:none}
+  .duo .ph{position:relative;right:auto;bottom:auto;height:min(64vh,600px);width:auto;aspect-ratio:390/844}
+  .intro,.cap{left:18px;right:18px;bottom:44px;max-width:none}
+  .intro h1{font-size:34px}
+  .intro p{display:none}
+  .cap h2{font-size:26px}
+  .cap p{font-size:15px}
+  .td{display:none}.tm{display:inline}
+  .ctas,.capgo{display:none}
+  .intro .mctas{display:flex!important}
+  .prog{left:18px;right:18px;bottom:20px}.progh{bottom:11px}
+}
+.mctas{display:none;gap:10px;margin-top:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.mark,.nm,.sc,.tilt{transition:none!important}}
+
+/* B and C: centred device, the logo opening alone in the middle, the labelled progress line */
+.sc{transform-origin:0 0}
+html.ctr:not(.swap-ph) .dev.swap{left:50%}
+html.ctr:not(.swap-ph) .intro{left:50%;top:calc(50% + 24px);bottom:auto;max-width:min(640px,80vw);text-align:center;transform:translate(-50%,-50%)}
+html.ctr:not(.swap-ph) .intro .ilogo{max-width:min(500px,52vw,calc((100vh - 330px)*2.85));margin:0 auto 24px}
+html.ctr:not(.swap-ph) .intro.haslogo h1{font-size:clamp(28px,2.6vw,40px)}
+html.ctr:not(.swap-ph) .intro.haslogo p{font-size:16px;max-width:520px;margin:0 auto}
+.segs{position:absolute;left:32px;right:32px;bottom:2px;height:18px;z-index:6;pointer-events:none}
+.segs span{position:absolute;top:0;transform:translateX(-50%);font:500 14px/18px "DM Sans",system-ui,sans-serif;letter-spacing:-.005em;white-space:nowrap;opacity:.72;transition:opacity .25s}
+.segs span.on{opacity:1;font-weight:700;font-size:15px}
+.segs b{position:absolute;top:-14px;width:1px;height:8px;background:currentColor;opacity:.4}
+@media (max-width:760px){.segs{left:18px;right:18px}.segs span{display:none}.segs span.on{display:block}}
+/* B: the spotlight around the step's detail */
+.spot{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:3}
+.spot b{position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(5,7,10,.52);transform-origin:0 0;will-change:transform}
+.spot s{position:absolute;left:0;top:0;box-sizing:border-box;border:2px solid #C9A86A;border-radius:10px;box-shadow:0 0 24px rgba(201,168,106,.45)}
+/* C: the screen's layers */
+.xpl{position:absolute;transform-style:preserve-3d;opacity:0;pointer-events:none;z-index:4}
+.xpl i{position:absolute;background-repeat:no-repeat;background-color:#111;border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.45);outline:1px solid rgba(201,168,106,.35);backface-visibility:hidden}
+/* B and C on a laptop: the captions run wide under the laptop, and the laptop fills the room between the header and them */
+:root{--cb:64px}
+html.ctr:not(.swap-ph) .dev.swap~.cap{max-width:min(640px,46vw)}
+html.ctr:not(.swap-ph) .dev.swap{top:calc(77px + (100vh - var(--cb) - var(--capD,150px) - 89px)/2)}
+html.ctr:not(.swap-ph) .spin>.lap{width:min(64vw,1100px,calc((100vh - var(--cb) - var(--capD,150px) - 89px)/.516))}
+/* phones: the line and the TS mark ride above the step name so the mark never covers it */
+/* the line and mark sit above the bigger step names */
+html.lbl .prog{bottom:30px}html.lbl .progh{bottom:21px}
+@media (max-width:1200px){.segs span{display:none}.segs span.on{display:block}}
+@media (max-width:760px){html.lbl .prog{bottom:32px}html.lbl .progh{bottom:23px}html.lbl .segs b{top:-16px}}
+/* A: the centred phone fits the same space as the centred laptop, between the header and the captions */
+html.ctr:not(.swap-ph) .spin>.ph{top:0;height:min(760px,calc(100vh - var(--cb) - var(--capD,150px) - 97px))}
+/* A: the opening text on the left, the laptop beside it on the right, both on the first screen */
+html.side:not(.swap-ph) .intro{left:32px;top:calc(77px + (100vh - var(--cb) - var(--capD,150px) - 89px)/2);bottom:auto;max-width:min(440px,30vw);text-align:left}
+html.side:not(.swap-ph) .intro .ilogo{max-width:100%;margin:0 0 24px}
+html.side:not(.swap-ph) .intro.haslogo p{margin:0}
+/* A on short laptop windows: the phone opens the page, so the logo comes back above the headline on the left */
+@media (min-width:761px) and (orientation:landscape){html.side.swap-ph .intro .ilogo{display:block;width:min(300px,100%,calc((100vh - 420px)*2.85));margin:0 0 18px}}
+/* B: the reviewers' version */
+html.rv .intro h1,html.rv .cap h2{text-wrap:balance}
+html.rv .intro .price{margin:0 0 12px;font-weight:600;color:#C9A86A;opacity:1}
+html.rv .mctas{display:flex;align-items:center;gap:14px;margin-top:22px}
+html.rv .mctas .cta-note,html.rv .lcta .cta-note{font-size:14px;opacity:.75}
+html.rv .ctas{opacity:0;max-width:340px;text-align:right}
+html.rv .lcta{display:none}
+html.rv:not(.swap-ph) .intro .ilogo{max-width:280px}
+html.rv:not(.swap-ph) .intro.haslogo h1{font-size:clamp(36px,3.4vw,52px)}
+html.rv:not(.swap-ph) .intro.haslogo .price{font-size:19px}
+html.rv:not(.swap-ph) .intro.haslogo p{font-size:16px}
+html.rv .segs span{pointer-events:auto;cursor:pointer}
+/* header: the main button rides along the whole way, and a phone can tap to call */
+.hd .hr{display:flex;align-items:center;gap:18px}
+.hd .hcta{min-height:40px;padding:0 18px;font-size:15px}
+.hd .tel svg{display:none;width:18px;height:18px}
+html.rv .hd .call{border:0;padding:0}
+/* short laptop windows: the laptop sits right of the caption column, as tall as the window allows */
+html.short{--lw:min(calc(100vw - 32px - 380px - 56px),calc((100vh - 77px - 64px)/.516))}
+html.ctr.short .dev.swap{left:calc(100vw - 32px - var(--lw)/2);top:calc(77px + (100vh - 77px - 64px)/2 - 6px)}
+html.ctr.short .spin>.lap{width:var(--lw)}
+html.ctr.short .dev.swap~.cap,html.ctr.short .intro{left:32px;bottom:auto;top:calc(77px + (100vh - 141px)/2);translate:0 -50%;max-width:min(380px,calc(100vw - 32px - var(--lw) - 88px));text-align:left}
+html.ctr.short .intro{translate:none}
+html.short .names,html.rv.swap-ph .names{display:none}
+html.short .ctas{display:none}html.short .lcta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:16px}
+html.short .intro .ilogo{display:block;max-width:240px;margin:0 0 18px}
+/* the end of the hero fades into the next section instead of a hard line */
+html.rv .after{background:linear-gradient(#C9A86A,#0B0906 220px);padding-top:240px}
+@media (max-width:760px){
+  html.rv .hd nav{display:none}
+  html.rv .hd .hr{gap:10px}html.rv .hd .call{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:99px}
+  html.rv .hd .call span{display:none}html.rv .hd .tel svg{display:block}
+  html.rv .hd .hcta{min-height:36px;padding:0 14px;font-size:14px}
+  html.rv .intro{bottom:58px}
+  html.rv .intro h1{font-size:30px;margin-bottom:8px}
+  html.rv .intro .price{display:block;font-size:16px;margin:0}
+  html.rv .mctas{flex-direction:column;align-items:stretch;gap:8px;margin-top:14px}
+  html.rv .mctas .btn,html.rv .lcta .btn{justify-content:center}
+  html.rv .mctas .cta-note,html.rv .lcta .cta-note{font-size:13px;text-align:center}
+  html.rv .lcta{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+}
+/* B: on the cream and gold steps the gold button turns dark so it never melts into the background */
+html.rv[data-lightbg] .hd .hcta,html.rv[data-lightbg] .stage .btn:not(.ghost){background:#16100a;color:#f4f0e8}
+/* B short laptop windows: a tighter opening block, and the phone steps as tall as the window allows */
+html.short .intro .ilogo{max-width:190px;margin:0 0 14px}
+html.rv.short .intro.haslogo h1{font-size:clamp(30px,2.6vw,38px);margin-bottom:8px}
+html.rv.short .intro.haslogo .price{font-size:16px;margin-bottom:8px}
+html.rv.short .intro.haslogo p{font-size:15px}
+html.rv.short .mctas{margin-top:16px;flex-wrap:wrap}
+html.ctr.short .spin>.ph{top:0;height:min(760px,calc(100vh - 77px - 64px - 24px))}
+/* B phones: the header now holds two buttons, so the phone starts a little lower */
+@media (max-width:760px){html.rv .dev.swap{top:calc((100svh + 6px - var(--capH,140px))/2)}html.rv .spin>.ph{height:min(600px,calc(100svh - 136px - var(--capH,140px)))}}
+/* B on tablets (the phone story on a wide screen): the last screen's button sits under its caption */
+html.rv.swap-ph .ctas{display:none}html.rv.swap-ph .lcta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px}
+/* B phones: the last screen keeps the phone big; its caption is just the title, one line and the button (the note about setup stays on laptops) */
+@media (max-width:760px){html.rv .cap .lcta .cta-note{display:none}html.rv .cap:has(.lcta) .tag{display:none}}
+@media (max-width:760px) and (max-height:700px){html.rv .cap:has(.lcta) .tm{display:none}html.rv .cap:has(.lcta) p:has(.tm){display:none}}
+/* Brand options 1 to 6: the device centred and full size on the first screen, the opening text in a strip under it where the step captions sit */
+html.brand.ctr:not(.swap-ph):not(.short) .intro.haslogo{left:50%;right:auto;top:auto;bottom:calc(var(--cb) - 6px);translate:-50% 0;width:min(1100px,calc(100vw - 64px));max-width:none;text-align:left;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:44px;align-items:end}
+html.brand.ctr:not(.swap-ph):not(.short) .intro.haslogo .ilogo{display:none}
+html.brand.ctr:not(.swap-ph):not(.short) .intro.haslogo h1{grid-column:1;grid-row:1;font-size:clamp(28px,2.4vw,38px);margin:0 0 6px}
+html.brand.ctr:not(.swap-ph):not(.short) .intro.haslogo .price{grid-column:1;grid-row:2;margin:0;font-size:18px}
+html.brand.ctr:not(.swap-ph):not(.short) .intro.haslogo p:not(.price){grid-column:2;grid-row:1;font-size:15px;line-height:1.45;align-self:end}
+html.brand.ctr:not(.swap-ph):not(.short) .intro.haslogo .mctas{grid-column:2;grid-row:2;margin-top:12px}
+/* 5: the logo leads the strip */
+html.b5.ctr:not(.swap-ph):not(.short) .intro.haslogo{grid-template-columns:auto minmax(0,1.15fr) minmax(0,1fr)}
+html.b5.ctr:not(.swap-ph):not(.short) .intro.haslogo .ilogo{display:block;grid-column:1;grid-row:1/3;width:clamp(150px,13vw,210px);max-width:none;margin:0;align-self:center}
+html.b5.ctr:not(.swap-ph):not(.short) .intro.haslogo h1,html.b5.ctr:not(.swap-ph):not(.short) .intro.haslogo .price{grid-column:2}
+html.b5.ctr:not(.swap-ph):not(.short) .intro.haslogo p:not(.price),html.b5.ctr:not(.swap-ph):not(.short) .intro.haslogo .mctas{grid-column:3}
+html.b5.swap-ph .intro .ilogo{display:block;width:150px;margin:0 0 12px}
+/* 1: the logo flash */
+.bflash{position:fixed;inset:0;z-index:60;pointer-events:none}
+.bflash i{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#1d160d,#0B0906 62%)}
+.bflash img{position:absolute;left:50%;top:46%;width:min(620px,72vw);aspect-ratio:3033/1066;margin:calc(min(620px,72vw)*-1066/3033/2) 0 0 calc(min(620px,72vw)/-2);opacity:0}
+/* 2: the boot screen inside the device: full logo, the page headline, then a gold progress bar */
+@property --bp{syntax:'<integer>';inherits:false;initial-value:0}
+.boot{position:absolute;inset:0;z-index:4;container-type:size;background:radial-gradient(ellipse 70% 60% at 50% 45%,#16110a 0%,#060504 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:bootOut .6s 2.45s ease forwards;pointer-events:none}
+.boot img{width:46cqw;opacity:0;animation:bootLogo .8s .15s cubic-bezier(.2,.7,.2,1) forwards}
+.boot p{margin:3.5cqh 0 0;max-width:80cqw;font:700 3.4cqw/1.15 'DM Sans',system-ui,sans-serif;letter-spacing:-.02em;color:#F5EFE6;text-align:center;text-wrap:balance;opacity:0;transform:translateY(1.5cqh);animation:bootTxt .7s .55s ease forwards}
+.boot b{position:relative;display:block;margin-top:7cqh;width:44cqw;height:max(6px,1.9cqh);border-radius:99px;background:rgba(201,168,106,.1);box-shadow:inset 0 0 0 1px rgba(201,168,106,.4),0 0 3cqh rgba(201,168,106,.12);opacity:0;animation:bootTxt .5s .5s ease forwards}
+.boot b i{position:relative;display:block;height:100%;width:0;border-radius:inherit;overflow:hidden;background:linear-gradient(90deg,#7a5a2a,#C9A86A 55%,#FBE7B0);box-shadow:0 0 2.2cqh rgba(232,201,138,.65);animation:bootBar 1.75s .6s cubic-bezier(.65,0,.35,1) forwards}
+.boot b i::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 1.4cqh,rgba(255,255,255,.28) 1.4cqh 2.4cqh);background-size:200% 100%;animation:bootStripes .7s linear infinite}
+.boot b em{position:absolute;right:0;top:calc(100% + 1.6cqh);font:600 1.7cqw/1 'DM Sans',system-ui,sans-serif;font-style:normal;letter-spacing:.06em;color:#C9A86A;counter-reset:bp var(--bp);animation:bootPct 1.75s .6s cubic-bezier(.65,0,.35,1) forwards}
+.boot b em::after{content:counter(bp) '%'}
+.ph .boot img{width:76cqw}.ph .boot p{font-size:6.4cqw;max-width:84cqw}.ph .boot b{width:64cqw}.ph .boot b em{font-size:max(11px,3.4cqw)}
+@keyframes bootLogo{from{opacity:0;transform:scale(.88);filter:drop-shadow(0 0 0 rgba(201,168,106,0))}to{opacity:1;transform:none;filter:drop-shadow(0 0 3cqh rgba(201,168,106,.45))}}
+@keyframes bootTxt{to{opacity:1;transform:none}}
+@keyframes bootBar{to{width:100%}}
+@keyframes bootPct{to{--bp:100}}
+@keyframes bootStripes{to{background-position:-50% 0}}
+@keyframes bootOut{to{opacity:0;visibility:hidden}}
+/* 6: a gold light crosses the glass once, with the mark caught in it; the header logo glows */
+.sheen{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.sheen b{position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(100deg,transparent 0%,rgba(201,168,106,0) 20%,rgba(255,230,170,.5) 50%,rgba(201,168,106,0) 80%,transparent 100%);transform:translateX(-130%) skewX(-14deg);animation:sheen 1.7s .5s cubic-bezier(.45,0,.25,1) forwards;mix-blend-mode:screen}
+.sheen img{position:absolute;left:50%;top:50%;width:22%;translate:-50% -50%;opacity:0;mix-blend-mode:screen;animation:sheenMark 1.7s .5s ease forwards}
+.ph .sheen img{width:42%}
+@keyframes sheen{to{transform:translateX(330%) skewX(-14deg)}}
+@keyframes sheenMark{0%{opacity:0}45%{opacity:.75;filter:drop-shadow(0 0 18px rgba(255,220,150,.8))}100%{opacity:0}}
+html.b6 .hd .lg img{animation:hdGlow 1.6s 1s ease}
+@keyframes hdGlow{50%{filter:drop-shadow(0 0 10px rgba(255,215,140,.95)) brightness(1.35)}}
+html.bdone .boot,html.bdone .sheen{display:none}
+/* 3: the cut-out letters sit over the device; the opening strip stays readable above them */
+.bfly{position:absolute;inset:0;z-index:7;pointer-events:none}
+html.b3 .intro{z-index:8}
+/* 4: the logo that hands off to the header */
+.bhand{position:absolute;left:50%;top:calc(77px + 2vh);width:min(520px,44vw);aspect-ratio:3033/1066;margin-left:calc(min(520px,44vw)/-2);z-index:7;transform-origin:50% 50%;pointer-events:none}
+@media (max-width:760px){.bhand{width:70vw;margin-left:-35vw;top:calc(64px + 2svh)}}
+@media (prefers-reduced-motion:reduce){.boot,.sheen,.bflash,.bfly,.bhand{display:none}html.b6 .hd .lg img{animation:none}}
+/* small phones: keep the logo clear of the call button */
+@media(max-width:379px){.hd .lg{font-size:17px;gap:7px}.hd .lg img{width:26px;height:26px}}
+/* customer review, Dec 24 */
+@media (min-width:761px) and (max-height:820px){html.rv .ctas{max-width:none;flex-direction:column;align-items:flex-end;gap:8px}html.rv .ctas .btn{white-space:nowrap;flex:none}html.rv .ctas .cta-note{max-width:340px}}
+/* the old caption leaves first, then the new one comes in */
+html.rv .ctas{transition:opacity .3s .14s}
+html.rv .cap{transform:translateY(14px);transition:opacity .14s,transform 0s .14s}html.rv .cap.capon{transform:none;transition:opacity .3s .14s,transform .3s .14s}
+@media (prefers-reduced-motion:reduce){html.rv .cap,html.rv .cap.capon,html.rv .ctas{transition:none}}

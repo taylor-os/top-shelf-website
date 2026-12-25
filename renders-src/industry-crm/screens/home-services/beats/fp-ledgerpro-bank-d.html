@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banking · LedgerPro · Everline Home Services</title>
+<link rel="stylesheet" href="../../../kit/kit.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<style>
+  /* Laid out for a 1000x547 CSS viewport (render_beats.py scales it to 1600x876): keep text >= 15px, labels >= 14px.
+     desktop chrome shared by the beat screens: grouped nav, owner/company block, search */
+  :root { --sidebar: 204px; --dock: 44px; }
+  .side .brand { height: auto; align-items: flex-start; gap: 10px; padding: 12px 14px 8px; font-size: 15px; line-height: 19px; }
+  .side .brand img { width: 30px; height: 30px; display: block; margin-top: 1px; }
+  .side .brand small { display: block; font-size: 14px; font-weight: 400; line-height: 19px; color: var(--on-em-dim); margin-top: 3px; }
+  .nav { gap: 0; padding: 0 8px; }
+  .nav a { gap: 10px; padding: 4px 10px; font-size: 15px; line-height: 21px; border-radius: 10px; }
+  .nav a svg.i { width: 18px; height: 18px; }
+  .nav .sec { padding: 7px 10px 1px; font-size: 13.5px; line-height: 18px; letter-spacing: .06em; }
+  .nav .badge { height: 20px; min-width: 20px; line-height: 20px; font-size: 13px; }
+  .dock { padding-top: 10px; }
+  .dock .ph { width: 32px; height: 32px; }
+  .band { align-items: center; gap: 12px; padding: 12px 20px 8px; }
+  .band h1 { font-size: 26px; line-height: 32px; }
+  .band .search { display: flex; align-items: center; gap: 8px; width: 290px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+  .band .search svg { width: 18px; height: 18px; }
+  .page { padding: 4px 20px 12px; }
+
+  /* LedgerPro banking */
+  .lp-mark { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; color: var(--on-accent); background: linear-gradient(135deg, var(--grad-1), var(--grad-2) 55%, var(--grad-3)); }
+  .lp-mark svg { width: 18px; height: 18px; }
+  .band .acct { margin-left: 10px; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 15px; color: var(--ink-2); white-space: nowrap; }
+  .band .acct small { color: var(--muted); font-size: 14px; }
+  .tiles3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 10px; }
+  .tl3 { padding: 9px 14px; }
+  .tl3 p { font-size: 14px; line-height: 19px; color: var(--muted); }
+  .tl3 b { display: block; margin-top: 2px; font-size: 22px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tl3 b.ok { color: var(--green-ink); }
+  .tl3 b.warn { color: var(--amber-ink); }
+  .split { display: grid; grid-template-columns: 1fr 290px; gap: 12px; height: 395px; }
+  .tx { overflow: hidden; display: flex; flex-direction: column; }
+  .tx-h { display: flex; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); font-weight: 500; }
+  .tx-h span:last-child { margin-left: auto; }
+  .tr { flex: 1; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 11px; border-left: 3px solid transparent; }
+  .tr + .tr { border-top: 1px solid var(--line-soft); }
+  .tr .d { flex: 1; min-width: 0; }
+  .tr b { display: block; font-size: 15.5px; line-height: 21px; font-weight: 600; white-space: nowrap; }
+  .tr small { display: block; font-size: 14px; line-height: 19px; color: var(--muted); white-space: nowrap; }
+  .tr .amt { font-size: 15.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tr .amt.in { color: var(--green-ink); }
+  .tr .chip { font-size: 13.5px; line-height: 19px; padding: 2px 10px; white-space: nowrap; width: 132px; justify-content: center; }
+  .tr.sel { background: rgb(var(--b-500) / .10); border-left-color: rgb(var(--b-500)); }
+  .match { display: flex; flex-direction: column; overflow: hidden; }
+  .match-h { padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  .match-h b { display: block; font-size: 16.5px; line-height: 22px; font-weight: 600; }
+  .match-h small { display: block; font-size: 14.5px; line-height: 20px; color: var(--muted); }
+  .match-h .amt { margin-top: 3px; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--green-ink); font-variant-numeric: tabular-nums; }
+  .grp { padding: 8px 14px 3px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .grp svg { width: 15px; height: 15px; }
+  .pay { display: flex; align-items: baseline; gap: 8px; padding: 4px 14px; font-size: 15px; line-height: 20px; color: var(--ink-2); }
+  .pay span { flex: 1; }
+  .pay b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .match-f { margin-top: auto; padding: 10px 14px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+  .match-f .btn { font-size: 15px; min-height: 36px; padding: 0 14px; gap: 6px; }
+  .match-f small { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body class="t-everline">
+<script src="../../../kit/icons.js"></script>
+<div class="app">
+
+  <aside class="side">
+    <div class="brand"><span class="lp-mark"><svg class="i"><use href="#book-open"/></svg></span><span>LedgerPro<small>Everline Home Services</small></span></div>
+    <nav class="nav">
+      <p class="sec">Books</p>
+      <a><svg class="i"><use href="#home"/></svg><span class="lbl">Dashboard</span></a>
+      <a class="on"><svg class="i"><use href="#building-library"/></svg><span class="lbl">Banking</span><span class="badge">2</span></a>
+      <a><svg class="i"><use href="#receipt-percent"/></svg><span class="lbl">Receipts</span><span class="badge">2</span></a>
+      <a><svg class="i"><use href="#document-text"/></svg><span class="lbl">Invoices</span></a>
+      <a><svg class="i"><use href="#book-open"/></svg><span class="lbl">Journal</span></a>
+      <a><svg class="i"><use href="#map"/></svg><span class="lbl">Mileage</span></a>
+      <p class="sec">Taxes</p>
+      <a><svg class="i"><use href="#clipboard-document-list"/></svg><span class="lbl">1099 center</span></a>
+      <a><svg class="i"><use href="#calculator"/></svg><span class="lbl">Tax center</span></a>
+      <p class="sec">Setup</p>
+      <a><svg class="i"><use href="#arrows-right-left"/></svg><span class="lbl">CRM feed</span></a>
+      <a><svg class="i"><use href="#user-group"/></svg><span class="lbl">Accountant access</span></a>
+      <a><svg class="i"><use href="#cog-6-tooth"/></svg><span class="lbl">Settings</span></a>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="band">
+      <h1>Banking</h1>
+      <span class="acct"><svg class="i s4"><use href="#building-library"/></svg>Operating ··4417<small>imported 6:02 AM</small></span>
+      <div class="right"><span class="search"><svg class="i"><use href="#magnifying-glass"/></svg>Search transactions</span></div>
+    </header>
+
+    <div class="page">
+      <div class="tiles3">
+        <div class="card tl3"><p>Bank balance</p><b>$48,216.40</b></div>
+        <div class="card tl3"><p>Balance in your books</p><b class="ok">$48,216.40</b></div>
+        <div class="card tl3"><p>Left to review</p><b class="warn">2</b></div>
+      </div>
+      <div class="split">
+        <div class="card tx">
+          <p class="tx-h"><span>Transaction</span><span>Amount and status</span></p>
+          <div class="tr sel"><div class="d"><b>Card payments deposit</b><small>Dec 2 · 6 CRM payments</small></div><span class="amt in">+$1,842.75</span><span class="chip green"><svg class="i s4"><use href="#check-circle"/></svg>Matched</span></div>
+          <div class="tr"><div class="d"><b>Ferguson Supply</b><small>Dec 2 · parts · receipt approved</small></div><span class="amt">−$612.18</span><span class="chip green"><svg class="i s4"><use href="#check-circle"/></svg>Matched</span></div>
+          <div class="tr"><div class="d"><b>Card payments deposit</b><small>Dec 1 · 8 CRM payments</small></div><span class="amt in">+$2,317.40</span><span class="chip green"><svg class="i s4"><use href="#check-circle"/></svg>Matched</span></div>
+          <div class="tr"><div class="d"><b>Shell 0417</b><small>Dec 1 · fuel · van 2</small></div><span class="amt">−$84.22</span><span class="chip amber">Approve receipt</span></div>
+          <div class="tr"><div class="d"><b>Johnstone Supply</b><small>Nov 30 · parts and equipment</small></div><span class="amt">−$1,140.00</span><span class="chip amber">Review</span></div>
+          <div class="tr"><div class="d"><b>Card payments deposit</b><small>Nov 29 · 11 CRM payments</small></div><span class="amt in">+$3,096.10</span><span class="chip green"><svg class="i s4"><use href="#check-circle"/></svg>Matched</span></div>
+        </div>
+        <div class="card match">
+          <div class="match-h"><b>Card payments deposit</b><small>Dec 2 · Operating ··4417</small><p class="amt">+$1,842.75</p></div>
+          <p class="grp"><svg class="i"><use href="#arrows-right-left"/></svg>6 CRM payments</p>
+          <div class="pay"><span>Tamara Jefferson</span><b>$264.50</b></div>
+          <div class="pay"><span>Owen Fischer</span><b>$389.00</b></div>
+          <div class="pay"><span>Andre Mitchell</span><b>$412.25</b></div>
+          <div class="pay"><span>Rachel Stein</span><b>$189.00</b></div>
+          <div class="pay"><span>Carla Mendez</span><b>$318.00</b></div>
+          <div class="pay"><span>Raymond Ochoa</span><b>$270.00</b></div>
+          <div class="match-f"><span class="btn outline"><svg class="i s4"><use href="#check"/></svg>Matched</span><small>Posted to the books</small></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

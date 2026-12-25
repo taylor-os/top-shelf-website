@@ -1,0 +1,82 @@
+{
+ "who": "Ray, owner of a 7-person heating and plumbing company, looking on my phone between jobs",
+ "overall": "I got it fast. A job goes from booked to paid by text, and the price is right there, so I didn't feel like I was being worked. CRM, Phone and Pricing are the strongest, and they're the ones that would get me to call. What holds it back is proof: every company in these scenes is a sample, and I never see a real contractor or the face of the Taylor who's going to call me. Phone and desktop are about equal, except that LedgerPro is more cramped on the phone and Contact puts the form too far down.",
+ "pages": [
+  {
+   "page": "crm",
+   "score": 8.5,
+   "like": "The customer's texts are on top and my board is underneath, and it ends on a green 'Paid, by card, before Kyle left', which is exactly what I care about.",
+   "dislike": "The best part, Gloria picking the motor and approving it, is only up about four seconds on my phone, and then the scene rests on two text bubbles and the estimate is gone.",
+   "changes": [
+    "Hold the estimate card a second or two longer after 'Picked', so I can read both options and see 'Approve the repair' get tapped.",
+    "On the phone, get the 'Try the CRM' and 'Call or text' buttons onto the first screen. Right now they're just under the fold, below 'Play again'. Cutting the three-line price text to two lines would help.",
+    "When the page loads, the 'Paid' row and all the circles flash green for a moment before the story starts. Start it clean."
+   ]
+  },
+  {
+   "page": "websites",
+   "score": 8,
+   "like": "'$499 one time, no monthly fee to us' over a real-looking heating company site is an easy yes, and then I watch a water heater job get booked into the 10:00 slot.",
+   "dislike": "It starts as a $499 website and ends on an AI chat I only get with the $99 a month CRM. The label says so, but it still feels a bit like a switch.",
+   "changes": [
+    "End on the $499 site itself, or add a closing line like 'The site works without the CRM', so the last thing I see is what $499 buys. That sentence is only in the small text below the scene now.",
+    "On the phone, put 'Open this sample site' up by the business buttons like it is on desktop. I had to scroll past the whole scene to find it, and clicking through the sample is what would convince me."
+   ]
+  },
+  {
+   "page": "phone",
+   "score": 8.5,
+   "like": "This is my day: a leaking water heater calls, I miss it, and both callers end up on the schedule with 'Two calls you couldn't take. Two jobs booked.'",
+   "dislike": "On the phone it's a lot to follow in about 18 seconds, and the headline talks about the AI answering while the first half shows Carla in the office doing the texting.",
+   "changes": [
+    "Make the split obvious with a simple 1 and 2: '1. CRM, $99: they get a text and your office books it' and '2. Add a line, +$99: the AI answers and books it'. The small gold label above the phone is easy to miss when it changes.",
+    "Let the AI ask one question a real dispatcher would about a no-heat call, like whether anyone's elderly or whether there's a gas smell, if it can do that. 'Our heat just went out' straight to 'What's the address?' feels too easy to me.",
+    "On the phone, when 'Carla is replying' comes up, Renee's row wraps to an extra line and shoves the schedule down, then it jumps back. Keep it on one line."
+   ]
+  },
+  {
+   "page": "ledgerpro",
+   "score": 7.5,
+   "like": "'Paid in the CRM. Already in your books.' is clear, and I like that the card fees get their own line and it all adds up to one bank deposit.",
+   "dislike": "It's the hardest one to care about on a phone: a stack of small rows all reading '$•••' starting from empty dashed boxes, so it's a math problem with no numbers in it.",
+   "changes": [
+    "Make the payoff bigger on the phone. 'Monday's books, done in two taps.' is a small line inside the top box, away from the green 'Equals 1 bank deposit' row. Put it right by that row and make it the biggest thing at the end.",
+    "Show the two taps as real taps with a finger circle on the 'Approve' button and the 'Match found' row, like the CRM page does on 'Pay by card', so I see how little I have to do.",
+    "Say what it replaces for me in plain words, like 'No more typing payments in on Sunday night.'"
+   ]
+  },
+  {
+   "page": "pricing",
+   "score": 8.5,
+   "like": "Flat $99 for my 7 guys, and when I ticked the phone line and books it went to $248 with the math spelled out, then the button and the contact form both carried that same $248.",
+   "dislike": "The row of letter circles takes a second to figure out, and the sum line 'CRM $99 + phone $99 + LedgerPro $50' is small and runs nearly edge to edge on my phone.",
+   "changes": [
+    "Compare it to what I'd pay per person elsewhere, without naming anyone: '7 people or 10, still $99.' Stop the count on a size like mine for a beat rather than running straight to 10.",
+    "Break the sum under the big total into two lines, or make it bigger. That's the line I trust most.",
+    "The phone overage is stated honestly, but add a plain example of what $99 of usage covers. 'Our sample month used about $35' doesn't tell me how many calls that was, and the Phone page already has those numbers."
+   ]
+  },
+  {
+   "page": "contact",
+   "score": 7.5,
+   "like": "It names Taylor, gives me a number to call or text, and shows my customer list moving over with 'Dog in yard' and 'Gate code' still attached, which is my real worry about switching.",
+   "dislike": "On the phone, the scene and the gold line push the form down, so I only see three boxes or so, and the 'Have Taylor call me' button is about a full screen further, past a block of texting fine print.",
+   "changes": [
+    "Put a small photo of Taylor with one line about who he is and how soon he calls. I'm handing my number to a stranger, and that would do more than the spreadsheet scene.",
+    "Make 'Call or text (469) 833-3033' the gold button on the phone. I'm in a truck, so I'd rather tap to call than type.",
+    "Cut the scene down on the phone, or move it below the form, so the button is closer."
+   ]
+  },
+  {
+   "page": "industries",
+   "score": 8,
+   "like": "It opens on Home Services, and the gold tag 'Booked at 2:17 AM, while you slept' over a no-heat text made me stop, and the desktop schedule with Kyle, Marcus and Tia looks like software I'd actually use.",
+   "dislike": "On the phone I only get a text thread that's cut off at the bottom, so the line 'From the 2 AM call to the paid invoice' never gets to the invoice.",
+   "changes": [
+    "On the phone, after the 2:17 AM ring, scroll the thread down and ring the paid message too, so the picture finishes what the line promises.",
+    "Show the day schedule on the phone as well as the texts. The board with three techs is the best picture on the page, and only desktop visitors get it.",
+    "Shorten the top on the phone. The headline runs three lines and the price text four, so the picture starts more than halfway down the screen."
+   ]
+  }
+ ]
+}

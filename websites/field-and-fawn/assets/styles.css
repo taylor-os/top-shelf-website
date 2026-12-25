@@ -301,3 +301,17 @@ em,.italic{font-style:italic}
 .hero__call{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.02rem;color:inherit;text-decoration:none;letter-spacing:.01em;padding:.5rem .3rem;white-space:nowrap;transition:opacity .2s ease}
 .hero__call svg{width:1.05em;height:1.05em;opacity:.85}
 .hero__call:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Phones: let the logo text and button shrink so the menu button stays on the screen */
+@media (max-width:560px){
+  .steps,.grid:has(>.feature){grid-template-columns:1fr!important}
+  .footer__col{min-width:0;overflow-wrap:anywhere}
+  .footer .brand__name{font-size:1rem;overflow-wrap:normal}
+  .header__inner{gap:.5rem;padding-inline:14px}
+  .header__cta{gap:.3rem;flex-shrink:0;margin-left:auto}
+  .header__cta .btn{padding:.6rem .85rem;font-size:.8rem;white-space:nowrap}
+  .header .brand{flex-shrink:1;min-width:0;gap:.45rem}
+  .header .brand__name{font-size:1rem;min-width:0}
+  .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
+}
+.drawer a svg{width:19px;height:19px;flex:none} /* had no size, so it filled the menu */

@@ -1,0 +1,109 @@
+{
+  "who": "Marcus, auto repair, 12 people",
+  "overall": "The ones that show a real day, a real text or a real number got my attention. The ones that are just pretty screens or a big gold price tag did not. Most of the examples are heating and plumbing, and nothing on the pricing page shows me a full bill for 12 people, so I still have to do my own math.",
+  "pages": [
+    {
+      "page": "CRM",
+      "pick": "A",
+      "why": "I see my schedule and what my customer sees at the same time. That is the part that cuts down on calls to my front counter.",
+      "options": {
+        "A": {"score": 8, "like": "The texts on the phone are exactly what my customers call me about: booked, on the way, estimate, paid.", "dislike": "There is a lot to read at once, and it never shows the estimate amount, only the $450.58 paid."},
+        "B": {"score": 7, "like": "It looks like the whiteboard in my shop, and I got it in about 3 seconds.", "dislike": "The job goes from estimate approved to paid with no column for doing the work, and the price went up on the way."},
+        "C": {"score": 4, "like": "I do like seeing jobs paid and money collected in one spot.", "dislike": "Lots of empty black space and floating tags, and it says good morning while things are happening at 4:20 PM."}
+      },
+      "change": "Show the estimate amount in the text and make the paid amount match it, or show the line that explains the difference."
+    },
+    {
+      "page": "Websites",
+      "pick": "A",
+      "why": "It shows what the website does for me, which is bring in a name and a number I can call back. The other two show me what it looks like.",
+      "options": {
+        "A": {"score": 8, "like": "Customer fills out the form, I get it with their name and what is wrong, and that is the whole reason to have a site.", "dislike": "It shows the CRM the whole time, so I could think the $499 includes it when that part is another monthly bill."},
+        "B": {"score": 7, "like": "There is an auto shop in it, so I can picture mine, and the three sites do not look alike.", "dislike": "It is a slideshow, and buttons are cut off on the auto shop site on both the laptop and the phone."},
+        "C": {"score": 3, "like": "One tap to call is how my customers would really use it.", "dislike": "A website that fits a phone and a desktop is not news, every website company tells me that."}
+      },
+      "change": "Put a plain label on the laptop that says the CRM is separate and that without it the lead still gets to you, and say how."
+    },
+    {
+      "page": "Phone",
+      "pick": "A",
+      "why": "A missed call is a lost job and I know what that costs me. I understood this one right away.",
+      "options": {
+        "A": {"score": 9, "like": "The caller gets a text right away, answers it, and somebody on my team picks it up by name.", "dislike": "The words missed call never show up on the laptop, and the Assigned to Tia line sits at the bottom, away from the customer it belongs to."},
+        "B": {"score": 6, "like": "Three phones ring, one person answers, the others stop, simple.", "dislike": "At $99 a line I see three phones and think $297, and it does not tell me if that is one line or three."},
+        "C": {"score": 3, "like": "The voicemail typed out is handy when I have greasy hands.", "dislike": "It is a wiring diagram, and the story ends with nobody answering the customer."}
+      },
+      "change": "Start with a clear Missed call tag on the laptop so I know what went wrong before it gets fixed."
+    },
+    {
+      "page": "LedgerPro",
+      "pick": "A",
+      "why": "Not typing payments in twice is the reason I would pay $50 more a month. I added it up, and three payments do make $1,105.04.",
+      "options": {
+        "A": {"score": 7, "like": "The payments move over, they total up, and the bank deposit matches to the penny.", "dislike": "Three card payments landing at the bank with no card fee taken out does not look like any deposit I get."},
+        "B": {"score": 7, "like": "Parts receipts are my mess every month, it waits for my OK, and the receipt adds up with tax.", "dislike": "It could be any receipt app, and it does not show why it goes with the CRM."},
+        "C": {"score": 4, "like": "Getting to $0.00 and books match the bank is a good feeling.", "dislike": "That is my bookkeeper's kind of exciting, not mine, and a big number spinning down made me wonder what I owed."}
+      },
+      "change": "Show the card fee as its own line, so the deposit is the real amount that hits the bank."
+    },
+    {
+      "page": "Industries",
+      "pick": "B",
+      "why": "It says the same thing the headline says. It also shows an auto shop with a tow coming in, a booked drop off and an estimate before any work, and that is my day.",
+      "options": {
+        "A": {"score": 6, "like": "The car lot screen talks about title work, missed promises and loans, and my brother in law would stop and look at that.", "dislike": "Four screens in the pictures and no auto repair, and the print is too small to read before it changes."},
+        "B": {"score": 8, "like": "The website flips to the CRM for the same shop, so I get one business, one website, one CRM without reading much.", "dislike": "It only covers three kinds of business, so a car lot guy would not see himself."},
+        "C": {"score": 2, "like": "It tells me they do more than one kind of business.", "dislike": "It is a crooked wall of screens I cannot read, so all I learned is they have a lot of screens."}
+      },
+      "change": "Use car lots in place of the vet clinic, or put all 12 industry names under the phone so nobody thinks they are left out."
+    },
+    {
+      "page": "Pricing",
+      "pick": "A",
+      "why": "It is a bill with line items and a total, and $99 plus $99 plus $50 is $248. That is how I look at every monthly cost.",
+      "options": {
+        "A": {"score": 8, "like": "Every charge has its own line and nothing is hidden in the total.", "dislike": "It stops at 1 to 10 users, so it is the wrong number for me, since mine would be $199 plus $99 plus $50, or $348."},
+        "B": {"score": 7, "like": "It is the only one that shows my price, $199, and it is honest that person 11 is what does it.", "dislike": "It never says this is the CRM only, and it makes hiring one more person look like a $100 penalty."},
+        "C": {"score": 2, "like": "It does list what comes in the CRM, like schedule, estimates and invoices.", "dislike": "Everything in one price is a sales line when the phone and bookkeeping cost more, and I am not even in the $99 group."}
+      },
+      "change": "After $248, switch the CRM line to 11 to 25 users and let me watch the total go to $348."
+    },
+    {
+      "page": "Contact",
+      "pick": "B",
+      "why": "Moving my customer list is the part I dread, and this says they do it and it is free. That answers a cost question before I ask it.",
+      "options": {
+        "A": {"score": 5, "like": "It is honest that filling out the form means I get a phone call.", "dislike": "The phone clock says 9:41 and then they are already on the call, so either they call in seconds, which I do not believe, or it is skipping the wait."},
+        "B": {"score": 8, "like": "Free setup, we move it for you is the best line I saw on any of these.", "dislike": "It is six clean rows from a spreadsheet, and the phone numbers do not show on the other side, so I wonder what else got dropped."},
+        "C": {"score": 6, "like": "The auto repair screen is the best one for my shop in the whole bunch, with cars ready, money owed and declined work to follow up.", "dislike": "That belongs on the industries page, because by the contact page I want to know what happens after I hit send."}
+      },
+      "change": "Keep the phone numbers showing in the new list, and add cars and past repairs, since a name and a city is no good to a shop."
+    }
+  ],
+  "best_overall": "Phone A. A missed call turned into a booked job, I got it fast, and I know what one lost job costs me compared to $99 a month.",
+  "weakest_overall": "Industries C. I could not read one screen on it. Pricing C is right behind it because it says everything in one price and that is not true once you add the phone and the books.",
+  "problems": [
+    "CRM B and C: the estimate approved is $391.81 but the customer pays $450.58. That is $58.77 more, right at 15 percent, with no reason shown. If it is a tip, say so. In my business, charging over the approved estimate is how you lose a customer. CRM A shows the same $450.58 paid.",
+    "CRM C: the estimate is approved at 7:35 AM, but the CRM A schedule has the tech there from 8:00 to 10:00. The Industries A screen also shows that job as only Scheduled at 7:35 AM. So she approved a repair before anybody looked at it.",
+    "CRM C: the phone clock says 9:41 and it says Good morning the whole time, while tags show 1:10 PM and 4:20 PM.",
+    "CRM B: there is no step for the work itself. It goes from estimate approved to paid.",
+    "CRM A: the Estimate approved light comes on when the phone only shows the estimate link being sent. I never see the customer approve it.",
+    "Websites A: the $499 website and the monthly CRM are shown as one thing. A buyer could think the inbox is included. The label website plus the CRM is small and reads strange.",
+    "Websites B: on the auto shop site the top button is cut off on the laptop and the phone, and the word scroll runs into the stars next to the phone number. That is a bad look when you are selling websites that work on a phone.",
+    "Websites B and C: the sample businesses show a 4.9 Google rating and a 123-456-7890 number. Nothing in the websites animation says these are made up businesses, only the CRM screens say sample data.",
+    "Phone B: it says the call and recording are saved at 2:14 while Tia is still on the call. The call should end first.",
+    "Phone B: three phones ring, and the price is $99 per line. It needs to say if that is one line or three. That is $99 or $297 to me. I would also want to know if callers are told they are being recorded.",
+    "LedgerPro A: the sum is right, but the bank deposit is the full card total with no processing fee. Most owners will notice that. If fees are billed some other way, say so.",
+    "LedgerPro C: the last item is money going out, minus $61.40, but the difference shows as plus $61.40. The sign got dropped.",
+    "LedgerPro C: $450.58 shows up as a check deposit. CRM A says that same amount was paid by card, and LedgerPro A lists it under card payments.",
+    "Industries A and B: the dates do not agree. Home services says Tuesday Dec 2 and the vet clinic says Wednesday Dec 2.",
+    "Industries A: the car lot has 38 cars sold this month by Nov 17 and 312 loans. That is not a small lot like my brother in law's. He would think it is built for somebody bigger.",
+    "Industries B and Contact C: the auto shop screens show an AI receptionist answering calls. I do not see a price for that anywhere. Is it in the $99 phone line or is it extra?",
+    "Pricing B: person 11 is only a little tag, there is no 11th circle, and it does not say the price is for the CRM only.",
+    "Pricing C: it says everything in one price, but phone and LedgerPro are not in it and it is only for up to 10 users.",
+    "Pricing A, B and C: none of them show the $499 website, and none show the full total for a shop of 12, which is $348 a month with one phone line and LedgerPro.",
+    "Contact A: the phone shows Top Shelf on the call with no time passing. Do not promise a call that fast unless you can do it every time.",
+    "Contact B: the phone numbers are in the spreadsheet but do not show in the new customer list.",
+    "All pages: nothing tells me what happens when it breaks, who I call, or if I can cancel. That was my second question and I still do not have an answer."
+  ]
+}

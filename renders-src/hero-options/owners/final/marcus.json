@@ -1,0 +1,78 @@
+{
+ "who": "Marcus, owner of an independent auto repair shop, 12 people. I picked Auto shop on every page and 11 to 25 people on Pricing, on a phone and on a desktop.",
+ "overall": "This is better than most software sites that pitch my shop, because it shows the job going through and puts real prices at the top. I checked every Pricing sum at my size and they're right: $199, then $298 with a phone line, $348 with LedgerPro, plus $499 one time for the website. It loses me where the math stops short. The total on the contact form doesn't move when I untick things, and Phone and LedgerPro add up the total for a 10-person shop but not for mine. The auto samples are also nearly all BMW, Audi and Mercedes, and most of what I fix isn't.",
+ "pages": [
+  {
+   "page": "crm",
+   "score": 8.5,
+   "like": "Brenda says yes to front brakes and no to the fluid flush, and my side changes from 'Waiting on Brenda' to 'Brakes yes, flush no, Answered in 12 min', which is the exact phone tag I pay a service writer to do all day.",
+   "dislike": "On a phone the Try the CRM and call buttons under the scene are below the first screen, and all three cars on the board are European (BMW, Volvo, Mercedes), so it reads like a specialty shop instead of mine.",
+   "changes": [
+    "On the Auto shop tab, make at least one or two of the three cars everyday ones, like a Ford F-150 or a Honda. Contact already uses an F-150.",
+    "Put a plain line under the finished scene saying what got sold and what got saved for later, for example 'Flush declined, on file for next visit', if the CRM really keeps it. The declined job is money to me and the scene just drops it."
+   ]
+  },
+  {
+   "page": "websites",
+   "score": 8,
+   "like": "It says $499 one time, no monthly fee to them and that I pay hosting directly, then the chat books Will Harmon's check engine light into the 8:00 slot on the schedule, so I can see what the site does.",
+   "dislike": "The sample says 'Dealer-level care for your BMW' and 'Independent European specialists', so it's a good-looking site for somebody else's shop, and the small type in the desktop picture is too small to read.",
+   "changes": [
+    "Make the Auto shop sample a general repair shop (brakes, check engine, oil, all makes), or at least rotate the headline past BMW to a Ford or Toyota.",
+    "Say about what hosting costs a month, or a range. 'You pay for its hosting directly' with no number is the one open cost on a page that's selling a fixed price."
+   ]
+  },
+  {
+   "page": "phone",
+   "score": 8,
+   "like": "It separates what the CRM does (a text back, then Carla in the office books Omar) from what the extra $99 line does (the AI answers Gwen and books her oil service at 3:30), so I know what each dollar buys.",
+   "dislike": "The bold price is '$198 a month for the CRM and one line, for 1 to 10 people'. After I picked 11 to 25 on Pricing it changed to '$199 a month, plus $99 per line' and left me to add it up, and it lost the bold too.",
+   "changes": [
+    "For 11 to 25 people, say '$298 a month for the CRM and one line' in the same bold gold the small shop gets.",
+    "Put the $120 example from further down the page (you pay the $99 plus $21 overage) up by the price. 'Anything over is billed as overage' sounds open-ended until you read that."
+   ]
+  },
+  {
+   "page": "ledgerpro",
+   "score": 7.5,
+   "like": "Two brake jobs, less card fees on their own line, equals one bank deposit. That's how my deposits really hit, and most bookkeeping pitches skip the fees.",
+   "dislike": "Every number is $•••, so the one scene that's all about math never shows any, and at my size the top says '$199 for the CRM plus $50 for LedgerPro' without giving me the $249.",
+   "changes": [
+    "Print the total for my size: 'That's $249 in all for 11 to 25 people', the same way the small shop gets $149.",
+    "'Monday's books, done in two taps' is a big claim from two payments and one receipt. Say what the two taps were right there, 'one receipt approved, one deposit confirmed', so it's something I can check."
+   ]
+  },
+  {
+   "page": "pricing",
+   "score": 8.5,
+   "like": "The math holds up: each box I ticked changed the big number, '$348 a month: CRM $199 + phone $99 + LedgerPro $50' is spelled out under it, and it tells me outright that if only 10 of my 12 log in I should pick the $99 plan.",
+   "dislike": "On desktop the lines under the $348 are small and jammed together ('+ $499 one time for the website' sits right on top of 'Top Shelf CRM. Free setup.'), and 'Our sample month used about $35' doesn't say what that month was.",
+   "changes": [
+    "Back up the $35 right in the phone row with the numbers from the Phone page: 500 minutes of outgoing calls, 200 minutes answered by the AI, 2,000 texts. Then I can compare it to my own bill.",
+    "Add 'you pay hosting directly' to the Website row. Right now it says 'Custom built. You own it.' and $499 one time, and I'd find the hosting cost somewhere else.",
+    "Put some space between the total and 'Top Shelf CRM. Free setup. No contract.' on desktop and make the breakdown bigger, since that's the line I'm checking."
+   ]
+  },
+  {
+   "page": "contact",
+   "score": 7.5,
+   "like": "My $348 a month + $499 one time came over with the right boxes ticked and Auto Repair already picked, and the spreadsheet rows moving into the CRM with 'BMW X3' and 'Ford F-150' answers my worry about my customer list.",
+   "dislike": "I unticked LedgerPro, phone and website one at a time, then changed team size to 1 to 10, and the box at the top still said '$348 a month + $499 one time', so now I don't know which one they think I'm asking for.",
+   "changes": [
+    "Make the total box follow the checkboxes and the team size. CRM only at 1 to 10 should read $99. If it can't, take the total away once I change something, and add a 'Change it on Pricing' link.",
+    "Show the pieces in that box ('CRM $199 + phone $99 + LedgerPro $50') and the team size it's based on. Team size is hidden under 'Add more, if you like', and it's a $100 a month difference."
+   ]
+  },
+  {
+   "page": "industries",
+   "score": 8.5,
+   "like": "The desktop shop board looks like a real shop: RO numbers, who's on it, 'Clock running 0:41', and a gold ring on the Volvo waiting on a rear wheel bearing, ETA Wed AM. On the phone the estimate shows $420, labor $234 and parts $186, and that adds up.",
+   "dislike": "On the phone I never see the shop board the line above it promises ('Every car on one board'), only the estimate, and on desktop the zoomed-in board cuts off before the quality check and done columns.",
+   "changes": [
+    "On the phone, show the shop board first, then move to the estimate, so the picture matches 'Every car on one board, every estimate by text'.",
+    "Let the desktop scene pull back out to the full board at the end. I want to see all 22 cars at a glance, and the close-up is where it stops.",
+    "Put a couple of domestic trucks and Toyotas on the board. The ones I can read are BMW, Volvo, Volkswagen and Mercedes."
+   ]
+  }
+ ]
+}
