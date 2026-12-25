@@ -28,7 +28,8 @@ S.setT=t=>S.tl.forEach(o=>{
   if(o.cls){const on={};o.cls.forEach(([a,c,b])=>{on[c]=on[c]||(t>=a&&(b==null||t<b))});for(const c in on)o.el.classList.toggle(c,on[c])}});
 const KP=[0,.1,.17,.37,.45,.53,.86,.94],KT=[2.5,2.5,2.6,5.0,5.6,6.4,14.2,15.8];
 const tOf=p=>{if(p>=KP[KP.length-1])return KT[KT.length-1];let i=1;while(p>KP[i])i++;return KT[i-1]+(KT[i]-KT[i-1])*map(p,KP[i-1],KP[i])};
-S.layout=()=>{const W=innerWidth,H=innerHeight,pad=padOf(W),narrow=W<900,noTeam=W<1180;
+// the pin's own height, not the window's: they differ on a phone once the address bar slides away
+S.layout=()=>{const W=innerWidth,H=$('.p-pin',S.sec).offsetHeight||innerHeight,pad=padOf(W),narrow=W<900,noTeam=W<1180;
   R.classList.toggle('p-narrow',narrow);R.classList.toggle('p-nt',noTeam);const short=narrow&&H<800;R.classList.toggle('p-short',short);
   S.sec.style.height=Math.round(H*(narrow?2.6:3.0))+'px';
   const colW=narrow?W-2*pad:Math.min(480,Math.round(W*.26)),tw=Math.min(440,Math.round(W*.25));
