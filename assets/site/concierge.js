@@ -95,7 +95,7 @@ if (typeof document !== 'undefined') {
     return s;
   }
 
-  var PHONE_PRICE = "Top Shelf Phone is $99 a month per line for your whole team, with 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes included. Past that it's 2.5¢ a talk minute, 1.5¢ a text and 10¢ an AI minute. It's part of the CRM app, so there's no second app to download and nothing to copy over.";
+  var PHONE_PRICE = "Top Shelf Phone is $99 a month per line for your whole team, with 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes included. Past that it's 2.5¢ a talk minute, 1.5¢ a text and 10¢ an AI minute. Without the AI receptionist, the line includes 2,000 talk minutes for the same $99. It's part of the CRM app, so there's no second app to download and nothing to copy over.";
 
   // cap: true starts the details flow right after the reply.
   var INTENTS = [

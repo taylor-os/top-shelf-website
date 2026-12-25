@@ -857,6 +857,9 @@ RedirectMatch 404 ^/renders-src(/|$)
 RedirectMatch 404 ^/scripts(/|$)
 RedirectMatch 404 ^/assets/icon-kit\.html$
 RedirectMatch 404 ^/(hero|sections)-lab\.html$
+RedirectMatch 404 ^/assets/(services-vault\.json|build-vault\.py|img/library/manifest\.json)$
+RedirectMatch 404 ^/demo/_hero-options(/|$)
+RedirectMatch 404 ^/\.git
 # END one-design-2026-12
 
 # Two one-time job pages were retired a day after launch (owner, 2026-10-01): a website
