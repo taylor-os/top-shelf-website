@@ -48,7 +48,7 @@ let run=null,raf=0,lastSet=null,idle=0,loaded=false;
 const playing=it=>[...it.el.querySelectorAll('video')].some(v=>!v.loop&&!v.paused&&!v.ended&&v.readyState>2);
 function set(it,px){if(it.row){it.el.scrollLeft=px;lastSet=it.el.scrollLeft}else{scrollTo({top:px,behavior:'instant'});lastSet=scrollY}}
 function frame(now){raf=0;if(!run)return;const r=run,it=r.it;
-  if(R.classList.contains('mopen')||!on(it))return stop('user');
+  if(/\b[mq]open\b/.test(R.className)||!on(it))return stop('user');
   // a background tab or a stalled frame never skips steps: the clock moves at most 50ms a frame
   r.t+=Math.min(50,now-(r.last||now));r.last=now;
   let g=r.segs[r.i];
@@ -96,7 +96,7 @@ function current(){if(run)return run.it;const H=innerHeight;
   for(const it of items){if(!on(it))continue;const r=it.el.getBoundingClientRect();
     if(it.row?(r.top>=-r.height*.3&&r.bottom<=H+r.height*.3):(r.top<=H*.15&&r.bottom>=H*.9))return it}
   return null}
-function wake(hold){if(!loaded||run||R.classList.contains('mopen'))return;const H=innerHeight;
+function wake(hold){if(!loaded||run||/\b[mq]open\b/.test(R.className))return;const H=innerHeight;
   for(const it of items){if(it.st!=='fresh'||!on(it))continue;const r=it.el.getBoundingClientRect();
     const here=it.row?(r.top>=0&&r.bottom<=H):(r.top<=H*.15&&r.bottom>=H*.85);if(here){start(it,false,hold?HOLD-(performance.now()-loadAt-(+it.el.dataset.apDelay||0)):0);return}}}
 
@@ -105,7 +105,7 @@ const btn=document.createElement('button');btn.type='button';btn.className='ap-b
 btn.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path class="ap-play" d="M4.5 2.6v10.8L13.2 8z"/><path class="ap-pause" d="M4 2.5h2.8v11H4zM9.2 2.5H12v11H9.2z"/></svg>';
 document.body.appendChild(btn);
 btn.addEventListener('click',()=>{const it=current();if(!it)return;if(run)stop('user');else start(it,true)});
-function ui(){const it=current(),vis=!!it&&!R.classList.contains('mopen')&&place(it);btn.classList.toggle('on',vis);
+function ui(){const it=current(),vis=!!it&&!/\b[mq]open\b/.test(R.className)&&place(it);btn.classList.toggle('on',vis);
   const p=!!run;if(btn.dataset.p!==String(p)){btn.dataset.p=p;btn.setAttribute('aria-label',p?'Pause':'Play');btn.title=p?'Pause':'Play';btn.setAttribute('aria-pressed',p)}}
 function place(it){const W=R.clientWidth,H=innerHeight,pad=W>=1600?48:W<=760?20:32,s=44,spec=it.el.dataset.apBtn||'',m=/^(end|after|before|below):(.+)$/.exec(spec);
   let x=W-pad-s,y=H-pad-s;
@@ -131,7 +131,7 @@ function mark(){if(turn)return;for(const e of secs){const r=e.getBoundingClientR
 addEventListener('scroll',mark,{passive:true});
 addEventListener('resize',()=>{if(Math.abs(innerWidth-wide)<wide*.15)return;wide=innerWidth;clearTimeout(turn);const s=spot;
   turn=setTimeout(()=>{if(s){const r=s.e.getBoundingClientRect();if(r.height)scrollTo({top:Math.round(scrollY+r.top+Math.min(1.2,s.f)*reach(r)),behavior:'instant'})}turn=0},320)},true);
-new MutationObserver(()=>{if(R.classList.contains('mopen'))stop('user');ui()}).observe(R,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{if(/\b[mq]open\b/.test(R.className))stop('user');ui()}).observe(R,{attributes:true,attributeFilter:['class']});
 
 // a stage already on screen at load plays once the page (and any opener) has settled
 let loadAt=0;addEventListener('load',()=>{loadAt=performance.now();claim(location.hash,0);const it=current(),d=it&&+it.el.dataset.apDelay||0;setTimeout(()=>{loaded=true;ui();wake(true)},Math.max(IDLE,d))});

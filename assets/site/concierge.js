@@ -60,6 +60,10 @@ if (typeof document !== 'undefined') {
 
   var greeted = false;
   var api = {
+    lead: function (need) {
+      greeted = true; api.open();
+      if (window.__tsChatStartCapture) window.__tsChatStartCapture(need || '');
+    },
     open: function () {
       panel.classList.add('open'); fab.style.display = 'none';
       if (!greeted && window.__tsChatGreet) { greeted = true; window.__tsChatGreet(); }
@@ -97,33 +101,38 @@ if (typeof document !== 'undefined') {
 
   var PHONE_PRICE = "Top Shelf Phone is $99 a month per line for your whole team, with 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes included. Past that it's 2.5¢ a talk minute, 1.5¢ a text and 10¢ an AI minute. Without the AI receptionist, the line includes 2,000 talk minutes for the same $99. It's part of the CRM app, so there's no second app to download and nothing to copy over.";
 
-  // cap: true starts the details flow right after the reply.
+  // Every answer ends by offering a call or text back. cap: true starts the details questions right after the reply.
   var INTENTS = [
-    { k: [' hello ', ' hi ', ' hey ', ' help ', ' start '], a: "Hi, I'm the Top Shelf AI assistant. I can walk you through the Top Shelf CRM, Top Shelf Phone, LedgerPro and our $499 websites. What kind of business do you run?" },
-    { k: ['price', 'pricing', 'cost', 'how much', 'quote', ' rate ', ' fee ', 'afford', 'budget', 'plans'],
-      a: "The Top Shelf CRM is $99 a month for 1 to 10 users and $199 a month for 11 to 25. For 26 or more users, or more than one location, call us for pricing. " + PHONE_PRICE
-        + " The phone is an add-on that's only sold with the CRM. One number can have several extensions, and each new number is another $99 a month. LedgerPro is $50 a month, and it only works as a CRM add-on. A website is $499 one time, on its own or with the CRM. The CRM and phone have no setup fee and no contract. Want us to call you and send a demo?" },
-    { k: ['who are you', 'what is top shelf', ' about ', 'why you', 'why top shelf', 'trust'],
-      a: "Top Shelf Business Solutions builds the Top Shelf CRM, Top Shelf Phone, LedgerPro and websites for local businesses. The CRM books jobs, sends invoices by text and asks for reviews, all in one app." },
-    { k: ['how does it work', 'how it works', 'process', 'get started', 'next step', 'what happens'],
-      a: "You send a short request, we call you, and then we send you a demo of the CRM working on the kind of jobs you do. The CRM and phone have no setup fee and no contract. Want to leave your details?" },
-    { k: ['contact', 'talk to', 'speak', 'human', 'call me', 'call back', 'callback'], cap: true,
-      a: "Leave your name and a number or email, and we'll call you back. This chat stays with me, so I'll just take your details." },
-    { k: ['services', 'what do you offer', 'what do you do', 'offerings', 'products', 'everything'],
-      a: "Four things. The Top Shelf CRM books jobs, runs a dispatch board, sends estimates and invoices by text, takes card payments and asks for reviews. Top Shelf Phone adds business phone lines to the CRM. LedgerPro adds bookkeeping for CRM customers. And there's a $499 website, on its own or with the CRM. Which one should I tell you more about?" },
-    { k: ['phone', 'receptionist', 'answering', 'answer calls', 'missed call', 'extension', 'number', 'telnyx', 'booking'],
-      a: PHONE_PRICE + " It's an add-on that's only sold with the CRM. AI call answering comes only with the phone line, and AI booking also works from the chat on your website. One number can have several extensions, and each new number is another $99 a month." },
-    { k: ['ledgerpro', 'ledger', 'bookkeeping', 'quickbooks', 'accounting', 'tax', 'books'],
-      a: "LedgerPro is $50 a month, and it only works as an add-on to the CRM. It isn't tax advice, and there's no QuickBooks sync. The feed from the CRM is being built." },
-    { k: ['website', 'web site', 'domain', 'hosting', 'redesign', 'own it', 'upkeep'],
-      a: "A Top Shelf website is $499 one time. You can get it on its own or with the CRM. You own it, and you pay the upkeep." }
+    { k: [' hello ', ' hi ', ' hey ', ' help ', ' start '], a: "Hi, I'm the Top Shelf AI assistant. Ask me anything about the CRM, the phone line, LedgerPro or a website. What kind of business do you run?" },
+    { w: 3, now: true, k: ['price', 'pricing', 'cost', 'minutes', ' usage ', ' overage ', 'how much', 'quote', ' rate ', ' fee ', 'afford', 'budget', 'plans'],
+      a: "The Top Shelf CRM is $99 a month for 1 to 10 people and $199 a month for 11 to 25. For 26 or more, or more than one location, call us for pricing. You can add:<br><br>Phone line: $99 a month for the whole team, with 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes, then 2.5¢ a talk minute, 1.5¢ a text and 10¢ an AI minute. Without the AI, it's 2,000 talk minutes.<br>LedgerPro bookkeeping: $50 a month.<br>Website: $499 one time, with or without the CRM.<br><br>No setup fee and no contract. How big is your team? We can call or text you with your exact total." },
+    { w: 6, now: true, k: ['no ai ', 'dont want ai', 'dont want the ai', 'don t want the ai', 'dont like ai', 'don t like ai', 'without ai', 'without the ai', 'don t want ai', 'not want ai', 'hate ai', 'dislike ai', 'turn off'],
+      a: "That's your choice. Leave the AI receptionist off, and the line includes 2,000 talk minutes and 2,000 texts a month for the same $99. Calls you miss can go to voicemail, and each one is written out for you. Want us to call or text you and go over how you'd like calls handled?" },
+    { k: ['who are you', 'what is top shelf', ' about ', 'why you', 'why top shelf', 'trust', 'located', 'where are you'],
+      a: "Top Shelf Business Solutions is in Dallas-Fort Worth, Texas. We build the Top Shelf CRM, a phone line that lives inside it, LedgerPro bookkeeping and websites for local businesses. What kind of business do you run? We can call or text you with how it would fit." },
+    { k: ['how does it work', 'how it works', 'process', 'get started', 'next step', 'what happens', 'setup', 'set up', 'sign up'],
+      a: "We call you, go over how you work, then send you a demo. If you like it, we set it all up and bring your customer list over. There's no setup fee and no contract. Want to leave your name and number so we can call or text you?" },
+    { k: ['contact', 'talk to', 'speak', 'human', 'call me', 'text me', 'call back', 'callback', 'text back', 'my details', 'my info', 'demo'], cap: true,
+      a: "Happy to set that up. I'll take a few details, and we'll call or text you back." },
+    { k: ['crm', 'services', 'what do you offer', 'what do you do', 'what does it do', 'features', 'offerings', 'products', 'everything', 'schedule', 'dispatch', 'calendar', 'estimate', 'invoice', 'payment', 'credit card', 'reminder', 'review'],
+      a: "The CRM runs your day in one app: online booking, a dispatch board, estimates customers approve by text, invoices by text, card payments, on-my-way texts, reminders and review requests. It works on a phone, a tablet or a computer. You can add a phone line, bookkeeping or a website. Which part takes up the most of your time now? We can call or text you and show you how it handles that." },
+    { k: ['phone', 'receptionist', 'answering', 'answer calls', 'missed call', 'extension', 'voicemail', 'number', 'telnyx', 'second app', ' port ', 'quo', 'nextiva', 'ringcentral'],
+      a: "The best part is that it's already inside your CRM. There's no second app to download, nothing to copy from one app to the other, and your calls, texts and alerts are all in one place. " + PHONE_PRICE.replace(" It's part of the CRM app, so there's no second app to download and nothing to copy over.", "") + " Keep your number or get a new one. Want us to call or text you and walk you through it?" },
+    { w: 3.5, k: ['industry', 'industries', 'my business', 'salon', 'realtor', 'real estate', 'plumb', 'hvac', 'roof', 'dealer', 'car lot', 'detailing', 'detailer', 'repair shop', 'restaurant', 'dentist', 'medical', ' vet ', 'gym', 'lawyer', 'retail'],
+      a: "Yes, we can fit it to how you work. We change the layout and screens for your industry, or build a custom CRM for it, at the same price. You can try a sample for 12 kinds of business on the <a href='crm.html'>CRM page</a>. Want us to call or text you about setting one up for yours?" },
+    { k: ['contract', 'cancel', 'month to month', 'commit', 'my data', 'export'],
+      a: "There's no contract. It's month to month, with 30 days' notice if you leave, and you can take your data with you for free. What else would you want to know before trying it? We can also call or text you and answer everything at once." },
+    { k: ['ledgerpro', 'ledger', 'bookkeeping', 'quickbooks', 'accounting', ' tax ', 'books', 'receipt', 'mileage'],
+      a: "LedgerPro is bookkeeping you add to the CRM for $50 a month. Your CRM payments and invoices go into your books through the CRM feed, and your accountant gets a read-only login. It isn't tax advice, and it doesn't sync with QuickBooks. What do you use for your books now? We can call or text you and compare." },
+    { k: ['website', 'web site', 'domain', 'hosting', 'redesign', 'own it', 'upkeep', 'chatbot'],
+      a: "A Top Shelf website is $499 one time, with or without the CRM. It's a custom design that works on any phone, built so Google can read it, with a contact and booking form. You own it and pay its upkeep directly. Do you have a website now? Leave your details and we'll call or text you about it." }
   ];
 
   function findAnswer(text) {
     var best = null, bs = 0;
-    INTENTS.forEach(function (it) { var s = score(text, it.k); if (s > bs) { bs = s; best = it; } });
-    if (!best) return { a: "I'm not sure about that one. Want to leave your details? We'll call you back and send a demo of the CRM.", cap: false };
-    return { a: best.a, cap: !!best.cap };
+    INTENTS.forEach(function (it) { var s = score(text, it.k) * (it.w || 1); if (s > bs) { bs = s; best = it; } });
+    if (!best) return { a: "I don't want to guess on that one. Leave your name and number, and we'll call or text you back with the answer. Want to do that?", cap: false };
+    return { a: best.a, cap: !!best.cap, now: !!best.now };
   }
 
   function el(html, cls) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html; body.appendChild(d); body.scrollTop = body.scrollHeight; return d; }
@@ -134,9 +143,9 @@ if (typeof document !== 'undefined') {
   window.__tsChatBotReply = botReply; window.__tsChatUserMsg = userMsg; window.__tsChatEscape = escapeHtml;
   window.__tsChatTyping = botTyping;
 
-  window.__tsChatDefaultQuick = ['What does it cost?', 'What do you offer?', 'Request a call'];
+  window.__tsChatDefaultQuick = ['Get a call or text back', 'What does it cost?', 'What does the CRM do?', 'How does the phone line work?'];
   window.__tsChatGreet = function () {
-    botReply("Hi, I'm the Top Shelf AI assistant. Ask me about the CRM, Top Shelf Phone, LedgerPro or a website, or leave your details and we'll call you back.", 400);
+    botReply("Hi, I'm the Top Shelf AI assistant. Ask me anything about the CRM, the phone line, LedgerPro or a website. What kind of business do you run?", 400);
     setQuick(window.__tsChatDefaultQuick);
   };
 
@@ -150,6 +159,7 @@ if (typeof document !== 'undefined') {
   }
   window.__tsChatSetQuick = setQuick;
 
+  window.__tsChatFind = findAnswer;
   window.__tsChatRespond = function (text) {
     var res = findAnswer(text);
     botReply(res.a, 700);
@@ -159,6 +169,7 @@ if (typeof document !== 'undefined') {
   function handle(text) {
     if (!text || !text.trim()) return;
     userMsg(text);
+    if (text === window.__tsChatDefaultQuick[0]) { window.__tsChatStartCapture(''); return; }
     (window.__tsChatHandle || window.__tsChatRespond)(text);
   }
   window.__tsChatHandleInput = handle;
@@ -174,21 +185,21 @@ if (typeof document !== 'undefined') {
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var sending = false;
 
-  var lead = { active: false, step: 0, name: '', business: '', contact: '', need: '', sms: false };
+  var lead = { active: false, step: 0, name: '', business: '', contact: '', need: '', sms: false, back: '' };
 
   function ask(q, delay) { window.__tsChatBotReply(q, delay || 450); }
 
   function start(need) {
     lead = { active: true, step: 1, name: '', business: '', contact: '', need: need || '', sms: false };
     window.__tsChatSetQuick(['Never mind']);
-    ask("Sure. What's your name?");
+    ask("Great, I just need a few details. What's your name?");
   }
   window.__tsChatStartCapture = start;
 
   // Leaves the scripted details flow and brings back the starter replies.
   function cancel() {
     if (!lead.active) return;
-    lead = { active: false, step: 0, name: '', business: '', contact: '', need: '', sms: false };
+    lead = { active: false, step: 0, name: '', business: '', contact: '', need: '', sms: false, back: '' };
     window.__tsChatSetQuick(window.__tsChatDefaultQuick);
   }
   window.__tsChatCancelCapture = cancel;
@@ -206,8 +217,9 @@ if (typeof document !== 'undefined') {
         if (!d || !d.ok) throw new Error('bad');
         sending = false;
         if (window.tsTrack) window.tsTrack('generate_lead'); // confirmed chat lead
-        ask("You're all set, " + window.__tsChatEscape(lead.name.split(' ')[0]) + ". We'll call you shortly to set up your demo. Prefer email? <a href='mailto:contact@topshelfsolutions.io'>contact@topshelfsolutions.io</a>", 500);
-        lead.active = false;
+        ask("You're all set, " + window.__tsChatEscape(lead.name.split(' ')[0]) + ". " + (EMAIL_RE.test(lead.contact) ? "We'll be in touch." : "We'll " + (lead.back === 'Text' ? 'text' : 'call') + " you back.") + " Prefer email? <a href='mailto:contact@topshelfsolutions.io'>contact@topshelfsolutions.io</a>", 500);
+        lead.active = false; captured = true; // the AI knows not to ask for their details again
+        window.__tsChatSetQuick([]);
       })
       .catch(function () {
         sending = false;
@@ -221,7 +233,7 @@ if (typeof document !== 'undefined') {
     '<label class="tsc-consent"><input type="checkbox" name="sms_consent"><span>Yes, text me. By checking this box, I agree to receive SMS text messages from Top Shelf Business Solutions (follow-ups about my request, appointment reminders, account updates, and occasional offers) at the number provided. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms</a> and <a href="privacy.html#sms-terms">SMS Terms</a>.</span></label>'
     + '<button type="button" class="tsc-go">Continue</button>';
 
-  function askNeed() { ask("Anything specific you want to fix or grow? You can say 'not sure'."); }
+  function askNeed() { ask("Last one: what would you like help with, and when is a good time to reach you? You can say 'not sure'."); }
 
   panel.addEventListener('click', function (e) {
     var go = e.target.closest && e.target.closest('.tsc-go');
@@ -229,13 +241,19 @@ if (typeof document !== 'undefined') {
     var box = go.parentNode.querySelector('input[name=sms_consent]');
     lead.sms = !!(box && box.checked);
     box.disabled = true; go.disabled = true;
-    lead.step = 4;
     window.__tsChatUserMsg(lead.sms ? 'Yes, text me' : 'No texts, thanks');
-    askNeed();
+    // a text back is only offered to someone who just agreed to texts
+    if (lead.sms) { lead.step = 35; window.__tsChatSetQuick(['Call me back', 'Text me back']); ask("Would you rather get a call or a text back?"); return; }
+    lead.step = 4; askNeed();
   });
 
   function step(text) {
     if (/^\s*never\s*mind\b/i.test(text)) { cancel(); ask("No problem. Ask me anything else about Top Shelf."); return; }
+    // a question is not a name: answer it, then ask again
+    if (lead.step < 4 && /\?\s*$|^\s*(how|what|when|where|why|who|can|could|do|does|is|are|will)\b/i.test(text)) {
+      window.__tsChatRespond(text);
+      ask(['', "Now, what's your name?", "And what's your business or trade?", "What's the best email or phone number to reach you?"][lead.step], 1100); return;
+    }
     if (lead.step === 1) { lead.name = text.trim(); lead.step = 2; ask("Thanks, " + window.__tsChatEscape(lead.name.split(' ')[0]) + ". What's your business or trade?"); return; }
     if (lead.step === 2) { lead.business = text.trim(); lead.step = 3; ask("Got it. What's the best email or phone number to reach you?"); return; }
     if (lead.step === 3) {
@@ -246,27 +264,37 @@ if (typeof document !== 'undefined') {
       lead.step = 31; ask(CONSENT_HTML, 450); return;
     }
     if (lead.step === 31) { ask("Tick the box above if you're OK with texts, then press Continue."); return; }
-    if (lead.step === 4) { if (!lead.need) lead.need = text.trim(); lead.step = 0; submit(); return; }
+    if (lead.step === 35) { lead.back = /text/i.test(text) ? 'Text' : 'Call'; lead.step = 4; window.__tsChatSetQuick([]); askNeed(); return; }
+    if (lead.step === 4) { lead.need = [lead.need, text.trim(), lead.back ? lead.back + ' back' : ''].filter(Boolean).join('\n'); lead.step = 0; submit(); return; }
   }
 
   // The scripted flow: keyword answers + step-by-step capture. It is the fallback
   // for when the AI assistant below can't be reached.
   function scripted(text) {
     var res = window.__tsChatRespond(text); // renders the answer
-    if (res && (res.cap || chatWantsCapture(text))) { setTimeout(function () { if (!lead.active) start(text); }, 1500); }
+    if (res && (res.cap || chatWantsCapture(text))) { setTimeout(function () { if (!lead.active) start(''); }, 1500); }
   }
 
   /* AI assistant: the CRM answers each turn from the whole conversation and saves
      the lead itself once the visitor confirms their details. Any failure switches
      this visit to the scripted flow, so the widget never goes dead. */
   var CHAT_ENDPOINT = chatCrmUrl('/api/website-chat', location);
-  var turns = [], aiDown = false, captured = false;
+  var turns = [], told = {}, aiDown = false, captured = false;
 
   window.__tsChatHandle = function (text) {
     if (lead.active) { step(text); return; }
     if (aiDown) { scripted(text); return; }
 
     window.__tsChatSetQuick([]);
+    // the starter questions and anything about price are answered here, word for word from the site (a repeat goes to the AI)
+    var known = window.__tsChatFind(text);
+    if (window.__tsChatDefaultQuick.indexOf(text) > 0 || (known.now && !told[known.a])) {
+      told[known.a] = 1;
+      turns.push({ role: 'user', content: text });
+      turns.push({ role: 'assistant', content: window.__tsChatRespond(text).a.replace(/<br>/g, '\n').slice(0, 1000) });
+      window.__tsChatSetQuick(window.__tsChatDefaultQuick);
+      return;
+    }
     turns.push({ role: 'user', content: text.slice(0, 1000) });
     var bubble = window.__tsChatTyping();
 
@@ -280,6 +308,7 @@ if (typeof document !== 'undefined') {
         bubble.parentNode.scrollTop = bubble.parentNode.scrollHeight;
         if (d.captured && !captured && window.tsTrack) window.tsTrack('generate_lead'); // confirmed chat lead
         captured = !!d.captured;
+        window.__tsChatSetQuick(captured ? [] : [window.__tsChatDefaultQuick[0]]);
       })
       .catch(function () {
         aiDown = true;
