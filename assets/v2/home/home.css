@@ -293,3 +293,15 @@ html:not(.hm) .h-tps{padding-top:10px}
  html.hm .h-pcards{margin-top:26px}html.hm .h-pcard .h-pk{margin-bottom:8px}html.hm .h-pcard .h-pname{font-size:clamp(24px,2.1vw,30px)}html.hm .h-pcard .h-pp{margin:4px 0 8px}html.hm .h-pcard p{margin-bottom:8px;font-size:15.5px;line-height:1.45}html.hm .h-pcard .h-pk{font-size:12px}html.hm .h-pcard .h-pp{font-size:16px}html.hm .h-pcard .h-pf{font-size:13.5px}html.hm .h-pcard .h-more{margin-top:2px}html.hm .h-pips{bottom:28px}html.hm .h-pcol{top:92px;bottom:70px}}
 @media (max-height:790px){html.hm .h-tcol .h-h2{font-size:clamp(28px,2.7vw,38px)}html.hm .h-tcol .h-lede{margin-top:10px;font-size:16px;line-height:1.45}html.hm .h-tabs{margin:18px 0 14px}html.hm .h-tabs li{padding-top:5px;padding-bottom:5px;font-size:17px}html.hm .h-tcol{top:92px;bottom:40px}html.hm .h-tp p,html.hm .h-tp li{font-size:15px;line-height:1.45;margin-bottom:6px}
  html.hm .h-pcol .h-h2{font-size:clamp(26px,2.5vw,34px)}html.hm .h-pcol .h-lede{font-size:15px}html.hm .h-pcards{margin-top:18px}html.hm .h-pcard p{font-size:15px;line-height:1.4;margin-bottom:6px}html.hm .h-pcard .h-pname{font-size:24px}}
+
+/* a held card row on a short phone: tighter text, and pictures only as tall as the room left (--rpf, site/autoplay.js) */
+.rp .h-itrack{padding-bottom:4px}
+.rp-tight .h-pcard p,.rp-tight .h-tp li{font-size:15px;line-height:1.38}
+.rp-tight .h-pcard p{margin-bottom:8px}.rp-tight .h-pcard .h-pp{margin:4px 0 8px}.rp-tight .h-pcard .h-pk{margin-bottom:6px;font-size:12px}
+.rp-tight .h-tp li{margin:5px 0}.rp-tight .h-tp h3{margin-bottom:6px;font-size:22px}.rp-tight .h-tps{padding-top:4px!important}
+html:not(.hm) .rp-tight .h-prow .h-pfig{height:var(--rpf,310px);margin-bottom:14px}
+html:not(.hm) .rp-tight .h-prow .h-ph-tall{height:min(240px,var(--rpf,310px) - 40px)}
+html:not(.hm) .rp-tight .h-prow .h-pfig>.h-lap,html:not(.hm) .rp-tight .h-prow .h-duo{width:min(100%,400px,(var(--rpf,310px) - 64px)*1.98)}
+html:not(.hm) .rp-tight .h-tp .h-tdm{margin-bottom:38px}
+html:not(.hm) .rp-tight .h-tp .h-tdm.h-ph{height:var(--rpf,300px)}
+html:not(.hm) .rp-tight .h-tp .h-tdm.h-lap{--tw:min(100%,460px,(var(--rpf,300px) - 24px)*2.02);width:var(--tw);margin-top:calc(var(--rpf,300px) - 20px - var(--tw)*.495)}

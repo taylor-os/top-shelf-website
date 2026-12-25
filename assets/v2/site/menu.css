@@ -63,3 +63,10 @@ a.nw{white-space:nowrap;color:inherit}
 @media (min-width:761px) and (max-width:1319px){.h-sec.h-close .h-duo .h-ph{right:1%}}
 .foot{padding-bottom:104px}
 .tsc-fab.on-gold{background:#16100a;color:#E8C98A;border-color:rgba(232,201,138,.5)}
+
+/* phones: scrolling down moves a card row sideways to its last card, then the page goes on (site/autoplay.js) */
+.rp::after{content:"";display:block;height:var(--rpo,0)}
+.rp>.rp-pin{position:sticky;top:var(--rpt,0)}
+.rp .rp-row{overflow-y:hidden!important;scroll-snap-type:none!important;scrollbar-width:none!important;overscroll-behavior-x:contain;padding-bottom:4px!important}
+.rp .rp-row::-webkit-scrollbar{display:none}
+.rp-off{transition:opacity .25s!important}.rp-cut .rp-off{opacity:0!important}

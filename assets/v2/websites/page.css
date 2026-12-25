@@ -241,3 +241,6 @@ html.hm .w-blap>.h-chip,html.hm .w-blap .h-lap>.h-chip{text-align:right;padding-
 /* short laptop and tablet screens: tighter column, and the site names sit below the text */
 @media (max-height:880px){html.hm .w-icol .h-h2{font-size:clamp(28px,3vw,42px)}html.hm .w-icol .h-lede{margin-top:12px;font-size:16px;line-height:1.45}html.hm .w-icards{margin-top:26px}html.hm .w-icard h3~p,html.hm .w-icard li{font-size:15.5px;line-height:1.45}}
 .w-icard h3{text-wrap:balance}
+
+/* the samples on a short phone, held while the page moves the row (site/autoplay.js) */
+.rp-tight .w-view{gap:18px}.rp-tight .w-vtx{padding-bottom:0}.rp-tight .w-vtx .h-more{margin-top:6px}.rp-tight .w-thumbs{margin-top:18px}
