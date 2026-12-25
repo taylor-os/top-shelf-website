@@ -182,7 +182,8 @@ addEventListener('resize',()=>{ui()});
 // turning a tablet or phone changes the page's layout: remember the section at the top and how far through it the visitor was, and go back there
 let spot=null,turn=0,wide=innerWidth;const secs=[...document.querySelectorAll('main>*,.vt,.h-sec')].filter((e,i,a)=>a.indexOf(e)===i&&!e.querySelector('.h-sec,.vt'));
 const reach=r=>Math.max(1,r.height>innerHeight*1.5?r.height-innerHeight:r.height);
-function mark(){if(turn)return;for(const e of secs){const r=e.getBoundingClientRect();if(r.height&&r.top<=80&&r.bottom>80){spot={e,f:Math.max(0,-r.top)/reach(r)};return}}}
+function mark(){if(turn||Math.abs(innerWidth-wide)>=wide*.15)return;   // the new width is here before its resize event: keep the old place
+  for(const e of secs){const r=e.getBoundingClientRect();if(r.height&&r.top<=80&&r.bottom>80){spot={e,f:Math.max(0,-r.top)/reach(r)};return}}}
 addEventListener('scroll',mark,{passive:true});
 addEventListener('resize',()=>{if(Math.abs(innerWidth-wide)<wide*.15)return;wide=innerWidth;clearTimeout(turn);const s=spot;
   turn=setTimeout(()=>{if(s){const r=s.e.getBoundingClientRect();if(r.height)scrollTo({top:Math.round(scrollY+r.top+Math.min(1.2,s.f)*reach(r)),behavior:'instant'})}turn=0},320)},true);
