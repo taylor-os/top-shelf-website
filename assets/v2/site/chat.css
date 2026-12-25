@@ -48,5 +48,6 @@ html.mopen .tsc-fab{display:none!important}
   html.rv .dev.swap{top:calc((100svh - 26px - var(--capH,140px))/2)}html.rv .spin>.ph{height:min(600px,calc(100svh - 178px - var(--capH,140px)))}
   html.rv .vt .mctas .cta-note{text-align:left;padding-right:72px}
   html.rv .prog,html.rv .segs{right:88px}}   /* the riding mark: engine.js, 106px */
-/* computers: the last opening scene's buttons and note end left of the bubble */
-@media (min-width:761px){html.rv .vt .ctas{right:122px}}
+/* wider screens: the last opening scene's buttons and note, the progress line, and the industries strip end left of the bubble */
+@media (min-width:761px){html.rv .vt .ctas,html.rv .prog,html.rv .segs{right:122px}}
+@media (min-width:1000px){.i-idx .i-ainote{padding-right:122px}.i-idx .i-idxin{margin-right:104px;padding-right:14px}}

@@ -281,7 +281,7 @@ function frame(){
   const ry=Math.sin(p*1.7)*6,rx=2-Math.cos(p*1.1)*2;let fy=0,fs=1;if(FI){const e1=ease(map(p0,.24,.55)),eL=FV?ease(map(p-(N+.75),-.05,.12)):0;let cy=FC[0].y;for(let i=1;i<FC.length;i++)cy+=(FC[i].y-FC[i-1].y)*ease(map(p,i+.78,i+1));fs=FI.s+(1-FI.s)*e1;fy=FI.y+(cy-FI.y)*e1;if(eL>0){fs=1+(FV.s-1)*eL;fy=cy+(FV.y-cy)*eL}}
   if(SW)SW.fs=+fs.toFixed(4);
   tilt.style.transform=`rotateY(${SW?0:ry}deg) rotateX(${SW?0:rx}deg) translateY(${Math.round((FI?0:1-map(p0,0,.6))*.02*innerHeight*devicePixelRatio)/devicePixelRatio}px)${C.center&&SW&&!SW.was&&SW.m!=='short'?` scale(${(C.side?S0+(1-S0)*ease(map(p0,C.rv?.08:.1,C.rv?.58:.75)):.94+.06*map(p,.3,.75)).toFixed(4)})`:''}${FI?` translateY(${Math.round(fy*devicePixelRatio)/devicePixelRatio}px) scale(${fs.toFixed(4)})`:''}`;
-  const prog=Math.min(1,p/(N+1));pg.firstChild.style.width=prog*100+'%';ph.style.left=`calc(32px + (100% - 64px)*${prog})`;if(mob())ph.style.left=`calc(18px + (100% - 106px)*${prog})`;
+  const prog=Math.min(1,p/(N+1));pg.firstChild.style.width=prog*100+'%';ph.style.left=`calc(32px + (100% - 154px)*${prog})`;if(mob())ph.style.left=`calc(18px + (100% - 106px)*${prog})`;
   if(segs){const a=C.chapters.findIndex((c,i)=>{const t=p-(i+1);return t>=-.1&&t<(i===N-1&&lcap?.705:.9)}),W=segs.clientWidth;
     segL.forEach((s,i)=>{s.classList.toggle('on',i===a);let x=(i+1.5)/(N+1)*W;if(mob()&&i===a){const hw=s.offsetWidth/2;x=Math.min(W-hw,Math.max(hw,x))}s.style.left=x+'px'})}
   // B: only the step on show plays its recording, from the start, and stops on its last frame; the next ones load a screen ahead
