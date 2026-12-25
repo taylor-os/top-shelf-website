@@ -135,7 +135,7 @@ html.hm .c-thread{display:block;position:absolute;inset:0;width:100%;height:100%
 .c-thc{fill:none;stroke:var(--b-th);stroke-width:1.6;stroke-linecap:round}
 .c-thd{fill:var(--b-th);stroke:var(--b-glow);stroke-width:9}
 .c-thread{transition:opacity .4s}
-html.hm .c-sctl{margin-top:44px}
+html.hm .c-sctl{margin-top:44px;padding-right:92px}
 html.hm .c-snote{flex:none;margin-left:auto}
 
 /* 3. what it does --------------------------------------------------------- */

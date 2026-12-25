@@ -9,7 +9,7 @@
 // data-ap-pick        on a row: press each card's button as autoplay reaches it (a picker that changes a preview)
 // data-ap-btn="end:.sel"   the button sits above the right end of that line;  "after:.sel"  just right of it;
 //   data-rp-fig / data-rp-from: see "phones: the page moves a card row" below
-//   "before:.sel"  just left of it;  "below:.sel"  under its right end;  "top"  top right, under the header;  none = bottom right of the stage
+//   "before:.sel"  just left of it;  "below:.sel"  under its right end;  "top"  top right, under the header;  none = bottom right, above the chat bubble
 // data-ap-delay="ms"  wait this long after load before playing a stage that is already on screen (an opener that is still running)
 (function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -161,7 +161,9 @@ btn.addEventListener('click',()=>{const it=current();if(!it)return;if(run)stop('
 function ui(){const it=current(),vis=!!it&&!/\b[mq]open\b/.test(R.className)&&place(it);btn.classList.toggle('on',vis);
   const p=!!run;if(btn.dataset.p!==String(p)){btn.dataset.p=p;btn.setAttribute('aria-label',p?'Pause':'Play');btn.title=p?'Pause':'Play';btn.setAttribute('aria-pressed',p)}}
 function place(it){const W=R.clientWidth,H=innerHeight,pad=W>=1600?48:W<=760?20:32,s=44,spec=it.pin?'top':it.el.dataset.apBtn||'',m=/^(end|after|before|below):(.+)$/.exec(spec);
-  let x=W-pad-s,y=H-pad-s;
+  const c=Math.min(32,Math.max(16,W*.03)),
+  chat=H-c-66-12-s;   // just above the chat bubble (66px, in the corner; chat.css)
+  let x=W-c-33-s/2,y=chat;
   const under=()=>{const r=it.el.getBoundingClientRect();x=Math.min(W-pad-s,r.right-pad-s);y=r.bottom+6;return y+s<=H-8};   // under a card row; never on top of it
   // the anchor is the matching element on screen (below the header) nearest the middle (stacked bays each have one); none: the stage's own spot instead
   let a=null,ar=null;if(m){let l=[...it.el.querySelectorAll(m[2])];if(!l.length)l=[...document.querySelectorAll(m[2])];const hb=document.querySelector('.hd').getBoundingClientRect().bottom;
@@ -177,6 +179,7 @@ function place(it){const W=R.clientWidth,H=innerHeight,pad=W>=1600?48:W<=760?20:
     if(m[1]==='after'||m[1]==='before'){x=m[1]==='after'?l.right+16:r.left-16-s;y=r.top+r.height/2-s/2}else{x=m[1]==='end'&&W<=760?W-6-s:r.right-s;y=m[1]==='below'?r.bottom+12:r.top-12-s}}}   // phones: past the device's edge, in the margin
   // never on top of the strip that rides along the bottom of the industries bays
   const strip=document.querySelector('.i-idx');if(strip&&getComputedStyle(strip).visibility!=='hidden'){const r=strip.getBoundingClientRect();if(r.top<H&&r.bottom>0&&y+s>r.top-12)y=r.top-12-s}
+  if(x+s>W-c-66-8)y=Math.min(y,chat);   // never under the chat bubble
   x=Math.min(Math.max(x,6),W-6-s);btn.style.transform=`translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`;return true}
 addEventListener('resize',()=>{ui()});
 // turning a tablet or phone changes the page's layout: remember the section at the top and how far through it the visitor was, and go back there
