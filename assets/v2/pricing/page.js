@@ -31,10 +31,10 @@ O.layout=()=>{const W=innerWidth,H=innerHeight,pad=W>=1600?48:32,colW=Math.round
   O.price.style.top=Math.round(aT+(aH-O.price.offsetHeight)/2)+'px';
   const hb=O.head.offsetTop+O.head.offsetHeight;
   O.dx=Math.round((W-lw)/2)-left;O.dy=Math.max(Math.round(H*.5),hb+40)-top;O.c=[left+lw/2,top+g.h/2]};
-O.render=p=>{const rise=ease(map(p,0,.26)),glide=ease(map(p,.32,.54));
+O.render=p=>{const rise=ease(map(p,0,.26)),glide=ease(map(p,.24,.44));
   T(O.dev,O.dx*(1-glide),O.dy*(1-rise));
   const ho=map(p,.02,.2);T(O.head,0,-O.dy*rise,1-ho);
-  const pin=ease(map(p,.42,.58));T(O.price,0,(1-pin)*28,pin);
+  const pin=ease(map(p,.3,.46));T(O.price,0,(1-pin)*28,pin);
   O.setN(5+[.6,.64,.68,.72,.76].filter(t=>p>=t).length);
   const done=p>=.82;O.seats.slice(10).forEach(s=>s.classList.toggle('show',done));O.still.classList.toggle('show',p>=.85);
   O.spot.style.transform=`translate3d(${(O.c[0]+O.dx*(1-glide)-600).toFixed(1)}px,${(O.c[1]+O.dy*(1-rise)-520).toFixed(1)}px,0)`};
@@ -57,7 +57,7 @@ L.layout=()=>{const W=innerWidth,H=innerHeight,pad=Math.max(W>=1600?48:32,Math.r
   L.spot.style.transform=`translate3d(${Math.round(cx-600)}px,${Math.round(cy-500)}px,0)`};
 L.render=p=>{const t=[0,1,2].map(i=>ease(map(p,i+.6,i+1)));
   L.fields.forEach((f,i)=>{if(i)f.style.opacity=t[i-1].toFixed(3)});
-  T(L.slap,0,60*t[0],1-t[0]);T(L.sph,0,(1-t[0])*90,t[0]);
+  T(L.slap,0,60*t[0],1-map(t[0],0,.5));T(L.sph,0,(1-t[0])*90,map(t[0],.5,1));   // the laptop leaves before the phone arrives
   [1,2].forEach(k=>{const v=t[k];L.layers[k].style.clipPath=v>=1?'none':`inset(${((1-v)*100).toFixed(2)}% 0 0 0)`});
   const w=t[1]>0&&t[1]<1?t[1]:t[2]>0&&t[2]<1?t[2]:-1;L.wipes.style.setProperty('--wy',w<0?'100%':((1-w)*100).toFixed(2)+'%');L.wipes.style.setProperty('--wo',w<0?0:1);
   const a=t.filter(v=>v>=.5).length;L.feats.forEach((f,i)=>{f.classList.toggle('on',i===a);f.classList.toggle('done',i<a)});

@@ -8,6 +8,9 @@ const dp=()=>devicePixelRatio||1,snap=v=>Math.round(v*dp())/dp();
 function T(el,x,y,o,extra){el.style.transform=(Math.abs(x)>.01||Math.abs(y)>.01||extra)?`translate3d(${snap(x)}px,${snap(y)}px,0)${extra||''}`:'none';
   if(o!=null){el.style.opacity=o>=.999?'':o.toFixed(3);el.style.visibility=o>0?'visible':'hidden'}}
 const clr=(els,props)=>els.forEach(e=>e&&props.forEach(p=>e.style.removeProperty(p)));
+// a step's text changes on a short timer, not with the scroll, so it never rests half faded
+const cap=(c,on)=>{if(c._on===on&&c.style.opacity!=='')return;c._on=on;c.style.transition=on?'opacity .26s ease .14s,transform .3s ease .14s':'opacity .14s ease,transform .14s ease,visibility 0s linear .14s';
+  c.style.opacity=on?'1':'0';c.style.visibility=on?'visible':'hidden';c.style.transform=on?'none':'translateY(14px)'};
 const px=(el,o)=>Object.entries(o).forEach(([k,v])=>el.style.setProperty(k,Math.round(v)+'px'));
 if(!RM)R.classList.add('hrv');
 R.classList.add('hpast');
@@ -69,12 +72,12 @@ L.layout=()=>{const W=innerWidth,H=innerHeight,pad=padOf(W),colW=Math.min(460,Ma
   L.pts=L.hls.map((h,i)=>{const x=parseFloat(h.style.getPropertyValue('--x')),y=parseFloat(h.style.getPropertyValue('--y')),w=parseFloat(h.style.getPropertyValue('--w')),hh=parseFloat(h.style.getPropertyValue('--h'));
     const ry=top+4+(lph-8)*(y+hh/2)/100,rx=left+4+(lpw-8)*(x+w)/100,n=L.ns[i],nh=n.offsetHeight,ny=Math.round(cl(ry-34,92,H-nh-40));
     n.style.top=ny+'px';return{x1:rx+16-left,y1:ry-top,x2:nl-16-left,y2:ny+16-top}});L.a=-1};
-L.render=p=>{const k=Math.min(p*5,4.999),a=Math.floor(k),f=k-a,inn=map(f,0,.14),out=a<4?map(f,.84,1):0,o=inn*(1-out);
+L.render=p=>{const k=Math.min(p*5,4.999),a=Math.floor(k),f=k-a,out=a<4?map(f,.84,1):0;
   L.hls.forEach((h,i)=>h.style.opacity=(i<a?.35:i===a?map(f,0,.12)*(1-.65*out):0).toFixed(3));
-  L.ns.forEach((n,i)=>{if(i===a)T(n,0,(1-inn)*16-out*12,o);else T(n,0,0,0)});
+  L.ns.forEach((n,i)=>cap(n,i===a));
   if(a!==L.a){L.a=a;const q=L.pts[a];L.lead.setAttribute('d',`M${q.x1} ${q.y1} C${q.x1+60} ${q.y1} ${q.x2-60} ${q.y2} ${q.x2} ${q.y2}`);L.len=L.lead.getTotalLength();L.lead.style.strokeDasharray=L.len;
     L.dot.setAttribute('cx',q.x1);L.dot.setAttribute('cy',q.y1);L.pips.forEach((s,i)=>s.classList.toggle('on',i===a))}
-  L.lead.style.strokeDashoffset=(L.len*(1-map(f,.04,.22))).toFixed(1);L.lead.parentNode.style.opacity=o.toFixed(3)};
+  L.lead.style.strokeDashoffset=(L.len*(1-map(f,.04,.22))).toFixed(1);L.lead.parentNode.style.opacity='1'};
 L.reset=()=>{L.sec.style.height='';clr([L.col,L.stage,L.notes,...L.ns,...L.hls],['transform','opacity','visibility','left','top']);clr([L.lead.parentNode],['opacity'])};
 
 /* 5. call flow lines --------------------------------------------------------------- */

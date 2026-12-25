@@ -8,6 +8,9 @@ const dp=()=>devicePixelRatio||1,snap=v=>Math.round(v*dp())/dp();
 function T(el,x,y,o,extra){el.style.transform=(Math.abs(x)>.01||Math.abs(y)>.01||extra)?`translate3d(${snap(x)}px,${snap(y)}px,0)${extra||''}`:'none';
   if(o!=null){el.style.opacity=o>=.999?'':o.toFixed(3);el.style.visibility=o>0?'visible':'hidden'}}
 const clr=(els,props)=>els.forEach(e=>e&&props.forEach(p=>e.style.removeProperty(p)));
+// a step's text changes on a short timer, not with the scroll, so it never rests half faded
+const cap=(c,on)=>{if(c._on===on&&c.style.opacity!=='')return;c._on=on;c.style.transition=on?'opacity .26s ease .14s,transform .3s ease .14s':'opacity .14s ease,transform .14s ease,visibility 0s linear .14s';
+  c.style.opacity=on?'1':'0';c.style.visibility=on?'visible':'hidden';c.style.transform=on?'none':'translateY(14px)'};
 const vars=(el,o)=>Object.entries(o).forEach(([k,v])=>el.style.setProperty(k,v+'px'));
 const lapGeo=lw=>{const lm=Math.round(lw*.06),sw=lw-2*lm-14,sh=sw*9/16;return{lm,sw,sh,h:sh+28}};
 const lwForH=h=>Math.floor(((h-28)*16/9+14)/.88);
@@ -67,7 +70,7 @@ N.render=p=>{const t=[0,1,2].map(i=>ease(map(p,i+.55,i+1))),tp=[0,1,2].map(i=>ea
   N.bgs.forEach((b,i)=>{if(i)b.style.opacity=t[i-1].toFixed(3)});
   N.limgs.forEach((m,i)=>{if(i)wipe(m,t[i-1])});N.pimgs.forEach((m,i)=>{if(i)wipe(m,tp[i-1])});
   const mv=t.find(v=>v>0&&v<1);N.scr.style.setProperty('--wy',(mv==null?100:(1-mv)*100).toFixed(2)+'%');N.scr.style.setProperty('--wo',mv==null?0:1);
-  N.cards.forEach((c,i)=>{const inn=i?map(p,i-1+.82,i):1,out=i<3?map(p,i+.58,i+.74):0;T(c,0,(1-inn)*18-out*14,inn*(1-out))});
+  N.cards.forEach((c,i)=>cap(c,i===t.filter(v=>v>.5).length));
   N.names.forEach((n,i)=>{const d=p-i,x=(.5-map(d,-.5,1.2))*.6*N.W;n.style.transform=`translate3d(${(N.cx-N.nsz[i][0]/2+x).toFixed(1)}px,${(N.cy-N.nsz[i][1]/2-30).toFixed(1)}px,0)`;
     n.style.opacity=(.07*Math.min(map(d,-.5,-.2),1-map(d,.75,1.05))).toFixed(3)});
   const a=t.filter(v=>v>.5).length;N.pips.forEach((s,i)=>s.classList.toggle('on',i===a));N.sec.dataset.cur=N.cols[a];
@@ -110,11 +113,11 @@ const W4='assets/img/websites/4k/',vs=(s,k,ws,full)=>[...ws.map(w=>`${W4}w/${s}-
 const src=(s,m)=>m?{src:`${W4}w/${s}-home-m-900.webp`,srcset:vs(s,'m',[320,900],1774)}:{src:`${W4}w/${s}-home-d-1600.webp`,srcset:vs(s,'d',[640,1600],3840)};
 function load(scr,o){const a=$('.w-va',scr),b=$('.w-vb',scr);b.sizes=a.sizes;b.srcset=o.srcset;b.src=o.src;return b.decode().catch(()=>{}).then(()=>[a,b])}
 function swap([a,b]){a.alt=b.dataset.alt||'';a.sizes=b.sizes;a.srcset=b.srcset;a.src=b.src;return a.decode().catch(()=>{}).then(()=>{b.classList.remove('go');b.style.clipPath='';b.removeAttribute('srcset');b.removeAttribute('src')})}
-V.show=i=>{if(i===V.cur||V.busy)return;V.busy=1;V.cur=i;const s=SITES[i];
+V.show=i=>{V.want=i;if(i===V.cur||V.busy)return;V.busy=1;V.cur=i;const s=SITES[i];
   V.btns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.site===i)));
   Promise.all([load(V.lscr,src(s[0])),load(V.pscr,src(s[0],1))]).then(([L,P])=>{L[1].dataset.alt='Sample website: '+s[1];
     V.ind.textContent=s[2];V.name.textContent=s[1];V.go.href=s[3]?'industries.html#'+s[3]:'industries.html';V.go.textContent=s[3]?'See this industry →':'See every industry →';
-    const done=()=>Promise.all([swap(L),swap(P)]).then(()=>{V.lscr.style.setProperty('--wo',0);V.busy=0});
+    const done=()=>Promise.all([swap(L),swap(P)]).then(()=>{V.lscr.style.setProperty('--wo',0);V.busy=0;V.show(V.want)});
     if(RM){L[1].classList.add('go');P[1].classList.add('go');L[1].style.clipPath=P[1].style.clipPath='none';done();return}
     const t0=performance.now(),dur=900;[L[1],P[1]].forEach(b=>{b.style.clipPath='inset(100% 0 0 0)';b.classList.add('go');b.style.transition='none'});
     const f=now=>{const v=ease(map(now-t0,0,dur)),w=ease(map(now-t0,120,dur+120));

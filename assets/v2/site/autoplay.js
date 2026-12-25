@@ -60,15 +60,22 @@ function frame(now){raf=0;if(!run)return;const r=run,it=r.it;
 function pick(it,g){const c=g.i!=null&&it.el.hasAttribute('data-ap-pick')&&[...(it.el.children.length>1?it.el:it.el.firstElementChild).children][g.i],b=c&&(c.matches('button')?c:c.querySelector('button'));if(b)b.click()}
 function start(it,manual,hold){const segs=plan(it,manual,hold);if(!segs){if(!manual)it.st='done';return}
   stop();run={it,segs,i:0,t:0};it.st='run';if(it.row)it.el.classList.add('ap-run');raf=requestAnimationFrame(frame);ui()}
-function stop(why){if(!run)return;const it=run.it;run=null;cancelAnimationFrame(raf);raf=0;lastSet=null;
-  if(it.row)it.el.classList.remove('ap-run');it.st=why==='done'?'done':'user';ui()}
+function stop(why,touch){if(!run)return;const it=run.it;run=null;cancelAnimationFrame(raf);raf=0;lastSet=null;
+  if(it.row){if(touch)settle(it);else it.el.classList.remove('ap-run')}it.st=why==='done'?'done':'user';ui()}
 
 // a page can play a stage again from its start (or from a fraction of it), e.g. when a picker changes the story
 window.tsReplay=(el,f=0)=>{const it=items.find(i=>i.el===el);if(!it||!on(it))return;stop('user');scrollTo({top:Math.ceil(toPx(it,f)),behavior:'instant'});start(it,true)};
 
 /* hand-off: the visitor's first input wins, before the next frame is drawn -------------------------------------------------------- */
 const mine=e=>btn.contains(e.target);
-const user=e=>{if(run&&!mine(e))stop('user')};
+const user=e=>{if(run&&!mine(e))stop('user',e.type.startsWith('touch')||e.pointerType==='touch')};
+// a finger on a moving card row: snapping stays off until the finger lifts and the row stops, then it glides to the nearest card (no jump)
+let down=0;['touchstart','touchend','touchcancel'].forEach(t=>addEventListener(t,e=>{down=e.touches.length},{capture:true,passive:true}));
+function settle(it){const el=it.el;let x=el.scrollLeft,still=0;const iv=setInterval(()=>{if(run&&run.it===it)return clearInterval(iv);
+  if(down||Math.abs(el.scrollLeft-x)>.5){x=el.scrollLeft;still=0;return}if(++still<3)return;clearInterval(iv);
+  const row=el.children.length>1?el:el.firstElementChild,L=el.getBoundingClientRect().left+parseFloat(getComputedStyle(el).scrollPaddingLeft||0),max=el.scrollWidth-el.clientWidth;
+  const d=[...row.children].map(c=>c.getBoundingClientRect().left-L).reduce((a,b)=>Math.abs(b)<Math.abs(a)?b:a);
+  el.scrollTo({left:Math.min(max,el.scrollLeft+d),behavior:'smooth'});setTimeout(()=>{if(!(run&&run.it===it))el.classList.remove('ap-run')},450)},50)}
 ['wheel','touchstart','touchmove','pointerdown'].forEach(t=>addEventListener(t,user,{capture:true,passive:true}));
 addEventListener('keydown',e=>{if(!run||/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key))return;if(mine(e)&&(e.key===' '||e.key==='Enter'))return;stop('user')},true);
 // a deep link or an anchor jump is the visitor choosing where to be: every stage it lands in or passes through stays theirs until Play
@@ -117,6 +124,13 @@ function place(it){const W=R.clientWidth,H=innerHeight,pad=W>=1600?48:W<=760?20:
   const strip=document.querySelector('.i-idx');if(strip&&getComputedStyle(strip).visibility!=='hidden'){const r=strip.getBoundingClientRect();if(r.top<H&&r.bottom>0&&y+s>r.top-12)y=r.top-12-s}
   x=Math.min(Math.max(x,6),W-6-s);btn.style.transform=`translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`;return true}
 addEventListener('resize',()=>{ui()});
+// turning a tablet or phone changes the page's layout: remember the section at the top and how far through it the visitor was, and go back there
+let spot=null,turn=0,wide=innerWidth;const secs=[...document.querySelectorAll('main>*,.vt,.h-sec')].filter((e,i,a)=>a.indexOf(e)===i&&!e.querySelector('.h-sec,.vt'));
+const reach=r=>Math.max(1,r.height>innerHeight*1.5?r.height-innerHeight:r.height);
+function mark(){if(turn)return;for(const e of secs){const r=e.getBoundingClientRect();if(r.height&&r.top<=80&&r.bottom>80){spot={e,f:Math.max(0,-r.top)/reach(r)};return}}}
+addEventListener('scroll',mark,{passive:true});
+addEventListener('resize',()=>{if(Math.abs(innerWidth-wide)<wide*.15)return;wide=innerWidth;clearTimeout(turn);const s=spot;
+  turn=setTimeout(()=>{if(s){const r=s.e.getBoundingClientRect();if(r.height)scrollTo({top:Math.round(scrollY+r.top+Math.min(1.2,s.f)*reach(r)),behavior:'instant'})}turn=0},320)},true);
 new MutationObserver(()=>{if(R.classList.contains('mopen'))stop('user');ui()}).observe(R,{attributes:true,attributeFilter:['class']});
 
 // a stage already on screen at load plays once the page (and any opener) has settled

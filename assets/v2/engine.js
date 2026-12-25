@@ -250,7 +250,7 @@ function frame(){
     else{const fa=1-map(s,.49,.51),fb=map(s,.49,.51),ra=pose(a,s*180+sw(a),fa,s*180),rb=pose(b,-180+s*180+sw(b),fb,s*180-180);sh=fa>=fb?ra:rb}
     SW.gs.style.cssText=`left:${sh.x.toFixed(1)}px;width:${sh.w}px;top:${sh.top}px;opacity:${sh.o.toFixed(3)}`;
     const zs={lap:[0],ph:[0]},xpd=C.fx==='explode';
-    SW.items.forEach(it=>{const t=p-it.k;let y=it.first?0:it.jump?(t>-.32?0:1):xpd&&!it.live?(t>=-.125?0:1):C.rv?0:1-ease(map(t,-.22,0)),tr=`translateY(${y*100}%)`;if(C.rv)it.el.style.opacity=Math.min(it.first||it.jump?1:map(t,-.06,-.02),it.next!=null?1-map(p-it.next,-.11,-.07):it.after!=null&&p-it.after>-.32?0:1).toFixed(3);   // the old screen is gone before the new one appears: never two at once
+    SW.items.forEach(it=>{const t=p-it.k;let y=it.first?0:it.jump?(t>-.32?0:1):xpd&&!it.live?(t>=-.125?0:1):C.rv?0:1-ease(map(t,-.22,0)),tr=`translateY(${y*100}%)`;if(C.rv)it.el.style.opacity=Math.min(it.first||it.jump?1:map(t,-.07,-.04),it.next!=null?1-map(p-it.next,-.1,-.07):it.after!=null&&p-it.after>-.32?0:1).toFixed(3);   // the old screen is gone before the new one appears: never two at once
       // B: the view pushes in on the step's detail inside the screen, then pulls back out; the spotlight dims the rest
       if(C.fx==='zoom'&&it.f){const e=ease(map(t,.12,.38))*(1-ease(map(t,.62,.82)));if(e>0){const W=it.el.offsetWidth,H=it.el.offsetHeight,[fx,fy,fw,fh]=it.f,Z=Math.min(2.2,Math.max(1,Math.min(.96/fw,.5/fh))),s=1+(Z-1)*e,cx=fx+fw/2,cy=fy+fh/2;
         const tx=Math.min(0,Math.max(W*(1-s),cx*W+(W/2-cx*W)*e-s*cx*W)),ty=Math.min(0,Math.max(H*(1-s),cy*H+(H/2-cy*H)*e-s*cy*H));

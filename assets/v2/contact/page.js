@@ -6,6 +6,9 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),map=(x,a,b)=>cl((x-a)/(b-a)),eas
 const dp=()=>devicePixelRatio||1,snap=v=>Math.round(v*dp())/dp();
 const T=(el,x,y)=>{el.style.transform=(Math.abs(x)>.01||Math.abs(y)>.01)?`translate3d(${snap(x)}px,${snap(y)}px,0)`:''};
 const fade=(el,o)=>{el.style.opacity=o>=.999?'':o.toFixed(3);el.style.visibility=o>0?'':'hidden'};
+// a step's text changes on a short timer, not with the scroll, so it never rests half faded
+const cap=(c,on)=>{if(c._on===on&&c.style.opacity!=='')return;c._on=on;c.style.transition=on?'opacity .26s ease .14s,transform .3s ease .14s':'opacity .14s ease,transform .14s ease,visibility 0s linear .14s';
+  c.style.opacity=on?'1':'0';c.style.visibility=on?'visible':'hidden';c.style.transform=on?'none':'translateY(14px)'};
 const vars=(el,o)=>Object.entries(o).forEach(([k,v])=>el.style.setProperty(k,v+'px'));
 const lapGeo=lw=>{const lm=Math.round(lw*.06),sw=lw-2*lm-14;return{lm,h:sw*9/16+28}};
 const lwForH=h=>Math.floor(((h-28)*16/9+14)/.88);
@@ -114,7 +117,7 @@ N.render=p=>{const e=[0,1].map(i=>ease(map(p,i+.5,i+1)));
   N.devs.forEach((d,k)=>{const ein=k?map(e[k-1],.5,1):1,eout=k<2?map(e[k],0,.5):0,o=ein*(1-eout);
     d.style.visibility=o>0?'visible':'hidden';d.style.opacity=o>=.999?'':o.toFixed(3);T(d,0,(1-ein)*28)});
   const a=e.filter(v=>v>=.5).length;N.tabs.forEach((t,i)=>{t.classList.toggle('on',i===a);t.classList.toggle('done',i<a)});N.rail.style.setProperty('--np',map(p,0,2.2).toFixed(4));
-  N.steps.forEach((c,i)=>{const inn=i?map(p,i-1+.72,i-.02):1,out=i<2?map(p,i+.5,i+.66):0;T(c,0,(1-inn)*18-out*14);fade(c,inn*(1-out))});
+  N.steps.forEach((c,i)=>cap(c,i===a));
   const vOn=N.devs[1].style.visibility==='visible';if(N.vid){if(vOn&&N.vid.paused)N.vid.play().catch(()=>{});else if(!vOn&&!N.vid.paused)N.vid.pause()}};
 N.reset=()=>{[...N.devs,...N.steps].forEach(e=>['transform','opacity','visibility','left','top'].forEach(k=>e.style.removeProperty(k)));if(N.vid)N.vid.pause()};
 

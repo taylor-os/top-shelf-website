@@ -9,6 +9,9 @@ const dp=()=>devicePixelRatio||1,snap=v=>Math.round(v*dp())/dp();
 function T(el,x,y,o,extra){el.style.transform=(Math.abs(x)>.01||Math.abs(y)>.01||extra)?`translate3d(${snap(x)}px,${snap(y)}px,0)${extra||''}`:'none';
   if(o!=null){el.style.opacity=o>=.999?'':o.toFixed(3);el.style.visibility=o>0?'visible':'hidden'}}
 const clr=(els,props)=>els.forEach(e=>props.forEach(p=>e.style.removeProperty(p)));
+// a step's text changes on a short timer, not with the scroll, so it never rests half faded
+const cap=(c,on)=>{if(c._on===on&&c.style.opacity!=='')return;c._on=on;c.style.transition=on?'opacity .26s ease .14s,transform .3s ease .14s':'opacity .14s ease,transform .14s ease,visibility 0s linear .14s';
+  c.style.opacity=on?'1':'0';c.style.visibility=on?'visible':'hidden';c.style.transform=on?'none':'translateY(14px)'};
 const vars=(el,o)=>Object.entries(o).forEach(([k,v])=>el.style.setProperty(k,v+'px'));
 R.classList.add('hjs');if(!RM)R.classList.add('hrv');
 const wantHM=()=>!RM&&innerWidth>=1000&&innerHeight>=560&&innerWidth>innerHeight;
@@ -33,12 +36,12 @@ P.render=p=>{const t=[0,1,2].map(i=>ease(map(p,i+.6,i+1)));
   const [crm,web,ph,led]=P.figs;
   T(crm,0,0,t[0]<1?1:0);crm.lastElementChild.style.opacity=(1-map(t[0],0,.45)).toFixed(3);
   // the website's screen wipes up over the CRM's in the same laptop, and its phone glides in beside it
-  T(web,0,-40*t[1],t[0]>0?1-t[1]:0);P.wipe.style.clipPath=t[0]<1?`inset(${((1-t[0])*100).toFixed(2)}% 0 0 0)`:'';
+  T(web,0,-40*t[1],t[0]>0?1-map(t[1],0,.5):0);P.wipe.style.clipPath=t[0]<1?`inset(${((1-t[0])*100).toFixed(2)}% 0 0 0)`:'';
   // while it wipes, the website laptop's own frame is see-through so the CRM screen shows above the line (the two frames sit exactly on top of each other)
   P.wscr.parentNode.style.background=t[0]<1?'transparent':'';P.wscr.style.setProperty('--wy',((1-t[0])*100).toFixed(2)+'%');P.wscr.style.setProperty('--wo',(t[0]>0&&t[0]<1?1:0));
   T(P.duoPh,(1-t[0])*140,0,t[0]);web.lastElementChild.style.opacity=map(t[0],.55,1).toFixed(3);
-  T(ph,0,(1-t[1])*70-40*t[2],t[1]*(1-t[2]));T(led,0,(1-t[2])*70,t[2]);
-  P.cards.forEach((c,i)=>{const inn=i?map(p,i-1+.82,i):1,out=i<3?map(p,i+.6,i+.78):0;T(c,0,(1-inn)*18-out*14,inn*(1-out))});
+  T(ph,0,(1-t[1])*70-40*t[2],map(t[1],.5,1)*(1-map(t[2],0,.5)));T(led,0,(1-t[2])*70,map(t[2],.5,1));   // one device leaves before the next arrives
+  P.cards.forEach((c,i)=>cap(c,i===t.filter(v=>v>=.5).length));
   P.names.forEach((n,i)=>{const d=p-i,x=(.5-map(d,-.5,1.2))*.6*P.W;n.style.transform=`translate3d(${(P.cx-P.nsz[i][0]/2+x).toFixed(1)}px,${(P.cy-P.nsz[i][1]/2-40).toFixed(1)}px,0)`;
     n.style.opacity=(.07*Math.min(map(d,-.5,-.2),1-map(d,.75,1.05))).toFixed(3)});
   const a=t.filter(v=>v>.5).length;P.pips.forEach((s,i)=>s.classList.toggle('on',i===a));P.sec.dataset.cur=P.cols[a]};
@@ -79,8 +82,7 @@ M.render=p=>{const e=[0,1,2].map(i=>ease(map(p,i+.62,i+1)));
     const ang=ein<1?-90+(ein-.5)*180:eout*180;d.style.transform=Math.abs(ang)<.01?'none':`perspective(1700px) rotateY(${ang.toFixed(2)}deg)`;
     M.shade[k].style.opacity=(Math.abs(Math.sin(ang*Math.PI/180))*.6).toFixed(3)});
   const a=e.filter(v=>v>=.5).length;M.tabs.forEach((t,i)=>t.classList.toggle('on',i===a));
-  // each step's text is only shown while its device faces forward: it leaves before the turn starts and arrives after it ends
-  M.tps.forEach((c,i)=>{const inn=i?map(p,i-.02,i+.1):1,out=i<3?map(p,i+.48,i+.6):0;T(c,0,(1-inn)*18-out*14,inn*(1-out))})};
+  M.tps.forEach((c,i)=>cap(c,i===a))};
 M.reset=()=>{clr([...M.devs,...M.tps],['transform','opacity','visibility','left','top'])};
 
 const SC=[[P,3.65],[I,1],[M,3.75]];
