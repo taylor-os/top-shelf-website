@@ -3,15 +3,19 @@
 
 /* ===== Pure pieces (no DOM; node tests require these) ===== */
 // "Don't text me": they are telling us how not to reach them.
-var CHAT_REFUSE = /^\W*((please|pls|just|no|ok|and|but|yes)[\s,]+)*(don'?t|do not|never|stop) (ever )?(call|text|contact|email|messag)(e|ing)?( me)?\b/i;
+var CHAT_REFUSE = /^\W*((please|pls|just|no|ok|and|but|yes)[\s,]+)*(don'?t|do not|never|stop) (ever )?(call|text|contact|email|messag)(e|ing)?( me| us)?\b/i;
 var CHAT_INSTEAD = /\b(call|text|email|phone)\b(?!s)/i;
 function chatDeclines(text) {
   var t = String(text || '').replace(/[\u2018\u2019]/g, "'"), m = CHAT_REFUSE.exec(t);
-  return !!m && (/ me$/i.test(m[0]) || /^[\s.!]*$/.test(t.slice(m[0].length))) && !/\?|\b(when|if|customers?|clients?|leads)\b/i.test(t) && !CHAT_INSTEAD.test(t.slice(m[0].length));
+  return !!m && (/ (me|us)$/i.test(m[0]) || /^[\s.!]*$/.test(t.slice(m[0].length))) && !/\?|\b(when|if|before|after|until|during|customers?|clients?|leads)\b/i.test(t) && !CHAT_INSTEAD.test(t.slice(m[0].length));
 }
 // A plain no, said to us rather than about something.
 function chatIsNo(text) {
-  return /^\W*(no|nope|nah|no,? (thanks?|thank you|thx)|not (now|today|interested|yet)|i'?m (good|not interested|all set|just looking)|just looking|not interested|maybe later|stop|leave me alone|go away|unsubscribe|bye|goodbye)[\s.,!]*(thanks?|thank you|bye|please|for now|right now)?[\s.!]*$/i.test(String(text || '').replace(/[\u2018\u2019]/g, "'"));
+  return /^\W*(no|nope|nah|no,? (thanks?|thank you|thx)|not (now|today|interested|yet)|i'?m (good|not interested|all set|just looking)|just looking|not interested|maybe later|(please )?stop|(please )?leave me alone|go away|unsubscribe|bye|goodbye)[\s.,!]*(thanks?|thank you|bye|please|for now|right now)?[\s.!]*$/i.test(String(text || '').replace(/[\u2018\u2019]/g, "'"));
+}
+// "stop", "not interested": done with us. A plain "no" may only be the answer to the last question.
+function chatLeaves(text) {
+  return /^\W*(please )?(stop|(i'?m )?(not interested|just looking)|never ?mind|forget it|leave me alone|go away|unsubscribe|bye|goodbye)\b[^?]{0,20}$/i.test(String(text || '').replace(/[\u2018\u2019]/g, "'"));
 }
 
 // Clear intent only: a question that merely contains "book" or "yes" does not start the details flow.
@@ -21,10 +25,10 @@ function chatWantsCapture(text) {
   // "don't call me, text me" is a yes with a preference
   var no = CHAT_REFUSE.exec(t.replace(/[\u2018\u2019]/g, "'"));
   // "can you text me when a job is done?" asks what it does
-  if (/\bme (when|if|whenever|every time|once)\b/i.test(t)) return false;
+  if (/\b(me|us) (when|if|whenever|every time|once)\b/i.test(t)) return false;
   if (no) return CHAT_INSTEAD.test(t.slice(no[0].length)) && !/\?|\b(when|if|customers?|clients?)\b/i.test(t);
-  return /^\W*((yes|ok|okay|sure|hi|hey|please|just|can|could|will|would|you|someone|have|somebody)[\s,]+)*(call|text|contact|email|phone|ring) me\b(?!.*\b(when|if|every|after|reminders?)\b)/i.test(t)
-    || /\b(you|you guys|someone|somebody|them|they|a person|your team) (to |can |could |should |please |just )*(call|text|contact) me\b|\b(get (a|an|my) demo|sign me up|request a call|(want|like|get|need) (a |to get a |to schedule a )?(call ?back|demo|call or text)|give me a (call|ring|text|shout)|(book|schedule|set up) (a|my) (call|demo)|(talk|speak) (to|with) (a |some ?)(real |live )?(human|person|one|body|rep)|someone reach out)\b/i.test(t)
+  return /^\W*((yes|ok|okay|sure|hi|hey|please|just|can|could|will|would|you|someone|have|somebody)[\s,]+)*(call|text|contact|email|phone|ring) (me|us)\b(?!.*\b(when|if|every|after|reminders?)\b)/i.test(t)
+    || /\b(you|you guys|someone|somebody|them|they|a person|your team) (to |can |could |should |please |just )*(call|text|contact) me\b|\b(get (a|an|my) demo|sign (me|us) up|request a call|(want|like|get|need) (a |to get a |to schedule a )?(call ?back|demo|call or text)|give me a (call|ring|text|shout)|(book|schedule|set up) (a|my) (call|demo)|(talk|speak) (to|with) (a |some ?)(real |live )?(human|person|one|body|rep)|someone reach out)\b/i.test(t)
     // "I want the CRM", "I need a website", "how do I sign up": ready to buy
     || /^\W*(i|we)('?d| would)? ?(want|need|like|would like) (to (buy|sign up|get started|start|get|order) ?(it|this|the|a|an|your|one|with)?|the|your|an?)( new| your| the)?( crm| website| phone line| ledgerpro| top shelf| one)?\W*$/i.test(t) && /buy|sign up|start|crm|website|phone line|ledgerpro|top shelf/i.test(t)
     || /^\W*(how (do|can) (i|we) )?(get started|start|sign up|buy( it| this)?|please call)\W*$/i.test(t);
@@ -96,7 +100,7 @@ var CHAT_NUDGES = ['Now, about your business: what do you do, and who answers th
 var CHAT_FAMILY = '(mom|mother|dad|father|wife|husband|son|daughter|kid|child|baby|brother|sister|grandma|grandpa|grandmother|grandfather|friend|best friend|aunt|uncle|partner|boyfriend|girlfriend|dog|cat)';
 var CHAT_CRISIS = /\b(suicid\w*|kill(ing)? my ?self|kms|end(ing)? my (own )?life|take my (own )?life|(hurt(ing)?|cut(ting)?|harm(ing)?) my ?self|self.?harm|wish i (was|were) dead|better off dead|no (reason|point) (to live|in living)|(nobody|no one) would (miss me|care if i died))\b|\bi'?m? ?(just |really |am )?(want|going|ready|wanna) (to )?die\b(?! laughing)|\bi (really |just )?(don'?t|do not|dont) (want to|wanna) (live|be alive|exist|be here)( any ?more)?[\s.!]*$|\b(end(ing)? it all|(can'?t|cannot|cant) go on|(don'?t|dont|do not) see the point)( any ?more| like this)?[\s.!]*$/;
 // words that make it a buyer talking about work, whatever else is in the sentence
-var CHAT_WORK = /\b(crm|phones?|calls?|invoic\w*|estimates?|quotes?|schedul\w*|customers?|clients?|jobs|(a|the|every|each|per) job|leads|reviews|office|work (van|truck)|using (this|it)|software|apps?|paperwork|books|quickbooks|jobber|spreadsheets?|website|texts?|booked|compan(y|ies)|business|computers?)\b|\b(sick|tired) of\b|\bdead (set|line|tired)\b|\bhits? (the|send|up)\b|\bdying to\b|\bhopeless (with|at)\b|\bfired up\b|\bon fire (this|right|lately|with)\b/;
+var CHAT_WORK = /\b(passed (down|along|me|us|your|this|it)|bleeding (cash|money)|appointments?|crm|phones?|calls?|invoic\w*|estimates?|quotes?|schedul\w*|customers?|clients?|jobs|(a|the|every|each|per) job|leads|reviews|office|work (van|truck)|using (this|it)|software|apps?|paperwork|books|quickbooks|jobber|spreadsheets?|website|texts?|booked|compan(y|ies)|business|computers?)\b|\b(sick|tired) of\b|\bdead (set|line|tired)\b|\bhits? (the|send|up)\b|\bdying to\b|\bhopeless (with|at)\b|\bfired up\b|\bon fire (this|right|lately|with)\b/;
 var CHAT_HARD = new RegExp('\\b(my|our) (\\w+ )?' + CHAT_FAMILY + "('?s| is| has| was| just| have| got| going to| gonna)* ?(\\w+ )?(died|dying|dead|die|passed( away)?|sick|ill|cancer|hits? me|hits|beats? me|hurts? me|killed|missing|in the hospital|(in|had) an accident)\\b"
   + "|\\b(is|will) my (\\w+ )?" + CHAT_FAMILY + ' (going to |gonna )?(die|be ok(ay)?|make it)\\b'
   + "|\\b(my|our) (house|home|apartment) (just )?(burned|burnt|flooded|got robbed|was robbed)"
@@ -119,7 +123,7 @@ function chatOffTopic(text, n) {
 
 // a plain yes to our offer
 function chatIsYes(text) {
-  return /^\s*(yes|yeah|yea|yep|yup|ya|sure|ok|okay|please|definitely|absolutely|sounds good|go ahead|why not|let['\u2019]?s do it)\b(?!.*\b(how|what|when|where|why|who|does|can|but|not)\b)[^?]{0,24}$/i.test(String(text || ''));
+  return /^\s*(yes|yeah|yea|yep|yup|ya|sure|ok|okay|please|definitely|absolutely|sounds good|go ahead|why not|let['\u2019]?s do it)\b(?!.*\b(how|what|when|where|why|who|does|can|but|not|stop|leave|don['\u2019]?t)\b)[^?]{0,24}$/i.test(String(text || ''));
 }
 
 // Does an AI reply agree with the website? Every price and allowance in it must be on the site (or a sum of our prices, or a
@@ -212,7 +216,7 @@ function chatLeadPayload(lead, href) {
   return payload;
 }
 
-if (typeof module === 'object' && module.exports) module.exports = { wantsCapture: chatWantsCapture, readReply: chatReadReply, cleanPhone: chatCleanPhone, findContact: chatFindContact, instant: chatInstant, offTopic: chatOffTopic, isYes: chatIsYes, isNo: chatIsNo, declines: chatDeclines, cleanName: chatCleanName, siteTurns: chatSiteTurns, faqMatch: chatFaqMatch, agrees: chatAgrees, isQuestion: chatIsQuestion, leadPayload: chatLeadPayload, crmUrl: chatCrmUrl };
+if (typeof module === 'object' && module.exports) module.exports = { wantsCapture: chatWantsCapture, readReply: chatReadReply, cleanPhone: chatCleanPhone, findContact: chatFindContact, instant: chatInstant, offTopic: chatOffTopic, isYes: chatIsYes, isNo: chatIsNo, leaves: chatLeaves, declines: chatDeclines, cleanName: chatCleanName, siteTurns: chatSiteTurns, faqMatch: chatFaqMatch, agrees: chatAgrees, isQuestion: chatIsQuestion, leadPayload: chatLeadPayload, crmUrl: chatCrmUrl };
 
 if (typeof document !== 'undefined') {
 
@@ -526,7 +530,7 @@ if (typeof document !== 'undefined') {
     window.__tsChatSetQuick(window.__tsChatDefaultQuick);
   }
   function plain(h) { var d = document.createElement('div'); d.innerHTML = h.replace(/<br>/g, '\n'); return d.textContent; }
-  function siteAndTurns() { var s = chatSiteTurns(window.__tsChatFaq).slice(0, 24); return s.concat(turns.slice(s.length - 40)); }
+  function siteAndTurns() { var s = chatSiteTurns(window.__tsChatFaq).slice(0, 24); if (asking && turns.length > 40 - s.length) s = s.slice(0, 2); /* the CRM takes 40 at most: their name and number matter more than our facts */ return s.concat(turns.slice(s.length - 40)); }
 
   window.__tsChatHandle = function (text) {
     if (lead.active) { step(text); return; }
@@ -559,8 +563,8 @@ if (typeof document !== 'undefined') {
         if (!d.captured && !chatAgrees(out, window.__tsChatFaq, typed)) out = plain(!known.none ? known.a : /\$|\b(price|cost|fee|minutes|month)/i.test(out) ? window.__tsChatFind('what does it cost').a : "That's one for our team to go over with you. Want us to call or text you?");
         // a reply that just stops still offers the call or text back
         if (!asking && !d.captured && !captured && out.indexOf('?') < 0 && !chatIsNo(text) && !/\b(thanks|thank you)\b/i.test(text)) out += ' Want us to call or text you and go over it?';
-        // once the AI starts taking details it finishes, until they're saved or the visitor says no
-        asking = !captured && !d.captured && !chatIsNo(text) && (asking || /\b(your|full|first|last|business|best|good|callback) (full |first |last |best |business |phone |cell |email |company |contact |good )*(name|number|email( address)?)\b[^.!]*\?|\bcan we text you at\b/i.test(out));
+        // once the AI starts taking details it finishes, until they're saved or the visitor leaves (a plain "no" answers the AI's own question)
+        asking = !captured && !d.captured && !chatLeaves(text) && (asking || /\b(your|full|first|last|business|best|good|callback) (full |first |last |best |business |phone |cell |email |company |contact |good )*(name|number|email( address)?)\b[^.!]*\?|\bcan we text you at\b/i.test(out));
         turns.push({ role: 'assistant', content: out.slice(0, 1000) });
         bubble.innerHTML = window.__tsChatEscape(out).replace(/\n/g, '<br>')
           .replace(/topshelfsolutions\.io\/booking/g, '<a href="booking.html">topshelfsolutions.io/booking</a>');

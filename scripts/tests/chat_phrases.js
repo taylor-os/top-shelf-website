@@ -13,5 +13,16 @@ for(const s of ["don't call me, text me","don't text, call me","please don't tex
 for(const s of ['my customers call me all day','can customers call me through the app','my customers never call me back','do not text me','no one texts me back','can you text me when a job is done'])k(s,false,c.wantsCapture(s));
 for(const s of ["There's no discount, it's $99 a month","No, it's not unlimited. It's 1,000 talk minutes.",'For 11 to 25 users plus a phone line it is $298.','Setup is free.','There is no setup fee, just $99 a month.',"It doesn't sync with QuickBooks.",'The AI never transfers the call.','250 AI receptionist minutes','You get 2,000 texts.'])k(s,true,c.agrees(s,F));
 for(const s of ['You get 250 talk minutes.','It has 2,000 AI minutes.','Setup is a one time fee of $499.','it syncs with QuickBooks','the AI will transfer the call to you','We have a discount.','You get unlimited calls.'])k(s,false,c.agrees(s,F));
+// While the AI takes details, a plain no answers its question; only these end it.
+for (const s of ['stop', 'please stop', 'not interested', "I'm not interested", 'never mind', 'nevermind', 'leave me alone', 'bye', 'just looking']) k(s, true, c.leaves(s));
+for (const s of ['no', 'nope', 'nah', 'no thanks', 'No.', 'stop by tomorrow, can you?', '940-555-0111', "don't text me"]) k(s, false, c.leaves(s));
+for (const s of ['please stop', 'please leave me alone', "please don't"]) k(s, false, c.isYes(s));
+for (const s of ['please', 'yes please', 'please do']) k(s, true, c.isYes(s));
+for (const s of ['please stop', 'stop', 'no']) k(s, true, c.isNo(s));
+for (const s of ['call us', 'text us', 'sign us up', 'can you call us tomorrow']) k(s, true, c.wantsCapture(s));
+for (const s of ['can customers call us through the app', 'can you text us when a job is done']) k(s, false, c.wantsCapture(s));
+for (const s of ["don't text me after 8", "don't call me before noon"]) k(s, false, c.declines(s));
+for (const s of ['my father passed down his shop to me', 'my friend passed along your name', 'my brother passed me your site', 'my uncle missing half his appointments', 'im bleeding cash']) k(s, 'none', kind(s));
+for (const s of ['my dad passed', 'my father passed away', 'my mom passed on']) k(s, 'plain', kind(s));
 console.log(n + ' cases');
 process.exit(f ? 1 : 0);
