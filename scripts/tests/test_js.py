@@ -186,7 +186,9 @@ def test_concierge_lead_with_two_numbers():
     lead = {"name": "Sam", "contact": "9725550122", "phones": ["9405550100", "9725550122"], "need": "CRM", "back": "Call"}
     p = js(CONCIERGE, f"leadPayload({json.dumps(lead)}, 'x')")
     assert p["phone"] == "9725550122" and p["other_phones"] == ["9405550100"]
-    assert p["need"] == "CRM\nCall back\nBest number: (972) 555-0122. Other number: (940) 555-0100"
+    assert p["need"] == "Best number: (972) 555-0122. Other number: (940) 555-0100\nCRM\nCall back"
+    long = js(CONCIERGE, f"leadPayload({json.dumps({**lead, 'need': 'x' * 1500, 'labels': {'9405550100': 'office'}})}, 'x')")["need"]
+    assert len(long) <= 1000 and "(940) 555-0100 (office)" in long and long.endswith("Call back")
 
 
 @pytest.mark.parametrize("text,want", [
@@ -205,14 +207,32 @@ def test_concierge_every_number_in_a_message(text, want):
 @pytest.mark.parametrize("text,want", [
     ("(972) 555-0122", 1), ("the second one", 1), ("the 972 one", 1), ("the one ending in 0122", 1), ("the new one", 1), ("2", 1), ("the other one", 1),
     ("the first one", 0), ("940", 0), ("either", 0), ("doesn't matter", 0),
+    ("the second one first", 1), ("the second one, any time", 1), ("try the second one first", 1), ("both work but the second is best", 1),
+    ("either works but the second one is better", 1), ("the 2nd one is my office, call it any time", 1), ("the 2nd one is my cell", None), ("office", 1), ("my office", 1), ("the office number please", 1),
+    ("my work one", 1), ("the cell", 0), ("mobile", 0), ("both work", 0), ("any of them work", 0), ("972-555-0122 any time", 1),
+    ("the new one, the old one is dead", None), ("the first one is my office, use the second", None), ("don't use 972-555-0122", None), ("any time after 5", None),
     ("yes", None), ("not the first one", None), ("555", None), ("469-555-0133", None),
 ])
 def test_concierge_which_number_is_best(text, want):
     phones = ["9405550100", "9725550122"]
-    assert js(CONCIERGE, f"pickPhone({json.dumps(text)}, {json.dumps(phones)})") == ("" if want is None else phones[want])
+    assert js(CONCIERGE, f"pickPhone({json.dumps(text)}, {json.dumps(phones)}, {{'9405550100':'cell','9725550122':'office'}})") == ("" if want is None else phones[want])
 
 
 @pytest.mark.parametrize("text,want", [
+    ("my cell is 940-555-0100 and my office is 972-555-0122", {"9405550100": "cell", "9725550122": "office"}),
+    ("940-555-0100 (cell), 972-555-0122 is the office", {"9405550100": "cell", "9725550122": "office"}),
+    ("a website for my shop, call 940-555-0100 or 972-555-0122", {}), ("940-555-0100", {}),
+])
+def test_concierge_what_they_call_each_number(text, want):
+    assert js(CONCIERGE, f"labels({json.dumps(text)})") == want
+
+
+@pytest.mark.parametrize("text,want", [
+    ("940-555-0100 or 972-555-0122", ""), ("Jane Owner, 940-555-0100 or 972-555-0122", "Jane Owner"), ("Roofing, 940-555-0100 / 972-555-0122", "Roofing"),
+    ("my numbers are 940-555-0100 and 972-555-0122", ""), ("cell 940-555-0100 or work 972-555-0122", ""), ("Jane Owner cell 940-555-0100 work 972-555-0122", "Jane Owner"),
+    ("Jane at 940-555-0100", "Jane"), ("it is 940-555-0100", ""), ("940-555-0100, this is Jane", "Jane"), ("940-555-0100 Jane Owner", "Jane Owner"), ("940-555-0100 after 5", ""),
+    ("Dallas Home, 940-555-0100", "Dallas Home"), ("Smith & Sons, Inc., 940-555-0100", "Smith & Sons, Inc."),
+    ("940-555-0100 or jane@x.com", ""), ("940-555-0100 thanks", ""),
     ("Jane Owner, 940-555-0100", "Jane Owner"), ("Jane, call me at 940-555-0100", "Jane"), ("Jane and my number is 940-555-0100", "Jane"),
     ("940-555-0100", ""), ("my cell is 940-555-0100", ""), ("Joe's Plumbing jane@x.com", "Joe's Plumbing"), ("Cell Phone Repair Shop", "Cell Phone Repair Shop"),
 ])
