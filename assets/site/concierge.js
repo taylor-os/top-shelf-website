@@ -30,6 +30,30 @@ function chatCleanPhone(text) {
   return (t.charAt(0) === '+' ? '+' : '') + d;
 }
 
+// A phone number or email inside a longer message ("call me at 940-555-0100").
+function chatFindContact(text) {
+  var t = String(text || ''), e = t.match(/[^\s@,;:<>()]+@[^\s@,;:<>()]+\.[a-z]{2,}/i), p = t.match(/(?:\+?1[\s.\-]*)?\(?\d{3}\)?[\s.\-]*\d{3}[\s.\-]*\d{4}(?!\d)/g);
+  if (p && p.length === 1) return chatCleanPhone(p[0]);
+  return e ? e[0].replace(/\.$/, '') : '';
+}
+
+// Questions the site answers itself, word for word: our prices, what a phone line includes, and going without the AI.
+// Anything about cards, quotes, cancelling, setup or their customers is not one of these, even with a price word in it.
+function chatInstant(text) {
+  var t = String(text || '').toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  if (/\b(don'?t (want|like|need|use)|do not (want|like|need)|without|no|not want|hate|dislike|skip|turn off)\b( \w+){0,3} (ai|a\.i\.|robots?)\b/.test(t)) return 'noai';
+  if (/\b(cards?|process\w*|cancel\w*|set ?up|save|refund\w*|quot\w+|estimat\w+|invoic\w+|install\w*|customers?|clients?|rate us|deposits?|quo|nextiva|ringcentral)\b/.test(t)) return '';
+  if (/\b(price|prices|pricing|how much (is|are|do|does|for|would|will)|what (does|do|would|will) .{0,30}cost|what'?s? (is )?the cost|your cost|monthly cost|how many (talk |ai )?(minutes|texts) (do|are|come|does)|(more|extra|over on|run out of|use up) (my )?(talk |ai )?(minutes|texts)|go over (my|the|on)|overages?)\b/.test(t)) return 'price';
+  return '';
+}
+
+// During the details questions: is this a question for us rather than an answer? "Will Smith" and "Can Do Plumbing" are answers.
+function chatIsQuestion(text) {
+  var t = String(text || '').trim();
+  return /\?\s*$/.test(t) || /^(how|what|when|where|why|who)(['\u2019]s)? (is|are|do|does|did|much|many|long|about|if|happens|kind|can|would|will|the|your|it)\b/i.test(t)
+    || /^(can|could|do|does|is|are|will) (i|you|we|this|the|my|they|there)\b|^(can|could|does|is|will) it\b/i.test(t);
+}
+
 function chatLeadPayload(lead, href) {
   var payload = { name: lead.name, business: lead.business, need: lead.need, page: String(href || '').slice(0, 300), source: 'website-chat' };
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.contact)) payload.email = lead.contact; else payload.phone = lead.contact;
@@ -37,7 +61,7 @@ function chatLeadPayload(lead, href) {
   return payload;
 }
 
-if (typeof module === 'object' && module.exports) module.exports = { wantsCapture: chatWantsCapture, readReply: chatReadReply, cleanPhone: chatCleanPhone, leadPayload: chatLeadPayload, crmUrl: chatCrmUrl };
+if (typeof module === 'object' && module.exports) module.exports = { wantsCapture: chatWantsCapture, readReply: chatReadReply, cleanPhone: chatCleanPhone, findContact: chatFindContact, instant: chatInstant, isQuestion: chatIsQuestion, leadPayload: chatLeadPayload, crmUrl: chatCrmUrl };
 
 if (typeof document !== 'undefined') {
 
@@ -104,20 +128,28 @@ if (typeof document !== 'undefined') {
   // Every answer ends by offering a call or text back. cap: true starts the details questions right after the reply.
   var INTENTS = [
     { k: [' hello ', ' hi ', ' hey ', ' help ', ' start '], a: "Hi, I'm the Top Shelf AI assistant. Ask me anything about the CRM, the phone line, LedgerPro or a website. What kind of business do you run?" },
-    { w: 3, now: true, k: ['price', 'pricing', 'cost', 'minutes', ' usage ', ' overage ', 'how much', 'quote', ' rate ', ' fee ', 'afford', 'budget', 'plans'],
+    { now: 'price', k: ['price', 'pricing', 'cost', 'talk minutes', 'more texts', 'more minutes', ' overage', 'how much is', 'how much are', 'how much for', 'how much do', 'afford', 'budget', ' plans '],
       a: "The Top Shelf CRM is $99 a month for 1 to 10 people and $199 a month for 11 to 25. For 26 or more, or more than one location, call us for pricing. You can add:<br><br>Phone line: $99 a month for the whole team, with 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes, then 2.5¢ a talk minute, 1.5¢ a text and 10¢ an AI minute. Without the AI, it's 2,000 talk minutes.<br>LedgerPro bookkeeping: $50 a month.<br>Website: $499 one time, with or without the CRM.<br><br>No setup fee and no contract. How big is your team? We can call or text you with your exact total." },
-    { w: 6, now: true, k: ['no ai ', 'dont want ai', 'dont want the ai', 'don t want the ai', 'dont like ai', 'don t like ai', 'without ai', 'without the ai', 'don t want ai', 'not want ai', 'hate ai', 'dislike ai', 'turn off'],
+    { now: 'noai', k: [],
       a: "That's your choice. Leave the AI receptionist off, and the line includes 2,000 talk minutes and 2,000 texts a month for the same $99. Calls you miss can go to voicemail, and each one is written out for you. Want us to call or text you and go over how you'd like calls handled?" },
-    { k: ['who are you', 'what is top shelf', ' about ', 'why you', 'why top shelf', 'trust', 'located', 'where are you'],
+    { k: ['who are you ', 'what is top shelf', 'about you ', 'about top shelf', 'about your company', 'why you ', 'why top shelf', 'trust', 'located', 'where are you'],
       a: "Top Shelf Business Solutions is in Dallas-Fort Worth, Texas. We build the Top Shelf CRM, a phone line that lives inside it, LedgerPro bookkeeping and websites for local businesses. What kind of business do you run? We can call or text you with how it would fit." },
-    { k: ['how does it work', 'how it works', 'process', 'get started', 'next step', 'what happens', 'setup', 'set up', 'sign up'],
+    { k: ['how does it work', 'how it works', 'the process', 'your process', 'get started', 'next step', 'what happens', 'setup', 'set up', 'sign up'],
       a: "We call you, go over how you work, then send you a demo. If you like it, we set it all up and bring your customer list over. There's no setup fee and no contract. Want to leave your name and number so we can call or text you?" },
-    { k: ['contact', 'talk to', 'speak', 'human', 'call me', 'text me', 'call back', 'callback', 'text back', 'my details', 'my info', 'demo'], cap: true,
+    { k: ['contact you', 'contact me', 'talk to a', 'talk to some', 'speak to', 'speak with', 'real person', ' human ', 'call me', 'text me', 'call back', 'callback', 'my details', 'my info', ' demo '], cap: true,
       a: "Happy to set that up. I'll take a few details, and we'll call or text you back." },
-    { k: ['crm', 'services', 'what do you offer', 'what do you do', 'what does it do', 'features', 'offerings', 'products', 'everything', 'schedule', 'dispatch', 'calendar', 'estimate', 'invoice', 'payment', 'credit card', 'reminder', 'review'],
+    { w: 4, k: ['credit card', 'debit card', ' card ', ' cards ', 'processing', 'helcim', 'processor'],
+      a: "Customers pay by card from a text link or at the job. Card payments run through Helcim, or through your own processor if it can be ported in. We give you the card rates when you ask. Want us to call or text you with them?" },
+    { w: 3, k: ['quote', 'estimate', 'proposal'],
+      a: "Yes. You text the estimate, and the customer looks it over and approves it from their phone. If they don't answer, a follow-up goes out on its own. How do you send estimates now? We can call or text you and show you how it works." },
+    { w: 3, k: ['review', 'rate us', ' stars ', 'google rating'],
+      a: "When a job is finalized, the CRM texts your review link to the customer, so everyone gets asked. You can reply to your reviews in the app too. How do you ask for reviews now? We can call or text you and show you." },
+    { w: 3, k: ['missed call', 'miss a call', 'missed a call', 'miss calls', 'text back when', 'get a text back'],
+      a: "If a call slips by, the caller gets a text from your business right away. With a phone line, the AI receptionist can also answer, take their details and book the job on your calendar. How many calls do you think you miss in a week? We can call or text you and go over it." },
+    { k: ['crm', 'services', 'what do you offer', 'what do you do', 'what does it do', 'features', 'offerings', 'products', 'everything', 'schedule', 'dispatch', 'calendar', 'invoice', 'payment', 'reminder', 'follow up', ' track', 'pipeline'],
       a: "The CRM runs your day in one app: online booking, a dispatch board, estimates customers approve by text, invoices by text, card payments, on-my-way texts, reminders and review requests. It works on a phone, a tablet or a computer. You can add a phone line, bookkeeping or a website. Which part takes up the most of your time now? We can call or text you and show you how it handles that." },
-    { k: ['phone', 'receptionist', 'answering', 'answer calls', 'missed call', 'extension', 'voicemail', 'number', 'telnyx', 'second app', ' port ', 'quo', 'nextiva', 'ringcentral'],
-      a: "The best part is that it's already inside your CRM. There's no second app to download, nothing to copy from one app to the other, and your calls, texts and alerts are all in one place. " + PHONE_PRICE.replace(" It's part of the CRM app, so there's no second app to download and nothing to copy over.", "") + " Keep your number or get a new one. Want us to call or text you and walk you through it?" },
+    { k: ['phone', 'receptionist', 'answering', 'answer calls', 'missed call', 'extension', 'voicemail', 'number', 'second app', ' port ', ' quo ', 'nextiva', 'ringcentral', 'competitor', 'compare', 'a customer from', 'text customers', 'call customers'],
+      a: "The best part is that it's already inside your CRM. There's no second app to download, nothing to copy from one app to the other. Your team calls and texts customers right from the app, and your calls, texts and alerts are all in one place. " + PHONE_PRICE.replace(" It's part of the CRM app, so there's no second app to download and nothing to copy over.", "") + " Keep your number or get a new one. Want us to call or text you and walk you through it?" },
     { w: 3.5, k: ['industry', 'industries', 'my business', 'salon', 'realtor', 'real estate', 'plumb', 'hvac', 'roof', 'dealer', 'car lot', 'detailing', 'detailer', 'repair shop', 'restaurant', 'dentist', 'medical', ' vet ', 'gym', 'lawyer', 'retail'],
       a: "Yes, we can fit it to how you work. We change the layout and screens for your industry, or build a custom CRM for it, at the same price. You can try a sample for 12 kinds of business on the <a href='crm.html'>CRM page</a>. Want us to call or text you about setting one up for yours?" },
     { k: ['contract', 'cancel', 'month to month', 'commit', 'my data', 'export'],
@@ -129,15 +161,19 @@ if (typeof document !== 'undefined') {
   ];
 
   function findAnswer(text) {
-    var best = null, bs = 0;
+    var best = null, bs = 0, hit = chatInstant(text);
+    if (hit) { best = INTENTS.filter(function (it) { return it.now === hit; })[0]; return { a: best.a, cap: false, now: true }; }
     INTENTS.forEach(function (it) { var s = score(text, it.k) * (it.w || 1); if (s > bs) { bs = s; best = it; } });
     if (!best) return { a: "I don't want to guess on that one. Leave your name and number, and we'll call or text you back with the answer. Want to do that?", cap: false };
-    return { a: best.a, cap: !!best.cap, now: !!best.now };
+    return { a: best.a, cap: !!best.cap };
   }
 
   function el(html, cls) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html; body.appendChild(d); body.scrollTop = body.scrollHeight; return d; }
   function botTyping() { return el('<div class="tsc-typing"><span></span><span></span><span></span></div>', 'tsc-msg tsc-msg--bot'); }
-  function botReply(html, delay) { var t = botTyping(); setTimeout(function () { t.innerHTML = html; body.scrollTop = body.scrollHeight; }, delay || 650); }
+  // a long answer shows from its first line, not its last
+  function showFrom(t) { body.scrollTop = body.scrollHeight; var over = body.getBoundingClientRect().top + 10 - t.getBoundingClientRect().top; if (over > 0) body.scrollTop -= over; }
+  window.__tsChatShowFrom = showFrom;
+  function botReply(html, delay) { var t = botTyping(); setTimeout(function () { t.innerHTML = html; showFrom(t); }, delay || 650); }
   function userMsg(text) { el(escapeHtml(text), 'tsc-msg tsc-msg--user'); }
   function escapeHtml(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
   window.__tsChatBotReply = botReply; window.__tsChatUserMsg = userMsg; window.__tsChatEscape = escapeHtml;
@@ -190,7 +226,7 @@ if (typeof document !== 'undefined') {
   function ask(q, delay) { window.__tsChatBotReply(q, delay || 450); }
 
   function start(need) {
-    lead = { active: true, step: 1, name: '', business: '', contact: '', need: need || '', sms: false };
+    lead = { active: true, step: 1, name: '', business: '', contact: '', need: need || '', sms: false, given: chatFindContact(need) };
     window.__tsChatSetQuick(['Never mind']);
     ask("Great, I just need a few details. What's your name?");
   }
@@ -250,28 +286,32 @@ if (typeof document !== 'undefined') {
   function step(text) {
     if (/^\s*never\s*mind\b/i.test(text)) { cancel(); ask("No problem. Ask me anything else about Top Shelf."); return; }
     // a question is not a name: answer it, then ask again
-    if (lead.step < 4 && /\?\s*$|^\s*(how|what|when|where|why|who|can|could|do|does|is|are|will)\b/i.test(text)) {
+    if (lead.step < 4 && chatIsQuestion(text)) {
       window.__tsChatRespond(text);
       ask(['', "Now, what's your name?", "And what's your business or trade?", "What's the best email or phone number to reach you?"][lead.step], 1100); return;
     }
     if (lead.step === 1) { lead.name = text.trim(); lead.step = 2; ask("Thanks, " + window.__tsChatEscape(lead.name.split(' ')[0]) + ". What's your business or trade?"); return; }
-    if (lead.step === 2) { lead.business = text.trim(); lead.step = 3; ask("Got it. What's the best email or phone number to reach you?"); return; }
+    if (lead.step === 2) { lead.business = text.trim(); lead.step = 3; if (lead.given) { step(lead.given); return; } ask("Got it. What's the best email or phone number to reach you?"); return; }
     if (lead.step === 3) {
-      var em = text.trim(), ph = EMAIL_RE.test(em) ? '' : chatCleanPhone(text);
+      var em = text.trim(), ph = EMAIL_RE.test(em) ? '' : chatCleanPhone(text), got = ph || EMAIL_RE.test(em) ? '' : chatFindContact(text);
+      if (got) { if (EMAIL_RE.test(got)) em = got; else ph = got; }
       if (!EMAIL_RE.test(em) && !ph) { ask("That doesn't look like an email or a phone number on its own. Could you send just one so we can reach you?"); return; }
       lead.contact = ph || em;
       if (!ph) { lead.step = 4; askNeed(); return; }
       lead.step = 31; ask(CONSENT_HTML, 450); return;
     }
     if (lead.step === 31) { ask("Tick the box above if you're OK with texts, then press Continue."); return; }
-    if (lead.step === 35) { lead.back = /text/i.test(text) ? 'Text' : 'Call'; lead.step = 4; window.__tsChatSetQuick([]); askNeed(); return; }
+    if (lead.step === 35) { lead.back = /text/i.test(text) && !/(don['\u2019]?t|not?)\s+(a\s+)?text/i.test(text) ? 'Text' : 'Call'; lead.step = 4; window.__tsChatSetQuick([]); askNeed(); return; }
     if (lead.step === 4) { lead.need = [lead.need, text.trim(), lead.back ? lead.back + ' back' : ''].filter(Boolean).join('\n'); lead.step = 0; submit(); return; }
   }
 
   // The scripted flow: keyword answers + step-by-step capture. It is the fallback
   // for when the AI assistant below can't be reached.
   function scripted(text) {
+    // a yes to our offer, or a number in the message, starts the details questions
+    if (chatFindContact(text) || /^\s*(yes|yeah|yep|yup|ya|sure|ok|okay|please|definitely|absolutely|sounds good|go ahead|let['\u2019]?s do it)\b[^?]{0,24}$/i.test(text)) { start(chatFindContact(text) ? text.trim() : ''); return; }
     var res = window.__tsChatRespond(text); // renders the answer
+    window.__tsChatSetQuick([window.__tsChatDefaultQuick[0]]);
     if (res && (res.cap || chatWantsCapture(text))) { setTimeout(function () { if (!lead.active) start(''); }, 1500); }
   }
 
@@ -305,7 +345,7 @@ if (typeof document !== 'undefined') {
         turns.push({ role: 'assistant', content: d.reply.slice(0, 1000) });
         bubble.innerHTML = window.__tsChatEscape(d.reply).replace(/\n/g, '<br>')
           .replace(/topshelfsolutions\.io\/booking/g, '<a href="booking.html">topshelfsolutions.io/booking</a>');
-        bubble.parentNode.scrollTop = bubble.parentNode.scrollHeight;
+        window.__tsChatShowFrom(bubble);
         if (d.captured && !captured && window.tsTrack) window.tsTrack('generate_lead'); // confirmed chat lead
         captured = !!d.captured;
         window.__tsChatSetQuick(captured ? [] : [window.__tsChatDefaultQuick[0]]);

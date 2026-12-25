@@ -2,8 +2,10 @@
    Opens once a visit when they have scrolled 45% of the page themselves (the page's own auto-play never counts) or head for the
    browser's close button; stays quiet for 7 days after they close it. The footer link opens it any time. */
 // Phone and accounting are only sold with the CRM, so a total that has them also has the CRM. The website is paid once and never in a monthly total.
+// "$99", "1,200", "100/mo" and "100 a month" are all numbers; anything else is null
+function quizNum(v){const m=/^\$?(\d+(?:\.\d+)?)(?:(?:\/|a|per)*(?:mo|mth|month)\.?)?$/i.exec(String(v==null?'':v).replace(/[,\s]/g,''));return m?+m[1]:null}
 function quizCompare(a,users,lines){const P={crm:{'1-10':99,'11-25':199},phone:99,books:50,site:499};
-  const num=v=>{const s=String(v==null?'':v).replace(/[$,\s]/g,'');return /^\d+(\.\d+)?$/.test(s)?+s:null};
+  const num=quizNum;
   const n=Math.max(1,parseInt(lines,10)||1),crm=P.crm[users]||null,ours={crm,phone:n>20?null:P.phone*n,books:P.books};
   const rows=['crm','phone','books','site'].map(k=>({k,theirs:num(a[k]),ours:k==='site'?P.site:ours[k]})).filter(r=>r.theirs!==null);
   const mon=rows.filter(r=>r.k!=='site'),added=mon.length&&!mon.some(r=>r.k==='crm');
@@ -28,7 +30,7 @@ el.innerHTML=`<div class="qz-card" role="dialog" aria-modal="true" aria-labelled
 document.body.appendChild(el);
 const card=el.firstElementChild,form=el.querySelector('form'),out=el.querySelector('.qz-out'),err=el.querySelector('.qz-err');let open=false,back=null,need='';
 function show(){const f=form.elements,a={};['crm','phone','books','site'].forEach(k=>a[k]=f[k].value);
-  const r=quizCompare(a,f.users.value,f.lines.value);err.hidden=!!r.rows.length;if(!r.rows.length){f.crm.focus();return}
+  const r=quizCompare(a,f.users.value,f.lines.value);const bad=['crm','phone','books','site'].find(k=>a[k].trim()&&quizNum(a[k])===null);err.textContent=bad?`Use just the number for ${NAME[bad].toLowerCase()}, like 99.`:'Type at least one number and we’ll show you.';err.hidden=!bad&&!!r.rows.length;if(!err.hidden){f[bad||'crm'].focus();return}
   // the Contact form sends these along too, under the names it already reads
   const o={};r.rows.forEach(x=>o[{crm:'crm',phone:'phone',books:'accounting',site:'website'}[x.k]]=x.theirs);put(sessionStorage,'ts_spend',JSON.stringify(o));
   need='What they pay now: '+r.rows.map(x=>NAME[x.k]+' '+$(x.theirs)+' a month').join(', ')+'. Team: '+f.users.value+' people, '+r.lines+' phone number'+(r.lines>1?'s':'')+'.';
@@ -57,6 +59,6 @@ if(!get(sessionStorage,'ts_sq_shown')&&Date.now()-(+get(localStorage,'ts_sq_dism
   ['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,()=>{hand=Date.now()},{passive:true}));
   const busy=()=>R.classList.contains('mopen')||document.querySelector('.tsc-panel.open')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
   const go=()=>{if(open||busy()||get(sessionStorage,'ts_sq_shown'))return;openIt()};
-  addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;if(m>0&&scrollY/m>=.45&&Date.now()-hand<1500)go()},{passive:true});
+  addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;if(m>0&&scrollY/m>=.45&&Date.now()-hand<1500&&!document.querySelector('.ap-btn[data-p="true"]'))go()},{passive:true});
   document.addEventListener('mouseout',e=>{if(hand&&!e.relatedTarget&&e.clientY<=0)go()})}
 })();
