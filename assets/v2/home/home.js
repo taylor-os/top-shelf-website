@@ -80,10 +80,12 @@ M.layout=()=>{const W=innerWidth,H=innerHeight,pad=W>=1600?48:32,colW=Math.round
   M.box.style.setProperty('--tph',Math.max(...M.tps.map(e=>e.offsetHeight))+'px');M.spot.style.transform=`translate3d(${Math.round(cx-500)}px,${Math.round(cy-500)}px,0)`};
 // each change turns the device edge-on and the next one turns in from the other side, the way the hero swaps laptop and phone
 M.render=p=>{const e=[0,1,2].map(i=>ease(map(p,i+.72,i+.96)));
-  M.devs.forEach((d,k)=>{const ein=k?e[k-1]:1,eout=k<3?e[k]:0,show=ein>=.5&&eout<.5;d.style.visibility=show?'visible':'hidden';if(!show)return;
-    const ang=ein<1?-90+(ein-.5)*180:eout*180;d.style.transform=Math.abs(ang)<.01?'none':`perspective(1700px) rotateY(${ang.toFixed(2)}deg)`;
-    M.shade[k].style.opacity=(Math.abs(Math.sin(ang*Math.PI/180))*.6).toFixed(3)});
-  const a=e.filter(v=>v>=.5).length;M.tabs.forEach((t,i)=>t.classList.toggle('on',i===a));
+  const a=e.filter(v=>v>=.5).length;
+  // the turn plays on a short timer once a step changes, so it never rests edge-on: the old device turns away, then the new one turns in
+  M.devs.forEach((d,k)=>{const on=k===a;if(d._k===(on?0:k<a?1:-1)&&d.style.transform!=='')return;const first=d._k==null||d.style.transform==='';d._k=on?0:k<a?1:-1;
+    d.style.transition=first?'none':on?'transform .34s cubic-bezier(.2,.7,.3,1) .22s,visibility 0s linear .22s':'transform .22s ease-in,visibility 0s linear .22s';
+    d.style.visibility=on?'visible':'hidden';d.style.transform=`perspective(1700px) rotateY(${on?0:90*d._k}deg)`;M.shade[k].style.opacity=0});
+  M.tabs.forEach((t,i)=>t.classList.toggle('on',i===a));
   M.tps.forEach((c,i)=>cap(c,i===a))};
 M.reset=()=>{clr([...M.devs,...M.tps],['transform','opacity','visibility','left','top'])};
 

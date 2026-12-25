@@ -239,4 +239,5 @@ html:not(.hm) .w-wall{gap:32px}html:not(.hm) .w-ocap{margin-top:48px}
 .w-own+.h-price{background:linear-gradient(#ece2cf,#0B0906 90px);padding-top:clamp(130px,16vh,170px)}
 html.hm .w-blap>.h-chip,html.hm .w-blap .h-lap>.h-chip{text-align:right;padding-right:6%}
 /* short laptop and tablet screens: tighter column, and the site names sit below the text */
-@media (max-height:880px){html.hm .w-icol .h-h2{font-size:clamp(28px,3vw,42px)}html.hm .w-icol .h-lede{margin-top:12px;font-size:16px;line-height:1.45}html.hm .w-icards{margin-top:26px}html.hm .w-icard p,html.hm .w-icard li{font-size:15.5px;line-height:1.45}}
+@media (max-height:880px){html.hm .w-icol .h-h2{font-size:clamp(28px,3vw,42px)}html.hm .w-icol .h-lede{margin-top:12px;font-size:16px;line-height:1.45}html.hm .w-icards{margin-top:26px}html.hm .w-icard h3~p,html.hm .w-icard li{font-size:15.5px;line-height:1.45}}
+.w-icard h3{text-wrap:balance}
