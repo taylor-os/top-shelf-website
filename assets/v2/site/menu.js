@@ -5,7 +5,8 @@
  p.className='mpanel';p.id='mpanel';p.setAttribute('role','dialog');p.setAttribute('aria-label','Menu');
  const here=location.pathname.split('/').pop()||'index.html';
  [...nav.querySelectorAll('a')].forEach(a=>{const c=a.cloneNode(true);if(a.getAttribute('href')===here)c.setAttribute('aria-current','page');p.appendChild(c)});
- const tel=hd.querySelector('a.tel');if(tel){const c=document.createElement('a');c.href=tel.href;c.className='mcall';c.textContent=tel.textContent.trim();p.appendChild(c)}
+ const tel=hd.querySelector('a.tel');{const c=document.createElement('a');c.href='https://crm.topshelfsolutions.io/login';c.textContent='Log in';p.appendChild(c)}
+ if(tel){const c=document.createElement('a');c.href=tel.href;c.className='mcall';c.textContent=tel.textContent.trim();p.appendChild(c)}
  (hd.querySelector('.hr')||hd).appendChild(b);document.body.appendChild(p);
  const set=o=>{R.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
  b.addEventListener('click',()=>set(!R.classList.contains('mopen')));p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});

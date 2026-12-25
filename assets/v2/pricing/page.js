@@ -117,7 +117,7 @@ function tick(){const H=innerHeight;
     if(r.bottom<-40||r.top>H+40){if(s===L&&L.cur>=0){L.vids.forEach(v=>v.pause());L.cur=-1}return}
     s.render(cl(-r.top/(s.sec.offsetHeight-H))*k)});
   if(!RM){
-    fills.forEach((f,i)=>{const q=ease(map(bars[i].getBoundingClientRect().top,H*.92,H*.5));f.style.transform=q>=1?'none':`scaleX(${q.toFixed(4)})`;if(i===2){bars[2].classList.toggle('lit',q>=1);rows.classList.toggle('lit',q>=1)}});
+    fills.forEach((f,i)=>{const q=ease(map(bars[i].getBoundingClientRect().top,H*.97,H*.76));f.style.transform=q>=1?'none':`scaleX(${q.toFixed(4)})`;if(i===3){bars[3].classList.toggle('lit',q>=1);rows.classList.toggle('lit',q>=1)}});
   }
   header()}
 let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})};

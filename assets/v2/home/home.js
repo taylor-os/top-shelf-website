@@ -94,15 +94,15 @@ const bars=$$('.h-bar'),fills=bars.map(b=>b.firstElementChild),cdev=$('.h-closed
 function header(){let s=null,r;for(const e of hs){r=e.getBoundingClientRect();if(r.top<=70&&r.bottom>70){s=e;break}}
   if(!s){R.classList.remove('hpast','hlight');hd.style.removeProperty('--hdbg');hd.style.removeProperty('--ink');return}
   let bg=s.dataset.cur||s.dataset.bg,light=!!s.dataset.light;
-  if(s.classList.contains('h-bridge')&&(70-r.top)/r.height>=.5){bg='#0B0906';light=false}else if(s.classList.contains('h-bridge'))light=true;
+  if(s.classList.contains('h-bridge')&&(70-r.top)/r.height>=.5){bg='#0B0906'}
   R.classList.add('hpast');R.classList.toggle('hlight',light);hd.style.setProperty('--hdbg',bg);hd.style.setProperty('--ink',light?'#16100a':'#f4f0e8')}
 function tick(){const H=innerHeight;
   // hidden devices in a stage never trigger lazy loading on their own, so each stage loads its pictures as it comes near
   if(HM)SC.forEach(([s,k])=>{const r=s.sec.getBoundingClientRect();if(!s.ld&&r.top<H*2.5){s.ld=1;$$('img',s.sec).forEach(m=>m.loading='eager')}if(r.bottom<-40||r.top>H+40)return;s.render(cl(-r.top/(s.sec.offsetHeight-H))*k)});
   if(!RM){
     // the cost bars grow in turn and Top Shelf lands last; side by side they share one clock, stacked each has its own
-    const rs=bars.map(b=>b.getBoundingClientRect()),row=Math.abs(rs[0].top-rs[2].top)<4,q=map(rs[0].top,H*.92,H*.3);
-    fills.forEach((f,i)=>{const v=row?ease(map(q,[0,.2,.55][i],[.5,.7,1][i])):ease(map(rs[i].top,H*.95,H*.5));f.style.transform=v>=1?'none':row?`scaleY(${v.toFixed(4)})`:`scaleX(${v.toFixed(4)})`;if(i===2)bars[2].classList.toggle('lit',v>=1)});
+    const rs=bars.map(b=>b.getBoundingClientRect()),row=Math.abs(rs[0].top-rs[2].top)<4,q=map(rs[0].top,H*.96,H*.6);
+    fills.forEach((f,i)=>{const v=row?ease(map(q,[0,.15,.3,.6][i],[.45,.6,.75,1][i])):ease(map(rs[i].top,H*.99,H*.8));f.style.transform=v>=1?'none':row?`scaleY(${v.toFixed(4)})`:`scaleX(${v.toFixed(4)})`;if(i===3)bars[3].classList.toggle('lit',v>=1)});
     const c=ease(map(cdev.getBoundingClientRect().top,H,H*.4));T(cdev,0,(1-c)*90)}
   header()}
 let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})};

@@ -56,7 +56,7 @@ S.thread=d=>{const m=d.msgs.filter(e=>e.classList.contains('vis')).pop(),s=d.ste
 S.hide=()=>{S.svg.style.transition='none';S.svg.style.opacity=0};
 S.fit=()=>{S.data.forEach(d=>{const pw=d.ph.clientWidth,lw=d.lscr.clientWidth;if(pw)d.pscn.style.setProperty('--z',(pw/390).toFixed(5));if(lw)d.lscn.style.setProperty('--z',(lw/960).toFixed(5))})};
 S.layout=()=>{const nd=matchMedia('(max-width:1099px)').matches,W=innerWidth,H=innerHeight,pad=W>=1600?48:32,colW=Math.round(Math.min(W>=1900?520:400,Math.max(W*.25,nd?304:362))),sx=pad+colW+(nd?24:56),aW=W-pad-sx,aH=H-96-40-90;
-  const sph=Math.round(Math.min(aH-40,920)),phw=sph*390/844,gap=Math.min(72,Math.max(36,W*.034)),lw=Math.min(lwForH(Math.min(aH,sph*.8)),Math.floor(aW-phw-gap-8),1500);
+  const sph=Math.round(Math.min(aH-40,920,W<1300?aW*.64:920)),phw=sph*390/844,gap=Math.min(72,Math.max(36,W*.034)),lw=Math.min(lwForH(Math.min(aH,sph*.8)),Math.floor(aW-phw-gap-8),1500);
   S.sec.style.height=Math.round(H*2.3)+'px';
   [['--colw',colW],['--sx',sx],['--sph',sph],['--slw',lw]].forEach(([k,v])=>S.sec.style.setProperty(k,v+'px'));S.sec.style.setProperty('--spx',Math.round(sx+aW/2)+'px')};
 S.reset=()=>{S.sec.style.height='';['--colw','--sx','--sph','--slw','--spx'].forEach(k=>S.sec.style.removeProperty(k))};
@@ -111,7 +111,7 @@ Y.run=on=>{Y.on=on;clearTimeout(Y.t);Y.play.dataset.p=on;Y.play.setAttribute('ar
 Y.next=()=>{const l=Y.items(Y.biz),i=l.indexOf(Y.tab);if(l.length){if(i<l.length-1){Y.tab=l[i+1];Y.send()}else Y.pick(Y.tabs[(Y.tabs.findIndex(t=>t.dataset.slug===Y.biz)+1)%Y.tabs.length].dataset.slug)}
   Y.t=setTimeout(Y.next,3400)};
 Y.first=true;Y.play.addEventListener('click',()=>{Y.first=false;Y.run(!Y.on)});
-Y.user=k=>{Y.run(false);Y.pick(k);if(S.tabs.some(b=>b.dataset.slug===k))S.pick(S.tabs.findIndex(b=>b.dataset.slug===k))};
+Y.user=k=>{try{localStorage.setItem('ts-trade',k)}catch(e){}Y.run(false);Y.pick(k);if(S.tabs.some(b=>b.dataset.slug===k))S.pick(S.tabs.findIndex(b=>b.dataset.slug===k))};
 Y.tabs.forEach(t=>t.addEventListener('click',()=>Y.user(t.dataset.slug)));Y.sel.addEventListener('change',()=>Y.user(Y.sel.value));
 addEventListener('message',e=>{const d=e.data;if(!d||!Y.frames.some(f=>f.contentWindow===e.source))return;
   if(d.tsTryTouch)Y.run(false);if(d.tsTryPick){Y.tab=d.tsTryPick;Y.send()}if(d.tsTryReady){if(!Y.tab)Y.tab=Y.items(Y.biz)[0];Y.pick2()}});

@@ -145,17 +145,17 @@ html.hm .h-iprog{display:block;position:absolute;left:var(--pad);right:var(--pad
 .h-cp{margin:6px 0 10px;font-size:19px;font-weight:600}
 .h-col p:last-child{margin:0;opacity:.78;max-width:380px}
 .h-bar{position:relative;height:clamp(200px,32vh,360px);margin-bottom:24px;border-bottom:1px solid rgba(22,16,10,.4);background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),rgba(22,16,10,.07) calc(25% - 1px) 25%)}
-.h-bar i{position:absolute;left:0;bottom:0;width:min(132px,52%);height:calc(var(--hi) / 1700 * 100%);border-radius:7px 7px 0 0;transform-origin:50% 100%;
+.h-bar i{position:absolute;left:0;bottom:0;width:min(132px,52%);height:calc(var(--hi) / 300 * 100%);border-radius:7px 7px 0 0;transform-origin:50% 100%;
   background:linear-gradient(to top,#2a1c12 0 calc(var(--lo) / var(--hi) * 100%),transparent 0),repeating-linear-gradient(135deg,rgba(42,28,18,.55) 0 6px,rgba(42,28,18,.22) 6px 12px)}
 .h-ours .h-bar i{background:linear-gradient(#F0D59C,#C9A86A);box-shadow:0 0 0 1px #9a7a42;transition:box-shadow 1s}
 .h-ours .h-bar.lit i{box-shadow:0 0 0 1px #9a7a42,0 0 34px 6px rgba(201,168,106,.7)}
 .h-ours h3{color:#5a3e14}
 .h-costs .h-fine{opacity:.75}
-@media (min-width:900px){.h-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}}
-/* stacked (phones, small tablets): short bars lying on their side, all on the same $1,700 scale, so the three compare at a glance */
+@media (min-width:900px){.h-cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}}
+/* stacked (phones, small tablets): short bars lying on their side, all on the same $300 scale, so the four compare at a glance */
 @media (max-width:899px){.h-cols{gap:36px;margin-top:40px}
  .h-bar{height:30px;margin-bottom:16px;border-bottom:0;border-left:1px solid rgba(22,16,10,.4);background:repeating-linear-gradient(to right,transparent 0 calc(25% - 1px),rgba(22,16,10,.07) calc(25% - 1px) 25%)}
- .h-bar i{top:0;bottom:0;height:auto;width:calc(var(--hi) / 1700 * 100%);border-radius:0 7px 7px 0;transform-origin:0 50%;
+ .h-bar i{top:0;bottom:0;height:auto;width:calc(var(--hi) / 300 * 100%);border-radius:0 7px 7px 0;transform-origin:0 50%;
   background:linear-gradient(to right,#2a1c12 0 calc(var(--lo) / var(--hi) * 100%),transparent 0),repeating-linear-gradient(45deg,rgba(42,28,18,.55) 0 6px,rgba(42,28,18,.22) 6px 12px)}
  .h-ours .h-bar i{background:linear-gradient(to right,#F0D59C,#C9A86A)}}
 
@@ -280,3 +280,10 @@ html:not(.hm) .h-tp .h-tdm.h-lap{width:min(100%,460px);margin-top:calc(280px - m
 /* customer review, Dec 24 */
 .h-bridge{height:16vh}
 .h-team{background:linear-gradient(#ece2cf,#0d2a3f 56px)}
+
+/* full review, Dec 25 */
+.h-bridge{height:12vh;background:linear-gradient(#163528,#0B0906)}
+html:not(.hm) .h-tps{padding-top:10px}
+/* tablets held upright: the opening words get room beside a bigger phone */
+@media (min-width:761px) and (orientation:portrait){html.swap-ph .dev.swap~.intro.haslogo{max-width:42vw;bottom:auto;top:50%;transform:translateY(-50%)}html.swap-ph .intro.haslogo h1{font-size:44px;line-height:1.04}html.swap-ph .intro.haslogo p{font-size:17px}html.swap-ph .spin>.ph{height:min(66vh,820px)}}
+@media (min-width:761px) and (orientation:portrait){html.swap-ph .dev.swap{left:71%}html.swap-ph .dev.swap~.intro.haslogo{max-width:min(340px,41vw)}html.swap-ph .dev.swap~.cap{max-width:min(330px,40vw)}html.swap-ph .intro.haslogo h1{font-size:40px}}

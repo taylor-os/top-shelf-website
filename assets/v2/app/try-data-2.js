@@ -26,7 +26,7 @@ Repairs:{sub:'Getting cars ready for the lot',b:[{board:{'Incoming':['2013 Chevy
 Settings:set('Mon to Sat, 9 AM to 7 PM','(972) 555-0148','Buyers book a test drive on your site',['Owner|Everything','Finance manager|Deals and loans','Salespeople|Their own customers'])
 }};
 
-T['salon-spa']={label:'Salon & spa',biz:'Lumen Wellness',who:'Harper Calloway · Owner',theme:'salon-spa',mark:'scissors',
+T['salon-spa']={label:'Salon & spa',clk:'10:50',biz:'Lumen Wellness',who:'Harper Calloway · Owner',theme:'salon-spa',mark:'scissors',
 nav:['-Every day','Today:home','Calendar:calendar-days','Checkout:credit-card','Clients:users','-Talk','Texts:chat-bubble-left:2','Phone:phone','-Grow','Reputation:star','Campaigns:megaphone','-Setup','Automations:bolt','Settings:cog-6-tooth'],
 tabs:['Today','Calendar','Clients','Texts'],
 s:{

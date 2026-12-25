@@ -91,7 +91,7 @@ if (typeof document !== "undefined") {
         var names = { crm: "CRM", phone: "phone line", ledgerpro: "LedgerPro", website: "website" };
         var items = built.want.map(function (k) { return names[k]; }).join(", ");
         line.textContent = built.total; line.hidden = false;
-        line.appendChild(document.createElement("small")).textContent = "Your total from Pricing: " + items + "." + (built.want.indexOf("phone") > 0 ? " Phone usage over $99 is billed as overage." : "");
+        line.appendChild(document.createElement("small")).textContent = "Your total from Pricing: " + items + "." + (built.want.indexOf("phone") > 0 ? " Phone use past the included amounts costs extra. The rates are on the Pricing page." : "");
         built.want.forEach(function (k) { var b = form.querySelector('input[name="interests"][value="' + k + '"]'); if (b) b.checked = true; });
         // the total only stands while the form still says what it was built from
         var kept = [].slice.call(line.childNodes), same = true, boxes = [].slice.call(form.querySelectorAll('input[name="interests"]'));

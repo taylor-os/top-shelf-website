@@ -331,3 +331,10 @@ html.hm .c-same .c-stabs{gap:4px}html.hm .c-same .c-stabs button{flex:0 0 auto;p
  .c-trysel select:focus-visible{outline:2px solid #C9A86A;outline-offset:3px}
  .c-trydev{display:block;margin-top:16px}.c-trylap{display:none}.c-tryph{width:min(86vw,360px);height:auto;aspect-ratio:398/852;margin:0 auto}
  .c-trycta{display:block;padding:22px 0 0;text-align:center}.c-trycta .h-ctas{flex-wrap:wrap;justify-content:center}.c-tryprice{margin-top:14px;font-size:16px}.c-tryfine{margin-top:14px;padding:0}}
+
+/* full review, Dec 25 */
+@media (min-width:761px) and (max-width:1199px){.c-trydev{grid-template-columns:auto auto;justify-content:center;column-gap:clamp(40px,8vw,96px)}.c-tryph{height:600px}.c-trycta{max-width:340px}.c-trycta .h-ctas{flex-direction:column;align-items:stretch}.c-tryprice{font-size:17px}}
+@media (min-width:761px) and (max-width:1199px){.c-trydev{grid-template-columns:1fr 300px auto 1fr;justify-content:stretch}.c-trylap{grid-column:1/-1}.c-trycta{grid-column:2}.c-tryph{grid-column:3}}
+html:not(.hm) .c-same{background:linear-gradient(#0B0906,var(--b-sec) 26vh,var(--b-sec) calc(100% - 20vh),#0B0906)}
+@media (min-width:761px) and (max-width:1199px){.c-trycta .btn{justify-content:center}}
+.c-plan{background:linear-gradient(#0d2a3f,#2a1c12 30vh)}.c-plan+.h-price,#pricing.h-price{background:linear-gradient(#2a1c12,#0B0906 26vh)}

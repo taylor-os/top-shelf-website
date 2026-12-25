@@ -56,3 +56,10 @@ a.nw{white-space:nowrap;color:inherit}
 /* the closing picture's phone stays on the screen */
 @media (max-width:999px){.h-close .h-duo .h-ph,.h-close .h-ph{right:0}}
 @media (max-width:760px){.h-close .h-duo .h-ph{right:2%}}
+
+/* full review, Dec 25 */
+.hd nav a{padding:13px 5px;margin:-13px -5px}
+/* the closing picture stays on the screen, and the chat button never sits on the last words */
+@media (min-width:761px) and (max-width:1319px){.h-sec.h-close .h-duo .h-ph{right:1%}}
+.foot{padding-bottom:104px}
+.tsc-fab.on-gold{background:#16100a;color:#E8C98A;border-color:rgba(232,201,138,.5)}

@@ -23,7 +23,7 @@ S.setT=t=>S.tl.forEach(o=>{
   if(o.at!=null||o.out!=null)o.el.classList.toggle('off',!((o.at==null||t>=o.at)&&(o.out==null||t<o.out)));
   if(o.seq){let s=o.seq[0][1];for(const e of o.seq)if(t>=e[0])s=e[1];if(s!==o.txt){o.el.textContent=s;o.txt=s}}
   if(o.cls){const on={};o.cls.forEach(([a,c,b])=>{on[c]=on[c]||(t>=a&&(b==null||t<b))});for(const c in on)o.el.classList.toggle(c,on[c])}});
-const KP=[0,.1,.17,.37,.45,.53,.86,.94],KT=[0,1.9,2.6,5.0,5.6,6.4,14.2,15.8];
+const KP=[0,.1,.17,.37,.45,.53,.86,.94],KT=[2.5,2.5,2.6,5.0,5.6,6.4,14.2,15.8];
 const tOf=p=>{if(p>=KP[KP.length-1])return KT[KT.length-1];let i=1;while(p>KP[i])i++;return KT[i-1]+(KT[i]-KT[i-1])*map(p,KP[i-1],KP[i])};
 S.layout=()=>{const W=innerWidth,H=innerHeight,pad=padOf(W),narrow=W<900,noTeam=W<1180;
   R.classList.toggle('p-narrow',narrow);R.classList.toggle('p-nt',noTeam);const short=narrow&&H<800;R.classList.toggle('p-short',short);
@@ -40,11 +40,11 @@ S.layout=()=>{const W=innerWidth,H=innerHeight,pad=padOf(W),narrow=W<900,noTeam=
   S.spot.style.transform=`translate3d(${Math.round(cx-550)}px,${Math.round(top+sph/2-550)}px,0)`;
   S.dy0=Math.max(0,S.open.offsetTop+S.open.offsetHeight+36-top)};
 // the headline clears before the phone starts to rise, so the two never overlap
-S.render=p=>{const rise=ease(map(p,.035,.1)),a=map(p,.05,.1),t=S.t=tOf(p);
+S.render=p=>{const rise=ease(map(p,.035,.1)),a=map(p,.05,.1),t=S.t=tOf(p),tb=p<.1?p*19:t;
   T(S.open,0,-90*ease(map(p,0,.06)),1-map(p,0,.045));T(S.devs,0,S.dy0*(1-rise));T(S.scol,0,(1-a)*20,a);T(S.team,0,(1-a)*20,a);
   S.setT(t);
-  S.bgs[1].style.opacity=map(t,.3,1.3).toFixed(3);S.bgs[2].style.opacity=map(t,5.6,6.5).toFixed(3);
-  S.sec.dataset.cur=t<.8?'#0B0906':t<6?'#121a22':'#0d2a3f';
+  S.bgs[1].style.opacity=map(tb,.3,1.3).toFixed(3);S.bgs[2].style.opacity=map(t,5.6,6.5).toFixed(3);
+  S.sec.dataset.cur=tb<.8?'#0B0906':t<6?'#121a22':'#0d2a3f';
   S.prog.style.transform=p>=1?'none':`scaleX(${map(p,.1,.94).toFixed(4)})`};
 S.reset=()=>{S.t=15.8;S.sec.style.height='';clr([S.open,S.devs,S.scol,S.team],['transform','opacity','visibility','left','top']);clr([S.devs],['--spw','--sph']);delete S.sec.dataset.cur;S.setT(15.8)};
 

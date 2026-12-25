@@ -199,3 +199,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #C9
 /* a tall screen: no empty half screen between the form and the next steps */
 @media (min-width:1000px) and (min-height:1100px){.c-fsec{padding-bottom:24px}.c-dcol{height:auto;align-items:flex-start;padding-top:8vh}.c-dock{width:min(100%,820px)}}
 @media (max-width:760px){.c-ndm{margin-bottom:64px}.c-dn>.h-chip{left:50%;margin-left:0;margin-right:0;transform:translateX(-50%)}.c-ndm>.h-chip{left:50%;right:auto;width:max-content;transform:translateX(-50%)}.c-intro .h-ctas .btn,.c-close .h-ctas .btn{justify-content:center;text-align:center}}
+
+/* full review, Dec 25 */
+@media (max-width:999px){.c-dcol{display:none}}
+.c-hsub{margin:12px 0 0;font-size:17px;opacity:.82}
