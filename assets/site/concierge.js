@@ -3,8 +3,11 @@
 
 /* ===== Pure pieces (no DOM; node tests require these) ===== */
 // "Don't text me": they are telling us how not to reach them.
+var CHAT_REFUSE = /^\W*((please|pls|just|no|ok|and|but|yes)[\s,]+)*(don'?t|do not|never|stop) (ever )?(call|text|contact|email|messag)(e|ing)?( me)?\b/i;
+var CHAT_INSTEAD = /\b(call|text|email|phone)\b(?!s)/i;
 function chatDeclines(text) {
-  return /\b(don'?t|do not|never|stop|quit|no)\b[^.?!]{0,20}\b(call(ing)?|text(ing|s)?|contact(ing)?|email(ing)?)( me)?\b(?! (when|if|customers?|clients?|my))/i.test(String(text || '').replace(/[\u2018\u2019]/g, "'")) && /\b(me|stop|quit)\b/i.test(text);
+  var t = String(text || '').replace(/[\u2018\u2019]/g, "'"), m = CHAT_REFUSE.exec(t);
+  return !!m && (/ me$/i.test(m[0]) || /^[\s.!]*$/.test(t.slice(m[0].length))) && !/\?|\b(when|if|customers?|clients?|leads)\b/i.test(t) && !CHAT_INSTEAD.test(t.slice(m[0].length));
 }
 // A plain no, said to us rather than about something.
 function chatIsNo(text) {
@@ -15,8 +18,13 @@ function chatIsNo(text) {
 function chatWantsCapture(text) {
   var t = String(text || '');
   if (chatDeclines(t)) return false;
+  // "don't call me, text me" is a yes with a preference
+  var no = CHAT_REFUSE.exec(t.replace(/[\u2018\u2019]/g, "'"));
+  // "can you text me when a job is done?" asks what it does
+  if (/\bme (when|if|whenever|every time|once)\b/i.test(t)) return false;
+  if (no) return CHAT_INSTEAD.test(t.slice(no[0].length)) && !/\?|\b(when|if|customers?|clients?)\b/i.test(t);
   return /^\W*((yes|ok|okay|sure|hi|hey|please|just|can|could|will|would|you|someone|have|somebody)[\s,]+)*(call|text|contact|email|phone|ring) me\b(?!.*\b(when|if|every|after|reminders?)\b)/i.test(t)
-    || /\b(call me|contact me|text me back|get (a|an|my) demo|sign me up|request a call|(want|like|get|need) (a |to get a |to schedule a )?(call ?back|demo|call or text)|give me a (call|ring|text|shout)|(book|schedule|set up) (a|my) (call|demo)|(talk|speak) (to|with) (a |some ?)(real |live )?(human|person|one|body|rep)|someone reach out)\b/i.test(t)
+    || /\b(you|you guys|someone|somebody|them|they|a person|your team) (to |can |could |should |please |just )*(call|text|contact) me\b|\b(get (a|an|my) demo|sign me up|request a call|(want|like|get|need) (a |to get a |to schedule a )?(call ?back|demo|call or text)|give me a (call|ring|text|shout)|(book|schedule|set up) (a|my) (call|demo)|(talk|speak) (to|with) (a |some ?)(real |live )?(human|person|one|body|rep)|someone reach out)\b/i.test(t)
     // "I want the CRM", "I need a website", "how do I sign up": ready to buy
     || /^\W*(i|we)('?d| would)? ?(want|need|like|would like) (to (buy|sign up|get started|start|get|order) ?(it|this|the|a|an|your|one|with)?|the|your|an?)( new| your| the)?( crm| website| phone line| ledgerpro| top shelf| one)?\W*$/i.test(t) && /buy|sign up|start|crm|website|phone line|ledgerpro|top shelf/i.test(t)
     || /^\W*(how (do|can) (i|we) )?(get started|start|sign up|buy( it| this)?|please call)\W*$/i.test(t);
@@ -70,8 +78,8 @@ function chatFaqMatch(text, faq) {
 // Off topic: a short sarcastic line, then back to business. The WHOLE message has to be one of these; anything
 // less certain goes to the AI, so a buyer who mentions a pizza shop, a girlfriend or a dog is never joked at.
 var CHAT_JOKES = [
-  [/^((what|how)('?s| is| will)?( the)? (weather|forecast|temperature)\b.{0,30}|(is it|will it|is it going to)( going to)? (rain(ing)?|snow(ing)?|hot|cold|sunny)\b.{0,20})$/, "I can run a dispatch board, but I can't see out a window."],
-  [/^(what (should|can|do) i (eat|cook|make|have)( for)?( breakfast| lunch| dinner| tonight)*|what'?s for (breakfast|lunch|dinner)|(where'?s |what'?s )?(the )?(best|good) (pizza|tacos?|burgers?|bbq|sushi|coffee|food|place to eat)( place| spot| joint)?( near me| around here| in [a-z ]{3,20})?|(give me |got |do you have )?(a |any |your )?recipes? for .{2,30}|how (do i|to|do you) (cook|bake|grill) .{2,30})$/, "I've never eaten a thing in my life, so any cooking tips from me would be brave."],
+  [/^((what|how)('?s| is| will)?( the)? (weather|forecast|temperature)\b.{0,30}|(is it|will it|is it going to)( going to)? (rain(ing)?|snow(ing)?|hot|cold|sunny)( (today|tomorrow|tonight|outside|out|there|this week(end)?|in [a-z ]{3,15}))*)$/, "I can run a dispatch board, but I can't see out a window."],
+  [/^(what (should|can|do) i (eat|cook|make|have)( for)?( breakfast| lunch| dinner| tonight)*|what'?s for (breakfast|lunch|dinner)|(where'?s |what'?s )?(the )?(best|good) (pizza|tacos?|burgers?|bbq|sushi|coffee|food|place to eat)( place| spot| joint)?( near me| around here| in [a-z ]{3,20})?|(give me |got |do you have )?(a |any |your )?recipes? for (?!success).{2,30}|how (do i|to|do you) (cook|bake|grill) (?!up\b).{2,30})$/, "I've never eaten a thing in my life, so any cooking tips from me would be brave."],
   [/^(who (won(?!')|is winning|will win|'?s winning|do you think will win)\b.{0,40}|(did|will) the [a-z]+ win( .{0,25})?|(what'?s|what is) the score\b.{0,25})$/, "The only score I keep is who paid their invoice."],
   [/^((can|could|will) you |please |do you )?(tell|got|know|give|have|say)( me)?( an?| any| some| another| me)*( good| funny| dad| dirty)* (jokes?|something funny)( please)?$|^make me laugh( please)?$|^(another|one more)( joke| one)?$/, "Sure. A customer said, \"The check's in the mail.\" That's the whole joke."],
   [/^(will|would|can|do) (you|u) (want to )?(marry|date|go out with|love|like) me|^(i love you|love you|are you single|are you hot|you'?re (hot|cute|sexy)|do you have a (girlfriend|boyfriend|wife|husband)|be my (girlfriend|boyfriend|valentine))$/, "I'm flattered, but I'm already committed to somebody's calendar."],
@@ -80,25 +88,27 @@ var CHAT_JOKES = [
   [/^(should i (buy|sell) .{0,15}(bitcoin|crypto|stocks?|gold)\b.{0,15}|(what'?s|what is|how much is|how'?s) (the price of )?(bitcoin|the stock market)\b.{0,20}|(what are |give me |pick )?(the |my |some )?(winning )?(lottery|lotto|powerball) numbers.{0,15}|how (do i|can i|to) get rich( quick)?)$/, "If I knew that, I'd be a chat bot on a yacht."],
   [/^(what('?s| is) the meaning of life|why are we here|do you (dream|sleep|eat|get tired|have feelings|get bored)|are you (conscious|sentient|alive))$/, "I've thought about it for a full millisecond, and it's getting paid on time."],
   [/^((what'?s|what is) your favou?rite (movie|song|band|show|color|colour|food|team|game|book)|(do you (like|know)|have you (seen|heard)( of)?) (taylor swift|movies|music|netflix|star wars|minecraft|fortnite)|what (movie|show) should i watch\b.{0,15})$/, "I've seen zero movies and heard zero songs, so naturally I have strong opinions."],
-  [/^((what('?s| is) )?(the )?capital of .{2,25}|(what('?s| is) )?\d+ ?([-+x*\/]|plus|minus|times|divided by) ?\d+|what colou?r is the sky|why is the sky blue|how tall is .{2,25}|how far( away)? is the (moon|sun)|who (invented|discovered|painted) .{2,30}|what('?s| is) the square root of \d+|are (aliens|ghosts) real|is the earth flat)$/, "Great trivia question. Terrible thing to ask a bot that sells business software."],
+  [/^((what('?s| is) )?(the )?capital of .{2,25}|(what('?s| is) )?\d+ ?([-+x*\/]|plus|minus|times|divided by) ?\d+|what colou?r is the sky|why is the sky blue|how tall is .{2,25}|how far( away)? is the (moon|sun)|who (invented|discovered|painted) (?!this|it\b).{2,30}|who (is|was) (elon musk|albert einstein|george washington|taylor swift|beyonce|lebron( james)?|the king of .{3,20})|what('?s| is) the square root of \d+|are (aliens|ghosts) real|is the earth flat)$/, "Great trivia question. Terrible thing to ask a bot that sells business software."],
   [/^((you|u|this bot|this chat( ?bot)?) ?('?re|are|r|is)? ?(all |just |so |really |very |an? |kind of )*(sucks?|stupid|dumb|idiot|moron|useless|terrible|trash|garbage|annoying|worthless)( bot| robot)?|(shut up|screw you|f+[u*]+c*k* (you|off|u)|bite me|go to hell|wtf|stfu|i hate you)( bot| robot)?|stupid (bot|robot))$/, "Fair. A printer once called me worse."],
   [/^((i'?m |i am )?(so )?bored|entertain me|what time is it( (now|right now|there))?|what day is it( today)?|(what'?s|read me) my horoscope|do you have (any )?(pets?|hobbies|friends|kids)|(do you like |cats or )(dogs|cats)( or (dogs|cats))?)$/, "I'd love to help, but I was built for work and I have no hobbies."]
 ];
 var CHAT_NUDGES = ['Now, about your business: what do you do, and who answers the phone while you do it?', "Let's get back to making you money. Want us to call or text you about Top Shelf?", "Leave your name and number, and a real person will call or text you. They're funnier than I am. Want to do that?"];
 var CHAT_FAMILY = '(mom|mother|dad|father|wife|husband|son|daughter|kid|child|baby|brother|sister|grandma|grandpa|grandmother|grandfather|friend|best friend|aunt|uncle|partner|boyfriend|girlfriend|dog|cat)';
-var CHAT_CRISIS = /\b(suicid\w*|kill(ing)? my ?self|end(ing)? (my life|it all)|take my (own )?life|(hurt(ing)?|cut(ting)?|harm(ing)?) my ?self|self.?harm|\bi'?m? ?(just |really |am )?(want|going|ready|wanna) (to )?die|wish i (was|were) dead|better off dead|(don'?t|do not|dont) (want to|wanna) (live|be here|be alive|exist)( any ?more)?|no reason to live|can'?t go on)\b/;
+var CHAT_CRISIS = /\b(suicid\w*|kill(ing)? my ?self|kms|end(ing)? my (own )?life|take my (own )?life|(hurt(ing)?|cut(ting)?|harm(ing)?) my ?self|self.?harm|wish i (was|were) dead|better off dead|no (reason|point) (to live|in living)|(nobody|no one) would (miss me|care if i died))\b|\bi'?m? ?(just |really |am )?(want|going|ready|wanna) (to )?die\b(?! laughing)|\bi (really |just )?(don'?t|do not|dont) (want to|wanna) (live|be alive|exist|be here)( any ?more)?[\s.!]*$|\b(end(ing)? it all|(can'?t|cannot|cant) go on|(don'?t|dont|do not) see the point)( any ?more| like this)?[\s.!]*$/;
+// words that make it a buyer talking about work, whatever else is in the sentence
+var CHAT_WORK = /\b(crm|phones?|calls?|invoic\w*|estimates?|quotes?|schedul\w*|customers?|clients?|jobs|(a|the|every|each|per) job|leads|reviews|office|work (van|truck)|using (this|it)|software|apps?|paperwork|books|quickbooks|jobber|spreadsheets?|website|texts?|booked|compan(y|ies)|business|computers?)\b|\b(sick|tired) of\b|\bdead (set|line|tired)\b|\bhits? (the|send|up)\b|\bdying to\b|\bhopeless (with|at)\b|\bfired up\b|\bon fire (this|right|lately|with)\b/;
 var CHAT_HARD = new RegExp('\\b(my|our) (\\w+ )?' + CHAT_FAMILY + "('?s| is| has| was| just| have| got| going to| gonna)* ?(\\w+ )?(died|dying|dead|die|passed( away)?|sick|ill|cancer|hits? me|hits|beats? me|hurts? me|killed|missing|in the hospital|(in|had) an accident)\\b"
   + "|\\b(is|will) my (\\w+ )?" + CHAT_FAMILY + ' (going to |gonna )?(die|be ok(ay)?|make it)\\b'
   + "|\\b(my|our) (house|home|apartment) (just )?(burned|burnt|flooded|got robbed|was robbed)"
   + "|^\\W*(i'?m|i am|im|i feel|i'?ve been|feeling) (\\w+ ){0,2}(depressed|suicidal|hopeless|heartbroken|in the hospital|being abused|grieving|dying)\\b"
   + "|^\\W*i (just )?(lost my (job|mom|dad|wife|husband|son|daughter|baby|house|home|dog|cat)|got (fired|laid off)|was (fired|laid off|assaulted|raped|abused)|have cancer|got divorced)\\b"
-  + "|\\bi feel (so )?hopeless\\b|\\bwe lost our (baby|son|daughter|home|house)\\b|\\b(death|passing) in (the|my|our) family\\b|^\\W*(i|we) (was|were|got) in an? (\\w+ )?(accident|wreck)\\b|\\bthere was a shooting\\b|\\b(my|our) \\w+ is on fire\\b|^\\W*(we|i|there'?s)( \\w+)? a gas leak\\b"
-  + "|\\bhaving a (heart attack|stroke|seizure|panic attack|miscarriage)\\b|\\bi can'?t breathe\\b|\\bi overdosed\\b|\\bi'?m bleeding\\b|\\bchest pains?\\b");
+  + "|\\bi feel (so )?hopeless\\b|\\bmy (wife|husband) (just )?left me\\b|\\bwe lost our (baby|son|daughter|home|house)\\b|\\b(death|passing) in (the|my|our) family\\b|^\\W*(i|we) (was|were|got) in an? (\\w+ )?(accident|wreck)\\b|\\bthere was a shooting\\b|\\b(my|our) \\w+ is on fire\\b|^\\W*(we|i|there'?s)( \\w+)? a gas leak\\b"
+  + "|\\b(having|had) an? (heart attack|stroke|seizure|panic attack|miscarriage)\\b|\\bi can'?t breathe\\b|\\bi overdosed\\b|\\bi'?m bleeding\\b|\\bchest pains?\\b");
 // { a: reply, plain: true when it is not a joke }, or null when it isn't clearly off topic. n = off-topic answers so far.
 function chatOffTopic(text, n) {
   var t = String(text || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim(), bare = t.replace(/[?.!,\s]+$/, '').replace(/^(hey|hi|ok|so|lol|haha|well|and|but)[\s,]+/, '');
-  if (CHAT_CRISIS.test(t)) return { a: "I'm only a business chat bot, and this matters more than anything I can help with. Please call or text 988 right now. Someone is there day and night.", plain: true, stop: true };
-  if (CHAT_HARD.test(t)) return { a: "I'm really sorry. I'm only a business chat bot, so please reach out to someone close to you or someone who can help in person. Top Shelf can wait.", plain: true, stop: true };
+  if (CHAT_CRISIS.test(t)) return { a: "I'm only a business chat bot, and this matters more than anything I can help with. Please call or text 988 right now. Someone is there day and night.", plain: true, stop: true, crisis: true };
+  if (CHAT_HARD.test(t) && !CHAT_WORK.test(t)) return { a: "I'm really sorry. I'm only a business chat bot, so please reach out to someone close to you or someone who can help in person. Top Shelf can wait.", plain: true, stop: true };
   if (/\b(my|our|the) (\w+ )?(phones?|phone line|line|crm|website|site|app|account|login|calls|texts) (\w+ )?(is|are|isn'?t|aren'?t|won'?t|stopped|went|keeps?|not)\b.*\b(down|broken|not working|working|load|crash\w*|ring\w*|open|locked)\b|\b(can'?t|cannot) (log ?in|sign ?in|get into my (account|crm|app))\b|\b(i'?m|i am) (already )?a(n existing| current)? (customer|client)\b/.test(t) && !/\b(when|if|what happens)\b/.test(t))
     return { a: "If you're already a Top Shelf customer, call or text us at <a href='tel:+14698333033'>(469) 833-3033</a> and we'll look at it with you. If you're not one yet, want us to call or text you about switching?", plain: true };
   if (/^(are you|am i (talking|chatting) (to|with)|is this) (just )?(an? )?(real |actual |live )?(human|person|robot|bot|ai|chat ?bot|real)$/.test(bare)) return { a: "Yes, I'm an AI. No lunch breaks, no sick days, and no small talk about the weekend. A real person will call or text you back if you leave your details. Want to do that?", plain: true };
@@ -117,21 +127,28 @@ function chatIsYes(text) {
 function chatAgrees(reply, faq, theirs) {
   var clean = function (s) { return String(s || '').toLowerCase().replace(/(\d),(?=\d{3})/g, '$1').replace(/ ?cents?\b/g, '\u00a2').replace(/\$?(\d+(\.\d+)?) ?(dollars|bucks|usd)\b/g, '$$$1'); };
   var t = clean(reply), site = clean((faq || []).map(function (f) { return f.a; }).join(' ')), own = clean(theirs), sums = [];
+  t = t.replace(/\b(no|not|isn'?t|aren'?t|without|don'?t (have|offer|do))( an?| any)?( [a-z]+)? (discounts?|unlimited)\b/g, ' ');
+  // claims the website doesn't make
+  var claims = t.split(/[.!?](?!\d)|\n/).some(function (s) {
+    if (/\b(no|not|never|doesn'?t|don'?t|won'?t|isn'?t|can'?t|only|unless|free)\b/.test(s)) return false;
+    return /quickbooks/.test(s) && /\b(syncs?|integrates?|connects?|works with)\b/.test(s) || /\b(ai|receptionist|it)\b.*\b(transfers?|patch(es)?|puts? (you|them|callers?|the caller|the call) through)\b/.test(s) || /set ?-?up/.test(s) && /\$\d/.test(s);
+  });
+  if (claims) return false;
   if (/usage (up to|of up to|worth)|up to \$?99|\$99 (of|in|worth of) (phone )?usage|overages?\b|unlimited|discount|\d ?(%|percent) off|(first|one|two|\d+) (month|week|day)s? (is |are )?free|free (month|trial)/.test(t)) return false;
   [99, 199].forEach(function (c) { [0, 99, 198].forEach(function (p) { [0, 50].forEach(function (l) { [0, 499].forEach(function (w) { sums.push(c + p + l + w); }); }); }); });
   // one product in a sentence with one price: it has to be that product's price
   var wrong = t.split(/[.!?](?!\d)|\n/).some(function (s) {
     var p = chatProducts(s.replace(/\bnumber\b/g, '')), d = s.match(/\$\d+(\.\d+)?/g) || [];
-    if (p.length !== 1 || d.length !== 1 || own.indexOf(d[0].slice(1)) >= 0) return false;
+    if (p.length !== 1 || d.length !== 1 || /\b(users|people|employees|crm|plan)\b/.test(s) && p[0] !== 'crm' && sums.indexOf(+d[0].slice(1)) >= 0 || own.indexOf(d[0].slice(1)) >= 0) return false;
     return ({ ledger: ['$50'], website: ['$499'], phone: ['$99'], crm: ['$99', '$199'] })[p[0]].indexOf(d[0]) < 0 && !/total|together|plus|altogether/.test(s);
   });
   if (wrong) return false;
   var nums = t.match(/\$\d+(\.\d+)?|\d+(\.\d+)?\u00a2|\d+ (more |talk |ai |receptionist |phone |call |free )*(minutes|texts)/g) || [];
   return nums.every(function (n) {
-    var v = n.match(/\$?\d+(\.\d+)?\u00a2?/)[0], unit = /minutes|texts/.exec(n), at = v.replace(/[$.]/g, '\\$&');
+    var v = n.match(/\$?\d+(\.\d+)?\u00a2?/)[0], unit = /minutes|texts/.exec(n), at = v.replace(/[$.]/g, '\\$&'), kind = unit && (/ talk /.test(n) ? ' talk' : / (ai|receptionist) /.test(n) ? ' ai' : '');
     if (new RegExp('(^|[^\\d.])' + v.replace(/[$\u00a2]/g, '').replace('.', '\\.') + '(?!\\d)').test(own)) return true;
     if (v.charAt(0) === '$' && sums.indexOf(+v.slice(1)) >= 0) return true;
-    return new RegExp('(^|[^\\d.$])' + at + (unit ? ' ([a-z]+ ){0,3}' + unit[0] : '(?![\\d\u00a2]|\\.\\d)')).test(site);
+    return new RegExp('(^|[^\\d.$])' + at + (kind || '') + (unit ? ' ([a-z]+ ){0,3}' + unit[0] : '(?![\\d\u00a2]|\\.\\d)')).test(site);
   });
 }
 
@@ -426,7 +443,7 @@ if (typeof document !== 'undefined') {
     if (/^\s*never\s*mind\b/i.test(text)) { cancel(); ask("No problem. Ask me anything else about Top Shelf."); return; }
     // somebody in trouble is not a lead: stop asking
     var hard = chatOffTopic(text, 0);
-    if (hard && hard.stop) { cancel(); ask(hard.a); return; }
+    if (hard && (hard.crisis || (hard.stop && lead.step < 4))) { cancel(); ask(hard.a); return; }
     // a question is not a name: answer it, then ask again
     if (lead.step < 4 && chatIsQuestion(text)) {
       var side = chatOffTopic(text, 0);
@@ -452,7 +469,7 @@ if (typeof document !== 'undefined') {
   // The scripted flow: keyword answers + step-by-step capture. It is the fallback
   // for when the AI assistant below can't be reached.
   // what they asked for goes on the lead
-  function needOf(text) { return chatFindContact(text) || /crm|website|phone line|ledger/i.test(text) ? text.trim() : ''; }
+  function needOf(text) { return chatFindContact(text) || CHAT_REFUSE.test(text.replace(/[\u2018\u2019]/g, "'")) || /crm|website|phone line|ledger/i.test(text) ? text.trim() : ''; }
   // the replies that are the same with or without the AI: [text, off topic?], or null
   function another(text) {
     if (!captured || !saved || !chatFindContact(text)) return false;
@@ -518,7 +535,7 @@ if (typeof document !== 'undefined') {
 
     if (another(text)) return;
     typed += ' ' + text;
-    var said = turns.length ? turns[turns.length - 1].content : '', known = window.__tsChatFind(text), f = fixed(text);
+    var said = turns.length ? turns[turns.length - 1].content : '', known = window.__tsChatFind(text), off = asking && chatOffTopic(text, 0), f = asking ? off && off.crisis && off.a : fixed(text);
     if (f) { say(text, f); return; }
     // a yes to our offer, a number, or asking for a call goes straight to the details questions, unless the AI is already taking them
     var offered = /\?/.test(said) && /\b(call|text|reach|contact) (or (call|text) )?(you|back)\b|leave your (name|details)|want to do that/i.test(said);
@@ -539,10 +556,11 @@ if (typeof document !== 'undefined') {
         if (!d || typeof d.reply !== 'string') throw new Error('bad');
         var out = d.reply;
         // the website wins: a reply with a price or allowance that isn't on it is swapped for the site's own answer
-        if (!d.captured && !chatAgrees(out, window.__tsChatFaq, typed)) out = plain((known.none ? window.__tsChatFind('what does it cost') : known).a);
+        if (!d.captured && !chatAgrees(out, window.__tsChatFaq, typed)) out = plain(!known.none ? known.a : /\$|\b(price|cost|fee|minutes|month)/i.test(out) ? window.__tsChatFind('what does it cost').a : "That's one for our team to go over with you. Want us to call or text you?");
         // a reply that just stops still offers the call or text back
-        if (!d.captured && !captured && out.indexOf('?') < 0 && !chatIsNo(text) && !/\b(thanks|thank you)\b/i.test(text)) out += ' Want us to call or text you and go over it?';
-        asking = !d.captured && /\b(your|the best|a good|full|business) (full |first |last |best |business |phone |cell |email |good )*(name|number|email|phone)\b[^.!]*\?|is that ok\?|(look|looks|sound|sounds|is that|is this|all) (all )?(right|correct|good)\?/i.test(out);
+        if (!asking && !d.captured && !captured && out.indexOf('?') < 0 && !chatIsNo(text) && !/\b(thanks|thank you)\b/i.test(text)) out += ' Want us to call or text you and go over it?';
+        // once the AI starts taking details it finishes, until they're saved or the visitor says no
+        asking = !captured && !d.captured && !chatIsNo(text) && (asking || /\b(your|full|first|last|business|best|good|callback) (full |first |last |best |business |phone |cell |email |company |contact |good )*(name|number|email( address)?)\b[^.!]*\?|\bcan we text you at\b/i.test(out));
         turns.push({ role: 'assistant', content: out.slice(0, 1000) });
         bubble.innerHTML = window.__tsChatEscape(out).replace(/\n/g, '<br>')
           .replace(/topshelfsolutions\.io\/booking/g, '<a href="booking.html">topshelfsolutions.io/booking</a>');
@@ -554,6 +572,8 @@ if (typeof document !== 'undefined') {
       .catch(function () {
         aiDown = true;
         bubble.remove();
+        // the AI dropped out while taking details: carry on here, with what they already told us
+        if (asking) { asking = false; start('From the chat: ' + typed.trim().slice(0, 600)); return; }
         scripted(text);
       });
   };

@@ -139,7 +139,7 @@ CONCIERGE = "assets/site/concierge.js"
     ("I want to get a demo", True),
     ("sign me up", True),
     ("Request a call", True),
-    ("Don't call me, just email", False),
+    ("Don't call me, just email", True),
 ])
 def test_concierge_wants_capture(text, want):
     assert js(CONCIERGE, f"wantsCapture({json.dumps(text)})") is want
@@ -201,3 +201,14 @@ def test_forms_post_same_origin_only_on_localhost(host, origin, want):
 ])
 def test_contact_form_sends_only_from_the_live_site(host, live):
     assert js("assets/site/contact.js", f"isLiveHost({json.dumps(host)})") is live
+
+
+def test_concierge_phrases():
+    """Buyers are never joked at, consoled or refused; crisis, off-topic and wrong-price replies are caught."""
+    faq = (build.ROOT / "faq.html").read_text(encoding="utf-8")
+    ld = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', faq, re.S)]
+    items = [n for d in ld for n in (d.get("@graph") or [d]) if n.get("@type") == "FAQPage"][0]["mainEntity"]
+    pairs = [{"q": i["name"], "a": i["acceptedAnswer"]["text"]} for i in items]
+    out = subprocess.run(["node", (build.ROOT / "scripts/tests/chat_phrases.js").as_posix()], input=json.dumps(pairs),
+                         capture_output=True, text=True, encoding="utf-8")
+    assert out.returncode == 0, out.stdout + out.stderr
