@@ -69,4 +69,5 @@ a.nw{white-space:nowrap;color:inherit}
 .rp>.rp-pin{position:sticky;top:var(--rpt,0)}
 .rp .rp-row{overflow-y:hidden!important;scroll-snap-type:none!important;scrollbar-width:none!important;overscroll-behavior-x:contain;padding-bottom:4px!important}
 .rp .rp-row::-webkit-scrollbar{display:none}
+.rp-fit .h-rv{transform:none!important;transition:none!important}
 .rp-off{transition:opacity .25s!important}.rp-cut .rp-off{opacity:0!important}

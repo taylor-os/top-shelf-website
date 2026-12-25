@@ -99,25 +99,26 @@ items.filter(i=>i.row).forEach(it=>it.el.addEventListener('scroll',()=>{if(side(
 // Scrolling down holds the row still on the screen and moves its cards sideways, one pixel for one, until the last card; then the page
 // goes on. The section gets the row's sideways length as extra height (.rp::after) and its content sticks (.rp-pin), so it is ordinary
 // scrolling: nothing is blocked, and a sideways swipe still works (the page then moves to the matching spot, unseen).
-//   data-rp-fig="310"   the row's picture height, --rpf: on a short screen it shrinks until a whole card fits
+//   data-rp-fig="310"   the row's picture height in pixels, or the picture itself (".sel"); on a short screen --rpf shrinks it until a whole card fits
 //   data-rp-btn=".sel"  the Play button sits at the right of this line instead of under the header
 //   data-rp-from=".sel" hold from this element down to the row (a preview above its picker)
 // A screen too short for a whole card keeps the plain swipe row.
 const HD=document.querySelector('.hd'),ruler=document.createElement('div');ruler.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(ruler);
 const small=()=>ruler.offsetHeight||innerHeight;   // the window with a phone's address bar showing, so nothing shifts when it hides
 function fit(it){const el=it.el,sec=el.closest('section'),pin=[...sec.children].find(c=>c.contains(el));
-  it.pin=null;sec.classList.remove('rp','rp-tight','rp-cut');['--rpo','--rpt','--rpf'].forEach(v=>sec.style.removeProperty(v));el.classList.remove('rp-row');pin.classList.remove('rp-pin');
+  it.pin=null;sec.classList.remove('rp','rp-tight','rp-tiny','rp-cut');['--rpo','--rpt','--rpf'].forEach(v=>sec.style.removeProperty(v));el.classList.remove('rp-row');pin.classList.remove('rp-pin');
   sec.querySelectorAll('.rp-off').forEach(e=>e.classList.remove('rp-off'));
   if(!on(it)||el.scrollWidth-el.clientWidth<40)return;
-  const from=el.dataset.rpFrom&&sec.querySelector(el.dataset.rpFrom)||el,F=+el.dataset.rpFig||0,hd=HD.offsetHeight-14,room=small()-hd-12;
+  const from=el.dataset.rpFrom&&sec.querySelector(el.dataset.rpFrom)||el,fg=el.dataset.rpFig,F=+fg||fg&&sec.querySelector(fg).offsetHeight||0,hd=HD.offsetHeight-14,room=small()-hd-12;
   const tall=()=>el.getBoundingClientRect().bottom-from.getBoundingClientRect().top;
-  sec.classList.add('rp');el.classList.add('rp-row');let h=tall();
-  if(h>room){sec.classList.add('rp-tight');h=tall();if(h>room&&F){const f=Math.floor(F-(h-room));if(f>=130){sec.style.setProperty('--rpf',f+'px');h=tall()}}}
-  if(h>room+4){sec.classList.remove('rp','rp-tight');sec.style.removeProperty('--rpf');el.classList.remove('rp-row');return}
+  sec.classList.add('rp','rp-fit');el.classList.add('rp-row');let h=tall();   // .rp-fit: measured without the reveal's 28px slide
+  if(h>room){sec.classList.add('rp-tight');h=tall();
+    if(h>room&&F){if(F-(h-room)<130){sec.classList.add('rp-tiny');h=tall()}const f=Math.floor(F-(h-room));if(f>=120){sec.style.setProperty('--rpf',f+'px');h=tall()}}}
+  if(h>room+4){sec.classList.remove('rp','rp-tight','rp-tiny','rp-fit');sec.style.removeProperty('--rpf');el.classList.remove('rp-row');return}
   const P=pin.getBoundingClientRect(),whole=P.height<=room,a=whole?0:from.getBoundingClientRect().top-P.top,t=Math.round(hd+(room-(whole?P.height:h))/2-a);
   // when the heading doesn't fit too, it fades as the row takes its place, so no half line of it shows under the header
   if(!whole)for(let e=from;e!==pin;e=e.parentElement)for(let q=e.previousElementSibling;q;q=q.previousElementSibling)q.classList.add('rp-off');
-  const over=el.scrollWidth-el.clientWidth;sec.style.setProperty('--rpo',over+'px');sec.style.setProperty('--rpt',t+'px');pin.classList.add('rp-pin');
+  const over=el.scrollWidth-el.clientWidth;sec.style.setProperty('--rpo',over+'px');sec.style.setProperty('--rpt',t+'px');pin.classList.add('rp-pin');sec.classList.remove('rp-fit');
   it.x=el.scrollLeft;it.pin={sec,over,whole,off:parseFloat(getComputedStyle(sec).paddingTop)-t}}
 let shape='';
 function refit(){const k=[innerWidth,small(),R.classList.contains('hm')].join();if(k===shape)return;shape=k;const y=scrollY;rows.forEach(fit);if(scrollY!==y)scrollTo({top:y,behavior:'instant'});ride()}

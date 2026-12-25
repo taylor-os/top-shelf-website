@@ -299,6 +299,8 @@ html:not(.hm) .h-tps{padding-top:10px}
 .rp-tight .h-pcard p,.rp-tight .h-tp li{font-size:15px;line-height:1.38}
 .rp-tight .h-pcard p{margin-bottom:8px}.rp-tight .h-pcard .h-pp{margin:4px 0 8px}.rp-tight .h-pcard .h-pk{margin-bottom:6px;font-size:12px}
 .rp-tight .h-tp li{margin:5px 0}.rp-tight .h-tp h3{margin-bottom:6px;font-size:22px}.rp-tight .h-tps{padding-top:4px!important}
+.rp-tiny .h-pcard p{font-size:14px;line-height:1.32;margin-bottom:6px}.rp-tiny .h-pcard .h-pname{font-size:22px}.rp-tiny .h-pcard .h-pf{font-size:12.5px}.rp-tiny .h-pcard .h-more{margin-top:0}
+html:not(.hm) .rp-tight .h-tp .h-lap>.h-chip{left:50%;right:auto;width:max-content;transform:translateX(-50%);white-space:nowrap}
 html:not(.hm) .rp-tight .h-prow .h-pfig{height:var(--rpf,310px);margin-bottom:14px}
 html:not(.hm) .rp-tight .h-prow .h-ph-tall{height:min(240px,var(--rpf,310px) - 40px)}
 html:not(.hm) .rp-tight .h-prow .h-pfig>.h-lap,html:not(.hm) .rp-tight .h-prow .h-duo{width:min(100%,400px,(var(--rpf,310px) - 64px)*1.98)}
