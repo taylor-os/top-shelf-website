@@ -271,3 +271,30 @@ def test_concierge_phrases():
     out = subprocess.run(["node", (build.ROOT / "scripts/tests/chat_phrases.js").as_posix()], input=json.dumps(pairs),
                          capture_output=True, text=True, encoding="utf-8")
     assert out.returncode == 0, out.stdout + out.stderr
+
+
+@pytest.mark.parametrize("text", [
+    "we tried the other CRM, yours looks better", "actually the last company we used ripped us off", "we use the other guys right now",
+    "I want the new phone line too, call it a deal", "we call our customers from the office", "I only use texts at the office", "can I text the office?",
+])
+def test_concierge_chat_is_not_a_switch(text):
+    assert js(CONCIERGE, f"onlyPicks({json.dumps(text)})") is False
+
+
+@pytest.mark.parametrize("text", ["use the office one instead", "call me at the office number instead", "can you call the second one?", "actually 972-555-0122 is better"])
+def test_concierge_a_switch(text):
+    assert js(CONCIERGE, f"onlyPicks({json.dumps(text)})") is True
+
+
+@pytest.mark.parametrize("text,want", [
+    ("Smith Auto Shop 940-555-0100", "Smith Auto Shop"), ("Jane Best 940-555-0100", "Jane Best"), ("my shop 940-555-0100", ""),
+    ("my personal number is 940-555-0100", ""), ("ask for Bob 940-555-0100", "Bob"),
+])
+def test_concierge_names_that_end_like_a_label(text, want):
+    assert js(CONCIERGE, f"withoutContact({json.dumps(text)})") == want
+
+
+@pytest.mark.parametrize("text", ["What does the CRM do?", "How does the phone line work?", "what is ledgerpro"])
+def test_concierge_product_question_is_not_a_yes_or_no_faq(text):
+    faq = [{"q": "Do I need the CRM?", "a": "Yes."}, {"q": "Does it work on my phone?", "a": "Yes."}, {"q": "How much is LedgerPro?", "a": "$50"}]
+    assert js(CONCIERGE, f"faqMatch({json.dumps(text)}, {json.dumps(faq)})") is None
