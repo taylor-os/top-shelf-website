@@ -41,7 +41,7 @@ function chatFindContact(text) {
 // Anything about cards, quotes, cancelling, setup or their customers is not one of these, even with a price word in it.
 function chatInstant(text) {
   var t = String(text || '').toLowerCase().replace(/[\u2018\u2019]/g, "'");
-  if (/\b(don'?t (want|like|need|use)|do not (want|like|need)|without|no|not want|hate|dislike|skip|turn off)\b( \w+){0,3} (ai|a\.i\.|robots?)\b/.test(t)) return 'noai';
+  if (/\b(don'?t (want|like|need|use)|do not (want|like|need)|without|no|not want|hate|dislike|skip|turn off)\b(?! (idea|extra|charge))( \w+){0,2} (ai|a\.i\.|robots?)\b|\bturn (the |your )?ai( receptionist)? off\b/.test(t)) return 'noai';
   if (/\b(cards?|process\w*|cancel\w*|set ?up|save|refund\w*|quot\w+|estimat\w+|invoic\w+|install\w*|customers?|clients?|rate us|deposits?|quo|nextiva|ringcentral)\b/.test(t)) return '';
   if (/\b(price|prices|pricing|how much (is|are|do|does|for|would|will)|what (does|do|would|will) .{0,30}cost|what'?s? (is )?the cost|your cost|monthly cost|how many (talk |ai )?(minutes|texts) (do|are|come|does)|(more|extra|over on|run out of|use up) (my )?(talk |ai )?(minutes|texts)|go over (my|the|on)|overages?)\b/.test(t)) return 'price';
   return '';
@@ -301,7 +301,8 @@ if (typeof document !== 'undefined') {
       lead.step = 31; ask(CONSENT_HTML, 450); return;
     }
     if (lead.step === 31) { ask("Tick the box above if you're OK with texts, then press Continue."); return; }
-    if (lead.step === 35) { lead.back = /text/i.test(text) && !/(don['\u2019]?t|not?)\s+(a\s+)?text/i.test(text) ? 'Text' : 'Call'; lead.step = 4; window.__tsChatSetQuick([]); askNeed(); return; }
+    if (lead.step === 35) { if (/(don['\u2019]?t|do not|not?|stop)\s+(send\s+|want\s+)?(me\s+)?(a\s+|any\s+)?text/i.test(text)) lead.sms = false; // they changed their mind about texts
+      lead.back = !lead.sms ? 'Call' : /text/i.test(text) && !/(don['\u2019]?t|not?)\s+(a\s+)?text/i.test(text) ? 'Text' : 'Call'; lead.step = 4; window.__tsChatSetQuick([]); askNeed(); return; }
     if (lead.step === 4) { lead.need = [lead.need, text.trim(), lead.back ? lead.back + ' back' : ''].filter(Boolean).join('\n'); lead.step = 0; submit(); return; }
   }
 
@@ -309,7 +310,7 @@ if (typeof document !== 'undefined') {
   // for when the AI assistant below can't be reached.
   function scripted(text) {
     // a yes to our offer, or a number in the message, starts the details questions
-    if (chatFindContact(text) || /^\s*(yes|yeah|yep|yup|ya|sure|ok|okay|please|definitely|absolutely|sounds good|go ahead|let['\u2019]?s do it)\b[^?]{0,24}$/i.test(text)) { start(chatFindContact(text) ? text.trim() : ''); return; }
+    if (chatFindContact(text) || /^\s*(yes|yeah|yep|yup|ya|sure|ok|okay|please|definitely|absolutely|sounds good|go ahead|let['\u2019]?s do it)\b(?!.*\b(how|what|when|where|why|who|does|can)\b)[^?]{0,24}$/i.test(text)) { start(chatFindContact(text) ? text.trim() : ''); return; }
     var res = window.__tsChatRespond(text); // renders the answer
     window.__tsChatSetQuick([window.__tsChatDefaultQuick[0]]);
     if (res && (res.cap || chatWantsCapture(text))) { setTimeout(function () { if (!lead.active) start(''); }, 1500); }
