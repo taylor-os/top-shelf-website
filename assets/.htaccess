@@ -4,3 +4,9 @@
     Header set Cache-Control "no-cache, must-revalidate, no-transform"
   </FilesMatch>
 </IfModule>
+# The sample app's screens load inside our pages; they are not pages of their own in search results.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+</IfModule>
