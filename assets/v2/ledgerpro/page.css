@@ -164,3 +164,4 @@ html.hrv .in .l-x circle,html.hrv .in .l-x path{stroke-dashoffset:0}
 @media (max-height:800px){html.hm .l-tabs{margin:16px 0 12px}html.hm .l-tabs li{padding:5px 0 5px 18px;font-size:16px}}
 .l-tabs li:hover{opacity:.85}.l-tabs button:focus-visible{outline:2px solid #E8C98A;outline-offset:4px;border-radius:3px}
 .l-feed{background:linear-gradient(#0B0906,#ece2cf 64px,#ece2cf calc(100% - 100px),#0B0906)}
+@media (max-height:790px){html.hm .l-fcol{top:92px;bottom:70px}html.hm .l-fcol .h-eb{margin-bottom:8px}html.hm .l-fcol .h-h2{font-size:clamp(28px,2.7vw,38px)}html.hm .l-fcol .l-tabs{margin-top:16px;margin-bottom:14px}html.hm .l-fcol .l-fp p,html.hm .l-fcol .l-fp li{font-size:15px;line-height:1.45}}

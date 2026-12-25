@@ -79,7 +79,7 @@ M.layout=()=>{const W=innerWidth,H=innerHeight,pad=W>=1600?48:32,colW=Math.round
   const cx=aL+aW/2,cy=aT+aH/2;M.devs.forEach(d=>{d.style.left=Math.round(cx-d.offsetWidth/2)+'px';d.style.top=Math.round(cy-d.offsetHeight/2)+'px'});
   M.box.style.setProperty('--tph',Math.max(...M.tps.map(e=>e.offsetHeight))+'px');M.spot.style.transform=`translate3d(${Math.round(cx-500)}px,${Math.round(cy-500)}px,0)`};
 // each change turns the device edge-on and the next one turns in from the other side, the way the hero swaps laptop and phone
-M.render=p=>{const e=[0,1,2].map(i=>ease(map(p,i+.62,i+1)));
+M.render=p=>{const e=[0,1,2].map(i=>ease(map(p,i+.72,i+.96)));
   M.devs.forEach((d,k)=>{const ein=k?e[k-1]:1,eout=k<3?e[k]:0,show=ein>=.5&&eout<.5;d.style.visibility=show?'visible':'hidden';if(!show)return;
     const ang=ein<1?-90+(ein-.5)*180:eout*180;d.style.transform=Math.abs(ang)<.01?'none':`perspective(1700px) rotateY(${ang.toFixed(2)}deg)`;
     M.shade[k].style.opacity=(Math.abs(Math.sin(ang*Math.PI/180))*.6).toFixed(3)});

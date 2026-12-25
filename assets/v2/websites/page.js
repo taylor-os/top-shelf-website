@@ -63,7 +63,7 @@ N.layout=()=>{const W=innerWidth,H=innerHeight,pad=W>=1600?48:32,colW=Math.round
   N.box.style.setProperty('--ich',Math.max(...N.cards.map(c=>c.offsetHeight))+'px');
   N.spot.style.transform=`translate3d(${Math.round(N.cx-600)}px,${Math.round(N.cy-500)}px,0)`;N.W=W;N.nsz=N.names.map(n=>[n.offsetWidth,n.offsetHeight]);
   // the pips sit just under the laptop, and the booking section slides up over the empty band left below them (the last site's background is the booking's own, so there's no seam)
-  const pin=N.stage.parentElement,pt=pin.getBoundingClientRect().top,pp=N.pips[0].parentElement;pp.style.top=Math.round(N.stage.offsetTop+N.stage.offsetHeight+22)+'px';pp.style.bottom='auto';
+  const pin=N.stage.parentElement,pt=pin.getBoundingClientRect().top,pp=N.pips[0].parentElement;pp.style.top=Math.round(Math.min(H-50,Math.max(N.stage.offsetTop+N.stage.offsetHeight,N.box.getBoundingClientRect().bottom-pt)+22))+'px';pp.style.bottom='auto';
   const ib=Math.max(...[N.stage,pp,N.box].map(e=>e.getBoundingClientRect().bottom-pt))+18;N.sec.nextElementSibling.style.marginTop=-Math.max(0,Math.round(H-ib))+'px'};
 const wipe=(img,v)=>{img.style.visibility=v>0?'visible':'hidden';img.style.clipPath=v>0&&v<1?`inset(${((1-v)*100).toFixed(2)}% 0 0 0)`:''};
 N.render=p=>{const t=[0,1,2].map(i=>ease(map(p,i+.55,i+1))),tp=[0,1,2].map(i=>ease(map(p,i+.64,i+1.06)));
