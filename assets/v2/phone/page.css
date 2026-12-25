@@ -109,6 +109,8 @@ html.pm .p-story>.p-pin{position:sticky;top:0;height:100vh;height:100svh;overflo
 html.pm .p-story .p-pin::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 html.pm .p-bgs{display:block;position:absolute;inset:0;z-index:0}
 html.pm .p-bgs i{position:absolute;inset:0;opacity:0}html.pm .p-bgs i:first-child{opacity:1}
+/* same as the hero stage: the backdrop runs on under a phone's address bar */
+@supports (height:100lvh) and (overflow:clip){@media (pointer:coarse){html.pm .p-story{overflow:clip}html.pm .p-story>.p-pin{overflow:visible}html.pm .p-bgs,html.pm .p-story .p-pin::before{bottom:calc(100svh - 100lvh - 60px)}}}
 html.pm .p-story .p-spot{display:block;position:absolute;z-index:1;left:0;top:0;width:1100px;height:1100px;pointer-events:none;background:radial-gradient(closest-side,rgba(201,168,106,.24),rgba(201,168,106,.07) 55%,transparent)}
 html.pm .p-open{position:absolute;z-index:4;left:0;right:0;top:clamp(96px,13vh,150px);margin:0 auto}
 html.pm .p-scol{display:block;position:absolute;z-index:3;left:var(--pad);top:30vh;width:var(--colw,380px)}

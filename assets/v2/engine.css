@@ -11,6 +11,8 @@ a{color:inherit}
 
 .vt{position:relative;min-height:100svh;background:#0B0906}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+/* phones: when the address bar slides away the screen gets taller than the stage, so the backdrop runs on under it; .vt trims it at the end */
+@supports (height:100lvh) and (overflow:clip){@media (pointer:coarse){.vt{overflow:clip}.stage{overflow:visible}.stage>.bg,.stage>.bgs,.stage>.grain{bottom:calc(100svh - 100lvh - 60px)}}}
 .bg{position:absolute;inset:0;opacity:0}
 .bg:first-child{opacity:1}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
