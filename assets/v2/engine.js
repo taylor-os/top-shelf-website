@@ -131,7 +131,7 @@ if(C.device==='swap'){
   const capH=()=>{const r=document.documentElement.style;r.setProperty('--capH',Math.max(...(C.rv?caps:[...st.querySelectorAll('.cap,.intro')]).map(e=>e.offsetHeight))+'px');r.setProperty('--capD',Math.max(...[...caps,...(lcap?[lcap]:[]),...(C.brand?[intro]:[])].map(e=>e.offsetHeight+(e===intro?20:0)))+'px')};
   // A: how far right of centre the laptop starts, so it sits beside the opening text at 78% size
   function side(){if(C.side&&SW)SH=C.brand?0:Math.max(0,innerWidth/2-32-S0*.56*SW.L.offsetWidth)}side();addEventListener('resize',side);
-  SW.build();document.fonts.ready.then(()=>{capH();geo();fits()});addEventListener('resize',fits);addEventListener('resize',()=>{capH();geo();if(SW.small()!==SW.was||C.rv&&SW.m!==SW.sm){SW.build();frame()}});
+  SW.build();document.fonts.ready.then(()=>{capH();geo();fits()});addEventListener('resize',fits);new ResizeObserver(()=>{fits();frame()}).observe(document.querySelector('.hd'));addEventListener('resize',()=>{capH();geo();if(SW.small()!==SW.was||C.rv&&SW.m!==SW.sm){SW.build();frame()}});
 }
 // only the live screen at the end is clickable, so its "look around" tip is the only one shown
 st.addEventListener('load',e=>{const f=e.target;if(f.tagName!=='IFRAME')return;
