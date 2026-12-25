@@ -311,7 +311,7 @@ if (typeof document !== 'undefined') {
   if (document.getElementById('tsChatFab')) return;
   var fab = document.createElement('button');
   fab.className = 'tsc-fab'; fab.id = 'tsChatFab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Chat with Top Shelf');
-  fab.innerHTML = '<svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+  fab.innerHTML = '<svg viewBox="2.4 2.4 19.2 19.2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg><span class="tsc-logo"></span>';
   var panel = document.createElement('section');
   panel.className = 'tsc-panel'; panel.id = 'tsChatPanel'; panel.setAttribute('aria-label', 'Top Shelf assistant');
   panel.innerHTML =

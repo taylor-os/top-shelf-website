@@ -6,8 +6,11 @@
   --disp:inherit;--body:inherit;box-sizing:border-box}
 .tsc-panel *,.tsc-panel *::before,.tsc-panel *::after{box-sizing:border-box}
 html.mopen .tsc-fab{display:none!important}
-.tsc-fab{position:fixed;right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);z-index:88;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--btn);color:var(--btn-ink);border:1px solid rgb(var(--hi-rgb) / .6);box-shadow:0 12px 30px -10px var(--glow);transition:transform .2s}
-.tsc-fab:hover{transform:translateY(-2px) scale(1.03)}
+.tsc-fab{position:fixed;right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);z-index:88;width:66px;height:66px;padding:0;border:0;border-radius:50% 50% 50% 12px;display:grid;place-items:center;cursor:pointer;background:none;color:var(--btn-ink);transition:transform .2s}
+/* a speech bubble with the Top Shelf mark in it: gold with a dark mark, or dark with the mark in its own colours over gold and cream (.on-gold) */
+.tsc-fab>*{grid-area:1/1}.tsc-fab svg{width:100%;height:100%;overflow:visible;fill:var(--btn);stroke:rgb(var(--hi-rgb));stroke-width:.7;filter:drop-shadow(0 8px 12px rgb(0 0 0 / .4))}
+.tsc-logo{width:36px;height:41px;translate:1px -2px;background:currentColor;-webkit-mask:url(../a/logo-mark-160.webp) center/contain no-repeat;mask:url(../a/logo-mark-160.webp) center/contain no-repeat}
+@media (hover:hover){.tsc-fab:hover{transform:scale(1.04)}}
 .tsc-fab:focus-visible,.tsc-head button:focus-visible,.tsc-quick button:focus-visible,.tsc-foot button:focus-visible,.tsc-go:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .tsc-panel{position:fixed;right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);z-index:91;width:min(380px,calc(100vw - 2rem));height:min(560px,calc(100vh - 2rem));display:none;flex-direction:column;background:var(--surf);color:var(--text);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;box-shadow:0 24px 60px -16px rgb(0 0 0 / .55);font-family:var(--body)}
 .tsc-panel.open{display:flex}
@@ -36,3 +39,15 @@ html.mopen .tsc-fab{display:none!important}
 .tsc-go{margin-top:.6rem;background:var(--btn);color:var(--btn-ink);border:none;border-radius:10px;min-height:40px;padding:0 1rem;font:inherit;font-weight:600;cursor:pointer}
 .tsc-go:disabled{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){.tsc-fab,.tsc-typing span{transition:none;animation:none}}
+/* the industries page keeps a strip of links along the bottom of small screens: the bubble sits above it all the way down */
+@media (max-width:999px){body:has(.i-idx) .tsc-fab{bottom:calc(44px + clamp(1rem,3vw,2rem))}body:has(.i-idx) .foot{padding-bottom:150px}}
+@media (max-width:760px){.tsc-fab{right:12px;bottom:12px;width:58px;height:58px}.tsc-logo{width:32px;height:36px}
+  body:has(.i-idx) .tsc-fab{bottom:56px}
+  /* the home page's opening scenes: words and the progress line end clear of the bubble */
+  html.rv .vt .cap{bottom:76px}html.rv .vt .cap p{line-height:1.44}
+  html.rv .dev.swap{top:calc((100svh - 26px - var(--capH,140px))/2)}html.rv .spin>.ph{height:min(600px,calc(100svh - 178px - var(--capH,140px)))}
+  html.rv .vt .mctas .cta-note{text-align:left;padding-right:72px}
+  html.rv .prog,html.rv .segs{right:88px}}   /* the riding mark: engine.js, 106px */
+/* wider screens: the last opening scene's buttons and note, the progress line, and the industries strip end left of the bubble */
+@media (min-width:761px){html.rv .vt .ctas,html.rv .prog,html.rv .segs{right:122px}}
+@media (min-width:1000px){.i-idx .i-ainote{padding-right:122px}.i-idx .i-idxin{margin-right:104px;padding-right:14px}}

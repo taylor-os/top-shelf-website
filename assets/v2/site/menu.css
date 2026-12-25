@@ -62,7 +62,7 @@ a.nw{white-space:nowrap;color:inherit}
 /* the closing picture stays on the screen, and the chat button never sits on the last words */
 @media (min-width:761px) and (max-width:1319px){.h-sec.h-close .h-duo .h-ph{right:1%}}
 .foot{padding-bottom:104px}
-.tsc-fab.on-gold{background:#16100a;color:#E8C98A;border-color:rgba(232,201,138,.5)}
+.tsc-fab.on-gold svg{fill:#16100a;stroke:#E8C98A}.tsc-fab.on-gold .tsc-logo{background:url(../a/logo-mark-160.webp) center/contain no-repeat;-webkit-mask:none;mask:none}
 
 /* phones: scrolling down moves a card row sideways to its last card, then the page goes on (site/autoplay.js) */
 .rp::after{content:"";display:block;height:var(--rpo,0)}
