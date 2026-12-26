@@ -4,8 +4,8 @@ P = dict(
  title="All-in-One CRM: 25 Features Marked Yes, Add-on or No | Top Shelf",
  desc="See what our all-in-one CRM covers for $99 a month, what costs extra and what we don't do at all. 25 features, each marked yes, add-on or no, plus a live sample.",
  hero=dict(kind="app", biz="electrical", tab="Today",
-  h1="An all-in-one CRM, with the “no” column showing.",
-  lede="Sixteen of the 25 features below are in the price, six are add-ons and three we don't do. Read the list first, then click through the sample to see how the yeses look.",
+  h1="An all-in-one CRM with 16 tools in the $99.",
+  lede="Customers, calendar, estimates, invoices, card payments and 11 more are in the price. Click through them in the sample. Under it, all 25 things owners ask for are marked yes, add-on or no.",
   price="**$99 a month** for 1 to 10 people. Every add-on has its price next to it."),
  body=[
   ("table", dict(h="All 25, one line each.", lede="This is the list for a company that sends people out to customers. Other kinds of business get a different set, covered further down.", us=0, bg="slate",
@@ -47,10 +47,10 @@ P = dict(
     "The catch is depth. A company that only makes calendars will usually make a deeper calendar. You're trading some of that for not copying an address into four places.",
     "## Do you really need a CRM in 2026?",
     "Count how many places you look to answer “what did we do for her last time, and did she pay?” One place means you're fine. If it's a phone, a folder and a person who's out sick, an all-in-one CRM for a small business earns its price."],
-   box=dict(no=True, h="Also not in ours", li=["An online store or cash register", "A page where home-service customers choose an open time", "Jobs that repeat themselves on the calendar", "Sending purchase orders to your supplier for you", "An app that works without a signal"]))),
-  ("pick", dict(h="Separate tools can be the right call.", bg="brown", pick=[
-    dict(h="Keep separate tools when", price="You love most of them", p="One is doing something special, like a trade program your whole shop depends on. Replacing it to save a login is a bad deal."),
-    dict(us=True, h="Go all-in-one when", price="$99 a month for up to 10", p="You pay for three or four apps, nobody opens half of them, and the same customer is spelled two ways.")])),
+   box=dict(no=True, h="What it doesn't do", li=["An online store or cash register", "A page where home-service customers choose an open time", "Jobs that repeat themselves on the calendar", "Sending purchase orders to your supplier for you", "An app that works without a signal"]))),
+  ("pick", dict(h="One login, or four of them.", bg="brown", pick=[
+    dict(us=True, h="Go all-in-one when", price="$99 a month for up to 10", p="You pay for three or four apps, nobody opens half of them, and the same customer is spelled two ways."),
+    dict(h="Keep one outside when", price="It does something special", p="A trade program your whole shop depends on can stay. Run the customers, the calendar and the bills here, and leave that one where it is.")])),
   ("rows", dict(h="If you don't send trucks.", bg="blue", lede="Your yes and no list is different. Ask us for it by kind of business.", rows=[
     ("Salons, spas and barbers", "Clients choose their own open time, and there's a checkout with tips. See the [[/software/spa-software|spa version]]."),
     ("Used-car lots", "Inventory, VIN fill-in and deal sheets take the place of the estimate and dispatch screens. That's on [[/software/crm-for-car-dealership|the dealer page]]."),
@@ -60,12 +60,12 @@ P = dict(
  ],
  faqh="All-in-one CRM questions",
  faq=[
-  ("What is the best all-in-one CRM?", "The one whose missing pieces you don't need. Get the “no” list from each company before the demo. If you want deep email marketing and funnels, look at HighLevel. If you send people to jobs, look at field service tools, ours included."),
-  ("Is there any all-in-one CRM software available for a small team?", "Plenty. HubSpot, HighLevel, Jobber and Housecall Pro all bundle several tools. We compare the first two on [[/alternatives/gohighlevel-vs-hubspot|GoHighLevel vs HubSpot]], with prices."),
+  ("What is the best all-in-one CRM?", "The one whose missing pieces you don't need. Ours is made for companies that send people to customers, and its three missing pieces are at the bottom of the table above. Ask every company for that list before the demo. HighLevel leans more toward email marketing and funnels."),
+  ("Is there any all-in-one CRM software available for a small team?", "Yes. Ours is one price for up to 10 people, so a team of three can add a part-timer and pay the same. HubSpot, HighLevel, Jobber and Housecall Pro bundle several tools too. We compare the first two on [[/alternatives/gohighlevel-vs-hubspot|GoHighLevel vs HubSpot]], with prices."),
   ("What will I still pay for somewhere else?", "Payroll, email and documents, your tax return, and hosting if you have a website. If you sell off a shelf, add a register."),
   ("How much does everything together cost?", "For up to 10 people, the CRM, phone line and bookkeeping come to $248 a month. A website is $499 once on top of that. You can start with the $99 and add the others later."),
   ("Can I use half of it?", "Yes. Plenty of the list can sit untouched. We can hide screens you don't want during setup, and it's the same price."),
-  ("What if one part isn't good enough for us?", "Keep your own tool for that part. The CRM doesn't mind if you never send an invoice from it. We'd rather you found that out by clicking the sample than after moving in."),
+  ("What if one part isn't good enough for us?", "Use the rest and keep your own tool for that part. Nothing breaks if you never send an invoice from here. Open that screen in the sample now, so you know before you move in."),
   ("Is it hard to get out of one big system?", "It can be, so ask everyone. With us there's no contract. Give 30 days' notice and your data goes with you at no charge.")],
  more=["/features/business-management-software-for-small-business", "/features/custom-crm", "/features/crm-for-small-business", "/alternatives/gohighlevel-alternative", "/features/text-to-pay", "/business-phone/crm-with-calling"],
  close=dict(h="Find your must-have on the list.", p="Tell us the one feature you can't lose. We'll show it to you working, or tell you it isn't there, before you spend any time moving in."))

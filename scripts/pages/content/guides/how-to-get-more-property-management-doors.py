@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="pick", biz="property", tab="Customers",
   h1="How to get more property management doors, eight ways.",
   lede="Start with the owners who already trust you, because that costs a phone call. Then work outward. Most owners say “not now” the first time, so whoever remembers to call in June gets the building.",
-  price="**The guide is free.** The CRM that remembers June is $99 a month for up to 10 people.",
+  price="**$99 a month** for the CRM that remembers June, for up to 10 people. The guide is free.",
   note="No form to read this. The scripts are below, ready to copy.",
   pick=[dict(h="You have an afternoon", price="$0", p="Call three owners you already work for. Ask what else they own and who they know. Then fill in your Google listing."),
         dict(h="You have a month", price="Printing and stamps", p="Pick two streets of small rentals. Look up the owners, write to them, and write again."),
@@ -67,7 +67,7 @@ P = dict(
   ("How many doors can one property manager handle?", "It depends on the buildings more than the count. A street of newer houses can be quieter than one old apartment building. Write down calls and work orders for two weeks, then see how full the week is."),
   ("Should I text owners from a list I bought?", "No. Texting people who never agreed to hear from you can get you in legal trouble. Write or call, follow the do-not-call rules, and ask if you can text them after that."),
   ("Can I grow by buying another manager's doors?", "Yes, especially from someone retiring. Read the agreements first, because many let owners cancel, and plan for some to go. Have a lawyer look at the deal."),
-  ("What does your CRM not do for property managers?", "It doesn't collect rent, run lease accounting or pay owners out. Keep the system you have for that. Ours holds the people, the calls and the [[/features/work-order-software|work orders]]."),
+  ("Does your CRM replace my property management software?", "It works beside it. Ours holds the owners you're courting, the calls, the repairs and the [[/features/work-order-software|work orders]]. Collecting rent, lease accounting and paying owners stay in the system you have now, because ours doesn't do those."),
   ("What if an owner calls while I'm walking a building?", "With the phone line, an AI receptionist can take a message and make you a call-back task. Hear a sample on our [[/answering/property-management-answering-service|property management answering page]].")],
  more=["/answering/property-management-answering-service", "/features/work-order-software", "/features/custom-crm", "/web-design/small-business-website-design", "/guides/how-to-get-more-google-reviews", "/guides/crm-examples"],
  close=dict(h="Start with the owners who said “later.”", p="Send us that list, even if it's on the back of an envelope. We'll load it free, call you, and set up a demo with your next calls already on it."))

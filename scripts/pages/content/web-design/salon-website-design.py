@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="salon",
   h1="Salon website design that shows who's behind the chair.",
   lede="Nobody moves to a new salon. They move to a new person, and they'd like to see her work first. Marlowe Hair, our sample, has four chairs, a price on every cut and a way to send in a photo before you commit.",
-  price="**$499 one time.** You own it. No monthly fee to us."),
+  price="**$499 one time.** You own it. No monthly fee to us, and the hosting bill comes from whichever host you pick."),
  body=[
   ("story", dict(site="salon", h="Five things a new client checks from the parking lot.", lede="Marlowe is pretend, and so are its four stylists. Tap a line to see that part.", steps=[
     ("Is it my kind of place?", "“Hair that still looks good in week six.” Then cuts, color and curls, Carrollton, four chairs, no double booking. If you hate being rushed, you're sold already.", "[data-sec=hero]"),
@@ -37,7 +37,7 @@ P = dict(
     ("She chose Lena, not “the salon”", "Holly has a cut at 9:00 and Claire has color at 10:00, both with Lena by name. A client booking online sees each stylist's own openings, up to two weeks ahead, and you can ask for a deposit.", "Calendar"),
     ("The color notes nobody loses", "Lightener, developer, minutes in foils. It's on her record for next time, along with “no bangs.”", "Clients", "open"),
     ("Who should be back about now", "Jordan's at five weeks for a men's cut. You can text him yourself, or turn on one that goes out when he's due. Texts need the phone line, $99 a month more.", "Today", "Waiting on you + Due back")])),
-  ("calc", dict(k="site", bg="slate", h="What you'd pay, with or without booking.", people=4, lede="Happy with Vagaro, Square or GlossGenius? Leave the boxes empty. We link your button to it and you're done at $499.")),
+  ("calc", dict(k="site", bg="slate", h="What you'd pay, with or without booking.", people=4, lede="Keep Vagaro, Square or GlossGenius if you like it. We link your button to it and you're done at $499. Tick the CRM box to have clients book through ours.")),
  ],
  faqh="Salon website questions",
  faq=[

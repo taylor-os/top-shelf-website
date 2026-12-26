@@ -17,7 +17,7 @@ P = dict(
          ["Photos on the job", "Not on the pages we read", "An add-on, or included from Plus at $399", "Included"],
          ["Trucks on a map", "$20 per vehicle, extra", "Add-on, price not shown", "No"],
          ["QuickBooks", "Syncs, from Essentials up", "Syncs with Online and Desktop", "No sync. Our own [[/ledgerpro.html|bookkeeping]] is $50 more"]],
-   note="Read December 26, 2026. Housecall Pro also mentions a package for HVAC, plumbing and electrical with no price on the page. Past 25 people, Service Fusion's flat price with unlimited users deserves a hard look. We'd quote you by phone.",
+   note="Read December 26, 2026. Housecall Pro also mentions a package for HVAC, plumbing and electrical with no price on the page. Past 25 people, or with a second location, call us for a price.",
    src=[("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/"), ("Housecall Pro vehicle GPS", "https://help.housecallpro.com/en/articles/6060351-vehicle-gps-tracking-overview"), ("Service Fusion pricing", "https://www.servicefusion.com/pricing")])),
   ("story", dict(biz="electrical", h="Seven in the morning to the last card payment.", lede="Diego is the master electrician. Hannah's a journeyman and Marcus runs the apprentice crew. Neil answers the phone. The texts in here use the phone line, $99 a month more.", steps=[
     ("7:00, what can't wait", "Rick's garage panel has been buzzing since last night, so he goes to the top. Leah texted the gate code for her charger. Neil deals with both before the first van's out of the lot.", "Today", "Needs attention + Next up"),
@@ -44,7 +44,7 @@ P = dict(
     ("No website, or a bad one", "A sample electrician's site, $499 once: [[/web-design/electrician-web-design|electrician web design]].")])),
   ("answer", dict(h="What is the best software for electricians?", ps=[
     "For a service shop, it's the one that does four things without a second app: takes the call, books the visit, prices the work with real material lines, and gets the bill paid. If any of those lives somewhere else, you'll type the address twice and forget one of them.",
-    "Under about five people, price matters more than extras. Between five and 25, look at what each new hire adds to the bill. Past that, reports and parts ordering start to earn their cost, and ServiceTitan or Service Fusion belong on your list.",
+    "Then look at what each new hire adds to the bill. With ours, a helper, a second van and somebody to answer the phone add nothing until you pass ten people. Past 25, reports and parts ordering start to earn their cost, and ServiceTitan or Service Fusion belong on your list.",
     "## Business software or design software?",
     "Two very different things get sold as software for electricians. This page is about electrician business software: customers, jobs, estimates, invoices. If you need load calculations, one-line drawings or counts taken off a set of plans, that's engineering and estimating software. We don't make it, and a shop that bids commercial work may need both."],
    box=dict(h="Set up before you start", li=["A price list with service calls, outlets, breakers and wire by the foot", "A checklist: test it, close and label the panel, clean up, walk the customer through", "An electrical safety inspection form you can switch on", "Your customer list, loaded by us", "Panel and permit fields on the record, added by us"]))),
@@ -54,10 +54,10 @@ P = dict(
  faq=[
   ("How much does electrician software cost?", "From $79 a month for one person to $539 for fourteen, in the products we could read. Ours is $99 for 1 to 10 people and $199 for 11 to 25. Texting and calling customers from it adds $99 a month for the whole team."),
   ("How do you make $100,000 a year as an electrician?", "On your own, that's $2,000 a week for 50 weeks after wire, gas and insurance. Two places to look first: charge for the trip, and go back to every estimate that never got an answer. On wages, it usually takes overtime, a master's license or a big project."),
-  ("What is the most used tool by an electrician?", "Lineman's pliers and a voltage tester would both get votes. In the office it's the phone, and it's the one most shops do the least about."),
+  ("Can my electricians use it on their phones?", "Yes. It opens in the browser on an iPhone or an Android, and they can add it to the home screen. They see their own jobs, add photos, tick the checklist and take a card. It does need a signal."),
   ("Is AI replacing electricians?", "No. It can't pull wire, open a panel or hold a license. It can write up an estimate or take a message, which [[/guides/ai-for-electricians|we cover here]] along with what it gets wrong."),
-  ("Is there free software for electricians?", "For a one-person start, a spreadsheet and a calendar cost nothing. Housecall Pro has a 14-day trial with no card. We don't run trials. The sample above is open, and a demo comes after we've talked."),
-  ("Will it work for a new electrical contractor?", "Yes, though if it's only you and money's tight, compare the one-user plans above first. It starts to pay for itself when you add a second van."),
+  ("Is there free software for electricians?", "Not from us, but the sample above is open to anyone, and a demo with your price list comes after we've talked. A spreadsheet and a calendar cost nothing for a one-person start. They stop being free the week you forget to send a $1,140 bill."),
+  ("Will it work for a new electrical contractor?", "Yes. You start with a price list, a checklist and your first customers on record, so the second van walks into a shop that already runs. The price is the same on the day you hire."),
   ("Do we have to change our phone number?", "No. If you add the phone line, keep the number on your trucks and we handle the transfer. If you don't, use the CRM with the phone you have."),
   ("What if we want to leave?", "Give 30 days' notice. There's no contract, and your customers, jobs and history go with you at no charge.")],
  more=["/software/electrical-scheduling-software", "/software/electrical-dispatch-software", "/software/crm-for-electrician", "/web-design/electrician-web-design", "/alternatives/service-fusion-alternative", "/answering/electrician-answering-service"],

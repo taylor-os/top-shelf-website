@@ -2,14 +2,14 @@ P = dict(
  acc="244 128 96", want="crm,phone", nav="HubSpot alternatives",
  hub="What happens to the bill when you outgrow free, priced for a team that needs to text its customers.",
  title="HubSpot Alternatives After You Outgrow the Free Plan | Top Shelf",
- desc="HubSpot is free for two, then $20 a seat, then $100 a seat with $1,500 onboarding. See three alternatives at 5 and 10 people, who should stay, and what you'd lose.",
+ desc="HubSpot is free for two, then $20 a seat, then $100 a seat with $1,500 onboarding. See three alternatives at 5 and 10 people, including ours: $99 flat, set up for you.",
  hero=dict(kind="pick", biz="roofing", tab="Estimates",
   h1="HubSpot alternatives, for when free runs out.",
-  lede="HubSpot's free plan is one of the best deals in software. Then you add a third person, or want to text a customer, and the price changes shape. We sell a CRM for businesses that book jobs or appointments, so we fit some of you and not others.",
+  lede="HubSpot's free plan is one of the best deals in software. Then you add a third person, or want to text a customer, and the price changes shape. Ours is for businesses whose customers need a visit or an appointment, and ten people cost the same as three.",
   price="**Ours is $99 a month** for up to 10 people, or $198 with a phone line for texting.", note="Regular prices, read December 26, 2026. HubSpot had a new-customer deal that day.",
-  pick=[dict(h="HubSpot is still right if", price="Free for 2, then $20 a seat", p="You write emails to a list, sell from a desk, or run your website and leads through it. Starter will carry five people for $100."),
-        dict(h="A lighter sales tool if", price="Pipedrive, $14 to $79 a seat, billed yearly", p="You only used HubSpot for the deal board. Pipedrive does that part with less around it."),
-        dict(us=True, h="A job CRM if", price="$99 a month, 1 to 10 people", p="A lead becomes an inspection, an estimate and a crew at a house. HubSpot has no board for that on the pages we read.")]),
+  pick=[dict(us=True, h="Top Shelf, a job CRM", price="$99 a month, 1 to 10 people", p="A lead becomes an inspection, an estimate and a crew at a house. HubSpot has no board for that on the pages we read."),
+        dict(h="HubSpot", price="Free for 2, then $20 a seat", p="Emails to a list, a sales desk, a website and its leads. Starter carries five people for $100."),
+        dict(h="Pipedrive, a lighter sales tool", price="$14 to $79 a seat, billed yearly", p="The deal board, with less around it.")]),
  body=[
   ("rows", dict(h="The three steps in a HubSpot bill.", bg="slate", lede="Each step has a reason behind it. Know which one you're about to climb.", rows=[
     ("The third person", "Free stops at two users and 1,000 contacts. Starter is $20 a seat at the regular price, so five people are $100 and ten are $200."),
@@ -31,10 +31,10 @@ P = dict(
   ("answer", dict(h="Who is HubSpot's competition?", ps=[
     "It changes with what you use it for. **Salesforce** for bigger sales teams. **Pipedrive** for a plain deal pipeline. **HighLevel** for agencies and people who want marketing at a flat price. **Field service software** for anyone whose customers have addresses instead of job titles, and that's the group we're in.",
     "## What's the best HubSpot alternative?",
-    "Open your HubSpot and look at last month. If it was mostly emails sent, stay or look at HighLevel. If it was deals dragged from left to right, Pipedrive. If it was notes like “roof done, send bill,” you've been running jobs in a marketing tool, and software with a schedule will suit you better.",
+    "Open your HubSpot and look at last month. If it was notes like “roof done, send bill,” you've been running jobs in a marketing tool, and ours will suit you better, because the estimate, the crew's visits and the bill all hang off the one customer. If it was mostly emails sent, look at HighLevel. If it was deals dragged from left to right, Pipedrive.",
     "## Which is better, Salesforce or HubSpot?",
     "HubSpot for most small teams. It's $20 a seat against Salesforce's $25 at the entry level, and easier to start alone. Pick Salesforce if you already know you'll need custom objects, which come with Pro Suite at $100 a user."],
-   box=dict(h="You'd give these up with us", no=True, li=["A free plan", "Email campaigns built around lists", "Landing pages and a site builder", "More than 2,000 integrations", "Call transcripts for sales coaching", "QuickBooks sync"]))),
+   box=dict(h="What Top Shelf doesn't do", no=True, li=["Email campaigns built around lists", "Landing pages and a site builder", "Call transcripts for sales coaching", "Sync with QuickBooks, or thousands of other apps"]))),
   ("story", dict(biz="roofing", h="A deal board, if the deals were roofs.", bg="brown", lede="Highline Roofing is a sample. We'd set yours up for your own work, at the same $99.", steps=[
     ("Three roofs waiting on a yes", "Henry's $17,840 estimate has two options and was followed up Monday. In HubSpot he'd be a card in a column.", "Estimates"),
     ("The yes takes up a morning", "Eli's crew is tearing off the Marlow roof. Brent has inspections, Carla has an estimate to go over.", "Schedule"),
@@ -45,12 +45,12 @@ P = dict(
  ],
  faqh="Alternatives to HubSpot: before you leave",
  faq=[
-  ("Why is HubSpot falling?", "If that's about its stock, we sell CRMs and don't watch share prices. If you've heard small businesses are leaving, we have no count to show you. The reason we'd believe is the bill, because the second step is five times the first."),
+  ("What would twelve people pay?", "With us, $199 a month, which covers 11 to 25 people. On HubSpot Starter, twelve seats at $20 come to $240, and texting customers isn't part of that plan."),
   ("What do people complain about?", "We didn't collect HubSpot reviews for this page, so we won't hint at any. What we can point to is in its own terms: automatic renewal, no refunds, and no leaving early. Read those before you upgrade."),
   ("What are the top 3 CRM platforms?", "For a small company we'd test HubSpot, Salesforce and Pipedrive. That's an opinion from reading their prices, and [[/alternatives/salesforce-alternatives|the Salesforce page]] has all three in one table."),
   ("How do I get my contacts out of HubSpot?", "Export contacts, companies and open deals as spreadsheets while your account is active. Send us the contacts and we load them for free. Emails you've sent and your workflows stay behind, so save anything you'd want to reread."),
   ("Can I keep HubSpot for marketing and run jobs in yours?", "You can, and with the free or Starter plan it isn't costly. They don't connect, so a new customer goes in twice. Do it for a couple of months, then see which one you still open."),
-  ("Do you have a free plan?", "No. $99 is the starting price, for one person or ten. If two of you just need a contact list, use HubSpot free and come back when you're [[/features/job-management-software|scheduling work for other people]]."),
+  ("Do you have a free plan?", "No. It's $99 for one person or ten, and that includes loading your contacts and setting up your screens. HubSpot's free plan is fine for two people and a contact list. Once you're [[/features/job-management-software|scheduling work for other people]], that's what the $99 is for."),
   ("HubSpot or HighLevel?", "We did that one separately, with usage fees and contract terms. See [[/alternatives/gohighlevel-vs-hubspot|HighLevel and HubSpot priced for a small team]].")],
  more=["/alternatives/hubspot-vs-pipedrive", "/alternatives/salesforce-alternatives", "/alternatives/gohighlevel-vs-hubspot", "/business-phone/two-way-texting", "/software/roofing-crm", "/features/ai-crm-for-small-business"],
- close=dict(h="What made you type this in?", p="A renewal notice, a third user, a text you couldn't send? Tell us which, and we'll say if it's worth moving for."))
+ close=dict(h="What made you type this in?", p="A renewal notice, a third user, a text you couldn't send? Tell us which, and we'll start the demo there."))

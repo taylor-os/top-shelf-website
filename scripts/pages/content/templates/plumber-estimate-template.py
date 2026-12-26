@@ -17,6 +17,15 @@ P = dict(
             sign=["Customer signature and date", "Plumber signature and date"],
             foot="The price covers the lines above. License number and state notice, where required: ______________")),
     body=[
+        ("story", dict(
+            h="Rosa said yes. Here's what happened next.",
+            lede="Copperline isn't a real shop. Its week is there to click through.",
+            biz="plumbing",
+            steps=[
+                ("$585, approved", "Rosa opened the link, typed her name and agreed. Darnell's water softener went the same way. The lines carry over to the job.", "Estimates", "Recently approved"),
+                ("It's on Kelsey's morning", "Shower valve swap in Plano, 9:30 to 11:30, after a toilet that runs all night in Frisco. The address and the notes are on her phone.", "Schedule"),
+                ("The heater goes on the record", "Pat Sullivan's is a 40 gallon gas from 2014, with the shut-off on the left side of the garage. We add those fields. In a slow month, look up who has an old one.", "Customers", "open"),
+            ])),
         ("rows", dict(
             h="Price tonight apart from tomorrow",
             lede="Leaks and clogs show up after hours, and people agree to anything with water on the floor. Then they read it at breakfast. Write two estimates.",
@@ -60,21 +69,12 @@ P = dict(
                 ("Before: how you'll get to it", "The closet wall, the crawl space door, the slab. This is where the hours come from, and customers never see it."),
                 ("After: the same spot, same angle", "Dry and shut. Put it next to the first one and send both. When you want a photo for your website, you've already got the pair."),
             ])),
-        ("story", dict(
-            h="Rosa said yes. Here's what happened next.",
-            lede="Copperline isn't a real shop. Its week is there to click through.",
-            biz="plumbing",
-            steps=[
-                ("$585, approved", "Rosa opened the link, typed her name and agreed. Darnell's water softener went the same way. The lines carry over to the job.", "Estimates", "Recently approved"),
-                ("It's on Kelsey's morning", "Shower valve swap in Plano, 9:30 to 11:30, after a toilet that runs all night in Frisco. The address and the notes are on her phone.", "Schedule"),
-                ("The heater goes on the record", "Pat Sullivan's is a 40 gallon gas from 2014, with the shut-off on the left side of the garage. We add those fields. In a slow month, look up who has an old one.", "Customers", "open"),
-            ])),
         ("calc", dict(h="The estimate pad, against one monthly price", lede="The phone line is ticked, because after-hours calls are half of this page. Untick it to see the CRM alone.", people=3, on=["phone"])),
     ],
     faqh="Estimate questions from plumbers",
     faq=[
         ("Can you give me an example of an estimate?", "The one at the top of this page is a full example: a shower valve at $585, with parts, labor, wall access, a credit and exclusions. Press “Start with a blank one” when you've seen enough."),
-        ("What software is best for estimating plumbing projects?", "For new construction off a set of plans, a takeoff program that counts pipe and fittings. That isn't us. For repairs and replacements, use something with your own price list, a signature and a follow-up. We go through the choices on [[/software/plumbing-estimating-software|plumbing estimating software]]."),
+        ("What software is best for estimating plumbing projects?", "For repairs and replacements, use ours: your own price list, a signature from their phone and a follow-up after three days. It doesn't count pipe and fittings off a set of plans, so new construction bids need a takeoff program. We go through the choices on [[/software/plumbing-estimating-software|plumbing estimating software]]."),
         ("Should a plumbing estimate be free?", "For a water heater swap or a remodel, plenty of shops quote free. For “something's leaking,” finding it is the job, so charge the service call. Crediting it back when they go ahead is a fair middle, and it's what the sample shows."),
         ("What if I find something worse once the wall is open?", "Stop and shoot a photo. Then send a second estimate for the extra, and wait for the yes. In the CRM that's an add-on from the open job, and it lands on the same bill."),
         ("How do I price a drain I can't see?", "Quote the clearing as one price up to a certain distance or a certain time. Then list the camera as its own line. “If it isn't clear in an hour, we'll stop and show you what's in there” is a sentence people trust."),

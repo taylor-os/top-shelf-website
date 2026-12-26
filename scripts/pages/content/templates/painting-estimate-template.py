@@ -17,6 +17,16 @@ P = dict(
             sign=["Homeowner signature and date", "Painter signature and date"],
             foot="Color changes after we buy paint, and damage behind furniture, are priced in writing first.")),
     body=[
+        ("story", dict(
+            h="Where the color codes go after the estimate",
+            lede="Foxglove Painting is made up. Winifred's estimate is in there with the others, so you can see what paper can't do for you.",
+            biz="painting",
+            steps=[
+                ("Who hasn't answered yet", "Winifred's $2,340.00 went out Monday. Geoffrey's exterior is priced two ways and has had its follow-up. One goes out by itself, three days after you send.", "Estimates", "Waiting on customers"),
+                ("Colors stay on the customer", "Claudia's cabinets are Alabaster in satin and the island is Naval. In two years, when she wants a touch-up, you won't be scraping a chip to match it.", "Customers", "open"),
+                ("Everybody knows which room", "Ramon is on Beatrice's second coat. Tilda has Claudia's cabinets, day 3 of 5. The painter on site opens the job and sees the photos and the notes.", "Schedule"),
+                ("Deposit first, then the balance", "Judith's two bedrooms have $1,092.00 left, due today. Corinne paid her $3,360.00 cabinet balance from a text.", "Invoices"),
+            ])),
         ("answer", dict(
             h="How do you calculate a painting estimate?",
             ps=[
@@ -47,16 +57,6 @@ P = dict(
                 ("Charge for dark to light", "Navy under white needs primer or a third coat. Give it a line, like the blue bedroom up top, and nobody thinks you padded the job."),
                 ("Set a day for the final answer", "Samples on the wall overnight, colors confirmed two days before you start. After that, a change costs what the paint costs."),
             ])),
-        ("story", dict(
-            h="Where the color codes go after the estimate",
-            lede="Foxglove Painting is made up. Winifred's estimate is in there with the others, so you can see what paper can't do for you.",
-            biz="painting",
-            steps=[
-                ("Who hasn't answered yet", "Winifred's $2,340.00 went out Monday. Geoffrey's exterior is priced two ways and has had its follow-up. One goes out by itself, three days after you send.", "Estimates", "Waiting on customers"),
-                ("Colors stay on the customer", "Claudia's cabinets are Alabaster in satin and the island is Naval. In two years, when she wants a touch-up, you won't be scraping a chip to match it.", "Customers", "open"),
-                ("Everybody knows which room", "Ramon is on Beatrice's second coat. Tilda has Claudia's cabinets, day 3 of 5. The painter on site opens the job and sees the photos and the notes.", "Schedule"),
-                ("Deposit first, then the balance", "Judith's two bedrooms have $1,092.00 left, due today. Corinne paid her $3,360.00 cabinet balance from a text.", "Invoices"),
-            ])),
         ("texts", dict(
             h="“Can you do the baseboards too?”", who="Foxglove Painting", flip=True,
             lede="When each room has its own price, that question takes one text to answer.",
@@ -72,7 +72,7 @@ P = dict(
         ("Should the paint be in the price?", "Most homeowners like one number, and you control what's in the can. If they want to buy it, write that down along with who drives back to the store when it runs short."),
         ("How much deposit is fair?", "Enough to cover the paint and the days you're holding. The sample asks for 30%. Some states cap deposits on home work, so look yours up."),
         ("Does this template work for exteriors and cabinets?", "Yes. For exteriors, use one line for each side of the house, since the sunny side needs more scraping. For cabinets, count doors and drawers and put the count in the middle box."),
-        ("Can your CRM figure the wall footage for me?", "No. It holds your price per foot, does the adding and sends the estimate. You still bring the tape. [[/software/painting-estimating-software|The estimating page]] goes through a full one."),
+        ("Can your CRM figure the wall footage for me?", "You bring the tape. It holds your price per foot, does the adding, sends the estimate and follows up if nobody answers. [[/software/painting-estimating-software|The estimating page]] goes through a full one."),
         ("Is there a version already set up for painters?", "We start from our home service setup and fit it to painting with you, at the same $99. [[/software/painting-contractor-software|See what that looks like for a painting company]]."),
     ],
     more=["/software/painting-contractor-software", "/software/painting-estimating-software", "/templates/contractor-estimate-template", "/features/quoting-software", "/features/price-book-software", "/software/remodeling-crm"],

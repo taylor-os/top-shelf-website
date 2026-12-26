@@ -1,8 +1,8 @@
 P = dict(
  acc="196 178 240", want="crm,phone", phone=True, nav="Virtual phone system",
- hub="Run the shop from the cells and laptops you already own, and the four places a desk phone still earns its spot.",
+ hub="Run the shop from the cells and laptops you already own, and what to do about the counter, the shop floor and the fax.",
  title="Virtual Phone System for a Shop With No Desk Phones | Top Shelf",
- desc="Answer one business number on the cells and laptops you already own. See what changes for the office, the crew and the caller, and when to keep a desk phone.",
+ desc="Answer one business number on the cells and laptops you already own. See what changes for the office, the crew and the caller, and how to move off the old phones.",
  hero=dict(kind="app", biz="hvac", tab="Inbox",
   h1="A virtual phone system with nothing to plug in.",
   lede="Your business number stops living in a box on the wall. It rings on the office laptop and on the cells already in your crew's pockets, and customers see the same number whoever calls them back. The calls and texts land in the inbox below.",
@@ -20,14 +20,14 @@ P = dict(
     ("She can see everybody", "Tess is on a tune-up, Cole's at Paul Whitman's at 11:30. She knows who's free without calling around.", "Schedule"),
     ("The number stays put", "One business number for the shop, with its hours next to it. No line has to be moved to her house.", "Settings"),
     ("New hire on Monday", "Add a login and they're on the phones. There's no extension to wire and no handset to order.", "Team")])),
-  ("answer", dict(h="When does a desk phone still make sense?", ps=[
-    "More often than the companies selling virtual phones will tell you. A cell has to be found, unlocked and charged. A phone bolted to a counter just rings.",
-    "If you have a front counter with a different person behind it every shift, a shop floor where hands are greasy, or somebody on calls six hours a day who hates a headset, keep a real phone there.",
-    "## Does ours work with one?",
-    "No. Ours rings in a web browser and on cells, and there's no setup in it for desk phones. If desk phones are the heart of your place, look at a phone company that rents them. RingCentral does, on a contract of more than one year.",
+  ("answer", dict(h="What do you do without desk phones?", ps=[
+    "At the counter, leave a laptop open with the CRM on it. The call pops up with the customer's name, and whoever's on shift answers. A desk phone would only have shown them a number.",
+    "On a shop floor with greasy hands, put one person's cell in the ring order and give them a cheap headset. If they can't get to it, the call moves on to the next person.",
+    "## Does it work with the desk phones you have?",
+    "Ours rings in a web browser and on cells, and there's no setup in it for desk phones. That's also why there's nothing to buy or wire. If you can't do without handsets, RingCentral rents them, on a contract of more than one year.",
     "## The trade-off you're making",
     "You swap a wire for your internet and your cell signal. Keep a charged cell at the shop no matter what you pick, because an internet line shouldn't be the only phone in a building."],
-   box=dict(h="Keep a desk phone if", li=["A counter with rotating staff", "A shop floor or a kitchen", "One person on the phone all day", "Weak cell signal and weak Wi-Fi", "People who visit and need to use a phone"]))),
+   box=dict(h="Put these in place first", li=["A laptop at the counter, signed in", "A headset for whoever's on the phone most", "Two cells in the ring order", "Wi-Fi that reaches the back of the shop", "One charged cell that stays in the building"]))),
   ("rows", dict(h="What you can take off the wall.", bg="brown", rows=[
     ("The phone closet", "No box of wires and nobody to call when it hums. The system runs on the web."),
     ("The second cell", "Your crew stops carrying two phones. Business calls come in marked as the business, on the one they have."),
@@ -41,7 +41,7 @@ P = dict(
          ["Calls inside the US", "Included, with fair use rules", "Unlimited", "1,000 minutes shared, then 2.5¢"],
          ["An AI that answers", "About 10 calls included, then from $25 a month for around 40", "Extra, $39 a month with 100 minutes", "Included, 250 minutes"],
          ["Phone menu", "Yes. Not on Starter", "Yes, on every plan", "Yes"]],
-   note="Two people who only make calls will pay less with either of them. Ours has the customer records, schedule and invoices in the price, and it doesn't go up when you hire your sixth.",
+   note="Ours has the customer records, schedule and invoices in the price, and it doesn't go up when you hire your sixth.",
    src=[("Quo pricing", "https://www.quo.com/pricing"), ("RingCentral pricing", "https://www.ringcentral.com/pricing/business-phone"), ("RingCentral AI", "https://www.ringcentral.com/pricing/ai-receptionist")])),
   ("steps", dict(h="Moving off the old phones.", bg="night", steps=[
     ("Keep the old service on", "Cancel first and you can lose the number. We file the transfer for you, and the old line keeps working until it finishes."),
@@ -50,8 +50,8 @@ P = dict(
  ],
  faqh="Before you unplug anything",
  faq=[
-  ("What is the best virtual phone service?", "For calls and a menu with lots of apps to connect, RingCentral. For a small team that mostly texts, Quo is worth a look. For a crew that wants the job, the bill and the call in one place, ours. We set [[/alternatives/quo-vs-ringcentral|Quo and RingCentral side by side]] if it's down to those two."),
-  ("Is VoIP legal in the USA?", "Yes. Internet calling is ordinary phone service here, and plenty of homes and offices already use it. The rules that matter to you are about who you call and text, and about telling people when you record."),
+  ("What is the best virtual phone service?", "For a crew that wants the job, the bill and the call in one place, ours. You're not paying for a phone and then paying again for the software you run the work in. We also set [[/alternatives/quo-vs-ringcentral|Quo and RingCentral side by side]] if it's down to those two."),
+  ("Can my team work from home on it?", "Yes. They sign in from any computer with a browser, or answer on their own cells. Customers call the same number and see the same number, wherever your people are sitting."),
   ("What are the downsides of VoIP?", "It needs power and decent internet. A shaky connection sounds shaky. Some alarm panels, elevators, card machines and fax machines expect an old phone line, so list those before you cancel. We go through a bad internet day on [[/business-phone/voip-phone-system-small-business|our VoIP page]]."),
   ("Is a virtual number a real phone number?", "Yes. It has a normal area code, people dial it like any other, and you can take it with you if you leave. Need a new one? See [[/business-phone/business-phone-number|how to choose a business number]]."),
   ("Can I use my own cell without giving out the number?", "Yes. Call through the business line and the customer's phone shows the business number. When they call back, it rings by your rules and not on your nightstand."),
@@ -59,4 +59,4 @@ P = dict(
   ("Can we have more than one number?", "Yes. A second number is another $99 a month, with its own minutes and texts. It can ring different people and keep its own hours."),
   ("What if we go over the minutes?", "Calls keep working at 2.5¢ a minute. If you skip the AI, the line includes 2,000 talk minutes for the same $99.")],
  more=["/business-phone/voip-phone-system-small-business", "/business-phone/small-business-phone-system", "/business-phone/call-routing", "/business-phone/business-phone-app", "/alternatives/ringcentral-alternatives", "/business-phone/second-phone-number-for-business"],
- close=dict(h="Count the phones you'd unplug.", p="Tell us what's on your desks and walls and who uses each one. If one of them should stay, we'll say so before you spend anything."))
+ close=dict(h="Count the phones you'd unplug.", p="Tell us what's on your desks and walls and who uses each one. We'll show you who'd answer on what, then build it on a demo line you can ring."))

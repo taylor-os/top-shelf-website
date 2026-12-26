@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="roofing",
   h1="Roofing web design that gets you on the roof.",
   lede="After a storm, homeowners look at several roofers and call the ones who look real. We build you a site with your own work on it, and a form they can finish in the driveway.",
-  price="**$499 one time.** No monthly fee to us. You own it."),
+  price="**$499 one time.** No monthly fee to us. You own it, and you pay the hosting company directly."),
  body=[
   ("story", dict(site="roofing", h="Five things a roofing site has to do.", lede="Pick one to see it on the sample.", steps=[
     ("Say what you do in one glance", "A real roof, your name, the counties you cover and one button. People decide in a few seconds whether you're local.", "[data-sec=hero]"),

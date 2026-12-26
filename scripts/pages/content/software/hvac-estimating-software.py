@@ -1,11 +1,11 @@
 P = dict(
  trade="hvac", acc="250 190 96", want="crm", nav="HVAC estimating software",
- hub="A three-price AC estimate that adds up, the price book behind it, and when you need takeoff software instead.",
+ hub="A three-price AC estimate that adds up, the price book behind it, and how a customer signs the middle one from a phone.",
  title="HVAC Estimating Software for Service and Change-Outs | Top Shelf",
- desc="Quote a repair or a new system on site from your own price book, with up to three options and a follow-up. Not a takeoff tool. $99 a month for up to 10 people.",
+ desc="Quote a repair or a new system on site from your own price book, with up to three options, a signature by link and a follow-up. $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="hvac", tab="Estimates",
   h1="HVAC estimating software for quoting at the kitchen table.",
-  lede="Pull the equipment and labor from your price book, set two or three choices side by side, and let them sign before you're back in the truck. **It doesn't measure ductwork from plans.** If you bid new construction off drawings, you want takeoff software, and we say more on that below.",
+  lede="Pull the equipment and labor from your price book, set two or three choices side by side, and let them sign before you're back in the truck. It's made for repairs and change-outs, where the numbers start with a nameplate and a unit that quit.",
   price="**$99 a month** for up to 10 people. The schedule and invoices come with it."),
  body=[
   ("table", dict(h="One old AC, three prices, every line.", lede="Kevin Park's 3 ton system quit. In the sample above, his estimate starts at $8,150. Here's how good, better and best could be built under it.",
@@ -24,12 +24,11 @@ P = dict(
     ("Let the follow-up do the nagging", "Three days with no answer and one message goes out. Two went Monday. After that, it's your turn to call.", "Automations"),
     ("A yes goes on the board", "The Garcias picked a 3.5 ton heat pump. It's now four hours on Cole's row, starting at 7.", "Schedule")])),
   ("answer", dict(h="Do you need a takeoff tool or a quoting tool?", ps=[
-    "**Ask where the numbers start.** If they start with a set of drawings, you need takeoff software. It counts fittings, measures duct runs and works out sheet metal weight. We don't do any of that.",
-    "If they start with a homeowner, a nameplate and a unit that quit, you need a price book and a fast way to show choices. That's what this is.",
-    "Plenty of shops do both. They bid the new clinic in one program and quote Tuesday's change-out in another. Don't make one tool do the other's job.",
+    "**Ask where the numbers start.** If they start with a homeowner and a dead condenser, you need a price book and a fast way to show choices. That's what this is, and it's how most systems get sold in July.",
+    "If they start with a set of drawings, that's takeoff: counting fittings, measuring duct runs, working out sheet metal weight. Ours doesn't measure anything from plans. Plenty of shops bid the new clinic in a takeoff program and quote Tuesday's change-out here.",
     "## Which HVAC software makes good, better, best estimates?",
     "Several do, at different prices. Housecall Pro includes its side-by-side proposal tool on Max, which is $329 a month for eight people. ServiceTitan's one-click version comes from Pricebook Pro, an extra with no posted price. Ours is up to three options on any estimate, at $99. You build them by hand from your price list. Competitor facts are from their own sites, read December 26, 2026."],
-   box=dict(h="Buy takeoff software if", li=["You bid from blueprints", "You need duct measured and counted", "A general contractor sends you plans", "You price sheet metal by the pound", "Your bids run to dozens of pages"]))),
+   box=dict(h="A good fit if", li=["You quote in the house, not from a plan room", "Customers ask what the better one costs", "You sell repairs and replacements in the same week", "Open estimates get forgotten in August", "More than one tech writes prices"]))),
   ("rows", dict(h="Load these before the first 100 degree day.", lede="A price book is only useful if the part is in it when the tech is standing in the sun. Start with what you sold most last July.", rows=[
     ("The no-cool list", "Capacitors, contactors, fan motors, a refrigerant charge. Give each one a price with labor built in, so nobody does math on a roof."),
     ("The no-heat list", "Igniters, flame sensors, inducer motors, control boards. Load it in September, not on the first cold morning."),
@@ -49,13 +48,13 @@ P = dict(
  ],
  faqh="Questions about HVAC estimating",
  faq=[
-  ("What is the best software for calculating HVAC load?", "Something made for it. Look for a program that runs a Manual J calculation, and check the list of approved ones that ACCA, the group behind Manual J, keeps. We don't size equipment. Run the load there, then price the system here."),
+  ("What is the best software for calculating HVAC load?", "One that runs a Manual J calculation. ACCA, the group behind Manual J, keeps a list of approved ones. We don't size equipment, so run the load there, then price the system here with two or three choices at that tonnage."),
   ("What software do most HVAC companies use?", "We don't have a count we'd trust. The names you'll hear are ServiceTitan, Housecall Pro and Jobber for running the shop. Our [[/software/hvac-software|HVAC software page]] puts prices beside three of them."),
-  ("Which software is most commonly used for estimating?", "For small jobs, honestly, it's a spreadsheet or a pad. That's fine until you need to know which of last month's bids are still open. Ours keeps the open ones in a list with a total on top."),
+  ("Which software is most commonly used for estimating?", "For small jobs, it's a spreadsheet or a pad, and neither one can tell you which of last month's bids are still open. Ours keeps the open ones in a list with a total on top."),
   ("Is there any free HVAC software available?", "Free trials are easy to find. Free software that runs a crew isn't, that we've seen. If you want paper, our [[/templates/hvac-invoice-template|HVAC invoice template]] costs nothing, and you can click through the sample CRM without giving a name."),
   ("Can my techs write estimates, or only the office?", "Either. A technician login can build one on the phone, and an apprentice login can't. The office can do it too, and the customer can sign on that same phone. If you'd rather approve replacements yourself, have the tech start it and call you."),
   ("Can AI write the estimate?", "We can turn on AI that drafts an estimate from photos. It's an extra setup, so ask us on the call. Somebody who knows equipment should check every line before it goes out."),
-  ("Can I offer monthly payments on a new system?", "Not through us. You can take a deposit and part payments, but we don't do financing or installment plans. If you use a lender, put their link or phone number in your message with the estimate."),
+  ("Can I offer monthly payments on a new system?", "Through your own lender, yes. Put their link or phone number in your message with the estimate. We don't do financing ourselves, but you can take a deposit and part payments on the bill."),
   ("What happens after they approve?", "The estimate becomes a job, the job goes on the [[/software/hvac-dispatch-software|dispatch board]], and the same lines become the [[/software/hvac-invoice-software|invoice]]. If you find a cracked drain pan on install day, send an add-on estimate for just that.")],
  more=["/software/hvac-software", "/features/quoting-software", "/features/price-book-software", "/software/hvac-invoice-software", "/software/crm-for-hvac", "/templates/hvac-service-checklist"],
  close=dict(h="Bring a change-out you quoted last month.", p="Give us the equipment, the labor and the price. We'll build it on the call as three options and you can judge it as the homeowner."))

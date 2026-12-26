@@ -35,10 +35,20 @@ P = dict(
                 ]),
             ])),
     body=[
+        ("story", dict(
+            h="Copying these works until you're busy",
+            lede="Lumen Wellness is our sample salon: eight people, fifty visits today. Nobody at the desk is pasting anything.",
+            biz="salon-spa",
+            steps=[
+                ("It sends without you", "“Confirm your appointment, the day before.” 48 went out. You choose the hours and the words, once.", "Automations"),
+                ("The list is who didn't answer", "Kayla has 9:30 tomorrow and hasn't said yes. Neither has Denise at 11:00. Two calls, instead of fifty.", "Today", "Waiting on you + Due back"),
+                ("Replies land where you can read them", "Kayla's running it by her boss. That's a maybe, and it's nice to know on the day before.", "Texts", "list"),
+                ("A gap you can still fill", "Jade is open from 1:30 to 2:30. Clients can book an open time from your link, up to 14 days out.", "Calendar"),
+            ])),
         ("answer", dict(
             h="How do you write a reminder text for an appointment?",
             ps=[
-                "Your business name first, then who, what day and what time, then the one thing you want them to do. Ask for a YES, or tell them how to move it. Don't ask for both in a paragraph.",
+                "Your business name first, then who, what day and what time, then the one thing you want them to do. Ask for a YES, and in the same short sentence say how to move it. That's one text with two easy answers, and no paragraph around it.",
                 "## What's the shortest one that works?",
                 "“Oak Street: Fri 11 AM with Tess. YES to keep it, or reply to move.” It has a name, a time and an answer to give. Anything shorter and they'll write back “who's this?”",
                 "## Keep it to one text",
@@ -74,27 +84,17 @@ P = dict(
                 ("Photographer", "“Hi Lena, we shoot Saturday at 6 PM by the pond. If the sky looks bad by noon, I'll text you a backup time.”"),
                 ("The third no-show", "Don't text that one. Call, be kind, and ask for a deposit to book again. You're not being mean, you're holding a chair somebody else wanted."),
             ])),
-        ("story", dict(
-            h="Copying these works until you're busy",
-            lede="Lumen Wellness is our sample salon: eight people, fifty visits today. Nobody at the desk is pasting anything.",
-            biz="salon-spa",
-            steps=[
-                ("It sends without you", "“Confirm your appointment, the day before.” 48 went out. You choose the hours and the words, once.", "Automations"),
-                ("The list is who didn't answer", "Kayla has 9:30 tomorrow and hasn't said yes. Neither has Denise at 11:00. Two calls, instead of fifty.", "Today", "Waiting on you + Due back"),
-                ("Replies land where you can read them", "Kayla's running it by her boss. That's a maybe, and it's nice to know on the day before.", "Texts", "list"),
-                ("A gap you can still fill", "Jade is open from 1:30 to 2:30. Clients can book an open time from your link, up to 14 days out.", "Calendar"),
-            ])),
         ("calc", dict(h="Add up your reminders for a month", lede="Two texts a visit, 20 visits a day, 22 days is 880 texts. The line includes 2,000 a month, and it's 1.5¢ for each one after that.", people=4, on=["phone"], bg="slate")),
     ],
     faqh="Texting people about their appointments",
     faq=[
         ("Can appointment reminders be sent via text?", "Yes, once the customer has agreed to get them and your number is registered for business texting. From your own cell to one person you know, just send it. Past a handful a day, use a business line so the replies don't end up on one employee's phone."),
-        ("What is a good text messaging service for appointment reminders?", "The one attached to the calendar you book from, because it knows when a visit moves. Square Appointments lists reminders on its Free plan, which suits one person with one chair. We compared that with ours on the [[/features/appointment-reminder-software|appointment reminder software]] page."),
+        ("What is a good text messaging service for appointment reminders?", "The one attached to the calendar you book from, because it knows when a visit moves. That's how ours works for salons, spas, barbers and home service companies. If it's only you and one chair, Square Appointments lists reminders on its Free plan. We put the two side by side on the [[/features/appointment-reminder-software|appointment reminder software]] page."),
         ("What is the difference between a confirmation and a reminder?", "A confirmation goes out the minute they book and says what you both agreed to. A reminder goes out later, for the person who forgot. Every tab above has an appointment confirmation text template first and a reminder second."),
         ("When should I send the reminder?", "The day before, while there's still time to fill the slot. Add a short one two hours ahead if your visits are quick and people run late. Keep them inside normal hours. Nobody confirms anything at 6 in the morning."),
         ("What do I say when they cancel late?", "Say thanks for telling you, then offer the next time. If you charge for late changes, that belongs in the booking message, not in a surprise afterward."),
-        ("Can Top Shelf send reminders for a dental or law office?", "Not automatically. That works for salons, spas, barbers and home services. An office can use the line to text by hand with the messages up top, and that may be plenty for ten visits a day."),
-        ("Do the replies come to me?", "On our line, yes. They land in one thread for each customer that your whole team can see. In our automatic reminders, ask for a C instead of a YES. A reply of C marks the visit confirmed for you. [[/business-phone/two-way-texting|Here's how two-way texting works]]."),
+        ("Can Top Shelf send reminders for a dental or law office?", "Your office can text by hand from our line with the messages up top, and every reply lands where the whole front desk can see it. The ones that send themselves are only for salons, spas, barbers and home services."),
+        ("Do the replies come to me?", "On our line, yes. They land in one thread for each customer that your whole team can see. The texts you copy here ask for a YES because a person reads the answer. Our automatic salon reminders ask for a C, and that one letter marks the visit confirmed without anybody reading it. [[/business-phone/two-way-texting|Here's how two-way texting works]]."),
     ],
     more=["/features/appointment-reminder-software", "/business-phone/two-way-texting", "/business-phone/business-text-messaging", "/templates/business-voicemail-greeting", "/software/hair-salon-software", "/features/crm-with-scheduling"],
     dig="Fewer empty slots",

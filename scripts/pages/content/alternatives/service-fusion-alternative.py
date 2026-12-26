@@ -5,16 +5,16 @@ P = dict(
  desc="Service Fusion runs $259 to $649 a month with unlimited users. See what a five-person crew pays instead, what you'd give up, and how it differs from ServiceTitan.",
  hero=dict(kind="pick", biz="electrical", tab="Schedule",
   h1="A Service Fusion alternative priced for a small crew.",
-  lede="Service Fusion charges by the plan and lets everybody log in. With thirty people that's a bargain. With five, you're covering seats nobody sits in. We make Top Shelf, so here's the arithmetic, plus the people who should stay.",
+  lede="Service Fusion charges by the plan and lets everybody log in. With thirty people that's a bargain. With five, you're covering seats nobody sits in. We make Top Shelf, so here's the arithmetic at five, fifteen and thirty people, and what's in each price.",
   price="**Top Shelf is $99 a month** for 1 to 10 people, $199 for 11 to 25.", note="Service Fusion's month-to-month prices, read December 26, 2026.",
-  pick=[dict(h="Stay on Service Fusion if", price="$259 to $649 a month, any number of users", p="You have more than 25 logins, your office lives on the QuickBooks sync, or you add its GPS tracking to every truck."),
+  pick=[dict(h="What Service Fusion is built for", price="$259 to $649 a month, any number of users", p="A long list of logins on one bill, with a QuickBooks sync. Truck GPS is an add-on."),
         dict(h="Go to Housecall Pro if", price="$189 a month for five users", p="You want customers booking themselves online, QuickBooks kept in sync, and 14 days to test it without a card."),
         dict(us=True, h="Come to Top Shelf if", price="$99 a month, up to 10 people", p="You have one shop and a handful of techs, and job photos, signatures and a customer page shouldn't cost extra.")]),
  body=[
   ("rows", dict(h="Where unlimited users starts to pay off.", bg="brown", lede="Service Fusion's cheapest plan, Starter, against our price at the same headcount.", rows=[
     ("Five people", "$259 there, $99 here. That's $160 a month, or **$1,920 a year**."),
-    ("Fifteen people", "Still $259 there. We're $199 at that size, so the gap shrinks to $60 a month. If you use the QuickBooks sync, that $60 is probably money well spent."),
-    ("Thirty people", "Call us for a price past 25. Honestly, get Service Fusion's quote first, because its bill doesn't move when you hire."),
+    ("Fifteen people", "Still $259 there. We're $199 at that size, so you keep $60 a month, and job photos, signatures and the customer page are still in our price."),
+    ("Thirty people", "Call us for a price past 25. Service Fusion's bill doesn't move when you hire, so this is the size where it does best. Have your plan and add-ons handy and we'll compare the full bill."),
     ("Any size, on a bigger plan", "Plus is $399 and Pro is $649. Look at which plan you're on. Job photos come with Plus, and eSign and the customer portal come with Pro.")])),
   ("table", dict(h="Service Fusion, ServiceTitan and us, for a crew of five.", lede="Picture two electricians, two helpers and an office manager. Dispatch, estimates, invoices and the bill.", us=2,
    cols=["Service Fusion", "ServiceTitan", "Top Shelf"],
@@ -37,7 +37,7 @@ P = dict(
     "**Then depth.** ServiceTitan goes further on stock that reorders itself, call centers and big accounting systems. A shop that has a parts manager will feel that. A shop where the owner's spouse does the ordering won't.",
     "## Is Service Fusion a CRM?",
     "It includes one. Starter lists customer management beside estimates, jobs, dispatch and invoices. The company calls itself field service management software, which is a fair name for a CRM with a schedule attached."],
-   box=dict(h="You'd miss these if you left", no=True, li=["QuickBooks Online and Desktop sync", "Free logins past 25 people", "Recurring invoices on Pro. Ours come with a service plan you sell", "Progress billing on Pro", "GPS on the trucks", "Its AI answering service, if you pay for it"]))),
+   box=dict(h="What ours doesn't do", no=True, li=["Sync with QuickBooks Online or Desktop", "Track trucks by GPS", "Bill one job in stages. You can take a deposit and part payments"]))),
   ("story", dict(biz="electrical", h="Brightpath Electric, on the $99 plan.", lede="Five people at a made-up electrical shop. Everything here is in the one price.", steps=[
     ("Panel day and small calls together", "Diego has a 200 amp upgrade until 11. Hannah and Marcus split the rest, and the new call goes wherever there's a gap.", "Schedule"),
     ("The panel's age is on file", "Leah's record holds the 1994 panel, the permit and her gate code, in fields we add for you.", "Customers"),
@@ -52,10 +52,10 @@ P = dict(
  faq=[
   ("Is Service Fusion having issues right now?", "We can't see its servers from here, so check with its support line if it's down today. Longer term, we found single reviews worth knowing about. In its App Store reviews, one says the app was laggy when updating a job, and one says offline mode didn't work for the person writing. Ours needs a signal too."),
   ("What do people complain about with Service Fusion?", "On the review site Software Finder, one person described a very difficult setup with little training, and one said QuickBooks only syncs in one direction. Those are two people, so ask Service Fusion about both on the demo."),
-  ("What's the best CRM for a service company?", "The one your techs open without being told. For five people, start with the [[/software/home-service-crm|parts a home service CRM should have]], then price two or three. We'd put Housecall Pro, Jobber and ourselves on that list."),
+  ("What's the best CRM for a service company?", "The one your techs open without being told. For five people, start with the [[/software/home-service-crm|parts a home service CRM should have]], then price two or three. Put us on that list, with Housecall Pro and Jobber beside us."),
   ("Does Service Fusion have a free trial?", "Its pricing page offers a demo and doesn't mention a trial. We don't have one either. Click around the sample on this page, then we call and send a demo."),
   ("What does a phone line add to each one?", "Service Fusion sells ServiceCall.ai on top of your plan, with up to 2,000 minutes per user on the standard one. We saw no price. Ours is $99 a month for the whole team, so $198 with the CRM, and the AI on it [[/answering/home-services-answering-service|takes messages for your office]]."),
   ("Can I see the dispatch board before I talk to anyone?", "Yes. Open Schedule in the sample above. The [[/software/electrical-dispatch-software|electrical dispatch page]] explains what each color and row means."),
-  ("Why would I pay Service Fusion more?", "Because you'd use it. If QuickBooks is non-negotiable and you're past 15 people, its Starter plan is a reasonable buy at $259. We'd rather say so now than after you've moved.")],
+  ("What's in your $99 that Service Fusion charges extra for?", "On its Starter plan, job photos, eSign and the customer portal are all add-ons. Photos come in at Plus for $399, and the other two at Pro for $649. We have one plan, and all three are in it for up to 10 people.")],
  more=["/alternatives/servicetitan-alternative", "/alternatives/housecall-pro-alternative", "/software/electrician-software", "/features/dispatch-software", "/features/service-business-software", "/alternatives/jobber-pricing"],
- close=dict(h="Tell us your plan and your headcount.", p="Say which Service Fusion plan you're on and which add-ons you pay for. We'll tell you what $99 replaces and what it doesn't."))
+ close=dict(h="Tell us your plan and your headcount.", p="Say which Service Fusion plan you're on and which add-ons you pay for. We'll go down that list with you and show you where each piece is in the $99."))

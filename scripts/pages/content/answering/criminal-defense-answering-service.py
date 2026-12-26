@@ -60,12 +60,12 @@ P = dict(
  ],
  faqh="Defense lawyers ask",
  faq=[
-  ("Can it take a call from someone inside the jail?", "Don't count on it. Those calls often need a person to press a key and accept them, and we'd want to test yours with you first. A relative on an ordinary phone is the caller this is for."),
+  ("Can it take a call from someone inside the jail?", "A relative on an ordinary phone is the caller this is for. Jail calls often need a person to press a key and accept them, so don't count on it until we've tested yours with you."),
   ("Is an AI receptionist for criminal defense lawyers allowed?", "Ask your state bar, or a lawyer who works on ethics. The rules differ from state to state. Bring them this page, the text of your greeting and a sample message."),
   ("Will it tell a stranger who my clients are?", "It's there to take a message and nothing more. If a girlfriend, a reporter or an officer asks about someone, that's all they should get. Try it on a test call before you rely on it."),
-  ("Would a live answering service be better at 2 AM?", "For comfort, often yes. A calm person can stay with a crying parent. Look for one used to criminal defense, ask what its people are told never to say, and get the after-hours rate in writing. If you mainly need the name and the jail, ours costs [[/business-phone/ai-receptionist-cost|a flat price]]."),
-  ("What if the caller speaks Spanish?", "Our AI works in English only. If many of your families speak Spanish, send those callers to a person: put a bilingual staff member on a menu key, or use a live service."),
+  ("Would a live answering service be better at 2 AM?", "Ours gets you the name, the jail and the number at [[/business-phone/ai-receptionist-cost|a flat price]], and your menu can ring the on-call lawyer first. It can't sit with a crying parent. If that's what you want at 2 AM, a live service used to criminal defense does it better."),
+  ("What if the caller speaks Spanish?", "Put a bilingual staff member on a menu key and record that choice in Spanish, so those families get a person. The AI itself works in English only."),
   ("Can I use it only on nights and weekends?", "Yes. Your staff takes the day, and after closing the AI does. You can keep the number you have. We handle the transfer. More on [[/business-phone/after-hours-answering-service|after-hours setups]]."),
-  ("Do I have to use your CRM too?", "Yes, the phone line only comes with it, which is why it's $198. It isn't case software. For a small firm it's the list of who called, who hired you and [[/software/law-firm-crm|who's still deciding]].")],
+  ("Do I have to use your CRM too?", "Yes, the two come together for the $198. For a small firm it's the list of who called, who hired you and [[/software/law-firm-crm|who's still deciding]]. Case files and court dates stay in your case software.")],
  more=["/answering/law-firm-answering-service", "/software/law-firm-crm", "/answering/personal-injury-answering-service", "/business-phone/after-hours-answering-service", "/business-phone/auto-attendant", "/web-design/law-firm-web-design"],
  close=dict(h="Play the mother on a test call.", p="Tell us your greeting and your no-go list. We'll send you a demo built around them. Have another lawyer try to trip it up, and then decide."))

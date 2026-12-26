@@ -1,6 +1,6 @@
 P = dict(
  acc="196 164 120", want="crm", nav="CRM for retail",
- hub="Special orders, the want list and the regulars who buy on a text. It sits next to your register and doesn't count stock.",
+ hub="Special orders, the want list and the regulars who buy on a text. It sits right next to the register you have.",
  title="CRM for Retail Shops: Orders, Regulars, Texts | Top Shelf",
  desc="A CRM for retail shops that keeps special orders, wish lists and regulars in one place, next to the register you have. $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="retail", tab="Special orders",
@@ -20,7 +20,7 @@ P = dict(
     ("What a regular is like", "Ellie Prescott loves woodsy candles and olive green, and wants kraft paper with twine. There's a note about her wish list and an anniversary on the 14th. A new hire can read that and help her husband pick well.", "Customers", "open"),
     ("What leaves the building tonight", "Nora Whitfield's gift basket goes to Southlake at 7:00 with Cole. You type deliveries on the calendar. It won't plan his route.", "Pickups & delivery")])),
   ("answer", dict(h="Doesn't your register already keep customers?", ps=[
-    "**Often, yes, and for some shops that's enough.** Look at it before you buy a retail CRM from anyone. If your register shows what a person bought, holds a phone number and can message a group, try living with it for a month.",
+    "**It keeps what they bought. A retail CRM keeps what they're waiting for.** Both are useful, and only one of them gets the apron out the door by Saturday.",
     "Registers are built around the sale, so they're weak on whatever hasn't been sold yet: the lamp a customer keeps visiting, the apron that's still being stitched, the three people you promised to call. There's no receipt for any of that.",
     "## What crosses over, and what doesn't",
     "Sales don't flow from your register into ours. You'd write down what matters about a person, and leave the full purchase history where it is. We load your customer list when we set you up. After that, new people come in by form, by phone, or because someone at the counter typed them in."],
@@ -31,21 +31,21 @@ P = dict(
          ["Wants", "They ask for something you don't have", "Tag the item. When it arrives, message that tag before you put it in the window", "When a box is opened"],
          ["Regulars you haven't seen", "You notice, or they're missing from this season's holds", "One line from the owner about something they'd like. Skip the coupon", "Once a month, ten names"],
          ["Gift dates", "A husband, a sister or a best friend tells you", "Set a task two weeks ahead with the wish list in it", "As they come up"]],
-   note="Nothing here fills itself in from your sales. That's the honest catch: somebody at the counter has to write it down.")),
-  ("pick", dict(h="Which retail CRM software suits a shop your size?", pick=[
-    dict(h="The one inside your register", price="You may already pay for it", p="Best when you mainly want purchase history and points. Open its customer page and see what's there before you spend anything."),
-    dict(h="HubSpot, for one or two people", price="$0 for two, then $20 a seat", p="Free for 1,000 contacts, with no time limit. It speaks the language of sales teams, so you'd turn “deals” into orders yourself. Read December 26, 2026. Sources are on [[/alternatives/hubspot-alternatives|our HubSpot page]]."),
-    dict(us=True, h="Top Shelf, if you'd like it done", price="$99 a month for up to 10", p="We name the lists, add fields such as “gift wrap” and “prefers a call,” and load your customers. No order sync with a register or an online store.")])),
+   note="Whoever's at the counter adds the name while the customer is still standing there. That's the whole trick, and it's why part-timers get a login too.")),
+  ("pick", dict(h="What retail CRM software costs a shop your size.", pick=[
+    dict(us=True, h="The book, on a screen", price="$99 a month", p="Special orders, wants, gift dates and notes on every regular, for up to ten people. We name the lists, add fields such as “gift wrap” and “prefers a call,” and load your customers."),
+    dict(us=True, h="With texting", price="$198 a month", p="“It's in!” goes out from the shop's number, and the answer comes back where anyone on shift can read it. The AI receptionist takes a message when you're all with customers."),
+    dict(us=True, h="A bigger crew", price="$199 a month", p="From 11 to 25 logins, for the CRM by itself. If you're opening a second shop, call us and we'll price the two together.")])),
  ],
  faqh="From behind the counter",
  faq=[
-  ("What CRM systems do retailers use?", "Big chains buy from companies like Salesforce. Independent shops mostly use the customer list in their register, an email newsletter tool, or a notebook. A separate CRM starts to help when you take special orders or sell things people wait for."),
-  ("What is the best CRM for retail stores?", "For a shop that lives on walk-ins and quick sales, the best one is the register you have, used properly. If people order, wait and come back, look for deposits by link, a place for wants, and texting that shows the last conversation. Ours does those three."),
-  ("Can ChatGPT build me a CRM?", "For a want list, sure. Ask it for a spreadsheet with name, item, date asked and how to reach them, and you'll have one before lunch. We'd start there if you have under fifty regulars. It gets harder when three people need it open at once and customers write back."),
-  ("Do you really need a CRM in 2026?", "Ask how many times last month you said “I meant to call you.” If it was never, no. [[/guides/do-i-need-a-crm|Our short guide]] has a few more questions like that one."),
+  ("What CRM systems do retailers use?", "Big chains buy from companies like Salesforce. Independent shops mostly use the customer list in their register, an email newsletter tool, or a notebook. A separate CRM earns its place when you take special orders or sell things people wait for. If you're weighing a general one, here's [[/alternatives/hubspot-alternatives|how HubSpot compares]]."),
+  ("What is the best CRM for retail stores?", "If people order, wait and come back, look for deposits by link, a place for wants, and texting that shows the last conversation. Ours does those three. A shop that only rings up quick walk-in sales can do fine with the customer list in its register."),
+  ("Can ChatGPT build me a CRM?", "For a want list, sure. Ask it for a spreadsheet with name, item, date asked and how to reach them, and you'll have one before lunch. It gets harder when three people need it open at once, a deposit has to be paid and customers write back. That's the part we do."),
+  ("Do you really need a CRM in 2026?", "Ask how many times last month you said “I meant to call you.” Each of those was somebody who wanted to buy something. [[/guides/do-i-need-a-crm|Our short guide]] has a few more questions like that one."),
   ("Can I text everyone about a sale?", "Up to 1,000 people in one go, or only those with a certain tag. They have to have agreed to hear from you. Each text comes out of the 2,000 a month that come with the phone line, then it's 1.5¢ each."),
   ("Can someone book a private shopping hour?", "Yes, with a link where they choose an open time from the hours you set. Every slot is the same length, there's no deposit on it, and no reminder goes out. The confirmation shows on their screen."),
-  ("Do part-timers count toward the 10?", "Yes, anyone with a login does. Holiday help who only wrap gifts don't need one. Past 10 it's $199, up to 25."),
+  ("Do part-timers count toward the 10?", "Yes, anyone with a login does. Holiday help who only wrap gifts don't need one. Up to ten of them are in the one price."),
   ("Can you build the shop a website too?", "Yes, for $499 one time. It shows what you carry and brings people through the door. It isn't an online store with a cart. There's a gift shop to scroll on [[/web-design/frisco-web-design|this page]].")],
  more=["/features/customer-database-software", "/web-design/small-business-website-design", "/business-phone/business-text-messaging", "/features/text-to-pay", "/guides/crm-examples", "/software/restaurant-crm"],
  close=dict(h="Take a picture of the notebook.", p="Send us two or three pages when we talk. We'll set up lists that match what you already write down, load your customers, and show you the demo."))

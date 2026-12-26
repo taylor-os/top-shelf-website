@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="frisco",
   h1="Frisco web design for people who just moved in.",
   lede="Your next regular might still have boxes in the garage. They haven't picked a dentist, a plumber or a place to buy a birthday present, and they're choosing all three from the couch. We're a DFW company, and we'll build the site they find.",
-  price="**$499 one time** for a Frisco business of any kind. You own the site when it's finished."),
+  price="**$499 one time** for a Frisco business of any kind. You own the site when it's finished, and pay the hosting company on your own account."),
  body=[
   ("table", dict(h="Four people looking you up in Frisco.", lede="Most sites are written for someone who already knows the town. Some of the people searching here don't.",
    cols=["What they want to know", "What your site should say"],
@@ -23,7 +23,7 @@ P = dict(
     ("Ask before you drive over", "The form takes a name, a phone and what caught their eye, so the shop can hold it. A shop in another line of work would ask its own version.", "[data-sec=form]")])),
   ("answer", dict(h="Do you need a web designer in Frisco?", ps=[
     "You need one who'll ask about Frisco. The work gets done over the phone and by text wherever anyone sits. What matters is whether the finished page could belong to a business in any other city. If it could, it was the wrong designer.",
-    "We're in Dallas-Fort Worth, and we charge **$499 once** for a custom site. You pay for hosting and the web address on your own accounts. If you'd like someone across a table every week, or a team to run your ads, hire a local agency and expect a monthly bill.",
+    "We're in Dallas-Fort Worth, and we charge **$499 once** for a custom site. You pay for hosting and the web address on your own accounts. There's no retainer after that, so the money you'd have spent on a monthly fee can go to the sign out front.",
     "## One city, two counties",
     "Frisco is partly in Collin County and partly in Denton County. If you deliver, repair or build, say you cover both. And if you'll go to Prosper, Little Elm or The Colony, name them. Someone there is likely to type their own town, not yours."],
    box=dict(h="We'll ask you about", li=["The nearest road a newcomer would know", "Which neighborhoods your customers come from", "Whether you deal with a lot of HOAs", "What weekends do to your business", "Where people park, and where they shouldn't", "What you'd tell a neighbor about your shop"]))),
@@ -32,9 +32,9 @@ P = dict(
     ("The price to come out", "New owners don't know what a visit costs around here. Tell them and you've passed the first test.", "[data-sec=strip]"),
     ("The list of towns you'll drive to", "A town is worth a page of its own once you've got a job there to write about. New-build punch lists and older repairs are different stories.", "[data-sec=area]")])),
   ("pick", dict(h="Three ways to get a site up in Frisco.", pick=[
-    dict(h="A weekend with a builder", price="$348 a year for Wix Core or Squarespace Core", p="Fine for a side business or a pop-up. You lay it out, size the photos and fix the phone version yourself. Prices read December 26, 2026 at wix.com/plans and squarespace.com/pricing."),
     dict(us=True, h="A call with us", price="$499, one time", p="You talk, we design. You get a site made around your corner of town, with a form, and a logo if you're new enough to need one."),
-    dict(h="A Frisco agency", price="Quoted by the project", p="Better if you want photo shoots, ad campaigns or meetings in person. Ask what's one-time, what's monthly and who owns the site if you part ways.")])),
+    dict(h="A weekend with a builder", price="$348 a year for Wix Core or Squarespace Core", p="You lay it out, size the photos and fix the phone version yourself, and it's billed again next year. Prices read December 26, 2026 at wix.com/plans and squarespace.com/pricing."),
+    dict(h="A Frisco agency", price="Quoted by the project", p="Can add photo shoots, ad campaigns and meetings in person. Ask what's one-time, what's monthly and who owns the site if you part ways.")])),
   ("steps", dict(bg="slate", h="From the first call to your own address.", steps=[
     ("Tell us who walks in", "Newcomers, office crowds, families with cleats in the car. We ask what they buy and what they get wrong about you."),
     ("Walk your own block with a phone", "The front door from the street, the parking, the counter, one happy regular if they'll let you. Text us what you get."),
@@ -48,6 +48,6 @@ P = dict(
   ("Should I make a page for Frisco and another for Plano?", "If you do real work in both and have something separate to say. We wrote our [[/web-design/plano-web-design|Plano page]] from scratch for the same reason."),
   ("I'm opening in a few months. Is that too early for Frisco web design?", "It's a good time. A page with the location, an opening month and a way to leave a phone number gives curious neighbors somewhere to go when they see the sign."),
   ("Do you work with medical and dental offices in Frisco?", "Yes, at the same price. The site holds names, numbers and appointment requests, nothing about treatment. See the [[/web-design/dental-web-design|dental sample]]."),
-  ("I sell things. Can the site have a store?", "The $499 build is a site with a form, like Fernway's. If you need carts, stock and shipping, one of the big store platforms will serve you better, and we'll tell you so.")],
+  ("I sell things. Can the site have a store?", "It can sell the visit. Like Fernway's, it shows what's in, lets people ask about a piece, and gives you a name and number so you can hold it. A cart, stock counts and shipping aren't part of the $499 build.")],
  more=["/web-design/plano-web-design", "/web-design/affordable-website-design", "/web-design/dental-web-design", "/web-design/home-service-web-design", "/web-design/website-redesign-services", "/features/crm-for-small-business"],
  close=dict(h="How would you give directions?", p="Start the form with that: the road, the landmark, the turn people miss. We'll call and build the page for someone who's never been."))

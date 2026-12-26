@@ -36,7 +36,7 @@ P = dict(
     ("wh", "Monday, 10:15 AM"), ("us", "Hi Joanna, it's Callie at Wellspring. Hazel's dental is next Thursday and I see Tofu is due for a yearly visit. Want to bring both?"), ("me", "Can Tofu come at drop-off? He hates the car, once is plenty"),
     ("us", "Yes. Bring them both at 7:45. Tofu can wait in the cat room."), ("me", "You're the best. Does he need anything first?"), ("us", "I'll ask Dr. Cho and text you back this afternoon."),
     ("wh", "Thursday, 3:40 PM"), ("us", "Both are ready to go home. Would you leave us an honest review? **Review us on Google**")],
-    list=["Callie typed that first text herself. We don't send vaccine reminders on a timer.", "The medical question went to a doctor. The CRM holds names, pets, times and messages.", "There's no ready-made vet version. We'd [[/features/custom-crm|set the CRM up around your clinic]] at the regular $99 a month."])),
+    list=["Callie typed that first text herself, from the clinic's own number.", "The medical question went to a doctor. The CRM holds names, pets, times and messages.", "There's no ready-made vet version. We'd [[/features/custom-crm|set the CRM up around your clinic]] at the regular $99 a month."])),
   ("rows", dict(h="A new client's questions, before the first visit.", lede="Give these a page called “New here?” and your front desk will answer them less often.", rows=[
     ("Do I have to bring records?", "Say you'll ask the last clinic for them, and what you need from the owner to do it."),
     ("How do I get the cat in the box?", "Two sentences and a photo. It's the most shared thing a clinic can write."),
@@ -45,7 +45,7 @@ P = dict(
  ],
  faqh="From clinic owners and practice managers",
  faq=[
-  ("How much does a veterinary website cost?", "$499, paid once, from us. Companies that build only for vets often fold the site into a monthly plan with other services, which can be a good buy if you'll use them. Ask what you'd keep if you stopped paying. [[/guides/how-much-does-a-website-cost|Here's how the main routes compare]]."),
+  ("How much does a veterinary website cost?", "$499, paid once, from us. Companies that build only for vets often fold the site into a monthly plan with other services, so ask what you'd keep if you stopped paying. [[/guides/how-much-does-a-website-cost|Here's how the main routes compare]]."),
   ("Can clients book a visit from the site?", "They can ask for one, and your desk confirms it. If your practice software has a booking page, we link the button to that. It knows a spay from a nail trim."),
   ("Can we use photos of our patients?", "Ask the owner first, in writing, and say it's for the website. Use the pet's first name at most. People usually say yes, and then they send the link to everyone they know."),
   ("Can we call ourselves Fear Free?", "That's the name of a certification program. If your people or your hospital hold it, show it. If not, describe how you handle a scared animal in your own words."),

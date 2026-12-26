@@ -5,8 +5,8 @@ P = dict(
  desc="How to get cleaning leads in order: people you know, the house next door, offices and rentals, then paid. Messages to copy, real costs, and how to keep every client.",
  hero=dict(kind="scripts",
   h1="How to get cleaning leads: send one of these tonight.",
-  lede="Your next client probably knows your last one. Before you spend a dollar on ads, message ten people who've already seen your work or already trust you. Put your names in, copy one and send it from your own phone.",
-  price="**Free to copy.** When there's more work than you can hold in your head, our CRM is $99 a month.", note="No form. We set the CRM up for cleaning before you start. Texting clients from it adds the phone line, $99 a month.",
+  lede="Your next client probably knows your last one. Before you spend a dollar on ads, message ten people who've already seen your work or already trust you. Put your names in and copy one. The first set goes from your own phone. Offices and rentals get an email or a visit.",
+  price="**Free to copy.** When there's more work than you can hold in your head, our CRM is $99 a month.", note="No form to copy these. We set the CRM up for cleaning before you start. Texting clients from it adds the phone line, $99 a month.",
   scripts=dict(
    fill=[("name", "Your business", "Bright Corner Cleaning"), ("you", "Your first name", "Yvette"), ("first", "Their first name", "Rhoda"), ("town", "Your town", "Richardson"), ("day", "A day with room", "Thursday")],
    groups=[
@@ -15,9 +15,9 @@ P = dict(
      ("Somebody you cleaned for once", "Hi {first}, it's {you} from {name}. It's been a while since we did your place. Want us back before the holidays, or before company comes? I've got {day} open."),
      ("A friend with a big mouth", "Hey {first}, I'm taking on a few more houses in {town}. If anyone asks who cleans, would you give them my number? You don't have to sell me. Just say I show up.")]),
     ("Offices and rentals", [
-     ("A property manager", "Hi, I'm {you} with {name}. We do move-out cleans in {town}. I can send photos of every room when we finish, so you know it's ready to show without driving over. Can I price your next empty unit?"),
-     ("A real estate agent", "Hi {first}, it's {you} at {name}. When you've got a listing that needs to smell better by Saturday, call me. I'll tell you right away if we can make it."),
-     ("A small office", "Hi, I'm {you}. I run {name}, here in {town}. Who takes care of cleaning your office? I'd like to walk through after you close one day and leave a price. Ten minutes.")]),
+     ("A property manager, by email or in person", "Hi, I'm {you} with {name}. We do move-out cleans in {town}. I can send photos of every room when we finish, so you know it's ready to show without driving over. Can I price your next empty unit?"),
+     ("A real estate agent, by email or in person", "Hi {first}, it's {you} at {name}. When you've got a listing that needs to smell better by Saturday, call me. I'll tell you right away if we can make it."),
+     ("A small office, in person", "Hi, I'm {you}. I run {name}, here in {town}. Who takes care of cleaning your office? I'd like to walk through after you close one day and leave a price. Ten minutes.")]),
     ("After the first clean", [
      ("Ask for the regular spot", "Hi {first}, I hope it still smells good in there. We'd be glad to come every other week. I can hold {day} for you, same two people each time. Should I?"),
      ("Ask for the review", "{first}, would you put a few words on Google about today? What you liked, what you didn't. New people want to know who they're letting in the house.")])])),
@@ -51,7 +51,7 @@ P = dict(
   ("rows", dict(h="Set these up before the tenth regular.", lede="At nine houses you can remember it all. At fifteen you'll send somebody to the wrong door.", rows=[
     ("One checklist, copied onto every clean", "Write your regular list once and each new clean starts with it. For a first clean or a move-out, add the extra lines on that job. Same for a home's odd rule, like the study door."),
     ("A plan that bills by the month", "You can turn on plans that bill monthly, quarterly or yearly. The visits don't put themselves on the calendar, though. Somebody still books each one."),
-    ("Both people on the job", "Assign two or three names to a visit. There's no saved team you can pick in one tap."),
+    ("Both people on the job", "Assign two or three names to a visit, and each of them sees the address, the door code and the checklist."),
     ("Where each client came from", "Mark it the day they call. In six months you'll know if it was the neighbor cards or the ads.")])),
  ],
  faqh="From people building a client list",

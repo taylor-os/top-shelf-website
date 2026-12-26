@@ -10,7 +10,7 @@ P = dict(
   note="Follow Up Boss prices read from its own pricing page December 26, 2026, before tax.",
   pick=[dict(h="Grow, five people", price="$540 a month with calling", p="$69 a person, and calling is $39 a person on top. Without calling it's $345."),
         dict(h="Pro, five people", price="$499 a month", p="Covers up to 10 people. Calling and texting are included for everybody, so it beats Grow with calling once you have five."),
-        dict(us=True, h="Top Shelf, five people", price="$198 a month", p="The same at 10. It does less automatic follow-up than Follow Up Boss, and that's the real trade.")]),
+        dict(us=True, h="Top Shelf, five people", price="$198 a month", p="The same at 10. Clients, listings and Texas contract dates together, with a business number to call and text from.")]),
  body=[
   ("table", dict(h="All three plans at 5, 10 and 20 people.", lede="By the month, then the monthly price if you pay for a year up front.", us=None,
    cols=["5 people", "10 people", "20 people"],
@@ -40,24 +40,24 @@ P = dict(
          ["On a phone", "Its own app", "Its own app", "In the browser"]],
    note="Both companies' reps can tell you more than a table. For fairness, one Android reviewer wrote in December 2026 of being logged out more than twice a day. That's one person, and the app has other reviews to read.",
    src=[("Follow Up Boss pricing", "https://www.followupboss.com/pricing"), ("Follow Up Boss questions", "https://www.followupboss.com/faq"), ("Follow Up Boss on Google Play", "https://play.google.com/store/apps/details?id=com.followupboss.fubandroidclient")])),
-  ("story", dict(biz="real-estate", h="What your team would open instead.", bg="blue", lede="A made-up office. If you've used Follow Up Boss, you'll notice what's here and what isn't.", steps=[
+  ("story", dict(biz="real-estate", h="What your team would open instead.", bg="blue", lede="A made-up office, with buyers, sellers and seven contracts in motion.", steps=[
     ("Leads and clients on one board", "Two new leads, three buyers seeing homes, two offers out. You move the cards yourself.", "Pipeline"),
-    ("A call list in the morning", "14 names today, with deadlines first. This stands in for Action Plans, and it only works if somebody makes the calls.", "Today"),
+    ("A call list in the morning", "14 names today, with deadlines first. Your agents open it, start at the top and make the calls.", "Today"),
     ("Contracts with their dates", "Seven are open. This one shows earnest money done and the option period ending tomorrow, with a name on each step.", "Deals")])),
-  ("pick", dict(h="Stay, trim or switch.", bg="slate", pick=[
-    dict(h="Stay with them if", price="Leads are your business", p="You pay for leads, several people work them and the automatic follow-up runs every day. We'd be a step back for you."),
-    dict(h="Trim the bill if", price="You're five to ten people on Grow", p="Add up your calling. If everyone has it, ask about moving to Pro. That could save you money this month with nothing to learn."),
-    dict(us=True, h="Switch to us if", price="Most clients know your name", p="Referrals, sign calls and past clients. You want the list, the texts and the contract dates, and $499 feels like a lot for that.")])),
+  ("pick", dict(h="Which bill matches how you get clients?", bg="slate", pick=[
+    dict(us=True, h="Ours, if", price="Most clients know your name", p="Referrals, sign calls and past clients. You want the list, the texts and the contract dates, and you'd like to pay $198 for that instead of $499."),
+    dict(h="Pro, if", price="You're on Grow and everyone calls", p="Add up your calling. For five to ten people, Pro costs less than Grow with calling, and there's nothing to learn."),
+    dict(h="Either plan of theirs, if", price="Leads are your business", p="You pay for leads, several people work them and the automatic follow-up runs every day.")])),
   ("calc", dict(h="Your team on our price.", lede="The phone line is ticked, since you can't text a client from ours without it.", people=5, on=["phone"])),
  ],
  faqh="More about Follow Up Boss prices",
  faq=[
-  ("How much did Zillow pay for Follow Up Boss?", "The pages we read don't give an amount, so we won't repeat one. What they do show is that the service terms you accept today are with Zillow. For the figure, go to Zillow's own announcement."),
+  ("Can my agents call and text from Top Shelf?", "Yes, with the phone line. Everyone on the team shares the business number, and 1,000 minutes and 2,000 texts come with it each month. We file the texting registration for you, and texts start once the carriers approve it."),
   ("Is there a free version of Follow Up Boss?", "We didn't see a free plan. There's a 14-day trial, and no card is needed to start it."),
-  ("What's better than Follow Up Boss?", "For a team with a flood of paid leads, maybe nothing we'd name. For an agent who works by referral, something simpler and cheaper. Compare it with [[/software/crm-for-real-estate-agent|our CRM for real estate agents]] and with whatever your brokerage includes."),
+  ("What's better than Follow Up Boss?", "For agents who work by referral, something that keeps the client, the house and the contract dates together. That's [[/software/crm-for-real-estate-agent|our CRM for real estate agents]]. Put it beside whatever your brokerage includes and see which one you'd open every morning."),
   ("Does Follow Up Boss have a contract?", "Its page says no contract and cancel any time. What you've already paid isn't refunded, and your price is fixed only for the first term."),
-  ("What if I'm a solo agent?", "Grow for one is $69 a month, or $108 with calling. Ours is $99, or $198 with a phone line, so theirs is cheaper for one."),
+  ("What if I'm a solo agent?", "Grow for one is $69 a month, or $108 with calling, and that's less than ours. Our $99 brings listings with a page to share and the contract dates, and it doesn't move when you hire an assistant."),
   ("Can I take my contacts out of Follow Up Boss?", "Yes. It says the data is yours and you can export all of it. Send us the file and we'll load your contacts for free."),
   ("Do you track deals after the contract?", "Yes, for Texas resales. That's covered under [[/software/real-estate-transaction-management-software|transaction management]], with what we leave to your broker.")],
  more=["/software/crm-for-real-estate-agent", "/software/real-estate-transaction-management-software", "/business-phone/crm-with-calling", "/alternatives/hubspot-vs-pipedrive", "/answering/real-estate-answering-service", "/business-phone/crm-with-texting"],
- close=dict(h="Send us your seat count and last month's leads.", p="We'll tell you which of the four prices fits. If it's Pro, we'll say Pro."))
+ close=dict(h="Send us your seat count and last month's leads.", p="We'll put a year of theirs next to a year of ours, then send a demo with listings and deadlines like yours in it."))

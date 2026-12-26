@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="plano",
   h1="Plano web design from down the road.",
   lede="We're based in DFW, so you won't have to explain where 15th Street is, or why a customer near Legacy won't cross 75 at five o'clock. Tell us which side of town you serve and we'll build the site around it.",
-  price="**$499 one time.** You own it, and there's no monthly fee to us."),
+  price="**$499 one time.** You own it, and there's no monthly fee to us. You pay whoever hosts it."),
  body=[
   ("rows", dict(h="Plano is several towns wearing one name.", lede="A page that says “proudly serving Plano” could belong to anyone. These are the differences we'd ask you about.", rows=[
     ("Downtown and 15th Street", "Brick storefronts, Haggard Park and a DART stop. People wander in on foot in the evening. Your site needs hours, parking and a photo of the front door so they know it when they see it."),
@@ -20,7 +20,7 @@ P = dict(
     ("The form asks one odd question", "“Who are they for?” It's the right question for a florist. We'd find the one that's right for you.", "[data-sec=form]")])),
   ("answer", dict(h="How much does web design cost in Plano?", ps=[
     "Our price is $499, paid once, for a custom site. You pay a hosting company and renew your web address yourself. Agencies around Dallas price by the project, and many add a monthly plan for search work or upkeep, so ask what the bill looks like in month six.",
-    "For a store, a restaurant or a two-truck service company, a small site with the right local details covers it. If you need an online store with hundreds of products, or a team on call every week, a bigger shop is the better fit.",
+    "For a store, a restaurant or a two-truck service company, a small site with the right local details covers it, and $499 pays for the whole thing. An online store with hundreds of products is a different job, so tell us early if that's on your mind.",
     "## Showing up in Plano searches",
     "The website is half of it. The other half is your Google Business Profile, which is free. Use the same name, address, phone and hours in both places. We can't guarantee where you'll show up."],
    box=dict(h="Local details we'll ask for", li=["Cross streets, not only the address", "Where customers should park", "The neighborhoods you like working in", "Allen, Frisco, Richardson: which ones count?", "Photos of your building or your truck", "Anything you sponsor, like a school team"]))),
@@ -32,7 +32,7 @@ P = dict(
  ],
  faqh="Plano owners ask",
  faq=[
-  ("How much does it cost to have someone design your website?", "With us, $499 once. A freelancer or an agency will quote you after a conversation, so get one and compare. The [[/guides/how-much-does-a-website-cost|website cost guide]] lists what other companies publish."),
+  ("How much does it cost to have someone design your website?", "With us, $499 once, and you know that before we've talked. A freelancer or an agency will usually quote you after a conversation. The [[/guides/how-much-does-a-website-cost|website cost guide]] lists what other companies publish."),
   ("What is the 3 second rule in web design?", "The idea that people decide in about three seconds if they're in the right place. In Plano that means your trade, the word Plano or your neighborhood, and one button, all visible before anyone scrolls."),
   ("Do you build sites for offices, like a law or dental practice?", "Yes, at the same $499. An office site needs who you see, how to book a first visit and where to park. The [[/web-design/law-firm-web-design|law firm page]] shows a sample."),
   ("How long does a small Plano website take?", "It depends on how fast the photos and the details come together, so we go over timing on the first call. Send a picture of your front door, your hours and your price list, and we can get started."),

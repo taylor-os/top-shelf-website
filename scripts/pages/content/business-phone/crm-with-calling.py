@@ -5,11 +5,11 @@ P = dict(
  desc="A CRM with a phone system inside. Click a customer to call, and the call is on their record when you hang up. $198 a month for 10 people. See four CRMs compared.",
  hero=dict(kind="pick", biz="roofing", tab="Customers",
   h1="A CRM with calling built in. Click the name, it dials.",
-  lede="There are three ways to get this, and they suit different people. Ours is for companies that call customers they already have, or people who just asked for a price. If you buy lists and dial strangers, you want the first box.",
+  lede="Ours is for companies that call their own customers and the people who just asked for a price. The estimate and the address are open while it rings, and the call is on the record when you hang up.",
   price="**$198 a month for up to 10 people.** That's the CRM at $99 and the phone line at $99.",
-  pick=[dict(h="Get a sales dialer if", price="Priced by the seat", p="Your people make cold calls from morning to night. A dialer runs down the list for them and moves on when nobody picks up. We don't do that kind of calling."),
-        dict(h="Connect a phone app if", price="Your CRM, plus a phone plan for each person", p="You love the CRM you have. Quo and Nextiva both connect to HubSpot, Salesforce and others. Ask which plan the connection starts on before you sign up."),
-        dict(us=True, h="Use ours if", price="$198 a month, one login", p="The person on the phone also needs the estimate, the address and the schedule. The call starts from the customer's record and ends up back on it.")]),
+  pick=[dict(us=True, h="Calling inside the CRM", price="Ours: one login, one bill", p="The person on the phone also needs the estimate, the address and the schedule. The call starts from the customer's record and ends up back on it."),
+        dict(h="A phone app connected to a CRM", price="Your CRM, plus a phone plan for each person", p="Two programs and two bills that pass notes to each other. Quo and Nextiva both connect to HubSpot, Salesforce and others. Ask which plan that starts on."),
+        dict(h="A sales dialer", price="Priced by the seat", p="Runs down a list of cold calls and moves on when nobody picks up. That's a different job from ours, which is one person choosing who to call.")]),
  body=[
   ("story", dict(biz="roofing", h="Trish makes four calls before nine.", lede="Trish Lomax runs the office at Highline Roofing. She doesn't have a phone on her desk.", steps=[
     ("She sees who to call", "Glenn left word at 8:18 last night about shingles in his yard. He's at the top, with a task to call him.", "Today", "Needs attention + Next up"),
@@ -44,9 +44,9 @@ P = dict(
     list=["Brent opens the record at 5:30 and sees the call, the text and the price.", "He doesn't start with “so, what was this about?”"])),
  ],
  faq=[
-  ("What is the best CRM for calling?", "For cold calling all day, one with an automatic dialer. For a real estate team, look at Follow Up Boss. For a company that does jobs and calls its own customers, we'd say ours, and we're biased, so make the first two show you a call too."),
+  ("What is the best CRM for calling?", "For a company that does jobs and calls its own customers, we'd say ours, because the call opens the job and not a sales deal. We're biased, so ask anyone on your list to show you a call from start to finish, and ask us too."),
   ("What are the top 3 CRM platforms?", "By name, you'll hear Salesforce, HubSpot and Pipedrive the most. They're built around sales teams and deals. If your day is trucks and appointments, compare them with a [[/features/crm-for-service-business|CRM for service businesses]] before you choose."),
-  ("Do you type up what was said on every call?", "No. Calls your people answer aren't written out or summed up. Voicemails are, and so are the calls the AI takes. If you need every call in writing, choose a phone company that does it."),
+  ("Do you type up what was said on every call?", "Voicemails are typed out, and calls the AI takes get a summary. Calls your people answer are logged with who and when, and you add a line about what was said. Turn on recording if you'd like to play one back."),
   ("Can each person have a direct number?", "Yes. An extra number is $99 a month and has its own minutes. Most teams share one and use [[/business-phone/auto-attendant|a short menu]] so callers can reach a person."),
   ("Can I listen in to help a new hire?", "Yes. You can listen to a live call and talk to your person without the customer hearing. You choose who's allowed to do that."),
   ("Can I use it from the truck?", "Yes. Tap the customer's name on your cell. It rings you, then them, and they see the business number."),

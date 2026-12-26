@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="app", biz="salon-spa", tab="Calendar",
   h1="A Square Appointments alternative built around the chair.",
   lede="Square is a register first. That's perfect until one stylist rents, two are on commission, and a regular wants the red you mixed in spring. This starts from the chair: who's in it, what they had last time and who gets paid for it.",
-  price="**$99 a month** for up to 10 people. Square's Free plan is $0, and for some shops it's still the right answer."),
+  price="**$99 a month** for up to 10 people, with booth rent, commission, color notes and deposits in the one plan."),
  body=[
   ("table", dict(h="Find your Square plan, then look right.", lede="Four people, one location. Square's price is per location with no staff limit.", us=3,
    cols=["Free", "Plus", "Premium", "Top Shelf"],
@@ -35,10 +35,10 @@ P = dict(
    src=[("Vagaro plans", "https://support.vagaro.com/hc/en-us/articles/22781768988187-Vagaro-Plans-Pricing-and-Premium-Features"), ("Vagaro card rates", "https://support.vagaro.com/hc/en-us/articles/115000595607-United-States-Credit-Card-Processing-Rates-and-Fees"), ("GlossGenius plans", "https://glossgenius.help/articles/glossgenius-pricing-and-subscription-plans"), ("GlossGenius pricing page", "https://glossgenius.com/pricing"), ("Fresha pricing", "https://www.fresha.com/pricing"), ("Booksy pricing", "https://biz.booksy.com/pricing"), ("Square Appointments reviews", "https://apps.apple.com/us/app/square-appointments-scheduler/id1023050786?see-all=reviews&platform=iphone"), ("Square reviews on PissedConsumer", "https://square.pissedconsumer.com/review.html"), ("Square export help", "https://squareup.com/help/us/en/article/7871-export-card-on-file-to-third-party-payment-processors")])),
   ("answer", dict(h="What's better, Calendly or Square Appointments?", ps=[
     "**Square, if people pay you when they show up. Calendly, if they don't.** Calendly is a link for finding a time to talk: sales calls, interviews, a consult on video. Square ties the time to a service, a person and a card reader.",
-    "A lawyer or a coach is usually happier with the first kind. A salon, a groomer or a barber needs the second. We read Square's prices for this page and didn't read Calendly's, so check those on its own site.",
+    "A lawyer or a coach is usually happier with the first kind. A salon, a groomer or a barber needs the second, and that's the kind we make: the time, the service, the person doing it and the ticket stay together.",
     "## Is there a free version of Square Appointments?",
     "Yes, and it isn't a trial. Free has a booking site, reminders and as many staff calendars as you like, and Square earns on the cards you run. You'd move to Plus for no-show fees, a waitlist, marketing texts, or two people on one booking."],
-   box=dict(h="Stay with Square if", li=["You sell a lot of products", "You need the chair or room reserved, and Premium is worth $149", "You want payroll there too, from $35 plus $6 a person", "You run a café or shop on Square already", "Nobody rents and nobody's on commission"]))),
+   box=dict(h="What ours keeps track of", li=["Who rents, and what they owe this week", "Who earned what on a shared ticket", "The formula, the photos and the last visit", "Regulars who come every 1 to 12 weeks", "Who's due back and hasn't booked"]))),
   ("story", dict(biz="salon-spa", h="Harper's Friday, without a register in the middle.", lede="She owns Lumen Wellness, our practice salon. None of these people exist.", steps=[
     ("A colorist's day has a shape", "Olivia's balayage at 9:00, then Natalie's bridal trial at 12:30. Two names for Harper, and the morning is full. Every service has its own length and its own gap for processing.", "Calendar"),
     ("The part Square leaves to your notes app", "Jade's regular likes cool tones and won't have bangs. The gloss was 9N and 9V for 20 minutes. It's on the client, where the next stylist will look.", "Clients", "open"),
@@ -51,16 +51,16 @@ P = dict(
   ("pick", dict(h="Which one of us would you be buying?", pick=[
     dict(us=True, h="You cut, color or treat", price="$99 a month", p="The salon, barber or spa setup: online booking by person, client history, deposits, tickets, tips and rent."),
     dict(us=True, h="You drive to customers", price="$99 a month", p="Another setup altogether, with windows, estimates and invoices. Start at [[/software/home-service-crm|home service CRM]]."),
-    dict(us=True, h="You see people in an office", price="$99 a month", p="Contacts, tasks, invoices and a link where people choose a time. It won't send reminders by itself, so Square may suit you better.")])),
+    dict(us=True, h="You see people in an office", price="$99 a month", p="Contacts, tasks, invoices and a link where people choose a time. This setup doesn't send reminders by itself.")])),
  ],
  faqh="Moving off Square",
  faq=[
-  ("Is there a better alternative to Square?", "As a register, it's easy to start with and free. For a salon that wants to be found, look at Vagaro. For packages in the plan, GlossGenius. For rent, commission and formulas set up for you, ours. As a Square Appointments alternative for one person, we cost too much. More tools are lined up in [[/alternatives/vagaro-alternatives|Vagaro alternatives]]."),
+  ("Is there a better alternative to Square?", "For rent, commission and formulas set up for you, ours. For a marketplace listing, look at Vagaro, and for packages in the plan, GlossGenius. Square itself is a good free register for one person selling products. More tools are lined up in [[/alternatives/vagaro-alternatives|Vagaro alternatives]]."),
   ("What is the best appointment scheduling software?", "The one that fits how you get paid. By the visit, get one with checkout in it. By the invoice, a calendar link and a bill will do. By the month, you need something that charges memberships, which we don't."),
   ("How do my customers get from Square to Top Shelf?", "Export them from your Square dashboard as a CSV file and send it over. We load the names, numbers and notes it holds, free. You don't have to close Square to do it, so keep it running until you're comfortable."),
   ("Will my saved cards come along?", "Plan on asking clients to save a card again. Card numbers don't travel in a customer list. The next time they book or check out, they can put one on file."),
-  ("Can I keep my Square reader?", "Not with our checkout. We take cards through Helcim, with a Helcim reader, a card on file or a deposit link. If you love your Square stand, that's a good reason to stay."),
+  ("Can I keep my Square reader?", "Not with our checkout. We take cards through Helcim, with a Helcim reader, a card on file or a deposit link. We go over the reader and the rates with you before you decide."),
   ("What do we lose if we switch?", "The $0 price, the waitlist, room booking on Premium, and a real register for products. We don't track stock or sell gift cards. You'd also give up starting on your own tonight, since we do the setup with you after a call."),
   ("Do texts cost more with you?", "Yes. Reminders and typed texts use the phone line, $99 a month for the shop, with 2,000 texts in it. Square lists reminders on its free plan. More at [[/features/appointment-reminder-software|appointment reminders]].")],
  more=["/alternatives/square-vs-vagaro", "/alternatives/vagaro-alternatives", "/software/hair-salon-software", "/software/barber-shop-software", "/features/appointment-reminder-software", "/software/massage-booking-software"],
- close=dict(h="Who works there, and how are they paid?", p="That decides whether you need a Square Appointments alternative at all. Tell us in the form, and we'll call with an honest yes or a “stay on Square.”"))
+ close=dict(h="Who works there, and how are they paid?", p="Tell us in the form who rents, who's on commission and who's hourly. We'll call, then send a demo with a shop like yours already on the calendar."))

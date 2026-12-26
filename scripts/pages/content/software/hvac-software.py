@@ -1,6 +1,6 @@
 P = dict(
  trade="hvac", acc="240 176 84", want="crm", nav="HVAC software",
- hub="Prices for four products side by side, a full day at a sample shop, and when to buy something else.",
+ hub="Prices for four products side by side, a full day at a sample shop, and what switching looks like.",
  title="HVAC Software for Small Shops: Prices and a Working Sample | Top Shelf",
  desc="What HVAC software costs for 1, 4, 8 and 12 people, read from each company's site on December 26, 2026. Then run a whole day at a sample shop yourself.",
  hero=dict(kind="app", biz="hvac", tab="Today",
@@ -16,7 +16,7 @@ P = dict(
          ["12 people", "$469 a month (Max plus four users at $35)", "Goes by team size", "Not published", "$199 a month"],
          ["If you want out", "No long-term contract required", "Not on the pages we read", "The term is in your order form. Leave early and you owe what's left", "Month to month, 30 days' notice"],
          ["Built for", "One person up to growing teams", "One person up to several crews", "Four trucks up to thousands", "1 to 25 people"],
-         ["Better than us at", "Vehicle GPS, payroll and QuickBooks sync", "Working with no signal, QuickBooks Online sync", "Parts reordering, reports and big accounting systems", "Flat price, free setup, screens laid out for your shop"]],
+         ["What each does well", "Vehicle GPS, payroll and QuickBooks sync", "Working with no signal, QuickBooks Online sync", "Parts reordering, reports and big accounting systems", "Flat price, free setup, screens laid out for your shop"]],
    note="Housecall Pro also mentions a separate package for HVAC, plumbing and electrical with prices it doesn't list, so ask about it. Its QuickBooks sync starts on Essentials.",
    src=[("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/"), ("Jobber's product summary", "https://www.getjobber.com/llms.txt"), ("ServiceTitan pricing", "https://www.servicetitan.com/pricing"), ("ServiceTitan terms", "https://www.servicetitan.com/legal/terms-of-use")])),
   ("story", dict(biz="hvac", h="Marisol's Tuesday, start to finish.", lede="Three techs out, eight jobs, one family that lost heat overnight.", steps=[
@@ -37,7 +37,7 @@ P = dict(
     "Pick by what went wrong last month. If you double-booked, the calendar matters most. If you're owed money, look hard at invoicing. If you lost a system sale because nobody called back, look at how estimates get followed up. Then have your least patient tech try it on his phone.",
     "## Count the whole crew",
     "Seats are where the price jumps. Add the office, the techs, the part-time installer and yourself, then ask what it costs when you hire one more in May. Also ask what it takes to leave, and whether your customer list goes with you."],
-   box=dict(h="When we're the wrong pick", no=True, li=["Trucks on a live map", "QuickBooks sync", "Payroll", "Maintenance visits that put themselves on the calendar", "Customers choosing their own appointment time", "More than one location on a set price (call us for that one)"]))),
+   box=dict(h="What it doesn't do", no=True, li=["Trucks on a live map", "QuickBooks sync", "Payroll", "Tune-up visits that book themselves"]))),
   ("steps", dict(h="What switching looks like.", steps=[
     ("Send us your list", "A spreadsheet, or an export from what you use today. We load names, addresses and phone numbers at no charge."),
     ("We set the screens for heating and air", "You start with an HVAC price list, a tune-up checklist and a system inspection form. Fill in your prices, and tell us which equipment details your techs want on the record."),
@@ -47,10 +47,10 @@ P = dict(
  faq=[
   ("How much does HVAC software cost?", "For a small shop, the prices we could read run from $79 a month for one person to $469 for twelve. Top Shelf is $99 for 1 to 10 people and $199 for 11 to 25, with free setup."),
   ("What are some common software programs used in HVAC?", "On the office side, ServiceTitan, Housecall Pro and Jobber, usually with QuickBooks for the books. On the design side, shops use separate programs for load calculations and duct sizing."),
-  ("Is there any free HVAC software available?", "We didn't find a free plan that runs a crew. Housecall Pro has a 14-day trial with no card, and Jobber offers a trial too. We'd rather show you: the sample on this page is open to anyone, and a demo set up for your shop comes after a call."),
-  ("What is the best HVAC software for a small business?", "If you've got ten people or fewer and want one price and help getting set up, try ours. If GPS or QuickBooks sync is on your must-have list, Housecall Pro is the better buy, and our [[/alternatives/housecall-pro-vs-jobber|comparison with Jobber]] goes through it."),
+  ("Is there any free HVAC software available?", "We didn't find a free plan that runs a crew. The sample on this page is open to anyone, and a demo set up for your shop comes after a call. Housecall Pro and Jobber both offer trials if you'd like to compare."),
+  ("What is the best HVAC software for a small business?", "If you've got ten people or fewer and want one price and help getting set up, try ours. You get one screen for the day, a price list for heating and air, and somebody who loads your customers. If GPS is a must, Housecall Pro sells it, and our [[/alternatives/housecall-pro-vs-jobber|comparison with Jobber]] goes through it."),
   ("Does HVAC scheduling software handle tune-up season?", "Yes. Tag the customers who want tune-ups, email up to 1,000 of them at once in early spring (or text them, with the phone line), and book them as they reply. If they're on a service plan, the plan bills itself and you place the visits."),
   ("Will it work on my techs' phones?", "Yes, in the browser on an iPhone or an Android. Add it to the home screen and it opens like any other app. It does need a signal."),
-  ("Can I run residential and light commercial in it?", "Yes. A customer can have several service addresses, so a restaurant group's four rooftops can sit under one account. For big new-construction projects billed in stages, look at construction software.")],
+  ("Can I run residential and light commercial in it?", "Yes. A customer can have several service addresses, so a restaurant group's four rooftops can sit under one account. Bigger jobs take a deposit and part payments on one invoice, though it won't write a separate bill for each stage.")],
  more=["/software/hvac-dispatch-software", "/software/hvac-invoice-software", "/software/crm-for-hvac", "/alternatives/housecall-pro-vs-servicetitan", "/answering/hvac-answering-service", "/web-design/hvac-web-design"],
  close=dict(h="Tell us what broke this week.", p="Double-booked, unpaid or never called back. We'll call you, talk through it, and send a demo set up for a heating and air shop."))

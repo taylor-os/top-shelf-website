@@ -24,7 +24,7 @@ P = dict(
     "It works because of timing. The caller is still looking at their phone. Ten minutes later they've already explained the problem to someone else.",
     "## Text back or AI receptionist?",
     "Different moments. The [[/business-phone/ai-answering-service|AI answers the call]], so there's nothing missed and the caller doesn't get this text. The text back is for calls that nothing answered. If your callers don't like talking to software, leave the AI off and use the text."],
-   box=dict(h="How ours behaves", li=["Off until you switch it on", "Goes to your customers, and to new callers who leave a voicemail", "Uses your wording and your business number", "One a day at most to the same number", "Needs your line approved for business texting", "Those same calls become a task to call back"]))),
+   box=dict(h="How ours behaves", li=["Off until you switch it on", "Uses your wording and your business number", "One a day at most to the same number", "Needs your line approved for business texting", "Those same calls become a task to call back"]))),
   ("story", dict(biz="electrical", h="Then the reply has somewhere to go.", bg="slate", lede="A text back is only worth something if the answer turns into a job. Here's where ours ends up.", steps=[
     ("The switch", "Missed-call text back is on this list, with your number and your hours. Your wording is yours to change.", "Settings"),
     ("The thread", "Calls and texts from one person stay together. Whoever's free can answer.", "Inbox"),
@@ -39,11 +39,11 @@ P = dict(
  faq=[
   ("What do I text back after a missed call?", "Say sorry, say who you are and ask one easy question. \"Sorry we missed your call. It's [Business]. What can we help with?\" is enough."),
   ("How fast does the text go out?", "Right after the missed call, or after the voicemail if they leave one. Late at night, quiet hours apply, so don't count on it texting somebody at midnight. For those calls, look at [[/business-phone/after-hours-answering-service|after hours answering]]."),
-  ("Does every missed caller get one?", "No. People already in your customer list do. A new number has to leave a voicemail of a few seconds first. If a stranger hangs up without a word, the call shows in your list but no text goes out. To catch those callers, have the AI answer."),
+  ("Does every missed caller get one?", "People already in your customer list do. A new number has to leave a voicemail of a few seconds first. If a stranger hangs up without a word, the call shows in your list but no text goes out. To catch those callers, have the AI answer."),
   ("Will it text the same person over and over?", "No. If someone calls four times in an afternoon, they get one text that day. You still get the task to call them."),
-  ("Why did I get a text after a missed call?", "The business you called has this turned on. If you know the business, it's fine to answer. If you never called them, don't reply or tap anything."),
-  ("Can you *67 a text?", "No. *67 hides your number on a voice call. It does nothing for a text. If a caller hides their number from you, there's nowhere to send a text back."),
-  ("Is there missed call text back software without a CRM?", "Yes, other companies sell it alone. We don't. If a text is all you need, one of those will cost you less than $198."),
+  ("Who on my team sees the reply?", "Everyone you've given texting to. It's one thread per customer, so whoever's free answers and nobody texts the same person twice."),
+  ("Does the text come from my real business number?", "Yes, the one they just dialed. We can move the number you have now, so the text matches your truck and your Google listing."),
+  ("Is there missed call text back software without a CRM?", "Yes, some companies sell only the text, and that costs less. With ours, the reply turns into a customer, a visit and an invoice without anybody typing it over, which is where a missed call starts paying you back."),
   ("Can I get it without using the AI?", "Yes. Leave the AI off, turn the text on, and your line includes 2,000 talk minutes instead of 1,000. The [[/phone.html|phone page]] has the whole list.")],
  more=["/business-phone/ai-receptionist-for-small-business", "/business-phone/business-phone-line", "/business-phone/answering-service-for-small-business", "/answering/answering-service-for-contractors", "/software/crm-for-electrician", "/alternatives/gohighlevel-alternative"],
  close=dict(h="Call us and we'll text you back.", p="Or fill out the form. Tell us what you'd want your text to say, and we'll put it in the demo we send you."))

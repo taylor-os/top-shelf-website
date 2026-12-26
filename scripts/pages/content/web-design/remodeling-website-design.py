@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="remodeling",
   h1="Remodeling website design for a slow yes.",
   lede="Nobody picks a remodeler in one sitting. They look in January, forget, come back in April and send the link to a spouse. What keeps you on the list is knowing what week three will be like in their house.",
-  price="**$499, paid one time.** The site and the project pages on it belong to you."),
+  price="**$499, paid one time.** The site and the project pages on it belong to you. So does the hosting account, which you pay directly."),
  body=[
   ("story", dict(site="remodeling", h="What they look at on the second visit.", lede="Halfway House Remodeling is made up. The first time through, people look at the kitchens. This is the second time.", steps=[
     ("Is this place for a house like ours?", "“Love the street. Change the kitchen.” That's for people who could move and don't want to. If you do additions or flips, your line would be different.", "[data-sec=hero]"),
@@ -46,12 +46,12 @@ P = dict(
  ],
  faqh="Remodeling and website questions",
  faq=[
-  ("What does a remodeling website cost?", "$499 with us, one time. You'll have a hosting bill and a yearly web address from other companies. Compared with the price of one lost bathroom, it's small, but if you'd like to build it yourself first, the [[/guides/how-much-does-a-website-cost|cost guide]] shows how."),
-  ("What is the 30% rule for renovations?", "People use it for a couple of things. The common one is a homeowner's rule of thumb: don't put more than about 30% of the home's value into a remodel. It's a guess, not a law. If clients bring it up, a short page on what their neighborhood supports makes you look like the adult in the room."),
+  ("What does a remodeling website cost?", "$499 with us, one time. You'll have a hosting bill and a yearly web address from other companies. Compared with the price of one lost bathroom, it's small. The [[/guides/how-much-does-a-website-cost|cost guide]] sets it next to the other ways to get a site."),
+  ("How many projects do I need before we start?", "Three told well is enough to open with. A bath, a kitchen and the strangest thing you've ever found in a wall would do it. Add the next one when it's finished, and take the before photo first this time."),
   ("How much should a website redesign cost?", "The same $499, if we do it, because we build it new and carry over what's worth keeping. Finished project photos are the main thing to rescue. [[/web-design/website-redesign-cost|See the full breakdown]]."),
   ("What does a $10,000 website look like?", "A film crew on your job site, a writer, and a portfolio with filters. Design firms sometimes need that to win a certain client. A remodeler with two crews will do better with $499 and a good Saturday spent taking pictures."),
-  ("What is a free website for remodelling a house?", "That search is usually a homeowner after a free room planner, to try a layout or a cabinet color. We don't make one. If your clients arrive with a drawing from one, say on your site that you're glad to look at it."),
+  ("Can the site collect people who aren't ready yet?", "Yes. Give them a softer button, like “We're thinking about next year,” that asks for the room and the season. With the CRM they're saved with a tag, so in February you can email everyone who said spring."),
   ("Should my license go on the site?", "Texas doesn't license general remodelers at the state level, but it does license trades like plumbing and electrical, and some cities want contractors to register. List what you and your subs really hold. In other states, check what your board wants shown."),
-  ("Can clients follow their remodel on the website?", "No, the public site is for people who haven't hired you yet. With the CRM, each client gets a private link with their visits, estimates and payments.")],
+  ("Can clients follow their remodel on the website?", "With the CRM, yes: each client gets a private link with their visits, estimates and payments. The public site stays for people who haven't hired you yet.")],
  more=["/software/remodeling-crm", "/web-design/construction-web-design", "/web-design/contractor-web-design", "/templates/contractor-estimate-template", "/alternatives/buildertrend-alternatives", "/web-design/website-redesign-services"],
  close=dict(h="Pick the job with the ugliest middle.", p="It'll make the best project page. Tell us about it on the short form, find whatever photos you have, and we'll call."))

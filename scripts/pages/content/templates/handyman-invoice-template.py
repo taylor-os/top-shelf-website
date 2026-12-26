@@ -17,6 +17,15 @@ P = dict(
             sign=["Customer signature and date", "Handyman signature and date"],
             foot="Thank you. If something I fixed isn't right, call me before you call anyone else.")),
     body=[
+        ("story", dict(
+            h="Seven stops, and nobody typing at night",
+            lede="Tri-County is a made-up repair company with three techs. A one-truck setup has the same screens, and we fit them to handyman work with you, at the same $99.",
+            biz="maintenance",
+            steps=[
+                ("Small jobs, back to back", "A door closer and some shelves that pulled loose. The ballast on that list is an electrician's job, so leave that kind off yours. Tomorrow already has a carpet seam at 8 and paint touch-up at 1.", "Work orders", "Today:5 + Tomorrow"),
+                ("Bills the size of yours", "Door rehang $264, playground latch $148, cabinet hinges $226. The latch is overdue, so its one reminder has gone out.", "Invoices"),
+                ("Old customers, new photos", "Who to ask for, which door to use before 7, and the photos from last time. You wrote it down once.", "Customers", "open"),
+            ])),
         ("table", dict(
             h="By the hour, by the piece, by the visit",
             lede="Small jobs don't all price the same way, and they don't have to. Pick one for each line.",
@@ -62,15 +71,6 @@ P = dict(
                 ("Bill at the door", "Handyman bills are small and easy to forget, for both of you. Due today means today."),
                 ("One number, one folder", "Count up from wherever you are. Save a photo of each paper bill the same night, and tax time gets shorter."),
             ])),
-        ("story", dict(
-            h="Seven stops, and nobody typing at night",
-            lede="Tri-County is a made-up repair company with three techs. A one-truck setup has the same screens. We don't have a ready-made handyman version, so we fit it to your work with you, at the same $99.",
-            biz="maintenance",
-            steps=[
-                ("Small jobs, back to back", "A door closer and some shelves that pulled loose. The ballast on that list is an electrician's job, so leave that kind off yours. Tomorrow already has a carpet seam at 8 and paint touch-up at 1.", "Work orders", "Today:5 + Tomorrow"),
-                ("Bills the size of yours", "Door rehang $264, playground latch $148, cabinet hinges $226. The latch is overdue, so its one reminder has gone out.", "Invoices"),
-                ("Old customers, new photos", "Who to ask for, which door to use before 7, and the photos from last time. You wrote it down once.", "Customers", "open"),
-            ])),
     ],
     faqh="Handyman invoice questions",
     faq=[
@@ -80,7 +80,7 @@ P = dict(
         ("Do I charge for the trip to the hardware store?", "If you went for their part, it's time on their job. Put it on the hourly line and say so. If you went because you forgot your drill bits, that one's yours."),
         ("Do I need a business name to send an invoice?", "Your own name is fine if that's how you work. Use the same one people write on checks. Your city or bank can tell you whether you need to register a different one."),
         ("Is it an invoice or a receipt?", "An invoice asks for money. Once they've paid, write “Paid,” the date and how, and it's a receipt too. Landlords will want that copy."),
-        ("Do I need software if it's only me?", "Maybe not. If you send a handful of bills a week, this form or a cheap invoicing app will do. Joist's Pro plan is $17 a month at its regular price (read December 26, 2026). Come look at our [[/software/handyman-software|handyman software]] when you hire a helper or start losing track of who called."),
+        ("Do I need software if it's only me?", "You do once you're losing track of who called, who owes you and whose fence was leaning. Our [[/software/handyman-software|handyman software]] keeps that in one place, and it covers a helper when you hire one. If you're only sending a bill now and then, keep using this form. It's free."),
         ("How do I get more regulars?", "Leave every bill with one thing you noticed on it, and write down when to ask. Then make it easy to find you again. A [[/web-design/handyman-website-design|handyman website]] from us is $499 one time, and Fix-It Frank's is the sample."),
     ],
     more=["/software/handyman-software", "/web-design/handyman-website-design", "/templates/work-order-template", "/templates/job-estimate-template", "/features/crm-with-invoicing", "/alternatives/joist-alternative"],

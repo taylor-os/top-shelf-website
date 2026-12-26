@@ -8,9 +8,9 @@ P = dict(
   lede="Gus owns the made-up shop on this screen. Eight jobs today, water under Teresa's sink since last night, $943.50 to collect, and $14,810 in estimates nobody's answered. He knows all that before the coffee's done.",
   price="**$99 a month** for up to 10 people, drain techs and office too."),
  body=[
-  ("table", dict(h="One van, four people, nine people.", lede="Regular monthly prices. If all you want is to send a clean invoice, the first column wins and we'll say so.", us=2,
+  ("table", dict(h="One van, four people, nine people.", lede="Regular monthly prices. Ours is the same number in every row, whether you're alone or you've hired eight.", us=2,
    cols=["Joist", "Housecall Pro", "Top Shelf"],
-   rows=[["Just you, estimates and invoices", "**$17** (Pro)", "$79 (Basic, 1 user)", "$99, and you'd be paying for more than you use"],
+   rows=[["Just you, estimates and invoices", "**$17** (Pro)", "$79 (Basic, 1 user)", "$99, with the schedule and job photos in it"],
          ["Just you, with a schedule", "$100 (Run)", "$79", "$99"],
          ["Four people", "Ask. Its page doesn't say how many users a plan covers", "$189 (Essentials, up to 5)", "**$99**"],
          ["Nine people", "Ask", "$364 (Max for 8, plus one at $35)", "**$99**"],
@@ -37,11 +37,11 @@ P = dict(
     ("wh", "12:21 PM"), ("us", "Hi, Terrell from Copperline Plumbing is on the way and will be there soon.")],
     list=["Maria can have AI write a first draft of a reply. She reads it, fixes it and sends it.", "The $89 is also on the price list, so Terrell bills the number she quoted.", "Four ways to charge that fee are on our [[/software/plumbing-invoice-software|plumbing invoice]] page."])),
   ("answer", dict(h="What's the best plumbing software for a small shop?", ps=[
-    "Match it to how many people are out. One plumber with steady work can run on an invoicing app and a phone calendar. Two or more vans need a shared schedule, because now somebody's asking where the other one is. Around twenty people, you'll start wanting deeper reports and purchasing, and the bigger systems make sense.",
+    "**One the office and every van can see at the same time.** The second you have two trucks, somebody's asking where the other one is. Ours puts the call, the board, the photos and the bill in one place, for $99 with up to ten people.",
     "Then ask what happens at 11 PM. Plumbing gets more calls at bad hours than most trades. Know who picks up, where the message goes, and whether it's sitting next to that customer's old jobs in the morning. We cover what callers hear on [[/answering/answering-service-for-plumbers|answering for plumbers]].",
     "## Will it run the plumbing business?",
     "The customer side of it, yes: calls, schedule, estimates, photos, invoices, reviews, van stock and hours. It won't file your taxes or renew your license. For the books, add LedgerPro at $50 a month or keep what your accountant uses."],
-   box=dict(h="Look somewhere else for", no=True, li=["Pipe sizing and isometric drawings", "Vans on a live map", "Payroll", "Customers choosing their own time online", "Financing for a big repipe", "Working where there's no signal"]))),
+   box=dict(h="What it doesn't do", no=True, li=["Vans on a live map", "Payroll", "Customers choosing their own time online", "Financing for a big repipe", "Working where there's no signal"]))),
   ("steps", dict(h="Getting a plumbing shop moved over.", steps=[
     ("We load the houses", "Send the customer list from your old software, or a spreadsheet. We put it in free."),
     ("You price ten things", "You'll start with service call, drain cleaning, heater install, faucets, wax rings, supply lines and a few more. Fill in your numbers. The rest can wait."),
@@ -50,13 +50,13 @@ P = dict(
  ],
  faqh="From plumbers shopping for software",
  faq=[
-  ("How much does software for plumbers cost?", "In the products we could read, $17 a month for one person who only needs invoices, up to $364 for nine people. Ours is $99 a month from 1 to 10 people. Setup is free and there's no contract."),
-  ("What is a plumber's most used tool?", "Channel locks, ask anybody. Then the phone, which is why most of this software opens in a phone browser. You can add ours to the home screen."),
+  ("How much does software for plumbers cost?", "Ours is $99 a month from 1 to 10 people. Setup is free and there's no contract. The other two in our table run from $17 for one person who only needs invoices up to $364 for nine people."),
+  ("Will it work on my plumbers' phones?", "Yes. It opens in the phone's browser, and they can add it to the home screen. Each one sees his own stops, the photos and the gate code, and he can take a card before he packs up."),
   ("What is the best software for plumbing design?", "Design means pipe sizing, riser diagrams and plan sets, and engineers have their own programs for it. We don't make one. Ours starts when a customer calls and ends when they've paid."),
-  ("What is the best plumbing management software?", "For a big shop with a call center, look at ServiceTitan, which says it's for four trucks and up. For 1 to 25 people who want one flat price, look at ours. [[/alternatives/housecall-pro-vs-servicetitan|Housecall Pro and ServiceTitan]] get their own comparison."),
+  ("What is the best plumbing management software?", "For 1 to 25 people who want one flat price and somebody to set it up, ours. ServiceTitan says it's for four trucks and up, and it suits a big shop with a call center. [[/alternatives/housecall-pro-vs-servicetitan|Housecall Pro and ServiceTitan]] get their own comparison."),
   ("Is AI replacing plumbers?", "It can't sweat a joint or crawl under a house. It can take a message at night and draft a reply. We wrote [[/guides/ai-for-plumbers|a page on that]]."),
   ("Do before and after photos really stay with the job?", "Yes. They're on the job and the customer's record, not on one plumber's phone. When a customer says that stain wasn't there, you've got the photo from when you walked in."),
   ("Can I track parts on each van?", "Yes. Each van gets its own stock with a low list, and there's a warehouse count too. You can write purchase orders, but you send them to the supplier yourself."),
-  ("I'm starting a plumbing business. Is it too early?", "Probably, if it's only you. A cheap invoicing app will hold for a while. Call us when you hire, or when you've lost a job because nobody picked up.")],
+  ("I'm starting a plumbing business. Is it too early?", "Not if the phone's already ringing. Put your first ten customers in and you'll have the tank ages, shut-offs and photos when they call back. It's month to month, so you can start small and stop if it isn't earning its keep.")],
  more=["/software/plumbing-crm", "/software/plumbing-invoice-software", "/answering/answering-service-for-plumbers", "/guides/ai-for-plumbers", "/alternatives/joist-alternative", "/web-design/plumber-web-design"],
  close=dict(h="Tell us about your last 11 PM call.", p="Who picked up, and what happened to it? We'll call you, then send a demo for a plumbing shop with your service call fee filled in."))

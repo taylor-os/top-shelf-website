@@ -8,7 +8,7 @@ P = dict(
   lede="Your client has never met Minerva. They know the trash was emptied, or it wasn't. See who has each building tonight, what's on the list there, and what the month comes to when you bill it.",
   price="**$99 a month** for up to 10 people, $199 for 11 to 25. We set it up around your buildings."),
  body=[
-  ("table", dict(h="Six logins, twelve, twenty-two, thirty.", lede="Night crews grow fast, so look a size or two ahead of where you are.", us=2,
+  ("table", dict(h="What the bill does as your night crew grows.", lede="Night crews grow fast, so look a size or two ahead of where you are.", us=2,
    cols=["Housecall Pro", "Service Fusion", "Top Shelf"],
    rows=[["6 people", "$329 (Max, up to 8)", "$259 (any number)", "**$99**"],
          ["12 people", "$469 (Max, plus four)", "$259", "**$199**"],
@@ -16,7 +16,7 @@ P = dict(
          ["30 people", "$1,099 (Max, plus twenty-two)", "**$259**", "Call us for a price"],
          ["Photos on the job", "Not on the pages we read", "Extra on Starter, included from Plus at $399", "Included"],
          ["Monthly bills that go out themselves", "Service plans, on Max", "Recurring invoices, included on Pro at $649", "Included, once you turn plans on"]],
-   note="Regular month-to-month prices, read December 26, 2026. Extra Housecall Pro users are $35 each. At 30 logins Service Fusion is hard to beat on price, and it's a fair place to look. Top Shelf is our own.",
+   note="Regular month-to-month prices, read December 26, 2026. Extra Housecall Pro users are $35 each. Past 25 logins we price it with you on the phone. Top Shelf is our own.",
    src=[("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/"), ("Service Fusion pricing", "https://www.servicefusion.com/pricing")])),
   ("texts", dict(who="Bright Corner Cleaning", flip=True, h="7:52 AM. The break room got missed.", lede="A contract is rarely lost over one full bin. It's lost over the third one nobody answered about. Here's the first.", msgs=[
     ("wh", "Tuesday, 7:52 AM"), ("me", "Morning. The break room trash didn't get emptied last night"), ("us", "Sorry about that, Paula. Minerva and Andy will do it first when they get there tonight. Was anything else off?"),
@@ -42,8 +42,8 @@ P = dict(
          ["Shop or showroom", "Front glass, entry mat, fitting rooms", "Tops of fixtures, stock room floor", "Displays, and the till"]],
    note="The changes stay with the job you made them on. One job for the month means doing it once. A job for each night means doing it each time. Alarm codes, which door, who to call if the alarm trips: those go on the address, with a separate note for each building the client has.")),
   ("answer", dict(h="What is the best commercial cleaning management software?", ps=[
-    "**For a big contractor, a program made only for janitorial work.** Those are the ones to ask about bidding by production rate, proof of who was in the building and when, and supplies by site. We don't do that kind of bidding or location tracking.",
-    "For a company with a couple dozen buildings or fewer, the trouble is usually plainer. Somebody called out at 4, a client emailed the wrong person, the invoice went late. A CRM with a calendar fixes that for less.",
+    "**The one that shows who has each building tonight, and lets you fix it when somebody can't make it.** Contracts get lost over a missed night, an email to the wrong person or an invoice that went late. Ours keeps the nights, the checklist, the photos and the monthly bill on one client record.",
+    "With a couple dozen buildings or fewer, that covers most of a bad week, for $99 with up to ten people. A big contractor who bids by production rate, or needs supplies tracked site by site, will want a program made only for janitorial work.",
     "## When someone calls out at 4 PM",
     "Open tonight's [[/features/technician-scheduling-software|schedule]] and look for a row with a gap. Mark the sick person off, move the visit to someone else and it's on their phone, with the alarm code and the list. If the new person is already booked, it tells you before you save.",
     "## Walking the building with the client",
@@ -53,11 +53,11 @@ P = dict(
  ],
  faqh="Commercial cleaning questions",
  faq=[
-  ("Will AI take over janitorial jobs?", "Floor machines can already drive themselves around an empty hall. Restrooms, desks and a preschool at 6 PM are another matter. Where AI helps a small company today is the phone and the paperwork."),
+  ("How much does janitorial software cost?", "Ours is $99 a month for up to 10 logins and $199 for 11 to 25, with every building you clean included. More than 25, or a second branch? Call us and we'll price it. Setup is free, and you can stop with 30 days' notice."),
   ("What is the best software for cleaning services?", "Homes and offices pull in different directions. Homes need keys, pets and people's moods. Offices need coverage and one clean invoice a month. If you do mostly homes, start with [[/software/cleaning-business-software|our page for cleaning companies]]."),
-  ("What is the best cleaning software for a very small crew?", "Two of you with five offices can run on a shared calendar and a monthly invoice. Look at paid software when you can't be the backup for every sick call yourself."),
+  ("What is the best cleaning software for a very small crew?", "One you can run from a phone between buildings. Tonight's stops, the alarm codes and the month's bill are in one place, and the price is the same for two of you as for ten. You'll be glad of it the first night you can't be the backup yourself."),
   ("How do I bid a building by the square foot?", "Time one night there, or guess and check. The sample bid is $90 a night for 3,000 square feet, which is 3 cents a foot. Two people for an hour makes that $45 an hour each before supplies and pay. If that's thin, fix it before you sign."),
-  ("Is this built for janitorial companies?", "No, we fit it for you. It starts from our home service setup, and we change the checklist, price list and fields to suit buildings and contracts. Same $99, no setup fee."),
+  ("Is this built for janitorial companies?", "We make it fit yours. It starts from our home service setup, and before you log in we change the checklist, price list and fields to suit buildings and contracts. Same $99, no setup fee."),
   ("Can we keep track of supplies?", "Yes, simply. Keep a count in the shop and one per vehicle, with a list of what's running low. It doesn't count what's in each client's closet."),
   ("Can night staff clock in?", "Yes. Tapping On my way starts the clock and finishing the visit stops it, or they clock in by hand. It records time, not location, and it isn't payroll."),
   ("How do we find more buildings?", "Walk in, ask who cleans, offer to look after they close. There's a message for that on [[/guides/how-to-get-cleaning-leads|how to get cleaning leads]], ready to copy.")],

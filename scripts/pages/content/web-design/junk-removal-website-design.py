@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="junk",
   h1="Junk removal website design with the truck sizes on it.",
   lede="She's standing in her late dad's garage with a phone in her hand. She wants to know three things: what it costs, whether you'll take the freezer, and if you can come before the realtor does on Friday. Put those on the first screen.",
-  price="**$499, one time.** The site's yours, and there's no cut of your loads and no monthly bill from us."),
+  price="**$499, one time.** The site's yours, and there's no cut of your loads and no monthly bill from us. Hosting is separate: you pay that company directly."),
  body=[
   ("story", dict(site="junk", h="Gone By Noon, one scroll at a time.", lede="We made this company up, prices included. Everything on the page is there to get a photo sent.", steps=[
     ("Say it in five words", "“Point at it. It's gone.” Then the towns: Irving, Grand Prairie and Coppell. The button says “Get a price by text,” because nobody wants a man in the living room to find out it's $165.", "[data-sec=hero]"),
@@ -50,7 +50,7 @@ P = dict(
  faqh="Haulers ask us",
  faq=[
   ("Should a junk removal website show prices?", "Yes, at least your minimum and a full truck. Those two numbers send away the person with $40 to spend and settle down the one who was afraid of $2,000. Everybody else sends a photo."),
-  ("How much does a junk removal website cost?", "Ours is $499 once, plus hosting and a web address you pay for directly. Templates cost less if you want to do it yourself. [[/web-design/affordable-website-design|This page]] sorts out the cheap options, and says when one is good enough."),
+  ("How much does a junk removal website cost?", "Ours is $499 once, plus hosting and a web address you pay for directly. That covers the design, the phone version, the form and a logo if your truck doesn't have one yet. [[/web-design/affordable-website-design|This page]] has the full list, next to what a build-it-yourself plan costs."),
   ("Can people send photos through the site?", "The simplest way is a button that starts a text to you with the pictures attached. If you'd rather have them come through the form, bring it up on the call and we'll go over what that takes."),
   ("Can customers book their own pickup?", "They send a request with the day they want, and you confirm it once you know what's on the truck. That's better for hauling anyway, since a hot tub can't go in a one-hour slot."),
   ("I rent out dumpsters too. Same site?", "Same site, different page. Someone renting a dumpster wants sizes, days included, a weight limit and whether it'll crack the driveway. Don't make them read about garage cleanouts first."),

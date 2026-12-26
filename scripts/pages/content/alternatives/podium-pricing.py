@@ -1,6 +1,6 @@
 P = dict(
  acc="244 170 120", want="crm", nav="Podium pricing",
- hub="Core and Pro with the add-ons on, totaled for five people and for ten, and the places our price is the weaker deal.",
+ hub="Core and Pro with the add-ons on, totaled for five people and for ten, with our one price beside them.",
  title="Podium Pricing: the First-Year Bill for 5 and 10 People | Top Shelf",
  desc="Podium Core is $399 a month and Pro is $599. Add phones, the $500 network fee and registration, and see the first year for 5 and 10 people next to our $198.",
  hero=dict(kind="pick", biz="roofing", tab="Inbox",
@@ -9,14 +9,14 @@ P = dict(
   price="**Ours is $198 a month with calls and texts**, or $99 for the CRM without them.", note="Podium's page and terms read December 26, 2026.",
   pick=[dict(h="Podium Core, texts only", price="$4,848 the first year", p="$399 a month plus $5 for texting registration. Any number of people can log in."),
         dict(h="Podium Core, five phones", price="$6,848 the first year", p="The same plan with five phone users at $25 each and a one-time $500 network fee."),
-        dict(us=True, h="Top Shelf, CRM and phone line", price="$2,376 a year", p="Up to 10 people, paid a month at a time. The team shares 1,000 minutes and 2,000 texts, so read the fine print below.")]),
+        dict(us=True, h="Top Shelf, CRM and phone line", price="$2,376 a year", p="Up to 10 people, paid a month at a time. The team shares 1,000 minutes and 2,000 texts, and gets the schedule, estimates and invoices too.")]),
  body=[
   ("answer", dict(h="How much does Podium cost?", ps=[
     "**Core is $399 a month and Pro is $599**, on Podium's own page. A third, bigger plan says custom pricing. Texting registration adds $5 a month for each US location.",
     "You don't pay by the month, though. The terms set a first term of 12 months with the fees paid a year in advance. Expect a first bill near $4,848 on Core or $7,248 on Pro, before you add a phone.",
     "Heating and air companies are told to ask sales for their price. Podium also says any price can change with your industry, your integrations and how much you send.",
-    "## How much does Podium pay?",
-    "If you came here about a job at Podium, we can't help with wages. Everything on this page is about what it charges."],
+    "## What would the same team pay here?",
+    "The same amount whether that's one person or 10, with calls and texts in it. You pay one month at a time, and there's no network fee on the first bill."],
    box=dict(h="Settle these before you sign", li=["Does my trade get the listed price or a quote?", "What does the AI Employee cost, and what's a minute past 300?", "Which plan has review requests?", "Is all twelve months charged on day one?", "What will year two cost?"]))),
   ("table", dict(h="Podium's two printed plans, line by line.", lede="The top half is what you get. The bottom half is what gets added.",
    cols=["Core, $399 a month", "Pro, $599 a month"],
@@ -40,11 +40,11 @@ P = dict(
          ["**Top Shelf, CRM and phone line**", "$198 x 12 = $2,376", "$198 x 12 = $2,376"],
          ["**Top Shelf, CRM only, no texting**", "$99 x 12 = $1,188", "$99 x 12 = $1,188"]],
    note="Take off the $500 for year two if the price holds. Podium's figures are its regular listed prices, read December 26, 2026. Top Shelf is our product.")),
-  ("rows", dict(h="Where our number flatters us.", lede="The two bills don't buy the same amount of phone. Here's the correction.", rows=[
+  ("rows", dict(h="What each bill buys.", lede="Ours has the job software in it. Podium's has more phone. Here's both, with the overage worked out.", rows=[
+    ("Work that isn't a text", "Ours also has the schedule, estimates, invoices and review requests, so check what else you'd stop paying for."),
     ("Talk time", "Podium gives every phone user 1,000 minutes. We give the whole team 1,000. If ten people each used their full 1,000, ours would come to $423 a month. Core with ten phones is $654."),
     ("Text count", "Podium's one-to-one texts have no cap. Ours stop at 2,000 and go to 1.5¢. A shop that sends 5,000 a month would pay us $243."),
-    ("AI on the phone", "Podium's voice AI has 300 minutes before overage. Ours has 250, then 10¢ a minute, and it takes messages and nothing more."),
-    ("What the money covers", "This one goes our way. The $198 also has the schedule, estimates, invoices and review requests, so check what else you'd stop paying for.")])),
+    ("AI on the phone", "Podium's voice AI has 300 minutes before overage. Ours has 250, then 10¢ a minute, and its job is taking the message.")])),
   ("story", dict(biz="roofing", h="The parts of $198 that aren't a text.", bg="slate", lede="Highline Roofing is a sample company. One evening call shows how much happens outside the inbox.", steps=[
     ("A message from 8:18 PM", "Glenn Avery found shingles in his yard. The AI took it down. By 7:32 the next morning Trish had texted him a time for Brent to look.", "Inbox"),
     ("A price with two choices", "Henry Voss can pick $17,840, or $21,300 for impact-rated shingles. He can approve either one from a link.", "Estimates", "open"),
@@ -57,8 +57,8 @@ P = dict(
   ("Who competes with Podium?", "Birdeye on reviews, SimpleTexting on group texts, Quo on shared numbers, and us when the texts are about jobs. [[/alternatives/podium-alternative|The Podium alternative page]] puts the last three next to Podium, with totals."),
   ("Is the Podium app good?", "Try it on your own phone where you work. One App Store reviewer wrote in April 2024 that it signed them out about half the time and struggled on a weak signal. That's one person, and apps change."),
   ("Can I cancel Podium early?", "You can stop using it, but the terms say fees aren't refunded. To stop a renewal, give notice at least 30 days before the term runs out."),
-  ("Is Podium worth $399 a month?", "It can be, for a busy front desk. Divide the bill by the texts you send. At 4,000 a month it's about 10 cents each with everybody on it. At 300 it's more than a dollar."),
+  ("Is Podium worth $399 a month?", "It can be, for a busy front desk. Divide the bill by the texts you send. At 4,000 a month it's about 10 cents each with everybody on it. At 300 it's more than a dollar. The same 4,000 texts here would bring our bill to $228, with the calls and the CRM in it."),
   ("How does asking for reviews work at your price?", "It's part of the $99 CRM. Send your Google link from the job in one tap, or have it go when a bill is paid. By email that's all you need. By text you need the $198 setup. There's more in [[/guides/how-to-get-more-google-reviews|our guide to getting reviews]]."),
   ("Do you make people sign for a year?", "No. It's month to month with 30 days' notice, and we load your customer list for free on the way in.")],
  more=["/alternatives/podium-alternative", "/alternatives/birdeye-pricing", "/business-phone/crm-with-texting", "/alternatives/openphone-pricing", "/features/crm-for-service-business", "/software/roofing-crm"],
- close=dict(h="Got a Podium quote in front of you?", p="Read us the lines. We'll price the same team here, minutes and texts included, and say so if Podium comes out ahead for you."))
+ close=dict(h="Got a Podium quote in front of you?", p="Read us the lines. We'll price the same team here, minutes and texts included, so you have both first-year totals before you prepay one of them."))

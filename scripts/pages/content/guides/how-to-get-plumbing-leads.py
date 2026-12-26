@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="app", biz="plumbing", tab="Today",
   h1="How to get plumbing leads, starting with the ones you missed.",
   lede="Water makes people call the next plumber fast. Teresa rang this sample shop after closing with a leak under her sink, and something picked up. If nothing had, she'd be another shop's customer by breakfast. Fix that before you buy a single lead.",
-  price="Most of this guide costs $0. **Our CRM is $99 a month** for up to 10 people. A phone line that answers at night is $99 more."),
+  price="**Our CRM is $99 a month** for up to 10 people. A phone line that answers at night is $99 more. Most of this guide costs $0."),
  body=[
   ("answer", dict(h="What's the cheapest way to get plumbing leads?", ps=[
     "**Stop losing the ones who already called.** They found you, they have water where it shouldn't be, and they cost you nothing extra. After that, go back to houses you've worked in. Buy leads last.",
@@ -54,7 +54,7 @@ P = dict(
   ("Where do contractors get leads?", "Repeat customers, referrals, Google, neighbors who saw the truck, and companies that sell names. For plumbing, add property managers, restaurants and remodelers who need someone to rough in a bath."),
   ("How much does it cost to get leads?", "Free sources cost hours. Our website is $499 one time, with hosting paid to the host. For paid leads, divide a month's bill by the jobs you won from it. Do that by source, because one of them is usually carrying the others."),
   ("Should I waive the call-out fee?", "You can credit it when they go ahead, which most people think is fair. Waiving it for everybody fills your day with folks who wanted a free opinion. Here's [[/software/plumbing-invoice-software|how it shows on the invoice]]."),
-  ("Do I need software for this?", "Not for the first month. A notebook will tell you how many calls you miss. When the notebook has more than a page of open quotes in it, look at a [[/software/plumbing-crm|plumbing CRM]]."),
+  ("Do I need software for this?", "Yes, once your open quotes run past a page. Nobody rereads page one on a busy Thursday. A [[/software/plumbing-crm|plumbing CRM]] keeps them in one list and sends a follow-up by itself after three days."),
   ("Will the AI receptionist tell callers my fee?", "No. It never quotes, even a flat fee. It takes the name, the problem and a good time to call, and your person says the $89. You can [[/answering/answering-service-for-plumbers|read how those calls go]].")],
  more=["/software/plumbing-crm", "/answering/answering-service-for-plumbers", "/web-design/plumber-web-design", "/templates/business-voicemail-greeting", "/guides/how-to-get-hvac-leads", "/guides/how-to-get-more-google-reviews"],
- close=dict(h="Count last week's missed calls, then ring us.", p="Bring the number, even if it's a guess. We'll say whether a better voicemail covers it. If it doesn't, we'll send a demo of what would."))
+ close=dict(h="Count last week's missed calls, then ring us.", p="Bring the number, even if it's a guess. We'll talk through who those callers were, then send a demo that shows how they'd look as messages waiting for you in the morning."))

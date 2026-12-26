@@ -9,7 +9,7 @@ P = dict(
   price="**$99 a month** for up to 10 people. The card processor's fees are separate, and we go over them on the call."),
  body=[
   ("rows", dict(h="Four ways to take the card.", lede="Pick by where the customer is standing.", rows=[
-    ("They're next to you", "Use a Helcim card reader. Tapping a card on your own phone isn't something we have."),
+    ("They're next to you", "Use a Helcim card reader. There's no tapping a card on the phone itself, so key it in if the reader's in the other truck."),
     ("They're reading it to you", "Key the number in on your phone or at the office."),
     ("You've billed them before", "Charge the card they saved. Good for the mowing customer who's never home."),
     ("They're at work", "Send a link. It goes by email, or by text once you add the $99 phone line.")])),
@@ -47,8 +47,8 @@ P = dict(
  faq=[
   ("What are the top 5 payment processors?", "There's no official ranking. Names a small business will run into are Stripe, Square, PayPal, QuickBooks Payments and Helcim. Compare them on the way you take cards most, since in person, typed in and online can each have a different rate."),
   ("What are the top 3 CRM platforms?", "Salesforce and HubSpot come up in almost every list, and the third depends on who wrote it. Both are made for sales teams. If you send people to jobs, start with [[/features/crm-for-service-business|a CRM for service businesses]]."),
-  ("What are the four types of CRM?", "Books usually say operational, analytical, collaborative and strategic. In a small company that's daily work, reports, shared notes and planning. Ours is mostly the first kind, with reports."),
-  ("How much does a CRM usually cost?", "From nothing to hundreds. HubSpot and Salesforce both have free plans for two users. Salesforce Starter is $25 a person and its Pro Suite is $100. Ours is $99 for the whole team, up to 10."),
+  ("Does the payment show up on the customer's record?", "Yes. You see who paid, for which job, and if it came by card or by link, and the invoice turns to paid. Whoever answers the phone next can tell them it went through."),
+  ("How much does a CRM usually cost?", "Ours is $99 for the whole team, up to 10, with invoices and card payments in it. Salesforce Starter is $25 a person and its Pro Suite is $100, so ten people there run $250 or $1,000."),
   ("Can customers pay part of a bill?", "Your office can take any amount up to the balance. The link itself takes the deposit or everything that's left."),
   ("Can I take a deposit by card?", "Yes. Show it on the estimate and send the link after they approve. We follow a $5,000 one on [[/features/crm-with-invoicing|the invoicing page]]."),
   ("Is it the same for salons and car lots?", "Not quite. Salons check clients out with a reader, a saved card or cash, and car lots can take repair bills. Real estate accounts have no invoices. Ask us about yours.")],

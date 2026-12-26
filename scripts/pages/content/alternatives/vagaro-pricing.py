@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="pick", biz="salon-spa", tab="Today",
   h1="Vagaro pricing: $30, plus $10 for each extra calendar.",
   lede="That's the regular rate, and it's a fair one. The bill grows in two other places: the add-ons you switch on, and the cut that comes out of every card. We added all of it up for one made-up salon below.",
-  price="**Top Shelf is $99 a month** for 1 to 10 people. A small salon will pay Vagaro less.",
+  price="**Top Shelf is $99 a month** for 1 to 10 people. Deposits, booth rent and commission are in it, and we do the setup.",
   note="Vagaro's numbers come from its own pricing page and help center, read December 26, 2026. New customers were being offered $23.99 for six months. We used the regular $30.",
   pick=[dict(h="Five people taking clients", price="$70 a month on Vagaro", p="One calendar comes with the plan. The other four are $10 each. The front desk doesn't need a calendar of its own."),
         dict(h="Ten people taking clients", price="$90 to $100 a month on Vagaro", p="The charge stops after seven paid calendars. Its two pages count those seven differently, so ask which total is yours."),
@@ -34,7 +34,7 @@ P = dict(
          ["19¢ on 320 tickets", "$60.80", "$60.80", "Set by Helcim"],
          ["Card plan", "$10.00", "$10.00", "Ask us"],
          ["**The month**", "**$617.12**", "**$677.12**", "**$198.00 and card fees**"]],
-   note="Read December 26, 2026. Card companies charge Vagaro network fees that it passes on: one that varies, and $1.25 a month from Mastercard. Those aren't in our totals. For software alone we're $68 more than Vagaro with its extras. What you'd get for that is a line that answers calls, and somebody to do the setup.",
+   note="Read December 26, 2026. Card companies charge Vagaro network fees that it passes on: one that varies, and $1.25 a month from Mastercard. Those aren't in our totals. Software alone is $130 at Vagaro with its four extras and $198 with us, so we're $68 more. That $198 has our phone line in it, which is what sends texts and reminders and answers calls. Leave the extras and the phone line off and it's $70 against $99, so $29 more.",
    src=[("Vagaro card rates", "https://support.vagaro.com/hc/en-us/articles/115000595607-United-States-Credit-Card-Processing-Rates-and-Fees")])),
   ("answer", dict(h="How much does Vagaro cost to use?", ps=[
     "**$30 a month for one person, $70 for five, and somewhere from $90 to $100 for ten or more.** Then add card fees, which are the bigger number for a busy salon. In the bill above they're $547.12 out of $677.12.",
@@ -43,7 +43,7 @@ P = dict(
     "## Which is cheaper, Square or Vagaro?",
     "For this shop, Square Free, at $588.80 with card fees. It leaves out no-show fees and the waitlist. Step up to Square Plus and it's $617.00 against $617.12, so forget the price and choose the calendar you like. We go through both on [[/alternatives/square-vs-vagaro|Square vs Vagaro]]."],
    box=dict(h="Lines that surprise people", li=["$150 if you took the free card reader and stop processing within 12 months", "Some add-ons bill once more after you turn them off", "Payroll is $34 plus $5 for each employee", "A branded app is $100 a month, and the help center adds a one-time $100 development fee", "QuickBooks is $10. Xero says $30 on one page and $10 on another", "Vera, the AI that answers client messages, is $10"]))),
-  ("rows", dict(h="Already on Vagaro? Try these before you leave.", lede="They don't make us a dime. They might save you the trouble of moving.", rows=[
+  ("rows", dict(h="Four ways to trim a Vagaro bill.", lede="Do these first, so the number you compare with ours is the real one.", rows=[
     ("Count calendars, then people", "You pay for people with a bookable calendar. If somebody left in spring and hers is still on, that's $10 a month for an empty column."),
     ("Run cards at the desk when you can", "A saved card costs 79¢ more than a tap on a $65 ticket. Keep it for deposits and no-shows."),
     ("Check which card rate you're on", "The $10 rate only pays off once you're busy. A slow part-time shop can do better on 2.6% + 10¢."),
@@ -57,7 +57,7 @@ P = dict(
          ["A client from its marketplace", "Listed there. We read no commission", "No marketplace that we read", "20% of the first visit, at least $6", "We have no marketplace"]],
    note="Read December 26, 2026, before tax. We make the one on the right.",
    src=[("Square Appointments pricing", "https://squareup.com/us/en/appointments/pricing"), ("Fresha pricing", "https://www.fresha.com/pricing"), ("GlossGenius plans", "https://glossgenius.help/articles/glossgenius-pricing-and-subscription-plans"), ("Booksy pricing", "https://biz.booksy.com/pricing"), ("Vagaro review on Software Finder", "https://softwarefinder.com/emr-software/vagaro/reviews")])),
-  ("story", dict(biz="salon-spa", h="Now see where our extra $29 goes.", lede="That's the gap between five people on Vagaro and five on ours. The salon is invented. Look at the work these screens take off you.", steps=[
+  ("story", dict(biz="salon-spa", h="What the $29 buys, and what the $68 buys.", lede="The $29 is five people on both base plans, no texting from us. It covers deposits, renters, commission and setup, which you can see on this invented salon. The $68 is the bill above, with our phone line on: text reminders, 2,000 texts, and an AI that takes a message when nobody can pick up. Vagaro's reminders are in its base plan, so if you need those, $68 is your number.", steps=[
     ("Olivia's deposit is already off", "She put down $55 online. The desk sees $235.00 left, two stylists on one ticket, and a tip row. Deposits aren't a separate purchase here.", "Checkout"),
     ("Two people nobody's called", "Rachel is due for a root touch-up and Jordan for a cut. The list makes itself from past visits.", "Today", "Due back"),
     ("Five people, five columns", "Harper, Lena, Jade, Tess and Camila, each with their own hours and services. We type all of that in with you, free, and load your client list.", "Calendar")])),
@@ -65,11 +65,11 @@ P = dict(
  faqh="Vagaro prices, the follow-up questions",
  faq=[
   ("Does Vagaro have a free trial?", "Yes, 30 days on every plan, and you can cancel anytime. We don't offer a trial. You can click through our sample without a form, then we send a demo with your own menu in it."),
-  ("What is better than Vagaro?", "For packages and forms in one price, GlossGenius at $56 for up to nine people. For the smallest bill, Square Free. For renters, commission and somebody who sets it up, ours. [[/alternatives/vagaro-alternatives|Vagaro alternatives]] sorts them by the reason you're unhappy."),
-  ("Does Vagaro take a percentage of new clients?", "We read no commission for its marketplace on the pages we opened. Fresha charges 20% of a first visit and Booksy 30% with Boost on, so that's a real point in Vagaro's favor."),
+  ("What is better than Vagaro?", "For renters, commission and somebody who sets it up, ours. For packages and forms in one price, GlossGenius at $56 for up to nine people. For the smallest bill, Square Free. [[/alternatives/vagaro-alternatives|Vagaro alternatives]] sorts them by the reason you're unhappy."),
+  ("Does Vagaro take a percentage of new clients?", "We read no commission for its marketplace on the pages we opened. Fresha charges 20% of a first visit and Booksy 30% with Boost on. We don't run a marketplace, so we take no cut of a new client either."),
   ("What does the $0 version cost my clients?", "Up to 3% on top of what they buy. On a $65 cut, as much as $1.95. On $20,800 a month it could reach $624, paid by the people in your chairs. The $70 plan is kinder to them."),
   ("Do people complain about Vagaro's price?", "One reviewer on Software Finder, in September 2024, was frustrated by charges on top of the plan. An App Store reviewer said add-ons took the bill from $25 to about $65 and still called it a good deal. So list your extras first."),
   ("Is there a charge to set up or leave?", "Vagaro says no setup, signup or cancellation fees on the subscription. The card reader is the exception, with that $150. Save your client list before you close the account, because getting back in restarts the bill."),
-  ("When does it make sense to pay you more?", "When the phone rings while everyone's hands are full, when some of your people rent and some are on commission, or when you've been meaning to set up deposits for a year. If none of that is you, stay with Vagaro.")],
+  ("When does it make sense to pay you more?", "When the phone rings while everyone's hands are full, when some of your people rent and some are on commission, or when you've been meaning to set up deposits for a year. One held spot or one answered call a month can be worth more than the difference, so put your own ticket price against it.")],
  more=["/alternatives/vagaro-alternatives", "/alternatives/square-vs-vagaro", "/alternatives/mindbody-vs-vagaro", "/software/hair-salon-software", "/features/online-booking-system-for-small-business", "/web-design/salon-website-design"],
- close=dict(h="What did Vagaro charge you last month?", p="Have the statement open when we call. We'll price the same shop here, and if yours comes to $70 and everything works, we'll tell you to keep it."))
+ close=dict(h="What did Vagaro charge you last month?", p="Have the statement open when we call. We'll price the same shop here, with the phone line and without it, and tell you what each version covers."))

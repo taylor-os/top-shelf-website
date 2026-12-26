@@ -26,8 +26,8 @@ P = dict(
    cols=["With our line", "What it takes"],
    rows=[["A computer", "Yes", "A browser and a headset with a microphone"],
          ["Your cell", "Yes", "Nothing to download. Have calls ring it like normal, or use the CRM in its browser"],
-         ["An internet desk phone", "Ask us about the model before you buy one", "Its own power, and a cable to your router"],
-         ["Your old corded phones", "Ask us before you spend anything on adapters", "A small adapter box, on systems that allow it"],
+         ["An internet desk phone", "Ask us about the model before you buy one", "A computer and a headset cover most desks"],
+         ["Your old corded phones", "Ask us before you spend anything on adapters", "Most people move those calls to a computer or a cell"],
          ["A fax machine", "No", "Keep its line, or use a fax service"],
          ["Alarm panel, gate box, old card machine", "No", "Call the company that runs it before you cancel any old phone line"]])),
   ("answer", dict(h="What are the downsides of VoIP?", ps=[
@@ -51,7 +51,7 @@ P = dict(
          ["Texts a month", "Included, fair use policy", "25 a person", "500 a person", "2,000 for everyone"],
          ["AI answering", "Extra", "Extra", "Extra", "250 minutes included"],
          ["What else is in the price", "A number for each person", "Phone menus", "Every call recorded, a toll-free number", "Customers, schedule, estimates and invoices"]],
-   note="We make the last column, and for one to three people who only want a phone it's the wrong one. Nextiva also has Go, $15 a month, for somebody working alone. All three cost less on a yearly plan. With AI answering added, the order changes: see [[/business-phone/small-business-phone-system|four systems with AI priced in]].",
+   note="We make the last column. It's one price for the phone and the software you run the work in, so it pulls ahead as you hire or if you'd be buying a CRM anyway. For one to three people who only want a phone, the others cost less, and Nextiva also has Go, $15 a month, for somebody working alone. All three are cheaper on a yearly plan. With AI answering added, the order changes: see [[/business-phone/small-business-phone-system|four systems with AI priced in]].",
    src=[("Quo", "https://www.quo.com/pricing"), ("RingCentral", "https://www.ringcentral.com/pricing/business-phone"), ("Nextiva", "https://www.nextiva.com/nextiva-pricing")])),
   ("story", dict(biz="maintenance", h="What you'd look at all day.", lede="With ours there's no phone program. The calls are in the same place as the work. Tri-County Facility Services is a sample.", steps=[
     ("Calls and texts, by customer", "Hillcrest Cafe called at 6:12 AM about a cooler door. It's written down, with Paul's answer under it.", "Inbox"),
@@ -59,12 +59,12 @@ P = dict(
     ("Hours and your number", "Monday to Friday, 6 to 6. After that, calls take the closed path you set.", "Settings")])),
  ],
  faq=[
-  ("What is the best VoIP system for small businesses?", "It turns on what you do with the phone. On it for hours a day: RingCentral or Nextiva, with unlimited calls. Two or three people who text a lot: Quo. Calls that turn into jobs, with somebody retyping them: ours, and we're biased. Price each one at next year's headcount."),
+  ("What is the best VoIP system for small businesses?", "If your calls turn into jobs and somebody retypes them, ours, because the call and the job are on one record. We're biased, so price each one at next year's headcount and add whatever you pay for a CRM. If your people talk for hours a day, compare the minutes too."),
   ("What is the best VoIP phone system for small businesses with no IT person?", "One you can use from a browser or a cell, because there's nothing on the wall to look after. We set ours up with you, and you can change the greeting and hours yourself afterward."),
   ("Do I need a faster internet plan?", "Probably not for calls. Five people talking use no more upload than one video call. Check the Wi-Fi first."),
   ("Does it work on cell data?", "Yes. In the browser it uses your data. If calls ring your cell the regular way, they use your cell signal and no data."),
   ("Can I keep my number?", "Yes. Leave the old service running until it has moved. The paperwork is listed on [[/business-phone/business-phone-number|business phone number]]."),
   ("Will callers hear a difference?", "On decent internet, no. On bad Wi-Fi they'll hear you cut in and out, and you may not know it. That's why the test above is worth an hour."),
-  ("Do I have to buy your CRM to get the phone?", "Yes. The [[/business-phone/business-phone-line|phone line]] is part of it, so $198 is the least you'd pay. If you've got a CRM you like, buy one of the other three.")],
+  ("Do I have to buy your CRM to get the phone?", "They come together. The [[/business-phone/business-phone-line|phone line]] works inside the CRM, which is why the caller's address, last visit and open bill are on the screen while you talk. If you have a customer list now, send us the file and we'll talk through moving it.")],
  more=["/business-phone/small-business-phone-system", "/business-phone/business-phone-line", "/alternatives/ringcentral-pricing", "/alternatives/ringcentral-vs-nextiva", "/business-phone/auto-attendant", "/features/work-order-software"],
- close=dict(h="Tell us your upload speed and your headcount.", p="Add what's plugged into the old line. We'll tell you what would work, what to leave alone, and whether you need us at all."))
+ close=dict(h="Tell us your upload speed and your headcount.", p="Add what's plugged into the old line. We'll tell you what moves over, what to leave alone, and show you a call coming in with the customer's name on it."))

@@ -9,7 +9,7 @@ P = dict(
   price="**$99 a month** for up to 10 barbers. Not per chair.",
   note="The sample below is a salon, because that's the one we have. Yours is set up as a barbershop, free. No contract."),
  body=[
-  ("table", dict(h="Five chairs, then ten.", lede="What the shop pays each month. We make the first one. Square and Vagaro cost less at five chairs, so read down to the walk-in row before you decide.", us=0,
+  ("table", dict(h="Five chairs, then ten.", lede="What the shop pays each month. We make the first one. Read down to the walk-in row, since that's what a packed Saturday needs, then look at what the sixth barber adds to each bill.", us=0,
    cols=["Top Shelf", "Booksy", "Square Appointments", "Vagaro"],
    rows=[["Five barbers", "$99", "$114.99 plus tax", "$49 (Plus), or $0 on Free", "$70 ($30, plus four calendars at $10)"],
          ["Ten barbers", "$99", "$214.99 plus tax", "$49 (Plus), or $0 on Free", "About $90 to $100"],
@@ -41,7 +41,7 @@ P = dict(
  ],
  faqh="What barbers ask us",
  faq=[
-  ("What is the best software for barbershops?", "For one chair, a free or cheap booking app. For a shop that wants new faces from a marketplace, Booksy. For a shop with a wall full of walk-ins, a mix of renters and commission, and a price that doesn't move with each barber, ours."),
+  ("What is the best software for barbershops?", "For a shop with a wall full of walk-ins, a mix of renters and commission, and a price that doesn't move with each barber, ours. If what you want most is new faces from a marketplace, that's what Booksy's Boost sells."),
   ("Can a barber make $100,000 a year?", "Do the math for your chair. Working 50 weeks, $100,000 is $2,000 a week. At $40 a cut that's 50 cuts, or ten a day for five days, before tips and before rent, supplies and taxes. A full book matters more than a high price."),
   ("What is the best CRM for barbers?", "Whatever remembers the guard number and tells you who stopped coming. That's most of what a barber needs from one. We keep both on the client's name. If you also do facials or rent a treatment room, see [[/software/spa-software|spa software]]."),
   ("Is there a barber booking app my clients download?", "No download. You share a link, put it in your Instagram bio or on your site, and they choose a barber and an open time in the browser. You run the shop from a browser too, on any phone."),

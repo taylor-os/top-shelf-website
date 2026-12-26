@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="medical",
   h1="Medical web design for people new in town.",
   lede="They've unpacked the kitchen, the school wants a physical, and somebody's blood pressure pills run out next week. They need to know three things tonight: are you taking new patients, do you take their plan, and who would they see.",
-  price="**$499 one time**, and the practice owns it. No monthly fee to Top Shelf."),
+  price="**$499 one time**, and the practice owns it. You pay for hosting directly, with no monthly fee to Top Shelf."),
  body=[
   ("story", dict(site="medical", h="One clinic site, read by a new neighbor.", lede="Prairie Oak Family Medicine doesn't exist. We built it to show the order things should come in.", steps=[
     ("Are you taking patients?", "“New patients welcome” is in the first two lines, with the town and who you see: kids, parents, grandparents. If you're full, say that here and save everyone a call.", "[data-sec=hero]"),
@@ -32,7 +32,7 @@ P = dict(
    note="Put one line over the button: “Please don't send medical details here. We'll call you.” Treatment information stays in the record system your practice already runs.")),
   ("answer", dict(h="How much does it cost to design a medical website?", ps=[
     "From us, $499, paid once, for a custom site for an independent practice. You then pay a hosting company and renew your web address yourself. Agencies that specialize in healthcare usually quote by the project or sell a monthly program, so ask each one for the total over a year, and who owns the site afterward.",
-    "Ours fits a clinic with a handful of providers that needs clear pages and a way to be reached. A hospital group with its own review board, dozens of locations or a doctor search should hire a firm that does that every day.",
+    "Ours is made for a clinic with a handful of providers that needs clear pages and a way to be reached. You talk to the people building it, and one person at your practice says yes. It isn't meant for a hospital group with dozens of locations.",
     "## Where your patients' logins fit",
     "We don't build a patient portal. You already have one, or your record system offers one, and we put its button where people can find it. The same goes for online bill pay and refill requests."],
    box=dict(h="The $499 covers", li=["A custom look for your practice", "Pages that work on a phone", "Page titles and headings Google can read", "A short contact form", "Buttons to the portal you have", "A logo, if you're starting without one"]))),
@@ -48,11 +48,11 @@ P = dict(
  faqh="Clinic owners and managers ask",
  faq=[
   ("How do you design a medical website?", "Start with the calls you get. List the ten most common, then make sure each one is answered within two taps. Design comes after: large type, plain words, strong contrast and a phone number that's always in reach. Some of your patients are eighty."),
-  ("What are the 7 C's of website design?", "The usual list is context, content, community, customization, communication, connection and commerce. For a clinic, content and communication carry it: correct information, and a quick way to reach a person. Commerce mostly means a link to pay a bill."),
+  ("We have two offices. Does one site cover both?", "Yes. Each office shows its own hours, phone and parking, and each provider's page says which days they're at which one. Tell us about both on the form so we plan for it from the start."),
   ("What is the best website design for healthcare websites?", "Quiet pages, real photos, short sentences, and links that say where they go. It should be readable by someone who's tired, worried or holding a child. Moving banners and stock photos of stethoscopes work against that."),
   ("Can patients book online?", "They can ask for a call on the site, and your staff sets the visit. If your scheduling system has a public booking page, we'll link to it."),
   ("How do new patients find a clinic?", "Mostly by searching for a doctor and a town, by looking at the map, or from their insurer's list. Keep your free Google profile accurate, and give each service its own page with the town in a sentence. We can't tell you where you'll rank."),
   ("Do we need the CRM?", "No. The website stands alone. Some practices want one place for people who asked for a call and haven't been reached. For that, the [[/crm.html|CRM]] is $99 a month for up to 10 people and we set it up for you. It holds names, numbers and requests, and nothing about care."),
-  ("Our phones are the bigger problem. Can you help there?", "Possibly. [[/business-phone/auto-attendant|A phone menu]] can split new patients, billing and refills before anyone picks up. It runs on our phone line, which goes with the CRM, and the two are $198 a month together.")],
+  ("Our phones are the bigger problem. Can you help there?", "Yes. [[/business-phone/auto-attendant|A phone menu]] can split new patients, billing and refills before anyone picks up. It runs on our phone line, which goes with the CRM, and the two are $198 a month together.")],
  more=["/web-design/dental-web-design", "/web-design/chiropractor-web-design", "/web-design/web-design-for-therapists", "/business-phone/auto-attendant", "/web-design/website-redesign-cost", "/features/crm-for-small-business"],
  close=dict(h="Ask your front desk what they're tired of answering.", p="Write down their list and fill out the short form. We'll call, go through it with you, and show you where each answer would sit on the page."))

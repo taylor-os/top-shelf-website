@@ -17,6 +17,15 @@ P = dict(
             sign=["Customer signature and date", "For the shop, signature and date"],
             foot="We won't do work that isn't listed here without asking you first. Want your old parts back?  yes / no")),
     body=[
+        ("story", dict(
+            h="Everybody who hasn't said yes yet",
+            lede="Apex is a sample. Repair shops use our general CRM, and we add your car fields and steps for the same $99. It doesn't write repair orders, order parts or run digital inspection sheets, so keep your tool for those.",
+            biz="auto-repair",
+            steps=[
+                ("The estimate is out, the car is still here", "Alicia's XC60 sits at the top of the list, marked as waiting on her OK. Shawna's Q3 and Gary's Mercedes are marked for a follow up. Your counter works down the list.", "Customers"),
+                ("The no from last time, with its price", "Shawna turned down rear pads at $210. Nine people are on that list. Each one is a car you've already inspected.", "Tasks", "Declined work to revisit + Due today"),
+                ("A deposit before you order the odd part", "Hannah put $200 down on her V60. Make an invoice for the deposit, copy its pay link and send it to her.", "Payments"),
+            ])),
         ("rows", dict(
             h="Sort the inspection before you price it",
             lede="A digital inspection can find 14 things on a five-year-old car. Send all 14 with prices and the driver sees a $2,900 bill and goes home. Give each one a place.",
@@ -52,15 +61,6 @@ P = dict(
                 ["At the counter", "Signature and date, with the total filled in first", "Signing a blank form at drop-off"],
                 ["No answer yet", "The time you tried, and how", "The car on your lift at 4 PM. Give a cutoff: “I need to know by noon to finish today”"],
             ])),
-        ("story", dict(
-            h="Everybody who hasn't said yes yet",
-            lede="Apex is a sample. Repair shops use our general CRM, and we add your car fields and steps for the same $99. It doesn't write repair orders, order parts or run digital inspection sheets, so keep your tool for those.",
-            biz="auto-repair",
-            steps=[
-                ("The estimate is out, the car is still here", "Alicia's XC60 sits at the top of the list, marked as waiting on her OK. Shawna's Q3 and Gary's Mercedes are marked for a follow up. Your counter works down the list.", "Customers"),
-                ("The no from last time, with its price", "Shawna turned down rear pads at $210. Nine people are on that list. Each one is a car you've already inspected.", "Tasks", "Declined work to revisit + Due today"),
-                ("A deposit before you order the odd part", "Hannah put $200 down on her V60. Make an invoice for the deposit, copy its pay link and send it to her.", "Payments"),
-            ])),
         ("steps", dict(
             h="Getting declined work back without nagging",
             bg="slate",
@@ -76,9 +76,9 @@ P = dict(
         ("Should I charge for the estimate?", "Looking and quoting a brake squeal, many shops do free. Finding an electrical fault takes time and equipment, so charge for the diagnosis, say the price before you start, and put it on the first line the way the sample does."),
         ("How long should a repair estimate be good for?", "Pick a number your parts prices can live with and print it. Thirty days is on the sample. For a yellow item, tell them the price is a guide and you'll confirm it when they book."),
         ("Is an estimate the same as a repair order?", "No. The estimate is a price and a question. Once the driver says yes, it turns into the repair order your tech works from. When the car's done, use the [[/templates/auto-repair-invoice-template|auto repair invoice template]] for the bill."),
-        ("Do you have labor times or parts prices?", "No, and neither does the template. You need a labor guide or repair shop software for that. Tekmetric's plans start at $199 a month on its own pricing page (read December 26, 2026), and shop software is where those lists live. If that's your bottleneck, buy it first."),
+        ("Do you have labor times or parts prices?", "No, you bring those from your labor guide and your parts house, and type them on the lines. What we add is the part after the price: who hasn't answered, what they turned down and when to ask again. It sits next to whatever shop program you use. For a price to hold ours against, Tekmetric's plans start at $199 a month on its own pricing page (read December 26, 2026)."),
         ("Can I use it for body work or an insurance claim?", "For a small dent or a bumper the customer is paying for, sure. Insurers usually want an estimate written in the system they use, so ask the adjuster before you fill this in."),
-        ("Can the customer tap approve on their phone?", "Not on a repair estimate from us. They reply to your text in their own words, and the reply stays on their record. That takes the CRM and the phone line, $99 a month each. [[/business-phone/two-way-texting|See how shop texting works]]."),
+        ("Can the customer tap approve on their phone?", "They reply to your text in their own words, and the reply stays on their record. There's no approve button on a repair estimate. Texting takes the CRM and the phone line, $99 a month each. [[/business-phone/two-way-texting|See how shop texting works]]."),
         ("Does it work for a mobile mechanic?", "Yes. Swap the “ready by” wording for the time you'll be in the driveway, and add a line for the trip. We have a page on [[/software/mobile-mechanic-software|running a mobile mechanic business]] too."),
     ],
     more=["/templates/auto-repair-invoice-template", "/software/auto-repair-shop-management-software", "/answering/auto-repair-answering-service", "/business-phone/two-way-texting", "/web-design/auto-repair-website-design", "/features/crm-for-small-business"],

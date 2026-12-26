@@ -7,7 +7,7 @@ P = dict(
   h1="A med spa CRM for everyone who said “let me think.”",
   lede="She liked the consult. She went home to sleep on it, and three weeks later she's booked somewhere else because they texted. This keeps her name in front of your team until she says yes or says no.",
   price="**$99 a month** for up to 10 people, arranged for your med spa.",
-  note="No ready-made med spa version, so we shape our spa setup around your consults, free. Texting takes the phone line, $99 more."),
+  note="We shape our spa setup around your consults, free. Texting takes the phone line, $99 more."),
  body=[
   ("steps", dict(h="From “how much is lip filler?” to a chair.", steps=[
     ("She asks", "By phone, by text, or straight off your booking page, where the consult is a service with a length and a price. Her name goes in once, with a tag that says she's asked about a consult."),
@@ -23,14 +23,14 @@ P = dict(
     ("The card with her name on it", "Who she sees, when she was last in, what she likes, the number to reach her. The salon adds a color formula. You'd skip that box and keep treatment details in your record system.", "Clients", "open"),
     ("Who hasn't said yes to tomorrow", "Kayla at 9:30 and Denise at 11:00. An injector's empty half hour is expensive, so this is the first list to clear.", "Today", "Waiting on you + Due back")])),
   ("answer", dict(h="What is the best CRM for a med spa?", ps=[
-    "**First decide if you want one system or two.** Some med spas want consents, treatment notes, photos, memberships and marketing from a single company. If that's you, buy software made for medical spas. GlossGenius sells two plans for it, at $168 and $298 a month.",
-    "Others already have a record system the providers like, and what's falling through is everything around it: the calls, the maybes, the client who hasn't been in since spring. That's the half our med spa CRM does.",
+    "**The one that keeps after the consults you already have.** Your record system knows what was done in the chair. What falls through is everything around it: the calls, the maybes, the client who hasn't been in since spring. That's the half our med spa CRM does, next to the system your providers like.",
+    "If you'd sooner have consents, treatment notes, memberships and marketing from a single company, that's software made for medical spas. GlossGenius has two plans for it, priced in the table below.",
     "## Where do before and after photos go?",
     "In your record system, next to the consent she signed. Leave them out of ours, and never send one in a text. If she's agreed to have a photo on your website, that's a separate yes, and the [[/web-design/med-spa-web-design|med spa web design page]] covers it.",
     "## And packages or memberships?",
-    "We don't sell them or count what's left. We can tag the people who have one so the desk knows to check. If a big share of your money comes from monthly plans, choose a tool that bills them."],
-   box=dict(no=True, h="Keep these somewhere else", li=["Treatment notes and dosages", "Signed consents", "Before and after photos", "Package balances", "Monthly membership billing", "Gift cards", "Product counts"]))),
-  ("table", dict(h="What six people pay for a med spa CRM.", lede="Two of these were written with med spas in mind. Ours wasn't. It costs less than either, until you add the phone line.", us=3, bg="brown",
+    "We don't sell them or count what's left. We can tag the people who have one so the desk knows to check before they ring anyone up."],
+   box=dict(no=True, h="What stays outside it", li=["Treatment notes and dosages", "Signed consents", "Gift cards", "Product counts"]))),
+  ("table", dict(h="What six people pay for a med spa CRM.", lede="With us, six people cost $99 and so do ten. The two GlossGenius plans are the ones written for medical spas.", us=3, bg="brown",
    cols=["GlossGenius Practice Essentials", "GlossGenius Practice Advanced", "Mindbody", "Top Shelf"],
    rows=[["Billed monthly", "$168", "$298", "From $79 a location. Higher plans: ask its sales team", "$99, or $198 with the phone line"],
          ["Who it's for", "Medical spas", "Larger medical spas", "Beauty, fitness and wellness", "Spas and salons. We adjust it for you"],
@@ -46,11 +46,11 @@ P = dict(
  faq=[
   ("Which CRM platforms are top for medspas?", "Lists of these are mostly written by the companies on them, us included. Ask three things in every demo: show me a lead from two weeks ago, show me who's meant to call her, and show me where consents live. The answers sort them quickly."),
   ("What are the top 3 CRM platforms in general?", "Salesforce, HubSpot and Pipedrive come up a lot. They're made for sales teams, not for a day of appointments by provider. If you're curious, we put two of them side by side in [[/alternatives/hubspot-vs-pipedrive|HubSpot vs Pipedrive]]."),
-  ("What are the best CRMs for the beauty industry?", "For hair, nails and spa work, one with booking built in: Vagaro, GlossGenius, Fresha, Mindbody or ours. A med spa needs the treatment record as well, whether it's in the same tool or beside it."),
-  ("Is this med spa software or only a contact list?", "It's more than contacts. Clients book a provider and an open time, up to 14 days ahead. You get staff calendars, checkout, tips, deposits, commission totals and review requests. It isn't a treatment record system."),
+  ("What are the best CRMs for the beauty industry?", "One with booking built in. Ours has it, along with checkout, deposits and staff pay totals. Vagaro, GlossGenius, Fresha and Mindbody are others you'll see. A med spa needs the treatment record as well, whether it's in the same tool or beside it."),
+  ("Is this med spa software or only a contact list?", "It's more than contacts. Clients book a provider and an open time, up to 14 days ahead. You get staff calendars, checkout, tips, deposits, commission totals and review requests."),
   ("What should our staff write on a client's card?", "Names, numbers, who she likes to see, whether she wants a text or a call, and how she found you. Anything about her skin, her health or what was injected goes in your record system."),
   ("Can it remind someone it's been a few months?", "Yes. You tell us how often each service usually comes back, and people show up as due. You can turn on a text inviting them in. Keep the wording to “your next visit.”"),
   ("Can we take a deposit on the consult?", "Yes, once your card payments are connected through Helcim. You choose an amount, a percent or a card on file. If she cancels late, someone on your team taps to charge the fee. It never happens on its own."),
-  ("We're a spa with one injector. Which page fits us?", "Start with [[/software/spa-software|spa software]], which covers tickets, staff pay and why it can't book a room. Then tell us about your injector on the call.")],
+  ("We're a spa with one injector. Which page fits us?", "Start with [[/software/spa-software|spa software]], which covers tickets, staff pay and how rooms work. Then tell us about your injector on the call.")],
  more=["/web-design/med-spa-web-design", "/software/spa-software", "/alternatives/mindbody-alternatives", "/answering/salon-answering-service", "/features/custom-crm", "/business-phone/crm-with-texting"],
  close=dict(h="How many consults went quiet last month?", p="Guess, if you have to. We'll call and work out who follows up, on which day and in what words, then send a demo with it set up."))

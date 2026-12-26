@@ -17,6 +17,15 @@ P = dict(
             sign=["Customer signature and date", "Electrician signature and date"],
             foot="The price covers the lines above. License number and state notice, where required: ______________")),
     body=[
+        ("story", dict(
+            h="The bookstore hasn't said yes yet",
+            lede="Brightpath is a shop we made up. The sign circuit is on its list, next to two bigger ones.",
+            biz="electrical",
+            steps=[
+                ("$860, still out", "Second Street Books is waiting under Marta's $3,940 panel and Kevin's $11,800 generator. If three days go by with no answer, one follow-up goes out with the link.", "Estimates", "Waiting on customers"),
+                ("Hannah's there at noon anyway", "She's hanging track lighting in the same store. Now somebody can ask about the sign in person, because the schedule and the estimates are in one place.", "Schedule"),
+                ("The panel and the permit stay on file", "For Leah Turner it's 100 amps, 1994, and a permit filed in Frisco. We add those fields for you. The next estimate at that house starts with what's already on the wall.", "Customers", "open"),
+            ])),
         ("table", dict(
             h="Service call, new circuit or panel?",
             lede="The form is the same. What you count, and what you need to warn them about, isn't.",
@@ -56,21 +65,12 @@ P = dict(
                 ("Who has to be home", "Give them the choice: they let the inspector in, or you meet him. Put whichever they pick on the estimate."),
                 ("What if it doesn't pass", "Your work, you fix it. Something that was there before you is a new price. Write both halves down."),
             ])),
-        ("story", dict(
-            h="The bookstore hasn't said yes yet",
-            lede="Brightpath is a shop we made up. The sign circuit is on its list, next to two bigger ones.",
-            biz="electrical",
-            steps=[
-                ("$860, still out", "Second Street Books is waiting under Marta's $3,940 panel and Kevin's $11,800 generator. If three days go by with no answer, one follow-up goes out with the link.", "Estimates", "Waiting on customers"),
-                ("Hannah's there at noon anyway", "She's hanging track lighting in the same store. Now somebody can ask about the sign in person, because the schedule and the estimates are in one place.", "Schedule"),
-                ("The panel and the permit stay on file", "For Leah Turner it's 100 amps, 1994, and a permit filed in Frisco. We add those fields for you. The next estimate at that house starts with what's already on the wall.", "Customers", "open"),
-            ])),
         ("calc", dict(h="Estimates for the whole shop, one price", lede="Keep breakers, cable and labor on a price list and pick from it on site. [[/software/electrical-estimating-software|Electrical estimating in the CRM]] shows a panel priced three ways.", people=3)),
     ],
     faqh="What electricians ask about estimates",
     faq=[
         ("Is there a free Excel template for electrical estimates?", "Yes, this one. The Excel file multiplies feet by price on twelve lines, adds the tax rate you set and totals it. If you run out of lines, insert a row in the middle and copy the formula down."),
-        ("What are some good apps for electrical estimating?", "For bids off drawings, look at takeoff programs, which count devices and carry labor units. We don't make one. For quotes you write standing in a garage, look for an app with your own price list and a signature. Ours does that, and Joist is a cheaper one at $17 a month for its Pro plan (read December 26, 2026)."),
+        ("What are some good apps for electrical estimating?", "For quotes you write standing in a garage, you want your own price list, a signature from their phone and something that follows up. Ours does all three, then turns the yes into a job and a bill. It doesn't count devices off a set of drawings. That's a takeoff program, and big plan bids need one."),
         ("How much does electrical cost for a 2000 sq ft house?", "There isn't one honest number. It turns on the town, the size of the service, how many circuits, and whether the walls are open. Price your last two houses again from the receipts and the time you really spent, divide each by its square feet, and you'll have a figure for your own area that beats any chart."),
         ("Should I show materials and labor separately?", "On a small job, yes, since $360 of labor beside $390 of parts looks fair. On a panel, one price with the parts named under it causes fewer debates about what a breaker costs at the hardware store. What you paid stays off the page either way."),
         ("How long should I hold the price?", "Two weeks is on the sample because copper moves. For a long run of heavy wire, go shorter, or write that the wire is priced on the day they approve."),

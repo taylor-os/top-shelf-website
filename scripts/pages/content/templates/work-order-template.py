@@ -17,6 +17,16 @@ P = dict(
             sign=["Customer signature and date", "Technician signature and date"],
             foot="I approve the work described above and agree to pay the total shown.")),
     body=[
+        ("story", dict(
+            h="The same job when it isn't on paper",
+            lede="This sample company runs the cooler door job, and six others, off one screen. Pick a step.",
+            biz="maintenance",
+            steps=[
+                ("The call turns into a work order", "The address, the contact and what they said are typed once. After that, nobody rewrites them on a clipboard.", "Work orders"),
+                ("The tech sees it on a phone", "Each person gets their own list for the day, in order, with the address and the notes.", "Schedule"),
+                ("Photos go on the job", "The torn gasket before, the new one after. They stay with that customer for next time.", "Customers"),
+                ("The bill goes out from the job", "The parts and labor you already entered become the invoice. The customer can pay it by card.", "Invoices"),
+            ])),
         ("rows", dict(
             h="What goes in each box, and why it's there",
             lede="A work order has two readers: the person doing the job, and whoever has to bill it a week later.",
@@ -37,16 +47,6 @@ P = dict(
                 "An **estimate** is the price before anyone says yes. A **work order** is the go-ahead and the record of the visit. An **invoice** asks for the money. Plenty of small shops use one sheet for the last two, which is why this one has prices and a total on it. If you need the first kind, we have a [[/templates/roofing-estimate-template|roofing estimate template]] with the same adding built in.",
             ],
             box=dict(h="On this template", li=["Customer, address and site contact", "Date and arrival window", "Parts and labor that total themselves", "What they said, what you did, what's left", "Lines for two signatures", "An approval sentence you can reword"]))),
-        ("story", dict(
-            h="The same job when it isn't on paper",
-            lede="This sample company runs the cooler door job, and six others, off one screen. Pick a step.",
-            biz="maintenance",
-            steps=[
-                ("The call turns into a work order", "The address, the contact and what they said are typed once. After that, nobody rewrites them on a clipboard.", "Work orders"),
-                ("The tech sees it on a phone", "Each person gets their own list for the day, in order, with the address and the notes.", "Schedule"),
-                ("Photos go on the job", "The torn gasket before, the new one after. They stay with that customer for next time.", "Customers"),
-                ("The bill goes out from the job", "The parts and labor you already entered become the invoice. The customer can pay it by card.", "Invoices"),
-            ])),
         ("steps", dict(
             h="How to use the free one",
             bg="slate",

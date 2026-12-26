@@ -17,6 +17,15 @@ P = dict(
             sign=["Customer signature and date", "Plumber signature and date"],
             foot="Parts carry their maker's warranty. Our labor on this repair is covered for: ____________")),
     body=[
+        ("story", dict(
+            h="Off the clipboard, one leak at a time",
+            lede="The same made-up shop on a Tuesday, with the paper gone.",
+            biz="plumbing",
+            steps=[
+                ("Last night's leak is written down", "Teresa Adkins called at 10:52 PM with water under the kitchen sink. The AI receptionist took her message, and Maria answered it first thing.", "Inbox"),
+                ("The tank's age is there before you knock", "Pat Sullivan has a 40 gallon gas heater from 2014, and the shut-off is on the left side of the garage. We add those fields for you.", "Customers", "open"),
+                ("The drain bill came from the job", "Hillcrest Cafe owes $295.00 for a cleared drain, due today. Parts and labor were already on the job, so nobody typed them twice.", "Invoices"),
+            ])),
         ("table", dict(
             h="Write the line so nobody has to call you",
             lede="Most billing calls start with three words the customer can't picture. Same work, better sentence.",
@@ -52,15 +61,6 @@ P = dict(
             lede="Nobody wants to do math at 11 PM. The invoice can go out in the morning with a link to pay it.",
             msgs=[("wh", "Sunday, 8:30 AM"), ("us", "Morning Frank. Here's the invoice for last night's drain and trap, $683.90, with the photos to follow. **View and pay**"), ("me", "Paid. Thanks for coming out that late"), ("me", "How long does that water heater have left?"), ("us", "Hard to say, but it's from 2013. I'd rather swap it on a day you pick than one it picks. Want a price?"), ("me", "Sure, send it over")],
             list=["They pay by card from the link. Card payments run through Helcim.", "The water heater question becomes an estimate on the same record."])),
-        ("story", dict(
-            h="Off the clipboard, one leak at a time",
-            lede="The same made-up shop on a Tuesday, with the paper gone.",
-            biz="plumbing",
-            steps=[
-                ("Last night's leak is written down", "Teresa Adkins called at 10:52 PM with water under the kitchen sink. The AI receptionist took her message, and Maria answered it first thing.", "Inbox"),
-                ("The tank's age is there before you knock", "Pat Sullivan has a 40 gallon gas heater from 2014, and the shut-off is on the left side of the garage. We add those fields for you.", "Customers", "open"),
-                ("The drain bill came from the job", "Hillcrest Cafe owes $295.00 for a cleared drain, due today. Parts and labor were already on the job, so nobody typed them twice.", "Invoices"),
-            ])),
         ("calc", dict(h="What it costs to retire the invoice pad", lede="Everybody who logs in is covered by one price, whether you send six bills this week or sixty. [[/software/plumbing-invoice-software|Plumbing invoicing in the CRM]] shows the screens up close.", people=3)),
     ],
     faqh="Plumbers ask about invoices",

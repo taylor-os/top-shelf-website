@@ -17,6 +17,16 @@ P = dict(
             sign=["Customer signature and date", "Estimate by, signature and date"],
             foot="Payment is due once you've walked it with us. If weather moves the day, the price stays the same.")),
     body=[
+        ("story", dict(
+            h="A driveway you washed last December",
+            lede="Clear Creek Exterior is our invention, down to the roses. This is what it looks like when last year's job is still there to look at.",
+            biz="wash",
+            steps=[
+                ("Gail's whole history", "900 square feet, oil by the garage, spigot on the right, rinse the roses first. She paid $194.85 for it a year ago and there are four photos.", "Customers", "open"),
+                ("Today's washing, by person", "Ezra has Roberta's house wash. Shea is on the way to Gail's. Nico has three storefronts before lunch.", "Jobs", "Today"),
+                ("Bids by the foot and the pane", "The HOA wants walks, the clubhouse and 32 windows for $1,632.41. Rex wants a driveway and pool deck. Nobody has to dig for what was measured.", "Estimates", "Waiting on customers"),
+                ("Small bills still get paid", "Bluebell Boutique's glass is $43.30 a visit. Two visits went on one bill, paid by card. When a bill runs late, one reminder goes out without you.", "Invoices"),
+            ])),
         ("table", dict(
             h="The same floor size can be half again the wall",
             lede="People ask for a price by the size of the house. You wash the outside. Here's what the siding comes to at the sample rate of 15¢, with 9 feet of wall for each story.",
@@ -49,16 +59,6 @@ P = dict(
                 ("Leave a stripe, take a picture", "Half a driveway clean and half not is the best ad you'll ever own. It takes ten seconds."),
                 ("Wait for dry", "Wet concrete looks clean whether it is or not. If you can't stay, ask the customer to send you one tomorrow."),
             ])),
-        ("story", dict(
-            h="A driveway you washed last December",
-            lede="Clear Creek Exterior is our invention, down to the roses. This is what it looks like when last year's job is still there to look at.",
-            biz="wash",
-            steps=[
-                ("Gail's whole history", "900 square feet, oil by the garage, spigot on the right, rinse the roses first. She paid $194.85 for it a year ago and there are four photos.", "Customers", "open"),
-                ("Today's washing, by person", "Ezra has Roberta's house wash. Shea is on the way to Gail's. Nico has three storefronts before lunch.", "Jobs", "Today"),
-                ("Bids by the foot and the pane", "The HOA wants walks, the clubhouse and 32 windows for $1,632.41. Rex wants a driveway and pool deck. Nobody has to dig for what was measured.", "Estimates", "Waiting on customers"),
-                ("Small bills still get paid", "Bluebell Boutique's glass is $43.30 a visit. Two visits went on one bill, paid by card. When a bill runs late, one reminder goes out without you.", "Invoices"),
-            ])),
         ("steps", dict(
             h="Getting back to that house next spring",
             bg="brown",
@@ -77,7 +77,7 @@ P = dict(
         ("Can I use this for window cleaning or gutters?", "Yes. Count panes for glass and feet for gutters. If windows are most of your work, look at our [[/software/window-cleaning-crm|window cleaning CRM]] page."),
         ("What about roofs and soft washing?", "Give a roof its own line and write “low pressure” on it, so the customer knows you won't be blasting shingles. Same for stucco and old brick."),
         ("Do I need to say where the water goes?", "Ask your city before you wash a parking lot or anything with oil on it. Some have rules about wash water and storm drains, and it's better on your estimate than on a fine."),
-        ("Will the CRM remind customers when a year's gone by?", "Not by itself. It doesn't count the months since a visit. You tag the customer, then message that tag when the season comes. More on what it does for the trade is under [[/software/pressure-washing-software|pressure washing software]]."),
+        ("Will the CRM remind customers when a year's gone by?", "You send it, and it takes one message. Tag the customer when you finish, then write to that tag when the season comes. It doesn't count the months since a visit for you. More on what it does for the trade is under [[/software/pressure-washing-software|pressure washing software]]."),
     ],
     more=["/software/pressure-washing-software", "/software/window-cleaning-crm", "/templates/cleaning-estimate-template", "/templates/landscaping-estimate-template", "/features/quoting-software", "/web-design/home-service-web-design"],
     dig="More for washing and exterior crews",

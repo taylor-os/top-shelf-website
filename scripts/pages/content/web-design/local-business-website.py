@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="denton",
   h1="A local business website that matches your Google listing.",
   lede="Someone two miles away sees your listing, taps through to your site and finds different hours. Now they trust neither. Here's how the two are supposed to work together, for a shop with a door and for a crew with a truck.",
-  price="**$499, one time,** and you own the site. The Google listing is free, and you should have both."),
+  price="**$499, one time,** and you own the site. Hosting is paid to a hosting company, not to us. The Google listing is free, and you should have both."),
  body=[
   ("table", dict(h="Same facts, two places.", lede="Your listing is how strangers nearby find you. Your site is where they make up their minds. Some facts go on both, word for word.",
    cols=["On the Google listing", "On your website"],
@@ -28,7 +28,7 @@ P = dict(
     ("The work, sorted the way people ask for it", "Panels, EV chargers, generators. When one of them brings in real money, give it a page to itself and mention where you've done it.", "[data-sec=services]"),
     ("The whole list of towns, once", "Six cities under “Permits pulled in.” Put the same six on the Google listing as service areas. A list of forty towns you've never worked in helps nobody.", "[data-sec=area]")])),
   ("answer", dict(h="Do I need a website if I have a Google listing?", ps=[
-    "**You can open without one, and plenty of people do. You'll want a site once customers start asking things the listing can't answer.** What does it cost, do you do my kind of job, what happens after I call. If you explain the same three things on the phone every day, that's your website.",
+    "**Yes, as soon as customers start asking things the listing can't answer.** What does it cost, do you do my kind of job, what happens after I call. If you explain the same three things on the phone every day, that's your website.",
     "The listing also has a button for a website. Leave it empty and a careful customer has nowhere to go next but the business listed under you.",
     "## Does the site help the listing?",
     "Nobody outside Google has the recipe, and anyone who says they do is guessing. What you control is simple: one name, one phone number and one set of hours everywhere, and pages that say in words what you do and where. We build for that. We don't promise a spot on the map.",
@@ -49,10 +49,10 @@ P = dict(
  ],
  faqh="What local owners want to know",
  faq=[
-  ("What is the best website for a small local business?", "A short one that's correct. The best one we could build you would still lose to a plain page with today's hours on it if ours were out of date. Our page on [[/web-design/small-business-website-design|the seven parts a small site needs]] shows what goes in it."),
-  ("How much does a local business website cost?", "From us, $499 one time, and you pay your hosting company and web address directly. A builder like Wix or Squarespace costs less up front and you do the work. Here's [[/guides/how-much-does-a-website-cost|what each one adds up to]]."),
-  ("Do I need an LLC for a website?", "No. A sole owner can buy a web address and put up a site. An LLC is mostly about who's on the hook if something goes wrong, so ask a lawyer or an accountant about that part. Use the same business name on both either way."),
-  ("What business can make $10,000 a month?", "Do the division before you pick one. At $200 a visit, $10,000 is 50 visits, or about 12 a week. At $2,500 a project it's four. That's sales and not what you keep. Then ask if there are enough people within driving distance, and whether they could find you."),
+  ("What is the best website for a small local business?", "A short one that's correct: what you do, where, today's hours, a price or two and one clear button. That's the one we build. Our page on [[/web-design/small-business-website-design|the seven parts a small site needs]] shows what goes in it."),
+  ("How much does a local business website cost?", "From us, $499 one time, and you pay your hosting company and web address directly. A builder like Wix or Squarespace costs less up front, bills you every year and leaves the work to you. Here's [[/guides/how-much-does-a-website-cost|what each one adds up to]]."),
+  ("How much of the work lands on me?", "A phone call, some photos, and a yes or no on the draft. You'll also buy the web address in your own name, and we help you set that up. The rest is ours."),
+  ("Can the website take messages while we're closed?", "The form works all night and sends you whatever people fill in. For the ones who'd sooner call, we also sell a phone line whose AI picks up when you can't, takes a name, a number and the reason, and passes it to you. That one comes with our CRM."),
   ("What does a $10,000 website look like?", "For a local company it's often dozens of pages, a professional photo shoot and someone to run it. A single shop rarely gets that money back. Spend a little of it on photos and keep the rest."),
   ("Should I make a page for every town I serve?", "Only where you have something true to say: jobs you've done there, the age of the houses, what the city wants for a permit. Ten copies with the town name swapped are thin, and people can tell."),
   ("Can you set up my Google listing too?", "It has to be verified by you, often with a video or a code, so it should live in your account. Ask us about it on the call and we'll tell you what to have ready. Your site will carry the same name, hours and towns.")],

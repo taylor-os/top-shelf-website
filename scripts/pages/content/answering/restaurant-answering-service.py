@@ -1,11 +1,11 @@
 P = dict(
  trade="restaurant", acc="236 128 88", want="crm,phone", phone=True, nav="Restaurant answering service",
- hub="It can't book a table or take an order. Here's who should buy it anyway, with three sample calls.",
- title="Restaurant Answering Service: Good for Catering, Not Tables | Top Shelf",
- desc="Our AI answers the restaurant phone and takes messages. It doesn't book tables or take orders. See which restaurants it suits, and which should buy something else.",
+ hub="Lunch for 40, a table for six and a regular with a cold steak. What the AI writes down, and what you do next.",
+ title="Restaurant Answering Service for Catering and Events | Top Shelf",
+ desc="An AI answers the restaurant phone during the rush and writes down the catering job: date, headcount, number. You call back and price it. $198 a month with the CRM.",
  hero=dict(kind="call", biz="Ember & Oak",
-  h1="A restaurant answering service that owns up to its limits.",
-  lede="While you're plating, an AI receptionist answers, tells callers what it is and takes the message. It can't reserve a table or take an order. It's for catering, private parties and the regular who needs the owner.",
+  h1="A restaurant answering service that catches the catering call.",
+  lede="While you're plating, an AI receptionist answers, tells callers what it is and takes the message. Catering, private parties and the regular who needs the owner all get to you. Tables and takeout orders stay on your own booking and ordering links.",
   price="**$198 a month** with the CRM, for up to 10 people.",
   takes=[
    dict(tab="Catering", when="11:50 AM", title="Office lunch for 40", lines=[
@@ -22,7 +22,7 @@ P = dict(
      ("ai", "I can't book a table on this call, but I can get a message to the team. What's your name?"), ("cl", "Owen Tate. So you don't know if there's room?"),
      ("ai", "I don't. Someone at the restaurant will. Is this the best number?"), ("cl", "It is. I need to know pretty quick, though."), ("ai", "I'll tell them. Someone will call you back.")],
     msg=[("Caller", "Owen Tate"), ("Needs", "Table for 6 at 8:00 tonight"), ("Said", "Needs to know quickly"), ("Call back", "Right away")],
-    next="If the host can call him in five minutes, fine. If most of your calls sound like Owen's, buy a reservation system."),
+    next="The host gets the alert and can call him in five minutes. Name your booking link in the greeting, and the next Owen can grab the table himself."),
    dict(tab="A regular", when="10:15 AM", title="Thursday regular, bad night", lines=[
      ("ai", "You're talking with Ember & Oak's AI assistant. I can take your details so someone can call you back. How can I help?"),
      ("cl", "It's Bill Sorensen. We're in there nearly every Thursday. Last night my ribeye came out cold and nobody came back to the table."),
@@ -31,16 +31,16 @@ P = dict(
     msg=[("Caller", "Bill Sorensen, regular"), ("Needs", "Wants Elena to know about last night"), ("Said", "Cold ribeye, no one came back. Not asking for a refund"), ("Call back", "This morning")],
     next="Elena calls him at 10:30.")]),
  body=[
-  ("pick", dict(h="Three kinds of restaurant phone AI. Buy the right one.", bg="slate", pick=[
-    dict(h="Get a reservation AI if", price="Look for one that works with your booking system", p="Most of your calls are about tables. Those tools can see the book and fill a seat while the caller's on the line. Ours can't."),
-    dict(h="Get an ordering AI if", price="Look for one that talks to your register", p="You live on takeout and Friday night is a line of phone orders. You need the ticket in the kitchen, and a message won't do that."),
-    dict(us=True, h="Look at ours if", price="$198 a month, CRM included", p="Tables and orders already happen online, and your phone is for catering, private parties, vendors and people who want the owner.")])),
-  ("answer", dict(h="Can the AI take a reservation?", ps=[
-    "No. It takes a name, what they want, a number and a time to call. Then a person has to call back.",
-    "You can soften this. Put your online booking link on your website and in your Google listing, and say in the greeting that tables are booked there.",
+  ("pick", dict(h="Three kinds of restaurant phone AI, and what each one is for.", bg="slate", pick=[
+    dict(us=True, h="Ours: the calls worth a call back", price="One flat price, CRM included", p="Catering, private parties, vendors and people who want the owner. The message lands where you price the job, take the deposit and send the bill."),
+    dict(h="A reservation AI", price="Has to work with your booking system", p="For a dining room that fills by phone. It can see the book and seat somebody while they're on the line."),
+    dict(h="An ordering AI", price="Has to talk to your register", p="For a place that lives on phoned-in takeout and needs the ticket in the kitchen.")])),
+  ("answer", dict(h="What happens when somebody wants a table?", ps=[
+    "The AI writes down the name, the party size, the time and the number, and the people you choose get an alert. It can't see your book, so nothing's held until one of them calls back.",
+    "To get fewer of those calls, put your online booking link on your website and in your Google listing, and say in the greeting that tables are booked there.",
     "Give it your hours too, so it has them when somebody asks if you're open Sunday.",
     "## What is the best AI answering service for restaurants?",
-    "For a dining room that fills by phone, one built for reservations. For takeout, one that takes orders and sends them to the kitchen. We make neither one."],
+    "It depends on which call you can't afford to miss. A catered lunch for 40 is worth more than most tables, and it often comes in while everybody's hands are full. That's the one ours is built to catch and see through to the invoice."],
    box=dict(h="Calls it handles fine", li=["Catering for an office or a wedding", "Asking about the private room", "\"Did I leave my glasses there?\"", "The linen company running late", "Someone asking if you're hiring", "A regular who wants to talk to the owner"]))),
   ("rows", dict(h="One catering order can make a slow Tuesday.", bg="brown", lede="It can come at 12:10, when no one can take it. The CRM is the same $99, so the order has somewhere to go.", rows=[
     ("Price it", "Send an estimate with a drop-off version and a staffed version. She picks one from her phone."),
@@ -60,12 +60,12 @@ P = dict(
  ],
  faqh="Owners and managers ask",
  faq=[
-  ("How much does it cost to have an answering service at a restaurant?", "Ours is $198 a month: $99 for the CRM and $99 for the phone line, with 250 AI minutes. [[/business-phone/ai-receptionist-cost|Extra AI time]] is 10¢ a minute. Reservation and ordering tools set their own prices."),
+  ("How much does it cost to have an answering service at a restaurant?", "Ours is $198 a month: $99 for the CRM and $99 for the phone line, with 250 AI minutes. [[/business-phone/ai-receptionist-cost|Extra AI time]] is 10¢ a minute."),
   ("Is restaurant AI phone answering any good on a loud Friday?", "Your dining room noise doesn't matter, since the AI picks up in place of your host. The caller's own noise can trip it up, so check the messages after your first weekend."),
-  ("What is the 30/30/30 rule for restaurants?", "It's a budgeting rule of thumb. About equal shares of sales go to food, labor and overhead, and what's left is profit. Your phone bill is overhead."),
-  ("Do answering services still exist for restaurants?", "Yes, with people or with AI, and some are made only for restaurants. If you need tables booked at midnight, start with those."),
+  ("Can it answer questions about the private room?", "It can share what you put in its notes, like how many the room seats and which nights it's open. Prices come from you on the call back."),
+  ("Does it answer after we close?", "Yes. Somebody planning a party at 11 PM can leave the date and the headcount, and it's on your list when you come in to prep."),
   ("Can callers press a key for the host stand?", "Yes. Set up a menu, like 1 for the host and 2 for catering. The AI can take the calls nobody gets to."),
-  ("Do I have to use the CRM?", "Yes, the phone line only comes with it. If you'd only use it for messages, it's probably not worth $198. If you cater, [[/crm.html|look at the CRM]] first."),
+  ("Why does it come with a CRM?", "Because a catering call isn't done when you hang up. The estimate, the deposit, the schedule and the invoice for that order are all in one place. [[/crm.html|Have a look at the CRM]]."),
   ("Can I just buy the website?", "Yes. It's $499 on its own. Start on the [[/web-design/restaurant-web-design|restaurant website page]].")],
  more=["/web-design/restaurant-web-design", "/business-phone/ai-answering-service", "/business-phone/missed-call-text-back", "/business-phone/answering-service-for-small-business", "/business-phone/ai-receptionist-cost", "/web-design/affordable-website-design"],
- close=dict(h="Tell us what your phone rings about.", p="If it's mostly tables, we'll say so and save you the money. If it's catering and private parties, we'll set it up and send you a demo."))
+ close=dict(h="Tell us what your phone rings about.", p="Catering, the back room, vendors at the door: we'll write the greeting around the calls you get, set up the line and send you a demo."))

@@ -14,8 +14,8 @@ P = dict(
     ("The crew starts", "Eli has the tear-off at 7:00. If he finds bad decking, an add-on estimate goes out from this job, and nothing gets added without a yes.", "Jobs"),
     ("The rest gets asked for", "$15,980 less $5,000 leaves $10,980. If that goes past due, the unpaid invoice reminder sends once by itself.", "Automations")])),
   ("answer", dict(h="What CRM software can I use for invoicing?", ps=[
-    "**Pick by what comes before the bill.** If it's a job at somebody's house, use a CRM that schedules work, like ours. If it's a signed contract and a session, HoneyBook. If it's a long sale with a pipeline, Salesforce Starter can send an invoice from a deal you've won.",
-    "And if all you need is the bill, you don't need a CRM. QuickBooks Online has a free plan for one person who sends two invoices a month.",
+    "**Pick by what comes before the bill.** If it's a job at somebody's house, use a CRM that schedules the work and bills from it, like ours. HoneyBook starts from a contract and a session, and Salesforce Starter from a deal you've won.",
+    "With ours the approved price, the visit and the bill are the same record. Change the job and the invoice already knows.",
     "## Why have both in one place?",
     "Because the phone call about a bill is never only about the bill. “Didn't you already take a deposit?” “Was the second visit covered?” When the visits, the approved price and the payments share a screen, whoever picks up can answer."],
    box=dict(h="Ask any CRM that says it does invoices", li=["Does the approved price carry over, or do I retype it?", "Does a deposit come off the final bill?", "Who gets reminded when it's late, and how often?", "Does the plan I'm looking at include it?", "Can a customer pay without making a login?"]))),
@@ -32,16 +32,16 @@ P = dict(
     ("wh", "The roof is done"), ("us", "All finished, and we walked the yard for nails. Your balance is $10,980. **View and pay**"),
     ("wh", "The due date goes by"), ("us", "A quick reminder from Highline Roofing. $10,980 is still open on your roof. **View and pay**"), ("me", "Sorry! Doing it now")],
     list=["The link asks for the deposit first, and the full balance after that.", "One automatic reminder for a late bill. The next one is your call.", "Any other amount, a check for half, say, gets entered by your office and the balance drops."])),
-  ("rows", dict(h="What our invoicing won't do.", lede="Better to find these here than in your second month.", rows=[
-    ("Bill a job in stages", "It's one invoice per job, with as many payments on it as you need."),
-    ("Split it into installments", "There are no payment plans. If you offer financing, keep your lender."),
-    ("Sync with QuickBooks", "It doesn't. [[/ledgerpro.html|LedgerPro]], our own bookkeeping, reads your invoices for $50 a month."),
-    ("Chase people for you", "After one reminder it stops. The unpaid total stays on your first screen so you don't.")])),
+  ("rows", dict(h="Big jobs, slow payers and the books.", lede="Four things owners ask before they buy, and what you'd do in each case.", rows=[
+    ("Billing in stages", "There's one invoice per job, and it takes as many payments as you need. A deposit, a check at the halfway mark and the rest all land on it."),
+    ("Monthly installments", "We don't set those up. Your lender stays your lender, and what they pay you gets entered on the invoice."),
+    ("Your books", "[[/ledgerpro.html|LedgerPro]], our own bookkeeping, reads your invoices for $50 a month. We don't sync with QuickBooks, so there you'd type in the totals."),
+    ("The second reminder", "You send it, to one customer or up to 100 at once. The unpaid total stays on your first screen until it's gone.")])),
   ("calc", dict(h="Invoices included, at your size.", lede="Add bookkeeping if you want the paid bills to land in your books too.", people=4, on=["books"])),
  ],
  faqh="CRM and invoicing questions",
  faq=[
-  ("Can Salesforce be used for invoicing?", "Yes. Its Starter Suite can send an invoice from a won deal, at $25 a user a month. Creating quotes is marked as a Pro Suite feature, and that's $100 a user on a yearly contract."),
+  ("Can Salesforce be used for invoicing?", "Yes. Its Starter Suite can send an invoice from a won deal, at $25 a user a month. Creating quotes is marked as a Pro Suite feature, and that's $100 a user on a yearly contract. Ours has the quote, the job and the invoice in the $99."),
   ("Can ChatGPT build me a CRM?", "It can help you make a spreadsheet or a rough app. The trouble starts with invoices: card payments, tax, a customer's private link and a backup, all of which somebody has to keep working. That somebody would be you."),
   ("Can I invoice without an estimate?", "Yes. A small repair can go straight from the job to the bill. Pull the lines from your price book, or type them."),
   ("How do deposits work?", "Set one on the estimate. Once the customer approves, the same page has a button to pay it by card, or you can send a link. The payment stays with the job, and the final bill shows it."),

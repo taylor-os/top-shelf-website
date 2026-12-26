@@ -5,8 +5,8 @@ P = dict(
  desc="Do your own reputation management for small business in an hour a month: ask, answer, fix. Plus which fake reviews Google removes and how to report one, step by step.",
  hero=dict(kind="app", biz="landscaping", tab="Today",
   h1="Reputation management for small business takes an hour a month.",
-  lede="Ask everyone, answer everyone, fix the thing that keeps coming up. You don't need an agency for that. If you're here about a review from somebody you've never heard of, skip down to how to report it.",
-  price="**Doing it yourself costs $0.** Our CRM, which keeps the records and sends the asks, is $99 a month for up to 10 people."),
+  lede="Ask everyone, answer everyone, fix the thing that keeps coming up. Our CRM does the asking from the jobs you finish, and you do the other two. Here about a review from somebody you've never heard of? How to report it is further down.",
+  price="**$99 a month** for up to 10 people, for the CRM that keeps the records and sends the asks. Answering on Google is free."),
  body=[
   ("steps", dict(h="The hour, once a month.", bg="blue", steps=[
     ("Ask: twenty minutes", "Go through everyone you finished work for since last time. Send each one the same Google link, including the ones you're nervous about."),
@@ -49,19 +49,18 @@ P = dict(
    rows=[["You and a calendar reminder", "$0", "Your hour. Works fine under ten customers a week"],
          ["**Top Shelf CRM**", "$99 a month, or $198 with the phone line for texts", "Asking from the job, plus the schedule, estimates and invoices. You answer on Google yourself"],
          ["Podium Core", "$399 a month, 12 months paid up front", "Reviews and texting for a busy front desk"],
-         ["Birdeye", "By quote, per location, usually yearly", "Many locations, and reviews and listings on one screen"],
-         ["ReputationDefender and similar", "We haven't read a price for it. Ask them", "Mostly search results about a person's or a company's name"]],
+         ["Birdeye", "By quote, per location, usually yearly", "Many locations, and reviews and listings on one screen"]],
    note="Read December 26, 2026. Top Shelf is our own product.",
    src=[("Podium pricing", "https://www.podium.com/pricing"), ("Birdeye pricing", "https://birdeye.com/pricing/"), ("FTC on fake reviews", "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers")])),
  ],
  faqh="More on your name and the internet",
  faq=[
-  ("How much does reputation management cost?", "Between $0 and several hundred dollars a month. Doing it yourself is free. Podium starts at $399 a month and Birdeye quotes each location. We're $99, but that buys a whole CRM, and the replies are still up to you."),
-  ("What company should I use for reputation management?", "With one location, probably none. Use your Google profile and something that sends the asks. If you have a dozen locations, get quotes from [[/alternatives/birdeye-alternative|Birdeye]] and [[/alternatives/podium-alternative|Podium]] and read the notice period first."),
-  ("How much does ReputationDefender cost per month?", "We don't know. We haven't read a published price, so we won't guess. Ask what they'll do each month, how you'd know it worked, and how you get out."),
-  ("Do I need reputation management software?", "You need it when you can't say who was asked. Up to about ten customers a week, a list on paper works. Past that, [[/features/automated-review-requests|let the paid bill do it]]."),
+  ("How much does reputation management cost?", "Ours is $99 a month, and that buys a whole CRM: the asks, the schedule, the estimates and the bills. You post the replies. Podium starts at $399 a month and Birdeye quotes each location."),
+  ("What company should I use for reputation management?", "With one location, you want something that asks every customer when the work's done, which is ours, and your free Google profile for the answers. With a dozen locations, get quotes from [[/alternatives/birdeye-alternative|Birdeye]] and [[/alternatives/podium-alternative|Podium]] and read the notice period first."),
+  ("Can the asking happen without me?", "Yes. Switch it on, and a customer gets your Google link when the job is finished and the bill is paid in full. It goes by email, or by text with the phone line, and nobody is asked that way twice in 90 days."),
+  ("Do I need reputation management software?", "You need it when you can't say who was asked. Past about ten customers a week, a paper list starts missing people, so [[/features/automated-review-requests|let the paid bill do it]]."),
   ("Can I sue over a false review?", "Sometimes, if it states something false as fact. It's slow and it costs money, so talk to a lawyer before you threaten anyone. Report it to Google first."),
   ("Does your CRM watch Google for new reviews?", "No. Put fifteen minutes on your Monday and look at the profile yourself. The weekly version, with replies to copy, is on the [[/features/review-management-software|review management page]]."),
   ("Is one bad review a disaster?", "No. A page of nothing but fives makes some people suspicious. One bad one with a decent answer under it shows them what you're like when something goes wrong.")],
  more=["/features/review-management-software", "/features/automated-review-requests", "/guides/how-to-get-more-google-reviews", "/alternatives/birdeye-pricing", "/alternatives/podium-pricing", "/features/crm-for-service-business"],
- close=dict(h="Which complaint keeps coming back?", p="Tell us that one. If better records or a reminder would fix it, we'll show you how. If it wouldn't, you'll hear that too."))
+ close=dict(h="Which complaint keeps coming back?", p="Late arrivals, no call back, a bill that surprised them. Tell us yours, and we'll show you in a demo where the reminder, the request list or the signed price would have caught it."))

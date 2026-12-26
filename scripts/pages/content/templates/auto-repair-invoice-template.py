@@ -17,6 +17,15 @@ P = dict(
             sign=["Customer signature and date", "For the shop, signature and date"],
             foot="Warranty: ______ months or ______ miles, whichever comes first. Shop registration no.: ______________")),
     body=[
+        ("story", dict(
+            h="Same car, once the paper's filed",
+            lede="Apex is a sample. Repair shops get our general CRM, and we set it up with your car fields and your steps at the same $99.",
+            biz="auto-repair",
+            steps=[
+                ("The car stays with the driver", "Brenda's record has the 330i, 61,280 miles, what she approved and the flush she didn't. Next visit, your writer opens this instead of a filing cabinet.", "Customers", "Brenda Ormsby + Estimate"),
+                ("Declined work gets a date", "Gary Lowell's front struts are an $860 job he put off last month. Someone set a task, so today somebody asks him.", "Tasks", "Due today + Declined work to revisit"),
+                ("Who still owes", "Priya Royce's Q5 is ready with $89.94 to pay. Make the invoice, copy its pay link, and send it.", "Payments"),
+            ])),
         ("answer", dict(
             h="What goes on an auto repair invoice?",
             ps=[
@@ -44,15 +53,6 @@ P = dict(
             lede="Approval by phone is one person's word against another's. By text, it has a time on it. Copy that time onto the invoice.",
             msgs=[("wh", "Tuesday, 10:05 AM"), ("us", "Hi Brenda, Dana at Apex. The grinding is your front pads, down to 2 mm, and they've grooved the rotors. Sending photos now."), ("us", "Fronts with rotors are $420. Rear pads are close too, $195. The brake fluid is dark, a flush is $83. Tax on parts is extra. What should we do?"), ("me", "Do the brakes, skip the flush"), ("us", "Will do. That's $615 plus tax, ready by 5. I'll note the flush as declined so we remember."), ("wh", "4:50 PM"), ("us", "It's done and quiet. Your total is $639.75. Here's the link to pay, or stop at the counter.")],
             list=["A person at your counter types these. Your number, your words, up to 5 photos at a time.", "A teammate can open the same thread when Dana's at lunch."])),
-        ("story", dict(
-            h="Same car, once the paper's filed",
-            lede="Apex is a sample. Repair shops get our general CRM, and we set it up with your car fields and your steps at the same $99.",
-            biz="auto-repair",
-            steps=[
-                ("The car stays with the driver", "Brenda's record has the 330i, 61,280 miles, what she approved and the flush she didn't. Next visit, your writer opens this instead of a filing cabinet.", "Customers", "Brenda Ormsby + Estimate"),
-                ("Declined work gets a date", "Gary Lowell's front struts are an $860 job he put off last month. Someone set a task, so today somebody asks him.", "Tasks", "Due today + Declined work to revisit"),
-                ("Who still owes", "Priya Royce's Q5 is ready with $89.94 to pay. Make the invoice, copy its pay link, and send it.", "Payments"),
-            ])),
         ("rows", dict(
             h="Vehicle history is a habit, not a program",
             lede="Start with paper if that's what you've got. File by plate, not by last name, because people sell cars and get married.",
@@ -63,11 +63,11 @@ P = dict(
                 ("Look back before you quote", "If you did the battery last spring, don't sell another one. Look up the warranty. They'll tell people about that."),
             ])),
         ("pick", dict(
-            h="Template, CRM or shop software?",
+            h="Our CRM, this template or shop software?",
             pick=[
-                dict(h="This template", price="Free", p="Right when you're writing a few invoices a day and you know every car by its noise. Print it, sign it, file it."),
                 dict(h="Our CRM", price="$99 a month, up to 10 people", us=True, p="Right when promises get lost: callbacks, declined work, people who never paid. Texting adds the phone line at $99. It doesn't write repair orders, order parts or run digital inspection forms."),
-                dict(h="Repair shop software", price="Priced by each company", p="Right when you want labor guides, parts ordering and inspection reports built into the repair order. Buy that first if estimates are what's slowing you down. We list two prices on [[/web-design/auto-repair-website-design|this page]]."),
+                dict(h="This template", price="Free", p="Right when you're writing a few invoices a day and you know every car by its noise. Print it, sign it, file it."),
+                dict(h="Repair shop software", price="Priced by each company", p="Labor guides, parts ordering and inspection reports built into the repair order. You can keep the one you have and run our CRM next to it for the follow-up. We list two prices on [[/web-design/auto-repair-website-design|this page]]."),
             ])),
     ],
     faqh="Repair invoice questions",
@@ -78,7 +78,7 @@ P = dict(
         ("Where do shop supplies go?", "On their own line, with a price, and mentioned before the customer says yes. A percent that shows up at the bottom of the bill is the fastest way to lose the goodwill you earned on the brakes. Some states have rules on this too."),
         ("How do I write up parts the customer brought in?", "List the part with a price of 0 and add “customer supplied, no parts warranty.” Your labor goes on its own line as usual."),
         ("How should I follow up on declined work?", "Once, by name, with the price you gave. “You held off on the brake fluid in November, want us to do it with your oil change?” is enough. In our CRM you set a task with the date and your counter gets the nudge."),
-        ("Can my customers approve repairs by text?", "They can answer your text, and that reply stays on their record. You need the CRM and the [[/business-phone/two-way-texting|phone line for two-way texting]], $99 a month each. There's no approve button on a repair estimate for a shop, just their words and the time."),
+        ("Can my customers approve repairs by text?", "They can answer your text, and that reply stays on their record. You need the CRM and the [[/business-phone/two-way-texting|phone line for two-way texting]], $99 a month each. You get their words and the time, though there's no approve button for a repair."),
         ("Do you make websites for repair shops?", "Yes, $499 one time. The [[/web-design/auto-repair-website-design|auto repair website page]] shows a sample you can scroll."),
     ],
     more=["/answering/auto-repair-answering-service", "/web-design/auto-repair-website-design", "/business-phone/two-way-texting", "/features/crm-for-service-business", "/templates/work-order-template", "/guides/auto-repair-shop-website-cost"],

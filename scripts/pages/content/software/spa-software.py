@@ -1,14 +1,14 @@
 P = dict(
  trade="salon", acc="214 168 178", want="crm", nav="Spa software",
- hub="A spa's day from the morning calendar to the last ticket, priced next to three others, with a straight word on rooms.",
+ hub="A spa's day from the morning calendar to the last ticket, priced next to three others, with what each provider earned written down.",
  title="Spa Software: Four Prices for a Team of Six | Top Shelf",
- desc="Online booking, staff calendars, one ticket for several providers, tips and commission. $99 a month for up to 10 people. We also say what it can't do, like book rooms.",
+ desc="Online booking, staff calendars, one ticket for several providers, tips and commission. $99 a month for up to 10 people, with your menu and clients loaded free.",
  hero=dict(kind="app", biz="salon-spa", tab="Checkout",
   h1="Spa software for the whole day, first booking to last tip.",
   lede="A client can see two people in one visit and still get one ticket. The deposit is already off it, the tip is one tap, and each provider's share is written down when the day ends.",
   price="**$99 a month** for up to 10 people, front desk included. $199 for 11 to 25."),
  body=[
-  ("table", dict(h="A spa with six people, four monthly bills.", lede="Top Shelf is ours. It isn't the cheapest here, and it doesn't do everything the others do.", us=0,
+  ("table", dict(h="A spa with six people, four monthly bills.", lede="Top Shelf is ours. Hire a seventh person, or a tenth, and our number is still the one in this table.", us=0,
    cols=["Top Shelf", "Mindbody", "GlossGenius", "Vagaro"],
    rows=[["Six people", "$99", "From $79 a location. Higher plans aren't priced on the page", "$56 (Gold, up to 9 people)", "$80 ($30, plus $10 for each added calendar)"],
          ["Clients book online", "Yes, up to 14 days ahead", "Yes", "Yes", "Yes"],
@@ -22,12 +22,12 @@ P = dict(
     ("8:50 AM, before the first robe", "Camila has a manicure at 9:00, a spa pedicure at 10:00 and a hole at 2:00. That 2:00 is live on the booking page right now, so somebody on a coffee break can take it.", "Calendar"),
     ("12:15 PM, one visit, two providers", "Olivia's color was Harper. Her finish was Tess. It's a single ticket for $290, less the $55 deposit she paid online, and the desk asks for $235.", "Checkout"),
     ("4:30 PM, the lull", "Rachel was last in eight weeks ago and Tina four. Both are marked due back, so the desk has two people to reach out to and not a blank afternoon.", "Clients")])),
-  ("answer", dict(h="Do you need software that books the rooms?", ps=[
-    "**Start there, because ours doesn't.** We book people. Each provider has a calendar, and the booking page won't put two clients on one provider at the same time. It knows nothing about the room.",
-    "If every provider has their own room, the staff calendar already is your room schedule and you won't miss it. If four people share two rooms, or a couples massage ties up the big one, you want a tool that reserves the room too. Mindbody lists that from its Accelerate plan. Square Appointments lists it on Premium, at $149 a month per location when we read it on December 26, 2026.",
-    "## The best spa software for the rest of you",
-    "If rooms aren't the squeeze, compare on three things: what the bill does when you hire, how a ticket with two providers gets split, and whether a person answers when it breaks. Ours stays $99 up to 10 people, keeps each line of the ticket with whoever did it, and gives you [[/contact.html|a real number to call]]."],
-   box=dict(no=True, h="Look elsewhere if you live on", li=["Shared rooms or shared equipment", "Packages of six facials", "Monthly memberships", "Gift cards", "A retail shelf with stock counts", "Consent forms signed on a tablet"]))),
+  ("answer", dict(h="Will staff calendars cover your rooms?", ps=[
+    "**If each provider works in their own room, yes.** Everyone has a calendar, and the booking page won't put two clients on one provider at the same time. The staff calendar already is your room schedule.",
+    "We book people, though, and not the room itself. If four people share two rooms, or a couples massage ties up the big one, your desk has to watch for that. Mindbody lists room booking from its Accelerate plan. Square Appointments lists it on Premium, at $149 a month per location when we read it on December 26, 2026.",
+    "## Picking the best spa software",
+    "Compare on three things: what the bill does when you hire, how a ticket with two providers gets split, and whether a person answers when it breaks. Ours stays $99 up to 10 people, keeps each line of the ticket with whoever did it, and gives you [[/contact.html|a real number to call]]."],
+   box=dict(no=True, h="What it doesn't do", li=["Packages or monthly memberships", "Gift cards", "Stock counts for a retail shelf", "Consent forms signed on a tablet"]))),
   ("rows", dict(h="For the owner who also does brows.", lede="You're with a client half the day. These run while you are.", rows=[
     ("Commission, hours and tips by person", "See what each provider earned, with tiers if you pay that way, and print it. You still pay them yourself. It isn't payroll."),
     ("The nail tech who rents from you", "She gets her own login, services, hours and private client list. Her rent is charged weekly or monthly."),
@@ -43,11 +43,11 @@ P = dict(
  faqh="Spa software, answered plainly",
  faq=[
   ("What is spa software used for?", "Taking bookings, keeping each provider's day straight, checking clients out, and knowing who hasn't been back. The bigger systems add rooms, memberships and retail. Buy the extras you'll open every week and skip the others."),
-  ("What is the best billing software for a spa?", "Look for one that puts several providers on one ticket, takes the deposit off and splits the tip. Ours does those. If most of your money comes from monthly memberships, buy software that bills those, such as GlossGenius, which lists them on every plan."),
+  ("What is the best billing software for a spa?", "Look for one that puts several providers on one ticket, takes the deposit off and splits the tip. Ours does those, and each line stays with the person who did it, so the day's commission is already sorted when you lock up."),
   ("What is the best CRM software for spas?", "The one your providers will really write notes in. A CRM earns its place when a new aesthetician opens a name and sees the last visit, the reaction to the peel and who she usually books. Open Clients in the sample to see how one is laid out."),
   ("Can clients cancel by themselves?", "Yes, from a private link, inside the cancellation window you set. After that they have to reach you, and you decide about the fee."),
   ("What do we need to take cards?", "A Helcim account connected to the CRM. You can use a Helcim reader, a saved card or cash. Ask us for the card rates. Tapping a card on your own phone isn't available."),
   ("Does it suit a med spa?", "For bookings, reminders and checkout, yes. Keep treatment details and signed consents in the system you use for those. We also build [[/web-design/med-spa-web-design|med spa websites]]."),
   ("We're a massage studio, not a spa. Same thing?", "Same setup, different settings. The [[/software/massage-booking-software|massage booking page]] talks about clean-up time, solo prices and standing appointments.")],
  more=["/software/massage-booking-software", "/alternatives/vagaro-vs-glossgenius", "/web-design/med-spa-web-design", "/answering/salon-answering-service", "/features/appointment-reminder-software", "/software/barber-shop-software"],
- close=dict(h="Count your rooms and your people, then call.", p="If the rooms are the hard part, we'll say so on the phone and save you the demo. If they aren't, we'll set up your menu and your team and send you one to click through."))
+ close=dict(h="How many people are on your team this Saturday?", p="Tell us that, and whether anyone shares a room. We'll call, put your menu and your team on the calendar, and send you a demo to click through."))

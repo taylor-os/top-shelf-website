@@ -16,7 +16,7 @@ P = dict(
          ["300 calls", "900", "650, so $65", "$263", "88¢", "29¢"]],
    note="With 11 to 25 people the CRM is $199, so add $100 to each month. Per-call and per-minute figures are rounded, and they count the whole bill, CRM included.")),
   ("answer", dict(h="How much does an answering service cost a month?", ps=[
-    "Take the monthly fee, add the minutes past what's included, then add the extras. Services with live operators usually bill by the minute or by the call. We don't have a current price we'd stand behind for them, so we won't give you an average. Ask each one for the total at your own number of calls.",
+    "Take the monthly fee, add the minutes past what's included, then add the extras. Ours starts at $99 for the line and $99 for the CRM, and the table above has the total at four sizes. Services with live operators usually bill by the minute or by the call, so ask each one for the total at your own number of calls.",
     "Then use the last column of our table. If you get 80 calls and a live service quotes you more than 83¢ a minute all in, you're paying extra for a human voice. That can be money well spent. Now you know how much of it there is.",
     "## Virtual receptionist cost",
     "\"Virtual receptionist\" usually means the same kind of service with more on the list, such as booking or transferring calls. Compare those with a person at your desk, since they're closer to that job. If what you need is a clean message, you'd be paying for things you won't use."],
@@ -29,19 +29,19 @@ P = dict(
     ("What does it cost to start?", "We don't charge for setup, moving your number or loading your customers."),
     ("What does it cost to stop?", "We ask for 30 days' notice, and there's no contract. Ask others about minimum terms.")])),
   ("calc", dict(k="calls", calls=150, mins=3, people=5, h="Now try your own month.", lede="Drag it to a slow month and to your worst one. The gap between them is what you're budgeting for.")),
-  ("story", dict(biz="plumbing", h="What else is on that $198 bill.", lede="Most answering services end with a message. Half of this price is the software you run the job on.", steps=[
+  ("story", dict(biz="plumbing", h="What else that bill pays for.", lede="Most answering services end with a message. Half of this price is the software you run the job on.", steps=[
     ("The message and the reply", "Teresa called at 10:52 PM about water under her sink. Maria answered her from the same screen the next morning.", "Inbox"),
     ("Your schedule", "Every job shows which plumber has it. Drag one to where there's room.", "Schedule"),
     ("Your estimates", "Four are open here. Customers approve from a link, and one follow-up goes out after three days.", "Estimates"),
     ("Your invoices", "Text the bill, take a card, and let one reminder go out when somebody's late.", "Invoices")])),
  ],
  faq=[
-  ("What is the average cost for an answering service?", "We'd rather not quote an average we can't back up. Prices swing with call count, call length and whether a person or an AI picks up. For ours, a 40-call month and an 80-call month are both $198."),
+  ("What is the average cost for an answering service?", "For ours, a 40-call month and an 80-call month are both $198, CRM included. An average won't help you much, because prices swing with call count, call length and whether a person or an AI picks up."),
   ("How much does a one-minute call cost?", "With us it's one of your 250 included minutes. Past those, 10¢. A call of one minute and five seconds counts as two."),
   ("Is per call or per minute better?", "Per call is safer if your callers talk a lot. Per minute is better if most calls are quick. Ask what counts as a call, too, since a wrong number might be one."),
   ("Is AI cheaper than live operators?", "It can be, mostly when you get a lot of short calls. You give up a person's judgment for it, and we go through that trade on [[/business-phone/answering-service-for-small-business|voicemail, AI or people]]."),
-  ("Can I pay only for the answering?", "No. Our phone line comes with the CRM or not at all. If you already have a CRM you love, a service that connects to it will likely suit you better."),
+  ("Can I pay only for the answering?", "The line and the CRM come together. That's why the message arrives on a customer's record, and why the schedule, the estimates and the invoices don't show up as a second bill from somebody else."),
   ("Do I pay for spam calls?", "If the AI answers one, its minutes count. You can block a number from the call so it doesn't get a second try."),
   ("How is this different from your AI receptionist cost page?", "This one is about comparing bills between kinds of services. [[/business-phone/ai-receptionist-cost|AI receptionist cost]] takes our AI apart, minute by minute, next to three other phone companies' AI.")],
  more=["/business-phone/ai-receptionist-cost", "/business-phone/answering-service-for-small-business", "/business-phone/ai-answering-service", "/answering/answering-service-for-plumbers", "/answering/property-management-answering-service", "/business-phone/after-hours-answering-service"],
- close=dict(h="Got a quote already?", p="Send it over with your number of calls. We'll put ours next to it, line by line, and tell you if theirs is the better deal."))
+ close=dict(h="Got a quote already?", p="Send it over with your number of calls. We'll put ours next to it, line by line, so you can see what each one gives you for the money."))

@@ -1,6 +1,6 @@
 P = dict(
  trade="landscaping", acc="146 200 142", want="crm", nav="Landscaping business software",
- hub="Prices for one mower, four people and eight, what drive time does to a day of lawns, and when to buy route software.",
+ hub="Prices for one mower, four people and eight, what drive time does to a day of lawns, and what to sell ahead of each season.",
  title="Landscaping Business Software for Mowing and Bed Crews | Top Shelf",
  desc="Prices next to Joist, Housecall Pro and Jobber, then a yard company's day from last night's call to a paid mowing bill. $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="landscaping", tab="Today",
@@ -8,7 +8,7 @@ P = dict(
   lede="Two mowing crews and a stone guy leave at seven. The Hollis family wants the back yard skipped, Karen needs a call back, and Raul still hasn't answered about the sod. One screen has all of it before the trailers are hooked up.",
   price="**$99 a month** for up to 10 people. We fit it to yard work before you start, at no charge."),
  body=[
-  ("table", dict(h="What lawn care software costs at your size.", lede="Regular prices, paid by the month. If you mow alone, look at the first two columns before you look at ours.", us=3,
+  ("table", dict(h="What lawn care software costs at your size.", lede="Regular prices, paid by the month. Ours is the column that stays put while you go from one mower to ten people.", us=3,
    cols=["Joist", "Housecall Pro", "Jobber, per a review site", "Top Shelf"],
    rows=[["Just you", "**$17** (Pro), with no calendar", "$79 (Basic)", "$49 (Core)", "$99"],
          ["Four people", "Ask. The page gives no user limit", "$189 (Essentials, up to 5)", "$199 (Connect, up to 5)", "**$99**"],
@@ -35,12 +35,11 @@ P = dict(
     ("us", "Poor Phil. Would you pass him our number?"), ("me", "Already did, he's calling you"), ("wh", "Thursday"), ("us", "Phil's on for weekly mowing. We're taking $20 off your next bill. Thank you!"), ("me", "Oh nice! Tell the crew to watch for his sprinkler by the mailbox")],
     list=["One send reaches up to 1,000 customers, or only those with one tag.", "Replies come back one at a time, on each person's own record.", "Phil's sprinkler goes in the notes for his address."])),
   ("answer", dict(h="What is the best software for a landscaping company?", ps=[
-    "**Count the lawns you mow in a week.** That decides it faster than any feature list.",
-    "With hundreds of weekly stops, buy lawn care software that repeats the visits and plans the route. A person can't drag that many around a calendar. Jobber plans routes and is one to look at, and so are the programs sold only to lawn companies. We haven't read their pages, so we won't rank them.",
-    "With a few dozen weekly yards plus beds, sod, stone and cleanups, the lawns stop being the hard part. The estimates and the phone are. That's where ours fits.",
+    "**One that handles the bids and the phone as well as the mowing.** With a few dozen weekly yards plus beds, sod, stone and cleanups, the lawns stop being the hard part. Ours keeps every estimate, gate code, photo and bill on the customer, for $99 with up to ten people.",
+    "Your office puts the mowing visits on the calendar, because they don't repeat by themselves. With hundreds of weekly stops that's too much dragging, and route software such as Jobber is built for it.",
     "## What CRM do lawn care companies use?",
     "Often there isn't one. It's a phone full of contacts named “Mike Oak St blue house.” A landscaping CRM swaps that for a record per customer, with every property, gate code, price, photo and bill. If you want the record without the rest, compare it with a [[/software/home-service-crm|home service CRM]]."],
-   box=dict(h="Pass on ours if you need", no=True, li=["Mowing visits that book themselves each week", "Stops put in driving order on a map", "GPS on the trucks", "Payroll for the crew", "QuickBooks sync", "An app that works with no signal"]))),
+   box=dict(h="What it doesn't do", no=True, li=["Track the trucks by GPS", "Run payroll for the crew", "Sync with QuickBooks", "Work where there's no signal"]))),
   ("rows", dict(h="A yard company's year, and what to do ahead of it.", lede="Each season gets sold in the one before. None of this sends itself, so put it on somebody's task list.", bg="slate", rows=[
     ("In winter, sell spring", "Price mulch and color for last year's customers while the crew's sharpening blades. A one-page estimate each, by property."),
     ("Before the first cut, raise your price", "New price, new date, in writing. Tag everyone on weekly service and one message reaches all of them."),
@@ -50,13 +49,13 @@ P = dict(
  ],
  faqh="Running a yard company",
  faq=[
-  ("Is $100 an hour too much for landscaping work?", "For one person pulling weeds, most homeowners would think so. For a two-person crew with a truck and a mower, it's $50 for each person's hour, and from that you pay wages, fuel, insurance and rainy days. Price by the job when you can, and the question doesn't come up."),
-  ("What is the best software for managing landscaping projects?", "A patio or a big planting is a few visits over a few days. We hold those as one job with a visit for each day, plus photos, a deposit and add-ons. If your projects run for months with subs and a drawing set, look at construction software."),
-  ("Can it bill for mowing every month?", "Yes, with plans turned on. It bills monthly, quarterly or yearly, or charges a card the customer saved. Your office still puts the visits on the calendar."),
+  ("Can I send a bid for spring work to last year's customers?", "Yes. Tag them, then text or email everyone with that tag to say you're booking beds. The ones who answer get their own estimate, with last year's price sitting on their record while you write it."),
+  ("What is the best software for managing landscaping projects?", "A patio or a big planting is a few visits over a few days. We hold those as one job with a visit for each day, plus photos, a deposit and add-ons, and it all ends up on one bill."),
+  ("Can it bill for mowing every month?", "Yes, with plans turned on. It bills monthly, quarterly or yearly, or charges a card the customer saved, so nobody spends the first of the month typing invoices."),
   ("Does my crew need to download an app?", "No. It opens in the phone's browser, and they can add it to the home screen. Each person sees the jobs they're assigned to. They do need a signal."),
   ("Who picks up while we're mowing?", "Add the phone line and an AI receptionist can take a message: name, number, the yard, and when to call. It doesn't quote or book. Read three of those calls on our [[/answering/landscaping-answering-service|landscaping answering service]] page."),
-  ("Do you have lawn care software for spraying records?", "No. We can add a note field to a property, but that isn't a chemical log. If you spray for hire, ask your state what records it wants and keep them in a tool made for that."),
-  ("I'm just starting a landscaping business. What do I need first?", "Insurance, a price per hour you've worked out, and a way to send a tidy bill. An invoicing app at $17 is plenty for a while. Come back when there's a second crew, or when you find an estimate you forgot to send."),
+  ("Do you have lawn care software for spraying records?", "We can add a field to each property for what went down and when. That isn't a chemical log. If you spray for hire, ask your state what records it wants and keep them in a tool made for that."),
+  ("I'm just starting a landscaping business. What do I need first?", "Insurance, a price per hour you've worked out, and a way to send a tidy estimate and get paid on it. Ours does that last part from your phone, with your prices loaded before you start. It's month to month, so one slow season doesn't trap you."),
   ("Can you move our customers over?", "Yes. Send a spreadsheet and we load it free, with addresses, phone numbers and gate notes if you've got them. If you leave, your data goes with you and there's no fee.")],
  more=["/software/landscaping-estimating-software", "/answering/landscaping-answering-service", "/web-design/landscaping-web-design", "/guides/how-to-get-landscaping-leads", "/templates/landscaping-estimate-template", "/software/home-service-crm"],
  close=dict(h="How many yards, how many crews?", p="Tell us that and which town you drive to too often. We'll call, set it up with your gate notes and mowing prices, and send a demo that looks like your week."))

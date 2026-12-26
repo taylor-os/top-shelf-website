@@ -5,11 +5,11 @@ P = dict(
  desc="Birdeye quotes by location, on yearly agreements with 90 days' notice. Ours is $99 a month with review requests, no contract. Texting makes it $198.",
  hero=dict(kind="pick", biz="hvac", tab="Jobs",
   h1="A Birdeye alternative for one shop, not a hundred.",
-  lede="Birdeye says it's built for brands with many locations, and its customers often have 100 or more. If you have one address and you mostly want more Google reviews, you're shopping in the wrong size.",
+  lede="Birdeye says it's built for brands with many locations, and its customers often have 100 or more. You have one address and you want more Google reviews. Our CRM asks for them from the job you just got paid for.",
   price="**Ours is $99 a month** for up to 10 people, and review requests are part of it.", note="Texting customers takes our phone line too, $198 a month together. Other prices read December 26, 2026.",
-  pick=[dict(h="Birdeye is right if", price="By quote, per location", p="You manage listings, social posts, surveys and reviews for a lot of locations, and somebody's job is to look after it."),
-        dict(h="Podium is worth a call if", price="$399 a month on Core", p="Your front desk lives in texts. One-to-one texts and team members are unlimited. The first term is 12 months, paid ahead, and HVAC companies are told to ask for their price."),
-        dict(us=True, h="We're worth a call if", price="$99 a month, published, no contract", p="You want the review request to go out because the job got paid, from the same place you ran the job.")]),
+  pick=[dict(us=True, h="Top Shelf, for one shop", price="$99 a month, published, no contract", p="The review request goes out because the job got paid. The schedule, estimates and invoices are in the same place."),
+        dict(h="Birdeye", price="By quote, per location", p="Listings, social posts, surveys and reviews across a lot of locations, usually on a yearly agreement."),
+        dict(h="Podium", price="$399 a month on Core", p="Unlimited one-to-one texts and team members. The first term is 12 months, paid ahead, and HVAC companies are told to ask for their price.")]),
  body=[
   ("answer", dict(h="How much does Birdeye cost per month?", ps=[
     "**Birdeye doesn't publish a price.** Its pricing page asks for your work email, then shows “/location/month” with the dollar amount left blank. It says there's no fixed plan and that agreements usually run a year.",
@@ -38,11 +38,11 @@ P = dict(
     ("The job gets done", "Andre finishes, adds his photos and notes, and marks it complete.", "Jobs"),
     ("The bill gets paid", "Ben pays $428.75 by card. That's the moment to ask.", "Invoices"),
     ("The request goes out", "Turn on the automatic one and it sends when a bill is paid in full. Leave it off and send your link in one tap.", "Automations")])),
-  ("rows", dict(h="What you'd lose by leaving Birdeye.", lede="Some of this is worth paying for. Check what you opened this month.", bg="slate", rows=[
-    ("Listings and social posts", "Birdeye can keep your business details up to date around the web and post to social. We don't."),
-    ("Surveys, tickets and competitor tracking", "Good for a manager watching many stores. We have a review page and customer records."),
-    ("Review replies from the software", "With us you answer on Google itself. Notes you save in our CRM stay in our CRM."),
-    ("A lot of locations on one screen", "One location is what our price covers. Call us if you have a second.")])),
+  ("rows", dict(h="What changes when one shop leaves Birdeye.", lede="Four differences, and what you'd have in their place.", bg="slate", rows=[
+    ("Listings and social posts", "Birdeye can keep your business details up to date around the web and post to social. We don't. Your money here goes to the work itself: the schedule, the estimate, the bill and the ask."),
+    ("Surveys, tickets and competitor tracking", "Birdeye sells those to managers watching many stores. We give you a review page and a record of every job you've done for a customer."),
+    ("Review replies from the software", "With us you answer on Google itself, where the customer reads it. Notes you save in our CRM stay in our CRM."),
+    ("A lot of locations on one screen", "Our price covers one location and up to 10 people. Call us if you open a second.")])),
   ("steps", dict(h="Leaving without paying for another year.", steps=[
     ("Find the renewal date, count back 90 days", "Put it on the calendar today. One App Store reviewer wrote in March 2022 that they gave 30 days' notice and were still charged the full annual fee."),
     ("Pull your customer list", "Names, phones and emails in a spreadsheet. We load it for you, free. Reviews people left on Google stay on your Google profile."),
@@ -51,11 +51,11 @@ P = dict(
  ],
  faq=[
   ("What is Birdeye used for?", "Getting and answering reviews, keeping business listings straight, social posts, website chat, surveys and reports, mostly for companies with a lot of locations. It also sells AI products that answer calls and handle appointments."),
-  ("Is there a cheaper alternative to Birdeye?", "For one location, ours is $99 a month, or $198 with texting. If all you want is reviews and you have ten customers a week, the free way works too: save your Google review link and text it yourself from your phone. We start to pay off when you'd use [[/features/crm-for-service-business|the rest of the CRM]]."),
+  ("Is there a cheaper alternative to Birdeye?", "For one location, ours is $99 a month with no term to sign. It asks for the review and it also runs the job that earned it, so look at [[/features/crm-for-service-business|the rest of the CRM]] when you compare."),
   ("Do Birdeye customers complain?", "Some do, and so do customers of every company this size. Most of the ones we read were about leaving. One undated ComplaintsBoard post says an account was renewed after they were promised it wouldn't be. That's one side of one story."),
   ("Can you stop bad reviews from going public?", "No, and be careful with anyone who offers. Sending only happy customers to Google can break Google's rules. In our home service setup, everyone you ask gets your same Google link."),
   ("Does Top Shelf show my Google reviews on my website?", "No, we don't have a review widget. Our [[/websites.html|$499 websites]] can have customer quotes you give us written on the page."),
-  ("Can your CRM text customers without the phone line?", "No. Texts need the line, which is $99 a month on top of the $99 CRM. Requests can go by email without it. More on [[/business-phone/two-way-texting|texting customers from the business number]]."),
+  ("Can your CRM text customers without the phone line?", "No, texts go out through that line. Review requests can go by email without it. More on [[/business-phone/two-way-texting|texting customers from the business number]]."),
   ("How do I get out of a Birdeye contract?", "Its cancellation policy says early exits need an opt-out clause, and a pause needs a pause clause. Look for either in what you signed. If neither is there, give notice for the end of the term now.")],
  more=["/features/crm-for-small-business", "/features/crm-for-service-business", "/business-phone/two-way-texting", "/alternatives/gohighlevel-alternative", "/software/home-service-crm", "/features/all-in-one-crm"],
  close=dict(h="What did Birdeye quote you?", p="Tell us the number and what you'd use it for. If it's reviews for one shop, we'll show you a request going out from a paid job."))

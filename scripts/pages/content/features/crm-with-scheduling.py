@@ -16,10 +16,10 @@ P = dict(
   ("answer", dict(h="Why keep the calendar inside the CRM?", ps=[
     "Because the two get out of step the first busy week. The CRM says Mrs. Webb wants mornings. The calendar says “Webb, 2 PM.” The tech has neither, because he's looking at a text from the office.",
     "When they're one program, the visit knows who it's for. Move the visit and the customer's page shows the new day. Change her phone number and tomorrow's tech has the right one.",
-    "## When two programs are fine",
-    "If you sell in meetings, a CRM plus Calendly or your Outlook calendar works well, and you may not need us. It's when you send people to addresses that the gap starts costing you.",
+    "## If you send people to addresses",
+    "That's when two programs start costing you, because a wrong street is a wasted hour. Here the address on the visit is the one on her page. A CRM plus Calendly is a fair setup for people who sell in meetings.",
     "## What we don't connect to",
-    "There's no sync with Google Calendar or Outlook. If your team lives in one of those, that's a real reason to say no to us."],
+    "There's no sync with Google Calendar or Outlook. The team's day lives in here, and each person opens their own part of it on a phone."],
    box=dict(h="On the visit, without asking", li=["Who it's for and how to reach them", "The address and the gate code", "What you did there last time", "The estimate they approved", "Who's going, one person or several", "Notes from whoever took the call"]))),
   ("table", dict(h="Three ways to look at the team's calendar.", bg="slate", lede="A dispatcher, an owner and a tech don't need the same screen.",
    cols=["What it shows", "Good for"],
@@ -49,7 +49,7 @@ P = dict(
  ],
  faqh="Scheduling questions, answered",
  faq=[
-  ("What are the top 3 CRM platforms?", "By name, you'll hear Salesforce, HubSpot and Zoho most. They're good at tracking sales. None of the three was built around a truck going to a house, so for that look at field service software, ours or somebody else's. Our [[/features/crm-for-service-business|guide for service businesses]] goes through it."),
+  ("What are the top 3 CRM platforms?", "By name, you'll hear Salesforce, HubSpot and Zoho most. They're good at tracking sales. None of the three was built around a truck going to a house, and that's the job ours starts from: an address, an arrival window and the person driving there. Our [[/features/crm-for-service-business|guide for service businesses]] goes through it."),
   ("Can Salesforce be used for scheduling?", "Yes. It has a calendar for meetings, and it sells a separate field service product for sending out technicians. It's a lot to set up for a shop of six. [[/alternatives/salesforce-alternatives|Smaller choices here]]."),
   ("Does Microsoft 365 have a scheduling tool?", "Yes, a few. Outlook has shared calendars, and Microsoft Bookings gives people a page to book time with you. They're fine for meetings. They don't keep the job, the photos and the bill together."),
   ("Can customers book themselves?", "Home service customers send a request and you set the time. Offices and studios can share a simple link where people choose an open time, one visit length for each calendar. Salons, spas and car detailers get [[/features/online-booking-system-for-small-business|full booking, with services and deposits]]."),

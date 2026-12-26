@@ -43,7 +43,7 @@ P = dict(
     "**Yes, when you can't recite your customers any more.** At twenty regulars most people can. At eighty, the shop you forgot for six weeks has hired somebody else.",
     "A CRM for window cleaning should hold the count, the price, the way in and the last visit, and show you the quotes nobody answered. A plain contact app does the first half. It won't tell you that Juno has been waiting since Sunday.",
     "## What about route days and repeat cleanings?",
-    "This is our weak spot, so read it twice. You set a day for each area, and a person books each visit. Nothing repeats by itself and there's no map putting stops in order. For thirty shops a week that's workable. For two hundred it isn't. Housecall Pro lists route planning on its Max plan, $329 a month, and Jobber says it builds routes too. (Read December 26, 2026.)"],
+    "Give each area a day, tag its shops, and one message or one look at the calendar covers the lot. A person books each visit. Nothing repeats by itself, and there's no map putting stops in order. That's workable for thirty shops a week and a slog at two hundred, so tell us your number when we call."],
    box=dict(h="Put these on every record", li=["Pane count, inside and out", "Stories, and where a ladder can stand", "Screens: who takes them off", "Scratched or fogged glass, with a photo", "Dog, gate and spigot", "Which day you're in that area"]))),
   ("calc", dict(h="One squeegee or six.", lede="The bill is the same, and so is what it holds.", people=2)),
  ],
@@ -51,7 +51,7 @@ P = dict(
  faq=[
   ("How many customers do I need to make $100,000 a year window cleaning?", "At our sample's prices: a $176 house done twice a year is $352, so 285 houses. A $40 storefront done every two weeks is $1,040 a year, so 97 shops. Most people end up with some of each. That's sales, not what you take home."),
   ("How much should I charge per hour for window cleaning?", "Work it from the job. Phyllis's 26 panes are $208 and booked for two and a half hours, about $83 an hour. Bluebell is $40 for an hour. The shop pays less for the hour and brings that hour back 26 times a year."),
-  ("What is a fair price to charge for window cleaning?", "One that covers your drive, insurance and the slow panes, and that you'd be happy to charge the same person again. Keep one price list so the neighbor hears the same number."),
+  ("How much does window cleaning software cost?", "Ours is $99 a month for 1 to 10 people. The pane counts, the quotes, the schedule, the photos and the bills are all in that, and so is our time setting it up. At the sample's $8 a pane, 13 panes cover the month."),
   ("How do I find clients for window cleaning?", "Walk a strip of shops at 9 AM with a card and a count already done. For houses, do one on a street and leave a card on both sides. Then get your [[/guides/how-to-get-my-business-on-google|free Google listing]] up, because people look for you in spring."),
   ("Can customers book their own clean?", "They can ask for one from your website. You see the request and pick the time. We don't offer a page of open slots for this trade."),
   ("Can I charge a shop every month without sending a bill?", "Yes. Turn on plans, set the monthly price, and with their OK a saved card is charged each month. Put the visits on the calendar yourself."),

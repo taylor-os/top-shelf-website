@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="accountant",
   h1="Accountant website design that holds up in March.",
   lede="It's the second week of the month. He has a shoebox, a 1099 he doesn't understand and a business he started last June. He wants to know if you're still taking people, what to bring and how soon. Your phone is already ringing, so the site has to tell him.",
-  price="**$499 one time.** Your firm owns it, with no monthly bill from us."),
+  price="**$499 one time.** Your firm owns it, there's no monthly bill from us, and you pay the hosting company yourself."),
  body=[
   ("story", dict(site="accountant", h="The shoebox visitor, step by step.", lede="Hadley & Moss is a two-partner CPA firm that we made up. See how much it settles before anyone calls.", steps=[
     ("It leads with dates", "When returns are due, and to send papers three weeks before. That line does your chasing for you. Either date can move when the 15th lands on a weekend or a holiday, so check this strip every January.", "[data-sec=strip]"),
@@ -43,8 +43,8 @@ P = dict(
  faq=[
   ("What is the best website design for a CPA?", "One that says who you work with, what you charge or how you quote, when to send papers and where to upload them. Templates made for accountants cover the basics, but the tax tips and stock handshakes look the same from one firm to the next. Your own people and your own deadlines are what set you apart."),
   ("How much does an accounting firm's website cost?", "$499 with us, paid once, plus hosting and a web address that you pay for directly. Some companies rent accountants a site by the month with articles and a client portal included. If you need the portal, compare that total with ours plus the upload tool you already have. More in the [[/guides/how-much-does-a-website-cost|website cost guide]]."),
-  ("Is AI replacing CPAs?", "It's taking some of the typing. Nobody wants a chat window to sign their return or sit with them through an audit. Your site should show the parts that need a person: planning, letters from the IRS, a partner leaving, the first year of a business."),
-  ("Can ChatGPT do my bookkeeping for me?", "Your clients are asking this one. It can explain a term or suggest a category, but it doesn't reconcile a bank account by itself, and pasting statements into a chat is a bad habit. A page that answers it in your own words is a good thing to send people. We also make [[/ledgerpro.html|LedgerPro]], bookkeeping software that adds $50 a month to our CRM and gives the accountant a read-only login."),
+  ("Can a new client book a first call from the site?", "The form takes a request and your office picks the time. Add our CRM and we can put a link on the button that shows your open times for a first call, so an 11 PM visitor is on your calendar before he closes the laptop."),
+  ("Do you have bookkeeping software our clients could use?", "Yes, [[/ledgerpro.html|LedgerPro]]. It adds $50 a month to our CRM and gives the accountant a read-only login, so you can look at a client's books without asking for another spreadsheet."),
   ("Should we post our prices?", "A starting price for a simple personal return saves both sides a call. For businesses, list what changes the number: states, payroll, how many accounts, whether the books are caught up."),
   ("Is April a bad time to build it?", "You'd be the one answering our questions, so summer is easier. If the current site is costing you calls right now, a page with your dates, checklist and upload button does the most good. Start there."),
   ("How will people find our firm?", "By name after a referral, or by searching for an accountant and a town. Use both on your pages, keep the free Google profile in step, and give small business work its own page. We build it so Google can read it. Nobody can sell you the first spot honestly.")],

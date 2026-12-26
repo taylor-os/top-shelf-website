@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="app", biz="roofing", tab="Jobs",
   h1="How to get roofing leads from the roof you're on.",
   lede="A tear-off is loud, and everyone on the block looks up. So start with the houses around the Marlow job, then the streets the hail crossed, then the people who send roofers work every month. Paid leads come last.",
-  price="The first steps are free. **The CRM is $99 a month** for up to 10 people, and we set it up for roofing."),
+  price="**The CRM is $99 a month** for up to 10 people, and we set it up for roofing. Knocking on a neighbor's door costs nothing."),
  body=[
   ("steps", dict(h="Three free ones while the dumpster's there.", steps=[
     ("Knock where they can see you", "Both sides, the three across the street and the one behind. Add each address as a customer and tag it with the street name. “Maybe in the spring” is worth keeping, and nobody remembers it in spring without a list."),
@@ -42,7 +42,7 @@ P = dict(
   ("table", dict(bg="night", h="What each kind of roofing lead costs.", lede="Free first. We don't sell leads, so we've no reason to talk you into them.",
    cols=["You pay", "It takes", "How our CRM helps"],
    rows=[["Neighbors of a job", "$0", "An hour on foot. Ask your city if you need a permit to knock", "Tag by street, and see who said later"],
-         ["Old customers", "$0", "One friendly note after a storm", "Email everyone with a tag at once. Texts need the phone line, $99 more"],
+         ["Old customers", "$0", "One friendly note after a storm", "Email everyone with a tag at once. Texts need the phone line"],
          ["Realtors and property managers", "$0 and some ladder time", "Answering the same day, since they have a closing date", "One customer can hold many addresses"],
          ["Google Business Profile", "$0 to claim and manage", "New photos and steady reviews", "One tap to ask for the review"],
          ["Your own website", "$499 once from us, plus hosting and your web address", "Photos of your roofs and a storm check form", "[[/web-design/roofing-web-design|The form]] lands as a request"],

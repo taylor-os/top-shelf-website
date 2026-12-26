@@ -34,7 +34,7 @@ P = dict(
   ("Can techs close a work order from their phone?", "Yes. They open it on their phone, add notes and photos, and mark it done. The office sees it change."),
   ("Can customers send requests themselves?", "Yes. The form on your website puts the request in the CRM, and you pick the time. If you don't have a site, we build them for [[/websites.html|$499]]."),
   ("Can I turn a work order into an invoice?", "Yes. The customer and the work are already there, so you add the price and send it."),
-  ("Does it do recurring work orders?", "Not by itself. You can sell a maintenance plan that bills monthly, quarterly or yearly, and you book its visits by hand. If you need hundreds of repeat orders to create themselves, look at a maintenance management system."),
-  ("Is it built for a big facilities department?", "It's built for crews of 1 to 25. If you need asset depreciation, approval chains or a parts warehouse with bins, look at a full maintenance management system.")],
+  ("Does it do recurring work orders?", "Not by itself. You can sell a maintenance plan that bills monthly, quarterly or yearly, and you book its visits by hand."),
+  ("Is it built for a big facilities department?", "It's built for crews of 1 to 25, the kind where one person hands out the work. For 26 or more, call us and we'll go over it. It doesn't track asset depreciation, so a department that reports on that needs a full maintenance system.")],
  more=["/software/contractor-software", "/software/home-service-crm", "/software/hvac-dispatch-software", "/features/business-management-software-for-small-business", "/software/contractor-invoice-software"],
  close=dict(h="Bring us last week's work orders.", p="Paper, texts, whatever you have. We'll show you what they'd look like in here, on a demo set up for your crew."))

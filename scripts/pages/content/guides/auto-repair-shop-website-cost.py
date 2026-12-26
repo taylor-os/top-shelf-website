@@ -5,7 +5,7 @@ P = dict(
  desc="A repair shop website runs $96 to $348 the first year if you build it, $499 one time if we do, or $5,000 and up for big custom work. Three-year totals with sources.",
  hero=dict(kind="site", site="auto",
   h1="What an auto repair shop website costs.",
-  lede="$96 to $348 for the first year if you build it yourself, $499 one time if we build it, and $5,000 or more for custom design from a large platform. Then there's a smaller bill every year to keep it online.",
+  lede="$499 one time if we build it. $96 to $348 for the first year if you build it yourself, and $5,000 or more for custom design from a large platform. Then there's a smaller bill every year to keep it online.",
   price="**$499 one time** for a custom shop site. You own it, and there's no monthly fee to us."),
  body=[
   ("table", dict(h="Three years of owning a shop website.", lede="One year makes everything look cheap. A site for a repair shop should last longer than a set of tires, so here's the longer view.", us=4, bg="slate",
@@ -42,9 +42,9 @@ P = dict(
  ],
  faqh="What shop owners ask about websites",
  faq=[
-  ("How much should a small repair shop spend on a website?", "For one location, somewhere between a yearly plan you run yourself and a few hundred dollars to have it built. Spend past that when you have a reason, like several shops or parts for sale online."),
+  ("How much should a small repair shop spend on a website?", "For one location, a few hundred dollars once, plus a yearly bill for hosting and the web address. Ours is $499 and it's built for you, so you stay in the bays. Spend past that when you have a reason, like several shops or parts for sale online."),
   ("Is a Facebook page enough for my shop?", "It helps people who already know you. Someone with a grinding noise searches for the noise and a town, and a page of your own about brakes can answer that. Claim your Google Business Profile too. It's free, and it's often the first thing they see."),
-  ("Can customers book a drop-off online?", "On our sites they send a request with the car, the problem and the day they'd like. You confirm it, because you're the one who knows what's still on the lift. If you want them to take an open slot with no call, our $99 CRM has a simple link for that, and Wix has booking on its Core plan."),
+  ("Can customers book a drop-off online?", "On our sites they send a request with the car, the problem and the day they'd like. You confirm it, because you're the one who knows what's still on the lift. If you want them to take an open slot with no call, our $99 CRM has a simple link for that."),
   ("What do you need from me to build it?", "Your services, your hours, the makes you work on and a dozen phone photos of the shop. We make a logo if you need one."),
   ("Should I put prices on it?", "Put the ones that don't change, like an oil change or a diagnostic. For the rest, say how the estimate works and that nobody touches the car until the customer says yes."),
   ("Will it bring in more cars?", "It can turn more searches into calls. Nobody can promise you a spot on Google. The site has to be readable, load on a phone and say what you fix and where, and we build it that way."),

@@ -5,12 +5,12 @@ P = dict(
  desc="Booksy adds $20 a month for every extra person. See where a flat price passes it, what Boost takes from a first visit, and how to get your client list back.",
  hero=dict(kind="pick", biz="salon-spa", tab="Checkout",
   h1="A Booksy alternative for when the fifth chair fills up.",
-  lede="Booksy is $34.99 for you and $20 for each person after. Four chairs, and it's $94.99. Hire one more and it's past us. If you're on your own and Boost keeps you busy, close this page and go cut hair.",
+  lede="Booksy is $34.99 for you and $20 for each person after. Four chairs, and it's $94.99. Hire one more and it's past us, and ours has the walk-in line and the booth rent in it.",
   price="**Top Shelf stays $99 a month** from the first person to the tenth.",
   note="Booksy's prices were read on its own site December 26, 2026, before tax.",
-  pick=[dict(h="One to three chairs", price="$34.99 to $74.99, plus tax", p="Stay on Booksy, or drop to a cheaper plan somewhere else. We'd be the expensive choice."),
-        dict(h="Any size, and you need faces", price="Booksy with Boost, 30% of a first visit", p="It's the reason to be there. You can turn it off the week you're full, and with it off there's no commission."),
-        dict(us=True, h="Five chairs and up", price="$99 a month, flat", p="Walk-in line, booth rent, commission and client notes. Texting and call answering make it $198.")]),
+  pick=[dict(us=True, h="Top Shelf, one price for the shop", price="$99 a month, flat", p="Online booking, walk-in line, booth rent, commission and client notes. Texting and call answering make it $198."),
+        dict(h="Booksy, by the chair", price="$34.99, plus $20 a person", p="Three chairs come to $74.99 and five to $114.99, plus tax. Your shop is listed where people browse."),
+        dict(h="Booksy with Boost on", price="30% of a first visit", p="It sends you new faces and takes a cut of the first visit, up to $100. You can turn it off the week you're full.")]),
  body=[
   ("table", dict(h="Every chair you add, at five companies.", lede="Count everyone who needs a login or a calendar.", us=None,
    cols=["1 chair", "3 chairs", "5 chairs", "8 chairs", "10 chairs"],
@@ -24,12 +24,12 @@ P = dict(
    note="Read December 26, 2026, before tax and card fees. Reminders are free on Booksy and need our phone line here, so if you want texts, use our bottom row. On that row Booksy costs less until the tenth chair. We make Top Shelf. Square also has a $0 plan without no-show fees.",
    src=[("Booksy pricing", "https://biz.booksy.com/pricing"), ("Booksy's own cost examples", "https://biz.booksy.com/blog/how-much-does-booking-software-cost-per-month"), ("Vagaro plans", "https://support.vagaro.com/hc/en-us/articles/22781768988187-Vagaro-Plans-Pricing-and-Premium-Features"), ("GlossGenius plans", "https://glossgenius.help/articles/glossgenius-pricing-and-subscription-plans"), ("Fresha pricing", "https://www.fresha.com/pricing"), ("Square Appointments pricing", "https://squareup.com/us/en/appointments/pricing")])),
   ("answer", dict(h="What are some alternatives to Booksy?", ps=[
-    "**Square Free if money's tight, Vagaro for a marketplace without a commission we could find, GlossGenius for packages and up to nine people, and us for five chairs or more with renters in the mix.** Fresha is close to Booksy in how it works, with a smaller cut and a higher count of small add-ons.",
+    "**Ours, if you run five chairs or more, rent some of them out, or take walk-ins.** The bill is $99 with two people cutting or ten. The other names you'll see are Vagaro, Fresha, GlossGenius and Square, and all four are priced in the table above. Vagaro and Fresha also show you to people who are searching, and Fresha takes a smaller cut of them than Boost does.",
     "## What's better, Fresha or Booksy?",
     "It turns on the switch. Booksy's 30% only applies while Boost is on. Fresha's 20% comes with its marketplace. If you like control, Booksy. If you want the lower bill for a team, Fresha, at $74.75 for five against $114.99.",
     "## What's better, Vagaro or Booksy?",
     "For a bigger shop, Vagaro is about $45 less a month at five chairs, and it doesn't keep climbing. Booksy gives you 2,000 marketing texts, forms, waitlists and packages with no add-on prices. Total up the extras you'd use on Vagaro before you call it cheaper. They're listed on [[/alternatives/vagaro-pricing|our Vagaro pricing page]]."],
-   box=dict(no=True, h="What you'd lose with us", li=["Boost, and being found on Booksy", "Reviews left on your Booksy profile", "Free reminders", "A waitlist for full days", "Packages, memberships and waivers", "Tap to Pay on your phone", "Product stock"]))),
+   box=dict(no=True, h="What it doesn't do", li=["Show your shop to strangers in a marketplace", "Keep a waitlist for full days", "Sell packages or memberships, or collect waivers", "Tap to Pay on your phone", "Count product stock"]))),
   ("table", dict(h="What a stranger costs you.", bg="night", lede="First visit only. They're all free the second time.", us=3,
    cols=["Booksy, Boost on", "Fresha marketplace", "Mindbody app", "Top Shelf"],
    rows=[["$30 cut", "$9.00", "$6.00", "$6.00", "$0, no marketplace"],
@@ -52,7 +52,7 @@ P = dict(
          ["Deposit up front", "Not on the pages we read", "$10 a month, in the cart add-on", "Not called out", "Yes, once cards are connected"],
          ["Cut of a new client", "30% up to $100, Boost only", "None that we read", "None that we read", "None"],
          ["Same-day line for walk-ins", "Not on the pages we read", "Not on the pages we read", "Not on the page we read", "Yes, with a check-in screen"]],
-   note="Read December 26, 2026, before tax. Vagaro also passes on some card network fees, which aren't in here. At four chairs we save you nothing next to Booksy. Look here if walk-ins or rent are the problem, or if two more chairs are coming.",
+   note="Read December 26, 2026, before tax. Vagaro also passes on some card network fees, which aren't in here. At four chairs our plan and Booksy's are about $4 apart, so you're choosing the walk-in line and the booth rent. Add six more chairs and our row still says $99.",
    src=[("Booksy features", "https://biz.booksy.com/features"), ("Vagaro card rates", "https://support.vagaro.com/hc/en-us/articles/115000595607-United-States-Credit-Card-Processing-Rates-and-Fees"), ("Vagaro pricing", "https://www.vagaro.com/pro/pricing"), ("Booksy on PissedConsumer", "https://booksy.pissedconsumer.com/review.html"), ("Booksy app reviews", "https://apps.apple.com/us/app/booksy-biz-for-businesses/id725335996?see-all=reviews&platform=iphone"), ("Booksy on SmartCustomer", "https://www.smartcustomer.com/reviews/booksy.com"), ("Booksy on Google Play", "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=net.booksy.business")])),
   ("steps", dict(h="Your clients, out of Booksy and in with us.", steps=[
     ("Ask for them, today", "Booksy has you write to its support team at info.us@booksy.com for a copy of your list with contact details. Send that email before you cancel anything, and open the file to check it."),
@@ -67,10 +67,10 @@ P = dict(
  faq=[
   ("Who are Booksy's competitors?", "Vagaro, Fresha, GlossGenius and Square Appointments are the ones with prices on this page. Fresha and Vagaro are the closest, because they also put you in front of people who are searching."),
   ("Does Booksy take a percentage?", "Only with Boost on, and only once per new client: 30% of the first visit, up to $100. Without Boost there's no commission. Card fees are separate, 2.49% + 10¢ on its reader."),
-  ("Can I turn Boost off and stay?", "Yes, and try that first. You keep the calendar, the free reminders and your reviews, and pay only for the seats. If it goes quiet, you've learned what Boost was worth."),
+  ("Can I turn Boost off and stay?", "Yes, and the commission stops. While Boost is filling empty chairs, it's earning its 30%. Once they're full, you're paying $114.99 for five people to have a calendar, and ours does that for $99 with rent and commission worked out."),
   ("Do my Booksy reviews come with me?", "No. They live on your Booksy profile. We don't bring them over. After a paid visit our CRM asks the client for a review at your own Google link, once your texting or email is connected, so the next ones are somewhere you control."),
   ("Do you have a barber version?", "Yes, with the walk-in line on from the first day. It's on our [[/software/barber-shop-software|barber shop software page]], with five and ten chairs priced."),
   ("Do my clients need to download anything?", "No. Your Booksy alternative is a link. They tap it, choose a barber and an open time, and that's it. Put it in your bio where the Booksy link was."),
   ("Who answers the phone while I'm cutting?", "With the phone line, an AI takes the name, the number and what they want, and you call back between heads. It doesn't put them in the book. Booksy's own AI receptionist was still in beta when we read its page.")],
  more=["/software/barber-shop-software", "/alternatives/fresha-alternative", "/alternatives/vagaro-alternatives", "/features/online-booking-system-for-small-business", "/answering/salon-answering-service", "/features/appointment-reminder-software"],
- close=dict(h="How many chairs, counting the empty one?", p="If the answer's three, you'll hear “stay on Booksy.” If it's six, let us show you the walk-in line and how rent gets billed."))
+ close=dict(h="How many chairs, counting the empty one?", p="Tell us that, and who rents. We'll show you the walk-in line, how rent gets billed and what your month comes to."))

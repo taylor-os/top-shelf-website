@@ -2,10 +2,10 @@ P = dict(
  acc="150 206 226", want="crm,phone", phone=True, nav="OpenPhone alternative",
  hub="OpenPhone is called Quo now. What it costs at two, five and ten people, and when a phone inside a CRM beats it.",
  title="OpenPhone Alternative With Your Customer List Inside | Top Shelf",
- desc="OpenPhone is now called Quo. It's hard to beat for two people. At ten people with AI answering it's $239 to $379 a month by the month, and ours is $198 with a CRM.",
+ desc="OpenPhone is now called Quo. For ten people with AI answering it's $239 to $379, paid monthly. Ours is $198 with your customers, schedule and invoices in it.",
  hero=dict(kind="app", biz="plumbing", tab="Inbox",
   h1="An OpenPhone alternative that knows the customer.",
-  lede="First, the name: OpenPhone is called Quo now. If you liked it and only came to find out where it went, go to quo.com and keep it. If you're tired of a phone app on one screen and your jobs on another, click around the sample below.",
+  lede="OpenPhone is called Quo now, and it's still a phone app on one screen while your jobs sit on another. Ours puts the call, the text, the visit and the bill on one customer. Click around the sample below and see.",
   price="**$198 a month** for the phone line and the CRM it lives in. Same price for one person or 10."),
  body=[
   ("table", dict(h="Two people, five people, ten people.", lede="Paid by the month, with an AI answering 80 calls of about three minutes. The winner changes as you go down.", us=3,
@@ -24,10 +24,10 @@ P = dict(
    src=[("Quo plans", "https://www.quo.com/pricing"), ("Quo auto attendant", "https://www.quo.com/product/auto-attendant"), ("Quo AI pricing", "https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing.md"), ("Quo registration", "https://support.quo.com/getting-started/carrier-registration/carrier-registration"), ("Quo cancellation", "https://support.quo.com/core-concepts/administration/billing/managing-your-subscription.md"), ("Quo reviews in the App Store", "https://apps.apple.com/us/app/quo-formerly-openphone/id1241817309"), ("RingCentral plans", "https://www.ringcentral.com/pricing/business-phone"), ("RingCentral AI Receptionist", "https://www.ringcentral.com/pricing/ai-receptionist")])),
   ("answer", dict(h="What happened to OpenPhone?", ps=[
     "It was renamed Quo. The App Store lists it as “Quo (formerly OpenPhone)” and the website is quo.com. It's still a phone system for small businesses, with shared numbers, calls and texts.",
-    "So a new name alone is no reason to move. Look for another service if you've outgrown paying per person, or if you copy names and addresses out of it into something else every day.",
+    "The new name changes nothing about your account. The reasons to look around are the ones you had already: a price that climbs with each person, or copying names and addresses out of it into something else every day.",
     "## Which is better, OpenPhone or RingCentral?",
     "For a small team that texts, OpenPhone (Quo). Texts come with every plan, while RingCentral's first plan has 25 a person. RingCentral is the pick for menus at a lower price and for bigger offices. [[/alternatives/quo-vs-ringcentral|Quo vs RingCentral]] has the plans next to each other."],
-   box=dict(h="Stay on Quo if", no=True, li=["There are fewer than five of you", "You'd miss having a number for each person", "It already feeds a CRM you like", "You talk well past 1,000 minutes a month", "You send customers video"]))),
+   box=dict(h="What you'd have that you don't now", li=["The address, the visit and the bill beside every text", "Estimates your customer approves from a link", "One price until your eleventh person", "Your hours, greeting and menu built by us", "Your texting registration filed at no charge"]))),
   ("texts", dict(h="The same kind of thread, with the job beside it.", lede="Priya texts Copperline Plumbing. Whoever answers can see her drain is on Terrell's list for 8:00, with her address, without asking her.", who="Copperline Plumbing", msgs=[
     ("wh", "7:10 AM"), ("me", "Is 8:00 still good for the drain?"), ("us", "Morning Priya, it's Maria. Yes, Terrell has you first. He'll text when he's on the way."), ("me", "Great. Come to the side door, the front one sticks"),
     ("wh", "7:41 AM"), ("us", "Terrell from Copperline is on the way and will be there soon."),
@@ -51,10 +51,10 @@ P = dict(
  faq=[
   ("What is OpenPhone called now?", "Quo. Same service, new name, and the site is quo.com."),
   ("Did the price change when it became Quo?", "We only have today's prices: $19, $33 and $47 a person by the month, or $15, $23 and $35 on a yearly plan. Check an old bill against those."),
-  ("What's a cheaper alternative to OpenPhone?", "For one or two people, we don't know of a good reason to leave over price. Quo Starter was among the lowest we read. The per-person cost adds up later. By ten people, one [[/business-phone/business-phone-line|flat price for the line]] comes out ahead of paying monthly."),
+  ("What's a cheaper alternative to OpenPhone?", "Ours, once the team grows. Ten people with AI answering pay $239 on Quo's lowest plan by the month and $198 with us, because it's one [[/business-phone/business-phone-line|flat price for the line]] with the CRM included. For one or two people, Quo Starter was among the lowest we read."),
   ("Can each of us have our own number?", "On Quo each person gets one. Ours works the other way: one number, with extensions, that rings whoever you choose. A second number is $99 a month with its own minutes and texts."),
   ("Does your AI work like Sona?", "It's simpler. Ours answers when you can't, writes down the name, number and what they need, and tells the caller someone will call back. Quo prices Sona by the call and by the text conversation, so ask them what it can do for you."),
-  ("I'm a one-person shop. Is $198 worth it?", "Probably not for a phone. If you'd also use the schedule, estimates and invoices, look at the [[/crm.html|CRM]] alone for $99 and keep Quo for calls."),
+  ("I'm a one-person shop. Is $198 worth it?", "It is if you quote, schedule and bill your own work, since that's half of what you're paying for. You can also start with the [[/crm.html|CRM]] alone at $99 and add the line when answering the phone starts to cost you jobs."),
   ("Can you move just our texts?", "No. Old threads stay in the account you're leaving. The names and numbers come over, and texting starts fresh once your registration is approved.")],
  more=["/alternatives/quo-vs-ringcentral", "/business-phone/two-way-texting", "/alternatives/nextiva-alternatives", "/business-phone/business-phone-app", "/software/plumbing-crm", "/features/job-management-software"],
- close=dict(h="How many of you share the OpenPhone number?", p="Give us the headcount and the last bill. Under five people and happy with it, we'll tell you to stay on Quo."))
+ close=dict(h="How many of you share the OpenPhone number?", p="Give us the headcount, the last bill and whatever you pay for scheduling and invoices. We'll show you all of it as one number, and as one screen."))

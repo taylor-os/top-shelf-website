@@ -8,7 +8,7 @@ P = dict(
   lede="Tara wants the blonde she got last time. Nobody has to scroll back through a phone to find it. Open her name: 20 vol, foils, 35 minutes, then a gloss with 9N and 9V. Her stylist, her deposit and her next visit are kept with it.",
   price="**$99 a month** for up to 10 people. The front desk counts as one."),
  body=[
-  ("table", dict(h="Seven stylists and a front desk, five prices.", lede="We're not the lowest number on this row. The software that is might be all you need, so it goes first.", us=4,
+  ("table", dict(h="Seven stylists and a front desk, five prices.", lede="Look past the top row. Ours is one price for the whole salon, nobody takes a cut of a new client, and we type your menu in for you.", us=4,
    cols=["Square Plus", "GlossGenius Gold", "Vagaro", "Fresha", "Top Shelf"],
    rows=[["This salon, every month", "$49", "$56, up to 9 people", "$90 for seven calendars", "$104.65, seven at $14.95", "$99"],
          ["Clients book online", "Yes", "Yes", "Yes", "Yes", "Yes, by stylist, two weeks out"],
@@ -28,8 +28,8 @@ P = dict(
     ("wh", "Six weeks later"), ("us", "Hi Corinne, it's about time for your next visit at Lumen Wellness. Book here: **Book a visit**"), ("me", "My roots agree. Got Lena on Thursday")],
     list=["Texts take the phone line, $99 a month more. Deposits stay off until you turn them on. Ask for an amount, a percent, or just a card on file.", "The “it's about time” text is written for you and waits as a draft. You decide when it starts going out."])),
   ("answer", dict(h="What is the best software for managing a hair salon?", ps=[
-    "**It depends on what goes wrong most weeks.** Empty chairs because you're new in town? Vagaro and Fresha put you where strangers look. Counting every dollar? Square is hard to beat. Packages and gift cards at the counter? Not us. GlossGenius lists packages, and Fresha lists gift cards.",
-    "Our hair salon software is for the shop where the trouble is people: a renter in the corner, two on commission, an assistant who's covering, and a client who only trusts one of them with her hair. There's more on the first two in [[/alternatives/vagaro-vs-glossgenius|Vagaro vs GlossGenius]].",
+    "**For a salon with a full crew, the one that keeps everybody's rules straight.** A renter in the corner, two on commission, an assistant who's covering, and a client who only trusts one of them with her hair. That's who we built our hair salon software for. The formula is there when her stylist is out, and the calendar knows who can take her while a color sits.",
+    "If your chairs are empty because you're new in town, a marketplace such as Vagaro or Fresha puts you where strangers look. We compared one of them in [[/alternatives/vagaro-vs-glossgenius|Vagaro vs GlossGenius]].",
     "## How much does salon software cost?",
     "For the salon at the top of this page, $49 to about $105 a month. Booksy charges by the user, so the same eight people come to $174.99 plus tax. Then there are card fees, which are often the bigger bill. Ask us for our card rates, since those come from Helcim."],
    box=dict(h="Have these ready for any of them", li=["Your menu, with processing time split out", "Prices for junior and senior chairs", "Who works which days", "Your cancellation rule, in one sentence", "Formulas for your 20 steadiest color clients"]))),
@@ -47,11 +47,11 @@ P = dict(
  ],
  faqh="Salon owners ask",
  faq=[
-  ("What is the best software for hairdressing on your own?", "If it's one chair, you need salon booking software and little else, so spend less than our price. Square's Free plan takes bookings and sends reminders at $0 a month, and GlossGenius Standard is $28. Come see us when you add people."),
+  ("What is the best software for hairdressing on your own?", "One that lets clients book while your hands are in foils and keeps every formula. Ours does both, and the $99 won't change when you rent out a second chair or hire a front desk. If one chair is the plan for good, Square's Free plan takes bookings at $0."),
   ("What apps do hairstylists use?", "A booking app, a card reader, a notes app full of formulas, and Instagram. The notes app is the risky one. When a phone dies or a stylist leaves, the formulas go too. Ours keeps them with the client."),
   ("Is this a CRM for a beauty salon or only for hair?", "Hair has its own setup, with formulas turned on. Nails, brows and skin fit the spa version, which is on the [[/software/spa-software|spa software page]]. One salon can do both, like the sample."),
   ("Do reminders come with the $99?", "They're texts, so they need the phone line, which is $99 more for the whole salon. Then clients hear from you the day before and two hours before. See [[/features/appointment-reminder-software|how the reminders read]]."),
-  ("Does it track shampoo and gift cards?", "No. Some hair salon software does, ours doesn't. There's no product stock, gift cards, packages, memberships or waitlist in our salon setup. If retail is a real part of your income, Square is worth a look."),
+  ("Does it track shampoo and gift cards?", "Not in the salon setup. There's no product stock, gift cards, packages, memberships or waitlist. What it does track is the chair: the formula, the deposit, the tip, the commission and who's overdue for a visit."),
   ("How far ahead can clients book?", "Two weeks from the booking page. For a wedding party in June, you or the desk can put it on any date."),
   ("Who picks up when we're all behind a chair?", "With the phone line, an AI takes the caller's name and what they want, and you ring back between clients. It doesn't book or quote. Read three calls at [[/answering/salon-answering-service|salon answering service]].")],
  more=["/software/spa-software", "/software/barber-shop-software", "/alternatives/vagaro-alternatives", "/answering/salon-answering-service", "/web-design/salon-website-design", "/features/appointment-reminder-software"],

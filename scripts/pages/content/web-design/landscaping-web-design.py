@@ -47,9 +47,9 @@ P = dict(
  faqh="Asked by people with trailers",
  faq=[
   ("How much does a website for a lawn company cost?", "$499, one time, from us. Hosting and the web address are yours to pay. If you're deciding between that and doing it yourself over the winter, the [[/guides/how-much-does-a-website-cost|price guide]] has both."),
-  ("What is the 3-5-7 rule in landscaping?", "Plant in groups of three, five or seven, because odd numbers look natural and pairs look like gateposts. It's good for a website too. Three strong yards beat a grid of twenty."),
+  ("How many yard photos do I need?", "Three strong ones beat a grid of twenty. One you mow every week, one bed you planted, and one project if you build. Text them to us from the job and we'll pick the crops that work on a phone."),
   ("What is the 3 second rule in web design?", "The rule of thumb that a visitor decides almost at once if they're in the right place. For you that's one good yard, the word mowing or patios, and your town, before anybody scrolls."),
-  ("Can ChatGPT design a yard?", "It can draw a pretty one. It doesn't know your soil, your shade or that the picture is full of plants that hate your summers. If customers bring you one of those images, treat it as a wish list, and say on the site that you're happy to look at it."),
+  ("Can a customer approve my price without another visit?", "With our CRM, yes. The estimate goes out as a link, she types her name to approve, and it's ready to become a job. If she goes quiet, one follow-up goes out by itself three days later. The website alone brings you the request."),
   ("Should I show mowing prices?", "Show where they start. You may hear from fewer people, but they'll already know roughly what it costs. Projects can stay at “we'll come look.”"),
   ("Can people sign up for weekly mowing on the site?", "They can ask for it. You check the yard and the route, then confirm a price and a day."),
   ("What if my slow months are really slow?", "That's when to sell the projects. Put the patio or drainage page up front, and with the [[/software/home-service-crm|CRM]] send an email to the mowing customers who asked about one.")],

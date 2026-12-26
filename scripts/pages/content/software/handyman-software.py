@@ -8,7 +8,7 @@ P = dict(
   lede="A sticky door, a loose railing and “while you're here.” Keep each customer's list, bill the hours and the flat jobs together, and quit doing paperwork at the kitchen table on Sunday.",
   price="**$99 a month**, whether it's you alone or ten of you. We set it up for handyman work at that price."),
  body=[
-  ("table", dict(h="What you'd pay, alone and with help.", lede="Regular month-to-month prices. On your own with light paperwork, Joist costs less than we do and we'd tell you to look there first.", us=2,
+  ("table", dict(h="What you'd pay, alone and with help.", lede="Regular month-to-month prices. Ours has the calendar, the customer list and the bills in it from the first day, and it stays put when you hire.", us=2,
    cols=["Joist", "Housecall Pro", "Top Shelf"],
    rows=[["You, sending estimates and bills", "**$17** (Pro)", "$79 (Basic)", "$99"],
          ["You, with a calendar", "$100 (Run)", "**$79**", "$99"],
@@ -42,11 +42,11 @@ P = dict(
     ("wh", "Thursday, 12:10 PM"), ("us", "All done, and the dog and I are friends now. Your bill is $636.06: **View and pay**")],
     list=["The reminder sends itself. You type the rest from your phone.", "Her new items go on the job before you leave the house."])),
   ("answer", dict(h="What is the best software for a handyman business?", ps=[
-    "If you work alone and mostly need tidy estimates and bills, a $17 invoicing app is the best handyman software you can buy, and it isn't ours. If you work alone but your days are packed, pay for a calendar.",
-    "It changes when you bring somebody on. Now a second person needs the address, the list and the gate code, and you need to know what they finished. That's when a handyman CRM earns its price: one record per customer, with the visits, photos and bills hanging off it.",
+    "**One that keeps the list, the day and the bill together.** Joanne's gate latch starts as a text, turns into a line on Thursday's job and ends up on the invoice. You shouldn't have to write it down three times.",
+    "A handyman CRM keeps one record per customer, with the visits, photos and bills hanging off it. When you bring somebody on, he gets the address, the list and the gate code without calling you, and you see what he finished. If you work alone and only send a couple of bills a week, a $17 invoicing app like Joist Pro can hold you until then.",
     "## The part most handymen skip",
     "Your best customers call three or four times a year. Tag them. In a slow week, email the ones with that tag and ask what's broken. A handyman business runs on people who already have your number."],
-   box=dict(h="Look elsewhere if you need", no=True, li=["A price under $20 a month", "QuickBooks sync", "Customers picking an open slot", "Something that works with no signal", "Jobs that repeat on their own", "Payroll"]))),
+   box=dict(h="What it doesn't do", no=True, li=["QuickBooks sync", "Jobs that repeat on their own", "Payroll"]))),
   ("rows", dict(h="When you're the tech, the office and the owner.", bg="blue", rows=[
     ("A price list made of tasks", "Drywall patch, shelf hung, door rehang, an hour of labor. We build it with you, since there's no ready-made handyman list. [[/features/price-book-software|How the price book works]]."),
     ("One customer, four rentals", "Landlords get one record with a separate address, gate code and notes for each place."),
@@ -58,11 +58,11 @@ P = dict(
  ],
  faqh="Questions from handymen",
  faq=[
-  ("Is there any free software for handyman services?", "For a while, yes: a notes app, a phone calendar and a printed estimate form cost nothing. Joist dropped its free plan, by its own pricing page. We don't have one either."),
+  ("Is there any free software for handyman services?", "Not from us, though setup is free and you can click through the sample above without signing up. Joist dropped its free plan, by its own pricing page. A notes app and a phone calendar cost nothing, until the Saturday you spend working out who still owes you."),
   ("What is the most popular handyman app?", "We haven't seen an honest count. Jobber's App Store listing says over 250,000 service pros use it, across more than 50 industries, so plenty of handymen are in there. Popular and right for you can be different things."),
   ("What is the most requested handyman service?", "Look at your own last fifty bills, because it varies by town and by the age of the houses. Doors, drywall, fences and hanging things on walls turn up on most lists. Whatever your top five are, give them flat prices."),
   ("Should I charge by the hour or by the job?", "Both. Flat for work you've done a hundred times, since you win when you're quick. Hourly for mystery lists, with a minimum so a ten-minute fix still pays for the drive."),
-  ("Is this already set up for handymen?", "Not out of the box. Five trades have a ready-made start, and handyman work is one we set up by hand with you: your task list, your checklist, your words. No setup fee."),
+  ("Is this already set up for handymen?", "We do that part by hand with you: your task list, your checklist, your words. It's built on our home service setup, and there's no fee for it."),
   ("Does Top Shelf work on a phone?", "Yes, in the browser. Add it to your home screen and it opens like an app. You do need a signal."),
   ("Can I use it for a handyman crew and a plumber?", "Yes. Everyone goes on one calendar and shares one customer list. [[/software/home-service-crm|Our home service page]] shows a company that sends out more than one trade."),
   ("What if I go back to working alone?", "Cancel with 30 days' notice. There's no contract, and your customers and job history go with you at no charge.")],

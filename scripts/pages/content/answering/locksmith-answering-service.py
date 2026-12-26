@@ -2,10 +2,10 @@ P = dict(
  trade="home", acc="226 190 92", want="crm,phone", phone=True, nav="Locksmith answering service",
  hub="Keys on the seat, a renter with an old address on his license, and a bakery that needs new locks by morning.",
  title="Locksmith Answering Service for Lockouts and Rekeys | Top Shelf",
- desc="An AI answers when your hands are full, says it's an AI and takes the lockout message: where, car or home, and whose it is. It doesn't send a truck. $198 a month.",
+ desc="An AI answers when your hands are full, says it's an AI and takes the lockout message: where, car or home, and whose it is. You decide who drives. $198 a month.",
  hero=dict(kind="call", biz="Tumbler & Pin Locksmith",
   h1="A locksmith answering service for calls you can't grab.",
-  lede="You've got a pick in one hand and a tension wrench in the other. An AI receptionist answers, says it's an AI, and writes down where they are and what's locked. It takes a message. It does not send a truck. You read it and decide who goes.",
+  lede="You've got a pick in one hand and a tension wrench in the other. An AI receptionist answers, says it's an AI, and writes down where they are and what's locked. You read the message, call them back and decide who goes.",
   price="**$198 a month** for the $99 CRM and a $99 line. A one-van shop pays the same as a shop of ten.",
   takes=[
    dict(tab="Car lockout", when="Thursday, 5:50 PM", title="Keys on the driver's seat", lines=[
@@ -35,8 +35,8 @@ P = dict(
   ("answer", dict(h="Should a lockout ever go to an AI?", ps=[
     "Only after it's had a chance to reach you. Somebody standing in a parking lot will try the next locksmith if nobody picks up. So your cell rings first, then your partner's, and the AI takes it if you're both busy.",
     "What it saves is the caller who'd get your voicemail and hang up. If they're new, a hang-up leaves you a number in the call list and nothing about the car, the corner or the name. Two minutes with the AI gets you all three, and then it's up to how fast you call.",
-    "## When you need a live dispatcher",
-    "If you run several vans all night, pay for people who can quote, choose a van and stay on with the caller. Our AI can't do any of that, and the CRM doesn't show where your vans are."],
+    "## Running several vans",
+    "Lockouts can ring your techs one after another, and the schedule shows who's on what. It doesn't show where the vans are. If you want somebody to quote and choose a van for you all night, that's a live dispatcher."],
    box=dict(h="The AI will never", no=True, li=["Send a van, or say one is coming", "Quote a price or an arrival time", "Check anybody's ID", "Tell a caller how to get a lock open", "Put a call through because they asked"]))),
   ("steps", dict(h="Lockouts ring you. Everything else can wait.", steps=[
     ("Start with one question", "“If you're locked out right now, press 1.” It's a recording in your voice, and it plays before the AI."),
@@ -68,8 +68,8 @@ P = dict(
  faq=[
   ("How much is an answering service for a locksmith?", "Ours is $198 a month, CRM and phone line together, for up to 10 people. 250 AI minutes come with it, and then it's 10¢ a minute. A slow month and a busy one start at the same price."),
   ("Is an AI receptionist for locksmiths fast enough?", "It answers right away. The rest depends on you. The alert goes to the people you choose by app and email, and by text once your line is approved. If nobody calls back in a few minutes, a lockout will find somebody else."),
-  ("Can it tell a caller how long I'll be?", "No. It doesn't know where you are, and it won't guess. You say it when you call."),
-  ("I work alone. Is it worth it?", "Count last month's missed calls from numbers you don't know. If two or three of those would've been jobs, do the math against $198. If you hardly miss any, save your money."),
+  ("Can I get paid before I leave the curb?", "Yes, once card payments are connected. Text the invoice with a pay link, or key the card in on your phone. Both land on the customer's record."),
+  ("I work alone. Is it worth it?", "Count last month's missed calls from numbers you don't know. At $85 a lockout, three jobs you'd have lost cover the month. You also get the schedule, the invoices and the price book for the same money."),
   ("Can car dealers and property managers get past it?", "Yes. Give them an extension that rings you. You can also have calls from tagged customers go to your cell. Here's [[/business-phone/call-forwarding-for-business|how the ring order works]]."),
   ("What happens to a missed call if I skip the AI?", "It goes to voicemail. With [[/business-phone/missed-call-text-back|text back]] turned on, customers you already have get a text, and so does a new caller who leaves a message. A new caller who hangs up doesn't."),
   ("Can I keep my number?", "Yes, we move it for you. It's on your van and your magnets, so it should stay.")],

@@ -28,8 +28,8 @@ P = dict(
   ("answer", dict(h="What should an answering service get from an HVAC caller?", ps=[
     "Enough for you to decide who goes and how soon. Name, a number that works, what the system is doing, and when they can talk. Most people with no heat will tell you the rest without being asked, like how long it's been and who's in the house.",
     "The AI asks one short question at a time and writes down what they say. You give it the basics about your company, like the area you cover, the hours you keep and what you work on, so it can answer those too.",
-    "## When a live person is the better pick",
-    "The AI takes messages. It won't quote a repair, talk someone through a breaker or put the visit on the calendar. If your callers need a person every time, a live answering service will suit you better, and [[/business-phone/answering-service-cost|they usually bill by the minute]]."],
+    "## When you want a person on the no-heat calls",
+    "Put your own on-call tech first and let the AI catch what he can't. The homeowner gets somebody who knows furnaces. If nobody on your crew can take a night call, a live answering service can, and [[/business-phone/answering-service-cost|they usually bill by the minute]]."],
    box=dict(h="What the AI does on a call", li=["Owns up to being an AI right away", "Covers nights, lunch, or the third line ringing in July", "Asks who's calling, what the system is doing and when to call", "Wakes up whoever has the on-call week", "Files the message under that home's address", "Leaves the office a call to make at 7 AM"]))),
   ("story", dict(biz="hvac", h="In the morning, the message is waiting where you book the job.", lede="Denise called at 9:47 PM. Follow what happens to her message.", steps=[
     ("Denise is at the top of the Inbox", "Marisol, the owner, saw the alert and called her back that night. The call and every text are in one thread, so Dana knows that in the morning.", "Inbox"),
@@ -49,9 +49,9 @@ P = dict(
   ("How much does an HVAC answering service cost with Top Shelf?", "Six techs and office staff at Northpoint would pay $198: half for the CRM, half for the line. Figure three minutes for a no-heat call and the 250 AI minutes in the price cover about 80 of them. A minute past that is a dime."),
   ("Will callers know it's an AI?", "Yes. Denise heard \"AI assistant\" before she said a word about her heat pump. Nobody should find that out halfway through."),
   ("Can it tell a no-heat call from a tune-up?", "It writes down what the caller needs, and the alert carries a short summary, so you can see which one can't wait until morning."),
-  ("Does it give prices or book the visit?", "No. It takes the message and tells the caller someone will call back. You book it from the [[/software/hvac-dispatch-software|schedule]] once you've talked."),
+  ("Does it give prices or book the visit?", "Those stay with you. It takes the message and tells the caller someone will call back. You book it from the [[/software/hvac-dispatch-software|schedule]] once you've talked."),
   ("Can we keep our phone number?", "Yes, the one on your trucks and your yard signs can move over to us. Opening a second branch? Start that one on a fresh number."),
   ("What if we get slammed during a heat wave?", "It can talk to one homeowner while your office talks to another. A bad week in July might run 100 minutes over, and that adds $10 to the bill."),
-  ("Can I buy the answering without the CRM?", "No. Denise's message has to land next to her Trane and her address, and that record lives in the [[/software/crm-for-hvac|HVAC CRM]].")],
+  ("Can I buy the answering without the CRM?", "They come as a pair. Denise's message has to land next to her Trane and her address, and that record lives in the [[/software/crm-for-hvac|HVAC CRM]].")],
  more=["/software/crm-for-hvac", "/software/hvac-dispatch-software", "/business-phone/after-hours-answering-service", "/business-phone/answering-service-cost", "/business-phone/missed-call-text-back", "/web-design/hvac-web-design"],
  close=dict(h="Put it on your number before the next cold snap.", p="Tell us who has the on-call week and what counts as can't wait. We'll build the line around that and send you a demo."))

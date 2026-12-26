@@ -41,12 +41,12 @@ P = dict(
   ("answer", dict(h="What happens when a tenant calls after hours?", ps=[
     "The AI answers, takes the message and alerts the people you've chosen, by app, email and text. Then a person decides. It doesn't rank repairs. A slow drain and a wet ceiling both come through, and whoever's on call picks.",
     "Whether a repair can wait until morning depends on the building, the lease and the tenant, and you know all three.",
-    "## Who still needs a live service",
-    "If you want somebody to phone your plumber at midnight or explain the lockout policy, hire people. Ours won't make outgoing calls for you.",
+    "## Calls that can't sit in a list",
+    "Put a key in front for water, heat or a lockout, and it rings your maintenance person before the AI gets involved. The AI won't phone a plumber for you. If nobody on your side can take a midnight call, that's where a live service earns its bill.",
     "## Applicants",
     "It asks an applicant the same things it asks everyone: name, need, number and a good time. It doesn't screen people, and it won't tell them they qualify."],
    box=dict(h="After every call you have", li=["A summary on that person's record", "What they need, in a line or two", "A task to call them back", "The time of the call, in case anyone asks later", "An alert to the people you named"]))),
-  ("story", dict(biz="property", h="From Tonya's ceiling to the owner's bill.", lede="This is a sample we made for a management company. It isn't ready-made. We set yours up around your buildings, still $99.", steps=[
+  ("story", dict(biz="property", h="From Tonya's ceiling to the owner's bill.", lede="This is a sample we made for a management company. We set yours up around your own buildings and owners, still $99.", steps=[
     ("Tonya's message is waiting", "Unit, building and entry note, with every text you send her after that.", "Inbox"),
     ("It joins today's work orders", "Water heater in 204, a jammed disposal in unit 11, a dead outlet in 118. Each one shows who has it.", "Work orders"),
     ("The unit has a history", "Tenant's name, when the lease ends, whether there's a cat inside, and what got fixed in October. Those fields get added when we set you up.", "Customers", "open"),
@@ -61,10 +61,10 @@ P = dict(
  faq=[
   ("How much does it cost to have an answering service for property management?", "Ours is $99 for the CRM and $99 for the phone line, $198 a month for up to 10 people. You get 250 AI minutes, then it's 10¢ a minute. Live services tend to [[/business-phone/answering-service-cost|bill by the minute or the call]]."),
   ("Can the AI open a work order?", "It makes a request with the tenant's details. Your office looks at it and picks who goes. Here's how the rest of a [[/features/work-order-software|work order]] runs."),
-  ("Who do property managers answer to?", "The owner of the building. You can give owners their own extension, so they don't land in the box with the noisy neighbors."),
-  ("What can a tenant do when the property manager ignores them?", "Usually they call again, then write it down, then call the owner. If you're a tenant reading this, put the problem in writing and keep a copy."),
-  ("Do answering services still exist now that everyone texts?", "They do. Tenants still call when water's coming through the ceiling, and text about it afterward."),
-  ("Can it collect rent or answer balance questions?", "No. It takes the message. Keep your rent and lease accounting wherever it is now."),
+  ("Can owners get a line of their own?", "Yes, an extension. They press it and reach you, so they don't land in the box with the noisy neighbors."),
+  ("Can we show when a tenant called and what we did?", "Yes. The call, the time, the texts, the visit and the photos sit on that person's record. If an owner asks in June about a leak in March, you can read it to him."),
+  ("Can tenants text the same number?", "Yes, once the carriers approve your registration, which we file. They can send photos too, and the whole office sees one thread."),
+  ("Can it collect rent or answer balance questions?", "It takes the question and passes it on. Rent and lease accounting stay in the software you use for them now."),
   ("Can we use it for nights and weekends only?", "Yes. Set your office hours and the AI takes the rest. See [[/business-phone/after-hours-answering-service|how after hours works]].")],
  more=["/features/work-order-software", "/business-phone/after-hours-answering-service", "/business-phone/answering-service-cost", "/business-phone/small-business-phone-system", "/business-phone/ai-answering-service", "/business-phone/business-phone-line"],
  close=dict(h="Give your tenants a number that answers.", p="Tell us how many buildings you run and who takes calls after five. We'll set it up around your units and send you a demo."))

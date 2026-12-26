@@ -17,7 +17,7 @@ P = dict(
          ["A calendar", "Not on Pro. It's on Run, $100 a month", "Yes", "Yes"],
          ["Photos on the job", "Yes, from Pro up", "Not on the pages we read", "Yes"],
          ["Texting customers", "Not on the pages we read", "Yes, plan not stated", "Phone line, $1,188 more a year"]],
-   note="Twelve regular monthly payments each, no sales or yearly deals counted. Prices read December 26, 2026. Working alone with a full book of quotes and no helpers? Joist is the cheaper start. We make Top Shelf.",
+   note="Twelve regular monthly payments each, no sales or yearly deals counted. Prices read December 26, 2026. We make Top Shelf.",
    src=[("Joist pricing", "https://www.joist.com/pricing/"), ("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/")])),
   ("story", dict(biz="wash", h="Ezra has the houses. Shea has the concrete.", lede="Clear Creek Exterior is a five-person company that doesn't exist. This is one of its Tuesdays, and we've left the window work to [[/software/window-cleaning-crm|another page]].", steps=[
     ("5:36 last night, a rust stain in Hurst", "Marjorie wants her driveway and front windows done before family comes on the 19th. An AI receptionist took the message. Cal texted at 7:32 this morning with Friday at 9.", "Inbox"),
@@ -45,7 +45,7 @@ P = dict(
     ("January, places with a front door", "Cafes, storefronts and HOAs don't stop getting dirty. A slow week is for walking in and measuring. You can also bill them on a monthly plan, with the visits booked by you.")])),
   ("answer", dict(h="What are some good pressure washing apps?", ps=[
     "You'll hear three kinds recommended, and they do different jobs. **A measuring app** gets you the square feet from a satellite picture. **An invoice app** makes a tidy quote and takes a card. **A pressure washing CRM** keeps the customer: the calls, footage, photos, price and next visit.",
-    "Start with the first two if it's only you. Get the third when you've lost a quote, sent two people to one house, or washed a driveway for less than last year because nobody looked it up.",
+    "The third is what we make, with the quote and the card payment in it too. You'll know you need it when you've lost a quote, sent two people to one house, or washed a driveway for less than last year because nobody looked it up. A measuring app still goes well beside it.",
     "## Why not a spreadsheet?",
     "It's fine for prices. It can't text a customer that Ezra's on the way, keep the before photos with the job, or chase a bill in July when you're washing six days a week."],
    box=dict(h="Test any of them with one driveway", li=["Can you quote it standing in the street?", "Is there a minimum charge?", "Where does the before photo go?", "Can your helper see it, and only his own jobs?", "Next spring, how do you find it again?", "What will it cost with four people?"]))),
@@ -58,7 +58,7 @@ P = dict(
   ("What do professionals use for pressure washing?", "A gas machine, a wide surface cleaner for flat concrete, and a low-pressure soap setup for siding and roofs. In the office it's a calendar, a price list and a camera roll. Software is what ties those three to a name."),
   ("Can it price a house from a photo?", "We can turn on AI that drafts an estimate from photos, as an extra setup. Treat it as a first draft. It can't see how far the spigot is or what the soap will do to that paint."),
   ("Is there a form for estimates I can use today?", "Yes, free and with no sign-up. The [[/templates/pressure-washing-estimate-template|washing estimate template]] adds up a house, driveway, patio and fence, and you can print it or open it in Excel."),
-  ("Is your pressure washing business software ready to go?", "Not off the shelf. Out of the box we have five trades, and this isn't one. We take our home service setup and fit it to washing for you, at the same $99. You'd get your surfaces, a wet-the-plants checklist, and fields for the spigot and the oil spots."),
+  ("Is your pressure washing business software ready to go?", "It will be by the time you log in. We take our home service setup and fit it to washing for you, at the same $99. You'd get your surfaces, a wet-the-plants checklist, and fields for the spigot and the oil spots."),
   ("What happens when it rains?", "Drag the visit to another day and text the customer. The office can see which days still have room. It doesn't watch the weather for you."),
   ("Do I need a phone line with it?", "No. The CRM runs without one, and quotes and bills go by email. You need the line to text customers or to have calls answered while you're wearing ear protection.")],
  more=["/templates/pressure-washing-estimate-template", "/software/window-cleaning-crm", "/software/cleaning-business-software", "/features/quoting-software", "/features/price-book-software", "/alternatives/joist-alternative"],

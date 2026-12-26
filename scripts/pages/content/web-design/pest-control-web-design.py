@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="pest",
   h1="Pest control web design that sells the second visit.",
   lede="Anyone will pay to get rid of roaches tonight. The business is the plan that keeps them gone, and people drop a plan when they can't tell what you did. So put a visit note on the website and let them see.",
-  price="**$499 one time.** No lease on it and no monthly bill from us. It's your company's site."),
+  price="**$499 one time.** No lease on it and no monthly bill from us. It's your company's site, on hosting you pay for directly."),
  body=[
   ("rows", dict(h="Four things that make a plan easy to say yes to.", lede="A button that says “View plans” and then opens a form fools nobody. Answer these on the page.", rows=[
     ("What does it cover?", "List the bugs that are in and the ones that aren't. Termites, bed bugs and wildlife are usually their own jobs, so say so before the invoice does."),
@@ -47,10 +47,10 @@ P = dict(
  faqh="Pest control questions, ours and theirs",
  faq=[
   ("How much does a pest control website cost?", "$499 here, one payment. Companies that only do pest control sites may charge monthly and include ads or search work, so compare a full year. The [[/guides/how-much-does-a-website-cost|website cost guide]] is a good place to start."),
-  ("Will pest control be replaced by AI?", "Not the part where someone crawls under a house. AI can help name a bug from a photo, answer a phone or draft a reply. It can't seal a pipe or notice the neighbor's woodpile."),
+  ("Should every bug get a page?", "Every one you'd like more calls about. She types the name of what she saw, so a page on mosquitoes or bed bugs, with how you treat it and how many visits it takes, answers her better than one long list. Start with the two that pay best."),
   ("Is $70 a month good for pest control?", "It's $840 a year, so ask what's in it: how many visits, which pests, inside or only outside, and whether extra trips are free. If your own plan runs about that, put those four answers next to the price and it'll look fair."),
-  ("Which CRM is best for pest control?", "If you want pesticide use records, bait station scans or routes planned for you, buy software made for pest control. Ours doesn't do those. It fits a smaller company that needs customers, visits, notes, plans and bills in one app for $99 a month, for up to 10 people."),
-  ("What is the highest paying pest control job?", "We don't have pay numbers we'd stand behind. In general it goes up with your license, with specialties like termites and commercial accounts, and with sales commission. If you're hiring, a page that says what you pay will bring better people than “competitive.”"),
+  ("Which CRM is best for pest control?", "Ours, if you want customers, visits, notes, plans and bills in one app for $99 a month, for up to 10 people. We fit it to pest control for you: a treatment checklist, your price list, the quarterly plan. It won't scan bait stations or plan the route."),
+  ("Can customers look up when we were last there?", "With the CRM, yes. Each one gets a private link with their visits, estimates and bills, and no password to forget. Landlords like it, since they can check a unit without calling your office."),
   ("Can a customer sign up for a plan on the site?", "They can ask for one. You confirm the house, the price and the first visit. It's worth a call, because “a few ants” sometimes isn't."),
   ("What about calls while I'm in a crawl space?", "The website can't pick up. An AI that takes the message can, if you add the CRM and phone line. Read some sample calls on the [[/answering/pest-control-answering-service|pest control answering page]].")],
  more=["/answering/pest-control-answering-service", "/web-design/landscaping-web-design", "/software/home-service-crm", "/web-design/home-service-web-design", "/features/service-business-software", "/guides/ai-for-home-services"],

@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="plumber",
   h1="Plumber web design for the wet-sock phone call.",
   lede="There's water on the kitchen floor and somebody is holding a towel in one hand and a phone in the other. Your number has to be the easiest thing on the screen to hit.",
-  price="**$499 one time.** You own the site and pay no monthly fee to us."),
+  price="**$499 one time.** You own the site and pay no monthly fee to us. Hosting goes on your own account."),
  body=[
   ("answer", dict(h="Should a plumber put prices on the website?", ps=[
     "Put the visit on there, at least. The first thing people ask on the phone is what it costs to come out. If the site says “$89 to come out, and it comes off the bill when we do the work,” the ones who call have already said yes to that part.",
@@ -36,11 +36,11 @@ P = dict(
  ],
  faq=[
   ("How much does a plumbing website cost?", "$499 from us, one time. You pay for hosting and the web address directly. If you want to see that next to doing it yourself or hiring an agency, it's all in our [[/guides/how-much-does-a-website-cost|website price guide]]."),
-  ("What is the best website builder for plumbers?", "If you're doing it yourself, Squarespace and Wix are both reasonable, and Wix has a free version to practice on. Pick the one whose phone version you like, since that's what a customer with a leak will see. If you'd sooner be under a house than in an editor, have it built."),
+  ("What is the best website builder for plumbers?", "The one that doesn't need you. We build it for $499 and you stay under the house, where the money is. If you're set on doing it yourself, Wix has a free version to practice on. Check the phone view before anything else, since that's what a customer with a leak will see."),
   ("Can customers book a plumber on the site?", "They send a request with the problem and when they're home. You look at your day and give them a time. Nothing lands on your schedule without you."),
   ("Can the form take a photo of the leak?", "Tell us on the call if you want that and we'll say whether it fits your build. The simple way works well too: your reply asks them to text one back."),
   ("Do I need a page for every plumbing service?", "Start with the jobs you want more of. Water heaters, drain cleaning, leak repair and sewer lines each deserve one. A faucet swap can live in a list."),
-  ("Is AI going to replace plumbers?", "Not the part where someone crawls under the house. It can help with the paperwork and the phone, and it can write you a bland website. It can't photograph last week's repipe in Allen, and that photo is what gets you called."),
+  ("Can we show our Google reviews?", "We put a few of your real ones on the page, with permission, and link to the rest on Google. Choose the ones that name the job. “Found the leak in ten minutes” does more for you than “great service.”"),
   ("Do you do web design for a plumber working alone?", "Yes. If you're the only truck, say so. Plenty of people like knowing the person who answers is the person who shows up.")],
  more=["/software/plumbing-crm", "/software/plumbing-invoice-software", "/guides/how-much-does-a-website-cost", "/web-design/hvac-web-design", "/guides/auto-repair-shop-website-cost", "/web-design/construction-web-design"],
  close=dict(h="What do you charge to come out?", p="Start there on the form and we'll build the page around it. We call you back, talk through your jobs and your towns, and get the photos off your phone."))

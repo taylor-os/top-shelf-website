@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="app", biz="hvac", tab="Customers",
   h1="How to get HVAC leads before the first hot day.",
   lede="In July the phone rings without your help. The weeks that hurt are in March and October, and the leads for those are already in your customer list: every furnace, every condenser, every install year. Joan's is from 2017.",
-  price="Writing to people you know costs about nothing. **The CRM that holds the list is $99 a month** for up to 10 people."),
+  price="**The CRM that holds the list is $99 a month** for up to 10 people. Writing to the people on it costs about nothing."),
  body=[
   ("table", dict(h="An HVAC year, and where the work hides in it.", lede="Each part of the year has its own kind of lead. Chasing the wrong kind is how you end up paying for ads during a heat wave.",
    cols=["What the phone does", "Go after", "What it costs"],
@@ -29,7 +29,7 @@ P = dict(
     ("Tell them Andre's coming", "With the phone line, he taps On my way and they get a text. People stop calling the office to check, and your line opens up for the next no-cool."),
     ("Let something else pick up", "Heat wave callers are often new, and a new caller who gives up leaves you no name. While Dana's on one call, the AI receptionist can take another and write down the symptom. See [[/answering/hvac-answering-service|those calls written out]]."),
     ("Keep the ones you turned away", "Some will find another company. Save them anyway, with a tag. In October they're people who know your name and own an air conditioner that just failed them.")])),
-  ("scripts", dict(h="Send the right one for the weather.", bg="night", lede="Change the blanks once. With the CRM you can email one to everybody who has a certain tag, up to 1,000 at a time. Sending by text takes the phone line, $99 a month more.", scripts=dict(
+  ("scripts", dict(h="Send the right one for the weather.", bg="night", lede="Change the blanks once. With the CRM you can email one to everybody who has a certain tag, up to 1,000 at a time. Sending by text takes the phone line.", scripts=dict(
     fill=[("name", "Your company", "Northpoint Air"), ("price", "Your tune-up price", "$129"), ("tech", "A tech they'll know", "Andre")],
     groups=[
      ("Before it's hot", [

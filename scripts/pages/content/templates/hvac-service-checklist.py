@@ -21,6 +21,15 @@ P = dict(
             sign=["Customer signature and date", "Technician signature and date"],
             foot="This is what we checked today and how it read. It isn't a warranty, and a part can fail between visits.")),
     body=[
+        ("story", dict(
+            h="Joan's furnace quits, and Andre knows the unit",
+            lede="It's months after that spring visit and she has no heat. This is our sample HVAC company on the same morning.",
+            biz="hvac",
+            steps=[
+                ("Her equipment is on her record", "Carrier gas furnace, 2017. Filter 16x25x4. Last visit, the April tune-up. Tell us which equipment fields you want and we add them at setup.", "Customers", "open"),
+                ("No-heat calls beside tune-ups", "Andre has Joan at 7:30 and Curtis Webb's cold air at 9:30. Tess has Sam Okafor's two systems. If the day falls apart, drag a tune-up somewhere else.", "Schedule"),
+                ("The list rides along with the job", "Write your checklist once in the settings and a copy goes on each job. Joan's already reads “On the way.”", "Jobs", "Today:4 + Tomorrow"),
+            ])),
         ("table", dict(
             h="A tick says you looked. A number says what you saw.",
             lede="Six readings are worth the extra minute. Next year's tech gets to compare instead of guess.",
@@ -50,15 +59,6 @@ P = dict(
                 ("No heat", "Fault code off the board, igniter, flame sensor, pressure switch and flue. Test for carbon monoxide before you go, even at the end of a long night."),
                 ("Tune-ups belong in the slow weeks", "Book them for early spring and early fall. A maintenance visit in July is taking the spot of a house with no air."),
                 ("Moved a tune-up? Say so", "Plan customers are patient when you call them first. They cancel when you just don't show."),
-            ])),
-        ("story", dict(
-            h="Joan's furnace quits, and Andre knows the unit",
-            lede="It's months after that spring visit and she has no heat. This is our sample HVAC company on the same morning.",
-            biz="hvac",
-            steps=[
-                ("Her equipment is on her record", "Carrier gas furnace, 2017. Filter 16x25x4. Last visit, the April tune-up. Tell us which equipment fields you want and we add them at setup.", "Customers", "open"),
-                ("No-heat calls beside tune-ups", "Andre has Joan at 7:30 and Curtis Webb's cold air at 9:30. Tess has Sam Okafor's two systems. If the day falls apart, drag a tune-up somewhere else.", "Schedule"),
-                ("The list rides along with the job", "Write your checklist once in the settings and a copy goes on each job. Joan's already reads “On the way.”", "Jobs", "Today:4 + Tomorrow"),
             ])),
         ("texts", dict(
             h="Fill October from a tag", who="Northpoint Air",

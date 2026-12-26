@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="pick", biz="salon-spa", tab="Today",
   h1="Vagaro alternatives, sorted by what's bugging you.",
   lede="Leave to save money and you may be disappointed. For four chairs and $18,000 a month in cards, Vagaro and four rivals land within $48 of each other. So start with the thing that's actually wrong and work back from there.",
-  price="**Top Shelf is $99 a month** for up to 10 people, or $198 with the phone line and texting.", note="Ours is one of the choices, and it isn't the cheap one. Prices read December 26, 2026.",
+  price="**Top Shelf is $99 a month** for up to 10 people, or $198 with the phone line and texting.", note="Ours is one of the choices below. Prices read December 26, 2026.",
   pick=[dict(h="“Every extra costs extra”", price="GlossGenius Gold, $56 a month", p="Deposits, waitlist, forms, packages and memberships are in the plan. It stops at nine people."),
         dict(h="“I need new faces, not software”", price="Booksy, $94.99 for four, plus tax", p="Turn Boost on when you're slow and off when you're full. You pay 30% of a new client's first visit, never more than $100."),
         dict(us=True, h="“I'm running three businesses in one room”", price="Top Shelf, $99 a month", p="Renters, commission and hourly under one roof, set up by a person who calls you back.")]),
@@ -17,7 +17,7 @@ P = dict(
          ["Booking online", "Yes, plus its marketplace", "Yes, with a booking site", "Yes, with a widget for your site", "Yes, plus its marketplace", "Yes. Clients see each stylist's open times for the next two weeks"],
          ["Deposit at booking", "Through the $10 shopping cart add-on", "In the plan", "Not on the pages we read", "Not on the pages we read", "Yes, after you connect card payments"],
          ["Card at the desk", "2.29% + 19¢ and $10 a month", "2.4% + 15¢", "2.49% + 10¢ on its reader", "2.29% + 20¢", "Set by Helcim. Ask us"],
-         ["Finding you a client who spends $120", "No commission that we read", "No marketplace on the pages we read", "$36, only with Boost on", "$24, first visit only", "We can't find you one"],
+         ["Finding you a client who spends $120", "No commission that we read", "No marketplace on the pages we read", "$36, only with Boost on", "$24, first visit only", "No marketplace"],
          ["Waitlist", "Not on the pages we read", "Yes", "Yes", "Yes", "No"],
          ["Forms", "$10 a month", "Yes", "Yes, with waivers", "Consultation forms", "No"],
          ["Taking your list when you go", "Owner exports it to Excel or PDF", "Through its reports", "You ask support for it", "You export to Excel or CSV", "You ask and we send it, free"]],
@@ -32,9 +32,9 @@ P = dict(
     "**Vagaro for a salon with several stylists. Square for one person, or for a shop that sells as much product as service.** Vagaro is made for beauty and lists you where clients search. Square costs nothing to start and doesn't charge for more staff. Our [[/alternatives/square-vs-vagaro|Square vs Vagaro page]] runs both through a $20,000 month.",
     "## What's better, Vagaro or Booksy?",
     "Booksy says it's built for barbers, stylists and salon owners, and it earns its place when you want strangers in the chair. Alone, you'd pay $34.99 there and $30 on Vagaro. Each person after that adds $20 on Booksy and $10 on Vagaro, so a bigger shop feels the difference.",
-    "## When should you stay put?",
-    "Skip the Vagaro alternatives altogether if clients find you on its marketplace, if you call support at odd hours, or if you're past eight people. Its price stops climbing after seven paid calendars, and that's hard to beat at fifteen stylists. We're $199 by then."],
-   box=dict(no=True, h="What you'd leave behind", li=["Your marketplace listing", "Reminders with no monthly cap", "Phone, email and chat support, day and night", "Payroll in the same place, at $34 plus $5 a person", "A bill you already understand"]))),
+    "## When is it worth switching to us?",
+    "When rent and commission get worked out by hand, when you'd like a person to build the menu and hours for you, or when the phone rings and every hand is in somebody's hair. The first two are in the $99. The third is what the phone line does. At fifteen stylists we're $199, and Vagaro's price stops climbing after seven paid calendars, so bring that bill and compare the totals."],
+   box=dict(no=True, h="What you'd leave behind", li=["Your marketplace listing", "Reminders with no monthly cap", "Support by phone, email and chat at any hour", "Payroll in the same place, at $34 plus $5 a person"]))),
   ("rows", dict(h="What four unhappy people wrote.", lede="Each of these is one person's review, linked under the first table. We put them here so you can test for the same thing during a trial, wherever you go.", rows=[
     ("The add-ons, September 2024", "A Software Finder reviewer was frustrated by charges tacked on to the plan. List the extras you use and price them before you compare."),
     ("Glitches, late summer 2024", "Another there said scheduling glitches came up often. On any trial, move six appointments in a row and check the phone and the desk agree."),
@@ -53,10 +53,10 @@ P = dict(
  faq=[
   ("Did Schedulicity change to Vagaro?", "We didn't see Schedulicity mentioned on the Vagaro pages we read, so ask either company before you act on a rumor. If your booking app ever does tell you it's moving you somewhere, download your client list that same day."),
   ("What is the most popular salon software?", "We don't have a count we'd trust, and every vendor claims it. Ask two owners near you what they use and what they'd change. That beats a badge on a website."),
-  ("Which one has packages and memberships?", "Of these Vagaro alternatives, GlossGenius lists both on every plan and Booksy includes both. Fresha lists memberships and gift cards. We have none of those, so if you sell them weekly, start there."),
+  ("Which one has packages and memberships?", "Of these Vagaro alternatives, GlossGenius lists both on every plan and Booksy includes both. Fresha lists memberships and gift cards. We don't sell any of those three. For regulars we have standing appointments, every 1 to 12 weeks, and a list of who's due back."),
   ("Do my upcoming appointments move over?", "Ask before you sign with anyone. GlossGenius says it moves clients, services and upcoming visits for free. With us, plan on the client list and menu, and let booked visits run out in Vagaro over a week or two."),
   ("Is Vagaro's free plan really free?", "To you, yes. You add a platform fee of up to 3% to what clients pay, and that covers the subscription. On a $180 color, that's up to $5.40 on the client's ticket."),
   ("Is there a contract with Top Shelf?", "No. It's month to month with 30 days' notice. If you go, we send your client data with you at no charge."),
   ("I'm a barber. Do I need a different answer?", "Partly. Walk-ins change what matters, and the [[/software/barber-shop-software|barber shop page]] prices five and ten chairs. If you do hair, [[/software/hair-salon-software|the hair salon page]] shows color formulas.")],
  more=["/alternatives/square-vs-vagaro", "/alternatives/vagaro-vs-glossgenius", "/software/hair-salon-software", "/alternatives/mindbody-alternatives", "/alternatives/square-appointments-alternative", "/answering/salon-answering-service"],
- close=dict(h="Read us your last Vagaro bill.", p="Line by line, on the phone. If GlossGenius or Fresha would fix it for less, that's what you'll hear."))
+ close=dict(h="Read us your last Vagaro bill.", p="Line by line, on the phone. We'll mark what our $99 already covers, then load your services into a demo so you can see your own Friday on it."))

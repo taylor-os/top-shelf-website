@@ -5,8 +5,8 @@ P = dict(
  desc="Bookkeeping for a service business in 20 minutes a week: what to do each Friday, how to handle receipts and bank deposits, and what to give your tax preparer.",
  hero=dict(kind="app", biz="hvac", tab="Invoices",
   h1="Bookkeeping for a service business, done by Friday lunch.",
-  lede="It isn't hard. It's just easy to put off until there's a shoebox. Do 20 minutes a week, in the same order, and the shoebox never happens. The routine below works in any software, or in a spreadsheet if you're small.",
-  price="**LedgerPro, our bookkeeping, is $50 a month and comes only with our $99 CRM.** That's $149 for up to 10 people.", note="Free setup, no contract. LedgerPro is not tax advice, and it doesn't sync with QuickBooks."),
+  lede="It isn't hard. It's just easy to put off until there's a shoebox. Do 20 minutes a week, in the same order, and the shoebox never happens. We'll walk through it on LedgerPro, our own bookkeeping, where the bills, the bank and the receipts are already side by side.",
+  price="**LedgerPro, our bookkeeping, is $50 a month and comes only with our $99 CRM.** That's $149 for up to 10 people.", note="Free setup, no contract. LedgerPro is not tax advice."),
  body=[
   ("rows", dict(h="Your 20 minutes, in order.", bg="slate", lede="Pick a time you're already sitting down. Friday with a sandwich is good.", rows=[
     ("Minutes 1 to 4: who hasn't paid", "Open the unpaid invoices. In the sample above, it's three people and $1,247.50. Call the oldest one. Don't start with the easy one."),
@@ -47,6 +47,6 @@ P = dict(
   ("Cash or accrual?", "Ask your tax person before you start, and do what they say. In short, cash counts money when it moves, and accrual counts it when you've earned it. Switching later is a nuisance."),
   ("What's the difference between a bookkeeper and an accountant?", "A bookkeeper keeps the record right all year. An accountant or tax preparer uses that record to file and give advice. The cleaner the first one is, the less the second has to untangle."),
   ("I'm a year behind. Where do I start?", "With this month. Get this month right and keep it right. Then work backward one month at a time, or pay someone to do the old ones. Our setup loads your customer list, not last year's books."),
-  ("Can I keep QuickBooks and use your CRM?", "Yes. They don't talk to each other, so you'd type totals across once a week. Our [[/alternatives/quickbooks-alternative|QuickBooks page]] works out when that's cheaper than LedgerPro.")],
+  ("Can I keep QuickBooks and use your CRM?", "Yes. They don't talk to each other, so you'd type totals across once a week. LedgerPro is how you skip that typing, and our [[/alternatives/quickbooks-alternative|QuickBooks page]] puts the two totals next to each other.")],
  more=["/bookkeeping/bookkeeping-software-for-small-business", "/alternatives/quickbooks-alternative", "/features/invoice-reminder", "/features/crm-with-invoicing", "/alternatives/jobber-vs-quickbooks", "/software/home-service-crm"],
- close=dict(h="What's in the shoebox?", p="Tell us how far behind you are and who does your taxes. We'll be straight about whether you need software, a person or both, then send a demo if it's software."))
+ close=dict(h="What's in the shoebox?", p="Tell us how far behind you are and who does your taxes. We'll send a demo, walk through one Friday of it with you, and show you where your tax preparer would log in."))

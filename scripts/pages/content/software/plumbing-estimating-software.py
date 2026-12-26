@@ -2,10 +2,10 @@ P = dict(
  trade="plumbing", acc="134 196 226", want="crm", nav="Plumbing estimating software",
  hub="Roots in a sewer line priced three ways, a $236.50 flat rate taken apart, and what Texas wants on a plumbing estimate.",
  title="Plumbing Estimating Software for Service Calls | Top Shelf",
- desc="Quote a clog, a leak or a new sewer line from your own flat rates, with up to three options. Not a takeoff tool. $99 a month for up to 10 people. Try a sample.",
+ desc="Quote a clog, a leak or a new sewer line from your own flat rates, with up to three options on one link. $99 a month for up to 10 people. Try a sample.",
  hero=dict(kind="app", biz="plumbing", tab="Estimates",
   h1="Plumbing estimating software for a price before you leave.",
-  lede="The camera's still in the line and the customer is standing over you asking how much. Pick the work from your flat-rate list, set the fix next to the replacement, and hand them the phone. **We don't do takeoffs.** Bidding a new building from drawings takes a different program.",
+  lede="The camera's still in the line and the customer is standing over you asking how much. Pick the work from your flat-rate list, set the fix next to the replacement, and hand them the phone. They pick one, type their name, and it's a job.",
   price="**$99 a month** for up to 10 people. Send all the estimates you want."),
  body=[
   ("table", dict(h="Roots in the main line, and three ways out.", lede="An older house with clay pipe and 46 feet to the street. Terrell has it on camera. The customer needs to know what each price buys, in words that don't need a plumber.",
@@ -38,8 +38,8 @@ P = dict(
     ("Call about the big one", "Doug's two-bath repipe is out at $6,900, the largest of four open estimates. Brenda's follow-up went Monday by itself. Doug's will too, but a repipe deserves a phone call.", "Estimates", "Waiting on customers"),
     ("Rosa said yes", "Her shower valve was approved at $585. It's on Kelsey's row at 9:30 with the lines already on the job.", "Schedule")])),
   ("answer", dict(h="What is the best plumbing estimating software?", ps=[
-    "**For new construction, the best one counts fixtures and pipe off the plans.** Ask to see it price a riser and a restroom group from one of your own drawings. We can't do either.",
-    "For service and replacement, the best one is whichever gets a clear price in front of the customer while they can still hear the drip. That takes your own flat rates, a second option, and a signature on a phone.",
+    "**For service and replacement, it's whichever one gets a clear price in front of the customer while they can still hear the drip.** That takes your own flat rates, a second option and a signature on a phone, and ours is built around those three.",
+    "We don't do takeoffs. If you also bid new buildings, a takeoff program counts the fixtures and pipe off the drawings, and this one handles the service side.",
     "## Handling the call-out fee",
     "Make it an item, say $89 in the day and $149 after hours, so nobody invents a number at 11 PM. If you credit it when they go ahead, put it on the job and take the same amount off as a discount. The customer sees that you kept your word.",
     "## Leaks you can't see yet",
@@ -59,7 +59,7 @@ P = dict(
  faq=[
   ("What software do plumbers use?", "Small shops tend to run an invoicing app or a field service app, and large ones often look at ServiceTitan. We put prices for one van, four people and nine on our [[/software/plumber-software|plumber software]] page."),
   ("Which is the best estimating software?", "Try this on each one. Build a water heater swap with two choices, standing in a garage, on your phone. Whichever gets you to a signature first without a call to support is the best one for you."),
-  ("What is the best software for plumbing design?", "Drawing risers and sizing pipe takes design software, usually whatever your engineer or the general contractor already uses so the files match. Our CRM can't draw or size anything."),
+  ("How much does plumbing estimating software cost?", "Ours is $99 a month for up to 10 people. Estimates come with the schedule, the job photos and the invoices, so an approved price doesn't get typed again. We put your flat rates in for free before you quote the first job."),
   ("Can it pull prices from my supply house?", "No, there's no supplier feed. You type your cost and your price, and change them when the supplier does. Check copper and water heaters most often, because those move and they're big lines."),
   ("Should I show parts and labor separately?", "For repairs, one flat price per task saves you from defending the cost of a wax ring. For a repipe or a sewer line, split out the big pieces like we did above, so they can compare your bid with the next one."),
   ("Can AI price a plumbing job from a photo?", "We can turn on AI that drafts an estimate from photos, as an extra setup. It may help with a heater you can see. It won't know what's behind the wall, so a plumber reads every line before it goes out."),

@@ -5,8 +5,8 @@ P = dict(
  desc="Daycare website design for $499, one time. What parents check before they visit, how your Texas inspection record fits in, and what a tour request form should ask.",
  hero=dict(kind="site", site="medical",
   h1="Daycare website design for a parent touring three places.",
-  lede="She goes back to work in seven weeks. She's looking at your site at 11 PM with a baby asleep on her, and she'll visit three places at most. (The sample here is a family clinic. We haven't made a daycare one, but the parent reading it is the same.)",
-  price="**$499, one time.** You own it, and nothing goes to us monthly for the site."),
+  lede="She goes back to work in seven weeks. She's looking at your site at 11 PM with a baby asleep on her, and she'll visit three places at most. (The sample up here is a family clinic, written for the same worried parent.)",
+  price="**$499, one time.** You own it. Hosting is paid to the host, and nothing goes to us monthly for the site."),
  body=[
   ("rows", dict(h="Six things she checks before booking a tour.", bg="blue", lede="Miss one and she'll guess, or call the place that answered it.", rows=[
     ("Do you have room for my child?", "Ages you take, room by room, and which rooms have a spot. “Infants: waitlist. Twos: two openings.” Date it, and change it when it changes."),
@@ -44,13 +44,13 @@ P = dict(
     "If you have them, say that parents get a login. Never put the feed or the login details on a public page.",
     "## And the parent messages?",
     "Those stay in the app you use with families. The site can have a “Parents, log in here” button. A new visitor only needs to know that daily updates exist."],
-   box=dict(h="Not on the public page", no=True, li=["Children's names or birthdays", "Faces without a signed yes", "Allergies, not even “our nut-free friend Leo”", "Door codes and pickup rules in detail", "A tuition payment box we'd have to guard", "“Best daycare in town”"]))),
+   box=dict(h="Not on the public page", no=True, li=["Children's names or birthdays", "Faces without a signed yes", "Allergies, not even “our nut-free friend Leo”", "Door codes and pickup rules in detail", "“Best daycare in town”"]))),
  ],
  faqh="Center directors and home providers ask",
  faq=[
-  ("How much does a daycare website cost?", "$499 one time from us, for a center or a home. Hosting and your web address are extra, and you pay those companies yourself. If the budget is close to zero this month, read [[/web-design/affordable-website-design|the cheaper ways to do it]] first."),
+  ("How much does a daycare website cost?", "$499 one time from us, for a center or a home. Hosting and your web address are extra, and you pay those companies yourself. The [[/web-design/affordable-website-design|affordable website page]] has the whole list of what that covers."),
   ("Should I post tuition?", "We would. Parents compare it whether you post it or not, and a tour with someone who can't afford you takes forty minutes from both of you. If rates change every fall, say when."),
-  ("Do you have a daycare sample I can click?", "No, and we'd rather say so than dress one up. You can scroll the clinic and the animal hospital here, or see the [[/web-design/dental-web-design|dental sample]], which was written for a parent with two kids in the car. Yours would be designed for your center."),
+  ("Do you have a daycare sample I can click?", "Not a daycare one, so yours would be drawn from scratch around your rooms and your teachers. To see how we write for parents, scroll the clinic and the animal hospital here, or the [[/web-design/dental-web-design|dental sample]], made for a mom with two kids in the car."),
   ("Can parents pay tuition or enroll on it?", "The site gets a button to the payment or enrollment system you already use. We don't take tuition on the page. The button can say “Pay tuition” so nobody has to hunt for it."),
   ("Can it keep a waitlist?", "It can take the request, and you keep the list. Ask for the child's age, the start date and which days, then tell them honestly how long it usually takes. If the list is getting away from you, a [[/features/customer-database-software|customer database]] is easier to sort than a stack of emails."),
   ("I'm just starting. Can I put the site up before I'm licensed?", "Talk to Texas Child Care Regulation first. State law makes it a misdemeanor to advertise an unlicensed facility, and there can be daily fines. Ask them which permit your setup needs and what you can say while you wait. We can work on the design in the meantime."),

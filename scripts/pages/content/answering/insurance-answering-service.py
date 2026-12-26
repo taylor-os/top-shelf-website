@@ -5,7 +5,7 @@ P = dict(
  desc="An insurance answering service run by AI, and it says so. Read a quote call, a claim call and a closing call, and the message your agency gets. $198 a month.",
  hero=dict(kind="call", biz="Birchline Insurance",
   h1="An insurance answering service that picks up day and night.",
-  lede="It's an AI, and it tells the caller that first. It takes the name, what they need, the number and a good time, then your agency calls back. It won't quote a rate or say what's covered. If your callers need a live person at midnight, buy a live service.",
+  lede="It's an AI, and it tells the caller that first. It takes the name, what they need, the number and a good time, then your agency calls back. It leaves rates and coverage to a licensed person, and tells the caller so.",
   price="**$198 a month** for up to 10 people: the $99 phone line and the $99 CRM the message is saved in.",
   takes=[
    dict(tab="Wants a quote", when="7:40 PM", title="Home and auto, renews on the 14th", sub="What the producer reads in the morning", lines=[
@@ -37,17 +37,17 @@ P = dict(
    note="Want the rest of that system? It's on [[/software/insurance-agency-crm|insurance agency CRM]].")),
   ("answer", dict(h="What should an answering service never say for an agent?", ps=[
     "“You're covered.” Two words, and they can cost you a claim against your own agency. A caller who's told they have coverage will act like they do.",
-    "So ours is kept away from it. It doesn't start, change or cancel a policy, it doesn't read coverage back, and it doesn't guess at a price. When somebody asks, it says it can't answer that and takes the question down for you.",
+    "So ours is kept away from it. When somebody asks if they're covered, it says it can't answer that and takes the question down for you.",
     "## Say it in the greeting too",
     "You control the first words callers hear. Many agencies tell callers that coverage can't be added or changed by leaving a message. Have your compliance person write that line, and we'll put it in.",
     "## What not to leave on a recording",
     "Social Security numbers, license numbers and health details don't belong in a phone message, ours or anyone's. If a caller starts reading one out, it can end up in the summary. Ask for those when you call back."],
-   box=dict(h="It leaves these to you", no=True, li=["Whether something is covered", "Any price or discount", "Starting, changing or canceling a policy", "Sending a certificate or an ID card", "Opening a claim with the company", "Booking the appointment"]))),
+   box=dict(h="It leaves these to you", no=True, li=["Whether something is covered", "Any price or discount", "Starting, changing or canceling a policy", "Sending a certificate or an ID card", "Booking the appointment"]))),
   ("story", dict(site="insurance", h="Send the claim calls somewhere faster.", bg="blue", lede="A lot of weekend calls to an agency are people who need the insurance company, not you. Your website can handle those. This sample is one of ours.", steps=[
     ("Claims help in one tap", "It sits near the top: “Had a claim? Call us first.” Under it, list each company you write for and its claims number.", "[data-sec=strip]"),
     ("Quotes that don't need a call", "Some people would rather type at 11 PM. Name, phone, and home, auto, business or all three. It goes into the same CRM as the calls.", "[data-sec=form]"),
     ("They show up ready", "Current policy, drivers and birthdays, roof age, last two claims. People who've read this list give the AI a better message, too.", "[data-sec=area]")])),
-  ("rows", dict(h="Four kinds of call, and who should take them.", bg="brown", lede="An AI is right for some of your calls and wrong for others.", rows=[
+  ("rows", dict(h="Four kinds of call, and who should take them.", bg="brown", lede="You choose which calls ring a person and which ones the AI picks up.", rows=[
     ("New quotes after hours: the AI", "They're calling three agencies. A name and a renewal date beat a hang-up."),
     ("Someone just had a house fire: a person", "Put your weekend cell in front. Our line can ring it first, then fall to the AI if you can't answer."),
     ("Bills and ID cards: the company", "Your greeting can give out the website for those, and some of them won't need you at all."),
@@ -61,12 +61,12 @@ P = dict(
  faqh="What agents ask before turning it on",
  faq=[
   ("How much does it cost to have an answering service?", "Ours is $198 a month, with the CRM, for a team of up to 10. That includes 250 AI minutes, around 80 calls of three minutes, then 10¢ a minute. Live services usually bill by the call or the minute, and we laid out their prices on [[/business-phone/answering-service-cost|what an answering service costs]]."),
-  ("What do I do if my insurance isn't answering?", "If you're the customer: call the claims number on your insurance card, not the agent, since the company can usually take a claim when the office is closed. If you own the agency, this is what your customers type after reaching your voicemail."),
-  ("Do answering services still exist?", "Yes, plenty of them, with real people. They suit an agency that wants a warm voice and can pay by the minute. An AI suits one that mainly wants every call written down and returned."),
-  ("What should you not tell your insurance agent?", "There isn't a good secret here. Hiding a teen driver, a business run from the house or a past claim can get a claim denied later. Do keep your Social Security number and license number out of voicemails and texts, and give those on a live call."),
-  ("Will it send a claim to the insurance company?", "No. It takes a message and alerts the people you choose. They get the customer to the right company."),
-  ("Do callers have to talk to an AI?", "No. They can press a key for a person's extension if you've set one up, and during office hours your team can answer first. You choose the hours the AI covers."),
-  ("Is this set up for insurance, or for anybody?", "The CRM is set up for your agency by hand, free, at the same $99 a month: policy types, renewal dates and tags for how you work. It doesn't replace your management system or connect to it."),
-  ("Does it speak Spanish?", "No, English only. If a lot of your callers speak Spanish, a bilingual live service will do a better job.")],
+  ("Who in the agency gets the message?", "Whoever you name. Send the weekend alerts to one producer, or to two phones in case one is on silent. The message is on the customer's record either way, so Monday's staff can read it."),
+  ("Can we keep the number on our signs and policies?", "Yes. We handle moving it to the new line, so nothing your customers have saved needs to change."),
+  ("What if a shopper would have hung up on voicemail?", "That's the caller you gain. A stranger who hangs up leaves you a number at best. The AI asks, so you get a name, a policy type and often the date it renews."),
+  ("Will it send a claim to the insurance company?", "It gets the message to the people you choose, and they send the customer to the right company. Filing the claim itself stays with you and the carrier."),
+  ("Do callers have to talk to an AI?", "Only if you want them to. They can press a key for a person's extension if you've set one up, and during office hours your team can answer first. You choose the hours the AI covers."),
+  ("Is this set up for insurance, or for anybody?", "The CRM is set up for your agency by hand, free, at the same $99 a month: policy types, renewal dates and tags for how you work. Your management system stays where it is, and the two don't connect."),
+  ("Does it speak Spanish?", "The AI speaks English. For Spanish, put a bilingual person on the first key of your menu. If most of your callers need it around the clock, a bilingual live service will do a better job.")],
  more=["/software/insurance-agency-crm", "/web-design/insurance-agency-website-design", "/business-phone/answering-service-cost", "/answering/answering-service-for-mortgage-brokers", "/business-phone/after-hours-answering-service", "/business-phone/ai-answering-service"],
  close=dict(h="Who covers Saturday?", p="Tell us your hours, the companies you write for and who should get the weekend alerts. We'll call you, then send a demo you can ring and try to trick into giving a quote."))

@@ -2,10 +2,10 @@ P = dict(
  acc="201 168 106", want="website", nav="How much a website costs",
  hub="Real prices to build it yourself, have it built or go fully custom, and what it costs to keep.",
  title="How Much Does a Website Cost? Real Prices, December 2026 | Top Shelf",
- desc="Build it yourself for about $100 to $370 a year, have a basic one built for $499 plus a yearly plan, or pay $5,000 and up for custom work. Real prices with sources.",
+ desc="We build a custom one for $499, once. Doing it yourself runs about $100 to $370 a year, and WordPress.com's custom design starts at $5,000. Real prices with sources.",
  hero=dict(kind="site", site="affordable",
   h1="How much does a website cost?",
-  lede="About $100 to $370 a year if you build it yourself. $499 plus a yearly plan for a basic site WordPress.com builds for you. From $5,000 for its custom design. We build custom small business sites for $499, once.",
+  lede="$499, once, for a custom small business site from us. About $100 to $370 a year if you build it yourself. WordPress.com charges $499 plus a yearly plan for a basic site, and from $5,000 for a custom design.",
   price="**$499 one time**, and you own it. You pay for hosting directly."),
  body=[
   ("table", dict(h="What you'd pay right now.", lede="Regular prices from each company's own site. We left out the holiday sales, because those end.", bg="slate",
@@ -31,8 +31,8 @@ P = dict(
     "Your time. Writing the words, sizing photos and getting it to look right on a phone can eat several weekends. If you'd bill those hours to a customer, add them to the price of doing it yourself."],
    box=dict(h="Things that raise the price", li=["An online store with lots of products", "Writing, if you hire it out", "A photographer", "Business email, often billed by the mailbox", "Fees on sales. Squarespace Basic takes 2% of store sales", "Changes, if you pay someone by the hour"]))),
   ("pick", dict(h="Which one should you buy?", bg="brown", pick=[
-    dict(h="Do it yourself", price="$96 to $348 the first year", p="You like this kind of thing, your budget is close to zero, or you need something online by tonight."),
     dict(us=True, h="Have us build it", price="$499 one time", p="You want it to look custom, you don't have the weekends, and you'd rather own it than rent it."),
+    dict(h="Do it yourself", price="$96 to $348 the first year", p="You like this kind of thing, your budget is close to zero, or you need something online by tonight."),
     dict(h="Go fully custom", price="From $5,000 at WordPress.com", p="You need a big store, a site in several languages, or a team on call. Agencies quote by the project, so ask for the total.")])),
   ("calc", dict(k="site", h="Add only what you need.", lede="The website works by itself. The CRM is there if you want requests, scheduling and invoices in one app.")),
  ],
@@ -40,10 +40,10 @@ P = dict(
  faq=[
   ("Is there a monthly fee to have a website?", "There's always a cost to host it, monthly or yearly. Wix and Squarespace put it in the plan. With ours you pay the hosting company directly, and there's no monthly fee to Top Shelf."),
   ("What is the average cost of running a website?", "On the plans above, $109 to $370 a year after the first one, with the web address included. A store, extra mailboxes or paid changes add to that."),
-  ("Can I run a website for free?", "Yes, on a free plan from Wix or WordPress.com. It'll sit on their web address instead of yours, which makes a business look temporary. A Google Business Profile is also free, and every local business should have one. Then see what [[/web-design/affordable-website-design|an affordable site]] looks like on your own web address."),
-  ("Is it cheaper to build your own site?", "In the first year, usually. Over three years, Wix Core comes to about $1,087 with a .com. Ours is $499 plus three years of hosting and your web address."),
+  ("Can I run a website for free?", "Only on somebody else's web address. That's how the free plans at Wix and WordPress.com work, and it makes a business look temporary. For $499 once you get [[/web-design/affordable-website-design|an affordable site]] on your own. Claim your Google Business Profile either way, since that one really is free."),
+  ("Is it cheaper to build your own site?", "Only at the start. Over three years, Wix Core comes to about $1,087 with a .com. Ours is $499 plus three years of hosting and your web address, and you don't spend the weekends."),
   ("How much does a small business website cost if I need booking?", "Wix includes booking on Core and up. Squarespace sells it as a separate plan, from $16 a month paid yearly. Ours has a contact and booking form in the $499: customers send what they need, and you confirm the time."),
-  ("Why is yours $499?", "It covers one custom site for one small business, and the running costs are yours to pay directly. If you want a big online store or changes every week, that's a different job and we'd tell you on the call."),
+  ("Why is yours $499?", "It covers one custom site for one small business, and the running costs are yours to pay directly. A big online store or changes every week is a larger job, so bring that up on the call."),
   ("How long does it take?", "It depends on the site and how fast we get your photos. We go over it on the first call. Our [[/websites.html|website page]] shows the steps.")],
  more=["/web-design/affordable-website-design", "/guides/auto-repair-shop-website-cost", "/web-design/roofing-web-design", "/web-design/plano-web-design", "/web-design/restaurant-web-design", "/web-design/law-firm-web-design"],
  close=dict(h="Get yours priced on one call.", p="Tell us what you do and what you want people to do on the site. It's $499, one time."))

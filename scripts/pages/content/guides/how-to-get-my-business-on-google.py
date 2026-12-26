@@ -1,12 +1,12 @@
 P = dict(
- acc="142 188 240", want="crm", nav="How to get your business on Google",
+ acc="142 188 240", want="website", nav="How to get your business on Google",
  hub="The free listing in six steps, how Google checks you're real, and what gets a listing taken down.",
  title="How to Get My Business on Google, Step by Step | Top Shelf",
  desc="How to get your business on Google for free: what to type, how Google checks it's really you, what gets a listing suspended, and words you can copy for your profile.",
  hero=dict(kind="scripts",
   h1="How to get my business on Google, free, in six steps.",
   lede="Go to business.google.com/add, sign in and type your business name. That's the door. Before you walk through it, fill in the boxes here. You'll have your description and your first replies ready to paste.",
-  price="**The listing costs $0.** When it starts bringing calls, our CRM keeps track of them for $99 a month.", note="Copy these free, with no form. Texting customers from the CRM adds the phone line, $99 a month.",
+  price="**$499 one time** for a website your listing can point to, and you own it. The listing itself is free.", note="No form to copy these. When you want the website, fill out the short one and we'll call you to talk it through.",
   scripts=dict(
    fill=[("name", "Your business", "Fix-It Frank"), ("work", "What you do", "doors, drywall, shelves and small repairs"), ("town", "Your main town", "Garland"), ("near", "Towns nearby", "Mesquite and Rowlett"), ("days", "When you work", "Monday to Friday, 8 to 5"), ("you", "Your first name", "Frank")],
    groups=[
@@ -48,19 +48,19 @@ P = dict(
     ("Add photos from real jobs", "The van, a door before and after, you holding the drill. Put up a couple each week. A listing with nobody in it looks closed."),
     ("Ask your last ten customers", "On a computer, open your profile, then Read reviews, then Get more reviews. Copy that link and send it. Ask all ten, including the grumpy one. Google doesn't let you ask only the happy people."),
     ("Answer what comes in", "Same day if you can. The listing gets you the call, and then it's up to you. Write down who found you on Google, so in a few months you know what it's worth.")])),
-  ("story", dict(site="handyman", h="Then give the listing somewhere to send people.", lede="Google shows your name, stars and hours. Your own page can say the rest. This one is a sample for a handyman we made up.", steps=[
+  ("story", dict(site="handyman", h="Then give the listing somewhere to send people.", lede="Google shows your name, stars and hours. Your own site can say the rest, and we build yours for $499, once. This one is a sample for a handyman we made up.", steps=[
     ("What you do, spelled out", "“Doors that stick” says more than “door services.” Use the words customers use. Someone reading your listing taps through to see if you do their thing.", "[data-sec=services]"),
     ("The jobs too small for a category", "Google has a set list of categories, and squeaky floors isn't one. On your own page you can name every odd thing people call about.", "[data-sec=area]"),
-    ("A short form for after hours", "Name, phone and a list of what's broken. With our CRM, each one lands in a list that shows how long that person's been waiting.", "[data-sec=form]")])),
+    ("A short form for after hours", "Name, phone and a list of what's broken. It comes straight to you. Add our CRM later and each one lands in a list that shows how long that person's been waiting.", "[data-sec=form]")])),
  ],
  faqh="Before you sign in",
  faq=[
   ("Is it free to put your business on Google?", "Yes. Adding it, claiming it, verifying it and running it all cost nothing. If someone calls and says you owe money to stay listed, hang up. Google's ads cost money, and they're a separate thing you can skip."),
   ("Do I have to have an LLC to put my business on Google?", "The Google pages we read don't ask for one. They ask that you meet customers in person during the hours you post, and that you can show the business is real. A license or a utility bill in the business name can help if you're ever asked. Whether you should form an LLC is a question for an attorney or your accountant."),
-  ("Can I make money in Google?", "The listing doesn't pay you. It puts you in front of someone nearby who needs what you do, and you earn it on the job. To see what it brings in, ask each new customer how they found you and add it up."),
+  ("How long does it take to get my business on Google?", "Filling in the boxes takes about half an hour. Then Google checks you, which it says takes up to 5 business days and sometimes longer. If it mails you a postcard, allow two weeks for that. The wait is a good time to get your website going, so the listing has somewhere to point on its first day."),
   ("What's the difference between a regular Google account and a business Google account?", "The account is only the login: email and password. The Business Profile is the public listing, and it lives inside a login. A regular free account can hold one. Use an address that belongs to the business so it doesn't leave when an employee does."),
   ("I only sell online. Can I be listed?", "No. Google wants businesses that see customers in person, at a shop or at the customer's place. Online-only shops and companies that just sell leads don't qualify. You can still show up in regular search with a website."),
   ("How do I get to the top?", "Nobody can promise you that, and we won't. Fill in every field, keep your hours right, add photos and keep asking for reviews. Our [[/guides/how-to-get-more-google-reviews|review scripts]] help with the last one."),
-  ("Do I need a website too?", "Not to be listed. It helps when people want more than stars. Ours is [[/web-design/local-business-website|$499 one time]], and you own it. Hosting and the web address you pay for directly.")],
+  ("Do I need a website too?", "Google will list you without one. But stars don't tell anybody whether you hang doors or which towns you'll drive to, and that's what they check before they call. Ours is [[/web-design/local-business-website|$499 one time]], and you own it. Hosting and the web address you pay for directly.")],
  more=["/guides/how-to-get-more-google-reviews", "/templates/google-review-link-generator", "/web-design/local-business-website", "/guides/how-much-does-a-website-cost", "/features/automated-review-requests", "/features/crm-for-small-business"],
- close=dict(h="Listed? Now don't lose the callers.", p="Once Google starts sending people, tell us how you keep track of them today. If it's a pad of paper and it works, we'll say so. If names are slipping, we'll send you a demo."))
+ close=dict(h="Listed? Give people somewhere to land.", p="Tell us what you do and which towns you'll drive to. We'll call, talk through what goes on the site, and build it for $499. Then paste its address into your listing."))

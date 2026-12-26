@@ -32,7 +32,7 @@ P = dict(
    note="Rounded to the dollar where there are cents in a year. The $350 is from a December 2024 App Store review. The $299 and $399 are from a September 2024 Reddit post quoted by CostBench, a review site, and the poster warned it could be higher by now. Top Shelf is ours.",
    src=[("CostBench on Birdeye", "https://costbench.com/software/review-management/birdeye/hidden-costs/"), ("Birdeye app reviews", "https://apps.apple.com/us/app/birdeye/id1000915473"), ("Birdeye terms", "https://birdeye.com/terms/"), ("Birdeye cancellation policy", "https://birdeye.com/cancellation-policy/")])),
   ("answer", dict(h="What are the pros and cons of using Birdeye?", ps=[
-    "**For it:** reviews, listings, social posts and surveys come from one company, and it's built for running them across many addresses. Birdeye says its customers often have 100 locations or more. If that's you, buy it before you'd buy ours. We're priced for one.",
+    "**For it:** reviews, listings, social posts and surveys come from one company, and it's built for running them across many addresses. Birdeye says its customers often have 100 locations or more. We're priced the other way around: one address, one flat bill, room for ten people.",
     "**Against it:** you can't see a price without a sales call, and you can't leave in the middle. The terms call the contract non-cancellable and the payments non-refundable. Stopping a renewal takes at least 90 days' notice.",
     "## What are the common complaints about Birdeye?",
     "We won't guess at common. One App Store reviewer wrote in March 2022 that they gave 30 days' notice and were charged for another full year. CostBench quotes a Trustpilot review from April 2026 saying help dried up once onboarding was over. Ask your rep about both and see how the answer sounds."],
@@ -51,11 +51,11 @@ P = dict(
  faqh="What else people ask about Birdeye",
  faq=[
   ("How does Birdeye work?", "It's sold as separate products you add to each location. One handles reviews, listings and social posts, one answers calls, and one runs surveys and reports. What you can do in it depends on which are in your quote."),
-  ("What is Birdeye used for at a small shop?", "Its marketing product covers reviews, business listings, social posts and website chat. If asking for Google reviews is the only reason you'd buy it, [[/guides/how-to-get-more-google-reviews|do it by hand with these scripts]] for a month and see how far you get."),
+  ("What is Birdeye used for at a small shop?", "Its marketing product covers reviews, business listings, social posts and website chat. If Google reviews are the reason you're looking, our CRM sends that request from the job, and [[/guides/how-to-get-more-google-reviews|these scripts]] give you the words."),
   ("Does Birdeye charge for each user?", "Its price page counts by location. We didn't find a per-person charge there, so get “unlimited logins” or a number written into the quote."),
   ("Can I pause Birdeye when it's slow?", "Only if your contract has a pause clause. An early exit needs an opt-out clause. Both come from its cancellation policy, and both are easier to get before you sign."),
   ("Is Birdeye cheaper than Podium?", "Nobody can say without your quote. Podium does print a number, $399 a month for Core, and we total it on [[/alternatives/podium-pricing|this page]]. Use that when you negotiate."),
-  ("Do you do listings or social posts?", "No. If someone on your team uses those weekly, that's a reason to stay. The [[/alternatives/birdeye-alternative|Birdeye alternative page]] has the rest of what you'd lose."),
+  ("Do you do listings or social posts?", "No. We do the work side: who's going where, what it costs, who's paid, and the ask afterward. The [[/alternatives/birdeye-alternative|Birdeye alternative page]] goes through the other differences."),
   ("How long would switching take?", "Your list is the first piece, and we load it for free. If you want texts, the carriers have to approve your registration, and that part isn't ours to time. Requests can go by email in the meantime.")],
  more=["/alternatives/birdeye-alternative", "/alternatives/podium-pricing", "/guides/how-to-get-more-google-reviews", "/features/crm-for-service-business", "/software/plumbing-crm", "/features/crm-with-invoicing"],
- close=dict(h="Send us the quote, minus your logo.", p="We'll put it beside our price for two years and mark the date you'd have to give notice. If you need what only Birdeye has, we'll tell you."))
+ close=dict(h="Send us the quote, minus your logo.", p="We'll put it beside our price for two years and mark the date you'd have to give notice. Then we'll show you a review request leaving from a finished job."))

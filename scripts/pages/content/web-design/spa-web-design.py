@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="dayspa",
   h1="Spa web design that tells them what to wear.",
   lede="A first-timer has your page open and a small worry she won't say out loud. Do I undress? Where do I leave my phone? Am I late if I come on time? This sample answers it near the top, then shows her the room.",
-  price="**$499 one time.** The site is yours, and there's no monthly bill from us for it."),
+  price="**$499 one time.** The site is yours, and there's no monthly bill from us for it. You'll have a hosting account in your own name and pay that company."),
  body=[
   ("story", dict(site="dayspa", h="Fern & Flannel, for someone who's never been.", lede="It isn't a real spa. Press a line and the page goes there.", steps=[
     ("One promise, then the practical bit", "“An hour that belongs to you.” Under it: massage, facials, quiet rooms, Southlake, open late on Thursdays. She knows what, where and when before she moves her thumb.", "[data-sec=hero]"),
@@ -28,7 +28,7 @@ P = dict(
     "For a membership, add the two things people are scared to ask: how to pause it, and how to cancel. A spa that prints those looks sure of itself.",
     "A deposit needs one sentence next to the button. “We hold your room with $40, and it comes off your bill.” Then the cutoff for getting it back. Save the full policy for its own page.",
     "## What the website does and doesn't do here",
-    "The site explains the package. The sale happens in whatever you already use for bookings, and our button goes straight there. Our own CRM takes deposits, but it doesn't sell or count packages, memberships or gift cards. If you need a tool that does, we compare a few in [[/alternatives/vagaro-alternatives|Vagaro alternatives]]."],
+    "The site explains the package. The sale happens in whatever you already use for bookings, and our button goes straight there. Our own CRM takes deposits, but it doesn't sell or count packages, memberships or gift cards. Keep the tool you use for those and our button opens it. Here's [[/alternatives/vagaro-alternatives|how ours compares with Vagaro]]."],
    box=dict(h="Print these beside the price", li=["How long they're on the table, not in the building", "Whether tip is included", "When a package expires", "How to pause a membership", "The last hour to cancel free", "Whether two people can share"]))),
   ("table", dict(h="Which kind of spa are you?", lede="The first screen changes with the answer. Find your row.", bg="brown",
    cols=["Lead with", "Show early", "The button says"],
@@ -46,9 +46,9 @@ P = dict(
  faq=[
   ("Can you give me some examples of spa websites?", "Two are on this page, and both open full size. Fern & Flannel is a small day spa with a short page. Lumen Wellness has separate pages for treatments, membership and its studio. There's a hair one on [[/web-design/salon-website-design|salon website design]]."),
   ("Are spas good for SEO?", "Yes, day spas suit it well. People search a treatment and a town, like “couples massage Southlake,” and a page about exactly that gives Google something to show. If you meant SPA as in single-page app, that's a way of coding, and it takes extra care to be read. Ours are plain pages."),
-  ("What are the new trends in the spa industry?", "We build websites, so ask your suppliers about treatments. On the page itself, owners tell people more before they arrive: real rooms, real prices, quiet hours, and what a first visit is like. We'd add any new service only after you've done it for a while."),
+  ("How should we show couples massage?", "As its own choice, next to massage and facials. Fern & Flannel calls it “for two.” Show the room with both tables made up, print one price for the pair, and say whether two people can start at the same time. Then let the form ask who's coming."),
   ("What are good examples of website design for med spas?", "Look for a named provider, a consult with a price, and photos with consent behind them. We walk through one on its own page, linked in the table above."),
-  ("Can the site sell gift cards?", "It can link to wherever you sell them, and we'd make that easy to spot in December and before Mother's Day. We don't have our own gift card tool."),
+  ("Can the site sell gift cards?", "It can link to wherever you sell them, and we'd make that easy to spot in December and before Mother's Day."),
   ("What does a spa website cost after the $499?", "Our spa web design has no monthly fee. You do pay for hosting and your web address, straight to those companies. We help you set it up. The usual price ranges are in our [[/guides/how-much-does-a-website-cost|website cost guide]]."),
   ("Do we need a photographer?", "It helps more for a spa than for most places, since you're selling a room. If that's not in the budget, tidy one room, turn off the overhead light, and use a recent phone by the window.")],
  more=["/web-design/med-spa-web-design", "/web-design/salon-website-design", "/software/spa-software", "/software/massage-booking-software", "/guides/how-much-does-a-website-cost", "/web-design/website-redesign-services"],

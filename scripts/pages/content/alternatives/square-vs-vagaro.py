@@ -12,13 +12,13 @@ P = dict(
         dict(us=True, h="Top Shelf makes sense if", price="$99 a month for 1 to 10 people", p="You have renters and employees under one roof, or you want the color notes, commission and rent set up for you.")]),
  body=[
   ("answer", dict(h="Is there anything better than Square?", ps=[
-    "**For one person who doesn't want a monthly bill, probably not.** Free has an online booking site, reminders and unlimited staff calendars.",
-    "For a salon with a few chairs, yes. Vagaro is built for beauty and wellness and lists you on its marketplace. GlossGenius puts deposits, a waitlist and forms in a $56 plan for up to nine people. Ours is worth a look if some of your stylists rent and some are on commission. The [[/software/barber-shop-software|barber shop setup]] adds a walk-in line.",
+    "**For a salon with a few chairs, yes.** If some of your stylists rent and some are on commission, ours keeps both straight on one calendar, and the [[/software/barber-shop-software|barber shop setup]] adds a walk-in line. Vagaro is built for beauty and wellness and lists you on its marketplace. GlossGenius puts deposits, a waitlist and forms in a $56 plan for up to nine people.",
+    "For one person who doesn't want a monthly bill, Square's Free plan is hard to beat. It has an online booking site, reminders and unlimited staff calendars.",
     "## What is the downside of using Square?",
     "On Free you can't charge a no-show fee, keep a waitlist, send text marketing or put two staff on one appointment. Those start at Plus. Assigning rooms and chairs waits for Premium, at $149. Phone help on Free is weekdays only and ends after 90 days. A typed-in card, or one on file, costs 3.5% + 15¢ on every plan.",
     "## What percentage does Vagaro take?",
     "2.29% + 19¢ in person, plus a $10 monthly fee, once you run over $4,000 a month in cards. Below that it's 2.6% + 10¢ with no $10. Cards on file and online are 3.5% + 19¢. Vagaro also has a way to pay no subscription: you add a platform fee of up to 3% to what clients pay. Think about how your regulars would take that."],
-   box=dict(h="Free is enough when", li=["Hardly anybody skips an appointment", "Clients pay at the desk, not from a saved card", "You don't text out offers", "You're one location", "You can fix most things without calling support"]))),
+   box=dict(h="Signs you've outgrown free", li=["People skip, and you can't charge for it", "Two stylists work on the same client", "Half your clients pay from a saved card", "Somebody works out rent and commission on Sunday night", "You need a person on the phone after day 90"]))),
   ("table", dict(h="Four chairs, line by line.", lede="Square charges by location. Vagaro charges by calendar.", us=3,
    cols=["Square Free", "Square Plus", "Vagaro", "Top Shelf"],
    rows=[["Four people, a month", "$0", "$49", "$60", "$99"],
@@ -43,7 +43,7 @@ P = dict(
     ("Who hasn't confirmed, who's due", "Kayla and Denise haven't said yes to tomorrow. Rachel is eight weeks out from her root touch-up. Confirming by text takes the phone line, $99 more.", "Today", "Waiting on you + Due back"),
     ("Close out Olivia", "Balayage, toner, bond treatment, blowout. Take the card, pick the tip, send the receipt.", "Checkout"),
     ("Remember Mei's birthday", "It's tomorrow, and her record says so. Notes, photos and formulas stay with the client when a stylist leaves.", "Clients")])),
-  ("rows", dict(h="Two things we do for salons, and two of theirs.", lede="We didn't read how Square or Vagaro handle booth rent or standing visits, so ask them about the first two.", rows=[
+  ("rows", dict(h="Two things we do for salons, and two of theirs.", lede="Ask Square and Vagaro how they'd handle the first two for your shop.", rows=[
     ("Ours: booth rent", "Set each renter's rent by the week or month. Their client list stays private from the rest of the shop."),
     ("Ours: standing appointments", "Every 1 to 12 weeks, booked ahead by you, for the regular who always wants Thursday."),
     ("Theirs: room and chair booking", "Square Premium assigns rooms, chairs and stations. We schedule people, and don't track the chair."),
@@ -55,8 +55,8 @@ P = dict(
   ("Is Vagaro cheaper than Square Plus?", "By subscription, no: $60 against $49 for four chairs. After card fees it can be. At $20,000 a month in our example, Vagaro came out $11 lower."),
   ("Is Square good for a hair salon?", "It's fine for the calendar and the register. Square says it fits any business that takes appointments, so don't expect it to be arranged around color work. Try booking a balayage with processing time before you commit."),
   ("Does Square hold your money?", "One merchant wrote on PissedConsumer in September 2026 that Square was holding a client's payment. That was about Square payments in general, and it's one post. Any card processor can review an account, ours included, so ask each one how it works."),
-  ("Which is better for a solo stylist?", "Square Free, if you can live without no-show fees. Vagaro is $30 with one calendar. We're $99, which is a lot for one chair. [[/alternatives/vagaro-vs-glossgenius|GlossGenius is $28]]."),
-  ("Does Top Shelf have a retail register?", "No product stock, no gift cards, and no tap to pay on your phone. It rings up services and tips, and takes cards with a Helcim reader. If you sell a wall of shampoo, Square is the better register."),
+  ("Which is better for a solo stylist?", "Square Free, if you can live without no-show fees. Vagaro is $30 with one calendar. [[/alternatives/vagaro-vs-glossgenius|GlossGenius is $28]]. Ours is $99 for one chair or ten, so look at it when the second person starts."),
+  ("Does Top Shelf have a retail register?", "It rings up services and tips, splits a ticket between stylists, and takes cards with a Helcim reader. It doesn't count product stock, sell gift cards or turn your phone into a card reader."),
   ("Can your phone line answer while we're with clients?", "Yes. The AI takes a name, number and what they want, and your team calls or texts back. It doesn't put them on the calendar. Hear one on [[/answering/salon-answering-service|salon call answering]].")],
  more=["/alternatives/vagaro-vs-glossgenius", "/software/barber-shop-software", "/software/spa-software", "/answering/salon-answering-service", "/software/massage-booking-software", "/features/appointment-reminder-software"],
- close=dict(h="How much do no⁠-⁠shows cost you?", p="Count last month's empty hours. If it's close to nothing, stay on Square Free. If it isn't, we'll show you deposits and a one-tap no-show fee on a call."))
+ close=dict(h="How much do no⁠-⁠shows cost you?", p="Count last month's empty hours and multiply by what a chair earns in one. Then call us, and we'll show you deposits and a one-tap no-show fee."))

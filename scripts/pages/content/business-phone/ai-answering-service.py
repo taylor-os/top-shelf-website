@@ -1,7 +1,7 @@
 P = dict(
  acc="96 200 190", want="crm,phone", phone=True, nav="AI answering service",
  hub="Three awkward calls, and a side by side of AI, live operators and voicemail.",
- title="AI Answering Service: What It Says, What It Won't Do | Top Shelf",
+ title="AI Answering Service: Read How It Handles Three Calls | Top Shelf",
  desc="Read an AI answering service handle a caller who wants a person, one who wants advice and one asking your hours. $198 a month with the CRM, 250 AI minutes included.",
  hero=dict(kind="call", biz="Brightpath Electric",
   h1="An AI answering service, tested on the awkward calls.",
@@ -36,9 +36,9 @@ P = dict(
   ("answer", dict(h="What's the best AI answering service?", ps=[
     "One that tells callers what it is, gets the facts right, and puts the message where your team already looks. The voice matters less than you'd think. What sinks these is the message that goes to an inbox nobody opens.",
     "So test the other end. Call it with a real problem, mumble a little, then see how long the message takes to reach the person who'd act on it, and whether they'd have enough to call back.",
-    "## When we'd tell you to buy something else",
-    "You want calls answered but you don't want a CRM. Ours are only sold together. Or you need the caller booked before they hang up. Our AI doesn't quote, schedule or advise. It takes the message, and your team does those on the call back."],
-   box=dict(h="Not something it does", no=True, li=["Quote a price or a range", "Promise what time someone will come", "Put an appointment on your calendar", "Transfer because the caller asked", "Speak a language other than English", "Pretend to be a person"]))),
+    "## Why ours comes with a CRM",
+    "So the message has a customer attached. You open it, see what you did for them last time, call back and put the job on the schedule without leaving the page. The two are sold together, for one price."],
+   box=dict(h="What it leaves to your team", no=True, li=["Quote a price or a range", "Promise what time someone will come", "Put an appointment on your calendar", "Transfer because the caller asked", "Speak a language other than English"]))),
   ("story", dict(biz="electrical", h="Rick called about a buzzing panel.", lede="It's 6:38 PM and Brightpath is closed. See what's left behind when the call ends.", steps=[
     ("Read the message in ten seconds", "One breaker feels warm and he's switched it off. The house is from 1986. He wants someone tomorrow. Neil's reply is right under it.", "Inbox"),
     ("It's the first thing Simone sees", "Rick is at the top of what needs attention, above a text with a gate code.", "Today", "Needs attention + Next up"),
@@ -55,10 +55,10 @@ P = dict(
  ],
  faq=[
   ("How much does an AI answering service cost?", "With Top Shelf, $99 for the phone line plus $99 for the CRM it runs in. That includes 250 AI minutes, or about 80 calls of three minutes. We worked out bigger months on [[/business-phone/ai-receptionist-cost|AI receptionist cost]]."),
-  ("Is there a free AI answering service?", "We don't have one, and there's no free trial. You can click through the [[/crm.html|sample CRM]] with no form, then we call you and send a demo."),
-  ("Is AI cold calling illegal?", "That's a different thing. An answering service picks up when people call you. Phoning strangers with an AI voice has federal rules around it, so talk to a lawyer before you try it. Ours doesn't place sales calls."),
-  ("Is an AI phone answering system the same as a phone menu?", "No. A menu makes callers press keys. This one lets them talk. You can use both, with a key for each person and the AI for everybody else."),
-  ("Can it read off my prices if I type them in?", "No. It's told never to quote, whatever you put in the notes. It passes the question to you."),
-  ("Is it good for a really small business?", "It helps most when the person doing the work is also the person answering. If you have somebody at a desk all day, look at [[/business-phone/answering-service-for-small-business|voicemail, AI and people compared]] first.")],
+  ("Is there a free AI answering service?", "Ours isn't free, but looking is. Click through the [[/crm.html|sample CRM]] without filling anything in. When you're ready, we'll call you and send a demo of it answering as your business."),
+  ("Who gets the message, and how fast?", "It's on the customer's record when the call ends, and the alert goes to whoever you've picked by app and email. Text alerts start once your line is approved for texting."),
+  ("Is an AI phone answering system the same as a phone menu?", "They do different jobs. A menu makes callers press keys. This one lets them talk. You can use both, with a key for each person and the AI for everybody else."),
+  ("What should I put in its notes?", "Your hours, your towns, the work you take and the work you don't. Leave prices out, since it won't quote them whatever you type. Questions about money come to you."),
+  ("Is it good for a really small business?", "It helps most when the person doing the work is also the person answering. It also covers a front desk at lunch and after five. Here's [[/business-phone/answering-service-for-small-business|voicemail, AI and people compared]].")],
  more=["/business-phone/ai-receptionist-for-small-business", "/business-phone/ai-receptionist-cost", "/business-phone/after-hours-answering-service", "/business-phone/answering-service-for-small-business", "/answering/electrician-answering-service", "/answering/law-firm-answering-service"],
  close=dict(h="Bring your worst caller.", p="Tell us about the call you dread. We'll set up a demo with your business name and you can play that customer yourself."))

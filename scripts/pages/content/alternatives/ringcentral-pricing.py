@@ -21,7 +21,7 @@ P = dict(
          ["Recording", "When you press record", "Automatic", "Automatic", "Automatic, when you turn it on"],
          ["Phone menu", "Yes", "Yes", "Yes", "Yes"],
          ["Schedule, estimates, invoices", "Not on the pages we read", "Not on the pages we read", "Not on the pages we read", "Yes"]],
-   note="Read December 26, 2026. We make Top Shelf. If five people need a phone and no AI, RingCentral Core costs $48 a month less than ours, or $98 less on a yearly plan.",
+   note="Read December 26, 2026. We make Top Shelf, and our column has the CRM and AI answering in it. For five people who want a phone and neither of those, RingCentral Core is $48 a month less, or $98 less on a yearly plan.",
    src=[("RingCentral plans", "https://www.ringcentral.com/pricing/business-phone"), ("RingCentral terms", "https://www.ringcentral.com/legal/eulatos.html"), ("RingCentral texting registration", "https://support.ringcentral.com/sms-registration.html"), ("RingCentral on ComplaintsBoard", "https://www.complaintsboard.com/ringcentral-b124885"), ("Quo plans", "https://www.quo.com/pricing"), ("Nextiva plans", "https://www.nextiva.com/nextiva-pricing")])),
   ("table", dict(h="Now with the AI answering 80 calls.", bg="blue", us=2, lede="Three minutes a call is 240 minutes. RingCentral charges $39 for the first 100 and 50¢ for each one after, so 140 extra minutes add $70.",
    cols=["RingCentral Core, five people", "RingCentral Core, ten people", "Top Shelf, five or ten"],
@@ -35,12 +35,12 @@ P = dict(
    note="Read December 26, 2026. Taxes, carrier fees and texting registration aren't counted. If your people talk more than 1,000 minutes in a month, ours goes up: 2,000 minutes would make it $223.",
    src=[("RingCentral plans", "https://www.ringcentral.com/pricing/business-phone"), ("RingCentral AI Receptionist", "https://www.ringcentral.com/pricing/ai-receptionist")])),
   ("answer", dict(h="What is cheaper than RingCentral?", ps=[
-    "**Quo Starter, for most small teams.** It's $19 a person by the month, so five people pay $95 where RingCentral Core is $150, and texts are included under a fair use policy. You lose the phone menu until its $33 plan.",
+    "**Top Shelf, from four people if AI answers some of your calls.** At three it's a tie, $199 to $198, and every hire after that widens it. Without the AI, we pass Core at seven people, $210 by the month against our flat $198. Either way the CRM is in our number and not in theirs.",
+    "**Quo Starter, for a phone by itself.** It's $19 a person by the month, so five people pay $95 where RingCentral Core is $150, and texts are included under a fair use policy. You lose the phone menu until its $33 plan.",
     "**Nextiva Go, for one person.** $15 by the month or $10 on a yearly plan. Its next plan up, Business, is $35 a person by the month, which is more than Core.",
-    "**Top Shelf, once you're seven or more.** Seven people on Core come to $210 by the month, against our flat $198. With AI answering it's a tie at three people, $199 to $198, and ours is lower from four. You also get the CRM, and you give up unlimited calling.",
     "## What are the downsides of using RingCentral?",
     "Texts are the tight spot: 25 a person on Core. The AI is billed by the minute, so long-winded callers cost more. And the contract is firm. We could trace a few complaints about it, one customer each, and they're listed below."],
-   box=dict(h="RingCentral is worth its price if", no=True, li=["Your people are on calls for hours a day", "You want desk phones rented to you", "You'd rarely text a customer", "You have several offices", "You want menus and nothing else fancy"]))),
+   box=dict(h="What our one price covers", li=["One line for the whole team, menu and hours included", "Enough AI for about 80 three-minute calls", "The schedule, estimates and invoices", "Setup, the number transfer and texting registration", "No term. 30 days' notice and you're done"]))),
   ("rows", dict(h="Costs that aren't in the big number.", lede="The first four are from RingCentral's own pages. The last two are single reviews.", rows=[
     ("Leaving early", "Its terms say you owe the rest of the term. They also renew it for the same length again unless you give at least 30 days' notice."),
     ("Texting registration", "The plan page says extra fees may apply and doesn't give an amount. Get it in writing. Approval usually takes up to 7 business days and can take 20."),
@@ -61,8 +61,8 @@ P = dict(
   ("Is there a free RingCentral plan?", "We didn't see one. There's a 14-day trial, and texting is turned off during it, so you can't test that part."),
   ("Can I buy only the AI receptionist?", "Yes. On its own it starts at $49 a month with 100 minutes, then 50¢ a minute. That can make sense if you're keeping the phone company you have."),
   ("Which is better, Core or Advanced?", "Core if you mostly talk. Advanced costs $5 more a person and gives you 100 texts each and automatic recording. If texting is the reason, Nextiva Business costs the same as Advanced and has 500 texts a person. See [[/alternatives/ringcentral-vs-nextiva|RingCentral vs Nextiva]]."),
-  ("How does it compare with the other big names?", "We only price the companies whose pages we've read closely: RingCentral, Nextiva and Quo. For anybody else, ask the same four things: the monthly price without a deal, texts per person, what AI costs past the allowance, and what you'd owe to leave."),
-  ("I'm mid-contract. Should I switch?", "Probably not yet. Work out what's left on the term first. Then put your notice in more than 30 days before it ends, and talk to us about a month ahead of that. The steps are on [[/alternatives/ringcentral-alternatives|RingCentral alternatives]]."),
+  ("How does it compare with the other big names?", "This page sets RingCentral beside Nextiva, Quo and ours. For anybody else, ask the same four things: the monthly price without a deal, texts per person, what AI costs past the allowance, and what you'd owe to leave."),
+  ("I'm mid-contract. Should I switch?", "Line it up now and move when the term ends. Put your notice in more than 30 days before that date, and talk to us about a month ahead of the notice, so your customers, menu and hours are loaded and waiting. The steps are on [[/alternatives/ringcentral-alternatives|RingCentral alternatives]]."),
   ("Does RingCentral come with a CRM?", "We didn't see one in its plans, so count on bringing your own. Ours is [[/business-phone/crm-with-calling|the CRM with the phone inside it]].")],
  more=["/alternatives/ringcentral-alternatives", "/alternatives/ringcentral-vs-nextiva", "/alternatives/openphone-pricing", "/business-phone/ai-receptionist-cost", "/business-phone/voip-phone-system-small-business", "/software/crm-for-electrician"],
- close=dict(h="Bring the renewal date and the last invoice.", p="We'll price your team both ways. If RingCentral on a yearly plan is the better deal, that's what we'll tell you."))
+ close=dict(h="Bring the renewal date and the last invoice.", p="We'll price your team both ways for a full year, and count the scheduling and invoicing software you pay for beside the phone."))

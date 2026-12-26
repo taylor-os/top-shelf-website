@@ -2,10 +2,10 @@ P = dict(
  trade="contractor", acc="214 172 142", want="crm", nav="Remodeling estimating software",
  hub="A hall bath at three scopes, what happens when they pick pricier tile, and a payment tied to each stage.",
  title="Remodeling Estimating Software for Baths and Kitchens | Top Shelf",
- desc="Price a bath at three scopes, carry allowances for tile and fixtures, and get extras signed when the wall opens up. $99 a month for up to 10 people. No takeoffs.",
+ desc="Price a bath at three scopes, carry allowances for tile and fixtures, and get extras signed when the wall opens up. $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="contractor", tab="Today",
   h1="Remodeling estimating software for when the wall opens up.",
-  lede="Your first price is a careful guess. Then they fall for a different tile, and the subfloor turns out to be soup. Build the bid in options, leave room for what they haven't picked, and get each change signed before it's done. **It won't measure a floor plan for you.** It works from your tape and your prices.",
+  lede="Your first price is a careful guess. Then they fall for a different tile, and the subfloor turns out to be soup. Build the bid in options, leave room for what they haven't picked, and get each change signed before it's done. It all works from your tape and your prices.",
   price="**$99 a month** for up to 10 people, on one bath or five kitchens."),
  body=[
   ("story", dict(biz="contractor", h="How Ridgeway bids a kitchen it hasn't opened yet.", lede="The builder is a sample, and so are the clients. Click a step and check our numbers.", steps=[
@@ -38,9 +38,9 @@ P = dict(
     ("us", "I went over the rest with a screwdriver and it's solid."), ("me", "OK, approved. Thanks for showing me"), ("wh", "1:15 PM"), ("us", "New floor's in. You're still on schedule for tile Monday.")],
     list=["The $560 joins the open job once she approves it.", "The photo and her yes are both on the record.", "Put “if we find rot, we'll show you and price it first” in the note on every bath estimate.", "Texting takes the phone line, $99 a month more. The estimate can go by email without it."])),
   ("answer", dict(h="What is the best remodeling estimating software?", ps=[
-    "**It depends on how much of the price you already know.** If you've done forty baths, your own list is better than any database, and you need speed and signatures. If you're pricing your first second-story addition, buy something with a cost library and takeoffs. That isn't ours.",
-    "Between those sits the design-build firm, with clients choosing every finish from a list. Buildertrend has selections, allowances and bids from subs built for that work. We compare it, and say who should buy it, on [[/alternatives/buildertrend-alternatives|Buildertrend alternatives]].",
-    "Ours is the smaller tool. It handles baths, kitchens, basements and decks for people who price from experience and lose money in the changes.",
+    "**For baths, kitchens, basements and decks, one that keeps up with the changes.** If you've done forty baths, your own list is better than any database, and what you need is speed and signatures. Ours is for people who price from experience and lose money after demo.",
+    "It has no cost library, and it won't measure a floor plan. You bring the footage and the price, and it handles the options, the add-ons and the yes.",
+    "Design-build firms, with clients choosing every finish from a list, can look at Buildertrend, which has selections, allowances and bids from subs. We put the two side by side on [[/alternatives/buildertrend-alternatives|Buildertrend alternatives]].",
     "## Price per square foot is a trap in a bathroom",
     "The middle bath above works out to about $395 a square foot. Forty square feet of bedroom needs paint and carpet. Small wet rooms carry the plumber, the tile setter and the inspector in 40 square feet, so price them by the task."],
    box=dict(h="Lines remodelers forget to charge for", li=["Floor protection and plastic walls", "A second dumpster", "Trimming the door after the floor comes up", "The plumber's return trip to set the toilet", "Matching the old texture in the hall", "Your own time at the tile store"]))),
@@ -57,7 +57,7 @@ P = dict(
  faqh="Remodelers ask about estimating",
  faq=[
   ("Is ChatGPT good for construction estimating?", "For words, yes. Paste in your notes and ask for a scope a homeowner can follow, then ask what a bath remodel usually includes that you didn't mention. For prices, no. It'll give you a figure for moving a toilet without knowing whether you're on a slab."),
-  ("What is the best free software for making construction estimates?", "A spreadsheet, if you'll keep it up. Copy the line names from the bath above, add your prices, and save one file per client. When you'd rather not start from a blank page, use our [[/templates/contractor-estimate-template|free contractor estimate]], which has a deck filled in."),
+  ("What is the best free software for making construction estimates?", "Start with our [[/templates/contractor-estimate-template|free contractor estimate]], which has a deck filled in. Copy the line names from the bath above into it and add your prices. It won't chase the client or get a signature by link, and that's when the $99 makes sense."),
   ("What software do remodelers use?", "For estimating alone, plenty use a spreadsheet. Past that you'll see construction platforms such as Buildertrend, cost-database estimators, and smaller tools like ours. Ask remodelers who do your size of job. The right answer changes a lot between a $15,000 bath and a $300,000 addition."),
   ("Can a client choose a different option after signing?", "Send a new estimate and have them approve that one. The signed version is kept, so nobody has to remember what was agreed the first time. Then take the old lines off the job, so nothing gets billed twice."),
   ("How do I handle an allowance they went under?", "Give it back on paper. Net it against the overages like the $280 above, or take it off the job as a discount. Clients remember the contractor who pointed out a credit."),

@@ -5,7 +5,7 @@ P = dict(
  desc="Vagaro is $60 a month for four chairs and GlossGenius is $56. With card fees added, our example comes out 40 cents apart. Here's what should decide it.",
  hero=dict(kind="pick", biz="salon-spa", tab="Calendar",
   h1="Vagaro vs GlossGenius: four chairs, $4 apart.",
-  lede="Price won't settle this one. Vagaro brings a marketplace where new clients can find you, and sells the extras one at a time. GlossGenius puts more in the plan and caps your headcount until its $168 plan. We make salon software too, and it costs more than both.",
+  lede="Price won't settle this one. Vagaro brings a marketplace where new clients can find you, and sells the extras one at a time. GlossGenius puts more in the plan and caps your headcount until its $168 plan. We make the third one here, for shops with renters, commission and a phone nobody's free to answer.",
   price="**Ours is $99 a month** for up to 10 people. With text reminders it's $198.", note="Regular prices, read December 26, 2026, from each company's own pages.",
   pick=[dict(h="Book with Vagaro if", price="$60 a month for four calendars", p="You want to be listed where people search for a salon, you want help at 2 AM, or you'll grow past nine people and don't want the price to jump."),
         dict(h="Book with GlossGenius if", price="$56 a month on Gold, up to 9 people", p="You want deposits, a waitlist, forms, packages and memberships in one price, and one in-person card rate with no monthly card fee."),
@@ -41,20 +41,20 @@ P = dict(
     ("Two holes in the afternoon", "Jade is open 1:30 to 2:30 and Camila from 2:00. You can see it without scrolling, and so can a client booking online.", "Calendar"),
     ("Tara likes cool tones and no bangs", "Her color formula, her last visit and her every-8-weeks habit are on one record. If Jade is out, Lena can match it.", "Clients"),
     ("One ticket, two stylists", "Olivia's comes to $290. Her $55 deposit is already off, so she owes $235 plus the tip, and Harper and Tess each get credit for their part.", "Checkout")])),
-  ("rows", dict(h="Why anyone would pay us more than $60.", lede="Four reasons. If none of them is you, buy one of the other two.", bg="night", rows=[
+  ("rows", dict(h="What you'd pay us more than $60 for.", lede="Four things. All but the phone line are in the $99.", bg="night", rows=[
     ("You rent chairs", "Each renter gets their own login, services, hours and private clients. You charge rent by the week or month, and they can take cards into their own account."),
     ("You don't want to set it up", "We build the menu, hours and staff with you for free. Vagaro lists a one-on-one training session at $100, and its workshops and videos are free."),
     ("The shop phone is the problem", "Our phone line puts calls and texts on the client's record. The AI takes a message when you're mid-foil. It won't book. GlossGenius sells one that does, for $50 a month."),
     ("You forget to ask for reviews", "A request goes out after a paid visit, on from the start.")])),
-  ("calc", dict(h="Add the phone line and look again.", lede="If you want clients reminded by text, this is our real price, and it's well over both of theirs.", people=4, on=["phone"], bg="slate")),
+  ("calc", dict(h="Add the phone line and look again.", lede="This is our whole price with text reminders and call answering on. Slide it up to 10 people and watch it hold.", people=4, on=["phone"], bg="slate")),
  ],
  faq=[
-  ("What is the best software for booking appointments in a salon?", "For booking alone, one of these two or Square. Go with Vagaro for the marketplace, GlossGenius for what's packed into the plan, Square if you want to pay nothing monthly. Ours is for shops that want booking, booth rent, commission and the phone run from one place."),
+  ("What is the best software for booking appointments in a salon?", "It depends what else has to happen after the booking. If that's booth rent, commission and a ringing phone, ours runs them from one place. For booking alone, Vagaro has the marketplace, GlossGenius packs more into the plan, and Square has a version with no monthly bill."),
   ("Which is cheaper, Square or GlossGenius?", "Square's Free plan has no monthly fee and no staff limit. In the example above it comes to $669 against $677, but no-show fees and a waitlist need Square Plus at $49. There's more in [[/alternatives/square-vs-vagaro|Square vs Vagaro]]."),
   ("What is the monthly cost for GlossGenius?", "$28 on Standard, $56 on Gold and $168 on Platinum, by the month. Paid for a year, it works out to $24, $48 and $148. Sales tax is added where it applies."),
-  ("Does Top Shelf have gift cards, packages or a waitlist?", "No. We also don't have product inventory, consent forms or calendar sync with Google. If you sell packages every week, GlossGenius has them on every plan."),
+  ("Does Top Shelf have gift cards, packages or a waitlist?", "No, and we don't have product inventory, consent forms or calendar sync with Google. What keeps regulars coming here is a standing appointment, a list of who's due back, and a deposit that holds the spot."),
   ("Can I leave with my client list?", "Vagaro lets the owner export it, but do it before you cancel, because getting back in later restarts the charges. GlossGenius exports through its reports. With us, tell us you're leaving and your data goes with you, free."),
   ("How do clients book and change a visit with you?", "They book from your page: service, person, time. After that they get a private link to move or cancel the visit, inside the cancellation window you set."),
   ("Is this for spas and barbershops too?", "Yes, each has its own setup. See [[/software/spa-software|spa software]] or [[/software/barber-shop-software|barber shop software]], where the walk-in line is on from day one.")],
  more=["/alternatives/square-vs-vagaro", "/software/spa-software", "/software/barber-shop-software", "/answering/salon-answering-service", "/features/appointment-reminder-software", "/software/massage-booking-software"],
- close=dict(h="Tell us how your chairs work.", p="Commission, hourly, booth rent or a mix. If Vagaro or GlossGenius handles it for half the price, we'd rather you hear it from us."))
+ close=dict(h="Tell us how your chairs work.", p="Commission, hourly, booth rent or a mix. We'll set up a demo with your split in it, so you can check one stylist's week against what you worked out by hand."))

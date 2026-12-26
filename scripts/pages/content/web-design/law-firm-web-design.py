@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="law",
   h1="Law firm web design for people having a bad week.",
   lede="Someone was just served papers, or got a call from the county jail, or lost a parent. They're reading your site on a phone at the kitchen table. It should say what you handle, who'll call them back and what to do next.",
-  price="**$499 one time.** The site belongs to your firm. No monthly fee to us."),
+  price="**$499 one time.** The site belongs to your firm. You pay the hosting company directly, with no monthly fee to us."),
  body=[
   ("story", dict(site="law", h="Read this sample as a new client would.", lede="Halcourt & Vale is a firm we made up. Pick a line to see that part.", steps=[
     ("Find your problem on the list", "People don't search for “litigation.” They search for custody, a DWI or a will. Each practice area gets a card in plain words, with more detail behind it.", "#practice"),
@@ -47,7 +47,7 @@ P = dict(
   ("Will the site follow my state bar's advertising rules?", "That call is yours. The wording should stay plain, skip promises about results and carry the disclaimers you give us. Before it goes live, a lawyer at your firm should read every page against your state's rules."),
   ("Is a website contact form confidential?", "Treat it as an ordinary message, not a safe place for case facts. We keep the form short and tell people not to send confidential details. Whether an inquiry creates any duty to that person is for your firm to decide."),
   ("Can people book a consultation on the site?", "They send a request with the type of matter and when they're free. Your office confirms the time after the conflict check. If you already use a scheduling link, we can put it on the button."),
-  ("Can you give clients a login to see their case?", "That isn't part of the $499 site. If your case software has a client login page, we can link to it. If you need something built, bring it up on the call and we'll tell you whether we're the right people."),
+  ("Can you give clients a login to see their case?", "If your case software has a client login page, we put it in the menu where they'll see it. The $499 site doesn't hold case files or logins of its own."),
   ("Should I put my fees on the website?", "If you charge a flat fee for a will or an uncontested divorce, showing it saves everyone a call. For hourly work, explain the retainer and what the first meeting costs."),
   ("Do you do attorney website design for solo lawyers?", "Yes. Web design for a law firm of one is the same $499. It usually leans harder on you: your photo, your background and how to reach you directly.")],
  more=["/guides/how-much-does-a-website-cost", "/web-design/affordable-website-design", "/web-design/real-estate-website-design", "/web-design/plano-web-design", "/features/business-management-software-for-small-business", "/answering/law-firm-answering-service"],

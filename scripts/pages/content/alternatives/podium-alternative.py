@@ -1,19 +1,19 @@
 P = dict(
  acc="118 176 236", want="crm", nav="Podium alternative",
- hub="Who competes with Podium for reviews, texts and phones, what five people would pay each one, and what you'd miss.",
+ hub="Who competes with Podium for reviews, texts and phones, what five people would pay each one, and how your list moves over.",
  title="Podium Alternative: Who Else Does It, and for How Much | Top Shelf",
- desc="Podium Core is $399 a month on a 12-month first term. Compare it with Quo, SimpleTexting and our $198 CRM with texting, and see what you'd lose by leaving.",
+ desc="Podium Core is $399 a month on a 12-month first term. Compare it with Quo, SimpleTexting and our month-to-month $198 CRM with texting, and see what changes.",
  hero=dict(kind="pick", biz="hvac", tab="Inbox",
   h1="A Podium alternative you can leave any month.",
-  lede="Podium's first term is 12 months, paid ahead, from $399 a month. For a front desk that texts all day it can still be the right buy. Here's who else does parts of it, what you'd give up, and how your customer list moves.",
+  lede="Podium's first term is 12 months, paid ahead, from $399 a month. Ours goes a month at a time, and the texts sit next to the job they're about. Here's who else does parts of what Podium does, what each one costs, and how your customer list moves.",
   price="**Ours is $198 a month with texting**, for up to 10 people: the $99 CRM and the $99 phone line.", note="Podium's prices are from its own page, read December 26, 2026.",
-  pick=[dict(h="Stay with Podium when", price="$399 or $599 a month", p="Several people text customers from morning to close. Logins and one-to-one texts are unlimited, and nobody on this page beats that."),
+  pick=[dict(h="What Podium does best", price="$399 or $599 a month", p="Texting without a limit. Logins and one-to-one texts aren't counted, for a desk where several people write to customers from morning to close."),
         dict(h="Talk to Birdeye when", price="By quote", p="You have a long list of locations and want business listings, surveys and social posts run along with the reviews."),
         dict(us=True, h="Talk to us when", price="$198 a month with texting", p="Most of your texts are about a job. The visit, the estimate and the bill sit next to the conversation.")]),
  body=[
   ("answer", dict(h="Who competes with Podium?", ps=[
-    "**It depends which part of Podium you use.** For reviews it's Birdeye, which says it's built for brands with many locations. For one text to a whole list it's SimpleTexting, $39 a month for 500 texts and a local number. For a business number the team shares it's Quo, $19 a person a month on Starter. For texting customers about jobs you also schedule and bill, it's us.",
-    "Write down what your people opened in Podium last week. If the list has one thing on it, buy that one thing from somebody cheaper.",
+    "**It depends which part of Podium you use.** For texting customers about jobs you also schedule and bill, it's us. For reviews it's Birdeye, which says it's built for brands with many locations. For one text to a whole list it's SimpleTexting, $39 a month for 500 texts and a local number. For a business number the team shares it's Quo, $19 a person a month on Starter.",
+    "Write down what your people opened in Podium last week. If most of it was a time, a price or a bill, those conversations belong beside the schedule and the invoice, and that's what we sell.",
     "## Is Podium legitimate?",
     "Yes. It prints its prices and posts its terms, and you should read both. The first term is 12 months, fees are paid a year in advance, and they aren't refunded."],
    box=dict(h="Complaints we read, one reviewer at a time", li=["App Store, June 2022 and May 2023: two people wrote that sales promises didn't hold up and they couldn't get out or get money back", "App Store, April 2024: one person said the app logged them out about half the times they opened it", "App Store, July and November 2026: two people said the AI told their clients wrong things"]))),
@@ -34,7 +34,7 @@ P = dict(
     ("The schedule says who to tell", "Sam is Tess's 8:00, a fall tune-up on two systems. Two filters go on her truck before she pulls out.", "Schedule"),
     ("The bill goes out the same way", "Nina Castillo paid $326.50 for a furnace igniter from the text she got.", "Invoices"),
     ("Paid is the signal to ask", "With the review request on, it leaves when the bill is settled. Dana doesn't keep a list.", "Automations")])),
-  ("rows", dict(h="What you'd miss after Podium.", lede="Four things it does more of than we do.", rows=[
+  ("rows", dict(h="What changes after Podium.", lede="Four places the two work differently, and what you'd use here.", rows=[
     ("Texting without a count", "Podium doesn't meter one-to-one texts. We give the team 2,000 a month and charge 1.5¢ after that. Five thousand would add $45."),
     ("A handful of phone numbers", "Core comes with five and Pro with fifteen. Our line comes with one. We add others when you ask."),
     ("Every call written out", "Podium lists recordings and transcripts as unlimited. We record once you switch it on, and only voicemails come with a written copy."),
@@ -49,10 +49,10 @@ P = dict(
  faq=[
   ("Is Podium a CRM system?", "We'd call it a messaging tool first. Its own headline is “AI Employees for Local Businesses.” If a CRM to you means the place where jobs, prices and bills are kept, ask to see those three on the demo. Here's [[/features/crm-for-small-business|what we mean by a CRM]]."),
   ("How much does Podium cost a month?", "Core is $399 and Pro is $599, plus $5 a location for texting registration. Phones cost extra. We add it all up for five and ten people on [[/alternatives/podium-pricing|the Podium pricing page]]."),
-  ("What if all I want is more reviews?", "Then try free first. Save your Google link, copy a script from [[/guides/how-to-get-more-google-reviews|our review guide]] and send it yourself for a month. Pay for software when you keep forgetting."),
+  ("What if all I want is more reviews?", "That's in the $99 CRM, and it goes by email without the phone line. Send your Google link from a finished job in one tap, or switch on the request that leaves when a bill is paid. There are scripts to copy in [[/guides/how-to-get-more-google-reviews|our review guide]]."),
   ("Can I use Top Shelf without the phone line?", "Yes, at $99. Invoices and review requests go by email, and nobody gets a text."),
   ("Will I lose the Google reviews I got through Podium?", "They're on your Google profile, so they stay where they are. What you'd want to save is anything inside Podium: contacts, conversations and notes."),
   ("Does your AI reply to customers for us?", "It writes a draft and a person presses send. On the phone it takes a name, a number, the reason for the call and a good time to call back. More on [[/business-phone/two-way-texting|how texting works here]]."),
-  ("Is there a free trial?", "No. The sample at the top of this page is open to anyone, with no form. If you like it, we call you and send a demo.")],
+  ("Is there a free trial?", "No. The sample at the top of this page is open to anyone, so click through it as long as you want. If you like it, we call you and send a demo.")],
  more=["/alternatives/podium-pricing", "/alternatives/birdeye-alternative", "/alternatives/simpletexting-alternative", "/business-phone/two-way-texting", "/guides/how-to-get-more-google-reviews", "/features/all-in-one-crm"],
- close=dict(h="When does your Podium year end?", p="Give us the month. We'll tell you when to send notice, and whether what you use it for is something we do well."))
+ close=dict(h="When does your Podium year end?", p="Give us the month. We'll count back to the day your notice is due and plan the move around it, with your customers loaded before the switch."))

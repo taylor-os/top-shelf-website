@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="contractor",
   h1="Contractor web design that gets you the whole list.",
   lede="There's a list on their fridge: the back door sticks, the hall needs paint, the floor by the dishwasher is lifting. Most contractor sites ask which one service they want. Yours should ask for the list.",
-  price="**$499 one time.** No plan to sign up for. The site and everything on it are yours."),
+  price="**$499 one time.** No plan to sign up for. The site and everything on it are yours, and you pay the hosting company direct."),
  body=[
   ("story", dict(site="contractor", h="From the fridge door to your phone.", lede="Tillery Home Works is a made-up contractor based around Rowlett. Go down the page the way a homeowner would.", steps=[
     ("Say you take the odd jobs", "“One crew. The whole list.” Five words, and the person with six small jobs knows they won't be laughed off the phone.", "[data-sec=hero]"),
@@ -21,12 +21,12 @@ P = dict(
     ("Fences and decks", "Price by the foot if you'll share it, plus who calls to have the utility lines marked."),
     ("Concrete", "Slabs after a winter, not on pour day. Explain control joints before somebody calls them cracks."),
     ("Remodelers", "Written-up projects with a middle, not only an after. We cover that on the [[/web-design/construction-web-design|construction page]].")])),
-  ("table", dict(h="Four ways contractors end up with a website.", lede="Ours is the last row. Check the first one before you spend anything.",
+  ("table", dict(h="Four ways contractors end up with a website.", lede="Ours is the top row. The other three are what people usually weigh it against.",
    cols=["What you pay", "Good if", "Watch for"],
-   rows=[["**It came with your job software**", "Included. Jobber says a website comes with all of its plans", "You already pay for Jobber and want something up today", "Ask what happens to it if you change software"],
+   rows=[["**We build it**", "$499 once, plus hosting and your web address", "You want it designed around your work, and you want to own it", "It doesn't include a monthly search service"],
+         ["**It came with your job software**", "Included. Jobber says a website comes with all of its plans", "You already pay for Jobber", "Ask what happens to it if you change software"],
          ["**You build it**", "$348 a year for Squarespace Core, paid up front", "You like fiddling with it, and it's raining", "You build it, and you're the one who fixes it"],
-         ["**A platform builds it**", "$499 plus the Premium plan at WordPress.com", "Five basic pages will do, and your content is ready", "The plan renews every year"],
-         ["**We build it**", "$499 once, plus hosting and your web address", "You want it designed around your work, and you want to own it", "It doesn't include a monthly search service"]],
+         ["**A platform builds it**", "$499 plus the Premium plan at WordPress.com", "Five basic pages will do, and your content is ready", "The plan renews every year"]],
    note="Read December 26, 2026. Regular prices. Top Shelf is our company.",
    src=[("Jobber's product summary", "https://www.getjobber.com/llms.txt"), ("Squarespace pricing", "https://www.squarespace.com/pricing"), ("WordPress.com design service", "https://wordpress.com/website-design-service/")])),
   ("story", dict(biz="contractor", bg="night", h="Then the paperwork starts.", lede="The website's job ends when the request comes in. If you add the CRM, it picks up there. Ridgeway Builders is a sample remodeler.", steps=[
@@ -51,7 +51,7 @@ P = dict(
   ("Is web design still worth paying for when I have Facebook?", "Facebook is good for people who already follow you. A stranger with your name from a neighbor looks you up, and what they find should answer “is he legit” without asking them to log in."),
   ("Do you do web design for contractors who only work commercial?", "Yes. That one leads with trades you self-perform, insurance limits and who to send plans to. Homeowner photos go away."),
   ("Can people send a photo of their list?", "If you want uploads on the form, bring it up on the call and we'll tell you if it fits your build. Asking them to text it to you works for most crews."),
-  ("Will it show progress on their job?", "The website won't. The [[/software/contractor-crm|contractor CRM]] gives each customer a private link where they can see visits, approve estimates and pay."),
+  ("Will it show progress on their job?", "That's what the [[/software/contractor-crm|contractor CRM]] adds. Each customer gets a private link where they can see their visits, approve estimates and pay. The website's part is getting you the job."),
   ("I subcontract most of it. What do I say?", "Say you run the job and name the trades you bring in. Clients mind surprises more than they mind subs.")],
  more=["/software/contractor-crm", "/web-design/construction-web-design", "/software/contractor-invoice-software", "/web-design/home-service-web-design", "/answering/answering-service-for-contractors", "/web-design/website-redesign-services"],
  close=dict(h="What's the list you want more of?", p="Give us five jobs you'd take every week and two you never want again. We'll call and build the page to match."))

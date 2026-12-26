@@ -17,6 +17,16 @@ P = dict(
             sign=["Client signature and date", "Estimate by, signature and date"],
             foot="If the first clean needs more hours than this, we call before we go past them.")),
     body=[
+        ("story", dict(
+            h="Colette's door code isn't in a group chat",
+            lede="Bright Corner is a pretend company with three teams of two. Here's where the lines on that estimate live once somebody says yes.",
+            biz="cleaning",
+            steps=[
+                ("She called after hours", "Josie wanted every other week and mentioned two dogs. The AI receptionist wrote it down. Pam answered in the morning with a team and a time.", "Inbox"),
+                ("Your bids, in one place", "Desmond's first clean, Lindy's move-out and an insurance office that wants three nights a week. Those three add up to $2,186.65.", "Estimates", "Waiting on customers"),
+                ("Codes, pets and rooms to skip", "Colette's record has the door code, the alarm, and a cat, so the study stays shut. Skip the office desk and the upstairs bath. The team reads it at the curb.", "Customers", "open"),
+                ("Put a team on the visit", "Nela works with Joyce, Odessa with Karina. Assign both people to a visit and both see it. If Joyce is out sick, swap her on the calendar.", "Schedule"),
+            ])),
         ("table", dict(
             h="Three homes, three different checklists",
             lede="“Clean the kitchen” means something else in each of these. Agree on the list while you're standing in the room.",
@@ -40,16 +50,6 @@ P = dict(
                 "Whether house cleaning is taxed depends on the state. Ask your tax person, then type your rate in the box. Zero is fine if that's the answer.",
             ],
             box=dict(h="Ask on the walkthrough", li=["What did the last cleaner miss?", "Which rooms do we skip?", "Who's home, and who barks?", "Are the counters stone?", "Do you have products you want used?", "What day does the trash go out?"]))),
-        ("story", dict(
-            h="Colette's door code isn't in a group chat",
-            lede="Bright Corner is a pretend company with three teams of two. Here's where the lines on that estimate live once somebody says yes.",
-            biz="cleaning",
-            steps=[
-                ("She called after hours", "Josie wanted every other week and mentioned two dogs. The AI receptionist wrote it down. Pam answered in the morning with a team and a time.", "Inbox"),
-                ("Your bids, in one place", "Desmond's first clean, Lindy's move-out and an insurance office that wants three nights a week. Those three add up to $2,186.65.", "Estimates", "Waiting on customers"),
-                ("Codes, pets and rooms to skip", "Colette's record has the door code, the alarm, and a cat, so the study stays shut. Skip the office desk and the upstairs bath. The team reads it at the curb.", "Customers", "open"),
-                ("Put a team on the visit", "Nela works with Joyce, Odessa with Karina. Assign both people to a visit and both see it. If Joyce is out sick, swap her on the calendar.", "Schedule"),
-            ])),
         ("rows", dict(
             h="Settle these before the second visit",
             rows=[
@@ -72,7 +72,7 @@ P = dict(
         ("Should I quote by the hour or a flat price?", "Flat for regular visits, so nobody watches the clock. Hourly for first cleans, move-outs and anything you haven't seen, with a limit you'll call about before you pass it."),
         ("Can I use this for an office?", "Yes. Put the nights per month in the middle box and your price per night on the right, then add supplies as a line. Bigger buildings often want a separate contract and proof of insurance."),
         ("Should I put the door code on the estimate?", "No. Estimates get emailed, printed and left on the counter. Keep codes with the address in your CRM, where the people on that visit can read them."),
-        ("Will the CRM book every other Thursday for me?", "No. Each visit gets put on the calendar by a person. A cleaning plan can bill on its own every month if you turn plans on. If you need repeat visits that create themselves, ask for that by name when you compare. [[/software/cleaning-business-software|Our cleaning software page]] covers both sides."),
+        ("Will the CRM book every other Thursday for me?", "Your office puts each visit on the calendar with a team, and the reminder goes to the client by itself the day before. The visits don't repeat on their own, but the bill can: turn plans on and a cleaning plan bills every month. [[/software/cleaning-business-software|Our cleaning software page]] shows the calendar."),
         ("Does it keep a different checklist for each home?", "One checklist, yours, lands on every job. What's different about a home goes in the notes on that address, which is where “skip the office” belongs."),
         ("Where do new cleaning clients come from?", "Mostly from people near the ones you've got. We wrote that up in [[/guides/how-to-get-cleaning-leads|how to get cleaning leads]]."),
     ],

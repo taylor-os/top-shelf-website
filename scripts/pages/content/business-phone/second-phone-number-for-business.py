@@ -5,11 +5,11 @@ P = dict(
  desc="Three ways to add a second phone number for business to the cell you have, how to answer as the company, and how to make work calls stop when you close.",
  hero=dict(kind="pick", biz="plumbing", tab="Settings",
   h1="A second phone number for business, on the same cell.",
-  lede="You want strangers to stop having your real number, and you want the phone to be yours again after dinner. You don't need a second phone for either one. If you work alone, start with the first box. It's the cheapest, and it isn't ours.",
-  price="**Ours is $198 a month**, for when the number needs a team, hours and a customer list behind it.",
-  pick=[dict(h="A second line in your phone's settings", price="Ask your cell company what it charges", p="Many newer cells can hold two numbers at once. You choose which one to call from and give each its own ringtone. It's a plain second line: no hours, no menu, and nobody else can answer it."),
+  lede="You want strangers to stop having your real number, and you want the phone to be yours again after dinner. You don't need a second phone for either one. Give work its own number, with hours, and let something else answer when you're closed.",
+  price="**$198 a month for up to 10 people.** The number, the hours, the AI receptionist and the CRM behind it.",
+  pick=[dict(us=True, h="A number with your business behind it", price="Ours: one flat price, 1 to 10 people", p="It rings your cell while you're open. When you're closed, something else answers. The caller's address, job and bill are on the same screen."),
         dict(h="A number in a phone app", price="Quo Starter, $19 a month, or $15 billed yearly", p="Work calls and texts stay inside the app with their own voicemail, and you can mute the alerts after hours. A partner can share the number if you pay for them too. Price read December 26, 2026."),
-        dict(us=True, h="A number with your business behind it", price="$198 a month, 1 to 10 people", p="It rings your cell while you're open. When you're closed, something else answers. The caller's address, job and bill are on the same screen.")]),
+        dict(h="A second line in your phone's settings", price="Ask your cell company what it charges", p="Many newer cells can hold two numbers at once. It's a plain second line: no hours, no menu, and nobody else can answer it.")]),
  body=[
   ("answer", dict(h="How do you keep work and personal calls apart?", ps=[
     "Give out one number and guard the other. Work goes on the truck, the website, the Google listing and the invoices. Your own number goes to family, friends and the school. From then on you know which life is calling.",
@@ -30,7 +30,7 @@ P = dict(
          ["Morning", "Remember to switch it back on", "Alerts start again", "Calls ring you again at opening time"],
          ["A holiday", "Off by hand", "Check its settings", "On the schedule ahead of time"],
          ["You're out for a week", "It waits for you", "Someone else on the plan answers", "It rings the next person"],
-         ["One person's price", "Your cell company's", "$19, or $15 billed yearly", "$198 with the CRM"]],
+         ["One person's price", "Your cell company's", "$19, or $15 billed yearly", "One flat price, CRM included"]],
    note="Quo's price and features were read December 26, 2026, from its pricing page. Top Shelf is ours. Cell plans vary, so ask yours about a second line.",
    src=[("Quo plans", "https://www.quo.com/pricing")])),
   ("calls", dict(h="A quarter past eight, with your phone face down.", lede="Copperline closes at five. This one goes to an AI receptionist, and it says so.", biz="Copperline Plumbing", takes=[
@@ -46,7 +46,7 @@ P = dict(
       ("ai", "After nine. I'll pass that on, Norma. Someone will call you back.")],
      msg=[("Caller", "Norma Stiles, new, Allen"), ("Needs", "Disposal hums and won't turn"), ("Said", "Bottle cap in it. Switched off"), ("Call back", "Tomorrow after 9 AM, house phone")],
      next="Gus gets the alert and reads it in two seconds. Nothing's leaking, so he goes back to the movie and Maria calls her at 9:15.")])),
-  ("story", dict(biz="plumbing", h="Your cell, with the company on it.", lede="Here's what sits behind the number in the third box.", steps=[
+  ("story", dict(biz="plumbing", h="Your cell, with the company on it.", lede="Here's what sits behind the number when it's ours.", steps=[
     ("The hours that decide it", "Monday to Friday, 7 to 5. Before and after, your cell stays out of it.", "Settings"),
     ("What came in while you were off", "Teresa Adkins called at 10:52 PM about water under the sink. She'd shut the valve and wanted a call before 8. Maria offered her 8:30.", "Inbox"),
     ("Whether it can wait", "Eight jobs today and three plumbers. You see that before you promise somebody the afternoon.", "Schedule")])),
@@ -57,12 +57,12 @@ P = dict(
  ],
  faqh="Second numbers, answered",
  faq=[
-  ("Can I get a second phone number for free?", "There are free ones, mostly meant for personal use. Read the rules on business use, and find out if they take the number back when you don't use it for a while. If it's going on a truck, pay a few dollars and keep it."),
-  ("What are good two-line phone systems for a small business?", "For two people, Quo Starter is $38 a month and both can share a number. With ours you may not need a second line at all. One number can ring several people, so if the first is talking, the next caller rings somebody else."),
+  ("Can I get a second phone number for free?", "There are free ones, mostly meant for personal use. Read the rules on business use, and find out if they take the number back when you don't use it for a while. If it's going on a truck, get one you can keep. Ours goes with you if you ever leave."),
+  ("What are good two-line phone systems for a small business?", "With ours you may not need a second line at all. One number can ring several people, so if the first is talking, the next caller rings somebody else. For two people who only want a phone, Quo Starter is $38 a month and both can share a number."),
   ("Do I have to carry two phones?", "No. All three choices above run on the one you have. Carry two only if your work needs a phone you can hand to someone else."),
   ("Will customers see my business number when I call them?", "Yes, if you start the call from the app or the work line. With ours you tap the customer's name. It rings your cell, then theirs, and they see the business number."),
-  ("Is $198 too much for a second number?", "If that's all it is, yes. It makes sense when you'd use the [[/crm.html|CRM]] too, or when three or more of you answer. Look at [[/business-phone/business-phone-number|getting a business number]] for the cheaper routes."),
+  ("Is $198 too much for a second number?", "You're buying more than the number. The [[/crm.html|CRM]] holds your customers, schedule and invoices, the AI takes a message when you're closed, and up to 10 people can answer for the same price. Here's [[/business-phone/business-phone-number|how to pick the number itself]]."),
   ("Can I turn my personal number into the work number?", "You can move it to a business line, but then your cell needs a new one for everything else. Most people find it easier to start a fresh number for work."),
   ("Can customers text it?", "Yes, after your business is registered for texting, which we file for you. Their texts go to [[/business-phone/two-way-texting|a shared inbox]], apart from your personal messages.")],
  more=["/business-phone/business-phone-app", "/business-phone/business-phone-number", "/business-phone/call-forwarding-for-business", "/business-phone/after-hours-answering-service", "/alternatives/openphone-pricing", "/software/plumbing-crm"],
- close=dict(h="How many strangers have your cell number?", p="Tell us who calls it and when you'd like it to stop. If a second line from your cell company would do, we'll say so."))
+ close=dict(h="How many strangers have your cell number?", p="Tell us who calls it and when you'd like it to stop. We'll set the hours in a demo, so you can call it after closing and hear what they'd hear."))

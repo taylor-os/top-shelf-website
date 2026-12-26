@@ -1,12 +1,12 @@
 P = dict(
  acc="196 122 112", want="crm", trade="auto", nav="Tekmetric vs Shopmonkey",
- hub="Both priced for a four-bay shop with six logins, what to make each one show you, and the parts we don't do.",
+ hub="Both priced for a four-bay shop with six logins, what to make each one show you, and what goes beside whichever you pick.",
  title="Tekmetric vs Shopmonkey for a Four-Bay Shop | Top Shelf",
  desc="Tekmetric vs Shopmonkey for a four-bay shop with six logins: monthly bills, texting, AI phones, app reviews and exit terms, plus a list to take to both demos.",
  hero=dict(kind="pick", biz="auto-repair", tab="Customers",
   h1="Tekmetric vs Shopmonkey, for a four-bay shop.",
-  lede="These two do the same job: repair orders, start to finish. One charges by the shop, the other by plan and people. We don't sell shop management software to repair shops, so we don't get anything if you pick either one. What we sell is for the phone and the follow-up.",
-  price="**Ours is $99 a month,** and it works next to shop software. It doesn't replace it.",
+  lede="These two do the same job: repair orders, start to finish. One charges by the shop, the other by plan and people. We make the piece that goes beside either one: the calls you miss and the work people put off.",
+  price="**Ours is $99 a month** for up to 10 people, next to the shop software you choose.",
   note="Free setup, no contract. The Repairs tab in the sample belongs to our car dealer version. Texts and calls take the phone line, $99 more.",
   pick=[dict(h="Lean toward Tekmetric if", price="$199 to $439 a month", p="You've got a lot of people logging in, and you either text from another phone or you're ready for the top plan."),
         dict(h="Lean toward Shopmonkey if", price="$299 to $519 for six people", p="You want texting without buying the biggest plan, or you want an AI phone add-on with a printed price."),
@@ -51,12 +51,12 @@ P = dict(
  ],
  faqh="Shop owners ask",
  faq=[
-  ("What companies use Tekmetric?", "Auto repair shops. Its site says it's used by more than 17,000 shops across the country. We don't have a list of names. Ask the salesperson for two shops your size in your state, and call them."),
-  ("How many shops use Tekmetric?", "More than 17,000, according to its home page on December 26, 2026. Shopmonkey says more than 10,000 for its own."),
+  ("Can we get missed calls answered without changing shop software?", "Yes. Our phone line picks up when your counter can't, takes the caller's name, number and what the car is doing, and leaves your team a task to call back. It's $198 a month with the CRM, whichever of these two you run."),
+  ("How many shops use Tekmetric?", "More than 17,000, according to its home page on December 26, 2026. Shopmonkey says more than 10,000 for its own. Ask either salesperson for two shops your size in your state, and call them."),
   ("What is the best shop management software?", "For a small shop, the one your slowest tech will use. These two are a fair place to start since both print their prices. We'd judge them on inspections and parts first, and the monthly price third. There's a wider look on [[/software/auto-repair-shop-management-software|auto repair shop management software]]."),
   ("Do either of them have a free trial?", "Neither one shows a trial on its pricing page. Both offer a demo. Ask if you can run a few live repair orders before your first payment."),
   ("Which is easier to leave?", "Tekmetric says there's no long contract, and you cancel from the dashboard. A yearly plan needs 30 days' notice. Shopmonkey renews for the same length unless you cancel before the date. Neither one refunds what you've paid."),
   ("Can Top Shelf replace either one?", "No. We don't have repair orders, digital inspections, parts ordering or VIN lookup for repair shops. We do customers, follow-up, texts, calls and websites."),
-  ("Would our shop software and your CRM share customers?", "No, there's no connection between them. We'd load your customer list once, and new people get added in ours as they call. If typing a name twice would drive you crazy, look at the add-ons your shop software sells first.")],
+  ("Would our shop software and your CRM share customers?", "No, there's no connection between them. We'd load your customer list once, and new people get added in ours as they call. It's a name, a number and a car, and in return the follow-up has somewhere to live.")],
  more=["/alternatives/tekmetric-pricing", "/alternatives/shopmonkey-pricing", "/software/auto-repair-shop-management-software", "/answering/auto-repair-answering-service", "/web-design/auto-repair-website-design", "/software/mobile-mechanic-software"],
- close=dict(h="Pick the shop software first.", p="We mean it. Once repair orders are sorted, count last month's missed calls and the work people said no to. If that number bothers you, we'll call you and show you a demo set up for a repair shop."))
+ close=dict(h="Count last month's missed calls.", p="Then add up the brakes, struts and flushes people said no to. That's work you already found. Tell us the two numbers, and we'll call you and send a demo set up for a repair shop."))

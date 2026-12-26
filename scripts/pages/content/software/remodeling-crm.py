@@ -27,7 +27,7 @@ P = dict(
     "**One invoice for the job, with a deposit and as many part payments as you want.** There's no billing by stage, so the software won't send a bill by itself when tile starts. You decide when to ask.",
     "## The Moreno bath, with the niche",
     "The contract was $17,200. The niche made it $17,840. Say they pay $4,300 down, $6,000 when the tile lands, and $7,540 at the last walkthrough. That adds up to $17,840, and after each payment you can both see what's left.",
-    "Write those three moments into your estimate, in words, before they sign. If a lender or a contract calls for formal draws with a schedule of values, buy construction software. Our page on [[/alternatives/buildertrend-alternatives|Buildertrend alternatives]] says where that line is."],
+    "Write those three moments into your estimate, in words, before they sign. Formal draws with a schedule of values are a construction platform's job, and our page on [[/alternatives/buildertrend-alternatives|Buildertrend alternatives]] says where that line is."],
    box=dict(h="On the job, start to finish", li=["The signed estimate", "Add-ons, each one approved", "Deposit and every payment", "Photos and notes from the crew", "Documents the client signed", "Each visit, and who went", "A private link where the client sees theirs"]))),
   ("steps", dict(bg="slate", h="From “we're thinking about it” to signed.", steps=[
     ("The request shows up with a name on it", "From your website form, or a call if you have the phone line. You mark how they found you, so in a year you know which yard signs worked."),
@@ -37,10 +37,10 @@ P = dict(
  ],
  faqh="Remodelers ask",
  faq=[
-  ("What is the best CRM for contractors?", "If your jobs run from three days to three months and one client can add things halfway, you want a remodeling CRM that keeps photos, add-ons and payments on one record. That's ours. If you're managing a dozen subs, selections and a lender, you want a construction platform. The [[/software/contractor-crm|contractor CRM page]] is about winning the bid in the first place."),
-  ("What is the best CRM system for construction?", "Match it to the length of your jobs. Months of schedule, bids from subs and a cost budget call for a construction system. A kitchen, two baths and a deck at once call for something your lead carpenter can learn on a Monday."),
-  ("What are the top 3 CRM platforms?", "The famous ones are made for sales teams at desks. They're good at that, and they've never heard of a punch list. For a remodeler, a better three to try is one construction platform, one field service app and one small CRM like this."),
-  ("Do you really need a CRM?", "For remodeling four houses a year, no. A folder on your phone will do. You need one around the time you say “let me find that” to a client twice in the same week."),
+  ("What is the best CRM for contractors?", "If your jobs run from three days to three months and one client can add things halfway, you want a remodeling CRM that keeps photos, add-ons and payments on one record. That's ours, for one price however big the kitchen gets. The [[/software/contractor-crm|contractor CRM page]] is about winning the bid in the first place."),
+  ("What is the best CRM system for construction?", "For remodeling, one your lead carpenter can learn on a Monday. A kitchen, two baths and a deck at once is the kind of month ours is made for: who's in which house, what got added, and who still owes. It doesn't take bids from subs or run a cost budget."),
+  ("What are the top 3 CRM platforms?", "The famous ones are made for sales teams at desks. They're good at that, and they've never heard of a punch list. Try this one with a real job instead: add a niche, get it approved, take a part payment and find the photo again."),
+  ("Do you really need a CRM?", "Around the time you say “let me find that” to a client twice in the same week, yes. Even at four houses a year, one extra that nobody signed for hurts. The $640 niche above would cover six months of the software."),
   ("Can clients follow the job?", "They get a private link with no password. They can see their visits, approve estimates, pay, and open what they signed. The daily photos stay with you unless you send them."),
   ("Can it draft an estimate from photos?", "We can turn on AI that drafts an estimate from photos. It's an extra setup. Treat it as a first draft: you check it, fix it and send it."),
   ("How do old clients get in?", "Send us the spreadsheet, or the export from what you use now. We load names, addresses and phone numbers free, and the past client who wants the upstairs bath is in there when she calls.")],

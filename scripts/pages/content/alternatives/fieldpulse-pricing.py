@@ -2,12 +2,12 @@ P = dict(
  trade="home", acc="128 204 176", want="crm", nav="FieldPulse pricing",
  hub="Priced by the seat, by quote, for a year. How to turn that quote into a per-person number you can compare.",
  title="FieldPulse Pricing: How the Seats and the Year Work | Top Shelf",
- desc="FieldPulse posts no prices. Learn how its seats, one-year term and 60-day notice work, turn a quote into a price per person, and see how Housecall Pro differs.",
+ desc="FieldPulse posts no prices. Learn how its seats, one-year term and 60-day notice work, turn a quote into a price per person, and see it next to our flat $99.",
  hero=dict(kind="pick", biz="electrical", tab="Jobs",
   h1="FieldPulse pricing is by the seat, and seats don't shrink.",
   lede="You buy a number of seats up front for the length of your contract. Take somebody off in month three and the bill stays put. FieldPulse is open about that, and about not posting a price. So before the sales call, know how to read what they send you.",
   price="**Top Shelf is $99 a month** for 1 to 10 people.", note="From FieldPulse's pricing page and terms, read December 26, 2026.",
-  pick=[dict(h="FieldPulse", price="By quote, per seat", p="A one-year term to start and no trial. Look here if your techs lose signal, or you want GPS on the dispatch screen."),
+  pick=[dict(h="FieldPulse", price="By quote, per seat", p="A one-year term to start and no trial. It shows techs by GPS on the dispatch screen and has an offline mode."),
         dict(h="Housecall Pro", price="$189 a month for 5 people", p="Posted, with 14 days to try it. The price per person is easy to work out, so use it to judge a quote."),
         dict(us=True, h="Top Shelf", price="$99 a month, 10 people or 2", p="There's no seat count until you pass ten. Leave with 30 days' notice, any month.")]),
  body=[
@@ -25,7 +25,7 @@ P = dict(
          ["Housecall Pro, paid yearly", "$149", "$29.80", "$369", "$36.90"],
          ["**Top Shelf**", "$99", "$19.80", "$99", "$9.90"],
          ["**Top Shelf with phone line**", "$198", "$39.60", "$198", "$19.80"]],
-   note="Read December 26, 2026. Look at our last row with five people: once you add the phone, we're no bargain next to Housecall Pro's plain plan. At ten, we are. We make Top Shelf, and we'd still tell you to run the division.",
+   note="Read December 26, 2026. At ten people, both of our rows come in under both of Housecall Pro's. At five, our CRM is about half its monthly plan, and adding our phone line brings us to $9 above it. We make Top Shelf.",
    src=[("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/"), ("Contractor Foreman plans", "https://contractorforeman.com/plans/"), ("Service Fusion pricing", "https://www.servicefusion.com/pricing")])),
   ("table", dict(h="The key differences between Housecall Pro and FieldPulse.", bg="blue", lede="For a crew of five. The short version: one posts a price and lets you test it, the other has an offline mode and GPS on the board.", us=2,
    cols=["FieldPulse", "Housecall Pro", "Top Shelf"],
@@ -56,11 +56,11 @@ P = dict(
  faqh="FieldPulse cost and reputation",
  faq=[
   ("Is FieldPulse a good company?", "It's candid, which counts for something: its pages say no trial and no posted price without dodging. Reviews we read are mixed. One App Store reviewer said service got much worse after signing up, and a Google Play reviewer said the Android app crashes and freezes. Those are two people. Ask to speak with a shop your size."),
-  ("How much does FieldEdge cost per month?", "FieldEdge is a separate company, and the names get mixed up often. We haven't read its pages, so we have no price for you. If a rep emails you, check which of the two it is."),
+  ("Does FieldPulse have a free trial?", "No, and its pages say so. We don't have one either, but you can click through our sample on this page before you talk to anybody. Then we call, and send a demo set up for your trade."),
   ("Is FieldPulse too expensive for a small shop?", "One Software Finder reviewer said it cost more than they'd hoped as a small business. You can't judge that without your quote. Divide it by your headcount and compare it with the table above."),
   ("Does the offline mode work?", "FieldPulse says jobs from the past week stay on the device. One Software Finder reviewer called it really limited. During the demo, have them turn the phone's signal off and open tomorrow's job."),
   ("What's included on every FieldPulse plan?", "Its Maverick AI assistant is, by its own page. Several things people assume are standard, [[/features/price-book-software|the price book]] among them, are on the add-on list. Send the rep your must-haves and ask which plan has all of them."),
   ("I'm mid-contract. When should I move?", "Find the end date, count back 60 days, and put the written notice on that day. Export your customers while you still have full access. We can load the list free and have [[/software/electrician-software|your screens ready]] for the changeover."),
-  ("Who should pick FieldPulse over you?", "Shops in rural areas or steel buildings, where a phone that works offline matters more than the price. Also anyone who wants AI to put jobs on the calendar during the call. Ours won't: it [[/answering/electrician-answering-service|takes the message]] and your office books.")],
+  ("FieldPulse or Top Shelf: how do I choose?", "Pick ours for a price you can read, no yearly term and the setup done for you. Our phone AI [[/answering/electrician-answering-service|takes the message]] and your office books the job. Pick FieldPulse if your techs spend the day in steel buildings or back roads, because ours needs a signal.")],
  more=["/alternatives/housecall-pro-pricing", "/alternatives/workiz-pricing", "/alternatives/service-fusion-alternative", "/alternatives/housecall-pro-alternative", "/features/technician-scheduling-software", "/features/price-book-software"],
- close=dict(h="Got the per-seat number?", p="Send it with your headcount, summer and winter. We'll show you both years side by side, and say so if FieldPulse is the better fit."))
+ close=dict(h="Got the per-seat number?", p="Send it with your headcount, summer and winter. We'll put both years side by side, empty winter seats and all."))

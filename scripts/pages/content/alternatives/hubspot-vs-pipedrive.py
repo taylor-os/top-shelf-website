@@ -2,10 +2,10 @@ P = dict(
  acc="150 214 150", want="crm", nav="HubSpot vs Pipedrive",
  hub="A straight pick between the two, the bill at 5 and 10 people, and a one-afternoon test.",
  title="HubSpot vs Pipedrive: Which One Fits How You Sell? | Top Shelf",
- desc="HubSpot is free for two and $20 a seat after. Pipedrive runs $14 to $79 a seat. Compare the bill at 5 and 10 people, the setup, the limits, and who should skip both.",
+ desc="HubSpot is free for two and $20 a seat after. Pipedrive runs $14 to $79 a seat. Compare the bill at 5 and 10 people, and ours at $99 flat if customers book visits.",
  hero=dict(kind="pick", biz="salon-spa", tab="Calendar",
   h1="HubSpot vs Pipedrive: do you market, or do you call?",
-  lede="If leads come to you from emails, forms and pages, take HubSpot. If you've got a list and someone works it by phone, take Pipedrive. If your customers book appointments, both will feel like the wrong shape, and that's where ours comes in.",
+  lede="HubSpot is built around emails, forms and pages. Pipedrive is built around a list that somebody works by phone. Ours is built around a calendar, for businesses whose customers book a visit and come back.",
   price="**We sell the third one, $99 a month** for up to 10 people.", note="Regular prices, read December 26, 2026, from HubSpot's pages and Pipedrive's articles.",
   pick=[dict(h="HubSpot, if you market", price="$0 for two people, then $20 a seat", p="Forms, email, web pages and contacts in one login. The free plan has no end date and holds 1,000 contacts."),
         dict(h="Pipedrive, if you call", price="$14 to $79 a seat, paid yearly", p="A board of deals you drag along, and a next step on each. It says it's for small businesses managing leads."),
@@ -27,11 +27,11 @@ P = dict(
    src=[("HubSpot CRM pricing", "https://www.hubspot.com/pricing/crm"), ("HubSpot Sales Hub", "https://www.hubspot.com/pricing/sales"), ("HubSpot limits", "https://legal.hubspot.com/hubspot-product-and-services-catalog/products"), ("HubSpot add-ons", "https://legal.hubspot.com/hubspot-product-and-services-catalog/add-ons"), ("HubSpot terms", "https://legal.hubspot.com/terms-of-service"), ("Pipedrive prices, billed yearly", "https://www.pipedrive.com/en/blog/pipedrive-vs-trello"), ("Pipedrive prices, second article", "https://www.pipedrive.com/en/blog/pipedrive-vs-pipeline"), ("Pipedrive billing", "https://support.pipedrive.com/en/article/how-does-pricing-work-in-pipedrive"), ("Pipedrive limits", "https://support.pipedrive.com/en/article/usage-limits-in-pipedrive"), ("Pipedrive automations", "https://support.pipedrive.com/en/article/automation-limits"), ("Pipedrive calling", "https://support.pipedrive.com/en/article/new-pipedrive-plans"), ("Pipedrive terms", "https://www.pipedrive.com/en/terms-of-service")])),
   ("answer", dict(h="Is Pipedrive better than HubSpot?", ps=[
     "**For a small team that sells by phone, yes.** You can explain the whole screen in one minute: deals on the left are new, deals on the right are nearly won. Automations come with Growth at $39 a seat, while HubSpot's step after Starter is $100. And there's no onboarding fee on the pages we read.",
-    "**For one or two people, no.** HubSpot is free and Pipedrive isn't. Start there and spend nothing until something hurts.",
+    "**For one or two people, no.** HubSpot is free at that size and Pipedrive isn't.",
     "**For marketing, no again.** Pipedrive sells email campaigns as an add-on on every plan, and web forms as one on Lite and Growth. HubSpot has forms and email in the same login.",
     "## Which one needs an expert?",
     "Neither, at the entry level. HubSpot Professional is the one to get help with, and HubSpot requires $1,500 of onboarding for it. On Pipedrive the work is deciding your stages. Start with about five."],
-   box=dict(h="Settle it in one line", li=["Two people and a website form: HubSpot free", "Five people on the phones: Pipedrive Growth, $195", "Ten people and a marketing manager: HubSpot Professional", "Chairs, rooms or crews to fill: neither one"]))),
+   box=dict(h="Settle it in one line", li=["Two people and a website form: HubSpot free", "Five people on the phones: Pipedrive Growth, $195", "Ten people and a marketing manager: HubSpot Professional", "Chairs or crews to fill: Top Shelf, $99"]))),
   ("steps", dict(h="Test both in one afternoon.", bg="blue", steps=[
     ("Pick ten real leads", "Take five live ones, three gone quiet and two you lost. Made-up leads make every CRM look good."),
     ("Put them in both", "HubSpot's free plan needs no card. Pipedrive's trial is 14 days, also with no card. Give each one an hour and don't watch a video first."),
@@ -41,11 +41,11 @@ P = dict(
     ("Clients come back", "Tara likes cool tones and sits with Jade every eight weeks. Three regulars are due.", "Clients"),
     ("The sale ends at the counter", "Olivia's balayage, less her $55 deposit, leaves $235 and a tip.", "Checkout"),
     ("Mornings start with gaps", "Three open slots, and two people who haven't confirmed tomorrow.", "Today")])),
-  ("rows", dict(h="Before you pick the third option.", bg="night", lede="Our limits, since we've listed everybody else's.", rows=[
-    ("We're not a sales floor tool", "There's no forecasting and no lead scoring. If you hire closers, buy Pipedrive."),
-    ("We have few connections", "No marketplace, no QuickBooks sync, no Google Calendar sync. HubSpot lists over 2,000 integrations and Pipedrive over 500."),
-    ("Salons book online, crews don't", "Salon and spa clients take an open time themselves, up to 14 days ahead. In field trades the customer sends a request and you set the visit."),
-    ("Texts need the line", "Reminders to clients go by text, so a salon should budget $198 a month for the CRM and the phone line together.")])),
+  ("rows", dict(h="How the third one works for you.", bg="night", lede="It depends a little on whether customers come to you or you go to them.", rows=[
+    ("Salons book online, crews take requests", "Salon and spa clients take an open time themselves, up to 14 days ahead. In field trades the customer sends a request and you set the visit."),
+    ("Client texts come with the phone line", "Reminders go by text, so a salon should budget $198 a month for the CRM and the line together."),
+    ("It follows visits, where the others follow deals", "You see who's coming in, who's due back and who still owes. There's no sales forecast and no lead scoring."),
+    ("It stands on its own", "The calendar, the client records and the checkout are already in it. It doesn't sync with QuickBooks or Google Calendar.")])),
  ],
  faqh="HubSpot or Pipedrive? More answers",
  faq=[
@@ -57,4 +57,4 @@ P = dict(
   ("We book appointments but aren't a salon. Does yours work?", "Yes, with a plainer version. We set up contacts, a pipeline, tasks and a link where people choose an open time, at $99. Trades that send crews get the [[/software/home-service-crm|home service setup]]."),
   ("Should I look at Salesforce too?", "If someone on staff will run it. Starter is $25 a user, and the plan with quotes and forecasts is $100. We compared it on [[/alternatives/salesforce-alternatives|the Salesforce page]].")],
  more=["/alternatives/pipedrive-alternatives", "/alternatives/hubspot-alternatives", "/alternatives/salesforce-alternatives", "/features/crm-for-small-business", "/software/spa-software", "/features/appointment-reminder-software"],
- close=dict(h="Tell us how a customer finds you.", p="Then tell us what happens next. If the answer is a sales call, we'll say HubSpot or Pipedrive. If it's a visit, we'll show you ours."))
+ close=dict(h="Tell us how a customer finds you.", p="Then tell us what happens next. If somebody sits in your chair or you show up at their door, we'll walk you through that day in ours."))

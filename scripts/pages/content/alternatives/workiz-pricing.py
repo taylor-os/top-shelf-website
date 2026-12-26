@@ -57,11 +57,11 @@ P = dict(
  faqh="More on Workiz and what it costs",
  faq=[
   ("Is Workiz a CRM?", "It has one inside. Workiz is field service software, so the customer list sits beside the schedule, estimates, invoices and a client portal. If someone tells you to get a CRM, it counts."),
-  ("How much does When I Work cost per month?", "That's a different company with a similar name. When I Work is for staff shifts and time clocks, and we haven't read its prices, so check its site. Workiz is for sending techs to customers."),
+  ("Is there a cheaper alternative to Workiz?", "Ours is $99 flat for up to 10 people. Connecteam's report puts Workiz at $229 for five, so ask for your own quote and hold the two together. Checklists, truck stock and purchase orders are in our one plan, where Workiz lists them in Ultimate."),
   ("What is Workiz Inc.?", "The company that makes the Workiz software for field service businesses. Its FAQ says it supports mid-size teams of 5 or more technicians. With one or two trucks, ask if you're the customer they had in mind."),
   ("Does the Workiz trial need a card?", "No. It's 7 days with no credit card. Seven days is short, so have your price list and a dozen real customers ready before you start it."),
   ("Is QuickBooks included?", "Workiz syncs with QuickBooks Online. Your QuickBooks bill is separate. We don't sync with QuickBooks at all, and offer [[/ledgerpro.html|LedgerPro at $50 a month]] in its place."),
   ("Why print a competitor's figure at all?", "Because you'll find it anyway, usually without being told who wrote it. Connecteam and Fieldproxy both want your business. So do we. The quote from Workiz beats all three of us."),
-  ("I already have Workiz. Should I leave?", "That's a different question, and price is only part of it. We go through the reasons on the [[/alternatives/workiz-alternative|Workiz alternative page]], including the ones we can't fix.")],
+  ("I already have Workiz. Should I leave?", "Look up your renewal date first, then your reason. The [[/alternatives/workiz-alternative|Workiz alternative page]] takes six common ones and says which we'd fix.")],
  more=["/alternatives/workiz-alternative", "/alternatives/housecall-pro-pricing", "/alternatives/fieldpulse-pricing", "/alternatives/servicetitan-pricing", "/features/dispatch-software", "/software/garage-door-software"],
  close=dict(h="Forward us the Workiz quote when it comes.", p="We'll put our number next to it, line for line, with your headcount. You'll have ours in writing the same way."))

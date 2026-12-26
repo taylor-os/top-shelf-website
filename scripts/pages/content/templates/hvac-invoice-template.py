@@ -17,6 +17,15 @@ P = dict(
             sign=["Customer signature and date", "Technician signature and date"],
             foot="Please pay by the due date above. When we add refrigerant, the type and the pounds are listed on their own line.")),
     body=[
+        ("story", dict(
+            h="Lakeview Dental, on the day it breaks",
+            lede="Find the noon job in our sample company. The invoice at the top of this page starts there.",
+            biz="hvac",
+            steps=[
+                ("It lands between two no-heat calls and dinner", "Andre has Joan Ellery and Curtis Webb without heat, then Lakeview Dental at noon with a rooftop unit tripping. You can see the squeeze before you promise anyone a time.", "Schedule"),
+                ("Three finished jobs, not paid yet", "Karen's fan motor is $612.00, Priya's thermostat $386.00 and Hal's capacitor $249.50. On paper those are three sheets under a clipboard.", "Jobs", "Today:5 + Waiting on payment"),
+                ("When another motor isn't the answer", "Kevin Park got a replacement AC priced three ways, listed here at $8,150.00. The unit's age is what starts that talk, so keep it on the record.", "Estimates", "Waiting on customers"),
+            ])),
         ("rows", dict(
             h="Boxes your general invoice doesn't have",
             lede="These six are why an HVAC bill needs its own form. Skip one and somebody climbs a ladder to find out.",
@@ -49,15 +58,6 @@ P = dict(
                 "Here the tax is on everything. Your state may treat a store and a house differently, or tax parts and not labor. The rules depend on your state and the kind of job: ask your tax person, then set the rate or type the tax as a line and leave the box at 0.",
             ],
             box=dict(h="Type these once, then save the Word file", li=["Business name, phone and email", "Contractor license number, and in Texas the TDLR notice", "Your diagnostic price", "Payment terms, home and commercial", "How long you cover labor", "Where to send a check"]))),
-        ("story", dict(
-            h="Lakeview Dental, on the day it breaks",
-            lede="Find the noon job in our sample company. The invoice at the top of this page starts there.",
-            biz="hvac",
-            steps=[
-                ("It lands between two no-heat calls and dinner", "Andre has Joan Ellery and Curtis Webb without heat, then Lakeview Dental at noon with a rooftop unit tripping. You can see the squeeze before you promise anyone a time.", "Schedule"),
-                ("Three finished jobs, not paid yet", "Karen's fan motor is $612.00, Priya's thermostat $386.00 and Hal's capacitor $249.50. On paper those are three sheets under a clipboard.", "Jobs", "Today:5 + Waiting on payment"),
-                ("When another motor isn't the answer", "Kevin Park got a replacement AC priced three ways, listed here at $8,150.00. The unit's age is what starts that talk, so keep it on the record.", "Estimates", "Waiting on customers"),
-            ])),
         ("texts", dict(
             h="The office manager never had to call", who="Northpoint Air",
             lede="She got one text when the tech left for her building and one with the bill.",

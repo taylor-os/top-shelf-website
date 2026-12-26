@@ -1,11 +1,11 @@
 P = dict(
  acc="170 215 130", want="crm,phone", phone=True, nav="Call forwarding for business",
- hub="The free codes your phone company already gives you, and a ring order for when one cell isn't enough.",
+ hub="A ring order that tries the office and two trucks before it takes a message, plus the free codes your phone company has.",
  title="Call Forwarding for Business: Free Codes and Ring Order | Top Shelf",
  desc="Forward business calls free with a code from your phone company. If one cell isn't enough, ring your crew in order and get a message when nobody can pick up.",
  hero=dict(kind="call", biz="Cedar & Sod",
   h1="Call forwarding for business that has a plan B.",
-  lede="Sending calls to one cell is usually free. Your phone company has a code for it, and the codes are right below. What it can't do is try the next person when you're running a mower. This lawn company rings two trucks in order, and here's what happens when neither one can answer.",
+  lede="This lawn company's line rings two trucks in order, so a call has somewhere to go when the first person is running a mower. Here's what happens when neither one can answer. The free codes for sending calls to a single cell are right below.",
   price="**$198 a month** for the ring order, the message and the CRM it lands in.",
   takes=[
    dict(tab="Both trucks busy", when="10:20 AM", title="Wants mulch before Saturday", sub="Rang Marco, then Shawna, then this", lines=[
@@ -26,11 +26,11 @@ P = dict(
          ["Turn it off", "*73", "##21# or ##61#"],
          ["See where missed calls go when your phone's off", "Ask the company", "*#62#"]],
    src=[("Verizon", "https://www.verizon.com/support/call-forwarding-faqs/"), ("T-Mobile", "https://www.t-mobile.com/support/plans-features/self-service-short-codes")], note="Usually no extra charge for the code, but the forwarded call can use minutes. Call your own number from another phone right after. A wrong digit sends your customers to a stranger.")),
-  ("answer", dict(h="When is the free code enough?", ps=[
-    "When one person answers and one phone is all you need to reach. Going on vacation, moving offices, landline in an empty shop: dial the code and you're done. Don't pay us for that.",
-    "It stops being enough when you hire. A code sends the call to one place. If that person's on a roof or already talking, the caller gets a voicemail with that person's first name on it, and nobody else at the company knows the phone rang.",
+  ("answer", dict(h="When does a forwarding code stop being enough?", ps=[
+    "When you hire. A code sends the call to one place. If that person's on a roof or already talking, the caller gets a voicemail with that person's first name on it, and nobody else at the company knows the phone rang.",
     "## The test",
-    "Look at last week's calls to your business number. If somebody returned every one the same day, keep the code. If you're finding out about calls on Monday that came in Thursday, you need a second and third place for them to go."],
+    "Look at last week's calls to your business number. If you're finding out on Monday about calls that came in Thursday, you need a second and third place for them to go, and a list that shows who's still waiting.",
+    "For one person and one phone, a vacation say, the code does the job."],
    box=dict(h="What a code won't do", no=True, li=["Try a second person", "Follow your hours or holidays", "Show who's calling and what job they're on", "Tell the office a call was missed", "Keep the crew's cell numbers private when they call back"]))),
   ("rows", dict(h="A ring order for two trucks.", lede="This is Cedar & Sod's on a weekday. You'd swap in your own names.", rows=[
     ("First, the office computer", "Ben sees who it is and what's booked for them. Most calls end here, and nobody on a mower gets bothered."),
@@ -48,11 +48,11 @@ P = dict(
  faq=[
   ("What is the difference between *71 and *72?", "On phone companies that use both, *72 sends every call and your phone doesn't ring. *71 lets your phone ring first and forwards only the calls you miss. Dial *73 to stop either one."),
   ("What is *#62*?", "On many cell plans, *#62# shows the number your calls go to when your phone is off or has no signal. It's normally your voicemail. If you see a number you don't know, call your phone company."),
-  ("What does *77 do on your phone?", "On a lot of home and office lines it blocks callers who hide their number, and *87 turns that off. Think twice before using it at work, because some good customers hide theirs."),
-  ("Does *67 still work when calling a business?", "On most phones, yes. It hides your number from normal caller ID for that one call. It doesn't hide it from your phone company, and toll-free numbers can often still see it."),
+  ("How long does each phone ring?", "You set it, up to a minute a step. Around 20 seconds gives a person time to pull off a glove without the caller giving up."),
+  ("Can my crew stop calls during a job?", "Yes. Each person can pause their own ringing, and calls skip them and go to the next name. When they're done, they turn it back on."),
   ("Can I forward my current number to yours without moving it?", "Yes. Dial your company's code and send calls to the new line. You'd pay both bills, but it's a good way to try us before you [[/business-phone/business-phone-number|move the number]]."),
   ("Can calls go to someone outside the company?", "Yes. A step can forward to any US number, like a partner who covers your Sundays."),
   ("Can callers choose who they reach?", "Yes, with a short menu in front of the ring order. We wrote three you can copy on [[/business-phone/auto-attendant|auto attendant]]."),
   ("Do I have to use the AI at the end?", "No. End with voicemail and your 1,000 talk minutes become 2,000 for the same $99. You can also turn on [[/business-phone/missed-call-text-back|a text back for missed calls]].")],
  more=["/business-phone/auto-attendant", "/business-phone/business-phone-line", "/business-phone/missed-call-text-back", "/answering/landscaping-answering-service", "/business-phone/business-phone-app", "/answering/electrician-answering-service"],
- close=dict(h="Who should it ring first?", p="Send us the names in order and who covers for whom. If the free code will do, we'll say so and tell you which one to ask your phone company for."))
+ close=dict(h="Who should it ring first?", p="Send us the names in order and who covers for whom. We'll build the ring order on a demo line, so you can call it and hear where you end up."))

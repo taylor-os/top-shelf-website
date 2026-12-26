@@ -1,11 +1,11 @@
 P = dict(
  acc="196 122 112", want="crm", trade="auto", nav="Shopmonkey pricing",
- hub="Basic, Clever and Genius for five and ten people, the add-ons that double the bill, and four other places to look.",
+ hub="Basic, Clever and Genius for five and ten people, the add-ons that double the bill, and what our CRM does for the follow-up part.",
  title="Shopmonkey Pricing With the Extra Users Added | Top Shelf",
- desc="Shopmonkey pricing is $239, $399 or $499 a month with 3 to 5 users in it. See each plan for 5 and 10 people, the add-ons, and where our $99 CRM does and doesn't fit.",
+ desc="Shopmonkey pricing is $239, $399 or $499 a month with 3 to 5 users in it. See each plan for 5 and 10 people, the add-ons, and how our $99 CRM handles follow-up.",
  hero=dict(kind="app", biz="auto-repair", tab="Texts",
   h1="Shopmonkey pricing, once your whole shop logs in.",
-  lede="The three plans come with three, four or five users. Most shops have more people than that, so we did the adding. Shopmonkey runs repair orders and we don't. If you're only paying it for texts and follow-up, though, keep reading.",
+  lede="The three plans come with three, four or five users. Most shops have more people than that, so we did the adding. Shopmonkey runs the repair orders. We handle what happens around them, the missed calls and the follow-up, and that's what its two priciest add-ons are for.",
   price="**Our CRM is $99 a month** for up to 10 people. Texts and calls add $99.",
   note="Free setup, no contract. The sample's Repairs tab comes with our car dealer setup, so a repair shop wouldn't have it."),
  body=[
@@ -20,7 +20,7 @@ P = dict(
          ["Texting customers", "Unlimited", "Unlimited", "Unlimited", "Phone line, $99, with 2,000 texts"],
          ["Phone number built in", "Yes", "Yes", "Yes", "With the phone line"],
          ["What it's for", "Running the shop", "Running the shop", "Running the shop", "Customers and follow-up. **No repair orders**"]],
-   note="Read December 26, 2026. The yearly rows keep extra users at $20, since we didn't see a yearly price for them. Top Shelf is our own product, and it does a different job, so don't pick on this table alone.",
+   note="Read December 26, 2026. The yearly rows keep extra users at $20, since we didn't see a yearly price for them. Top Shelf is our own product, and it works beside a shop system, so read the last row before the first.",
    src=[("Shopmonkey pricing", "https://www.shopmonkey.io/pricing")])),
   ("table", dict(h="A shopping cart with everything in it.", bg="brown", lede="Say ten people on Clever, and you tick each box the salesperson mentions.",
    cols=["Each month", "Running total"],
@@ -33,11 +33,11 @@ P = dict(
    note="Read December 26, 2026. You may not need any of these. Texting and email are already in the plan, so try those for a month before you add CRM Essentials.",
    src=[("Shopmonkey add-ons", "https://www.shopmonkey.io/pricing"), ("Concierge", "https://www.shopmonkey.io/product/automotive-marketing/concierge")])),
   ("answer", dict(h="What are some alternatives to Shopmonkey?", ps=[
-    "**Tekmetric** is the closest one we've read. It's $199, $349 or $439 for the shop, with no charge per user. Two-way texting starts on the $439 plan. We compare them for a four-bay shop on [[/alternatives/tekmetric-vs-shopmonkey|Tekmetric vs Shopmonkey]].",
+    "**Shopmonkey for the cars, ours for the phone.** Basic for five is $279 and our CRM with a phone line is $198, so $477. The same Basic plan with Concierge and CRM Essentials is $777. The catch is that the two systems don't share customers, and Concierge books appointments, where ours only takes a message.",
+    "**Tekmetric** is the closest match for the whole shop system. It's $199, $349 or $439 for the shop, with no charge per user. Two-way texting starts on the $439 plan. We compare them for a four-bay shop on [[/alternatives/tekmetric-vs-shopmonkey|Tekmetric vs Shopmonkey]].",
     "**A smaller Shopmonkey plan** costs you nothing to try. If you're on Genius for its five users, Basic with two extra is $279. Ask what features you'd give up.",
-    "**A paper repair order and a CRM** still works in a one or two-bay shop. You can start with [[/templates/auto-repair-invoice-template|our free invoice template]].",
-    "**Shopmonkey for the cars, ours for the phone.** Basic for five is $279 and our CRM with a phone line is $198, so $477. The same Basic plan with Concierge and CRM Essentials is $777. The catch is that the two systems don't share customers, and Concierge books appointments, where ours only takes a message."],
-   box=dict(h="Don't leave Shopmonkey for us if", no=True, li=["You need repair orders and estimates with labor built in", "Your techs do inspections on a tablet", "You order parts from the same screen", "You want an AI that puts cars on the calendar", "One login for everything matters most"]))),
+    "**A paper repair order and a CRM** still works in a one or two-bay shop. You can start with [[/templates/auto-repair-invoice-template|our free invoice template]]."],
+   box=dict(h="What stays in your shop software", no=True, li=["Repair orders, and estimates with labor built in", "Digital inspections", "Ordering parts"]))),
   ("story", dict(biz="auto-repair", h="Follow-up, without the $349 add-on.", lede="Here's what our CRM does at Apex, a sample shop. Ignore its repairs board, which belongs to our car dealer setup. We'd build you a board of cars and what each is waiting on.", steps=[
     ("Everyone who owes you an answer", "Alicia's Volvo is waiting on her okay. Priya's Q5 is done and she hasn't come for it. Names on the left, cars next to them.", "Customers"),
     ("Today's calls to make", "Tell Keisha her estimate before anyone turns a wrench. Ask Ed about his balance. Order Shawna's rear pads. Each one has a person and a day.", "Tasks"),
@@ -53,11 +53,11 @@ P = dict(
  faqh="Shopmonkey questions",
  faq=[
   ("Is Shopmonkey free?", "No. Plans start at $239 a month, or $215 a month paid yearly. The pricing page offers a demo, and we didn't see a free trial or a free plan there on December 26, 2026."),
-  ("What is the most affordable software for auto repair shops?", "Of the two we've read closely, Tekmetric Start at $199 a month has the lowest printed price, and it doesn't go up with headcount. If you need texting in the shop system, Shopmonkey Basic is lower until you pass 13 people."),
+  ("What is the most affordable software for auto repair shops?", "Of the two shop systems we compare, Tekmetric Start at $199 a month has the lowest printed price, and it doesn't go up with headcount. If you need texting in the shop system, Shopmonkey Basic is lower until you pass 13 people."),
   ("What are the benefits of using Shopmonkey?", "Texting and email are unlimited on every plan, a phone number and call forwarding are built in, and it says it suits everything from single-bay shops to 100 locations or more. The AI phone add-on has a printed price, and we didn't find one for Tekmetric's."),
   ("How much are extra users on Shopmonkey?", "$20 a month each, past the three, four or five that come with the plan."),
   ("What does it cost to switch to Shopmonkey?", "Moving your data is listed at $500, one time. A card reader is $299 plus $10 a month. Ask if training is included."),
-  ("Does Top Shelf do digital inspections?", "No. If a customer needs to see a photo of the worn pad next to an approve button, buy shop software. With our phone line you can text a photo and get a yes back, but it's a conversation, and it isn't a report."),
+  ("Can I text a customer a photo of a worn pad?", "Yes, with our phone line. Send the picture, ask for the okay, and the answer stays on that customer's record. It's a conversation, so a formal inspection report would still come from your shop software."),
   ("Do you have a contract like theirs?", "No contract. It's by the month with 30 days' notice, and your customer list goes with you for free.")],
  more=["/alternatives/tekmetric-vs-shopmonkey", "/alternatives/tekmetric-pricing", "/software/auto-repair-shop-management-software", "/templates/auto-repair-estimate-template", "/answering/auto-repair-answering-service", "/features/crm-with-invoicing"],
- close=dict(h="Which add-on were you about to buy?", p="Tell us before you sign. If it's the AI phone or the follow-up one, we may do enough of it for less. If it's about repair orders, we'll send you back to Shopmonkey."))
+ close=dict(h="Which add-on were you about to buy?", p="Tell us before you sign. If it's the AI phone or the follow-up one, we'll show you what ours does with the same missed call and the same declined job, at our price."))

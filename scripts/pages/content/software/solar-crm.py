@@ -21,7 +21,7 @@ P = dict(
          ["Power company", "The power company", "Ask weekly, and tell the homeowner even if the answer is “not yet”"],
          ["Switched on", "Nobody", "Ask for a review, and who on the street has been asking about it"]],
    note="We turn on this board and build it for you with your own stage names. It sits next to your schedule, estimates and bills. It's a board, tasks and notes. It doesn't connect to a city's permit site or a power company, so a person looks it up and moves the card.")),
-  ("story", dict(biz="solar", h="Rob's on a roof. Pete still wants a battery.", lede="Sunfield Solar is a sample we made. There's no ready-made solar version to switch on. We start from our home service setup and fit it to solar for you, at the same $99.", steps=[
+  ("story", dict(biz="solar", h="Rob's on a roof. Pete still wants a battery.", lede="Sunfield Solar is a sample we made. We start from our home service setup and fit it to solar for you, at the same $99.", steps=[
     ("The new one and the undecided one", "Howard Lin wants a quote and owns his home. Pete Lawson has a $24,600 proposal and just asked about adding a battery. Two calls, both before lunch.", "Today", "Needs attention + Follow up"),
     ("Wade's three roofs", "South roof at the Hollis place, a shade check for Dana Reyes, a battery wall for Marta Quinn. Janelle goes over Pete's proposal at 9:00 while Rob's crew hangs panels. With the phone line, a reminder text goes out the day before each visit.", "Schedule"),
     ("What's out, in dollars", "Two proposals, $44,450 between them. Under those is Whitman, approved at $22,300, which is why there's a crew out today.", "Estimates"),
@@ -43,8 +43,8 @@ P = dict(
     "**It's one page for each home, from the first call to the day it's switched on: who they are, what the survey found, what you quoted, what's been approved and who does what next.** A CRM for solar has to put up with months of waiting, where most sales tools assume the job is over at the signature.",
     "It isn't the design program. That one lays out panels on a roof picture and works out what they'll make. Installers usually need both.",
     "## The best CRM for solar companies",
-    "If you want design, proposal and customer in one login, look at software made only for solar. OpenSolar and Scoop Solar are two names you'll run into. We haven't priced either. If you like your design tool and keep losing track of people, a flat-priced CRM next to it is the smaller change. You'd type the system size and price into ours."],
-   box=dict(h="Ours doesn't", no=True, li=["Lay out panels or measure shade", "Predict savings or production", "File permits or power company forms", "Set up loans or leases", "Connect to companies that sell leads", "Bill by stage on its own"]))),
+    "If you like your design tool and keep losing track of people, one that sits beside it. Ours does that at a flat price: type in the system size and the total, and the permit, the photos and the next call follow that home until it's on. If you'd sooner have design and customer in one login, OpenSolar and Scoop Solar are two solar-only names to ask."],
+   box=dict(h="What it doesn't do", no=True, li=["Lay out panels or measure shade", "Predict savings or production", "Set up loans or leases", "Connect to companies that sell leads", "Bill by stage on its own"]))),
   ("rows", dict(h="Four kinds of lead who go quiet.", bg="blue", lede="They cost too much to forget. Each one needs a different push. Texting them takes the phone line, $99 a month more. Email doesn't.", rows=[
     ("Wrote in on your website at 11 PM", "The home screen shows new website leads and how long each has waited. Start at the top."),
     ("“After we do the roof”", "Tag it. Ask what month, then put a task in that month. The roofer they pick may send you the next one."),
@@ -54,9 +54,9 @@ P = dict(
  ],
  faqh="Solar installers want to know",
  faq=[
-  ("What is the 33% rule in solar panels?", "People usually mean sizing the panels up to a third bigger than the inverter. A 7.5 kW inverter would go with about 10 kW of panels. It's a rule of thumb. The inverter's own data sheet and your power company have the last word."),
+  ("Can the crew see the survey photos on install day?", "Yes. The photos stay on the job, so the panel label, the shaded corner and the way into the attic are on the installer's phone. Each person sees the jobs he's on, and the office sees all of them."),
   ("What are the top 3 CRM systems?", "Salesforce, HubSpot and Pipedrive are the names everybody knows. All three can hold a solar pipeline if someone on your side builds and minds it. We build yours and it's in the price. See [[/features/custom-crm|what we change]] and what we don't."),
-  ("Can it track permits?", "As a stage, a date and a task, yes. You'd have a field for the permit number and one for the day it was filed. It can't check the city's website for you."),
+  ("Can it track permits?", "As a stage, a date and a task, yes. You'd have a field for the permit number and one for the day it was filed, plus the Monday task that tells somebody to look it up."),
   ("Can homeowners approve a proposal online?", "Yes, from a link, with each line and the total on it. They type their name and check a box. Put the battery in as a second choice, so they can see the price both ways."),
   ("How do we take a deposit and the rest later?", "Ask for the deposit by email, or by text with the phone line, and they pay by card from the link. The rest stays on the job's one bill. They can pay it in parts, and you decide when to ask. For a sum that size, ask us for the card rates first."),
   ("What does it cost if we want calls and texts too?", "$198 a month for up to 10 people. That's $99 for the CRM and $99 for the phone line, with an AI receptionist that takes messages. Listen in on [[/answering/solar-answering-service|three solar calls]]."),

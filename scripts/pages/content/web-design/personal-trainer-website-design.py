@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="trainer",
   h1="Personal trainer website design for people scared of gyms.",
   lede="Your next client hasn't worked out in nine years. He found you on Instagram, liked four posts, and now wants to know what it costs and whether he'll feel stupid. A link in your bio should lead somewhere that answers both.",
-  price="**$499 one time.** You own it, even if you change gyms."),
+  price="**$499 one time.** You own it, even if you change gyms. Hosting is a separate bill from the company that does it, and we don't add one."),
  body=[
   ("story", dict(site="trainer", h="Coach Dee's page, top to bottom.", lede="Dee Lawson and Groundwork Training are made up. The order of the page is the part to steal.", steps=[
     ("Strong enough for what?", "“For your life.” It's about carrying groceries and picking up grandkids, so a beginner feels invited. Say who you train and where in the next line.", "[data-sec=hero]"),
@@ -49,7 +49,7 @@ P = dict(
   ("How much should a personal trainer pay for a website?", "Less than a month of what your clients bring in, if you can manage it. Ours is $499 once, then hosting and a web address paid to those companies. Building it yourself costs less in cash and more in evenings. The [[/guides/how-much-does-a-website-cost|cost guide]] has current prices."),
   ("Isn't Instagram enough?", "It's good at getting noticed and bad at answering questions. People can't find your prices under two hundred reels. Send your bio link to a page with the first session, the packs and a form."),
   ("Should I put my prices online?", "Yes, or at least a first session and a starting price. The people who can't afford you find out quietly. The rest arrive having already said yes to the number."),
-  ("Can clients buy a session pack on the site?", "We can put a button on it that opens the payment page you use now. If you run our CRM with card payments connected, you can make an invoice with a pay link and send it to the client. We don't sell software that counts down a pack."),
+  ("Can clients buy a session pack on the site?", "We can put a button on it that opens the payment page you use now. If you run our CRM with card payments connected, you can make an invoice with a pay link and send it to the client."),
   ("Can people grab a training time from the page?", "The form asks and you confirm. If you use a booking app, we'll link its page to the button. With the CRM, we can set up a booking link for first sessions that shows only the hours you open."),
   ("I train people online. Does website design for personal trainers still cost the same?", "Same $499. The page changes, though. It needs how check-ins work, what you need from them, how fast you reply and which time zone you're in, since nobody can come look at your gym."),
   ("What if I move to a different gym?", "It's your site on your web address, so it moves with you. The address, the parking note and the photos will need changing, and the page your clients have bookmarked stays the same.")],

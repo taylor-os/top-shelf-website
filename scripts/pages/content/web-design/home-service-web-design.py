@@ -47,7 +47,7 @@ P = dict(
  ],
  faq=[
   ("How much for web design services?", "Ours is $499, once. You pay hosting and the web address yourself. The [[/guides/how-much-does-a-website-cost|website cost guide]] has other companies' prices with the date we read them."),
-  ("Can I do my own web design from home?", "Yes, plenty of owners do, with Wix or Squarespace and a few free evenings. The layout goes quicker than you'd expect. The words, the photos and the phone version are where the evenings go."),
+  ("Can I do my own web design from home?", "You can, and the layout goes quicker than you'd expect. The words, the photos and the phone version are where the evenings go. Hand it to us for $499 and your part is a phone call, some pictures off your truck's camera roll and a yes on the draft."),
   ("Can customers book a visit from the website?", "They send a request with the problem and the times that work. You confirm. We leave the last word to your office because only your office knows the morning job is running long."),
   ("Can my Google reviews show up on the site by themselves?", "We don't offer a live feed. We put a few of your real reviews on the page and link to your Google profile, where people can read the rest and see that nobody edited them."),
   ("Should I list every town I'll drive to?", "List the ones you like working in. A town page is worth having when you can say something about jobs you've done there. Thirty copies of the same page with the name swapped is the sort of thing Google has rules against."),

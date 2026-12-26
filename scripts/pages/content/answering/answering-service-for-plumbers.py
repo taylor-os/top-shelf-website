@@ -45,11 +45,11 @@ P = dict(
     ("The old jobs are there too", "Open Pat Sullivan and you'll see a 40 gallon gas heater from 2014, the shut-off on the left side of the garage, and four before and after photos from August. We add fields like heater age when we set you up.", "Customers", "open"),
     ("The trip charge goes on the bill", "Keep it in your price book as its own item and add it to the invoice. The list shows who paid by card, who paid by text and who still owes.", "Invoices")])),
   ("answer", dict(h="AI or a live answering service for a plumbing company?", ps=[
-    "Go live if you want somebody to calm people down, quote your trip charge and put the call on your board at 2 AM. Those services usually charge for the time or the calls you use.",
-    "Go with ours if you'd call the customer back yourself anyway and you just need the call caught.",
+    "If you'd call the customer back yourself anyway, you need the call caught and written down. That's what ours does, and the message lands in the same app you book and bill from.",
+    "A live service is the better fit if you want somebody to calm people down and put the call on your board at 2 AM. Those usually charge for the time or the calls you use.",
     "## What does an answering service cost a plumber?",
     "Ours is $198 a month with the CRM, for up to 10 people. That includes 250 AI minutes, around 80 calls at three minutes each, then 10¢ a minute. For how the others charge, see [[/business-phone/answering-service-cost|what an answering service costs]]."],
-   box=dict(h="It won't do these", no=True, li=["Quote your call-out fee or an hourly rate", "Walk someone through a shut-off", "Promise a plumber by a certain time", "Put the job on your schedule", "Speak anything but English"]))),
+   box=dict(h="What it leaves to you", no=True, li=["Your call-out fee and hourly rate", "What time a plumber will be there", "Putting the job on the schedule", "Callers who don't speak English"]))),
   ("rows", dict(h="Calls only a plumbing shop gets.", lede="Written down, each one tells you what to do next.", rows=[
     ("The cafe with a slow grease line", "They open at 11. The message says so, and that decides where your drain tech goes first."),
     ("The agent with an inspection report", "Eleven small plumbing items and a closing date. She gives the list and the date, and you call back with a price for all of it."),
@@ -60,9 +60,9 @@ P = dict(
  faqh="What plumbers want to know",
  faq=[
   ("Is there an AI receptionist for plumbers that knows plumbing?", "You tell it what you do, like drains, water heaters and repipes, along with your hours and the towns you cover. It won't guess at the problem. It writes down what the caller says."),
-  ("What is a normal call out charge for a plumber?", "It depends on your town, the hour and whether you credit it toward the repair. The AI never gives a number. It takes the caller's name and tells them someone will go over it, so the price comes from you."),
-  ("How much is a plumber service call per hour?", "Some shops charge by the hour and plenty have gone to flat prices by the job. Whichever you do, keep it in the price book in the [[/software/plumbing-crm|plumbing CRM]] so everybody on the crew quotes the same thing."),
-  ("Do answering services still exist?", "Yes, with people and now with AI. What's changed is where the message goes. Ours goes on the customer's record and makes a call-back task."),
+  ("Can callers hear my trip charge before they leave a message?", "If you want them to. Say it in the recording that plays first, along with whether you credit it toward the repair. The AI won't quote anything itself, so the only price they hear is the one you recorded."),
+  ("What else do we get besides the phone?", "The [[/software/plumbing-crm|plumbing CRM]]: the schedule, estimates customers approve by link, a price book so the whole crew quotes the same thing, and invoices with a pay link. Your whole shop is on it for the one price."),
+  ("Where does the message end up?", "On the customer's record, with a call-back task that stays open until somebody marks it done. Nobody has to remember a sticky note from Saturday."),
   ("Can it cover nights only?", "Yes. Set your hours, and calls take a different path after you close. During the day your phones ring first. More on that [[/business-phone/after-hours-answering-service|here]]."),
   ("Can a caller get past it to a real plumber?", "If you give them an extension. Pressing it rings that person's phone. Asking the AI to transfer them won't work."),
   ("Do we have to change the number on our trucks?", "No. We move your number to the new line and handle the texting registration.")],

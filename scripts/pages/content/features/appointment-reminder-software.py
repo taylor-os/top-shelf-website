@@ -1,11 +1,11 @@
 P = dict(
  acc="255 196 104", want="crm,phone", phone=True, nav="Appointment reminder software",
- hub="Four reminder texts, word for word, when each one goes, and the trades we can't do this for yet.",
+ hub="Four reminder texts, word for word, when each one goes, and what you can change.",
  title="Appointment Reminder Software for Salons and Trades | Top Shelf",
- desc="Reminder texts that go out by themselves for salons and home service companies. Read all four, see when they send, and find out which businesses should look elsewhere.",
+ desc="Reminder texts that go out by themselves for salons and home service companies. Read all four word for word, see when each one sends, and see who still hasn't answered.",
  hero=dict(kind="app", biz="salon-spa", tab="Today",
   h1="Appointment reminder software that watches tomorrow for you.",
-  lede="Fifty visits today, and two people haven't confirmed for tomorrow. Those two are the only ones the front desk has to chase. It's automatic for salons, spas, barbers and home service companies. If that isn't you, read the box further down before you call us.",
+  lede="Fifty visits today, and two people haven't confirmed for tomorrow. Those two are the only ones the front desk has to chase. It's automatic for salons, spas, barbers and home service companies.",
   price="**$198 a month** for up to 10 people. The $99 phone line sends the texts and the $99 CRM holds the calendar."),
  body=[
   ("rows", dict(h="All four texts, word for word.", bg="brown", lede="Two for a chair and two for a house call. These are close to what we start you with, and you can rewrite them.", rows=[
@@ -34,9 +34,9 @@ P = dict(
     "The one that's already holding your calendar. A reminder app that sits beside your schedule has to be told every time a visit moves, and the day somebody forgets is the day it reminds a client about the wrong time.",
     "So start from what you use to book. If it sends reminders, turn them on tonight. If you're shopping, look for three things: it reads the real calendar, a person can reply, and you can see who hasn't answered.",
     "## What is the best free reminder app?",
-    "For a business that takes bookings, look at Square Appointments. Its free plan lists reminders and a booking site. For your own dentist visit, the calendar on your phone is plenty."],
-   box=dict(h="We can't send automatic reminders for", no=True, li=["Dental, medical and vet offices", "Therapists and chiropractors", "Law and accounting firms", "Photographers and tutors", "Car lots and real estate agents"]))),
-  ("table", dict(h="If reminders are all you need, don't pay us.", lede="One person who only wants bookings and reminders can do that for free. From Square's own page. Read December 26, 2026.", us=1, bg="blue",
+    "A free plan can carry one person with a short book. What a team needs is the list of who hasn't answered, on a screen everybody can see, and that's what you'd be paying for. The two are side by side below."],
+   box=dict(h="Comes with the reminders", li=["A calendar with everybody's day on it", "Replies in one thread the whole team reads", "For salons, a mark on every visit that isn't confirmed", "A link for the customer to move their own visit", "Deposits, for salons that turn them on"]))),
+  ("table", dict(h="A free plan next to ours.", lede="Square's covers one person and one chair. Ours adds the shop phone, the shared inbox and up to ten people. Square's side is from its own page, read December 26, 2026.", us=1, bg="blue",
    cols=["Square Appointments, Free plan", "Top Shelf"],
    rows=[["Monthly price", "$0 per location", "$198, up to 10 people"],
          ["Reminders and online booking", "Listed on Free", "Yes for salons. Home services get reminders and a request form"],
@@ -48,12 +48,12 @@ P = dict(
  ],
  faqh="About reminders",
  faq=[
-  ("What is the best app for reminders for appointments?", "If clients book with you by stylist and time, one built for salons. If you drive to people, one that sends a window and an on-the-way text. Ours does both of those. It doesn't do clinics or offices."),
-  ("What is the best app for scheduling reminders?", "For a one-time text to one person, your phone can probably schedule it already. You want software once there are more visits than you'd remember to text."),
+  ("What is the best app for reminders for appointments?", "If clients book with you by stylist and time, one built for salons. If you drive to people, one that sends a window and an on-the-way text. Ours does both of those."),
+  ("What is the best app for scheduling reminders?", "One that's tied to your calendar, so nobody has to type a reminder at all. You want that once there are more visits than you'd remember to text. For a single message to one person, your phone can probably schedule it already."),
   ("Do reminders stop no-shows?", "They help with the people who forgot. They do nothing for the ones who changed their mind. For those, [[/features/text-to-pay|text a deposit link]] when they book, or keep a card on file."),
   ("Can people reply to the reminder?", "Yes. It comes from your business number, so a reply lands in the same thread your team reads. More on that at [[/business-phone/two-way-texting|two-way texting]]."),
   ("Can I set a longer notice for long appointments?", "Not by service. You set one timing for the whole shop. If color clients need two days' warning, set the first reminder to 48 hours and everybody gets it then."),
   ("When can I start sending texts?", "After your business is registered for texting. We fill in the filing with you at no charge. The phone carriers approve it on their own schedule, so we don't promise a date."),
-  ("What about a dental office?", "Not from us, not automatically. You could have the calls, the texts and a booking link, but the reminders would be sent by hand. Look for software made for dental offices.")],
+  ("What about a clinic, a law office or a car lot?", "The automatic reminder is only for salons and home services. A dental, medical, vet, law or accounting office, a photographer, a car lot or a real estate agent would send reminders by hand, from the same number and the same thread as their other texts. Offices also get a link where people pick an open time.")],
  more=["/software/spa-software", "/software/barber-shop-software", "/answering/salon-answering-service", "/business-phone/two-way-texting", "/features/text-to-pay", "/software/home-service-crm"],
  close=dict(h="Send us tomorrow's schedule.", p="Black out the names if you like. We'll set it up in a demo and show you who'd get which text, and when."))

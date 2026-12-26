@@ -1,6 +1,6 @@
 P = dict(
  acc="176 172 228", want="crm", nav="CRM for photographers",
- hub="Inquiry to booked date in six stages, one family's four years of shoots, and when HoneyBook or Dubsado is the better buy.",
+ hub="Inquiry to booked date in six stages, one family's four years of shoots, and one lead from Saturday's form to a paid deposit.",
  title="CRM for Photographers: Inquiry to Shoot Day | Top Shelf",
  desc="A CRM for photographers who answer inquiries between shoots. Dates, deposits, shot notes and past sessions on one client. $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="events", tab="Customers",
@@ -9,10 +9,10 @@ P = dict(
   price="**$99 a month** for up to 10 people: shooters, editors and whoever runs the studio.",
   note="There's no photographer version to switch on. We fit one to your studio, free. The sample is a wedding venue, because its couples are your couples."),
  body=[
-  ("pick", dict(h="Find your studio first.", pick=[
-    dict(h="You work alone", price="Dubsado Starter, $35 a month", p="Contracts, invoices and forms for your clients, and room for three helpers. If you mostly need paperwork signed, start here. Read December 26, 2026."),
-    dict(h="Two of you, shooting sessions", price="HoneyBook Essentials, $59 a month", p="Contracts, automations and a scheduler for up to 2 team members. It has a 30-day trial, so you'll know before you pay. Read December 26, 2026."),
-    dict(us=True, h="A studio with a team and a phone", price="Top Shelf, $99 a month", p="Several people answering, past clients worth calling, and inquiries that come by phone as much as by form. We set it up. You send contracts from another tool.")])),
+  ("pick", dict(h="What a studio pays us.", pick=[
+    dict(us=True, h="The board, the clients and the bills", price="$99 a month", p="Every inquiry with a date, a next step and a name on it. Past clients you can look up by family. Invoices with a pay link. One price for one shooter or ten people."),
+    dict(us=True, h="With a phone that gets answered", price="$198 a month", p="Adds texting from the studio's number and an AI receptionist. A bride's mother calls during the ceremony, and you come out to a name, a number and what she wanted."),
+    dict(us=True, h="Setup, done for you", price="$0", p="We build your six stages in your words, add the fields for date, location and family list, and load the people you've already photographed.")])),
   ("table", dict(h="From “are you free June 12?” to a booked shoot.", lede="Six stages on a board. We build it with your words, and a task goes with each one so the card doesn't sit there.", bg="slate",
    cols=["What you're waiting for", "What to do about it"],
    rows=[["New inquiry", "You", "Answer today. If you're shooting, a text we set up with you can go out when the form comes in"],
@@ -32,7 +32,7 @@ P = dict(
   ("story", dict(biz="events", h="Borrow a venue's desk for a minute.", lede="Saffron & Slate books weddings the way you do: ask, hold, deposit, details, day. Read “tour” as “first call.” Skip the sample's Schedule, Bookings and Estimates tabs, because a studio's account doesn't have those.", steps=[
     ("Who needs you before the shoot", "Jocelyn Weir called about an October wedding. Corinne has a question. Everett Langley's $19,470 is still open. Three names, and you could get to all of them before you pack the car.", "Today", "Needs attention + Follow up"),
     ("The card behind the couple", "Naomi's shows the date, 112 guests and what's due when, with her $3,500 deposit underneath. On yours, menu becomes locations and head count becomes the family list.", "Customers", "open"),
-    ("The small question at 7:10", "Corinne wants to know if her mom can come too. It's in an inbox the whole office shares, so your associate could answer it while you're on a shoot. Texts take the phone line, $99 more.", "Inbox", "list"),
+    ("The small question at 7:10", "Corinne wants to know if her mom can come too. It's in an inbox the whole office shares, so your associate could answer it while you're on a shoot.", "Inbox", "list"),
     ("Whose deposit is in", "Malik Easton's $4,500 is due today. Corinne's $5,000 came in from a text. On a studio's bill, give hours, second shooter, album and travel a line each, and people argue less about the total.", "Invoices")])),
   ("texts", dict(who="Your studio", flip=True, h="One lead, eight days, booked.", lede="Nobody here is pushy. Somebody just kept the next step moving.", msgs=[
     ("wh", "Saturday, 2:04 PM"), ("us", "Hi Imani, thanks for writing! We're shooting today. Easiest is a quick call. Choose a time here: **See open times**"),
@@ -46,17 +46,17 @@ P = dict(
     "## Where do galleries go?",
     "Where they are now. Keep delivering through your gallery service and paste the link on the client's record, so you can find the wedding when she asks for one more print.",
     "We went through the paperwork side in [[/alternatives/dubsado-alternative|our Dubsado comparison]], prices and card fees included."],
-   box=dict(no=True, h="You'd keep another tool for", li=["Client galleries, proofing and print sales", "Contracts and model releases to sign", "Questionnaires with your own questions", "Culling and editing", "A shoot calendar with a row for each person", "Quotes a client approves with a signature", "Deposits taken while someone books online", "Splitting pay with a second shooter"]))),
+   box=dict(no=True, h="What stays in your other tools", li=["Client galleries, proofing and print sales", "Contracts and model releases to sign", "Questionnaires with your own questions", "Quotes a client approves with a signature", "Paying a second shooter"]))),
  ],
  faqh="Photographers ask about money and tools",
  faq=[
-  ("How many photographers are making over $300,000 a year?", "We don't have a number we'd stand behind. The math tells you why it's rare. At $4,000 a wedding, $300,000 is 75 weddings in a year, before you pay a second shooter or an editor. People who get there usually have a team or sell something besides their own hours."),
+  ("How much does a CRM for photographers cost?", "Ours is $99 a month, and that covers you, your associates, your editor and the person who runs the studio, up to ten. Dubsado Premier is $55 and HoneyBook's $59 plan stops at 2 team members, both read December 26, 2026. Count who needs to see the same couple, then compare."),
   ("Is $4,000 a lot for a wedding photographer?", "Count the hours. Say 9 on the day, 25 editing and 6 on calls and email. That's 40 hours, or $100 an hour before gear, insurance, software and taxes. For the couple it's a big check, so show them where the hours go."),
-  ("What is the best free CRM for a photographer?", "HubSpot's free plan covers 2 users and 1,000 contacts, and it'll hold inquiries fine. You'd add your own fields for dates and deposits, and use something else for contracts. See [[/alternatives/hubspot-alternatives|what HubSpot costs once you outgrow free]]."),
-  ("Why would a studio pay $99 when Dubsado is $55?", "If you live on contracts, don't. Pay us when several people answer clients, when you want us to do the setup, or when calls matter. Our phone line adds texting and [[/business-phone/ai-receptionist-for-small-business|an AI that takes a message]] while you're shooting, for $99 more."),
+  ("What is the best free CRM for a photographer?", "With a free one, you do the building. HubSpot's plan covers 2 users and 1,000 contacts, and you'd add your own fields for dates and deposits. See [[/alternatives/hubspot-alternatives|what HubSpot costs once you outgrow free]]. We don't have a free plan, but ours arrives with those fields made and your old clients in it."),
+  ("Why would a studio pay $99 when Dubsado is $55?", "Because several people answer your clients, you'd like the setup done for you, and half your leads call instead of typing. With the phone line, [[/business-phone/ai-receptionist-for-small-business|an AI takes a message]] while you're shooting. If your week is mostly contracts and questionnaires, Dubsado is made for that."),
   ("Can clients pay a session deposit?", "Yes, by card. You make a bill, copy the pay link and send it. The link for booking a call doesn't take money, so the deposit is its own step. Nothing chases a late one, so set a task for the day it's due."),
   ("Does it work for school, sports or real estate photography?", "Often better than for weddings, because the client is a coach, a principal or an agent who orders again and again. One record per person, with every shoot on it."),
   ("Can you bring in my old clients?", "Yes, at no charge. Send an export or a spreadsheet with names, emails and what you shot. We load it, and you've got a list of people to say hello to."),
-  ("I need a website more than a CRM. Do you do that?", "We do, for [[/web-design/small-business-website-design|$499 one time]], and you can buy it alone. If most of your work comes from a venue's list, call the venues first.")],
+  ("I need a website more than a CRM. Do you do that?", "We do, for [[/web-design/small-business-website-design|$499 one time]], and you can buy it alone. It's yours when it's done, and your galleries can link from it.")],
  more=["/alternatives/honeybook-alternative", "/alternatives/dubsado-alternative", "/software/event-venue-software", "/features/lead-management-software", "/software/tattoo-shop-software", "/business-phone/two-way-texting"],
  close=dict(h="How many inquiries came in while you were shooting?", p="Check last month's Saturdays. Bring us that count and your old client list, and we'll build a demo around both."))

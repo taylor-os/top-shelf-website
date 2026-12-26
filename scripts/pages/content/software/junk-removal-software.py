@@ -1,6 +1,6 @@
 P = dict(
  trade="home", acc="244 190 92", want="crm", nav="Junk removal software",
- hub="A same-day couch found a slot, a truckload price list with tax worked out, and what haulers won't get from us.",
+ hub="A same-day couch found a slot, a truckload price list with tax worked out, and what to text when the pile grows.",
  title="Junk Removal Software With Truckload Prices, $99 | Top Shelf",
  desc="Junk removal software for quoting by the quarter, half or full truck and fitting in a pickup today. Three programs compared for 2, 5 and 10 people. $99 flat.",
  hero=dict(kind="app", biz="junk", tab="Pickups",
@@ -39,12 +39,11 @@ P = dict(
     ("us", "Here's the extra $190 for the attic: **View and approve**"), ("me", "Signed"), ("wh", "12:10 PM"), ("us", "All clear and swept. Here's your bill for $518.52: **View and pay**")],
     list=["Take a photo of the loaded truck. It answers “was that really full?”", "She'd already signed for $289, so the attic goes on an add-on estimate. Both end up on one bill."])),
   ("answer", dict(h="What's the best software for junk removal?", ps=[
-    "**If you want strangers to book a slot at midnight without talking to you, pick one with online booking.** Housecall Pro lists it on every plan and Workiz on its first one. Ours sends you a request and you set the time.",
-    "**If you'd sooner see the pile first, ours fits.** A photo, a price, a yes, then the slot. Most trouble in this business comes from people who say “just a few things.”",
-    "There are also programs made only for haulers. We haven't compared them here because we haven't read their prices. Ask how each one prices a load, and what the fourth person costs.",
+    "**One that lets you see the pile before you promise a price.** With ours it goes in this order: a photo, a price, a yes, then the slot. Most trouble in this business comes from people who say “just a few things,” and the photo settles that before the truck rolls.",
+    "Customers send a request and you set the time. Haulers who'd sooner have strangers book a slot at midnight can get that from the other two in the table.",
     "## The junk removal CRM part",
     "Your steady money is people with buildings: storage yards, landlords, remodelers. One customer can hold every address, each with its gate code and notes. Tag them “repeat” and email that tag when you've got a slow week."],
-   box=dict(h="We don't do these", no=True, li=["Track how full each truck is", "Plan the order of your stops", "Record dump weights or tickets", "Count dumpsters out on rental", "Show drivers on a map", "Sync with QuickBooks"]))),
+   box=dict(h="What it doesn't do", no=True, li=["Track how full each truck is", "Plan the order of your stops", "Record dump weights or tickets", "Count dumpsters out on rental", "Sync with QuickBooks"]))),
   ("rows", dict(h="What makes a same-day promise fall apart.", bg="slate", rows=[
     ("Nobody can see the day", "When the schedule's in one person's head, that person has to answer the phone. On a [[/features/dispatch-software|shared board]], whoever picks up can find the gap."),
     ("The driver didn't get the memo", "Move a pickup to his row and it's in his list, with the photos, the floor and the parking. He sees his own stops and nobody else's."),
@@ -54,9 +53,9 @@ P = dict(
  ],
  faqh="Hauling questions, answered straight",
  faq=[
-  ("What's included in a $99 junk removal service?", "Usually one item or a small corner of the truck, picked up from somewhere easy. Read the terms for stairs, mattresses and anything with freon. If you're the one advertising $99, print the limit next to the price so your driver isn't the one to explain it."),
-  ("Can I make money doing junk removal?", "People do. It comes down to what a full truck pays after the dump fee, fuel and two people's time. Work out one real load that way before buying a second truck."),
-  ("What is the best booking software for junk removal?", "For self-service booking, look at the two in our table that offer it. For photo-first quoting, use requests plus texting, which is how ours works. Don't pay for a booking page if you'd call every customer back anyway."),
+  ("Can the driver take payment at the curb?", "Yes. He can key in a card or use a Helcim card reader, once your Helcim account is connected. If the customer went back to work, send the bill with a link and she pays from her desk."),
+  ("Is it worth it with one truck?", "Do the math on one load. A quarter truck is $149 on the sample price list, and the software is $99 for the month. If it catches one same-day call you'd have missed with your hands full, it has paid its way."),
+  ("What is the best booking software for junk removal?", "For hauling, one where booking starts with what's in the pile. Customers send the address and what they need gone, day or night. You answer with a price and a time, and it goes on a driver's row. You'd be asking about stairs and parking before you sent a truck anyway."),
   ("Can one estimate show a half and a full load?", "Yes. Put them side by side as two options, up to three on one estimate. The customer picks when they can see both totals, and there's no argument later about how it was sized."),
   ("Will it work for estate cleanouts over two days?", "Yes. Book one visit for each day on the same job. Notes like “leave the piano” stay on it, where the second day's driver will see them."),
   ("Do you build websites for haulers?", "Yes, $499 once. Our [[/web-design/junk-removal-website-design|junk removal website page]] shows one with truck sizes and prices on it, and requests from it land in your CRM."),

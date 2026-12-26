@@ -36,7 +36,7 @@ P = dict(
          ["Price for five", "$165", "$150", "$175", "$198, CRM included"],
          ["Registering to text", "$19.50 once, plus $1.50 to $3 a month", "May cost extra. We found no amount", "Not on the pages we read", "We file it, no charge"],
          ["Texts next to the job and the bill", "In another program", "In another program", "In another program", "Yes"]],
-   note="We make the last column. If all you do is text, and you text a lot, Quo is the better deal. On ours a picture counts as three texts and a long text counts by the part, so 2,000 goes further with short ones.",
+   note="We make the last column. Quo includes more texts, and ours includes the CRM. A picture on our line counts as three texts and a long text counts by the part, so 2,000 goes further with short ones.",
    src=[("Quo", "https://www.quo.com/pricing"), ("RingCentral", "https://www.ringcentral.com/pricing/business-phone"), ("RingCentral texting registration", "https://support.ringcentral.com/sms-registration.html"), ("Nextiva", "https://www.nextiva.com/nextiva-pricing")])),
   ("rows", dict(h="House rules for a shared inbox.", bg="brown", lede="The software shares the thread. These keep two people from promising two different times.", rows=[
     ("Read up before you type", "Ten seconds of scrolling saves the customer from telling it again."),
@@ -47,10 +47,10 @@ P = dict(
  faq=[
   ("Can customers text the number they already call?", "Yes. It's one number for both. If you're moving yours over from another company, texting starts once the number has moved and you're approved."),
   ("Do customers need an app to text us?", "No. They text you the way they text anyone."),
-  ("Is double texting a red flag?", "On a date, ask your friends. For a business, one follow-up a day or two later is fine and often gets the answer. Three in a row with no reply is where people block you."),
+  ("Can we see who on our team sent a text?", "Have everybody sign with a first name, like Kim and Ty do above. The whole thread stays in one place, so the next person reads what was promised before typing."),
   ("Can I stop an employee from seeing every text?", "You choose who gets texting at all. Anyone with it can open the customer threads, so don't put anything in there you wouldn't say in front of the crew."),
   ("Will AI answer my texts?", "There's a button that writes a reply for you to check, change and send. Nothing goes out from that button until a person presses send."),
   ("What if someone calls and I'd rather text?", "Turn on [[/business-phone/missed-call-text-back|missed call text back]]. When you miss a customer, or a new caller who leaves a voicemail, they get a text from the same number. Their answer lands in the thread."),
-  ("Can I just use my cell for this?", "With ten customers, sure. It falls apart when you're sick, or when a second person needs to know the gate code. More on that at [[/business-phone/business-phone-app|using your own cell for work]].")],
+  ("Can I just use my cell for this?", "You can, until you're sick or a second person needs to know the gate code. With ours you still text from your own phone, and the customer sees the business number. More on that at [[/business-phone/business-phone-app|using your own cell for work]].")],
  more=["/business-phone/missed-call-text-back", "/features/text-to-pay", "/features/appointment-reminder-software", "/business-phone/business-phone-number", "/business-phone/business-phone-app", "/answering/pool-service-answering-service"],
  close=dict(h="Text us at (469) 833⁠-⁠3033.", p="That's our own business number. Ask us anything this page left out, or fill out the form and we'll call you."))

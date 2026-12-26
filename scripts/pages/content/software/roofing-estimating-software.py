@@ -2,10 +2,10 @@ P = dict(
  trade="roofing", acc="226 142 88", want="crm", nav="Roofing estimating software",
  hub="A leak priced as a patch, a slope and a whole roof, a pitch table for counting squares, and who pays what on a claim.",
  title="Roofing Estimating Software Priced by the Square | Top Shelf",
- desc="Type your squares, offer a repair next to a new roof, and chase big bids without sticky notes. No aerial measuring. $99 a month for up to 10 people. See a sample.",
+ desc="Type your squares, offer a repair next to a new roof, and chase big bids without sticky notes. $99 a month for up to 10 people. See a sample.",
  hero=dict(kind="app", biz="roofing", tab="Estimates",
   h1="Roofing estimating software that prices from your squares.",
-  lede="Bring the measurement, from your tape or a report you bought. Your prices per square do the rest: tear-off, shingles, underlayment, metal, up to three options, signed on their phone. **We don't measure roofs from the air** or order from your supplier. If that's what you came for, buy a roofing tool that does and price from its report here.",
+  lede="Bring the measurement, from your tape or a report you bought. Your prices per square do the rest: tear-off, shingles, underlayment, metal, up to three options, signed on their phone. Three days later, if it's quiet, one follow-up goes out without you.",
   price="**$99 a month** for up to 10 people. We set it up for roofing at the same $99."),
  body=[
   ("table", dict(h="Leak over the garage. Patch, slope or roof?", lede="The roof is 18 years old and the stain is on the garage ceiling. Every homeowner asks if they can get away with a repair, so show the repair.",
@@ -36,8 +36,8 @@ P = dict(
          ["12/12 pitch", "1.414", "28.3", "31.7", "32"]],
    note="The multiplier is plain geometry. The 12% is an example, and a chopped-up roof with hips and valleys needs more. If different parts of the roof have different pitches, do each part on its own and add them. For a big or steep roof, pay for a measurement report. It's cheaper than being two squares short.")),
   ("answer", dict(h="What is the best roof estimator app?", ps=[
-    "**If the hard part is measuring, get an app made only for roofers.** Ask whether each report costs extra, and how it does with trees hanging over the back slope. We don't compete with those.",
-    "If the hard part is everything after the measuring, look at ours. Turning squares into a clear price, offering the better shingle, getting a yes, and remembering in week seven that the adjuster never called back.",
+    "**One that turns your squares into a signed price.** Ours sets the patch next to the new roof, offers the better shingle, gets the yes, and still has the address in front of you in week seven when the adjuster never called back.",
+    "It doesn't measure a roof from the air or order from your supplier. Apps made only for roofers do. Ask whether each report costs extra, and how it does with trees hanging over the back slope.",
     "## Can you use both?",
     "Yes, and plenty of small roofers would do well with it. Buy a report when the roof calls for one, type in the squares, and keep the customer, the photos and the estimate in one place.",
     "## Does it write the insurance estimate?",

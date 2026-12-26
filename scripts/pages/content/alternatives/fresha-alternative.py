@@ -6,11 +6,11 @@ P = dict(
  hero=dict(kind="pick", biz="salon-spa", tab="Clients",
   h1="A Fresha alternative, for when the 20% stops paying off.",
   lede="A stranger books a $70 facial through Fresha and it keeps $14. If you'd never have met her, that's cheap. If your chairs are full and she's your regular's sister, it stings. Which of those happens more at your shop is most of the decision.",
-  price="**We charge $99 a month** for up to 10 people and nothing per client. We don't send you any, either.",
+  price="**We charge $99 a month** for up to 10 people and nothing per client.",
   note="Fresha's prices were read on its own site December 26, 2026, before sales tax.",
-  pick=[dict(h="Stay where you are", price="Fresha Team, $14.95 a person", p="New people find you there every week and come back. After the first visit there's no fee on them, so a good one pays you back fast."),
-        dict(h="Leave the marketplace fee", price="GlossGenius Gold, $56 a month", p="Up to nine people, deposits and a waitlist in the plan. We read no marketplace on its pages, so no cut of a new client."),
-        dict(us=True, h="Have it done for you", price="Top Shelf, $99 a month", p="Your own booking page, client notes, renters and commission. We put your list and menu in.")]),
+  pick=[dict(us=True, h="Top Shelf", price="$99 a month, up to 10 people", p="Your own booking page, client notes, renters and commission. We put your list and menu in for you."),
+        dict(h="Fresha Team", price="$14.95 a person, plus 20% of a new client's first visit", p="Your shop is listed where strangers browse. After the first visit there's no fee on them."),
+        dict(h="GlossGenius Gold", price="$56 a month", p="Up to nine people, with deposits and a waitlist in the plan. We read no marketplace on its pages, so no cut of a new client.")]),
  body=[
   ("table", dict(h="Three new clients, and the prices cross.", lede="Four people taking clients, and a first visit worth $70. Watch what each new face adds.", us=2,
    cols=["Fresha Team", "Booksy with Boost on", "Top Shelf"],
@@ -19,7 +19,7 @@ P = dict(
          ["8 from the marketplace", "$171.80", "$262.99", "$99"],
          ["15 from the marketplace", "$269.80", "$409.99", "$99"],
          ["When they come back", "No fee", "No fee, it's one time", "No fee"]],
-   note="Read December 26, 2026, before tax and card fees. Fresha takes 20% of the first visit, never less than $6. Booksy takes 30%, never more than $100, and only if you turn Boost on. Fifteen new clients at $70 is $1,050 you may not have had, so $210 for that can be money well spent. We're the third column, and it's ours.",
+   note="Read December 26, 2026, before tax and card fees. Fresha takes 20% of the first visit, never less than $6. Booksy takes 30%, never more than $100, and only if you turn Boost on. Fifteen new clients at $70 is $1,050 for a $210 fee, so while your chairs are empty Fresha earns it. Once they're full, the third column is the one to read, and it's ours.",
    src=[("Fresha pricing", "https://www.fresha.com/pricing"), ("Fresha on the new client fee", "https://www.fresha.com/help-center/knowledge-base/billing-and-fees/101357-about-the-marketplace-new-client-fee"), ("Booksy pricing", "https://biz.booksy.com/pricing")])),
   ("answer", dict(h="Who are Fresha's main competitors?", ps=[
     "**Booksy, Vagaro, GlossGenius, Square Appointments and Mindbody.** Booksy and Vagaro also list you where strangers look. GlossGenius and Square are closer to a calendar with a card reader. Mindbody is the big one, and it leans toward classes.",
@@ -27,7 +27,7 @@ P = dict(
     "Not on the pricing page we read. One person pays $19.95 a month, a team pays $14.95 for each person who can be booked, and there's a 7-day trial. If you remember Fresha as free, check your latest bill. Square is the one here with a real $0 plan.",
     "## What's better, Fresha or Booksy?",
     "Fresha costs less for a team: $59.80 against $94.99 for four. Booksy lets you switch the marketplace charge off, sends reminders free and includes 2,000 marketing texts. Card fees are close: 2.29% + 20¢ in person at Fresha, 2.49% + 10¢ on Booksy's reader. If you want new faces only in slow months, Booksy's switch wins. We wrote more on [[/alternatives/booksy-alternative|leaving Booksy]]."],
-   box=dict(no=True, h="What goes away when you leave", li=["Your profile where people browse", "Waitlists, gift cards and memberships", "Consultation forms", "100 free automatic texts a person each month", "Tap to Pay on a phone", "Pay runs and timesheets"]))),
+   box=dict(no=True, h="What Top Shelf doesn't do", li=["List you where strangers browse", "Waitlists, gift cards or memberships", "Consultation forms", "Tap to Pay on a phone", "Pay your team. It adds up what each person earned"]))),
   ("rows", dict(h="Four complaints worth reading twice.", lede="From a handful of App Store reviews we link below. None of them proves anything about your account.", rows=[
     ("Old clients billed as new ones", "A September review said old customers were charged as new Fresha clients the first time they used the link. Fresha now says that from January 1, 2027, only the place a client books decides the fee. Read your next statement with that in mind."),
     ("Nobody to call", "Reviews from March 2025 and December 2026 said a person was hard to reach. Phone support is listed for Team and isn't on the one-person plan."),
@@ -55,12 +55,12 @@ P = dict(
  ],
  faqh="Switching from Fresha",
  faq=[
-  ("Which is better, Fresha or Timely?", "We read Fresha's prices and haven't read Timely's, so we can't score that one. Ask Timely two things: what four people cost, and whether there's any fee on a new client. Then put its answers next to the $59.80 above."),
-  ("Will I get fewer new clients without Fresha?", "Maybe. Count last month's marketplace bookings, and how many of them came back. If it's two or three, your Google listing and a decent [[/web-design/salon-website-design|salon website]] may cover it. If it's twenty, don't leave yet."),
+  ("What does $99 a month get my salon?", "A booking page where clients pick a person and a real opening, the calendar behind it, client notes and photos, standing appointments, checkout with tips, and booth rent and commission worked out. We load your services and prices before you start."),
+  ("Will I get fewer new clients without Fresha?", "Maybe. Count last month's marketplace bookings, and how many of them came back. If it's two or three, your Google listing and a decent [[/web-design/salon-website-design|salon website]] may cover it. If it's twenty, leave your Fresha profile up while people get used to the new link."),
   ("Can I keep Fresha for new clients and use you for the rest?", "You can, and you'd be watching two calendars that don't talk to each other. Somebody will get double booked. A few weeks of overlap while you move is fine. A year of it isn't."),
-  ("Does Top Shelf charge per person?", "No. It's $99 whether two or ten people log in, then $199 for 11 to 25. Fresha for two is $29.90, so a Fresha alternative this size makes sense for bigger shops."),
-  ("Do you text reminders like Fresha does?", "Yes, the day before and two hours before, once you add the phone line at $99 a month and your texting is approved. Fresha includes 100 automatic texts a person, then charges 2¢ each. On this one, Fresha is cheaper."),
-  ("Do I have to use Fresha's card processing?", "No. Its page says you can use the software without it. If card fees are your only complaint, ask about that before you move everything."),
+  ("Does Top Shelf charge per person?", "No. It's $99 whether two or ten people log in, then $199 for 11 to 25. Fresha at $14.95 a person is $89.70 for six and $104.65 for seven, before any new-client fees, so the seventh person is where we pass it."),
+  ("Do you text reminders like Fresha does?", "Yes, the day before and two hours before, once you add the phone line at $99 a month and your texting is approved. That line carries 2,000 texts a month for the whole shop and answers calls you can't get to. Fresha includes 100 automatic texts a person, then charges 2¢ each."),
+  ("Do I have to use Fresha's card processing?", "No. Its page says you can use the software without it. With us, cards run through your own Helcim account, and we go over the rate with you before you sign up."),
   ("How long am I committed with either of you?", "Fresha says no minimum and cancel anytime. We're month to month with 30 days' notice, and we send your data with you for free.")],
  more=["/alternatives/booksy-alternative", "/alternatives/vagaro-pricing", "/software/nail-salon-software", "/features/online-booking-system-for-small-business", "/web-design/salon-website-design", "/software/spa-software"],
- close=dict(h="Look up one number before you call.", p="How many clients did Fresha send you last month, and how many came back? Tell us both. Sometimes the right Fresha alternative is staying on Fresha, and those two numbers show it."))
+ close=dict(h="Look up one number before you call.", p="How many clients did Fresha send you last month, and how many came back? Tell us both. We'll work out what those first visits cost you, then show you the same week on a booking page with your name on it."))

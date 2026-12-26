@@ -5,7 +5,7 @@ P = dict(
  desc="An AI answers after you close, says it's an AI, takes the message and alerts whoever is on call. $198 a month with the CRM. Read a 9 PM call, a Sunday and a holiday.",
  hero=dict(kind="call", biz="Copperline Plumbing",
   h1="An after hours answering service for the 9 PM call.",
-  lede="You close at five. Someone calls at 9:04. An AI answers, says it's an AI, writes down what's wrong and sends it to the person on call tonight. If your callers have to talk to a human every time, this isn't the one for you.",
+  lede="You close at five. Someone calls at 9:04. An AI answers, says it's an AI, writes down what's wrong and sends it to the person on call tonight. Want the worst calls to ring that person first? Give those a key.",
   price="**$198 a month**: $99 for the CRM, $99 for the phone line. Nights and weekends aren't extra.",
   takes=[
    dict(tab="Tuesday, 9:04 PM", when="9:04 PM", title="Drip through the kitchen ceiling", lines=[
@@ -39,8 +39,8 @@ P = dict(
   ("answer", dict(h="What is an after hours answering service?", ps=[
     "It answers your business phone when you're closed, finds out what the caller wants, and gets the message to you. Some are staffed by people in a call center. Others, like ours, are AI.",
     "What matters at night is the sorting. Most calls after dark can wait. A few can't, and those are the ones people won't leave on a voicemail. A written message tells you which is which.",
-    "## Do answering services still exist?",
-    "Yes, and people still run plenty of them. A live service is the better buy if your callers are upset, elderly or paying a lot for a personal touch. Ask how many of the operators will know your business, and what the night and holiday rates are. They're side by side on [[/business-phone/ai-answering-service|AI answering service]]."],
+    "## AI or a live service after dark?",
+    "Ours costs the same at midnight as at noon, and it puts the message on the customer's record with a task to call back. If your callers are often upset or elderly and nobody on your team can take a night call, a live service is the better buy. Both are side by side on [[/business-phone/ai-answering-service|AI answering service]]."],
    box=dict(h="Who gets told, and how", li=["You choose the people who get the alert", "It comes through the app and by email", "It comes by text too, once your line is approved for texting", "A call-back task waits until somebody does it", "The caller hears that someone will call back, with no time promised"]))),
   ("texts", dict(who="Copperline Plumbing", flip=True, h="Nadine, the next day.", lede="The AI's job ended with the message. From here on she hears from people.", msgs=[
     ("wh", "Wednesday, 7:10 AM"), ("us", "Morning Nadine, Gus at Copperline. Sounds like the shower drain. Ruben can come at 1:00 and open it up from below. OK to cut a small square of ceiling?"), ("me", "Yes, it's stained anyway. 1 is good"),
@@ -49,11 +49,11 @@ P = dict(
  ],
  faq=[
   ("How much do after hours answering services cost?", "Ours is $198 a month for up to 10 people, CRM included, with 250 AI minutes and then 10¢ a minute. Services with live operators usually bill by the minute or the call, so ask for the total on a month like yours. There's a [[/business-phone/answering-service-cost|page of worked bills]] you can hold their quote against."),
-  ("How do I get a person to answer the phone at night?", "Have the after-hours path ring somebody's cell first, or give the on-call person an extension callers can press. If nobody on your team can do that, hire a live answering service. The AI won't transfer a caller who asks for a human."),
+  ("How do I get a person to answer the phone at night?", "Have the after-hours path ring somebody's cell first, or give the on-call person an extension callers can press. Once the AI has the call it finishes the message and won't transfer, so put the key in front of it."),
   ("Is it 24/7?", "It can be. Set it to answer every call, only the ones you don't pick up, or only the hours you're closed."),
   ("Will it wake me up for every call?", "You pick who gets alerts. Send night calls to one on-call person and let everyone else read them in the morning."),
   ("Can it tell the caller when we open?", "Yes. It knows the hours, the services and the area you've entered. It won't promise a time for the visit."),
-  ("Does the caller get a text afterward?", "Not after a call the AI took. If nobody and nothing answered, [[/business-phone/missed-call-text-back|a text back]] can go out, and you decide whether to turn that on."),
+  ("Does the caller get a text afterward?", "After an AI call they hear from your team, not a robot text. If nobody and nothing answered, [[/business-phone/missed-call-text-back|a text back]] can go out, and you decide whether to turn that on."),
  ],
  more=["/business-phone/ai-answering-service", "/business-phone/answering-service-cost", "/answering/answering-service-for-plumbers", "/answering/hvac-answering-service", "/answering/property-management-answering-service", "/business-phone/missed-call-text-back"],
  close=dict(h="What happens to a call tonight?", p="Phone your own number after closing and listen. If you don't like it, tell us your hours and who's on call, and we'll send a demo that answers the way you want."))

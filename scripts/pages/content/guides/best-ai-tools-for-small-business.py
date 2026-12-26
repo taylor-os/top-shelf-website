@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="pick", biz="plumbing", tab="Inbox",
   h1="The best AI tools for small business, by the chore.",
   lede="You don't need ten of these. Most owners need one for writing, and maybe one for whatever they hate most: meeting notes, copying between apps, or a phone nobody can get to. We haven't run a lab test. We read what each maker charges and what it admits to.",
-  price="**Most have a free version.** Start there and pay when you hit the limit.", note="Prices are from each maker's own pages, read December 26, 2026. Sale prices are left out.",
+  price="**The one that answers your phone is ours**, and a CRM comes with it. Most of the writing tools have a free version.", note="Prices are from each maker's own pages, read December 26, 2026. Sale prices are left out.",
   pick=[dict(h="You hate writing", price="$0, then about $20 a month", p="ChatGPT, Claude or Gemini. Emails, price explanations, job ads, a reply to a rude review. Any of the three will do it."),
         dict(h="You hate notes and copying", price="$0, then $17 to $30 a month", p="Otter or Fireflies writes up your calls and meetings. Zapier moves a name from one app to the next so you don't."),
         dict(us=True, h="You can't get to the phone", price="$198 a month", p="Ours. The CRM is $99 and the phone line is $99. An AI answers, takes a message and saves it on the customer.")]),
@@ -22,11 +22,11 @@ P = dict(
          ["Fireflies", "Notes from video calls", "Free. Pro $18, Business $29 a person", "Free storage is 400 minutes in total for the whole team, not 400 a month"],
          ["Zapier", "Moving information between apps", "Free. Professional from $29.99, Team from $103.50", "Free only does two-step jobs and checks every 15 minutes"],
          ["Perplexity", "Looking something up with the sources shown", "Free. Pro $20 a month, or $17 paid yearly", "Three of its deeper searches a day on the free plan"],
-         ["Top Shelf (ours)", "Answering calls, drafting texts to customers", "$198 a month for up to 10 people: CRM plus phone line", "The AI won't book, quote or transfer. English only on calls. No use to you if you just want help writing"]],
-   note="Read December 26, 2026. Fireflies' prices came from its help center, and Perplexity's $20 from its own article. We left out Canva because its price page wouldn't open for us.",
+         ["Top Shelf (ours)", "Answering calls, drafting texts to customers", "$198 a month for up to 10 people: CRM plus phone line", "The AI won't book, quote or transfer. English only on calls"]],
+   note="Read December 26, 2026. Fireflies' prices came from its help center, and Perplexity's $20 from its own article.",
    src=[("ChatGPT", "https://chatgpt.com/pricing"), ("ChatGPT Business", "https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business"), ("Is ChatGPT right?", "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"), ("Claude", "https://claude.com/pricing"), ("Google Workspace", "https://knowledge.workspace.google.com/admin/billing/ai-features-and-pricing-updates-for-google-workspace-business-editions"), ("Workspace plans", "https://workspace.google.com/pricing"), ("Microsoft 365 Copilot", "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing"), ("Checking Copilot", "https://support.microsoft.com/en-us/microsoft-365-copilot/validate-copilot-output"), ("Grammarly prices", "https://support.grammarly.com/hc/en-us/articles/115000090011-How-much-does-Grammarly-Pro-cost"), ("Grammarly plans", "https://www.grammarly.com/plans"), ("Otter", "https://otter.ai/pricing"), ("Fireflies", "https://guide.fireflies.ai/articles/3734844560-learn-about-the-fireflies-pricing-plans"), ("Fireflies storage", "https://guide.fireflies.ai/articles/2631950139-learn-about-transcription-credits-storage-and-rate-limits-for-meetings"), ("Zapier", "https://zapier.com/pricing"), ("Perplexity", "https://www.perplexity.ai/hub/pricing"), ("Perplexity on AI costs", "https://www.perplexity.ai/hub/blog/ai-costs"), ("Perplexity plans", "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you")])),
   ("answer", dict(h="Which AI tool should a small business buy first?", ps=[
-    "**None, for two weeks.** Open the free version of one chat tool and use it on real chores. If you run into its limit before Friday, you've found something worth $20.",
+    "**Buy for the chore that costs you money.** If that's calls nobody catches, a chat tool won't help, and an AI that answers the phone will. If it's writing, open the free version of one chat tool and use it on real chores for two weeks. If you run into its limit before Friday, you've found something worth $20.",
     "If you already pay for Google Workspace, look at your plan before you buy anything. You may have Gemini and not know it. If your office runs on Word and Excel, price Copilot for the one person who writes the most, not for everybody.",
     "## Which one gets it wrong the least?",
     "We can't tell you, and be careful with anyone who can. They all make things up now and then. Use them where a mistake costs you a minute: a draft, a list, a summary. Keep them away from tax answers, contract wording and anything about safety.",
@@ -42,13 +42,13 @@ P = dict(
          ["Otter Pro", "$16.99", "$84.95"],
          ["Fireflies Pro", "$18", "$90"],
          ["Our CRM with the phone line", "Flat for 1 to 10 people", "$198"],
-         ["One writing tool, for one person", "$20", "**$20.** Start here"]],
+         ["One writing tool, for one person", "$20", "$20"]],
    note="Our own sum, from the prices above. Paying for a year up front costs less at most of them.")),
   ("steps", dict(h="Try one without wasting a month.", steps=[
     ("Pick the chore, then the tool", "“Reply to estimate questions” is a chore. “Use AI” isn't. Write down how many minutes it takes you now."),
     ("Give it your last five", "Five real emails, with the names taken out. If you'd send three of the drafts after a small fix, keep going."),
     ("Put a cancel date on the calendar", "The day before it renews. If nobody's opened it since the first week, you've got your answer.")])),
-  ("story", dict(biz="plumbing", bg="brown", h="Where ours fits, and where it doesn't.", lede="Copperline is a made-up plumber. Its AI does two things: answers a call when nobody can, and drafts a text for somebody to fix. The rest of this is regular software.", steps=[
+  ("story", dict(biz="plumbing", bg="brown", h="What our AI does, and what it leaves to you.", lede="Copperline is a made-up plumber. Its AI does two things: answers a call when nobody can, and drafts a text for somebody to fix. The rest of this is regular software.", steps=[
     ("A leak at 10:52 PM", "The AI took down Teresa's name, the street and what she'd already done. In the morning a person read it and sent Kelsey.", "Inbox"),
     ("No AI in this part", "Three plumbers, eight jobs. A person decides who goes where. We think that's how it should be.", "Schedule"),
     ("Or in this part", "Terrence owes $412 and got a reminder, sent by a plain rule. You don't need to pay for intelligence to be told a bill is late.", "Invoices")])),
@@ -59,8 +59,8 @@ P = dict(
   ("Did you test these?", "No. We read each maker's own price page on December 26, 2026, plus their help pages for the weak spots. If a list says “tested,” look for what they tested and how."),
   ("Is ChatGPT enough on its own?", "For writing, yes. It won't pick up your phone, and it won't know who owes you money unless you tell it."),
   ("Which AI should I use for my trade?", "The tools are the same, but the prompts and the risks change. We've written it out for [[/guides/ai-for-contractors|contractors]], [[/guides/ai-for-plumbers|plumbers]], [[/guides/ai-for-electricians|electricians]] and [[/guides/ai-for-real-estate-agents|real estate agents]]."),
-  ("Why is your own product on the list?", "Because answering the phone is a chore AI can help with, and we make one that does it. It costs more than the rest and does a different job. If your phone doesn't ring much, skip it."),
+  ("Why is your own product on the list?", "Because we make the one that answers the phone. It costs more than a chat tool since it comes with a business phone line and a CRM for up to 10 people. A chat tool saves you some typing. This one gets you the name and number of a stranger who'd otherwise have reached your voicemail."),
   ("Can AI do my bookkeeping?", "It can explain a term or sort a list of expenses for you to check. It doesn't keep a set of books or match them to the bank each month. Read [[/bookkeeping/bookkeeping-for-service-business|how to keep the books in 20 minutes a week]]."),
   ("How often do these prices change?", "Often. Some had sales running the day we looked. Open the maker's page before you decide.")],
  more=["/features/ai-crm-for-small-business", "/business-phone/ai-receptionist-cost", "/features/ai-chatbot-for-small-business", "/guides/ai-for-home-services", "/guides/ai-for-contractors", "/guides/do-i-need-a-crm"],
- close=dict(h="Tell us the chore you hate.", p="If a $20 chat tool will fix it, that's what we'll say. If it's the phone or the follow-up, we'll send you a demo."))
+ close=dict(h="Tell us the chore you hate.", p="If it's the phone, the follow-up or the bills nobody's paid, that's what we built. We'll call you, then send a demo with that chore on the first screen."))

@@ -17,9 +17,9 @@ P = dict(
     "**No. Keep it, and keep every medical fact in it.** Your practice software is where the exam, the vaccines, the weight and the prescriptions belong. It also knows when a rabies shot runs out, and ours never will.",
     "A CRM for veterinary clinics looks after the people. Who called and never booked? Who took an estimate home for a dental and went quiet? Which client left last fall, and did anyone ask why? Those answers tend to live in one receptionist's memory.",
     "## They aren't connected",
-    "Nothing passes between the two. A new client gets typed twice: once here when they first ask, once there when they come in. If your practice software already texts reminders and keeps notes on owners, use it fully before you add ours."],
+    "Nothing passes between the two. A new client gets typed twice: once here when they first ask, once there when they come in. That keeps the split simple: the pet's health there, the owner's story here."],
    box=dict(no=True, h="Stays in the medical record", li=["Vaccines given and dates due", "Exam notes, weights and lab work", "Prescriptions and refills", "Estimates with treatment lines", "Rabies certificates", "Anything a doctor signs"]))),
-  ("steps", dict(h="Bringing back pets you haven't seen in a year.", bg="brown", lede="We don't send automatic vaccine or checkup reminders. This takes your desk about an hour a month.", steps=[
+  ("steps", dict(h="Bringing back pets you haven't seen in a year.", bg="brown", lede="This takes your desk about an hour a month, and it's the part a reminder card can't do.", steps=[
     ("Pull the list from your records", "Ask your practice software for clients with no visit in 14 months. Take out the pets who have died and the families who moved. Do this part slowly, because a cheerful text about a dog who's gone is hard to take back."),
     ("Tag them and write once", "In the CRM those people get a tag, “lapsed.” Send that tag one short message from the clinic, without a pet's name. It can go to as many as 1,000 people at a time."),
     ("Call the ones who don't answer", "Ten calls a day, from someone who remembers them. Write the reason on the card: moved, cost, new vet, forgot. “Forgot” is usually a booking. “Cost” deserves a word with your manager."),

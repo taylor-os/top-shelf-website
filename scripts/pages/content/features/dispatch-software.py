@@ -1,11 +1,11 @@
 P = dict(
  acc="118 196 214", want="crm", nav="Dispatch software",
  hub="A nine-job Tuesday with two jobs running late, and how the office moves three visits before ten.",
- title="Dispatch Software for Small Service Teams, Not Truck Loads | Top Shelf",
+ title="Dispatch Software for Small Service Teams, $99 a Month | Top Shelf",
  desc="Drag a job to another tech, move a late one and text the customer the new window. Dispatch software for crews of 1 to 25 that work at people's homes. $99 a month.",
  hero=dict(kind="app", biz="home-services", tab="Schedule",
   h1="Dispatch software for when the 8:00 job runs until noon.",
-  lede="Everyone's visits sit side by side on one board. Pull one across to somebody else, and they each get an alert. It's for electricians, plumbers, heating techs, handymen and other crews who work at a customer's address. If you dispatch freight, this isn't it.",
+  lede="Everyone's visits sit side by side on one board. Pull one across to somebody else, and they each get an alert. It's for electricians, plumbers, heating techs, handymen and other crews who work at a customer's address.",
   price="**$99 a month** for up to 10 people, the dispatcher included."),
  body=[
   ("story", dict(biz="home-services", h="Two jobs go long before 9:30.", lede="Everline is our made-up shop. Marcus does the plumbing. Kyle and Tia do heating and air. Here's what the office does with it.", steps=[
@@ -32,7 +32,7 @@ P = dict(
     "It keeps one list of who is going where today, and it keeps that list true while the day changes. When a job moves, three people need to know: the person losing it, the person getting it, and the customer. Good dispatch software tells all three from the same move.",
     "A shared calendar can hold the plan. It won't show you that the 8:00 job is still being worked at 9:20, and it has no gate code, phone number or past photos behind the appointment.",
     "## Does a small business need it?",
-    "With one truck, no. Around the third person out in the field, you start hearing “I thought he had that one.” That's the week to look. Ours starts from the customer list, so the same record runs the [[/features/job-management-software|job from estimate to final bill]].",
+    "Around the third person out in the field, you start hearing “I thought he had that one.” That's the week to look. Ours starts from the customer list, so the same record runs the [[/features/job-management-software|job from estimate to final bill]].",
     "## What we left out",
     "There's no map, truck tracking or route planning. Each address opens directions on the tech's phone, and your dispatcher decides who goes."],
    box=dict(h="What the board shows you", li=["A row for each person, by the hour", "Week and month views", "Jobs that still need a visit", "Visits nobody is assigned to", "Who's off that day", "Scheduled, on the way, working or done"]))),
@@ -50,9 +50,9 @@ P = dict(
   ("calc", dict(h="One bill, however many you send out.", bg="blue", lede="Slide it to the number of people who'd log in, the office too.", people=6)),
  ],
  faq=[
-  ("What is the best dispatch software?", "For freight, one made for trucking. For a service company with vans you need to see on a map, look at Housecall Pro or ServiceTitan. For a crew of 1 to 25 that wants a clear board, customer texts and one flat price, try ours. We make it, so click through the sample and argue with us."),
-  ("What is the best free dispatch software for trucking?", "We can't help with that one. We don't sell trucking software and haven't tested any, so look for a tool built around loads and drivers' hours."),
-  ("Is there free dispatch software for a small business?", "A shared phone calendar is free and does fine for one or two people. Past that you're mostly choosing between trials. We don't have one. You can use the sample on this page with no form, and we'll send a demo after we talk."),
+  ("What is the best dispatch software?", "For a crew of 1 to 25 that wants a clear board, customer texts and one flat price, ours. We make it, so don't take our word for it. Move a few visits on the sample above and see if it thinks the way your office does."),
+  ("How will I know a job is running late?", "Look at the row. Each visit says scheduled, on the way, working or done, so an 8:00 that still says working at 9:20 stands out. You can move the next customer before they start looking out the window."),
+  ("Is there free dispatch software for a small business?", "The sample on this page is free to play with, no form needed, and after we talk you get a demo board of your own. We don't have a free plan or a trial. A shared phone calendar can carry one or two people until then."),
   ("Can customers see where their tech is?", "They get a text that the tech is on the way and will be there soon. It doesn't show a dot on a map or count down minutes."),
   ("Does field service dispatch software replace work orders?", "It's the same record seen from another side. The board shows when and who. The [[/features/work-order-software|work order]] shows what's wrong, how to get in and what was done."),
   ("Do you have dispatch software for my trade?", "HVAC, plumbing, electrical, garage doors and general contracting each start with their own price list and checklist. There's a closer look for [[/software/hvac-dispatch-software|HVAC]] and [[/software/electrical-dispatch-software|electricians]]. For other trades we set it up with you, same price."),

@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="construction",
   h1="Construction web design that shows finished work.",
   lede="Nobody hands over a kitchen's worth of money after one visit to a website. They come back to look at the photos, and then a spouse looks. Give them something worth looking at.",
-  price="**$499 one time.** Your site, your files, no monthly fee to us."),
+  price="**$499 one time.** Your site, your files, no monthly fee to us. The hosting bill comes to you from the host."),
  body=[
   ("table", dict(h="A photo gallery is half the job.", lede="Twenty unlabeled pictures tell a homeowner you own a camera. Put a few facts under each project and they can picture theirs.",
    cols=["What to write", "Why the client cares"],
@@ -40,7 +40,7 @@ P = dict(
  faq=[
   ("How much does a contractor website cost?", "$499 from us, one time, plus hosting and a web address you pay for directly. Prices elsewhere run from a monthly builder plan to several thousand dollars. Here's [[/guides/how-much-does-a-website-cost|what each option costs]], with sources."),
   ("Is web design being replaced by AI?", "Parts of it. AI can lay out a page in minutes. It has never stood in a house you framed, so it fills the gallery with fake houses, and a homeowner will ask which street that one's on. Use your own photos, whoever builds the page."),
-  ("What are the 7 C's of website design?", "A classroom list: context, content, community, customization, communication, connection and commerce. For a builder, content and communication carry the weight. Show the jobs, then make it easy to reach you."),
+  ("Can I have a page for each town I build in?", "Yes, for towns where you've finished something. Lead with that project, then the street style and what the permit office wanted. If you've never worked there, the town goes in your list and waits for its first job."),
   ("Can people upload plans or photos with a bid request?", "Tell us you need that and we'll go over it on the call. Plenty of builders skip it: the form gets the basics, and plans come by email once you've talked."),
   ("My project photos are bad. Now what?", "Go back to two or three clients you got along with and ask to take new ones. Daylight, lights on, counters cleared. Until then, start with the two or three good ones you have."),
   ("Can the site send bids or take deposits?", "The website collects the request. Estimates, invoices and deposit links by email are in the [[/software/contractor-software|contractor software]], $99 a month for up to 10 people. Sending those links by text takes the phone line, another $99 a month. You can buy either one alone."),

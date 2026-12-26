@@ -6,9 +6,9 @@ P = dict(
  hero=dict(kind="app", biz="plumbing", tab="Inbox",
   h1="AI for plumbers: good with words, no good with pipes.",
   lede="It can write down a call while you're under a house, turn your rough notes into something a customer understands, and draft a checklist for a new hire. Five uses are below, with a free way to do each.",
-  price="The free ways cost $0. **Ours: $99 a month** for the CRM, and $99 more for the phone line that the AI call answering runs on."),
+  price="**$99 a month** for our CRM, and $99 more for the phone line that the AI call answering runs on. The prompts cost nothing."),
  body=[
-  ("table", dict(h="Five uses, free first.", lede="The right column is what we sell. Skip it if the middle one does the job.", us=1, bg="slate",
+  ("table", dict(h="Five uses, two ways to do each.", lede="The middle column is yours to do by hand, every time. The right one is what we set up for you, and it still happens on the day you're in a crawlspace.", us=1, bg="slate",
    cols=["The free way", "Ours, Top Shelf"],
    rows=[["1. Catch the call you can't take", "Record a better voicemail that asks for the address and the problem. No AI needed. [[/templates/business-voicemail-greeting|Scripts here]]", "**AI receptionist.** Takes the name, the problem and the number. Needs the phone line"],
          ["2. Explain work in plain English", "Paste your notes into the free version of ChatGPT and ask for four sentences a homeowner would follow", "**Text drafts.** AI writes a reply, you read it and send. Needs the phone line"],
@@ -46,7 +46,7 @@ P = dict(
     ("AI can help you answer this", "Alan left five stars. Have a chatbot draft a thank-you, trim it, then post it on Google yourself.", "Reviews")])),
   ("steps", dict(h="What we'd do first in a small shop.", bg="brown", steps=[
     ("This week, for free", "Use one prompt above on a real estimate. If the customer asks fewer questions, keep doing it."),
-    ("This month, count the calls", "Look at your missed calls after five and on weekends. If there are only a few, a better voicemail is enough."),
+    ("This month, count the calls", "Look at your missed calls after five and on weekends. Mark the strangers and put your usual ticket beside each one. That's the number the phone line has to beat."),
     ("Then pay for the one that hurts", "Missing calls? Hear how [[/answering/answering-service-for-plumbers|the AI sounds with plumbing callers]]. Losing track of customers? Start with a [[/software/plumbing-crm|plumbing CRM]] and leave the AI off.")])),
   ("calc", dict(h="If you want ours, here's the bill.", lede="The phone line is checked because three of the five uses need it. Uncheck it for the CRM alone.", people=4, on=["phone"], bg="night")),
  ],
@@ -55,9 +55,9 @@ P = dict(
   ("How can a plumber use AI?", "Mostly for words: catching calls, explaining estimates, drafting texts, writing checklists and answering website visitors. Start with the one you put off every night. It won't find a leak, and it won't solder."),
   ("Will plumbers get replaced by AI?", "Not the part with the wrench. Every house is different, half of it is behind drywall and somebody licensed has to answer for the work. The office side will change more, since that's typing and phone calls."),
   ("Can ChatGPT help with plumbing?", "It can help you study, write and remember. Treat what it says about a repair like advice from a stranger at the supply house: maybe right, so check it. Your customers are asking it too, which is a good reason to explain your estimate clearly."),
-  ("What is the best app for plumbers?", "For running jobs, look at Housecall Pro, Jobber, ServiceTitan and ours, Top Shelf. Ours works in the phone's browser. We go through what a plumbing shop needs on [[/software/plumber-software|plumber software]]."),
+  ("What is the best app for plumbers?", "We'd put ours up first, naturally. Top Shelf keeps estimates, the schedule, customers and invoices together for $99 a month, up to 10 people, and it opens in the phone's browser. Housecall Pro, Jobber and ServiceTitan are the other names you'll hear. See what a shop needs on [[/software/plumber-software|plumber software]]."),
   ("Does the AI receptionist book the job?", "Ours doesn't. It takes a message, says someone will call back and alerts the people you choose. Some companies sell ones that schedule. Ask those what happens when the AI puts a repipe in a one-hour gap."),
   ("Do I have to tell customers it's an AI?", "Tell them. Ours says so in its first sentence. People mind a machine less than they mind finding out later."),
-  ("Is AI worth paying for in a one-truck shop?", "Maybe not yet. The free tools cover writing, and a good voicemail covers a few missed calls a week. Look again when you're losing jobs because nobody picked up.")],
+  ("Is AI worth paying for in a one-truck shop?", "In a one-truck shop you're the plumber and the receptionist, so every call comes in while your hands are wet. One leak call you'd have lost can cover the month. If you miss only a couple a week, start with the CRM and the free prompts, and add the phone line when it gets busy.")],
  more=["/answering/answering-service-for-plumbers", "/software/plumbing-crm", "/features/ai-chatbot-for-small-business", "/guides/ai-for-electricians", "/features/ai-crm-for-small-business", "/templates/business-voicemail-greeting"],
- close=dict(h="Which part of the day would you hand off?", p="Tell us that and how many plumbers you run. If a free tool covers it, we'll say so. If ours does, we'll call and send a demo for a plumbing shop."))
+ close=dict(h="Which part of the day would you hand off?", p="Tell us that and how many plumbers you run. We'll call, then send a demo of a plumbing shop so you can see who, or what, does it instead of you."))

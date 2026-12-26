@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="auto",
   h1="Auto repair website design that shows the worn part.",
   lede="Drivers worry about being sold brakes they don't need. If you photograph what you find and wait for a yes, that's the best thing about your shop, and it's probably nowhere on your website.",
-  price="**$499 one time.** It's yours, and the hosting account is in your name."),
+  price="**$499 one time.** It's yours. The hosting account is in your name and you pay that company directly."),
  body=[
   ("story", dict(site="auto", h="Four parts of the page that calm people down.", lede="Apex Auto Werks is a repair shop we made up. Look at what it says before it asks for anything.", steps=[
     ("How it works, before what it costs", "Inspection with photos, a clear estimate, your approval, then the repair. Those four short lines take on the fear of a surprise bill first.", ".hero__steps"),
@@ -29,7 +29,7 @@ P = dict(
          ["**Who uses it**", "Drivers", "Whoever answers the phone", "Writers and technicians"],
          ["**What it costs**", "$499 once, plus hosting and web address", "$99 a month for up to 10 people. Texting adds the phone line, $99", "Tekmetric starts at $199 a month and Shopmonkey at $239, billed monthly"],
          ["**Buy it when**", "People hear about you and can't find you", "Calls and promises get lost on sticky notes", "You're writing estimates by hand"]],
-   note="Read December 26, 2026. If you need repair orders and digital inspection forms, buy shop software for that. Our CRM is a general one we set up for you, not a repair order system. Top Shelf is our company.",
+   note="Read December 26, 2026. Top Shelf is our company. Our CRM is a general one we set up around your shop, and it works on the calls and promises while your repair orders stay where they are.",
    src=[("Tekmetric pricing", "https://www.tekmetric.com/pricing"), ("Shopmonkey pricing", "https://www.shopmonkey.io/pricing")])),
   ("story", dict(site="detail", bg="brown", h="A detail studio shows its prices instead.", lede="Kestrel Lane is another sample, in a different corner of the car business. A detail has a set price, so the page can go further than a repair shop's can.", steps=[
     ("Choose the car, see the price", "Car, SUV or truck. If you sell flat-rate work, like oil changes or alignments, you could list it by vehicle size the same way.", ".sizer-split"),
@@ -45,7 +45,7 @@ P = dict(
  faq=[
   ("How much does an auto repair website cost?", "$499 for ours, one time. We worked out three years of ownership against Wix, Squarespace and WordPress.com in the [[/guides/auto-repair-shop-website-cost|shop website cost guide]]."),
   ("Can a customer see their inspection on my website?", "The website can explain how you inspect and show an example. A customer's own report comes from your shop software or a text from your counter, which is where it should stay."),
-  ("Do you have a CRM made for repair shops?", "We have one that works for small businesses, and we set up the fields, the pipeline and a link where drivers can pick an open time for a drop-off. It doesn't write repair orders or order parts. If that's what you're missing, start with shop software."),
+  ("Do you have a CRM made for repair shops?", "We have one that works for small businesses, and we set up the fields, the pipeline and a link where drivers can pick an open time for a drop-off. It doesn't write repair orders or order parts. What it does is make sure somebody calls Monica back about the shocks."),
   ("How do I get back the work people decline?", "Write it down with a month next to it, then ask once, kindly, when the month comes. A line on your site helps too: “Told us to wait? We'll remind you, and the inspection still counts.” Only say that if you'll do it."),
   ("Should I name the makes I don't work on?", "Yes. “We don't do diesels” saves you a call and a tow bill for somebody else. Be friendly about it and say who does."),
   ("Do I need a website if my Google reviews are good?", "The reviews get you a look. The driver still wants to know if you'll touch a 14-year-old Volvo and where to leave the key. Send your review link by text or email after a good job, and let the site answer the rest."),

@@ -19,21 +19,21 @@ P = dict(
    rows=[["Customer list and leads", "HubSpot Starter: $20 a seat, so $100 for five", "Included"],
          ["Appointments with reminders", "Acuity Scheduling Standard: $34, up to 6 calendars", "Included. Your team sets the time"],
          ["Estimates and invoices", "QuickBooks Online Plus: $140 for 5 users, **and it keeps your books**", "Included. Bookkeeping is LedgerPro, $50 more"],
-         ["Review requests", "Jobber sells automatic ones in a paid add-on. We couldn't find its price", "Included"],
+         ["Review requests", "Jobber sells automatic ones in a paid add-on", "Included"],
          ["Total each month", "$274 for the three with prices", "**$99, or $149 with LedgerPro**"]],
    note="Read December 26, 2026. HubSpot had a new-customer price of $10 a seat that day, and QuickBooks was half off for three months. HubSpot also has a free plan for 2 users. Top Shelf is our product.",
    src=[("HubSpot CRM pricing", "https://www.hubspot.com/pricing/crm"), ("HubSpot plans", "https://www.hubspot.com/pricing/suite"), ("Acuity pricing", "https://acuityscheduling.com/pricing"), ("Jobber's product summary", "https://www.getjobber.com/llms.txt"), ("QuickBooks Online pricing", "https://quickbooks.intuit.com/pricing/")])),
-  ("answer", dict(h="What all in one leaves out.", ps=[
+  ("answer", dict(h="What the $99 covers.", ps=[
     "All in one business management software should mean the daily work: who the customer is, when you'll see them, what you quoted, what they owe and what was said. That's what $99 covers here.",
     "It doesn't mean every piece of paper your business makes. You'll still pay your people through a payroll service, and an accountant should still do your tax return. Any company that says its one app does the lot should show you the payroll screen.",
     "## The books sit next door",
     "[[/ledgerpro.html|LedgerPro]] is our bookkeeping add-on, $50 a month. Your invoices and payments go into it from the CRM, your bank transactions come in, and your accountant gets a read-only login. If you're happy with QuickBooks, keep it. The two don't sync, so somebody enters the totals."],
-   box=dict(no=True, h="You'll still need something else for", li=["Payroll and tax filings", "QuickBooks sync", "An online store or a cash register", "Home service customers picking their own time online", "A warehouse with bins and barcodes", "An app that works with no signal"]))),
+   box=dict(no=True, h="What it doesn't do", li=["Run an online store or a cash register", "Open time slots on a home service website. Customers send a request and you set the time", "Work with no signal"]))),
   ("rows", dict(h="Set up for the business you have.", lede="We change the screens and the words during setup. Ask to see your kind on the call.", rows=[
     ("Service companies", "Crews, trucks and house calls. [[/software/home-service-crm|See it for home services]]."),
     ("Repair and upkeep crews", "Requests that turn into jobs with photos. [[/features/work-order-software|See work orders]]."),
-    ("Auto shops", "Digital inspections, and estimates the customer approves from a link."),
-    ("Salons and gyms", "Deposits to hold a spot, and memberships that bill each month."),
+    ("Auto shops", "Follow-up, texts and callbacks, next to the shop system that writes your repair orders. [[/software/auto-repair-shop-management-software|See how they fit together]]."),
+    ("Salons and gyms", "Online booking and deposits for a salon. Classes, waitlists and a front desk check-in for a gym."),
     ("Offices with clients", "Law, property and other desks where the call log matters. We set these up with you, at the same $99."),
     ("Shops and restaurants", "Catering, events and regulars go in the CRM. Your register stays your register.")])),
   ("steps", dict(h="Moving in without closing for a week.", steps=[
@@ -43,13 +43,13 @@ P = dict(
   ("calc", dict(h="What you'd pay instead.", lede="Bookkeeping is checked to match the table. Uncheck it if yours is handled.", people=5, on=["books"])),
  ],
  faq=[
-  ("What is the best software to manage a small business?", "Start with where work gets lost. If it's customers and scheduling, get a CRM with a calendar and invoices, like this one. If it's cash and taxes, start with bookkeeping. If you mostly sell from a shelf, start with your register. Few small businesses are weak in all three at once."),
-  ("Which CRM is best for beginners?", "One that arrives already set up. An empty CRM is hard to love. We load your customers, arrange the screens and walk you through it, and you can hide the parts you aren't ready for. HubSpot's free plan is a fair place to practice if there are two of you."),
-  ("Is there a free alternative to QuickBooks for small business?", "QuickBooks itself has a free plan, for one user and two invoices a month, or unlimited if you qualify for QuickBooks Payments and turn it on, as of December 26, 2026. Past that, a spreadsheet and a careful accountant can work for a while. We go through the paid choices on [[/alternatives/quickbooks-alternative|QuickBooks alternatives]]."),
+  ("What is the best software to manage a small business?", "If work gets lost between the customer, the calendar and the bill, this one. That's the part the $99 covers. If it's cash and taxes, start with bookkeeping, which is the add-on. If you mostly sell from a shelf, get the register right first and put your regulars in here after."),
+  ("Which CRM is best for beginners?", "One that arrives already set up. An empty CRM is hard to love. We load your customers, arrange the screens and walk you through it, and you can hide the parts you aren't ready for."),
+  ("Is there a free alternative to QuickBooks for small business?", "QuickBooks itself has a free plan, for one user and two invoices a month, or unlimited if you qualify for QuickBooks Payments and turn it on, as of December 26, 2026. Past that you're paying somebody. LedgerPro is $50 a month on top of the CRM and already knows your invoices. We go through the other paid choices on [[/alternatives/quickbooks-alternative|QuickBooks alternatives]]."),
   ("What are the top 10 most commonly used software in businesses?", "The names change, and the jobs don't: email, calendar, documents, customer list, invoices, card payments, bookkeeping, payroll, phone and website. This covers the calendar, customers, invoices and card payments. Phone, website and bookkeeping are add-ons. Email, documents and payroll stay where they are."),
   ("Is it too much software for three people?", "Use four screens and ignore the rest: Today, the calendar, customers and invoices. It's $99 either way, and nobody will push you to turn things on."),
   ("Can it handle more than one location?", "Yes, but call us for a price. The $99 and $199 plans are for one location."),
   ("Does it have a phone system?", "You can add one for $99 a month for the whole team. Calls, texts and voicemails then land on the customer's record. See the [[/business-phone/small-business-phone-system|small business phone system]]."),
   ("Who owns the data?", "You do. If you leave, give us 30 days' notice and it goes with you at no charge.")],
  more=["/software/home-service-crm", "/features/work-order-software", "/alternatives/quickbooks-alternative", "/business-phone/small-business-phone-system", "/alternatives/gohighlevel-vs-hubspot", "/software/contractor-software"],
- close=dict(h="List the apps you pay for now.", p="Send us the names and what each one costs. We'll tell you which ones this replaces, which ones you should keep, and what you'd save, if anything."))
+ close=dict(h="List the apps you pay for now.", p="Send us the names and what each one costs. We'll go down the list with you, show you which ones this replaces, and add up what's left."))

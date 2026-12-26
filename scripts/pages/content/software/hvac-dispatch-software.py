@@ -42,10 +42,10 @@ P = dict(
   ("calc", dict(h="Put a price on your board.", lede="Dispatchers, installers and the summer helper all count the same. You don't pay per tech.", people=7)),
  ],
  faq=[
-  ("What is the best HVAC dispatch software?", "It depends on how many trucks you're moving. ServiceTitan says it's for four trucks up to thousands. Housecall Pro sells vehicle GPS as an add-on. Top Shelf is ours, and it fits a shop of 1 to 25 people that wants a clear board, texts to customers and one flat price."),
+  ("What is the best HVAC dispatch software?", "For a shop of 1 to 25 people that wants a clear board, texts to customers and one flat price, ours. The other two on most lists are ServiceTitan, which says it's for four trucks up to thousands, and Housecall Pro, which sells vehicle GPS as an add-on."),
   ("What software do dispatchers use in a small shop?", "Often a shared calendar and a group text. The step up is a board tied to the customer list, so the address, the unit and the last visit come along when you assign the call."),
   ("What is the most popular HVAC software?", "We don't have a count we'd trust, so we won't name a winner. You'll see ServiceTitan, Housecall Pro and Jobber on most lists. Our [[/software/hvac-software|HVAC software page]] puts prices next to each other."),
-  ("Is there any free HVAC dispatch software?", "A shared calendar costs nothing and works for one truck. For a crew, you'll mostly find trials. We don't run one. Click through the board at the top instead, no form needed."),
+  ("Is there any free HVAC dispatch software?", "For a crew, you'll mostly find trials. We don't run one, but you can click through the board at the top right now and see how a swap works. A shared calendar costs nothing, and it won't tell Denise that Tess is coming instead."),
   ("Can a tech see everyone else's schedule?", "No. Techs see the work they're assigned to. The owner and the office see the whole board."),
   ("Does it tell customers how many minutes away the tech is?", "No. The on-my-way text says the tech is coming and will be there soon. It goes out when the tech taps one button."),
   ("Can I dispatch from my phone while I'm on a job?", "Yes. Open it in the browser, tap a visit and give it a new time or a new person. Plenty of owners run the board from an attic."),

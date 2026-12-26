@@ -17,7 +17,7 @@ P = dict(
   ("rows", dict(h="Where it rings.", lede="It's one line, on whatever each person already carries.", rows=[
     ("The office computer", "The call pops up with the customer's name and their next appointment or open job. Answer with the headset you've got."),
     ("Your own cell", "Take the call on your cell, or call out from it with the business number. Customers don't get your personal one."),
-    ("A desk phone", "If you'd like a handset on the counter, ask us about the model before you buy it."),
+    ("At the counter", "A laptop and a headset do the job of a desk phone, and the customer's record is on the screen. If you'd like a handset, ask us about the model before you buy it."),
     ("Three phones, in order", "Ring everyone at once, one after another, or take turns so the same person isn't stuck with every call.")])),
   ("texts", dict(who="Brightpath Electric", h="Two people, one text thread.", lede="Neil started it. Hannah finished it from a driveway. The customer saw one number.", msgs=[
     ("wh", "9:12 AM, Neil in the office"), ("us", "Hi Leah, Neil at Brightpath. Hannah has your EV charger today. Anything she should know about getting in?"), ("me", "Gate code is 4410 for the charger. Dog's friendly"),
@@ -39,10 +39,10 @@ P = dict(
   ("calc", dict(h="Add people without adding phones.", lede="The line stays $99 when you hire. The CRM goes up once, when you pass 10 people.", people=5, on=["phone"])),
  ],
  faq=[
-  ("Who has the cheapest business phone line?", "Not us, if a number is all you want. Quo's Starter plan was $19 a person a month, or $15 billed yearly, when we read its site on December 26, 2026. Ours makes sense when you also need the CRM, or have enough people that paying for each one adds up."),
-  ("What is the best small business phone service?", "If you spend hours a day on the phone, pick one with unlimited calls. If your trouble is messages getting lost between the phone and the job, pick one that's built into the software where you book. We priced four of them on [[/business-phone/small-business-phone-system|small business phone systems]]."),
+  ("Who has the cheapest business phone line?", "It depends how many people answer. Our line is $99 for all of them, so with ten people it's $9.90 each, plus the CRM. Quo's Starter plan was $19 a person a month, or $15 billed yearly, when we read its site on December 26, 2026. For one person who only wants a number, that costs less."),
+  ("What is the best small business phone service?", "If messages get lost between the phone and the job, pick one that's built into the software where you book. That's how ours works: the call, the text and the job are on one record. We priced four of them on [[/business-phone/small-business-phone-system|small business phone systems]]."),
   ("Can I get a business phone with my EIN?", "You don't buy ours with an EIN or a credit line. It's month to month. Texting is separate: phone carriers want businesses registered before they send texts, and we handle that with you."),
-  ("Can I buy the phone line without the CRM?", "No. The line lives inside the [[/crm.html|CRM]], so the least you'd pay is $198 a month for the two."),
+  ("Can I buy the phone line without the CRM?", "They come together. The line lives inside the [[/crm.html|CRM]], which is how a caller's name and open job come up when it rings. The two are $198 a month for up to 10 people."),
   ("Can one line have extensions?", "Yes. A menu can offer up to nine choices, and each one rings a person or a group."),
   ("Can customers text the number too?", "Yes, once your registration goes through. Pictures work as well, and each one counts as three texts."),
   ("What if I use more than 1,000 minutes?", "You pay 2.5¢ for each one over. 400 extra minutes is $10. If you leave the AI off, the line starts at 2,000 minutes for the same price.")],

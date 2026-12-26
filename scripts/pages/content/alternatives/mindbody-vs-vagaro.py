@@ -10,7 +10,7 @@ P = dict(
   note="Both companies' own pages, read December 26, 2026. Regular prices. Vagaro had a new-customer deal that day and we left it out.",
   pick=[dict(h="Mindbody, for a class schedule", price="From $79 a month per location", p="Yoga, spin, barre, a big list of teachers. Plan on a term, and on asking sales about the two higher plans."),
         dict(h="Vagaro, for chairs and tables", price="$60 a month for four calendars", p="Hair, nails, brows, skin. Try it for 30 days and cancel whenever you want."),
-        dict(us=True, h="Top Shelf, for a shop with moving parts", price="$99 a month", p="Two renters, three on commission, and a phone nobody can reach. We set it up. The salon setup has no classes.")]),
+        dict(us=True, h="Top Shelf, for a shop with moving parts", price="$99 a month", p="Two renters, three on commission, and a phone nobody can reach. We set it up, and each renter's client list stays private.")]),
  body=[
   ("table", dict(h="Find your headcount.", lede="Count the people clients can book. Mindbody is its Starter plan.", us=2,
    cols=["Mindbody", "Vagaro", "Top Shelf"],
@@ -27,7 +27,7 @@ P = dict(
     ("Four skin rooms, no classes: Vagaro", "$60, reminders included, and a marketplace listing that carries no commission we could find. Add $10 for forms and $10 for deposits and it's $80."),
     ("Nine yoga teachers, one studio: Mindbody", "$79 covers all nine. Vagaro would be about $90 to $100. If you'll be there in a year anyway, the term matters less."),
     ("Six stylists, two of them renting: us", "Each renter gets a login and a private client list, and rent bills weekly or monthly. The other four see their commission and tips added up."),
-    ("One facialist in a shared suite: neither", "Mindbody says it may not fit a one-person operator renting shared space. Vagaro is $30 and fine. Square Free is $0 and also fine.")])),
+    ("One facialist in a shared suite: Vagaro for now", "Mindbody says it may not fit a one-person operator renting shared space. Vagaro is $30 with one calendar. Come back to us when you add a second pair of hands, or when the phone keeps ringing mid-facial.")])),
   ("table", dict(h="The same four-chair salon in all three.", bg="night", lede="Booking, deposits, cards and new clients, one line each.", us=2,
    cols=["Mindbody Starter", "Vagaro", "Top Shelf"],
    rows=[["How clients book", "Widgets on your site, or the Mindbody app", "Online any hour, or its marketplace", "Your page: service, person, open time, up to 14 days out"],
@@ -42,8 +42,8 @@ P = dict(
    note="Read December 26, 2026. Vagaro also passes along card network fees that change.",
    src=[("Vagaro card rates", "https://support.vagaro.com/hc/en-us/articles/115000595607-United-States-Credit-Card-Processing-Rates-and-Fees"), ("Vagaro import", "https://support.vagaro.com/hc/en-us/articles/18977260420123-Import-Your-Clients-Information")])),
   ("answer", dict(h="What is better than Mindbody?", ps=[
-    "**Vagaro is, for a salon or spa with five people or fewer and no classes.** It costs less, there's no term, and reminders without a limit are in the base plan. For a studio that sells spots in a class, we wouldn't swap Mindbody for either of us.",
-    "GlossGenius belongs on the list too, at $56 for up to nine people, with memberships and packages in it.",
+    "**Vagaro is, for a salon or spa with five people or fewer and no classes.** It costs less, there's no term, and reminders without a limit are in the base plan. For a studio that sells spots in a class, Mindbody is still the one.",
+    "**Ours is, once people rent from you or work on commission.** Rent bills on its own schedule, each person's pay is added up, and we do the setup. GlossGenius belongs on the list too, at $56 for up to nine people, with memberships and packages in it.",
     "## Use Vagaro's rate to bargain with Mindbody",
     "Take a shop with 180 tickets at $110, or $19,800 a month. Vagaro's card fees come to $497.62, with the $10. To match that, Mindbody would have to quote you about **2.42% if its fixed fee is 10¢, or 2.24% if it's 30¢**. Bring those two numbers to the sales call.",
     "## What happened to Mindbody?",
@@ -73,9 +73,9 @@ P = dict(
   ("How much does Mindbody cost per month?", "From $79 for each location on Starter. Accelerate and Ultimate have no posted price. [[/alternatives/mindbody-pricing|Our Mindbody pricing page]] lists what to ask sales and what each contract length adds up to."),
   ("Is Mindbody a good app?", "For a studio that lives on its class schedule, it covers a lot, and clients can find you in it. One App Store review in October called it overwhelming. Whether it's good for you depends on how much of it you'd open in a week."),
   ("Is Vagaro cheaper than Mindbody?", "Up to five people, yes. From six on, Mindbody Starter is lower, as long as email reminders are enough and you're fine with a term."),
-  ("Which one is better for an esthetician?", "Alone, Vagaro at $30, or something cheaper still. With a few of you, Vagaro or GlossGenius. Mindbody starts to earn its price once you add rooms to reserve and a team, and rooms start on its Accelerate plan. We don't book rooms."),
+  ("Which one is better for an esthetician?", "Alone, Vagaro at $30. With a few of you, put ours next to it: clients pick the service, the person and an open time, notes and photos stay on their record, and a deposit can hold the spot. Mindbody starts to earn its price once you have rooms to reserve, which begins on its Accelerate plan."),
   ("Can I move from Mindbody to Vagaro?", "Yes. You export CSV files from Mindbody, and Vagaro says its team does one free import for businesses coming from other software. Check your Mindbody end date before you pay for both."),
-  ("When is Top Shelf the wrong choice?", "If you sell classes, packages, memberships or gift cards, or if two people share a treatment room. Our salon setup doesn't do those. You'd also pay us more than Vagaro up to seven people, about the same from eight to ten, and more again past ten."),
-  ("What do I get from you that they don't list?", "Booth rent that bills itself, a person who builds your menu and loads your clients, and a [[/answering/salon-answering-service|phone line whose AI takes a message]] when every hand is busy. The line is $99 more.")],
+  ("What doesn't your salon setup do?", "It doesn't sell classes, packages, memberships or gift cards, and it books people, not treatment rooms. What it does well is a shop with several people earning in different ways: renters, commission and tips, all on one calendar, for one price up to ten."),
+  ("What do I get from you that they don't list?", "Booth rent that bills itself, a person who builds your menu and loads your clients, and a [[/answering/salon-answering-service|phone line whose AI takes a message]] when every hand is busy. With the line on, it's $198 a month for the whole shop.")],
  more=["/alternatives/mindbody-pricing", "/alternatives/vagaro-pricing", "/alternatives/vagaro-vs-glossgenius", "/software/spa-software", "/software/massage-booking-software", "/pricing.html"],
- close=dict(h="Classes or chairs?", p="Answer that and we can tell you in two minutes which of the three to buy. If it's classes, expect us to say Mindbody."))
+ close=dict(h="Classes or chairs?", p="Tell us that, how many people you have and who rents. We'll price your shop on ours, line by line, next to the two you're comparing."))

@@ -17,17 +17,6 @@ P = dict(
             sign=["Homeowner signature and date", "Roofer signature and date"],
             foot="This is an estimate for the work listed. Hidden damage, permit fees and city requirements can change the price, and we'll put any change in writing first.")),
     body=[
-        ("answer", dict(
-            h="How to work out a roofing estimate",
-            ps=[
-                "Measure the roof in squares. One square is 100 square feet of roof, not floor. Add for waste, multiply each layer of the job by its price per square, then add the pieces you count one at a time: boots, vents, valley metal, skylights.",
-                "## What a 2,000 square foot roof comes to",
-                "2,000 square feet of **roof** is 20 squares. At the sample prices above, tear-off, shingles and underlayment run $488 a square, so $9,760 before waste, metal and vents. Those prices are ours for the example. Put in your own.",
-                "Watch the trap in the question. A house with 2,000 square feet of **living space** has a bigger roof than that once you count the garage, the overhangs and the pitch.",
-                "## The line that saves the argument",
-                "Nobody can see the decking until the old roof is off. Write the price per sheet on the estimate, and write that you'll call first. Then a bad sheet is a phone call instead of an argument over the bill.",
-            ],
-            box=dict(h="Before you hand it over", li=["Squares, pitch, layers and stories", "Every layer of the job on its own line", "A price per sheet for bad decking", "What's not included, like gutters", "A date the price runs out", "Photos they can match to the notes"]))),
         ("story", dict(
             h="Then chase it without a sticky note",
             lede="A roof is a big yes. People sit on it, ask a neighbor, wait on the insurance company. Here's the Voss estimate, and what happens after it's sent.",
@@ -39,6 +28,17 @@ P = dict(
                 ("Photos stay with the house", "When the adjuster calls in March, the October photos are on that customer's record.", "Customers"),
                 ("The approved one becomes the bill", "Take the deposit by card, then send the balance when the yard is clean.", "Invoices"),
             ])),
+        ("answer", dict(
+            h="How to work out a roofing estimate",
+            ps=[
+                "Measure the roof in squares. One square is 100 square feet of roof, not floor. Add for waste, multiply each layer of the job by its price per square, then add the pieces you count one at a time: boots, vents, valley metal, skylights.",
+                "## What a 2,000 square foot roof comes to",
+                "2,000 square feet of **roof** is 20 squares. At the sample prices above, tear-off, shingles and underlayment run $488 a square, so $9,760 before waste, metal and vents. Those prices are ours for the example. Put in your own.",
+                "Watch the trap in the question. A house with 2,000 square feet of **living space** has a bigger roof than that once you count the garage, the overhangs and the pitch.",
+                "## The line that saves the argument",
+                "Nobody can see the decking until the old roof is off. Write the price per sheet on the estimate, and write that you'll call first. Then a bad sheet is a phone call instead of an argument over the bill.",
+            ],
+            box=dict(h="Before you hand it over", li=["Squares, pitch, layers and stories", "Every layer of the job on its own line", "A price per sheet for bad decking", "What's not included, like gutters", "A date the price runs out", "Photos they can match to the notes"]))),
         ("rows", dict(
             h="Insurance jobs need two more things on paper",
             rows=[

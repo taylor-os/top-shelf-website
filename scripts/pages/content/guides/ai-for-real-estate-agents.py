@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="scripts",
   h1="AI for real estate agents: three jobs, ready to paste.",
   lede="Listing copy, the first reply to a lead, and the follow-up you keep meaning to send. Put in your own house and paste a prompt into ChatGPT, Claude or Gemini. Free versions will do. Read the result before anyone else does.",
-  price="**The prompts are free.** Our CRM for agents is $99 a month for you and up to 9 others.", note="No form. Texting clients from the CRM adds the phone line, $99 a month.",
+  price="**$99 a month** for our real estate CRM, for you and up to 9 others. The prompts are free.", note="No form to copy these. Texting clients from the CRM adds the phone line, $99 a month.",
   scripts=dict(
    fill=[("house", "The address", "9032 Mesquite Hollow"), ("facts", "Facts you've checked", "3 bedrooms, 2 baths, 2,212 square feet, one story, flex room by the entry"), ("price", "Price", "$535,000"), ("best", "What you'd point at first", "the covered patio and the light in the kitchen"), ("lead", "Who wrote in", "Grace"), ("ask", "What they asked", "is the flex room big enough for an office")],
    groups=[
@@ -52,11 +52,11 @@ P = dict(
  faqh="Agents and AI",
  faq=[
   ("How can a real estate agent use AI?", "Start with writing you already do: the listing, the first text, the seller update. Then use it to pull a to-do list out of your messy notes. Skip anything that gives a client a number or a legal answer."),
-  ("How much does a realtor make off of a $500,000 house?", "It depends on what was agreed, since commissions are negotiated. Here's an example with a made-up rate. At 2.5% for one side, that's $12,500. If the agent keeps 70% and the broker takes the rest, it's $8,750, before taxes, gas, photos and dues."),
-  ("Are realtors struggling in 2026?", "Some are. We don't have a figure we'd stand behind, and it differs by town. If your month is slow, call the people you've already helped before you pay for new leads. A birthday or a home anniversary is reason enough to call."),
+  ("What would I use a CRM for if AI writes everything?", "To know who gets the message. ChatGPT can write a lovely note to a buyer, but it won't tell you she toured Saturday and hasn't heard from you. The CRM keeps the client, the showing, the contract dates and your next call in one place."),
+  ("Can AI help me get more real estate leads?", "It can write the message. You still choose who gets it, so begin with people you've already helped before you pay for new names. A birthday or a home anniversary is reason enough to call. Give each of them a next-call date in the CRM and work through a few a day."),
   ("Do I have to tell clients I used AI?", "Ask your broker, because your brokerage may have a rule. Either way, the listing has your name on it and you answer for every word."),
   ("Does your CRM write listings for me?", "No. Use the prompts here. If you have the phone line, it can draft a text reply for you to fix and send. The [[/software/crm-for-real-estate-agent|real estate CRM]] is for keeping track of clients, showings and contract dates."),
-  ("Will it follow up with leads by itself?", "Not for agents from the start. It tells you who to call and you make contact. If you get leads by the hundred and want follow-up emails that send themselves, look at [[/alternatives/follow-up-boss-pricing|Follow Up Boss]] first."),
+  ("Will it follow up with leads by itself?", "It tells you who to call and when, and you make the contact. For agents, messages that send themselves are off when you start. If leads reach you by the hundred and you want emails that go out alone, compare us with [[/alternatives/follow-up-boss-pricing|Follow Up Boss]]."),
   ("Is it connected to the MLS?", "No. You put in your own listings. It'll match your buyers to those, and not to everything on the market.")],
  more=["/software/crm-for-real-estate-agent", "/software/real-estate-transaction-management-software", "/answering/real-estate-answering-service", "/guides/best-ai-tools-for-small-business", "/web-design/realtor-website-builder", "/features/ai-crm-for-small-business"],
  close=dict(h="Who's still waiting for a reply from you?", p="Scroll your texts and find the oldest one. We'll call you, then send a demo with your kind of clients in it, so you can see where that name would have been."))

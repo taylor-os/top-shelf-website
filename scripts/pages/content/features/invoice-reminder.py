@@ -7,7 +7,7 @@ P = dict(
   h1="An invoice reminder for every stage of late.",
   lede="Type your details once. All six messages change to match, from a heads-up before it's due to the last one you'll send. Copy the one you need and send it from your own phone or email today.",
   price="Tired of sending them? Our CRM sends one by itself when a bill goes past due, for home service companies. **$99 a month.**",
-  note="The messages are free and there's no form. The button is for a demo of the CRM. Texting customers from it adds the phone line, $99 a month.",
+  note="The messages are free to copy. The button gets you a demo of the CRM that sends one for you. Texting customers from it adds the phone line, $99 a month.",
   scripts=dict(
    fill=[("first", "Customer's first name", "Hal"), ("biz", "Your business", "Northpoint Air"), ("me", "Your name", "Dana"), ("work", "What you did", "the capacitor on your AC"), ("amount", "What they owe", "$249.50"), ("due", "The due date", "Friday the 6th"), ("how", "How they can pay", "with the link on your bill"), ("phone", "Your phone", "(469) 555-0118")],
    groups=[
@@ -68,8 +68,8 @@ P = dict(
   ("What is a good reminder message?", "One they can act on from the message itself. It has your name, the amount, what the work was, the due date and a link or phone number to pay. Five things, about 40 words."),
   ("What is a friendly way to remind someone about overdue invoices?", "Give them an easy out. “I don't see your payment yet. Did it get lost?” works better than “You have failed to pay.” That's message 3."),
   ("How many reminders should I send?", "Six at the most, over about five weeks. After that you're only teaching them that nothing happens. Choose between a payment arrangement, small claims, a collection agency or letting it go."),
-  ("Can your CRM send all six by itself?", "No. It sends one. We think the later ones should come from a person who's looked at the job first."),
-  ("Does the automatic one work for my kind of business?", "It works for home services: HVAC, plumbing, electrical, garage doors and the like. Salons get paid at checkout, so they don't need it. Law offices, accountants and other accounts can make an invoice and share its pay link themselves, and reminding is done by hand."),
+  ("Can your CRM send all six by itself?", "It sends the first late one, and you send the rest from the same screen, to one customer or to everybody who's behind. We think the later ones should come from a person who's looked at the job first."),
+  ("Does the automatic one work for my kind of business?", "Yes, if you do home services: HVAC, plumbing, electrical, garage doors and the like. Salons get paid at checkout, so they don't need it. Law offices, accountants and other accounts can make an invoice and share its pay link themselves, and reminding is done by hand."),
   ("Can they pay part of it from the link?", "No, the link takes the deposit or the whole balance. If you've agreed on part, your office can run a card for that amount. There's more on links at [[/features/text-to-pay|text to pay]]."),
   ("How do I stop chasing people in the first place?", "Send the bill before you leave the driveway, and take a deposit on anything big. Start from [[/templates/contractor-invoice-template|a clear invoice]], or see [[/features/crm-with-invoicing|the CRM with invoicing built in]].")],
  more=["/features/crm-with-invoicing", "/features/text-to-pay", "/templates/contractor-invoice-template", "/templates/hvac-invoice-template", "/features/crm-with-payment-processing", "/bookkeeping/bookkeeping-for-service-business"],

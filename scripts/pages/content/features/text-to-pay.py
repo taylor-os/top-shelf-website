@@ -21,7 +21,7 @@ P = dict(
     ("See how each bill was paid", "Hannah Cole paid by text. So did Nina Castillo. Ben Whitaker handed over a card. Karen Doyle has had her reminder.", "Invoices"),
     ("Let one reminder go by itself", "When a bill is overdue, the customer gets one message with the same link. After that it's up to you to send another or call.", "Automations"),
     ("The review after the money", "Turn on the review request and it goes out when the bill is paid in full. Hannah's review says the invoice was on her phone before they left.", "Reviews")])),
-  ("table", dict(h="What you can text a link for, by trade.", lede="Home services gets all of this. Other trades get part of it, and one gets none. Better to hear that from us now.", bg="slate",
+  ("table", dict(h="What you can text a link for, by trade.", lede="Home services gets all of it, from the invoice to the reminder. Find your row for the rest.", bg="slate",
    cols=["Text a link to pay", "How it works there"],
    rows=[["Heating, plumbing, electrical, garage doors, contractors", "Invoices, deposits and overdue bills", "Sent from the job. Receipt and reminder go out for you"],
          ["Salons, spas and barbers", "The deposit that holds a visit", "The rest is paid at checkout, by card reader, saved card or cash"],
@@ -45,7 +45,7 @@ P = dict(
  faq=[
   ("How do you use text to pay?", "Finish the job, open its invoice and send it by text. The customer taps the link and pays. You'll see it change to paid, and a receipt goes to them."),
   ("What are the card fees?", "Card payments run through Helcim, and rates depend on your business, so we give them to you on request. We'd rather do that than print a number that isn't yours."),
-  ("How much does text to pay software cost?", "Ours is $198 a month for up to 10 people, and that's the whole CRM and the phone line. If you only want payment links, your card processor may already have them, so ask first. For the full billing side, see [[/software/contractor-invoice-software|contractor invoice software]]."),
+  ("How much does text to pay software cost?", "Ours is $198 a month for up to 10 people, and that's the whole CRM and the phone line. The estimate, the schedule, the invoice and the reminder are all in that. For the full billing side, see [[/software/contractor-invoice-software|contractor invoice software]]."),
   ("Can I send bills without the phone line?", "Yes, by email. The $99 CRM emails the invoice with the same pay link. The text part needs the line and an approved texting registration. We file that for you, and the carriers decide when it's done."),
   ("Do customers need an app or an account?", "No. The link opens in the browser on their phone. If they'd like you to keep a card for next time, they can save one."),
   ("Can the tech take the card at the house?", "Yes. Key it in, charge a saved card or use a Helcim card reader. There's no tap to pay on the tech's own phone."),

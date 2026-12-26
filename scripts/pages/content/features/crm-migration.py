@@ -53,7 +53,7 @@ P = dict(
  faqh="Moving day questions",
  faq=[
   ("How much does CRM migration cost?", "With us, nothing. Setup and loading your customer list are free on the $99 plan and the $199 plan. Other companies price it differently, so ask for the setup fee before you talk about the monthly one."),
-  ("What are the top 3 CRM platforms?", "Salesforce, HubSpot and Pipedrive come up most, and they're built around selling. If you do jobs at people's houses, look at Jobber and Housecall Pro as well. See [[/features/crm-for-small-business|how to pick one]]."),
+  ("What are the top 3 CRM platforms?", "Salesforce, HubSpot and Pipedrive come up most, and they're built around selling. If you do jobs at people's houses, you want visits, estimates and bills in it too, which is what you'd be moving into here. See [[/features/crm-for-small-business|how to pick one]]."),
   ("Is CRM going to be replaced by AI?", "We don't think so. AI can take a message or draft a text, but it needs somewhere to look up who's calling and whether they've paid. That's still a customer list with history on it."),
   ("Will customers notice?", "They shouldn't, if you turn off the old reminders. The one thing they might see is a new link when they pay a bill."),
   ("Can I run both for a while?", "Yes, for looking things up. Don't add new work to the old one after the switch. Two live calendars is how visits get missed."),

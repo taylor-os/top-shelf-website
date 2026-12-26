@@ -2,10 +2,10 @@ P = dict(
  trade="landscaping", acc="178 204 112", want="crm", nav="Landscaping estimating software",
  hub="A 300 square foot patio in gravel, pavers and flagstone, and what a crew hour has to earn before you price anything.",
  title="Landscaping Estimating Software for Patios, Beds and Sod | Top Shelf",
- desc="Price a patio three ways while you're still in the yard, one estimate per property, with a follow-up on quiet bids. $99 a month for up to 10 people. No plan takeoffs.",
+ desc="Price a patio three ways while you're still in the yard, one estimate per property, with a follow-up on quiet bids. $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="landscaping", tab="Estimates",
   h1="Landscaping estimating software for a yard you just walked.",
-  lede="You've got the tape, the slope and the gate width in your head right now. By Sunday you'll have mixed it up with two other yards. Build the price before you leave: quantities in, two or three choices, send. **It works from your measurements.** It doesn't draw plans or count plants off one.",
+  lede="You've got the tape, the slope and the gate width in your head right now. By Sunday you'll have mixed it up with two other yards. Build the price before you leave: quantities in, two or three choices, send. It works from the numbers you just took.",
   price="**$99 a month** for up to 10 people. We set it up for landscaping at that same price."),
  body=[
   ("table", dict(h="A 15 by 20 patio in three materials.", lede="Same 300 square feet, same back yard. Look at how many crew hours each one takes.",
@@ -46,8 +46,8 @@ P = dict(
          ["Left over", "$661.50, or 45%"]],
    note="Put your own figures in, because these are invented. The two hours a person that nobody pays for are loading, driving and lunch at the dump. If rain cuts the paid part to 15 hours, that same day leaves $241.50. You do this math on paper once, then type the rate into the CRM.")),
   ("answer", dict(h="What is the best estimating software for landscaping companies?", ps=[
-    "**Start with whether you draw.** Design-build companies that sell from a plan need design and takeoff software, because the plant list and the square footage come out of the drawing. We don't make that, and we can't open those files.",
-    "If you sell from a walk around the yard, you need a price list that's yours, room for options, and something that keeps an eye on bids once you're back on a mower. That's the part we do.",
+    "**If you sell from a walk around the yard, one that sends the price before you've driven off.** You need a price list that's yours, room for two or three choices, and something that keeps an eye on bids once you're back on a mower. Ours does those three.",
+    "It doesn't draw plans, open drawing files or count plants off a sheet. Design-build companies that sell from a drawing do that part in design software, then type the quantities in here.",
     "## Bidding several properties for one customer",
     "A manager with four buildings should get four estimates. Each address has its own gate notes and its own price, all under one customer. She can sign two today and take two to her board.",
     "## Pricing what comes back every week",
@@ -64,11 +64,11 @@ P = dict(
  faq=[
   ("What is the best quoting software for landscaping work?", "For patios, beds and cleanups, one that lets the customer choose between prices and sign from a phone. For a commercial bid package with forms and attachments, you'll be filling in their paperwork whatever you buy."),
   ("Which software is most commonly used for estimating?", "We haven't seen a number we trust. Among small yard companies it's often a notes app and a calculator. That works until a customer calls in April about the price you gave in February."),
-  ("Is there a totally free landscaping design app?", "Some design apps have a free version, and we haven't tested any, so read what the free one lets you save. We don't make one. A photo with paint marks on the grass sells a lot of patios. Once you've got the size, you price it here."),
+  ("Do I need a drawing to send a landscaping estimate?", "No. A photo with paint marks on the grass sells a lot of patios. Once you've got the size, put it in, give them two or three materials to choose from and send the link. You can write what's not included in the note underneath."),
   ("Does it work out cubic yards for me?", "No, you type the yards. Square feet times inches deep, divided by 324, gives you cubic yards. Our [[/templates/landscaping-estimate-template|free landscaping estimate template]] has that worked for mulch, compost and sod."),
   ("Can I get live prices from my stone yard?", "No, we have no supplier feeds. When the yard raises pavers, change that one item, and every estimate after it is right. The ones you've already sent keep the old price."),
   ("Can I quote spring work in January?", "Yes, and you should. Send color and mulch bids while the phones are quiet, and put a date in the note for how long the price holds. They sit on your open list until spring."),
-  ("Is it ready made for landscaping?", "No. We take our home service setup and fit it to yard work before you start, with your items, your lot and gate fields, and your wording. Setup is free."),
+  ("Is it ready made for landscaping?", "We make it ready. We take our home service setup and fit it to yard work before you start, with your items, your lot and gate fields, and your wording. Setup is free."),
   ("How do we get more people asking for bids?", "That's a separate problem, and we wrote [[/guides/how-to-get-landscaping-leads|a guide to landscaping leads]] about it. Fix the bids that go quiet first, since you've already driven to those yards.")],
  more=["/software/landscaping-business-software", "/templates/landscaping-estimate-template", "/features/price-book-software", "/features/quoting-software", "/web-design/landscaping-web-design", "/answering/landscaping-answering-service"],
  close=dict(h="Tell us about the last patio you priced.", p="Size, stone, gate, and what you charged. We'll call, put your materials and crew rate in, and send you that patio as an estimate with three choices."))

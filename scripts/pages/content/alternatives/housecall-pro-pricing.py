@@ -1,11 +1,11 @@
 P = dict(
  trade="home", acc="104 176 232", want="crm", nav="Housecall Pro pricing",
- hub="All three plans, a bill with the phone line and GPS added, and six ways to pay less if you stay.",
+ hub="All three plans, a bill with the phone line and GPS added, and six lines to check before you renew.",
  title="Housecall Pro Pricing: 3 Plans and a Real Monthly Bill | Top Shelf",
- desc="Housecall Pro lists $79, $189 and $329 a month. See what each plan holds, what five or ten people pay once the extras are on, and how to cut the bill if you stay.",
+ desc="Housecall Pro lists $79, $189 and $329 a month. See what each plan holds, what five or ten people pay once the extras are on, and the same crew on our flat $99.",
  hero=dict(kind="pick", biz="home-services", tab="Schedule",
   h1="Housecall Pro pricing jumps at person two and person six.",
-  lede="On your own, Basic is $79 a month. Hire one helper and you're on Essentials at $189. Hire a fifth helper and it's Max, $329. Most people searching this already pay one of those, so we also list ways to shrink the bill without leaving.",
+  lede="On your own, Basic is $79 a month. Hire one helper and you're on Essentials at $189. Hire a fifth helper and it's Max, $329. With ours, the second person and the sixth cost nothing. Here's every plan, a real bill with the extras on, and the same crew on our price.",
   price="**Ours is $99 a month**, from one person to ten.", note="Housecall Pro's month-to-month prices from its own site, read December 26, 2026. A half-price offer for 3 months was running. We used the regular price.",
   pick=[dict(h="Essentials, for 2 to 5 people", price="$189 a month, or $149 paid yearly", p="Adds QuickBooks Online and phone GPS to Basic. No sixth login is sold on this plan."),
         dict(h="Max, for 6 people and up", price="$329 a month, or $299 paid yearly", p="Eight people included, $35 a month for each one after. Route planning and proposals come with it."),
@@ -35,7 +35,7 @@ P = dict(
          ["**The year**", "**$3,768**", "**$7,008**", "**$2,376**"]],
    note="Leave GPS out and theirs is $254 for five and $464 for ten. Leave out both extras and you're back to $189 against our $99. If all you want is texting, note that ours needs the phone line, so five people pay $198 here and could pay $189 there.",
    src=[("Housecall Pro Voice prices", "https://help.housecallpro.com/en/articles/6666356-voice-faqs"), ("Housecall Pro vehicle GPS", "https://help.housecallpro.com/en/articles/6060351-vehicle-gps-tracking-overview"), ("Housecall Pro pricing", "https://www.housecallpro.com/pricing/")])),
-  ("rows", dict(h="Staying? Six ways to shrink the bill.", lede="None of these involve us. Check them before you shop.", rows=[
+  ("rows", dict(h="Already paying them? Check six lines on the bill.", lede="Get theirs as low as it goes, then hold that number against our $99.", rows=[
     ("Prepay, if your crew is steady", "Yearly billing saves $480 a year on Essentials and $360 on Max. Fees generally aren't refunded, so don't do it the month before you hire."),
     ("Step down from Max", "Five people or fewer on Max can fit Essentials for $140 less a month. You'd lose route planning and proposals. The change lands at the end of your billing period."),
     ("Clear out old logins", "On Max, every person past eight is $35. Last summer's helper still on the list costs you $420 a year."),
@@ -48,7 +48,7 @@ P = dict(
     "The bigger gap is what sits on top. Jobber sells automatic review requests as part of a marketing add-on, while Housecall Pro has review tools on every plan. We worked through [[/alternatives/jobber-pricing|Jobber's list by crew size]] on its own page.",
     "## Is Housecall Pro worth the money?",
     "At five people using online booking and the QuickBooks link every day, it's a fair price. At two people, or at six, you're paying for seats that sit empty. That's when a flat-price [[/software/home-service-crm|home service CRM]] is worth a look."],
-   box=dict(h="Pay for Housecall Pro when you use", li=["Online booking with open times", "QuickBooks Online or Desktop", "GPS, dashcams or route planning", "Payroll in the same place", "Email, text and postcard campaigns", "An iPhone or Android app"]))),
+   box=dict(h="In our $99, for up to 10 people", li=["The schedule and dispatch board", "Estimates with up to three options, signed from a link", "Invoices with a pay link and a late reminder", "Before and after photos, notes and checklists", "Your own price book", "The setup, and your customers loaded"]))),
   ("story", dict(biz="home-services", h="Five people at Everline, for $99.", bg="slate", lede="Ray, Dana and three techs who cover HVAC and plumbing. Look at the parts you'd be paying Essentials for.", steps=[
     ("The board", "Kyle, Marcus and Tia have three jobs each. Marcus is at a leaking water heater until 9, and the kitchen drain is next.", "Schedule"),
     ("The day as a list", "Who's working, who's on the way, and three finished jobs that haven't been paid.", "Jobs", "Today:5 + Waiting on payment"),
@@ -58,12 +58,12 @@ P = dict(
  ],
  faqh="Housecall Pro billing questions",
  faq=[
-  ("Does Housecall Pro report to the IRS?", "We didn't see it covered on the pages we read. Companies that process cards may have to send a tax form, the 1099-K, on what you took in. Ask Housecall Pro if you'll get one and when, and ask your accountant what to do with it."),
+  ("What would we pay Top Shelf, all in?", "$99 a month for up to 10 people, or $199 for 11 to 25. Setup is free. Our bookkeeping is $50 more if you want it, and card processing is billed by the card company."),
   ("What are the common complaints about Housecall Pro?", "We didn't gather reviews of it, so we won't invent a list. What we can show you is the price step at six people. It also says itself that it may not suit deep inventory or complex commercial projects."),
-  ("What do two people pay?", "$189 a month, or $149 paid yearly, because Basic stops at one user. You'd have five seats and use two. Ours is $99 for two, or $198 with the phone line, so with texting they're $9 cheaper."),
+  ("What do two people pay?", "$189 a month, or $149 paid yearly, because Basic stops at one user. You'd have five seats and use two. Ours is $99 for two, and you don't buy seats you aren't using."),
   ("Is there a contract?", "Housecall Pro says it doesn't require long-term contracts. Its terms say plans renew by themselves and fees aren't prorated, so cancel before the date, not after. Ours is month to month with 30 days' notice."),
   ("Is there a free version?", "No free plan that we saw. There's a 14-day trial with no card, and it opens with Max features turned on. Before it ends, check that what you liked is on the plan you'd buy."),
   ("What does its AI answering cost?", "We couldn't find a price for CSR AI, which answers calls and chats, or for HCP Assist, its live answering service. Get either one quoted before you add up the bill."),
-  ("I've decided to go. What now?", "The [[/alternatives/housecall-pro-alternative|Housecall Pro alternative page]] covers what you'd give up, how to cancel and how we load your customers. This page is only the money.")],
+  ("I've decided to go. What now?", "The [[/alternatives/housecall-pro-alternative|Housecall Pro alternative page]] covers the daily work side by side, how to cancel and how we load your customers. This page is only the money.")],
  more=["/alternatives/housecall-pro-alternative", "/alternatives/housecall-pro-vs-jobber", "/alternatives/jobber-pricing", "/alternatives/fieldpulse-pricing", "/features/service-business-software", "/software/home-service-crm"],
- close=dict(h="Read us your Housecall Pro bill.", p="Plan, seats and every add-on. We'll tell you what the same month costs here, and which of the six cuts to try if you'd sooner stay."))
+ close=dict(h="Read us your Housecall Pro bill.", p="Plan, seats and every add-on. We'll price the same crew and the same extras here, and show you where the difference comes from."))

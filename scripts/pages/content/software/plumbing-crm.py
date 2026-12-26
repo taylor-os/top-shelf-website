@@ -12,7 +12,7 @@ P = dict(
     "Two things. Remembering houses, and not losing the people who called. A plumbing CRM keeps one record per customer with their addresses, their fixtures, the photos, what you quoted and what they paid. New callers go on a list that stays put until somebody deals with them.",
     "Water doesn't wait. If you don't call back, the next plumber on the search page does. The customers you already have are quieter. They'll forget who put in the disposal unless you remind them.",
     "## Do you really need one in 2026?",
-    "If you're one truck and you know every house by heart, a notebook still works. You need a CRM when a second plumber starts showing up at houses he's never seen, or when you find a sticky note with a phone number on it from three weeks ago."],
+    "Yes, from the day you find a sticky note with a phone number on it from three weeks ago. Even in a one-truck shop, a tank's year and a shut-off are easier to look up than to remember. Once a second plumber shows up at houses he's never seen, he has nothing else to go on."],
    box=dict(h="Worth writing down at every house", li=["Water heater size, fuel and year", "Where the main shut-off is, and whether it turns", "Pipe material you ran into", "Cleanout location", "Gate code and which door", "Photos from before and after"]))),
   ("story", dict(biz="plumbing", h="A 10:52 PM leak and the workday after it.", lede="Copperline is made up. The way a lead slips away at night isn't.", steps=[
     ("Teresa has water under the sink", "She shut the valve and it slowed to a drip. With the phone line on, her message has the street, what she's done so far, and that she wants a call before 8. Maria answers by text at 7:32 with a time.", "Inbox"),
@@ -40,7 +40,7 @@ P = dict(
  ],
  faq=[
   ("What CRM do plumbers use?", "Usually one that's part of field service software, like Housecall Pro, Jobber or ServiceTitan. A plain sales CRM has no truck schedule in it. Top Shelf is our own, made for shops of 1 to 25 people. We put two of the others [[/alternatives/housecall-pro-vs-jobber|next to ours, with prices]]."),
-  ("What are the top 3 CRM tools for a plumber?", "We sell one, so take this with that in mind. Look at ServiceTitan if you're big and growing, Housecall Pro if you want van GPS or QuickBooks sync, and Top Shelf if you want one flat price and somebody to set it up for you."),
+  ("What are the top 3 CRM tools for a plumber?", "We sell one, so take this with that in mind. Top Shelf is for shops that want one flat price and somebody to set it up. Put it next to Housecall Pro, which has van GPS and QuickBooks sync, and ServiceTitan, which is aimed at bigger outfits."),
   ("How much does plumbing CRM software cost?", "Ours is $99 a month for 1 to 10 people and $199 for 11 to 25. Setup is free and there's no contract. When you compare, price it for your whole crew, since some companies charge more as you add users."),
   ("Can ChatGPT build me a CRM?", "Yes, a small one. Then you're the one keeping it running, backing it up, locking down your customers' addresses and gate codes, and getting a number approved for business texting. Most plumbers would rather be plumbing."),
   ("Can it store water heater age and model?", "Yes. During setup we add the fields you want to the customer's record, like tank size, fuel, year, serial number and shut-off location. Your crew fills them in as they go."),

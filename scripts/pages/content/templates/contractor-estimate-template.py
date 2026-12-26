@@ -17,6 +17,16 @@ P = dict(
             sign=["Client signature and date", "Contractor signature and date"],
             foot="The price covers the lines above. Allowances are a guess at things you haven't picked yet, and the final bill uses what you choose.")),
     body=[
+        ("story", dict(
+            h="Marcus's deck, sitting with two other bids",
+            lede="Ridgeway is a builder we invented. Its deck estimate is the one at the top of this page.",
+            biz="contractor",
+            steps=[
+                ("You can see who hasn't answered", "Marcus Hale, $21,400, sent Monday. Carla Whitfield's kitchen is priced two ways, and her follow-up has gone out. That happens once, three days after you send.", "Estimates", "Waiting on customers"),
+                ("Who's on which site", "Luis is on the Delgado cabinets, day 2 of 4, then Avery's footings. Beth goes from shower tile to grout. A long job is one job with a visit for each day.", "Schedule"),
+                ("Contract, deposit and photos together", "The Moreno bath: $17,200 contract, deposit paid, 12 site photos from this week. Anyone in the office can pick up when they call.", "Customers", "open"),
+                ("Deposits and balances, side by side", "Quinn's $5,670 deposit is in. The Cole kitchen has $9,050 left, due today.", "Invoices"),
+            ])),
         ("answer", dict(
             h="What should be included in a contractor's estimate?",
             ps=[
@@ -45,22 +55,12 @@ P = dict(
                 ("The change order", "Price it, write it, get it signed, then pick up the saw. A yes across the yard is worth what it's written on."),
                 ("Photos before you start", "The cracked driveway, the leaning fence, the dent that was already there. Keep them with the job, not in somebody's camera roll."),
             ])),
-        ("story", dict(
-            h="Marcus's deck, sitting with two other bids",
-            lede="Ridgeway is a builder we invented. Its deck estimate is the one at the top of this page.",
-            biz="contractor",
-            steps=[
-                ("You can see who hasn't answered", "Marcus Hale, $21,400, sent Monday. Carla Whitfield's kitchen is priced two ways, and her follow-up has gone out. That happens once, three days after you send.", "Estimates", "Waiting on customers"),
-                ("Who's on which site", "Luis is on the Delgado cabinets, day 2 of 4, then Avery's footings. Beth goes from shower tile to grout. A long job is one job with a visit for each day.", "Schedule"),
-                ("Contract, deposit and photos together", "The Moreno bath: $17,200 contract, deposit paid, 12 site photos from this week. Anyone in the office can pick up when they call.", "Customers", "open"),
-                ("Deposits and balances, side by side", "Quinn's $5,670 deposit is in. The Cole kitchen has $9,050 left, due today.", "Invoices"),
-            ])),
         ("texts", dict(
             h="A change, priced before the saw comes out", who="Ridgeway Builders",
             lede="Extra work goes out as an add-on estimate from the open job. Once it's approved, it joins that job.",
             msgs=[("wh", "Day five on the deck"), ("me", "Can you wrap the stair sides in the same composite? They look unfinished"), ("us", "We can. Luis measured it: $640, and it adds half a day. **View and approve**"), ("me", "Approved"), ("us", "Got it. That makes the job $22,040. We'll do it Thursday before the railing."), ("me", "Perfect. Looks great so far")],
             list=["The client types their name to approve, from the link or on your phone.", "Everything lands on one invoice, with payments counted against it."])),
-        ("calc", dict(h="What the crew and the office pay together", lede="One price covers everybody who logs in. Read [[/software/contractor-invoice-software|how deposits and part payments work]] before you decide, because we don't bill by stage.", people=7, bg="slate")),
+        ("calc", dict(h="What the crew and the office pay together", lede="One price covers everybody who logs in. Here's [[/software/contractor-invoice-software|how deposits and part payments work]] on a job like Marcus's.", people=7, bg="slate")),
     ],
     faqh="Estimate questions from builders",
     faq=[
@@ -70,8 +70,8 @@ P = dict(
         ("Is an estimate the same as a quote or a bid?", "People use them loosely. An estimate usually means your best number, which can move. A quote or bid usually means a price you'll stand behind. If yours is firm, change the title in the Word file and say so in writing."),
         ("Do I add sales tax to a contractor estimate?", "It depends on your state, the kind of job and how the contract is written, so ask your tax person. The sample is at 0. Type a rate in the tax box and it applies to every line."),
         ("Should the client see labor and materials split out?", "Show the price of each piece of the job, and keep labor, material and markup to yourself unless they ask or the contract calls for it. Splitting them invites shopping your lumber."),
-        ("Does this work for a whole house or a commercial bid?", "It's one page, made for decks, baths, kitchens and repairs. A job with drawings, divisions and thirty subs needs takeoff software, and we don't make that. For kitchens and baths, look at the [[/software/remodeling-crm|remodeling CRM]]."),
-        ("Can clients pay in stages through your CRM?", "The deposit has its own pay link. After that there's one invoice. Your office can take any part of it by card, and the link pays whatever's left. It won't send stage bills on its own."),
+        ("Does this work for a whole house or a commercial bid?", "It's one page, made for decks, baths, kitchens and repairs. For those, our [[/software/remodeling-crm|remodeling CRM]] picks up where the form stops. We don't make takeoff software, which is what a job with drawings and thirty subs calls for."),
+        ("Can clients pay in stages through your CRM?", "They can. The deposit has its own pay link. After that there's one invoice, and your office can take any part of it by card while the link pays whatever's left. What it won't do is send a separate bill for each stage."),
     ],
     more=["/software/contractor-software", "/software/contractor-crm", "/software/contractor-invoice-software", "/templates/roofing-estimate-template", "/software/remodeling-crm", "/web-design/contractor-web-design"],
     dig="From estimate to final payment",

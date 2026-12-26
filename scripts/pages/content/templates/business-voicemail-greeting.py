@@ -42,17 +42,6 @@ P = dict(
                 ]),
             ])),
     body=[
-        ("answer", dict(
-            h="What should a business voicemail say?",
-            ps=[
-                "Four things, in this order: who they reached, why nobody picked up, what to leave, and when you'll call. Say it in under 20 seconds. Then stop, because every extra second is a chance to hang up and dial the next company.",
-                "Skip “your call is important to us.” Skip the menu of options, your website address and the story of your company. The caller has a leak, or a sick dog, or a question about a price.",
-                "## The part people get wrong",
-                "“We'll get back to you as soon as possible” tells nobody anything. “We'll call before lunch” does. Pick a time you'll really meet, even if it's tomorrow.",
-                "## Recording it",
-                "Sit in the truck with the engine off, since it's the quietest room you own. Read it once to yourself, then talk it instead of reading it. Smile at the name of your business and nowhere else.",
-            ],
-            box=dict(h="Leave these out", no=True, li=["“Your call is important to us”", "“As soon as possible”", "Last month's holiday hours", "Music under your voice", "A list of everything you do", "An apology longer than the greeting"]))),
         ("rows", dict(
             h="The greeting is the backup plan",
             lede="A good recording gets you more messages. It doesn't get you the people who hang up when they hear one. These do more:",
@@ -70,6 +59,17 @@ P = dict(
                 lines=[("ai", "You're talking with Copperline Plumbing's AI assistant. I can take your details so someone can call you back. How can I help?"), ("cl", "Yeah, my water heater's dripping into the pan. It's not terrible yet."), ("ai", "Got it. Can I get your first and last name?"), ("cl", "Owen Fischer."), ("ai", "Is the number you're calling from the best one to reach you?"), ("cl", "It is. Before 8 is good, I leave for work."), ("ai", "Thank you, Owen. Someone will call you back.")],
                 msg=[("Caller", "Owen Fischer"), ("Needs", "Water heater dripping into the pan"), ("Said", "Not terrible yet"), ("Call back", "Before 8 AM, same number")],
                 next="Gus gets an alert on his phone. Maria sees a call-back task when she opens the office.")])),
+        ("answer", dict(
+            h="What should a business voicemail say?",
+            ps=[
+                "Four things, in this order: who they reached, why nobody picked up, what to leave, and when you'll call. Say it in under 20 seconds. Then stop, because every extra second is a chance to hang up and dial the next company.",
+                "Skip “your call is important to us.” Skip the menu of options, your website address and the story of your company. The caller has a leak, or a sick dog, or a question about a price.",
+                "## The part people get wrong",
+                "“We'll get back to you as soon as possible” tells nobody anything. “We'll call before lunch” does. Pick a time you'll really meet, even if it's tomorrow.",
+                "## Recording it",
+                "Sit in the truck with the engine off, since it's the quietest room you own. Read it once to yourself, then talk it instead of reading it. Smile at the name of your business and nowhere else.",
+            ],
+            box=dict(h="Leave these out", no=True, li=["“Your call is important to us”", "“As soon as possible”", "Last month's holiday hours", "Music under your voice", "A list of everything you do", "An apology longer than the greeting"]))),
         ("steps", dict(
             h="Change it in ten minutes, then forget it",
             bg="brown",

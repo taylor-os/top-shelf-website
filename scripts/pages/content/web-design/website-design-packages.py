@@ -2,11 +2,11 @@ P = dict(
  acc="206 178 132", want="website", nav="Website design packages",
  hub="The usual three tiers next to our one, a list of what's extra and who bills you for it, and what to ask any designer.",
  title="Website Design Packages vs. One Flat Price, $499 | Top Shelf",
- desc="Website design packages usually come in threes. We sell one, $499 one time. See the tiers side by side, what counts as an extra, and when a bigger one is worth it.",
+ desc="Website design packages usually come in threes. We sell one custom site, $499 one time. See what's in it beside the usual tiers, and what counts as an extra.",
  hero=dict(kind="site", site="dallas",
   h1="Website design packages, or one flat price.",
-  lede="Plenty of designers sell small, medium and large. We sell one, cut to fit. It's $499, and this page has what's in it, what's extra, and who ought to buy a bigger one from somebody else.",
-  price="**$499, one time.** One package, no tiers, nothing monthly to us for the site."),
+  lede="Plenty of designers sell small, medium and large. We sell one, cut to fit. It's $499 for a custom site you own, and this page has what's in it, what's extra and who sends you each bill.",
+  price="**$499, one time.** One package, no tiers, nothing monthly to us for the site. Hosting goes on your own card, with the host."),
  body=[
   ("table", dict(h="Three tiers, next to one.", lede="Starter, Standard and Premium are how these are often laid out. The names and limits change from one designer to the next, so hold a real quote up against this.",
    cols=["A small tier often has", "A top tier often has", "Our one package"],
@@ -37,8 +37,8 @@ P = dict(
     "**Because tiers ask you to guess before anyone has talked to you.** You pick Standard, find out in week two that the thing you needed is in Premium, and now you're negotiating. With one price, the first call is about your business.",
     "It's also simpler for us. A roofer, a florist and a law office need different sites, but none of them needs a sales pitch about tiers. When a job really is bigger, we say so on the call instead of squeezing it into a box.",
     "You should know the other reason. We sell software too, and some website customers add it later. The site doesn't need it, and plenty of businesses never will.",
-    "## When three tiers make sense",
-    "If you know you want a designer on call every month, a tiered plan with support built in may suit you better than anything we sell. Same if you'd like to start with a single page today and grow it with the same person."],
+    "## What happens after launch",
+    "The site is yours, and there's no plan you have to keep paying for. We agree on how changes get made before you buy, so nobody's guessing in month three. The one thing we don't sell is a designer on call every month, which some top tiers include."],
    box=dict(h="In the one package", li=["A design made from scratch", "Pages that work on any phone", "Titles and headings Google can read", "A contact and booking request form", "A logo, if you don't have one", "Ownership. It's your site"]))),
   ("rows", dict(bg="slate", h="Six lines to read twice in any package.", lede="Ours included. Bring them to the call and make us answer.", rows=[
     ("“Up to five pages”", "Ask if the contact and privacy pages count. Sometimes they do."),
@@ -53,10 +53,10 @@ P = dict(
  faq=[
   ("How much does a website design cost?", "Ours is $499. As one other published example, WordPress.com's own team builds a basic five page site for $499 plus a yearly plan, and starts custom design at $5,000. We read those on December 26, 2026. The [[/guides/how-much-does-a-website-cost|cost guide]] has more, with links."),
   ("Can ChatGPT design my website?", "It can lay out a page and fill it with sentences. Treat it like a cheap starter package: quick, plain, and it doesn't know that you close early on Fridays. You'd still have to put it online, test it on a phone and fix what it got wrong."),
-  ("Is web design still in demand?", "Yes, though what people want has moved. Making a page is easy now, so nobody needs to pay for that part. They pay for somebody to ask the right questions, sort out what matters and be there when the form stops working."),
+  ("Is a custom design worth it over a template?", "A template starts from somebody else's business and asks you to fill the gaps. Ours starts from what your customers ask. That's why the tailor's page opens on hems and wedding dates, and why yours wouldn't. In our package it doesn't cost extra."),
   ("What does a $10,000 website look like?", "Think of a whole team: strategy, a writer, a photographer, custom features and a few rounds of meetings. If you have several locations or a big catalog, that can be fair. [[/web-design/construction-web-design|Here's one trade's version of the answer]]."),
-  ("Do you have a cheaper package for a single page?", "No, it's $499 either way. If one page is all you need, you may not need us. Our page on [[/web-design/affordable-website-design|affordable website design]] shows how to do it yourself for less."),
+  ("Do you have a cheaper package for a single page?", "It's $499 either way, and one good page can be plenty. You'd still get the custom design, the form and headings Google can read. Our page on [[/web-design/affordable-website-design|affordable website design]] goes through the list line by line."),
   ("Do you sell a monthly website package?", "Not for the site. You pay once and own it. The only monthly things we sell are the CRM, the phone line and bookkeeping software."),
   ("What if I need more later?", "Tell us on the call what you might add, like a second location or a page for a new service. We'd rather plan for it than have you find out it's a problem.")],
  more=["/guides/how-much-does-a-website-cost", "/web-design/small-business-website-design", "/web-design/affordable-website-design", "/web-design/website-redesign-cost", "/web-design/website-redesign-services", "/features/crm-for-small-business"],
- close=dict(h="Already have a quote for a package?", p="Bring it. We'll go down it with you, and if theirs is the better deal for what you need, we'll tell you to take it."))
+ close=dict(h="Already have a quote for a package?", p="Bring it. We'll go down it with you and set our $499 next to it, so you can see what each price really includes."))

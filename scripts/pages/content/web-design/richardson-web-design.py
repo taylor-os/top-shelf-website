@@ -6,7 +6,7 @@ P = dict(hold=True,
  hero=dict(kind="site", site="richardson",
   h1="Richardson web design for people who read the fine print.",
   lede="This is the Telecom Corridor, with UT Dallas up the road. A lot of your customers check details for a living, and they'll read your whole page before they ring you. We build sites that hold up to that.",
-  price="**$499 one time** for an office or shop of any kind. You own it outright."),
+  price="**$499 one time** for an office or shop of any kind. You own it outright and pay the hosting company yourself. We don't send a monthly bill."),
  body=[
   ("story", dict(site="richardson", h="First week of school, and the board's a blur.", lede="Clearwater Eye Care is a sample office. We made up the name and the phone number. The visitor is a parent with a note from the teacher.", steps=[
     ("The note from school, answered", "“See the board from the back row.” Under it, kids and grown-ups are both mentioned, so a parent knows this isn't the wrong kind of office.", "[data-sec=hero]"),
@@ -36,7 +36,7 @@ P = dict(hold=True,
  faq=[
   ("What does web design cost in Richardson?", "Ours costs $499 and you pay it once. Other companies' prices depend on what's bundled in, so ask for a list of what you'd get and what it costs in the second year. [[/web-design/website-design-packages|Here's how to read a package]]."),
   ("Can people book an appointment on the site?", "They can ask for one. The form sends their name, number and good days, and your office calls to set the time. If you already use an online scheduler, we link the button to it."),
-  ("We sell to other companies, not to walk-ins. Is $499 enough?", "For a consultant, a repair lab or a parts supplier, it often is: what you do, who you do it for, one worked example and a way to reach an engineer. If you need a customer login or a searchable catalog, that's a software project and we'd tell you so."),
+  ("We sell to other companies, not to walk-ins. Is $499 enough?", "For a consultant, a repair lab or a parts supplier, it often is: what you do, who you do it for, one worked example and a way to reach an engineer. A customer login or a searchable catalog is a bigger project than this, so mention it on the form and we'll talk it through."),
   ("Could the whole site be in two languages?", "Ask us on the call, before you pay. Somebody fluent has to write and check the second version, and we'd want to agree on who that is. One well-written line in each language is a good start."),
   ("Should a kids' practice mention the school district?", "Yes, and both of them. Richardson ISD covers much of the city, and part of the north side is in Plano ISD. Their calendars don't always match, which matters if you fill up during school breaks."),
   ("Why do people named Richardson show up when I search?", "Because it's a common last name, and Google can't always tell the person from the place. Write “Richardson, Texas” in your first line and your page title, not only in the footer."),

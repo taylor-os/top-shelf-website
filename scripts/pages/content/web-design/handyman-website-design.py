@@ -22,7 +22,7 @@ P = dict(
     ("Then the odd stuff", "Squeaky floors, fence gates, weather strips. People see their own annoyance in the list and add it.", "[data-sec=area]"),
     ("“List as many as you like”", "One message with six jobs beats six messages. You'll know whether to bring the miter saw.", "[data-sec=form]")])),
   ("answer", dict(h="How do you make a website for a handyman?", ps=[
-    "**Start with one page: your name and face, the towns you'll drive to, five or six jobs you like doing, a price, a few photos and a way to send a list.** You can build that yourself on a low-cost plan over a weekend. You can also have us do it for $499 and spend the weekend working.",
+    "**Start with one page: your name and face, the towns you'll drive to, five or six jobs you like doing, a price, a few photos and a way to send a list.** Tell us those over the phone, text us the photos, and we'll build it for $499 while you spend the weekend on paying jobs.",
     "Take the photos first. A gate that closes, a patched wall you can't find the patch in, a tidy row of shelves. Shoot the before, even when it's ugly, because small jobs don't look like much without it.",
     "## Know where handyman work stops",
     "Handyman work isn't on the Texas licensing department's list, but the state does license plumbers, electricians and air conditioning contractors. Some small repairs fall on their side of the line. Before you list faucets, outlets or fixtures, check with the state board for that trade, and in other states check the dollar limits too. Then say on the page who you call for the rest."],
@@ -51,7 +51,7 @@ P = dict(
   ("What is the 3 second rule in web design?", "The idea that people give a page about three seconds before they stay or go. For you, those seconds need to say handyman, your town and a price. A big photo of a toolbox says only the first."),
   ("Isn't Facebook or Nextdoor enough?", "They're great for being recommended. But the neighbor who's reading that recommendation will look you up, and a page with your prices means the first message is a list instead of “how much do you charge?”"),
   ("Can people book me online?", "They send the list and the days that suit them. You answer with a time. Nobody but you knows if six jobs is two hours or a whole day."),
-  ("Do I need the CRM if it's only me?", "Not to have the site. Add it when you catch yourself writing invoices at eleven at night. It's the same $99 a month for one person as for ten, so make sure you'd use it."),
+  ("Do I need the CRM if it's only me?", "Not to have the site. Add it when you catch yourself writing invoices at eleven at night. It's the same $99 a month for one person as for ten, so your first helper won't raise the bill."),
   ("What if I'd rather get bigger jobs?", "Then lead with them. Put a finished laundry room at the top instead of a doorknob, and look at how we handle [[/web-design/contractor-web-design|contractor sites]].")],
  more=["/software/handyman-software", "/web-design/contractor-web-design", "/web-design/affordable-website-design", "/web-design/home-service-web-design", "/business-phone/missed-call-text-back", "/web-design/remodeling-website-design"],
  close=dict(h="What's on your truck?", p="Tell us that and we can guess half your services page. Fill out the short form, say when you're usually off the ladder, and we'll call then."))

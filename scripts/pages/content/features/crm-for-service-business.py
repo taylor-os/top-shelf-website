@@ -21,7 +21,7 @@ P = dict(
          ["9. Calls and texts saved on the customer", "Add-on, $99 a month for the phone line", "Otherwise they live on one person's cell"],
          ["10. Each tech sees only their own work", "**Yes**", "You can give out logins without worrying"],
          ["11. Customers choose an open time themselves", "**No**. They send a request, you set the time", "Good for haircuts. Risky when a job could be one hour or nine"],
-         ["12. It tells you who's overdue for a visit", "**No**. Tag them yourself and message the tag", "If yearly service is your whole business, weigh this one"]],
+         ["12. It tells you who's overdue for a visit", "**No**. Tag them yourself and message the tag", "You can still text or email everybody with that tag in one go"]],
    note="Score: nine yes, one add-on, two no. Top Shelf is our product, so check us on it in the sample above.")),
   ("story", dict(biz="roofing", h="Glenn has shingles in his yard.", lede="Highline Roofing is a made-up company. We set the CRM up for roofers at the same $99. Here's the lead, then what's left behind for next time.", steps=[
     ("It starts as a message at 8:18 PM", "No leak he can see, two-story house in Prosper, roof about 12 years old, home after 3. Trish answers at 7:32 the next morning and offers him 3:30.", "Inbox"),
@@ -46,7 +46,7 @@ P = dict(
     ("Know where good customers come from", "The lead report counts them by source, so the yard signs and the online ads stop getting equal credit.")])),
  ],
  faq=[
-  ("Which CRM is best for the service industry?", "It depends on size. Two people with a simple list can use HubSpot's free plan. Shops with trucks tend to look at Jobber, Housecall Pro or us. Large companies with a call center look at ServiceTitan."),
+  ("Which CRM is best for the service industry?", "For a company of up to 25 that quotes work and sends somebody out, ours is made for exactly that. We grade it line by line above, so hold Jobber and Housecall Pro to the same twelve checks. ServiceTitan is the one large companies with a call center look at."),
   ("Can ChatGPT build me a CRM for my service business?", "It could make you a decent request tracker. What you'd miss is the reminding: something has to notice on day three that Henry never answered, and send the message while you're on a roof."),
   ("How is this different from service business software?", "It's the same product seen from the front desk. This page is about winning the work and keeping the customer. If you're trying to run crews and a calendar, read [[/features/service-business-software|service business software]] next."),
   ("Do I need CRM services, or a CRM?", "“CRM services” usually means paying a consultant to set one up. With us that work is part of the price: we load your customers, arrange the screens and show your team around."),

@@ -33,19 +33,19 @@ P = dict(
     list=["Two options on one link, so nobody asks for a second estimate.", "Every message is on the address, so whoever picks up the phone knows the story."])),
   ("pick", dict(h="Roofing-only software, or this?", bg="slate", pick=[
     dict(us=True, h="Ours makes sense if", price="$99 a month", p="You're a crew or three, you do repairs next to full replacements, and calls and estimates slip when it gets busy. It stays $99 through 10 people."),
-    dict(h="Buy roofing-only software if", price="Ask them for a quote", p="You want roofs measured from aerial pictures, material orders sent to your supplier, or a map for door knockers. We do none of those."),
+    dict(h="What roofing-only software adds", price="Ask them for a quote", p="Roofs measured from aerial pictures, material orders sent to your supplier, or a map for door knockers. We do none of those."),
     dict(h="Use both if", price="$99, plus reports as you need them", p="You like buying a measurement report for the big ones. Price from the report, send the estimate from here.")])),
   ("calc", dict(h="Storm crew in, storm crew out.", lede="Bring on two more people in April and take them off in July. Under 11 logins, the bill doesn't move.", people=8)),
  ],
  faqh="Roofers want to know",
  faq=[
-  ("What CRM do roofers use?", "Some buy software made only for roofers, some run a general field service app, and a lot of good small outfits use a notebook and a shared photo album. The best CRM for roofing is the one that fixes what you lose now. If it's calls and follow-up, this does that. If it's measuring and ordering, get a roofing-only tool."),
+  ("What CRM do roofers use?", "Some buy software made only for roofers and some run a general field service app. The best CRM for roofing is the one that fixes what you lose now. If that's calls nobody returned, photos nobody can match and estimates that went quiet, that's what this one is for."),
   ("How much does a CRM usually cost?", "Many charge by the person, so a price that looks small gets multiplied by your whole crew. Ours is $99 a month for 1 to 10 people and $199 for 11 to 25. Setup is free. All of it is on the [[/pricing.html|price page]]."),
   ("What are the top 3 CRM platforms?", "The biggest names sell to office sales teams, and you'd spend a month teaching one what a square is. For a roofer, compare one roofing-only product, one field service app and one simple CRM, using the same storm week on all three."),
   ("Will the AI receptionist set the inspection?", "No. It takes the name, the number, what happened and a good time to call. Your office sets the time. You can read [[/answering/answering-service-for-contractors|sample calls]] before you add it."),
   ("Can my inspectors use it on a roof?", "On the ladder, no. Hold on with both hands. Back at the truck it opens in the browser on any phone, and they can add it to the home screen."),
   ("Can it write the estimate from the photos?", "We can turn on AI that drafts one from photos, as an extra setup. Somebody who has stood on that roof still has to check the squares and the price."),
-  ("What about commercial and flat roofs?", "Fine for repairs, coatings and one-building jobs. The sample has a flat roof quote for a bookstore. There's one invoice per job with part payments, so a contract that bills by stage needs construction software."),
+  ("What about commercial and flat roofs?", "Fine for repairs, coatings and one-building jobs. The sample has a flat roof quote for a bookstore. There's one invoice per job, and you can take part payments on it as the work goes. It doesn't send a separate bill for each stage."),
   ("We get most of our work from the website. Does it connect?", "Yes. The form lands as a customer and a request. If the site needs work first, look at [[/web-design/roofing-web-design|a roofing site for $499]].")],
  more=["/templates/roofing-estimate-template", "/web-design/roofing-web-design", "/software/contractor-software", "/answering/answering-service-for-contractors", "/features/job-management-software", "/software/contractor-invoice-software"],
  close=dict(h="Get it set up while the sky's clear.", p="Tell us how many inspectors and crews you run and how you handle claims. We call you, add your roof and insurance fields, and send a demo before the next storm does."))

@@ -21,16 +21,16 @@ P = dict(
          ["Registration, first month only", "$19.50", "$19.50", "$19.50", "$0"],
          ["Twelve months, paid monthly", "$1,783.50", "$2,623.50", "$4,603.50", "$2,376"],
          ["Twelve months, plan paid yearly", "$1,543.50", "$2,023.50", "$3,403.50", "$2,376. We bill monthly"]],
-   note="Read December 26, 2026. Ours is the last column. Taxes aren't in any of them. Our pages that compare phone systems leave out registration, so there you'll see Quo at $144, $214 and $379. Five people on a yearly Quo plan pay less than they would with us, on Starter or Business.",
+   note="Read December 26, 2026. Ours is the last column. Taxes aren't in any of them. Our pages that compare phone systems leave out registration, so there you'll see Quo at $144, $214 and $379. On a yearly Quo plan, five people pay less than they would here, and that's for the phone without a schedule, estimates or invoices.",
    src=[("Quo plans", "https://www.quo.com/pricing"), ("Quo AI pricing", "https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing.md"), ("Quo registration", "https://support.quo.com/getting-started/carrier-registration/carrier-registration"), ("Quo auto attendant", "https://www.quo.com/product/auto-attendant")])),
   ("answer", dict(h="What are some good alternatives to OpenPhone?", ps=[
+    "**Top Shelf**, ours, if you're also paying for scheduling or invoicing software, or doing it on paper. One price covers the phone and that software for up to 10 people.",
     "**RingCentral**, if callers need sorting. Its Core plan is $30 a person and includes phone menus, which OpenPhone keeps for its $33 plan. You give up texting: Core has 25 texts a person.",
     "**Nextiva**, if you want every call recorded and a toll-free number. Business is $35 a person by the month and has 500 texts each.",
-    "**Top Shelf**, ours, if you're also paying for scheduling or invoicing software, or doing it on paper. $198 covers the phone and that software for up to 10 people.",
-    "If none of those sounds like your problem, stay. Of the ones we've read, nothing's cheaper for two people who text all day. The [[/alternatives/openphone-alternative|OpenPhone alternative]] page covers how moving works.",
+    "The [[/alternatives/openphone-alternative|OpenPhone alternative]] page covers how moving to us works, number included.",
     "## What is the average monthly cost of VoIP?",
     "We can't give you a true average, but we read nine plans from Quo, RingCentral and Nextiva. Paid by the month they run from $15 to $100 a person, the middle one is $35, and all but one are under $50. AI answering costs extra with all three once any free calls run out."],
-   box=dict(h="Pay OpenPhone's price if", no=True, li=["You have one to four people", "Your customer list already lives in a CRM you like", "Nobody needs a schedule or invoices from it", "You'd use well over 1,000 talk minutes", "You want several cheap numbers"]))),
+   box=dict(h="What comes with ours", li=["A number the team shares, with a menu and hours", "AI that takes a message when nobody can answer", "Texting registration, filed by us", "Customers, schedule, estimates and invoices", "Everyone on the team, up to 10"]))),
   ("rows", dict(h="Six lines under the plan price.", bg="brown", lede="All from Quo's own pages. Some won't touch you. Look for the ones that will.", rows=[
     ("More AI calls than you bought", "The $49 tier is about 100 calls. Past it the AI stops, unless you've switched on overages. Those cost from $1.00 a call with no paid tier down to 45¢ on the $199 tier."),
     ("AI calls you didn't use", "They expire at the end of the month."),
@@ -62,9 +62,9 @@ P = dict(
   ("How much does OpenPhone cost per month?", "One person pays $19 on Starter, $33 on Business or $47 on Scale. Billed yearly that's $15, $23 or $35 a month. AI answering, extra numbers and texting registration are added to those."),
   ("What happened to OpenPhone?", "It changed its name to Quo. It's still a shared phone for small teams, and the prices are on quo.com now."),
   ("What is the best free trial calling app?", "For testing calls, RingCentral gives you 14 days and Quo gives you 7 with a credit card on file. You can't text US numbers during either one. We don't have a trial. You can click the sample up top, and then we send a demo."),
-  ("When does Top Shelf cost less than OpenPhone?", "On Business with AI answering, from five people up, if you pay by the month. On Starter with AI answering, from eight. Below that, theirs is cheaper."),
+  ("When does Top Shelf cost less than OpenPhone?", "On Business with AI answering, from five people up, if you pay by the month. On Starter with AI answering, from eight. Below that, theirs is the lower phone bill, and ours is the one with the job software in it."),
   ("Is the yearly plan worth it?", "It saves $4 a person a month on Starter, $10 on Business and $12 on Scale. Payments aren't refunded, so try a month or two first."),
   ("Does everybody need a paid seat?", "Everyone who logs in to answer. An owner who only wants to look in now and then still counts as a person. With ours you can add people up to 10 before the price moves."),
   ("Is RingCentral priced the same way?", "Yes, by the person, with AI billed by the minute. We did the same math on [[/alternatives/ringcentral-pricing|RingCentral pricing]], and [[/alternatives/quo-vs-ringcentral|Quo vs RingCentral]] puts the two together.")],
  more=["/alternatives/openphone-alternative", "/alternatives/quo-vs-ringcentral", "/alternatives/ringcentral-pricing", "/business-phone/crm-with-texting", "/business-phone/business-phone-line", "/software/contractor-crm"],
- close=dict(h="Got a Quo bill open right now?", p="Tell us the plan, the number of people and the AI tier. We'll give you our total for the same month, even when it's higher."))
+ close=dict(h="Got a Quo bill open right now?", p="Tell us the plan, the number of people and the AI tier. We'll give you our total for the same month, and show you what the other half of it does."))

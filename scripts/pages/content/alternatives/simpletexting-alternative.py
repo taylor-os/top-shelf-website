@@ -1,13 +1,13 @@
 P = dict(
  acc="246 206 96", want="crm,phone", phone=True, nav="SimpleTexting alternative",
- hub="What SimpleTexting costs with a number and extra users, who should stay, and how to move your list.",
- title="SimpleTexting Alternative: When to Move, When to Stay | Top Shelf",
- desc="SimpleTexting starts at $39 a month with a local number and three users. See the yearly cost at 3, 5 and 10 people, what you'd lose by leaving, and how to move.",
+ hub="What SimpleTexting costs with a number and extra users, what ours adds to a text, and how to move your list.",
+ title="SimpleTexting Alternative for Texts About Jobs | Top Shelf",
+ desc="SimpleTexting starts at $39 a month with a local number and three users. See the yearly cost at 3, 5 and 10 people beside ours, with calls and a CRM, and how to move.",
  hero=dict(kind="pick", biz="landscaping", tab="Inbox",
   h1="A SimpleTexting alternative for texts about real jobs.",
-  lede="SimpleTexting is good at sending one message to a lot of people. If that's your week, keep it. It's cheaper than we are for that. If you want a SimpleTexting alternative, it's probably because most of your texts are “what time are you coming?” and somebody is copying the answers into a calendar.",
+  lede="SimpleTexting is good at sending one message to a lot of people. Ours sends to your list too, then keeps every answer next to that customer's job. If you want a SimpleTexting alternative, it's probably because most of your texts are “what time are you coming?” and somebody is copying the answers into a calendar.",
   price="**Ours is $198 a month** for up to 10 people: calls, 2,000 texts, and the CRM.", note="Prices read December 26, 2026, from each company's own pages.",
-  pick=[dict(h="Keep SimpleTexting for lists", price="$39 a month: 500 texts, a local number, 3 users", p="Mass texts, auto-replies, drip campaigns and as many contacts as you want. No contract, and it starts without a credit card."),
+  pick=[dict(h="SimpleTexting, for big lists", price="$39 a month: 500 texts, a local number, 3 users", p="Mass texts, auto-replies, drip campaigns and as many contacts as you want. No contract, and it starts without a credit card."),
         dict(h="Quo, for calls and chat", price="$19 a person a month", p="A phone number your team calls and texts from, with texts included under a fair use policy. You'd keep your customer list somewhere else."),
         dict(us=True, h="Top Shelf, for jobs", price="$198 a month, up to 10 people", p="The customer who texts is already on the schedule. You answer, book, send the price and ask for the review from the same place.")]),
  body=[
@@ -17,7 +17,7 @@ P = dict(
     "Run out and it keeps sending, then bills you. Extra texts are 5.5¢ each on the smallest plan and less on bigger ones. Texts that come in are free, and what you don't use carries over for one month. Phone carriers add about a quarter of a cent to each text.",
     "## Is there a contract?",
     "No, and you can pause it or cancel whenever you like. We don't have one either. We ask for 30 days' notice."],
-   box=dict(h="Stay with SimpleTexting if", no=True, li=["You text offers to the whole list every week", "You use drip campaigns or its auto-replies", "You send from a short code", "One to three people do all the texting", "You already have a phone system and a CRM you like"]))),
+   box=dict(h="What a text can do on ours", li=["Reach up to 1,000 customers, or one tag", "Carry an estimate they approve from the link", "Carry the bill, with a card payment behind it", "Go out by itself the day before a visit", "Open in one thread the whole office can answer"]))),
   ("table", dict(h="A year of 2,000 texts a month.", lede="Every column has a local number. Only the last one also has a phone line and a CRM.", us=3,
    cols=["SimpleTexting", "SimpleTexting, plan paid yearly", "SimpleTexting plus Quo Starter for calls", "Top Shelf"],
    rows=[["3 people, a month", "$89", "$73.20", "$146", "$198"],
@@ -30,13 +30,13 @@ P = dict(
          ["Schedule, estimates, invoices", "Bring your own", "Bring your own", "Bring your own", "Included"]],
    note="Read December 26, 2026. Top Shelf is ours. SimpleTexting here is the $79 plan, $10 for a number, and $20 for each person past three, without its $8 of first-month fees. We applied the 20% to the plan only, so check your own total. Carrier fees aren't counted.",
    src=[("SimpleTexting pricing", "https://simpletexting.com/pricing/"), ("SimpleTexting billing help", "https://help.simpletexting.com/en/articles/1239282-pausing-overage-and-billing"), ("SimpleTexting overages", "https://help.simpletexting.com/en/articles/4719799-how-do-overages-work"), ("SimpleTexting cancellation", "https://help.simpletexting.com/en/articles/6363871-how-to-pause-or-cancel-your-simpletexting-account"), ("Quo plans", "https://www.quo.com/pricing"), ("SimpleTexting reviews in the App Store", "https://apps.apple.com/us/app/simpletexting/id1214066522"), ("SimpleTexting on PissedConsumer", "https://www.pissedconsumer.com/simpletexting/RT-F.html")])),
-  ("rows", dict(h="What you'd lose, and what you'd get.", lede="Four of theirs, then two of ours.", rows=[
+  ("rows", dict(h="What you'd get, and what you'd lose.", lede="Two of ours, then four of theirs.", rows=[
+    ("Review requests that know the job", "Ours can go in one tap from the finished job, or by itself when the bill is paid, once you switch that on. We didn't see review requests on the SimpleTexting pages we read."),
+    ("A phone that rings", "Same number for calls and texts, and an AI receptionist that takes a message when you can't pick up."),
     ("Drip campaigns", "A string of texts that goes out over weeks. We have automatic texts tied to a job, such as booked, reminder and unpaid. That's a different tool."),
     ("Room for a huge list", "Theirs has no limit on contacts, and plans up to 50,000 texts. Ours sends to 1,000 customers at a time, or to one tag."),
     ("Rollover", "Unused texts last one more month there. Ours don't carry over."),
-    ("Trying it alone", "You can start theirs tonight with no card. With us you click the sample, then we call and send a demo."),
-    ("Review requests that know the job", "Ours can go in one tap from the finished job, or by itself when the bill is paid. We didn't see review requests on the SimpleTexting pages we read. You could send a link in a text."),
-    ("A phone that rings", "Same number for calls and texts, and an AI receptionist that takes a message when you can't pick up.")])),
+    ("Trying it alone", "You can start theirs tonight with no card. With us you click the sample, then we call and send a demo.")])),
   ("texts", dict(who="Cedar & Sod", h="One text to forty people, forty separate answers.", lede="Ruth tagged her spring customers “mulch” and wrote to all of them at once. This is Hollis's side of it.", msgs=[
     ("wh", "Monday, 9:00 AM"), ("us", "Hi, it's Ruth at Cedar & Sod. We're ordering mulch this week. Want your beds done while the truck's in Allen?"), ("me", "Yes. Same as last year"),
     ("us", "That was 4 yards, dark brown. I'll send the price now: **See your estimate**"), ("me", "Approved. Can you do it before the 12th?"), ("us", "Ty can come Thursday the 8th. Putting you down.")],
@@ -50,7 +50,7 @@ P = dict(
     ("Moving a number away", "A nonprofit wrote in an App Store review on January 7, 2026 that it had waited a month to move its numbers, and that its costs rose as it grew. Start a move early, whoever you're leaving."),
     ("Locked out over registration", "A customer on PissedConsumer said so on May 19, 2025, after paying. It was marked resolved with an apology on June 3. The registration rules come from the carriers and apply to us too."),
     ("Alerts with nothing behind them", "App Store reviews from 2022 and July 2023 mention that, and an app that had to be restarted. Those are old, so try it yourself."),
-    ("And one about us, from us", "We cost more than SimpleTexting for a small team. If you won't use the calls or the schedule, you'd be paying for nothing.")])),
+    ("And the one you might have about us", "“It costs more for three people.” It does, by $109 a month at 2,000 texts. That's the phone line, the AI that takes messages, and the schedule, estimates and invoices.")])),
   ("steps", dict(h="Moving your list over.", steps=[
     ("Export two files", "Everyone you text, and everyone who said stop. Keep the second one separate, so nobody on it gets a text from the new number by accident."),
     ("We load the names", "Send the first file as a spreadsheet, with your groups in a column. We turn those into tags. It's free."),
@@ -58,11 +58,11 @@ P = dict(
  ],
  faqh="SimpleTexting, and leaving it",
  faq=[
-  ("What is the best free texting site?", "For a business, we don't know of a good one that stays free, because registering and sending both cost money. For a few personal texts, the phone in your pocket is it. SimpleTexting lets you try it without a credit card, which is a fair way to test."),
+  ("What is the best free texting site?", "For a business, we don't know of a good one that stays free, because registering and sending both cost money. For a few personal texts, the phone in your pocket is it. So compare what a text costs after the allowance runs out. Ours is 1.5¢ past the first 2,000 in a month."),
   ("Is SMS becoming obsolete?", "For chatting with friends, people use other apps. For “your plumber is on the way,” no. A text reaches any cell phone without an app, and that's hard to replace."),
-  ("Which is better for marketing, SimpleTexting or EZ Texting?", "We've read SimpleTexting's prices and not EZ Texting's, so we won't pick one. Ask both for the total with a local number, your number of users and your real monthly texts, plus what an extra text costs."),
-  ("Is Top Shelf cheaper than SimpleTexting?", "At 2,000 texts a month, only once nine or more people need to use it, paying by the month. If you'd add a phone plan next to SimpleTexting, ours comes out lower at five."),
+  ("Which is better for marketing, SimpleTexting or EZ Texting?", "The table here covers SimpleTexting, Quo and us. To add EZ Texting, get its total with a local number, your number of users and your real monthly texts, plus what an extra text costs. Then ask each one what happens after the customer writes back."),
+  ("Is Top Shelf cheaper than SimpleTexting?", "Yes, from five people, if you'd also pay for a phone: $198 against $224 with Quo Starter added. For texting by itself at 2,000 a month, it takes nine people before ours is lower."),
   ("Do I need to register again?", "Most likely, yes. Registration goes with the company sending your texts. We fill it out with you and don't charge for it. How it works is on [[/business-phone/crm-with-texting|CRM with texting]]."),
   ("Can I keep SimpleTexting and buy only your CRM?", "Yes. The [[/crm.html|CRM]] is $99 without our phone line. Texts would stay in SimpleTexting and wouldn't show on the customer's record.")],
  more=["/business-phone/crm-with-texting", "/business-phone/two-way-texting", "/alternatives/podium-alternative", "/alternatives/birdeye-alternative", "/features/text-to-pay", "/features/crm-for-small-business"],
- close=dict(h="Look at your last fifty texts.", p="If most went to a list, stay put. If most went to one customer about one job, send us the count and we'll show you those same texts in a demo."))
+ close=dict(h="Look at your last fifty texts.", p="Count the ones that went to one customer about one job, and send us the number. We'll show you those same texts in a demo, with the visit and the price beside them."))

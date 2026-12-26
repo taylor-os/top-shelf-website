@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="dental",
   h1="Dental web design for the parent checking the plan.",
   lede="She has two kids, a new insurance card and ten minutes in a pickup line. If your site can tell her “yes, we take that, and here's what the first visit is like,” she'll call from the car.",
-  price="**$499 one time**, for a site your practice owns outright."),
+  price="**$499 one time**, for a site your practice owns outright. The practice pays its own hosting company, and we don't add a monthly fee."),
  body=[
   ("table", dict(h="An insurance page a parent can use.", lede="“Most insurance accepted” makes her call to find out. Sort it the way your front desk already does in its head.",
    cols=["What to print", "What it saves her"],
@@ -49,6 +49,6 @@ P = dict(
   ("Can patients pick a time themselves?", "On the site they ask for a visit and your desk confirms it, since a cleaning and a crown don't fit the same slot. If your practice software has its own booking page, we'll link the button to it."),
   ("What should the contact form leave out?", "Symptoms, dates of birth, insurance IDs and photos of teeth. A name, a phone number and a good time to call will do. The rest goes into your own system once you're talking."),
   ("We have an orthodontist on staff. Same site?", "Usually. Give it its own button, because those visitors are weighing cost over many months. If you want help keeping up with consults, look at the [[/software/crm-for-orthodontists|CRM for orthodontists]]."),
-  ("Do you work with our practice software?", "We link to its forms, booking page and bill pay if it has them. We don't connect to patient files, and we don't want to. Our optional CRM keeps the names and numbers of people who asked for a visit.")],
+  ("Do you work with our practice software?", "We link to its forms, booking page and bill pay if it has them. Patient files stay out of it. Our optional CRM keeps the names and numbers of people who asked for a visit.")],
  more=["/software/crm-for-orthodontists", "/web-design/medical-web-design", "/web-design/med-spa-web-design", "/business-phone/call-recording-for-business", "/web-design/website-redesign-services", "/guides/how-much-does-a-website-cost"],
  close=dict(h="Bring your plan list to the call.", p="Even a photo of the sheet taped up by the front desk. Fill out the short form, and we'll talk through how a parent would read it."))

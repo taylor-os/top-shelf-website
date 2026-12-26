@@ -17,6 +17,16 @@ P = dict(
             sign=["Customer signature and date", "Estimate by, signature and date"],
             foot="Priced from what we could see on the day we walked it. Roots, buried concrete or bad drainage get a new price, in writing, before we keep digging.")),
     body=[
+        ("story", dict(
+            h="After the yes, it has to get on a truck",
+            lede="Cedar & Sod has two mowing crews and a bed crew. The company is ours, made up, and you can click on all of it.",
+            biz="landscaping",
+            steps=[
+                ("Bids that haven't come back", "Raul Mendez's sod at $3,360.00, spring color for Oakmont HOA at $1,940.00 and a retaining wall at $6,750.00. If nobody's looking at this list in February, spring starts slow.", "Estimates", "Waiting on customers"),
+                ("Each crew's day, in order", "Marco has two houses and the clubhouse in Allen. Shawna is in Fairview. You decide the order of the stops.", "Schedule"),
+                ("The gate code goes with the yard", "Beck: quarter acre, gate on the left, code 1184, dog inside on Tuesdays. Whoever's covering that crew can read it at the curb.", "Customers", "open"),
+                ("December's mowing, billed", "Hollis paid $220.00 by card, Janet's is due today, and Beck got a reminder. With plans turned on, the monthly bill goes out on schedule.", "Invoices"),
+            ])),
         ("answer", dict(
             h="How to write up an estimate for landscaping",
             ps=[
@@ -56,27 +66,17 @@ P = dict(
             lede="Karen takes the mowing right away and sits on the beds. That's normal, and it's where paper estimates go to die.",
             msgs=[("wh", "Thursday, 5:15 PM"), ("us", "Hi Karen, it was good to walk the yard. Here are the front beds, priced out. **View and approve**"), ("us", "And the weekly mowing, on its own page. **View and approve**"), ("me", "Yes to the mowing! Let me think about the beds"), ("wh", "Three days later, automatic"), ("us", "Hi Karen, any questions about the front beds?"), ("me", "Would the holly get big enough to block the window?"), ("us", "Not this kind. It stays about knee to waist high, and you can keep it lower."), ("me", "OK, let's do it")],
             list=["If there's no answer after three days, one follow-up goes out in your words.", "She approves by typing her name. The deposit link comes from your office after that."])),
-        ("story", dict(
-            h="After the yes, it has to get on a truck",
-            lede="Cedar & Sod has two mowing crews and a bed crew. The company is ours, made up, and you can click on all of it.",
-            biz="landscaping",
-            steps=[
-                ("Bids that haven't come back", "Raul Mendez's sod at $3,360.00, spring color for Oakmont HOA at $1,940.00 and a retaining wall at $6,750.00. If nobody's looking at this list in February, spring starts slow.", "Estimates", "Waiting on customers"),
-                ("Each crew's day, in order", "Marco has two houses and the clubhouse in Allen. Shawna is in Fairview. You decide the order of the stops, since there's no route map in here.", "Schedule"),
-                ("The gate code goes with the yard", "Beck: quarter acre, gate on the left, code 1184, dog inside on Tuesdays. Whoever's covering that crew can read it at the curb.", "Customers", "open"),
-                ("December's mowing, billed", "Hollis paid $220.00 by card, Janet's is due today, and Beck got a reminder. With plans turned on, the monthly bill goes out on schedule. The visits still get booked by a person.", "Invoices"),
-            ])),
         ("calc", dict(h="Same price in July as in January", lede="Mowers, bed crew and office on one bill. Slide it to your busiest month's headcount.", people=9)),
     ],
     faqh="Asked before the first shovel",
     faq=[
         ("How do I figure out pricing for landscaping?", "Start from your crew hour: wages, payroll costs, truck, fuel and insurance for an hour of work. Multiply by the hours, add materials and the dump fee, then add profit. Check it against your last few jobs. If those ran long, your hours are the problem, not your rate."),
         ("What is a realistic budget for landscaping?", "It depends on stone, slope and access more than on the size of the lot. If you're the homeowner, tell the company your number on the first visit and ask what they'd do first. If you're the company, ask for it, then price the job in two parts so they can start with one."),
-        ("What is the best software for landscaping estimates?", "If you draw plans and need materials counted off the drawing, get design and takeoff software. If you walk a yard, measure and want the price in the customer's hands that day, a CRM with estimates is enough. Ours does the second kind, not the first."),
+        ("What is the best software for landscaping estimates?", "If you walk a yard, measure it and want the price in the customer's hands that day, use ours. It sends the estimate, asks again after three days and turns the yes into a job. It doesn't draw plans or count materials off a drawing, so a design firm would want a separate tool for that part."),
         ("Can I use this as a lawn care estimate template?", "Yes. Clear it, write “Weekly mow, edge, trim and blow” on the first line, put the number of visits in the quantity box and your price per visit in the last box. The total is your season."),
         ("Should I show how many yards of mulch I'm bringing?", "Yes. It lets them compare you fairly with a cheaper bid that's an inch deep. Give the depth as well, since yards mean nothing to most homeowners."),
         ("How much deposit should I ask for?", "Enough to cover plants and stone you can't return. Some states limit deposits on home projects, so check yours. The sample asks for half, and half is only our example."),
-        ("Does the CRM schedule weekly mowing for me?", "No. It can bill a plan every month, but the visits get put on the calendar by hand. With a couple hundred lawns a week you'd want routing software instead. With a few dozen plus bed and stone work, look at [[/features/job-management-software|how jobs and visits work]]."),
+        ("Does the CRM schedule weekly mowing for me?", "It bills a mowing plan every month on its own. Your office books the visits and puts the stops in order, because visits don't repeat by themselves and there's no route map. That works well for a few dozen lawns plus bed and stone work. See [[/features/job-management-software|how jobs and visits work]]."),
         ("Who answers while I'm on the mower?", "That's the other half of losing bids. The [[/answering/landscaping-answering-service|landscaping answering service]] takes the message, gate width and all, and it's $198 a month with the CRM included."),
     ],
     more=["/answering/landscaping-answering-service", "/web-design/landscaping-web-design", "/features/job-management-software", "/features/quoting-software", "/templates/contractor-estimate-template", "/features/crm-with-invoicing"],

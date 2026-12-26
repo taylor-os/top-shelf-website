@@ -41,7 +41,7 @@ P = dict(
          ["Five people", "$165", "$175", "$175", "$198, CRM included"],
          ["Ten people", "$330", "$350", "$350", "$198, CRM included"],
          ["Every call typed out for you", "On Business and up", "Not on the pages we read", "Not on the pages we read", "No"]],
-   note="Top Shelf is our product. All three others cost less when you pay by the year. If you want each call written out and summarized, Quo Business does that and we don't.",
+   note="Top Shelf is our product. All three others cost less when you pay by the year.",
    src=[("Quo", "https://www.quo.com/pricing"), ("RingCentral", "https://www.ringcentral.com/pricing/business-phone"), ("Nextiva", "https://www.nextiva.com/nextiva-pricing")])),
   ("steps", dict(h="Before you flip the switch.", steps=[
     ("Tell your team first", "They're being recorded too. Say who can listen and what you'll use it for. Put it in writing."),
@@ -51,8 +51,8 @@ P = dict(
  faq=[
   ("Is it legal to record a sales call?", "The same rules cover it as any other call. Say so at the start, get a yes if either state needs one, and check with a lawyer if you call across state lines. Sales calls can have extra rules of their own."),
   ("Can anyone record my call without my permission?", "It depends on the state. Where one person's okay is enough, the other person on the call can. Someone who isn't on the call at all is a different matter, and that's generally illegal."),
-  ("What is the best call recording system for businesses?", "One your callers are told about, that starts by itself, and where you can find a call by customer name. If you train a phone team every day, choose one that writes out each call. If you settle a disagreement twice a month, ours is plenty."),
-  ("Do you turn calls into text?", "Voicemails, yes. Calls the AI receptionist takes get a short summary. Calls between your people and a customer are kept as sound only."),
+  ("What is the best call recording system for businesses?", "One your callers are told about, that starts by itself, and where you can find a call by customer name. Ours does all three, and the estimate and the work order are on the same record, so you can check what was said against what was booked."),
+  ("Do you turn calls into text?", "Voicemails, yes. Calls the AI receptionist takes get a short summary. Calls between your people and a customer are kept as sound, on the customer's record. If you want every one of those written out, Quo Business does that."),
   ("What happens after 30, 90 or 365 days?", "That's how long we keep them, so don't treat a recording as your only proof. If a promise matters, put it on the [[/features/work-order-software|work order]] or in a text while you're still on the phone."),
   ("Does recording cost extra?", "No. It's part of the line, along with [[/business-phone/auto-attendant|the phone menu]] and voicemail. Your calls still use the 1,000 talk minutes, and it's 2.5¢ a minute after that."),
   ("Can I record calls I make from my cell?", "Start the call from the CRM so it goes through your business line. A call dialed on your own keypad never touches our system. [[/business-phone/business-phone-app|Here's how calling from your cell works]].")],

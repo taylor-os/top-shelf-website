@@ -1,8 +1,8 @@
 P = dict(
  acc="164 172 255", want="crm,phone", phone=True, nav="AI CRM for small business",
- hub="Five things the AI does today, what each one needs, and a longer list of what it can't do.",
+ hub="Five things the AI does today, what each one needs, and what stays with your people.",
  title="AI CRM for Small Business: What the AI Really Does | Top Shelf",
- desc="Our AI answers calls, writes up the message, drafts texts, chats on your site and drafts estimates from photos. It doesn't book or quote. See each job, and the price.",
+ desc="Our AI answers calls, writes up the message and drafts your texts. Your people still set the price and the day. See what each part does and what it costs.",
  hero=dict(kind="app", biz="hvac", tab="Inbox",
   h1="An AI CRM for small business, minus the big talk.",
   lede="At 9:47 PM the AI took a call about a cold bedroom and wrote what you see here. Then a person called Denise back. That's the whole arrangement: it handles the writing down and the first draft, and your people do the deciding.",
@@ -37,17 +37,17 @@ P = dict(
     "The best AI CRM for a small business is the one where the AI takes a chore you actually have. If you miss calls, that's answering. If you hate typing, that's drafts. A company with one salesperson doesn't need a forecast.",
     "## Can AI create a CRM for my business?",
     "It can build you a customer list with a few buttons, and for one person that may do. It gets hard once texts have to arrive, cards have to clear, and a new hire shouldn't see everything. Then somebody has to look after it every week, and that somebody is you. If you want one shaped to your trade, see [[/features/custom-crm|custom CRM]]."],
-   box=dict(h="Not today, from our AI", no=True, li=["Book, move or cancel a visit", "Quote a price, even one you gave it", "Call people for you", "Score leads or predict sales", "Write or answer your email", "Sum up calls your team took", "Speak anything but English on the phone"]))),
+   box=dict(h="What our AI doesn't do", no=True, li=["Book, move or cancel a visit", "Call people for you", "Score leads or predict sales", "Write or answer your email", "Speak anything but English on the phone"]))),
   ("calc", dict(k="calls", calls=60, mins=3, people=4, bg="blue", h="What the AI adds to the bill.", lede="Drafts don't have a meter. Answered calls do, after the first 250 minutes. Slide it to your own month.")),
  ],
  faqh="AI for CRM, asked straight",
  faq=[
   ("Do I have to pay for AI I won't use?", "No. The CRM is $99 without the phone line. Schedule, estimates, invoices and customer records all work with no AI in sight."),
   ("Can ChatGPT build me a CRM?", "It can write one, and you'd be the person who fixes it. Try it if you like to tinker. If you'd rather be handed one with your customer list already inside, that's what we do, and setup is free."),
-  ("Do you really need a CRM in 2026?", "If two or more people answer your customers, yes. If it's only you and you never lose track of anybody, keep your money."),
+  ("Do you really need a CRM in 2026?", "If two or more people answer your customers, yes. On your own, the day comes when you have to ask a customer what you quoted them. That's what the record is for."),
   ("Will customers know they're talking to an AI?", "Yes. On the phone it's in the first sentence, and the website chat says so if asked. The texts it drafts go out only after somebody on your team sends them."),
   ("What happens when the AI gets something wrong?", "It can mishear a name or a street. That's why it confirms the number and why a person calls back before anything is booked or priced. Drafts can be off too, so read them."),
   ("Which parts work for a business that isn't home services?", "Calls, call messages and text drafts work for any business with the phone line. Website chat and photo estimates don't. Look at [[/answering/salon-answering-service|a salon's calls]] or [[/answering/veterinary-answering-service|a vet clinic's]] to see it outside the trades."),
-  ("How does it compare with AI from the big CRMs?", "Theirs is mostly for sales teams: lead scores, forecasts, email. If you have salespeople working a list, look at those first, and start with [[/alternatives/hubspot-vs-pipedrive|HubSpot vs Pipedrive]]. Ours is for a business whose phone rings while everyone's working.")],
+  ("How does it compare with AI from the big CRMs?", "Ours is for a business whose phone rings while everyone's working. It answers, writes the message and drafts your next text. Theirs is mostly for sales teams: lead scores, forecasts, email. If that's closer to your day, see [[/alternatives/hubspot-vs-pipedrive|HubSpot vs Pipedrive]].")],
  more=["/features/ai-chatbot-for-small-business", "/business-phone/ai-receptionist-for-small-business", "/features/crm-for-small-business", "/business-phone/ai-answering-service", "/features/all-in-one-crm", "/guides/ai-for-plumbers"],
- close=dict(h="Ask us what it can't do.", p="We'll start the call there. If that list doesn't scare you off, we set up a demo with your business name and you can talk to the AI yourself."))
+ close=dict(h="Call the AI and try to trip it up.", p="We set up a demo with your business name on it. Ask it for a price, mumble your street, change your mind. Then look at the message it wrote."))

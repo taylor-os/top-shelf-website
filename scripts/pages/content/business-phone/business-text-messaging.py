@@ -50,9 +50,9 @@ P = dict(
  ],
  faqh="Small business text messaging, the usual questions",
  faq=[
-  ("Is there a free text messaging service for businesses?", "Not one that lasts, once more than one person needs to text. Your own cell is free and fine for a handful of customers. If you only send texts and don't need calls or a CRM, SimpleTexting starts at $29 a month for 500 credits, plus $10 for a local number, on the page we read December 26, 2026. [[/alternatives/simpletexting-alternative|How it compares with us]]."),
+  ("Is there a free text messaging service for businesses?", "Your own cell is free until a second person needs to see the thread, and then it falls apart. Ours puts 2,000 texts, your calls and the customer's record on one bill. If you only send texts and don't need calls or a CRM, SimpleTexting starts at $29 a month for 500 credits, plus $10 for a local number, on the page we read December 26, 2026. [[/alternatives/simpletexting-alternative|How it compares with us]]."),
   ("Is B2B texting legal?", "Yes, when the person agreed to it. Texting a customer at work about an order they placed is normal. Texting a list of strangers because they own companies is the kind that gets you blocked, and it can get you sued."),
-  ("What is the 3 text rule?", "It's dating and sales folklore, and it isn't a law: if you've sent three with no answer, stop. It's decent advice. After two unanswered texts about an estimate, call."),
+  ("Can customers send us photos?", "Yes. A picture of the dripping pipe or the label on the water heater lands in the thread, on that customer's record, where the whole team can open it."),
   ("What's the difference between a text message and an SMS?", "SMS is the plain-words kind. A text with a picture is MMS. People call both of them texts. It matters on the bill, because a picture counts as three on our line."),
   ("Can I text from the number I have now?", "Often, yes. We move it to our line, or start you with a new one. Either way the registration comes first."),
   ("Can I send one text to every customer?", "Up to 1,000 at once, or only the people with a tag you choose, like “water heater over ten years old.” Send it only to people who agreed to hear offers from you, and put STOP in it."),

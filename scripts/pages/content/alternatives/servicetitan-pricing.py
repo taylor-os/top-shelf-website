@@ -17,7 +17,7 @@ P = dict(
     "## What the bill is built from",
     "Its help center describes a pricing model based on managed technicians, meaning techs on work that brings in revenue. Helpers, apprentices and parts runners may not count. Its terms also allow a minimum number of subscriptions for the whole term, and bill Pro Products and add-ons separately.",
     "## Is Jobber better than ServiceTitan?",
-    "For a shop under four trucks, it's the better fit, and ServiceTitan's own starting point is four. Past that it depends on whether you have someone to run it. We go shop by shop on [[/alternatives/jobber-vs-servicetitan|Jobber vs ServiceTitan]]."],
+    "For a shop under four trucks, it's the better fit, and ServiceTitan's own starting point is four. Past that it depends on whether you have someone to run it. Under four trucks, our $99 belongs in the same comparison. We go shop by shop on [[/alternatives/jobber-vs-servicetitan|Jobber vs ServiceTitan]]."],
    box=dict(h="Have this ready before they call", li=["Techs who run paid calls, by name", "Helpers and apprentices, counted apart", "Office people who need a login", "Calls and jobs in a normal month", "The three features you can't work without", "The date you'd want to be live"]))),
   ("table", dict(h="Who counts, for crews of 3, 5 and 10.", lede="We can't give you a ServiceTitan total, so this shows the headcount they may price from, beside two companies that post theirs.", us=3,
    cols=["Likely managed technicians", "ServiceTitan", "Housecall Pro", "Top Shelf"],
@@ -25,7 +25,7 @@ P = dict(
          ["5: you, an office manager, three techs", "Three", "Quote", "$189 a month", "$99 a month"],
          ["10: you, two in the office, five techs, two apprentices", "Five. Get the apprentices settled in writing", "Quote", "$399 a month", "$99 a month"],
          ["10, for a year", "Same five, plus any you hire", "Quote x 12, plus setup if there is any", "$4,788", "$1,188"]],
-   note="The technician column is our reading of ServiceTitan's help article on managed technicians, which applies to customers on that pricing model. Ask which model you'd be on. Housecall Pro at ten is its $329 Max plan plus two users at $35. Top Shelf is ours, and texting from it adds the $99 phone line.",
+   note="The technician column is our reading of ServiceTitan's help article on managed technicians, which applies to customers on that pricing model. Ask which model you'd be on. Housecall Pro at ten is its $329 Max plan plus two users at $35. Top Shelf is ours, and texting from it takes the phone line.",
    src=[("ServiceTitan pricing", "https://www.servicetitan.com/pricing"), ("ServiceTitan on managed technicians", "https://help.servicetitan.com/docs/managed-and-non-managed-technicians-in-fma.md"), ("ServiceTitan terms", "https://www.servicetitan.com/legal/terms-of-use"), ("ServiceTitan's own summary, with competitors", "https://www.servicetitan.com/llms.txt"), ("Projul on ServiceTitan pricing", "https://projul.com/blog/servicetitan-pricing-analysis-2026/"), ("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/")])),
   ("steps", dict(h="Three moves to a real number.", bg="blue", steps=[
     ("Ask from the pricing page", "Press Get Pricing at servicetitan.com/pricing. Give your true headcount. A quote built on eight techs is no use to a shop with four."),
@@ -56,11 +56,11 @@ P = dict(
  faqh="ServiceTitan cost questions",
  faq=[
   ("Is ServiceTitan worth the cost?", "It earns its keep where a manager acts on the numbers: which tech sells, which truck is short on stock, which calls lose money. One Software Finder reviewer put it this way: the cost is high, so you have to use all of it."),
-  ("Which is better, Housecall Pro or ServiceTitan?", "For a small shop that wants to know the price tonight, Housecall Pro. For four trucks and climbing, get both quotes. They're [[/alternatives/housecall-pro-vs-servicetitan|compared by shop size here]]."),
+  ("Which is better, Housecall Pro or ServiceTitan?", "For a small shop that wants to know the price tonight, Housecall Pro, and ours is posted as well. For four trucks and climbing, get a ServiceTitan quote beside it. They're [[/alternatives/housecall-pro-vs-servicetitan|compared by shop size here]]."),
   ("How much does Titan cost a month?", "If you mean ServiceTitan, there's no public figure. Expect a proposal after a call, based on your techs, the package and any Pro Products."),
   ("Does ServiceTitan make you sign a contract?", "The order form sets the term. Its terms say that with no order form you're month to month, with 30 days' written notice to stop. Fees already paid aren't refunded."),
   ("Can I negotiate?", "You can always ask. Your best cards are a written quote from someone else, a start date in their slow stretch, and being willing to leave a Pro Product off."),
   ("I already have it and the bill keeps climbing. What now?", "Compare this month's invoice with your order form, line by line, and ask your Customer Success Manager about anything new. If you'd sooner go, our [[/alternatives/servicetitan-alternative|page on leaving ServiceTitan]] starts with the contract."),
-  ("What does Top Shelf not do that they do?", "GPS, scorecards, reordering, accounting sync and AI that books. At $99 we're for the crew that needs [[/features/job-management-software|jobs scheduled, done and paid]].")],
+  ("What do you get for $99, and what don't you?", "You get [[/features/job-management-software|jobs scheduled, done and paid]]: the board, estimates, photos, checklists, stock and invoices, for up to 10 people. You don't get truck GPS, tech scorecards, automatic reordering or an accounting sync.")],
  more=["/alternatives/servicetitan-alternative", "/alternatives/jobber-pricing", "/alternatives/housecall-pro-vs-servicetitan", "/alternatives/service-fusion-alternative", "/software/plumber-software", "/features/service-business-software"],
- close=dict(h="Got the quote? Read it to us.", p="We'll tell you which lines you'd still need with us and which you wouldn't. If theirs is the better buy for your size, we'll say so."))
+ close=dict(h="Got the quote? Read it to us.", p="We'll go line by line and mark what's already in our $99, so you know what the rest of their quote is buying."))

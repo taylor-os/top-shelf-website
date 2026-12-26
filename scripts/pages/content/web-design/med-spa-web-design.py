@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="spa",
   h1="Med spa web design that starts with the consult.",
   lede="She's been thinking about it for a year and has told one friend. She's looking for a place that won't make her look done, won't push, and will say who's holding the needle. Give her that, then offer her a consult.",
-  price="**$499 one time.** Yours to keep, with nothing owed to us each month."),
+  price="**$499 one time.** Yours to keep, with nothing owed to us each month. The hosting company bills you itself."),
  body=[
   ("story", dict(site="spa", h="What she's deciding as she scrolls.", lede="Lumen Wellness is a sample: a salon, spa and studio that isn't real, with ratings we invented. Swap in your rooms, your people and your menu.", steps=[
     ("Is this place for me?", "Soft light, few words, room to breathe. She can tell in one screen whether this is a clinic in a strip mall or somewhere she'd want to spend an hour.", ".hero"),
@@ -25,7 +25,7 @@ P = dict(
     ("Who treats you", "Every injector and aesthetician with a photo, a license and who supervises. People look for this, and they worry when it's missing."),
     ("What it costs", "A starting price by unit, area or session. “Price depends on your consult” is fair, as long as there's a number next to it."),
     ("Before and after your visit", "What to skip the week before, what's normal the day after, who to call with a question. Your medical director writes or approves every word.")])),
-  ("table", dict(h="Website, CRM, treatment records: who does what.", lede="Med spas get sold one system to do everything. Here's a straight split, including what we don't do.", bg="brown",
+  ("table", dict(h="Website, CRM, treatment records: who does what.", lede="Med spas get sold one system to do everything. Here's which part each piece should carry.", bg="brown",
    cols=["$499 website", "Top Shelf CRM, $99 a month", "Your other systems"],
    rows=[["Asking for a consult", "A form: name, phone, a good time to call", "A booking link where clients choose a person and an open time, up to 14 days ahead", "Your current booking link works too"],
          ["Deposits", "Explains the amount and the refund rule", "Asks for one at booking, once you connect card payments", "Your booking app, if it already takes them"],
@@ -46,10 +46,10 @@ P = dict(
  ],
  faqh="Med spa owners ask",
  faq=[
-  ("How much does it cost to design a medical website for a med spa?", "We charge $499 once. Hosting and your web address are separate, and you pay those companies yourself. Aesthetics marketing agencies often fold the site into a monthly retainer with ads. That can be right for a new location with a budget. [[/guides/how-much-does-a-website-cost|Compare the options]]."),
+  ("How much does it cost to design a medical website for a med spa?", "We charge $499 once. Hosting and your web address are separate, and you pay those companies yourself. Aesthetics marketing agencies often fold the site into a monthly retainer with ads, so ask what's left when the retainer ends. With ours, you keep the site. [[/guides/how-much-does-a-website-cost|Compare the options]]."),
   ("What software do med spas use?", "Usually a treatment record system for notes, consents and photos, plus something for booking and payments. Some use a salon app for the second part. The table above shows where our CRM fits and where it stops."),
   ("Can the website take a deposit?", "The $499 site explains your deposit and links to wherever you collect it. With our CRM set up for a spa, you can ask for a deposit when they book, once your card payments are connected."),
-  ("What are the 7 C's of website design, and do they matter here?", "It's a checklist from the early web that runs from content to commerce. For a med spa, a shorter test is better: can she find who treats her, what a consult costs, and how to ask for one, without zooming in?"),
+  ("Can she choose her own consult time?", "With our CRM set up for a spa, yes. She chooses who she'll see and an open time on your real calendar. With texting set up, a reminder goes out the day before and again two hours ahead. The website alone sends you a request, and you answer with a time."),
   ("Can we name the treatments and brands we carry?", "Usually, if you carry them. Manufacturers have rules on logos and names, and states have rules on advertising prescription products. Get the wording approved on your side, and we'll put it on the page as you send it."),
   ("How will new clients find us?", "They search for a treatment plus a town, look at the map, or tap through from Instagram. A page per main treatment that names your town gives Google something to read. No honest designer can promise you the top spot."),
   ("Can we start with only a consult page?", "Tell us on the call. A new med spa with one injector may need very little: who you are, what a consult is, what it costs and where to park.")],

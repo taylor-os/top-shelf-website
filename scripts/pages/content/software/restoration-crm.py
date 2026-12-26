@@ -7,7 +7,7 @@ P = dict(
   h1="A restoration CRM with the claim number on the first screen.",
   lede="The adjuster calls while you're in a crawl space. She wants Monday's reading for the hall closet and she wants it now. Open the customer: claim number, her name, the number you wrote down, and who was there.",
   price="**$99 a month** for up to 10 people: drying crew, estimator and office.",
-  note="We don't have a restoration version on the shelf. We take the setup our home service companies use and arrange it around your jobs, at the same $99. Harbor Dry is a sample company."),
+  note="We take the setup our home service companies use and arrange it around your jobs, at the same $99. Harbor Dry is a sample company."),
  body=[
   ("calls", dict(biz="Harbor Dry Restoration", h="The first call is the job.", bg="night", lede="People with a wet floor ring until somebody answers. With our phone line, $99 more a month, an AI receptionist takes the message when you can't. It says it's an AI, and a person calls back.", takes=[
    dict(tab="Soft kitchen floor", when="8:05 PM", title="Dishwasher leak in Carrollton", sub="On Nadine's screen by morning", lines=[
@@ -51,17 +51,17 @@ P = dict(
    note="You set these as tasks with a date, and put the name in the task. One automatic follow-up goes out three days after the estimate too, so Nadine's call isn't the first they've heard. When they approve it from the link, it stays on the same record as the first call.")),
   ("answer", dict(h="What is the best software for restoration companies?", ps=[
     "**Most need two kinds.** One writes the estimate the carrier expects and documents the drying. The other keeps the people: calls, referrals, follow-up and unpaid deductibles. A restoration CRM is the second kind.",
-    "Cotality, the company that was CoreLogic, sells a CRM made for restoration, and it belongs on your list if you run big crews on carrier programs. We haven't read a price for it. Ask what it costs with everybody on it, and what happens to your list if you leave.",
-    "## When ours is the better fit",
-    "You're ten people or fewer, you already write estimates somewhere, and jobs get lost between the dry-out and the rebuild. We set up fields for the claim, the adjuster and the readings, then load your customers. Read [[/features/custom-crm|what we can and can't change]]."],
-   box=dict(no=True, h="No, and please don't buy it hoping", li=["A connection to Xactimate or any insurer", "Drying calculations or moisture maps", "Counting which fans are at which house", "Papers sent out for an e-signature. They sign on your phone", "Billing a carrier electronically"]))),
+    "Ours is that second kind, for companies of ten or fewer who already write estimates somewhere and lose jobs between the dry-out and the rebuild. If you run big crews on carrier programs, Cotality, the company that was CoreLogic, sells a CRM made for restoration too.",
+    "## What we set up for you",
+    "We add fields for the claim, the adjuster and the readings, then load your customers. Read [[/features/custom-crm|what we can and can't change]]."],
+   box=dict(no=True, h="What it doesn't do", li=["Connect to Xactimate or any insurer", "Draw moisture maps", "Count which fans are at which house", "Send papers out for an e-signature. They sign on your phone"]))),
  ],
  faqh="From restoration owners",
  faq=[
-  ("What are the top 3 CRM platforms?", "Salesforce, HubSpot and Pipedrive get named most. All three are for sales teams, and none starts with a field for an adjuster. A restoration company that likes building its own screens can make one work."),
-  ("Do you really need a CRM in 2026, or the year after?", "If you can say from memory who's drying, who owes a deductible and which rebuild hasn't answered, no. Most owners can do two of the three. We wrote [[/guides/do-i-need-a-crm|a short test for it]]."),
-  ("What are the four types of CRM?", "Textbooks list operational, analytical, collaborative and strategic. You want operational: it helps people do today's work. The others are mostly about reports and planning in bigger companies."),
-  ("Where do job photos go?", "On the job. Your techs add before and after photos from their phones, next to that day's note. Pictures a customer texts you stay in the thread, and that uses the phone line, $99 a month more. Keep your full photo set for the carrier where you store it today."),
+  ("What are the top 3 CRM platforms?", "Salesforce, HubSpot and Pipedrive get named most. All three are for sales teams, and none starts with a field for an adjuster. In ours, the adjuster, the claim number and the carrier are on the customer from the first day."),
+  ("Do you really need a CRM in 2026, or the year after?", "Try naming, from memory, who's drying, who owes a deductible and which rebuild hasn't answered. Miss one and it's worth having. We wrote [[/guides/do-i-need-a-crm|a short test for it]]."),
+  ("Can two techs write readings on the same house?", "Yes. Every note carries a name and a date. Monday's closet number from Paige and Tuesday's from Reggie sit in order on the same job, and either one can read what the other saw."),
+  ("Where do job photos go?", "On the job. Your techs add before and after photos from their phones, next to that day's note. Pictures a customer texts you stay in the thread, and that uses the phone line. Keep your full photo set for the carrier where you store it today."),
   ("Can customers book a visit from our website?", "They can send a request, and for water damage that's better. A form gets the address and what's wet, and you decide who goes first. The day before a planned visit, a reminder goes out by email, or by text with the phone line."),
   ("Can we bill the insurance company from it?", "You can make an invoice with the claim number on it and share its link. It doesn't submit anything to a carrier. For homeowners, the same link takes the deductible by card, once Helcim is connected."),
   ("How much is it with the phones?", "$198 a month for up to 10 people: $99 for the CRM and $99 for the line, with 250 AI minutes. No contract, and 30 days' notice to stop. Compare that with [[/business-phone/answering-service-cost|what live answering services charge]].")],

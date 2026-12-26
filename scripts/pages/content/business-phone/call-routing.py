@@ -37,7 +37,7 @@ P = dict(
     "## What is a ring group?",
     "Several phones that act as one step on that list. You can ring them all at once, ring them in order, or have them take turns. All at once is fastest for the caller and most annoying for the crew. In order is kind to whoever's last. Taking turns is fair when three people do the same job.",
     "## Is that the same as forwarding?",
-    "Forwarding is one rule: send this call to that number. Your phone company will often do it for free. If one rule covers you, use [[/business-phone/call-forwarding-for-business|the free codes]] and keep your $198.",
+    "Forwarding is one rule: send this call to that number. Routing is the whole list, with a next step when that number doesn't answer. If you're only at the first rule today, start with [[/business-phone/call-forwarding-for-business|forwarding and a ring order]].",
     "## The mistake we'd look for first",
     "A step with no “then what.” Go down your map and ask it at every line. Somewhere there's a phone that rings in an empty office until the caller gives up."],
    box=dict(h="Rules you can set on our line", li=["Up to a minute of ringing at each step", "Everyone at once, in order, or taking turns", "Open hours, lunch and holidays", "A separate rule for a time you name", "Known callers to their own person", "Skip anyone who's paused", "End on the AI, voicemail or another US number"]))),
@@ -61,6 +61,6 @@ P = dict(
   ("Can a good customer skip the line?", "Yes. The line can check who's calling and ring the person that customer is assigned to. You can also route by a tag, like “property manager.”"),
   ("Does everyone need a desk phone?", "No. Calls ring in a web browser and on the cells your team already carries. Read [[/business-phone/virtual-phone-system|how a shop runs without desk phones]]."),
   ("Who sets it up?", "We build the first map with you at no charge. After that you change it on one page: work on a draft, have it call you as a test, then make it live. You can undo it."),
-  ("Can the AI send a caller to the right person?", "No. It takes a message. Callers reach a person because your map rang them, or because they pressed a key.")],
+  ("Can the AI send a caller to the right person?", "Your map does that part. Callers reach a person because a step rang them or because they pressed a key. The AI sits at the end and takes a message, so nobody falls off the map.")],
  more=["/business-phone/auto-attendant", "/business-phone/call-forwarding-for-business", "/business-phone/virtual-phone-system", "/business-phone/after-hours-answering-service", "/business-phone/business-phone-line", "/answering/electrician-answering-service"],
  close=dict(h="Tell us who should never be rung.", p="Everybody has one: the apprentice, the owner on Sundays. Give us your names in order and who's off limits, and we'll draw the map on a demo line you can call."))

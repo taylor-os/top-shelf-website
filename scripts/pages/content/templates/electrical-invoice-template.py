@@ -17,6 +17,15 @@ P = dict(
             sign=["Customer signature and date", "Electrician signature and date"],
             foot="Contractor license no. and state notice, where required: ______________________________")),
     body=[
+        ("story", dict(
+            h="Four hours into the Whitman panel",
+            lede="Our sample shop, on changeover day. The bill at the top of the page is this job once it's over.",
+            biz="electrical",
+            steps=[
+                ("The work is under way", "Diego is on the 200 amp upgrade. Marcus has eight recessed lights in Prosper. Notes and photos go on each job from the phone, while the cover's still off.", "Jobs"),
+                ("The approved price is the bill", "The Whitmans said yes to $4,150, and Leah to $1,275 for her charger circuit. The invoice is made from the job, so it starts with those lines.", "Estimates", "Recently approved"),
+                ("Old bills chase themselves once", "Priya's dimmer and outlets, $286, went past due and the reminder is sent. The HOA's $742 is due today.", "Invoices"),
+            ])),
         ("answer", dict(
             h="What does an electrician's invoice look like?",
             ps=[
@@ -58,15 +67,6 @@ P = dict(
                 ["Total", "", "**$189.00**", ""],
             ],
             note="Sample prices. Write where the fault was. It's the line you'll search for when the same hallway acts up again.")),
-        ("story", dict(
-            h="Four hours into the Whitman panel",
-            lede="Our sample shop, on changeover day. The bill at the top of the page is this job once it's over.",
-            biz="electrical",
-            steps=[
-                ("The work is under way", "Diego is on the 200 amp upgrade. Marcus has eight recessed lights in Prosper. Notes and photos go on each job from the phone, while the cover's still off.", "Jobs"),
-                ("The approved price is the bill", "The Whitmans said yes to $4,150, and Leah to $1,275 for her charger circuit. The invoice is made from the job, so it starts with those lines.", "Estimates", "Recently approved"),
-                ("Old bills chase themselves once", "Priya's dimmer and outlets, $286, went past due and the reminder is sent. The HOA's $742 is due today.", "Invoices"),
-            ])),
         ("texts", dict(
             h="The HOA needs a PO number on it", who="Brightpath Electric", flip=True,
             lede="Commercial customers don't argue with the price. They send the bill back because a box is empty. Ask what they need before you make it.",

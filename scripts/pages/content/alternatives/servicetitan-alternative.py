@@ -1,13 +1,13 @@
 P = dict(
  trade="home", acc="238 120 96", want="crm", nav="ServiceTitan alternative",
- hub="Check your term before you shop, what changes for a five-person crew, and when to stay where you are.",
+ hub="Check your term before you shop, what changes for a five-person crew, and how your customers move over.",
  title="ServiceTitan Alternative for Shops Under Ten People | Top Shelf",
  desc="Leaving ServiceTitan starts with your order form. See what an early exit can cost, what a five-person crew would lose and gain, and how your customers move over.",
  hero=dict(kind="pick", biz="hvac", tab="Schedule",
   h1="A ServiceTitan alternative for shops under ten people.",
   lede="You bought it to grow into. Now three techs use the board, one person uses the invoices, and the reports email themselves to nobody. Here's what a smaller system looks like, and what you'd miss.",
   price="**$99 a month** for up to 10 people. No term.", note="ServiceTitan facts read from its own site December 26, 2026. It posts no prices.",
-  pick=[dict(h="Keep ServiceTitan when", price="Your current quote", p="Somebody opens the scorecards on Monday, stock reorders itself, or your books run through NetSuite or Sage Intacct."),
+  pick=[dict(h="ServiceTitan, fully staffed", price="Your current quote", p="A shop with a manager on the scorecards every Monday, a parts department, and books in NetSuite or Sage Intacct."),
         dict(h="Drop to Housecall Pro when", price="$189 a month for 5 people", p="You still need QuickBooks, online booking and GPS, with a posted price and no long contract."),
         dict(us=True, h="Drop to Top Shelf when", price="$99 a month for 1 to 10 people", p="You live in the board, the estimate and the invoice, and want your techs to learn it before lunch.")]),
  body=[
@@ -24,23 +24,23 @@ P = dict(
          ["Review requests", "Marketing Pro, sold on top", "Included, from the job or when a bill is paid"],
          ["Stock", "Shop and trucks, with automatic reordering", "Shop and trucks, with a low-stock list. **Your parts person still orders**"],
          ["Reports", "Built-in and custom, on a schedule, with tech scorecards", "Money in, work by tech, open estimates. **Much shorter**"],
-         ["QuickBooks", "Online and Desktop", "**No sync**"],
+         ["QuickBooks", "Online and Desktop", "No"],
          ["Price for five", "By quote", "$99, or $198 with the phone line"]],
    note="Read December 26, 2026. Where we say sold on top, ServiceTitan lists it as a Pro Product or outside its core package. Top Shelf is our own software.",
    src=[("ServiceTitan pricing", "https://www.servicetitan.com/pricing"), ("ServiceTitan terms", "https://www.servicetitan.com/legal/terms-of-use"), ("How to cancel ServiceTitan", "https://help.servicetitan.com/docs/cancel-your-servicetitan-subscription-4.md"), ("ServiceTitan dispatch", "https://www.servicetitan.com/features/dispatch-software"), ("Pricebook Pro", "https://www.servicetitan.com/features/pro/pricebook"), ("Marketing Pro", "https://www.servicetitan.com/features/pro/marketing"), ("ServiceTitan customer texts", "https://www.servicetitan.com/features/customer-experience-software"), ("ServiceTitan stock", "https://www.servicetitan.com/features/contractor-inventory-software"), ("ServiceTitan reports", "https://www.servicetitan.com/comparison/servicetitan-vs-housecall-pro"), ("ServiceTitan scorecards", "https://www.servicetitan.com/features/field-reporting-software"), ("ServiceTitan accounting", "https://www.servicetitan.com/features/accounting/integrations"), ("ServiceTitan's competitors", "https://www.servicetitan.com/llms.txt"), ("Software Finder reviews", "https://softwarefinder.com/field-service/servicetitan/reviews"), ("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/")])),
-  ("rows", dict(h="Three gripes and one good reason to stay.", lede="Each of the first three is one person's review on Software Finder. The site is linked under the table above.", rows=[
+  ("rows", dict(h="Three gripes, and the thing it does best.", lede="Each of the first three is one person's review on Software Finder. The site is linked under the table above.", rows=[
     ("“The cost is quite high”", "That reviewer's point was that you have to use all of it to get your money back. Fair test: list the parts you opened last month."),
     ("Setup was tough", "Another reviewer said onboarding was hard and the advisors kept changing. Our setup is done for you, but you'll still spend a call or two on it."),
     ("Too much on the screen", "A third said the number of features makes it hard to get around. Your newest apprentice is the one to ask."),
-    ("And the reason to stay", "Depth. If a manager runs the week from those reports, ours will feel thin. We have a handful, and theirs can be custom built and sent on a schedule.")])),
+    ("What it does best", "Depth. Its reports can be custom built and sent on a schedule. Ours answer the short questions, such as what came in, who did what and which estimates are open, and an owner can read all of it over coffee.")])),
   ("answer", dict(h="Is Housecall Pro or ServiceTitan better?", ps=[
-    "Under ten people, Housecall Pro. It posts the price, it says long contracts aren't required, and you can use it for 14 days before paying. From about ten techs up, with a dispatcher and a service manager, ServiceTitan is the stronger system.",
+    "Under ten people, Housecall Pro. It posts the price, it says long contracts aren't required, and you can use it for 14 days before paying. Ours is posted too, at $99 for the whole crew, so price both. From about ten techs up, with a dispatcher and a service manager, ServiceTitan is the stronger system.",
     "Housecall Pro says itself that it may not suit deep stock control or complex commercial work. If either is a big share of your week, that settles it. The [[/alternatives/housecall-pro-vs-servicetitan|full comparison by shop size]] has the prices.",
     "## Who does ServiceTitan compete with?",
     "It names Jobber and Housecall Pro as its residential competitors. We'd add ourselves at the small end, and [[/alternatives/service-fusion-alternative|Service Fusion]] if you want unlimited users.",
     "## Is ServiceTitan a CRM or an ERP?",
     "Neither label fits well. It's field service software with a customer database inside. The accounting an ERP would do is handed to other systems, which is why it connects to NetSuite, Sage Intacct and QuickBooks."],
-   box=dict(h="Don't move to us if you rely on", no=True, li=["A scorecard for every tech", "Parts that get reordered without a person", "Trucks on a live map", "A call center for several CSRs", "Any accounting sync", "Reports built to order"]))),
+   box=dict(h="What ours leaves out", no=True, li=["A scorecard for every tech", "Trucks on a live map", "Any accounting sync. LedgerPro, our own books, is $50 more", "Call center tools for a row of CSRs"]))),
   ("story", dict(biz="hvac", h="Marisol's board, no training week.", bg="brown", lede="Northpoint Air is made up: an owner, an office manager, an install lead and two service techs.", steps=[
     ("Drop the no-heat call in", "Andre has three calls and nothing after 2:00. Dana sees the opening and gives the next caller a time while they're on the phone.", "Schedule"),
     ("What Tess sees", "Three stops, hers only. Address, gate code, notes, and one button that says she's on the way.", "Jobs"),
@@ -55,7 +55,7 @@ P = dict(
   ("How do my customers move over?", "Ask ServiceTitan for a customer export as a spreadsheet, and send it to us. Names, numbers and addresses get loaded free. Save old invoices, photos and equipment notes as files, because the customer list is what we load."),
   ("Do I lose my price book?", "Not the prices, if you save a copy. We keep services, materials, costs and codes in ours. Bring the list to the first call and we'll look at the size of it together."),
   ("What about our maintenance agreements?", "You can sell plans here and bill them on schedule, but visits are booked by hand. List every active member with their next due date before you switch, so no one's spring tune-up disappears."),
-  ("Is there a cheaper ServiceTitan?", "ServiceTitan sells packages called Core, Demand AI, Field AI and MAX, so ask about moving down before you move out. Our [[/alternatives/servicetitan-pricing|pricing page]] lists what tends to be billed on top."),
+  ("Is there a cheaper ServiceTitan?", "There's a posted price for a smaller crew: ours, at $99 for up to 10 people. ServiceTitan itself sells packages called Core, Demand AI, Field AI and MAX, and our [[/alternatives/servicetitan-pricing|pricing page]] lists what tends to be billed on top of them."),
   ("How many people can you handle?", "Up to 25 at a posted price: $99 to ten, $199 from eleven. Past 25, or with a second location, call us and we'll talk about whether it's a fit.")],
  more=["/alternatives/servicetitan-pricing", "/alternatives/housecall-pro-vs-servicetitan", "/alternatives/jobber-vs-servicetitan", "/software/hvac-dispatch-software", "/software/crm-for-hvac", "/features/dispatch-software"],
  close=dict(h="What's the end date on your order form?", p="Bring it to the call. We'll work back from there and tell you when it makes sense to start, even if that's next fall."))

@@ -5,7 +5,7 @@ P = dict(
  desc="Tekmetric pricing is $199, $349 or $439 a month per shop, with no charge per user. See what texting, marketing and a second shop add, and where our $99 CRM helps.",
  hero=dict(kind="app", biz="auto-repair", tab="Tasks",
   h1="Tekmetric pricing is by the shop, and texting costs more.",
-  lede="You pay the same with five people or ten. The jump comes when you want to text customers, because that's on the $439 plan. We don't sell shop management software. We sell a CRM for what happens around the repair: who said no to struts last month, who still owes you, who to call today.",
+  lede="You pay the same with five people or ten. The jump comes when you want to text customers, because that's on the $439 plan. Our CRM sits next to it and covers what happens around the repair: who said no to struts last month, who still owes you, who to call today.",
   price="**$99 a month** for our CRM, for up to 10 people, next to whatever Tekmetric plan you have.",
   note="Free setup, no contract. In the sample, skip the Repairs tab. It comes with our car dealer setup, and a repair shop gets a simpler board."),
  body=[
@@ -20,19 +20,19 @@ P = dict(
          ["A second shop", "$70 more for each", "$70 more for each", "$70 more for each", "Call us"],
          ["Marketing add-on", "$345", "$345", "$345", "Email to your whole list or one tag, in the $99"],
          ["Tire add-on", "$39", "$39", "$39", "No"]],
-   note="Read December 26, 2026. There's also an Enterprise plan with no printed price. Ask whether the $70 applies to your first shop once you have two. Top Shelf is our own product and isn't a replacement for a shop system.",
+   note="Read December 26, 2026. There's also an Enterprise plan with no printed price. Ask whether the $70 applies to your first shop once you have two. Top Shelf is our own product.",
    src=[("Tekmetric pricing", "https://www.tekmetric.com/pricing"), ("Tekmetric two-way texting", "https://www.tekmetric.com/feature/two-way-texting")])),
   ("answer", dict(h="What are the processing fees for Tekmetric payments?", ps=[
-    "**We didn't find a rate on the pages we read,** so we won't guess at one. Ask for it by email, and ask for four numbers: the percent on a card tapped at the counter, the percent on a card paid by link, the cents added to each, and any monthly fee.",
+    "**Tekmetric doesn't print one on the pages we read.** Ask for it by email, and ask for four numbers: the percent on a card tapped at the counter, the percent on a card paid by link, the cents added to each, and any monthly fee.",
     "**Then test it on a real month.** On $60,000 in cards, each tenth of a percent is $60. A rate that's three tenths higher costs $180 a month, which is most of the way to another Tekmetric Start plan.",
     "**Ask one more thing.** Can you keep the card company you already have, and will its payments still show up on the repair order?",
-    "Ours aren't on this page either, for the same reason: we go over the card rate with you on the call, before you decide. Our cards run through Helcim, and you send the customer a pay link."],
+    "We go over our own card rate with you on the call, before you decide. Our cards run through Helcim, and you send the customer a pay link."],
    box=dict(h="Other prices to ask Tekmetric for", li=["The AI receptionist its terms describe", "Phones. They work through RingCentral, which is a separate service", "Moving your old customer and car history", "Training, and who does it", "What a drop from Scale to Grow takes away"]))),
   ("rows", dict(h="Which plan would you be on?", bg="brown", lede="Forget the names for a second and answer these.", rows=[
     ("Do you text from the shop system today?", "If you do, or want to, it's Scale at $439. Going from Start to Scale is $240 a month more, and texting may be the only reason."),
     ("Is it follow-up you're missing, more than texting?", "Start at $199 with our $99 CRM comes to $298. Add our phone line for texting and it's $397, which is $42 less than Scale. You'd be working in two systems that don't talk to each other, and Scale has other things in it. Look at both."),
     ("Is there a second shop in the plan?", "Budget $70 a month more for each one. We ask you to call for more than one location as well."),
-    ("Is it you and one tech?", "$199 may still be worth it for the inspections and records. If it isn't yet, a paper repair order and [[/templates/auto-repair-estimate-template|a free estimate template]] will hold you.")])),
+    ("Is it you and one tech?", "Start at $199 covers the inspections and records. If that's more than two people need yet, our $99 CRM can keep the customers and the follow-up while you write cars up on [[/templates/auto-repair-estimate-template|a free estimate template]].")])),
   ("story", dict(biz="auto-repair", h="What we'd do beside it, all day.", lede="Tekmetric would have the repair orders. Apex, a pretend shop, uses the CRM for the people. (The repairs tab you'll see comes with our dealership setup, and yours would be a simpler board.)", steps=[
     ("Who's in the shop, and what they agreed to", "Brenda's 330i has 61,280 miles on it. She said yes to $615 of brakes. We load your customers and cars from an export, and your counter adds notes like these.", "Customers", "Brenda Ormsby + Estimate"),
     ("A no gets a second chance", "Brenda skipped an $83 brake fluid flush, and Gary put off $860 of struts. Pick a date for each and the task comes back up.", "Tasks", "Due today + Declined work to revisit"),
@@ -44,12 +44,12 @@ P = dict(
  ],
  faqh="Tekmetric cost questions",
  faq=[
-  ("What is the best software for auto repair billing?", "If the bill starts as an estimate with parts and labor, use shop software such as Tekmetric or Shopmonkey, so nobody types it twice. If you do a few cars a day, an invoice with a pay link does it. Ours makes that kind, and so do most bookkeeping programs."),
-  ("How much does Tekmetric pay?", "If you mean a job there, check the careers page on its own site. We don't have salary numbers. If you mean payments to your shop, ask how many days a card sale takes to reach your bank."),
+  ("What is the best software for auto repair billing?", "For a few cars a day, an invoice with a pay link does it, and ours makes that kind. When the bill starts as an estimate with parts and labor, let the shop software build it so nobody types it twice, and use our side for who still owes you."),
+  ("How much is Tekmetric's marketing add-on?", "$345 a month, on any of the three plans. Before you add it, look at what you'd send. Our $99 CRM emails your whole list or one tag, sends your Google review link, and keeps a dated task for work a customer put off."),
   ("What types of shops use Tekmetric?", "Its site is written for auto repair shops, and it says more than 17,000 of them use it. There's a tire add-on at $39 a month, so shops that sell tires are part of the plan too."),
   ("Is there a free trial of Tekmetric?", "No. The pricing page offers a demo. Bring your messiest car from last week and ask them to write it up live."),
   ("Does Tekmetric charge per user?", "No, and that's the best thing about its pricing. Shopmonkey adds $20 for each person past the plan. [[/alternatives/tekmetric-vs-shopmonkey|Here are both at six people]]."),
   ("Any complaints about the Tekmetric app?", "An App Store reviewer wrote on September 21, 2026 that inspection videos often fail to upload. Reviews from April and September 2026 said the app doesn't show service history. Have a tech try both before you pay."),
-  ("Can your CRM run my shop without Tekmetric?", "Only a very small one that's happy with paper repair orders. We have no repair orders for repair shops, and no digital inspections, parts ordering or VIN lookup. See [[/software/auto-repair-shop-management-software|what we cover and what we don't]].")],
+  ("Can your CRM run my shop without Tekmetric?", "It's made to run beside one. For repair shops we have no repair orders, digital inspections, parts ordering or VIN lookup. You'd use ours for calls, customers, follow-up and simple invoices. See [[/software/auto-repair-shop-management-software|what we cover and what we don't]].")],
  more=["/alternatives/tekmetric-vs-shopmonkey", "/alternatives/shopmonkey-pricing", "/templates/auto-repair-invoice-template", "/software/auto-repair-shop-management-software", "/guides/auto-repair-shop-website-cost", "/features/crm-pricing"],
- close=dict(h="How much declined work is sitting in your shop?", p="Bring last month's list of customers who said not now. We'll show you how our $99 CRM would follow up on it. If Scale at $439 is the better buy for your shop, we'll tell you to get Scale."))
+ close=dict(h="How much declined work is sitting in your shop?", p="Bring last month's list of customers who said not now. We'll add it up with you and show you how our $99 CRM brings each name back on the day you pick."))

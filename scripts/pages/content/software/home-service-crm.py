@@ -23,7 +23,7 @@ P = dict(
          ["Handyman", "“I've got a list”", "The list, and what's left on it", "We build this one with you: a price list by task and a checklist per visit"]],
    note="Record fields like spring size and filter size are ones we add for you during setup.")),
   ("answer", dict(h="Do you need a home service CRM?", ps=[
-    "You do once more than one person is promising times to customers. Before that, a good notebook and a phone calendar can carry you, and we'd say so.",
+    "You do once more than one person is promising times to customers. Somebody says Thursday at ten, somebody else already gave it away, and the customer hears about it on Thursday at ten.",
     "A CRM for home services holds the customer, the address, what was done there and what it cost. The mixed-trade company gets the most from it. Mrs. Banks called you for a furnace in December. When her disposal quits in May, the plumber should walk in already knowing the gate code and that she's a good customer.",
     "## One list means a second sale",
     "Tag the homes where you've done one trade and not the other. Then text that tag when the season turns. People who already let you in the house are easier to talk to than strangers."],
@@ -44,12 +44,12 @@ P = dict(
  faqh="Home service CRM questions",
  faq=[
   ("How much does a CRM usually cost?", "Most charge by the user or by plan size, so the price on the front page is rarely the price for your crew. Ours is $99 a month for 1 to 10 people and $199 for 11 to 25, with free setup. We compare two others on [[/alternatives/housecall-pro-vs-jobber|Housecall Pro vs Jobber]]."),
-  ("What are the top 3 CRM platforms?", "The biggest names in general CRM are aimed at sales departments. In home services, owners more often weigh Jobber, Housecall Pro and ServiceTitan. We make a fourth one, smaller and flat-priced, and we'll tell you when one of those three suits you better."),
-  ("Do you really need a CRM in 2026?", "If you're one person with steady regulars, maybe not. If you have techs, you already have a CRM. It's spread over a whiteboard, three phones and somebody's memory."),
+  ("What are the top 3 CRM platforms?", "The biggest names in general CRM are aimed at sales departments. In home services, owners more often weigh Jobber, Housecall Pro and ServiceTitan. We make a fourth one, smaller and flat-priced, for companies of up to 25 that run more than one trade."),
+  ("Do you really need a CRM in 2026?", "If you have techs, you already have a CRM. It's spread over a whiteboard, three phones and somebody's memory."),
   ("Can ChatGPT build me a CRM?", "It can get you a tracker for names and jobs. The hard parts are the ones customers touch: texts that arrive, links that take a card, logins that keep one tech out of another tech's jobs. Someone has to look after those every week."),
   ("Is it garage door software or plumbing software?", "Both, and three more. Garage doors, HVAC, plumbing, electrical and general contracting have a starting setup ready. For anything else, handyman work included, we set it up with you at the same price."),
   ("Can I track truck stock for different trades?", "Yes. Each truck has its own stock with a low list, so the plumbing van and the HVAC van don't share a count."),
-  ("Does it plan routes or track trucks?", "No. There's no map, route planning or GPS. Each address has a directions link. If you need trucks on a map, Housecall Pro sells that."),
+  ("Does it plan routes or track trucks?", "Each address has a directions link, and the board shows who's where in the day. There's no map, route planning or GPS. If you need trucks on a map, Housecall Pro sells that."),
   ("Is there an app for the techs?", "It opens in the browser on any phone, and techs can add it to their home screen. There's nothing to install.")],
  more=["/software/crm-for-hvac", "/software/plumbing-crm", "/software/crm-for-electrician", "/software/contractor-crm", "/features/work-order-software", "/alternatives/housecall-pro-vs-servicetitan"],
  close=dict(h="Tell us which trades ride with you.", p="We'll set up a demo with your mix, your price list and a day that looks like yours. Setup is free, and we load your customers."))

@@ -59,11 +59,11 @@ P = dict(
  ],
  faqh="Texting from a CRM, answered",
  faq=[
-  ("What replaced vtext?", "Those addresses turned an email into a text on somebody's cell. They were a poor fit for a business, because the customer saw an email address where your number should be. What businesses use now is a registered number that sends real texts, either in a texting app or in a CRM like this one."),
+  ("Can we change the words in the texts?", "In most of them, yes. Edit the reminder once and it's changed for everybody who sends it. The automatic note about an overdue bill is the one with set words."),
   ("What are the top 3 CRM platforms?", "Salesforce, HubSpot and Pipedrive are the names you'll hear most. All three were made for sales teams. Check the texting before you fall for one: on HubSpot it's an add-on to the higher sales plans. We go through [[/alternatives/hubspot-alternatives|other choices here]]."),
   ("Can I get the CRM and skip the texting?", "Yes, the [[/crm.html|CRM alone is $99]]. For home service companies the invoices, reminders and follow-ups go by email until you add the line."),
   ("Do the texts come from our own number?", "Yes, the same number customers call. If you're bringing one from another company, texting starts after it has moved and your registration is approved."),
-  ("Can I text all my customers at once?", "Up to 1,000 at a time, or only the ones with a certain tag. Each one counts toward your 2,000. If sending offers to a big list is most of what you do, look at [[/alternatives/simpletexting-alternative|a texting service made for that]]."),
+  ("Can I text all my customers at once?", "Up to 1,000 at a time, or only the ones with a certain tag. Each one counts toward your 2,000. Replies come back to each customer's own thread. Here's [[/alternatives/simpletexting-alternative|how that compares with a texting-only service]]."),
   ("Can two of us answer the same customer?", "Yes. There's one thread per customer, open to everyone you give texting to. We show how that looks on [[/business-phone/two-way-texting|two way texting]]."),
   ("Can customers pay from the text?", "Yes, once your card processing is connected. The link opens the bill and they pay by card. More at [[/features/text-to-pay|text to pay]].")],
  more=["/business-phone/two-way-texting", "/features/text-to-pay", "/business-phone/crm-with-calling", "/features/appointment-reminder-software", "/software/crm-for-hvac", "/features/crm-with-invoicing"],

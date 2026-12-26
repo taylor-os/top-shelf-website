@@ -5,19 +5,19 @@ P = dict(
  desc="Jobber says it suits solo owners up to multi-crew shops. ServiceTitan starts at four trucks and posts no price. Compare both for a crew of five, plus a $99 option.",
  hero=dict(kind="pick", biz="home-services", tab="Schedule",
   h1="Jobber vs ServiceTitan comes down to who runs the office.",
-  lede="ServiceTitan rewards a company with a dispatcher, a manager and a reason to read reports. Jobber fits an owner who does all three from the truck. We sell a third one, and this page says when to skip it.",
+  lede="ServiceTitan rewards a company with a dispatcher, a manager and a reason to read reports. Jobber fits an owner who does all three from the truck. We sell a third one, for crews who'd like it set up for them at one price.",
   price="**Ours is $99 a month** for up to 10 people.", note="Read December 26, 2026. Neither company's price could be read from its own site, so see the note under the table.",
   pick=[dict(h="Jobber, if you're the office", price="A review site lists $199 a month for 5", p="You quote, schedule and bill between calls. You want an app that works where the signal doesn't, and QuickBooks Online kept in step."),
         dict(h="ServiceTitan, if you have an office", price="By quote only", p="Four trucks or more, someone on dispatch all day, and stock, scorecards and reports that a person will act on."),
-        dict(us=True, h="Top Shelf, if you want it done for you", price="$99 a month for 1 to 10 people", p="One price, no plans to compare. We set it up and load your customers. It does less than ServiceTitan on purpose.")]),
+        dict(us=True, h="Top Shelf, if you want it done for you", price="$99 a month for 1 to 10 people", p="One price, no plans to compare. We set it up and load your customers, and ten people cost what one does.")]),
  body=[
   ("rows", dict(h="Six shops, and what we'd tell each one.", bg="blue", lede="Find the one that sounds like yours.", rows=[
-    ("One owner, one helper, a lot of quotes", "**Jobber.** Optional extras on the quote, a customer portal, and a website that comes with every plan."),
-    ("Seven HVAC trucks and a full-time dispatcher", "**ServiceTitan.** Its board matches techs to the profitable calls, and the stock on each truck can reorder itself."),
-    ("Lake houses and back roads with no bars", "**Jobber.** Its field app has offline access. Ours needs a connection."),
-    ("Two locations and an accounting department", "**ServiceTitan.** It connects to NetSuite, Sage Intacct and Viewpoint as well as QuickBooks."),
     ("Five people who just want to see the day", "**Top Shelf.** A row for each tech, the estimate, the invoice, and the same bill if you hire five more."),
-    ("You tried software once and nobody opened it", "**Whichever one your slowest tech can work.** Put the phone in their hand during the demo and say nothing.")])),
+    ("One owner, one helper, a lot of quotes", "**Ours or Jobber.** We put up to three prices on one estimate and follow up after three days. Jobber has optional extras on the quote and a website with every plan."),
+    ("Seven HVAC trucks and a full-time dispatcher", "**ServiceTitan.** Its board matches techs to the profitable calls, and the stock on each truck can reorder itself."),
+    ("Lake houses and back roads with no bars", "**Jobber.** Its field app has offline access."),
+    ("Two locations and an accounting department", "**ServiceTitan.** It connects to NetSuite, Sage Intacct and Viewpoint as well as QuickBooks."),
+    ("You tried software once and nobody opened it", "**Ours, if the setup is what sank it,** because we do that part. Then put the phone in your slowest tech's hand during the demo and say nothing.")])),
   ("table", dict(h="Dispatch, estimates, invoices and the bill for five.", lede="An owner, somebody in the office and three techs.", us=2,
    cols=["Jobber", "ServiceTitan", "Top Shelf"],
    rows=[["Five people, by the month", "Not readable on its own site. Contractor ToolStack lists $199 on Connect and $299 on Grow", "Quote only", "$99. With a phone line for calls and texts, $198"],
@@ -38,7 +38,7 @@ P = dict(
     "ServiceTitan's terms say that if you end early you owe a fee equal to all the remaining payments, and the length of the term is written in your order form. Jobber offers a trial, so you can find out it's wrong before you've paid. For a small shop, that's a big difference in risk.",
     "## If you're stuck between them",
     "You may not need either. A lot of crews only want the schedule, the estimate and the bill in one place. That's the size [[/crm.html|our CRM]] is built to."],
-   box=dict(h="Top Shelf is the wrong pick for", no=True, li=["Working without a signal", "Route planning or seeing trucks on a map", "Keeping QuickBooks in sync", "Technician scorecards", "An AI that puts jobs on the calendar", "Offices in more than one city, unless you call us first"]))),
+   box=dict(h="What Top Shelf doesn't do", no=True, li=["Work without a signal", "Plan routes or show trucks on a map", "Keep QuickBooks in sync", "Technician scorecards", "Let AI put jobs on the calendar"]))),
   ("story", dict(biz="home-services", h="Everline's morning, without a dispatcher.", bg="brown", lede="Ray owns it, Dana runs the desk, three techs drive. This is a sample you can click.", steps=[
     ("Three rows, nine visits", "Kyle and Tia have heating calls. Marcus has plumbing. Dana can see that Marcus has half an hour open at 9:00 without calling him.", "Schedule"),
     ("Status comes from the driveway", "When a tech taps On my way or starts working, the list changes. Nobody phones in.", "Jobs"),
@@ -55,4 +55,4 @@ P = dict(
   ("Can I start on Jobber and move to ServiceTitan later?", "Yes, and it's a sensible order to do it in. Keep your customer list clean: one record per house, phone numbers that work, no duplicates. A tidy spreadsheet moves to any system, including ours."),
   ("Where does Housecall Pro land?", "Close to Jobber in size, with its prices posted. See it [[/alternatives/housecall-pro-vs-jobber|against Jobber]] and [[/alternatives/housecall-pro-vs-servicetitan|against ServiceTitan]].")],
  more=["/alternatives/jobber-pricing", "/alternatives/servicetitan-pricing", "/alternatives/housecall-pro-vs-jobber", "/features/dispatch-software", "/features/job-management-software", "/software/home-service-crm"],
- close=dict(h="Tell us who answers your phone today.", p="If it's you, we'll show you the version for that. If you have a dispatcher and nine trucks, we'll tell you to call ServiceTitan."))
+ close=dict(h="Tell us who answers your phone today.", p="If it's you, from the truck, we'll show you the day on a phone. If it's someone at a desk, we'll show you the board they'd keep open."))

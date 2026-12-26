@@ -16,7 +16,7 @@ P = dict(
          ["Job photos", "Ask them", "Extra on Starter, included on Plus at $399", "Yes"],
          ["See trucks on a map", "$20 a vehicle", "An add-on, no price shown", "No"],
          ["Customer picks the hour online", "Yes", "Not on the pages we read", "No. They ask, and you set it"]],
-   note="Monthly prices without the yearly discount, read December 26, 2026. If you manage a campus or a city and need every tree on a map with its species and trunk size, look at arborist programs such as ArboStar or Arborgold. We haven't read what they charge. Top Shelf is our product.",
+   note="Monthly prices without the yearly discount, read December 26, 2026. Top Shelf is our product.",
    src=[("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/"), ("Housecall Pro on estimate options", "https://help.housecallpro.com/en/articles/8176294-add-estimate-options-from-templates-on-web-and-mobile"), ("Housecall Pro vehicle GPS", "https://help.housecallpro.com/en/articles/6060351-vehicle-gps-tracking-overview"), ("Service Fusion pricing", "https://www.servicefusion.com/pricing"), ("Texas list of licensed trades", "https://www.tdlr.texas.gov/licenses.htm"), ("Texas rules for spraying trees", "https://texasagriculture.gov/Regulatory-Programs/Pesticides/Agricultural-Applicators/Applying-Pesticides-to-Lawns-Trees-Ornamentals")])),
   ("story", dict(biz="tree", h="Longbranch, from the limb to the last stump.", lede="Longbranch Tree Care isn't real, but the day is a normal one: eight jobs and three people leading them.", steps=[
     ("A red oak over the roof", "Quentin called at 6:20 PM. The limb isn't touching yet, the house is one story, and the side gate is wide. By morning Deb has offered him 9:00 with Russ. An AI receptionist took that call. It needs the phone line, $99 a month more.", "Inbox"),
@@ -37,7 +37,7 @@ P = dict(
     "**Yes, plenty of them build the estimate. None can stand under the tree for you.** In ours you pick lines from your own price list, such as a removal by height, a stump by the inch or a load of haul-off. Your customer opens a link, types a name and it's approved.",
     "We can also turn on AI that drafts an estimate from photos. It's an extra setup. Treat the draft like a new hire's first try: a picture won't show a hollow trunk, a septic tank or the neighbor who hates you parking there.",
     "## Picking the best tree service software for your size",
-    "One crew doing removals needs quick prices, notes about the yard, and a way to get paid at the truck. A company with city contracts needs tree inventories, work by map and crew hours by contract. We're built for the first kind.",
+    "A crew or two doing removals needs quick prices, notes about the yard, and a way to get paid at the truck. That's what ours is set up to do. City contracts, with every tree on a map by species and trunk size, are the kind of work arborist programs such as ArboStar or Arborgold are made for.",
     "## What a tree service CRM adds in February",
     "People who had you trim once will need it again. There's no list of who's overdue, so tag them when you finish: “trim, 3 years.” In a slow month, send that tag an email and see who's ready."],
    box=dict(h="On the job before the truck leaves", li=["The customer's photos, plus yours", "Which tree, and which one stays", "Gate width and where to park", "Wires, septic lids, sprinkler heads", "Chips: leave them or haul them", "Whether anyone needs to be home"]))),
@@ -45,8 +45,8 @@ P = dict(
  ],
  faqh="Tree companies want to know",
  faq=[
-  ("How much is an arborist per hour?", "It varies too much for us to print a number: a consultant writing a report bills differently than a climber with a crew. If you're setting your own, start with a day's pay, fuel, equipment payments and insurance, divide by hours spent on trees, and add profit."),
-  ("What tools do professional arborists use?", "Saddle and ropes, climbing and rigging gear, chainsaws, a chipper, often a lift, and a mallet to sound a trunk. In the truck, a phone with photos of the job and an address with the gate code. We only help with that last part."),
+  ("Can I price removals by height and stumps by the inch?", "Yes. You name the items, so a removal at 30 feet, one at 60 and a stump per inch can each have a price. Pick the line, type the count and it adds up. Change a price once and the next estimate uses it."),
+  ("What does the climber see on his phone?", "The jobs he's on, in the browser, with the address, the gate, the wire behind the fence and the customer's photos. He can add his own pictures and check off the list. Everybody else's day stays off his screen."),
   ("How profitable is a tree service?", "We don't have a figure we'd stand behind. You can find yours: take three finished jobs, subtract wages, dump fees, fuel and a share of the equipment payments, and look at which kind left the most. Stumps surprise some owners."),
   ("Does tree work need a license in Texas?", "Tree service isn't on the list of trades the state licensing department regulates, but check your city. Spraying is different. Anyone paid to apply pesticide to trees needs a license from the Texas Department of Agriculture."),
   ("Can a two-day removal go on the schedule?", "Yes, as two visits on the same job. Each day can have its own start time and its own people. A single visit can't run overnight."),

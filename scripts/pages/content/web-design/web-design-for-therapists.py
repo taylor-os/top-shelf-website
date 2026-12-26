@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="therapist",
   h1="Web design for therapists, calm enough for 11 PM.",
   lede="That's when a lot of people finally look. They've had your name for three weeks, the house is asleep, and one crowded page will send them back to bed. This sample gives them one sentence, one photo and one small thing to do.",
-  price="**$499 one time.** The site is yours. You don't pay us by the month."),
+  price="**$499 one time.** The site is yours. You don't pay us by the month, only the company that hosts it for you."),
  body=[
   ("story", dict(site="therapist", h="Follow a nervous first-timer down the page.", lede="Quiet Harbor Counseling is made up. Pick a moment and see what she sees.", steps=[
     ("She lands, and nothing shouts", "“A calm place to say it out loud.” Then who it's for, which town, and that video is an option. There's no pop-up and no chat bubble asking how it can help.", "[data-sec=hero]"),
@@ -44,8 +44,8 @@ P = dict(
  ],
  faqh="Therapists ask us",
  faq=[
-  ("Which website designer is best for therapists?", "One who will show you a finished page, tell you the whole price, and hand you the site at the end. Some companies build only for therapists and charge every month, which can suit you if you want ongoing help. We charge $499 once. Our [[/guides/how-much-does-a-website-cost|website cost guide]] has prices from several others."),
-  ("How do I build a website for a therapist on my own?", "Start with five things: who you help, where you are, what it costs, what a first visit is like, and how to reach you. A site builder can hold all of that if you've got the weekends for it. If you'd rather hand it over, that's what we do."),
+  ("Which website designer is best for therapists?", "One who will show you a finished page, tell you the whole price, and hand you the site at the end. That's how we work: the sample is above, the price is $499 once, and the site is yours. Some companies that build only for therapists charge every month. Our [[/guides/how-much-does-a-website-cost|website cost guide]] has prices from several others."),
+  ("How do I build a website for a therapist on my own?", "You need five things on it: who you help, where you are, what it costs, what a first visit is like, and how to reach you. Send us those and we'll build it, so your weekends stay yours. A site builder can hold them too, if you like doing the design yourself."),
   ("I already have a directory profile. Do I need a site too?", "A profile sits in a list next to everyone else in your zip code. Your own site is where people go after they've picked your name out of it, to see whether you feel right. Link one to the other."),
   ("Can new clients schedule a first call from the site?", "The form sends you a request and you confirm a time. If you use a scheduling link already, we can put it behind the button. Add our [[/crm.html|$99 a month CRM]] and we can set up a booking link that shows your open times for a short first call."),
   ("Should I show client testimonials?", "Check your licensing board and your ethics code first. Many therapists leave them out, and a site like this one reads fine without any. A clear photo and an honest “what to expect” page carry the weight."),

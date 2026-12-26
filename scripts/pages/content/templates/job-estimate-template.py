@@ -28,6 +28,16 @@ P = dict(
                 notes=[("Not included", "Ductwork, a new thermostat, moving the unit, or repairs to the furnace."), ("Payment", "$1,860 deposit to order equipment. $4,340 when the system is running and you've seen it cool."), ("Changes and warranty", "Extra work is priced and approved in writing first. Our labor is covered for the term written here: ________. Parts follow the maker's warranty.")],
                 sign=["Customer signature and date", "Contractor signature and date"],
                 foot="Hidden damage or a city requirement can change this price. You'd approve that before we go on."))),
+        ("story", dict(
+            h="Doug and Kevin, a week later",
+            lede="Everline is a sample company, and both estimates from this page are sitting in its CRM. Paper would leave you guessing about all four of these.",
+            biz="home-services",
+            steps=[
+                ("The $750 and the $6,200, side by side", "Four estimates are out, worth $11,540. You can see who has one and what it's for without opening a folder.", "Estimates", "Waiting on customers"),
+                ("The quiet ones get one nudge", "Three days after you send it, if there's no answer, a follow-up goes out in your words. You didn't have to remember Doug.", "Automations"),
+                ("A yes goes on the calendar", "Kyle, Marcus and Tia each have a row. An approved estimate becomes a job, so nobody types the address a second time.", "Schedule"),
+                ("The lines turn into the bill", "Darnell's $2,140.00 water heater went from approved to paid by card. Same lines, same total.", "Invoices"),
+            ])),
         ("answer", dict(
             h="How do you create an estimate for a job?",
             ps=[
@@ -61,23 +71,13 @@ P = dict(
             ],
             note="Read December 26, 2026. Rules change, and other states have their own. Check with your board before you print a stack.",
             src=[("Texas AC rule 75.71", "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-75-71"), ("TDLR guide for electricians", "https://www.tdlr.texas.gov/electricians/compliance-guide.htm"), ("Texas plumbing board rules, March 2026", "https://tsbpe.texas.gov/wp-content/uploads/documents/TSBPE_AdministrativeRules_March2026.pdf")])),
-        ("story", dict(
-            h="Doug and Kevin, a week later",
-            lede="Everline is a sample company, and both estimates from this page are sitting in its CRM. Paper would leave you guessing about all four of these.",
-            biz="home-services",
-            steps=[
-                ("The $750 and the $6,200, side by side", "Four estimates are out, worth $11,540. You can see who has one and what it's for without opening a folder.", "Estimates", "Waiting on customers"),
-                ("The quiet ones get one nudge", "Three days after you send it, if there's no answer, a follow-up goes out in your words. You didn't have to remember Doug.", "Automations"),
-                ("A yes goes on the calendar", "Kyle, Marcus and Tia each have a row. An approved estimate becomes a job, so nobody types the address a second time.", "Schedule"),
-                ("The lines turn into the bill", "Darnell's $2,140.00 water heater went from approved to paid by card. Same lines, same total.", "Invoices"),
-            ])),
         ("calc", dict(h="When you're sending more than a few a week", lede="The templates stay free. This is the price for the version that chases, schedules and gets paid.", people=5)),
     ],
     faqh="Estimate forms, Word, Google Docs and apps",
     faq=[
-        ("Does Word have an estimate template?", "Open Word, choose New and search “estimate” or “quote.” What turns up changes, and some of it opens in Excel. If you'd rather skip the hunt, both forms on this page download as Word files with nothing to sign up for."),
-        ("Does Google Docs have an estimate template?", "Look in the template gallery on the Docs home screen. If nothing there fits, upload our Word file to Google Drive and open it with Docs. For the adding, upload the Excel file and open it with Sheets instead."),
-        ("Is there a free app that can create job estimates?", "You can fill in the form above on your phone and save it as a PDF, which costs nothing. Among paid apps, Joist no longer has a free plan, by its own page. We don't have one either: ours is $99 a month and does the follow-up, the schedule and the bill."),
+        ("Does Word have an estimate template?", "Skip the hunt: both forms on this page download as Word files with nothing to sign up for. To see what Word has, choose New and search “estimate” or “quote.” What turns up changes, and some of it opens in Excel."),
+        ("Does Google Docs have an estimate template?", "Ours works there. Upload the Word file to Google Drive and open it with Docs, or upload the Excel file and open it with Sheets so it does the adding. Google's own are in the template gallery on the Docs home screen."),
+        ("Is there a free app that can create job estimates?", "You can fill in the form above on your phone and save it as a PDF, which costs nothing. When you want the follow-up, the schedule and the bill handled too, that's our CRM. It isn't free, but $99 a month covers up to 10 people."),
         ("Is an estimate legally binding?", "It can be once both people sign it, depending on the words and the state. That's the first thing to ask when you have your terms looked at."),
         ("How detailed should a job estimate be?", "Detailed enough that a neighbor could read it and say what you're going to do. For small work, that's four lines. Past a day of work, split out labor, equipment and fees."),
         ("Can I put my logo on it?", "Yes, in the Word or Excel file. The one you fill in on this page prints with your business name in large type at the top."),

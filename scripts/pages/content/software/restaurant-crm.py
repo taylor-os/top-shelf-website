@@ -1,13 +1,13 @@
 P = dict(
  trade="restaurant", acc="222 138 92", want="crm", nav="Restaurant CRM",
- hub="Private parties, catering and the guests you know by name. No reservations, no tables, no POS.",
+ hub="Private parties, catering and the guests you know by name, from the first email to the final count.",
  title="Restaurant CRM for Private Events and Regulars | Top Shelf",
- desc="A restaurant CRM for the retirement dinner, the office lunch and the couple in booth 12. It isn't a reservation book or a POS. $99 a month for up to 10.",
+ desc="A restaurant CRM for the retirement dinner, the office lunch and the couple in booth 12. Every party gets a next step and a deposit link. $99 a month for up to 10.",
  hero=dict(kind="app", biz="restaurants", tab="Events",
   h1="A restaurant CRM for the party of 26, not the table of two.",
   lede="A two-top books itself. A retirement dinner takes four emails, a menu, a deposit and a final count, and it all happens while you're on the line. This keeps each party on one card until the night it happens.",
   price="**$99 a month** for up to 10 people. Hosts and servers who don't log in don't count.",
-  note="We don't do reservations, floor plans, waitlists or the register. The sample shows some of those to look like a real place. Free setup, no contract. Texting guests adds the phone line, $99 a month."),
+  note="The sample is a whole restaurant. Yours has its events, guests, messages and payments, next to the booking service and POS you already use. Free setup, no contract. Texting guests adds the phone line, $99 a month."),
  body=[
   ("rows", dict(h="Four people worth more than a table for two.", lede="A CRM for restaurants earns its money on guests who take some back and forth. These are ours, made up, with the thing that usually goes wrong.", rows=[
     ("The office manager", "Lunch for 18, second Tuesday of the month, if the first one goes well. She'll use whoever wrote back first. The trouble: her message sat in the general inbox through a weekend."),
@@ -27,7 +27,7 @@ P = dict(
          ["Day 5", "Nothing from her", "The task comes due. Call, don't write", "Proposal sent"],
          ["Day 6", "She's in", "Make an invoice for the deposit and send her the link", "Deposit paid, once it is"],
          ["Day 11", "“We're 24, two vegetarian”", "Change the count and tell the kitchen", "Final count in"]],
-   note="No menu builder, no kitchen screen and no contract to sign online. If your events need those, look at software made for venues.")),
+   note="There's no menu builder, kitchen screen or contract to sign online here. Keep the agreement you use now, and note on the card the day it came back.")),
   ("answer", dict(h="Is a CRM difficult to learn?", ps=[
     "**Not one this size.** If your manager can use the scheduling app on her phone, she can use this. There are three habits to get into: put every party on the board, give each a next step with a date, and write down what a regular told you.",
     "Restaurant CRM software gets hard when you ask servers to fill out screens in the middle of service. Don't. Give logins to the two or three people who handle parties. Everyone else can tell them things.",
@@ -35,15 +35,15 @@ P = dict(
     "We set up the stages, the fields and your guest list, and there are training videos inside. On day one, enter the parties you have booked. By Friday you'll have found one you forgot about."],
    box=dict(no=True, h="You'll still need", li=["A reservation book or booking service", "Your POS and card terminal", "A waitlist for walk-ins", "Something for schedules and tips", "A recipe and food cost sheet"]))),
   ("pick", dict(h="The best CRM for restaurants depends on where guests come from.", pick=[
-    dict(h="Your reservation service's guest book", price="Look before you buy", p="If most guests reserve through one service, it may already keep visits, notes and allergies, and it fills them in on its own. Ours can't do that."),
-    dict(h="Your POS company's marketing tools", price="Ask your rep", p="Better when you want points, birthday offers and messages based on what someone spent. The data's already in there."),
-    dict(us=True, h="Top Shelf", price="$99 a month, up to 10 people", p="Better when the work is parties, catering and a few hundred good regulars, and you'd like someone else to set it up. No link to your POS or your booking service.")])),
+    dict(us=True, h="Top Shelf, for the parties", price="$99 a month, up to 10 people", p="For private dinners, catering and a few hundred good regulars, with the board and the guest list set up for you. It doesn't connect to your POS or your booking service, so it runs beside them."),
+    dict(h="Your reservation service's guest book", price="Look at what you have", p="It may already keep visits, notes and allergies for people who book a table, and fill them in on its own. Let it look after the two-tops."),
+    dict(h="Your POS company's marketing tools", price="Ask your rep", p="Good for points, birthday offers and messages based on what someone spent, since that data's already in there.")])),
  ],
  faqh="What owners ask us",
  faq=[
-  ("What is the 30/30/30 rule for restaurants?", "It splits sales three ways and leaves a slice: 30% for food and drink, 30% for wages, 30% for rent and everything else, and 10% for you. On a $40,000 month that's $12,000, $12,000, $12,000 and $4,000. It's a yardstick, and plenty of good places miss one of the three."),
-  ("What are the top 3 CRM platforms?", "Salesforce, HubSpot and Pipedrive get named most. They're general sales tools, so you'd be the one turning a deal into a dinner. A restaurant should first look at what its reservation service keeps on guests."),
-  ("What are the top 5 restaurant POS systems?", "Toast, Square, Clover, SpotOn and Lightspeed are five you'll hear from. That isn't a ranking. We don't sell a POS, we haven't compared those, and you'd keep whichever you have."),
+  ("What does a restaurant CRM do?", "It keeps track of people and parties: who asked about the back room, what you quoted, who has paid, and what a regular likes to drink. Ours puts the parties on one board and the guests on one list, so an inquiry doesn't sink in the general inbox."),
+  ("What are the top 3 CRM platforms?", "Salesforce, HubSpot and Pipedrive get named most. They're general sales tools, so you'd be the one turning a deal into a dinner. With ours, the event stages, the headcount and the guest notes are built before you open it."),
+  ("Can I write to everyone who's had a party with us?", "Yes. Tag them, then email the tag, up to 1,000 people at a time, from your own business address once we connect it. Early fall is a good time, while offices are still choosing where to have the holiday lunch."),
   ("Can guests reserve a table through it?", "No. Your booking service keeps doing that, and we can build a website with a button that opens it. See the sample on [[/web-design/restaurant-web-design|restaurant web design]]."),
   ("Can a party host set a time to see the room?", "Yes. You get a link where they choose an open time from hours you set. Every slot is the same length, there's no deposit on it, and the confirmation shows on their screen. Nobody gets an automatic reminder, so send a quick note that morning."),
   ("Can I ask guests for a review?", "Yes. Paste your Google link into a text or email, to one guest or a tagged group. Ask everyone the same way, because Google doesn't allow asking only the happy ones. We don't show your reviews or write the replies. Party hosts are a good place to start, since you already have their number."),

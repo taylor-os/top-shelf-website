@@ -1,6 +1,6 @@
 P = dict(
  acc="126 200 150", want="crm,phone", phone=True, nav="Nextiva alternatives",
- hub="What Nextiva costs by the month, three ways out sorted by why you're leaving, and when to stay put.",
+ hub="What Nextiva costs by the month, three ways out sorted by why you're leaving, and how to move without a surprise bill.",
  title="Nextiva Alternatives, Sorted by Why You're Leaving | Top Shelf",
  desc="Nextiva Business is $175 a month for five people, plus $100 for AI answering. Three alternatives priced the same way, and what you owe if you leave mid-term.",
  hero=dict(kind="pick", biz="landscaping", tab="Inbox",
@@ -16,7 +16,7 @@ P = dict(
     "The AI receptionist, XBert, is on top of that. The first 10 conversations are free, then it's $1.50 each. Or you pay $100 a month for 100 of them and 99¢ after. So five people on Business with 80 AI calls a month is $275, or $225 with the phones paid by the year.",
     "## Which is better, Nextiva or RingCentral?",
     "Nextiva, if you text. Its Business plan has 500 texts a person and RingCentral Advanced has 100 for the same price. RingCentral, if you mostly talk and want to spend less. We put [[/alternatives/ringcentral-vs-nextiva|the two of them side by side]], with long and short AI calls priced out."],
-   box=dict(h="Don't leave Nextiva if", no=True, li=["You're months from the end of a term. You'd owe the rest", "You use the toll-free number and its 2,000 minutes", "Your people talk for hours a day", "It's connected to a CRM your team likes", "The only complaint is the price, and you haven't asked about Go"]))),
+   box=dict(h="What our line doesn't do", no=True, li=["Unlimited calling. The team shares 1,000 minutes, or 2,000 without the AI", "Desk phones. You answer in a browser or on your cell", "Connect to another company's CRM. It runs inside ours"]))),
   ("table", dict(h="Like for like: the plans that record every call.", lede="Five people and 80 AI-answered calls of three minutes. We picked the plan at each company that matches Nextiva Business.", us=3,
    cols=["Nextiva Business", "Quo Business", "RingCentral Advanced", "Top Shelf"],
    rows=[["Phones, paid monthly", "$175", "$165", "$175", "$99 a line, whole team"],
@@ -28,7 +28,7 @@ P = dict(
          ["Talk minutes", "Unlimited, US and Canada", "Included, fair use policy", "Unlimited in the country", "1,000, then 2.5¢ each"],
          ["Phone menu", "Yes", "Yes, from this plan up", "Yes, on every plan", "Yes"],
          ["Leaving early", "You owe the full term on a minimum commitment", "Cancel any time. No refunds", "You owe the rest of the term", "30 days' notice"]],
-   note="Read December 26, 2026. We make the last column. Quo paid by the year is cheaper than us if a phone is all you're after. Taxes and carrier fees aren't counted for anybody.",
+   note="Read December 26, 2026. We make the last column, and it's the only one with a CRM in the total. On a yearly plan, Quo comes out lower for the phone alone. Taxes and carrier fees aren't counted for anybody.",
    src=[("Nextiva plans", "https://www.nextiva.com/nextiva-pricing"), ("Nextiva terms", "https://www.nextiva.com/legal.html"), ("Quo plans", "https://www.quo.com/pricing"), ("Quo AI pricing", "https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing.md"), ("Quo cancellation", "https://support.quo.com/core-concepts/administration/billing/managing-your-subscription.md"), ("RingCentral plans", "https://www.ringcentral.com/pricing/business-phone"), ("RingCentral AI Receptionist", "https://www.ringcentral.com/pricing/ai-receptionist"), ("RingCentral terms", "https://www.ringcentral.com/legal/eulatos.html"), ("Nextiva on ComplaintsBoard", "https://www.complaintsboard.com/nextiva-b135114"), ("NextivaONE app reviews", "https://apps.apple.com/us/app/nextivaone/id738802901")])),
   ("rows", dict(h="What a few Nextiva customers wrote.", lede="Single reviews, linked above. Useful for knowing what to ask, and no proof of what you'll get.", rows=[
     ("“NEVER told” about the renewal", "ComplaintsBoard, July 9, 2026. Nextiva's terms do say it renews for the same length as the first term unless you give 30 days' notice."),
@@ -43,14 +43,14 @@ P = dict(
     ("Find out when your term ends", "Look for the start date and the length. Count back 30 days from the end and put your notice in before then."),
     ("Send us your customers", "A spreadsheet is fine. We load it at no charge, then build your menu, hours and greeting while Nextiva still answers."),
     ("Transfer the number last", "We file the transfer and the texting registration. The carriers decide how fast. Close Nextiva once your number rings in the new place.")])),
-  ("calc", dict(h="What we'd bill you.", lede="Untick the phone line and you'll see the CRM by itself, in case you decide to keep Nextiva.", people=5, on=["phone"], bg="slate")),
+  ("calc", dict(h="What we'd bill you.", lede="Move the slider to your headcount. Untick the phone line and you'll see the CRM by itself.", people=5, on=["phone"], bg="slate")),
  ],
  faq=[
   ("Who is RingCentral's biggest competitor?", "Nextiva itself, as far as we can tell from the plans and prices. If you've ruled out Nextiva and RingCentral is next on your list, read [[/alternatives/ringcentral-alternatives|the RingCentral alternatives]] before you swap one for the other."),
   ("Is there an alternative to VoIP?", "A copper line from a local phone company, where they still sell one, or a plain cell phone. Quo, RingCentral, Nextiva and our line all use the internet. If your office connection is shaky, have calls ring your cell, which you can do with ours."),
-  ("What do I lose by leaving Nextiva?", "Unlimited calling, the toll-free minutes, and whatever recordings and texts are in the account. Save those before it closes. If you move to us, you also give up connecting the phone to a different CRM."),
-  ("Is there a free Nextiva alternative?", "None of the ones here. The lowest price we read was Nextiva's own Go plan, $10 a person paid yearly. Among the others, Quo Starter is $15 a person paid yearly."),
-  ("Will Top Shelf's AI do what XBert does?", "Ours has a smaller job. It takes the caller's name, number, need and a good time to call, then alerts your team. It won't quote or set the appointment. Ask Nextiva for a live XBert call and compare."),
+  ("What do I lose by leaving Nextiva?", "The toll-free minutes, and whatever recordings and texts are in the account. Save those before it closes. What you pick up with us is a call history that sits on the customer, next to the job and the bill."),
+  ("Is there a free Nextiva alternative?", "None of the ones here. The lowest price we read was Nextiva's own Go plan, $10 a person paid yearly. Among the others, Quo Starter is $15 a person paid yearly. Those prices are for each person and for phones only, so add what you pay for scheduling and invoicing before you hold them next to ours."),
+  ("Will Top Shelf's AI do what XBert does?", "Ours has a smaller job. It takes the caller's name, number, need and a good time to call, then alerts your team. It won't quote or set the appointment, so your office does both on the call back. The first 250 minutes a month are in the price."),
   ("Can we keep Nextiva and only use your CRM?", "Yes. The CRM is $99 without our phone. You'd lose texting from the customer's record, and calls wouldn't show up there. See [[/business-phone/crm-with-calling|a CRM with calling built in]] for what changes when they're joined.")],
  more=["/alternatives/ringcentral-vs-nextiva", "/alternatives/openphone-alternative", "/alternatives/ringcentral-alternatives", "/business-phone/business-phone-number", "/business-phone/auto-attendant", "/features/crm-for-service-business"],
- close=dict(h="Tell us what made you search for this.", p="The bill, the contract, or a customer nobody called back. If Quo or a smaller Nextiva plan solves it for less, we'll say that on the phone."))
+ close=dict(h="Tell us what made you search for this.", p="The bill, the contract, or a customer nobody called back. We'll add up your Nextiva month next to $198, then show you where that customer's message would have landed."))

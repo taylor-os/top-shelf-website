@@ -23,11 +23,20 @@ P = dict(
             ],
             note="Can't find yourself in the Finder? If you've hidden your address because you go to customers, skip it and use the link from your profile. Google's pages were read December 26, 2026.",
             src=[("Google's Place ID Finder", "https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder"), ("Google on place IDs", "https://developers.google.com/maps/documentation/places/web-service/place-id"), ("Google on review links and codes", "https://support.google.com/business/answer/16816815?hl=en")])),
+        ("story", dict(
+            h="A card waits to be noticed. This doesn't.",
+            lede="Paste the same link into the CRM once and it goes out with the work. Brightpath Electric is a company we made up.",
+            biz="electrical",
+            steps=[
+                ("One tap when the job's done", "Leah Turner's EV charger is on today's list. When it's finished, the electrician can send your link from that job before starting the van.", "Jobs", "Today"),
+                ("Or let the payment do it", "Hannah Cole paid $1,140.00 for six can lights. She's happy, the lights are on and she's holding her phone.", "Invoices"),
+                ("Flip it on once", "“Review request, when the bill is paid.” Five went out this week. Everybody who pays gets the same one, and nobody is asked automatically twice in 90 days.", "Automations"),
+            ])),
         ("answer", dict(
-            h="Do you need a generator at all?",
+            h="Why use this one when Google makes a link too",
             ps=[
-                "Not always. Google makes a review link and a QR code for you, free, inside your Business Profile. If you're the owner, you're logged in and you're at a computer, that's a fine way to do it.",
-                "Google says its code can't be made on a phone, though, and you need access to the profile. This page works on a phone and only needs the Place ID, so an office manager can do it while the owner's on a roof.",
+                "This page works on a phone and only needs the Place ID, so an office manager can do it while the owner's on a roof. You also get the card, the message and a code file for the print shop in one go.",
+                "Google's own link and QR code are free as well, inside your Business Profile. Google says its code can't be made on a phone, though, and you need access to the profile.",
                 "## What happens to what you type",
                 "Nothing. The link and the code are made by your own browser, on this page. We don't get the name or the ID. Close the tab and it's gone, so save what you want to keep.",
                 "## The code won't run out",
@@ -59,15 +68,6 @@ P = dict(
                 ("On a printed bill", "Put it under the total, once they've seen the price and agreed with it."),
                 ("Not on your truck", "People see it at a red light. By the time they've parked, it's gone. Put your phone number there."),
             ])),
-        ("story", dict(
-            h="A card waits to be noticed. This doesn't.",
-            lede="Paste the same link into the CRM once and it goes out with the work. Brightpath Electric is a company we made up.",
-            biz="electrical",
-            steps=[
-                ("One tap when the job's done", "Leah Turner's EV charger is on today's list. When it's finished, the electrician can send your link from that job before starting the van.", "Jobs", "Today"),
-                ("Or let the payment do it", "Hannah Cole paid $1,140.00 for six can lights. She's happy, the lights are on and she's holding her phone.", "Invoices"),
-                ("Flip it on once", "“Review request, when the bill is paid.” Five went out this week. Everybody who pays gets the same one, and nobody is asked automatically twice in 90 days.", "Automations"),
-            ])),
         ("calc", dict(h="The link is free. Remembering costs this", lede="Requests go by email at the CRM price. Tick the phone line and they go by text from your business number.", people=4)),
     ],
     faqh="About review links and codes",
@@ -78,7 +78,7 @@ P = dict(
         ("Can I change the words on the card?", "Your business name, yes. The rest is fixed. For your own wording, save the code by itself and lay it out in Word, Canva or whatever your printer uses."),
         ("I have two locations. Do I need two links?", "Yes. Each location on Google has its own ID and its own reviews. Make one, save it, then paste the other. Label the files right away, because the codes look alike."),
         ("Why did it say my link is too long?", "Some Google Maps addresses run to hundreds of characters, and that makes a code too dense to scan. Use your Place ID, or the short link from your Business Profile."),
-        ("Can I reply to reviews in your CRM?", "No. Replies happen on Google. The CRM sends the request and that's its whole part. For what to say back, there are three replies to copy in [[/guides/how-to-get-more-google-reviews|our guide to getting more reviews]]."),
+        ("Can I reply to reviews in your CRM?", "The CRM sends the request, and you write the reply on Google itself. For what to say back, there are three replies to copy in [[/guides/how-to-get-more-google-reviews|our guide to getting more reviews]]."),
         ("What if my business isn't on Google yet?", "Then there's nowhere for a review to go. Adding one is free. Start with [[/guides/how-to-get-my-business-on-google|how to get your business on Google]] and come back once you're verified."),
     ],
     more=["/guides/how-to-get-more-google-reviews", "/features/automated-review-requests", "/features/review-management-software", "/guides/how-to-get-my-business-on-google", "/features/reputation-management-for-small-business", "/features/crm-for-service-business"],

@@ -1,6 +1,6 @@
 P = dict(
  trade="home", acc="216 176 124", want="crm", nav="Flooring software",
- hub="A measure at 8:00, a sanding job on its second coat, three bedrooms worked out to the box, and who should buy a showroom program.",
+ hub="A measure at 8:00, a sanding job on its second coat, three bedrooms worked out to the box, and the deposit that comes before the order.",
  title="Flooring Software for Measures, Deposits and Installs | Top Shelf",
  desc="Flooring software for installers and small shops: room sizes on the record, two materials on one estimate, a deposit before you order. $99 a month for up to 10.",
  hero=dict(kind="app", biz="flooring", tab="Customers",
@@ -8,7 +8,7 @@ P = dict(
   lede="Living room, hall and office, about 600 square feet, wants a light oak look. Get that down once at the measure, and the estimate, the deposit and the install crew all work from the same numbers.",
   price="**$99 a month** for up to 10 people. We set it up for flooring with you, and the setup is free."),
  body=[
-  ("table", dict(h="What it costs from one installer to eight people.", lede="If you work alone and only need a clean estimate, the cheapest column wins. We'd rather you knew.", us=2,
+  ("table", dict(h="What it costs from one installer to eight people.", lede="Our price covers the person measuring, the person in the office and everybody on their knees, up to ten of you.", us=2,
    cols=["Joist", "Housecall Pro", "Top Shelf"],
    rows=[["You alone, estimates and bills", "**$17** (Pro)", "$79 (Basic)", "$99"],
          ["You alone, plus an install calendar", "$100 (Run)", "**$79** (Basic)", "$99"],
@@ -16,7 +16,7 @@ P = dict(
          ["Eight people", "Ask", "$329 (Max)", "**$99**"],
          ["Two materials side by side for the customer", "Ask", "Options, yes. Side by side comes with Max", "Yes, up to three options"],
          ["Extra work signed after the start", "Change orders, from Elite at $32", "Ask", "Yes, an add-on estimate"]],
-   note="Regular prices, billed monthly, read December 26, 2026. Both companies had sales on, which we skipped. Showroom programs such as QFloors and Floorzap are a different kind of tool, and we haven't read their prices. Top Shelf is ours.",
+   note="Regular prices, billed monthly, read December 26, 2026. Both companies had sales on, which we skipped. Top Shelf is ours.",
    src=[("Joist pricing", "https://www.joist.com/pricing/"), ("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/"), ("Housecall Pro on estimate options", "https://help.housecallpro.com/en/articles/8176294-add-estimate-options-from-templates-on-web-and-mobile")])),
   ("story", dict(biz="flooring", h="A Plankwell day: tape at eight, finish drying by noon.", lede="Plankwell Floors is made up. Bridget owns it, Arturo runs the office, and three people are out in houses.", steps=[
     ("Last night's call, half measured", "Winston has carpet to pull in three bedrooms, about 500 square feet, and a big dog. He asked about scratches. Arturo offered Thursday at 4:30 and said Mitch would bring samples. The AI that took the call comes with our phone line, $99 a month more.", "Inbox"),
@@ -40,12 +40,12 @@ P = dict(
     ("Deposit, then the order", "The estimate shows what you need to start. Once it's signed, your office sends a link to pay it. We don't connect to suppliers. You can write the purchase order in the CRM, then send it to them yourself."),
     ("Boxes here? Now set the days", "Keep the install off the calendar until the material is in your hands. Then book one visit for each day. Planks usually sit in the house first, so follow the maker's instructions and tell the customer what day the boxes arrive.")])),
   ("answer", dict(h="What is the best flooring software?", ps=[
-    "**For a showroom with rolls, remnants and salespeople, get a program written for flooring stores.** You need to know what's left on a roll of carpet and which cut goes to whom. Our stock list counts items in a warehouse and on trucks. It doesn't know what a remnant is.",
-    "**For an installer, a refinisher or a small shop that orders by the job, a general field program does it,** and that's where ours sits. You sell from samples, take a deposit, order what's needed and install it.",
+    "**For an installer, a refinisher or a small shop that orders by the job, one that carries the measure all the way to the final payment.** You sell from samples, take a deposit, order what's needed and install it. Ours follows that order, and the crew opens the same room sizes you wrote at the first visit.",
+    "Our stock list counts boxes in a warehouse and on trucks. It doesn't track cuts off a roll, so a carpet showroom full of remnants is better off with a program written for flooring stores.",
     "## What a flooring CRM should remember",
     "Square feet for each room, the product name and color, the date it went in, and how many spare boxes you left in the garage. When somebody floods a hallway three years later, those four lines get you the job. We add them as fields on the customer, and your office types every room in.",
     "## Flooring business software, one bill",
-    "Leads, measures, estimates, install days, invoices and reviews come in the $99. Bookkeeping is separate. We don't sync with QuickBooks, so ask about that first if your bookkeeper won't budge."],
+    "Leads, measures, estimates, install days, invoices and reviews come in the $99. Bookkeeping is separate: our own program, LedgerPro, is $50 a month more, and there's no QuickBooks sync."],
    box=dict(h="Write it down at the measure", li=["Each room by name and size", "What's down now, and what's under it", "Slab or wood, and any soft spots", "Doors that will need trimming", "Appliances, and who moves them", "Stairs, counted one by one", "Pets, kids and the back door"]))),
   ("texts", dict(who="Plankwell Floors", flip=True, h="“Is it here yet?”", lede="She'll ask every few days until it comes. Text her first. These go over the phone line, which is the $99 add-on.", msgs=[
     ("wh", "Monday, 11:15 AM"), ("us", "Hi Tamsin, your deposit came through. I ordered the oak today and they're telling us about ten days."), ("me", "Yay. Do we need to empty the closets?"), ("us", "Please, and anything breakable on low shelves. We'll move the beds."),
@@ -56,8 +56,8 @@ P = dict(
  faqh="Flooring questions we get, and a few about floors",
  faq=[
   ("What is the 3/4/5 rule in flooring?", "It checks that a corner is square. From the corner, mark 3 feet along one line and 4 feet along the other. If the distance between the marks is exactly 5 feet, it's square. In a big room use 6, 8 and 10, since a small error shows less in small numbers."),
-  ("What is the best software for creating floor plans?", "Use a drawing app, or a phone app that scans a room. Ours doesn't draw. Take a picture of your sketch with the sizes on it and keep it with the job photos."),
-  ("Is there an app to visualize flooring?", "Many flooring makers and big stores have one on their own website, where you upload a photo of the room. Start with the brand you're selling. Then still leave a sample on the floor overnight, because a screen can't show the color under their lamps."),
+  ("What is the best software for creating floor plans?", "A drawing app, or a phone app that scans a room. Then bring the result here: take a picture of the plan with the sizes on it, keep it with the job photos, and the crew has it at the house."),
+  ("How much does flooring software cost?", "Ours is $99 a month up to ten people, with the measure fields, estimates, purchase orders, install calendar and invoices in it. We set it up for flooring with you and load your customers, and neither one is on the bill."),
   ("Can installers see the measurements?", "Yes. They open the job on a phone and see the rooms, notes and photos. The prices on the job show too. It runs in the browser, so there's no app to download."),
   ("Our installers are subcontractors. Do they need logins?", "Only if you want them to see the job on their phones. Each login counts toward the 10. Some shops text the address and notes to the sub and mark the visit done themselves."),
   ("Can someone pay the balance in two checks?", "Your office can record any amount as it comes in, and the invoice shows what's left. From the payment link, a customer pays the deposit or the full balance."),

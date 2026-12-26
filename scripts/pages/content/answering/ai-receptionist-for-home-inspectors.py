@@ -5,7 +5,7 @@ P = dict(
  desc="An AI receptionist for home inspectors takes the address, square feet and deadline while you're in an attic. You call back and set the time. $198 a month with the CRM.",
  hero=dict(kind="call", biz="Plumb Line Home Inspections",
   h1="An AI receptionist for home inspectors in the attic.",
-  lede="An agent with a Friday deadline won't wait for you to climb down. She'll call the next inspector on her list. This is AI, and it tells her so. It takes the address, the size and the date she needs, then sends it to you. It doesn't book the inspection. You do that when you call her back.",
+  lede="An agent with a Friday deadline won't wait for you to climb down. She'll call the next inspector on her list. This is AI, and it tells her so. It takes the address, the size and the date she needs, then sends it to you. You set the time when you call her back.",
   price="**$198 a month**: the $99 CRM and the $99 phone line, for you alone or up to 10 people.",
   takes=[
    dict(tab="Option ends Friday", when="Tuesday, 10:25 AM", title="Agent, option ends Friday at 5", lines=[
@@ -46,10 +46,10 @@ P = dict(
     "**Yes, for the first call.** Most of them carry the same facts: where the house is, how big, how old, and when the buyer runs out of time. An AI can write that down while you're on a roof. It can't look at your week, so it doesn't set the appointment, and it won't say what you charge.",
     "An agent on a deadline may skip your voicemail, because she can't tell if you'll hear it today. Here she's told somebody will call, and you get her details while she's still waiting.",
     "## AI, or a home inspector answering service with people?",
-    "Hire people if you want the inspection booked and the fee quoted on that same call, and ask what each call costs. Ours only takes the message. It suits an inspector who calls back between houses.",
+    "Ours suits an inspector who calls back between houses. You get the house and the deadline in writing, for one monthly price, and you keep the scheduling in your own hands. If you'd rather have the inspection booked and the fee quoted on that first call, that takes a live service, and you'd want to ask what each call costs.",
     "## Does the caller know it's AI?",
     "Yes. It says so in its first sentence, on every call."],
-   box=dict(h="It won't talk about these", no=True, li=["The fee, and what a pool or sewer scope adds", "Which day and time you can be there", "What a line in your report means", "Whether a house is a good buy", "Anything about the repairs they're asking for"]))),
+   box=dict(h="It leaves these to you", no=True, li=["What a pool or sewer scope adds", "What a line in your report means", "Whether a house is a good buy", "Anything about the repairs they're asking for"]))),
   ("rows", dict(h="What to tell it before its first day.", lede="You can't change what it asks: name, need, number, a good time. You give it the background.", rows=[
     ("What you inspect", "Houses, condos, new builds before the drywall. Pools, termites or sewer lines, if you do them."),
     ("What you don't", "Apartment buildings, restaurants, mold testing. It can still take the message, and you can send them to someone who does it."),
@@ -59,22 +59,22 @@ P = dict(
     ("wh", "Tuesday, 11:02 AM"), ("us", "Hi Kendra, Walt at Plumb Line. I got your message about Heron Cove. I can be there Thursday at 9. It'll take about three hours."), ("me", "Perfect. Can the buyers come at the end?"), ("us", "Yes, tell them 11:30 and I'll walk them through it. Is the attic access in the garage?"), ("me", "Hall closet. Lockbox code coming tomorrow"),
     ("wh", "Wednesday, 4:15 PM"), ("me", "Code is 7730"), ("us", "Got it. See you Thursday.")],
     list=["The lockbox code sits with the address, where Walt will look for it.", "Next time Kendra calls, her name comes up with this thread. She's a customer now, not a number."])),
-  ("story", dict(biz="roofing", h="Where the request goes next.", lede="We don't have an inspector's sample, so this is a roofing company's. Brent is their inspector. We'd set yours up around your work at the same $99.", steps=[
+  ("story", dict(biz="roofing", h="Where the request goes next.", lede="This sample is a roofing company, and Brent is its inspector. We'd set yours up around houses and agents at the same $99.", steps=[
     ("The message and the answer", "Glenn called at 8:18 PM about a two-story house in Prosper. The next day Trish texted him to offer 3:30.", "Inbox"),
     ("A row for each inspector", "Brent has three stops: a hail inspection, a leak and a clubhouse roof. Yours would be houses.", "Schedule"),
     ("The house itself", "Size, age, how to get in, and the dog. We add the fields you want, such as foundation type or who the agent is.", "Customers", "open"),
     ("The fee", "Send a bill they can pay by card, once card payments are connected.", "Invoices")])),
-  ("rows", dict(h="Keep your report software.", bg="slate", lede="We'd be the phone and the calendar. The report is a different job, and we don't do it.", rows=[
+  ("rows", dict(h="Keep your report software.", bg="slate", lede="We take the calls, the texts, the calendar and the bills. Your report program goes on writing the reports.", rows=[
     ("Stays where it is", "Your inspection templates, the photos with arrows on them, the finished report and the agreement your buyers sign."),
     ("Comes to us", "Calls, texts, the schedule, the agents who send you work, and what each buyer owes."),
-    ("Doesn't connect", "We don't have a link to report programs, so you'd type the address in both."),
-    ("Built for inspectors?", "No. It's a CRM for small companies that we set up for you, with fields for the house and tags for the agents.")])),
+    ("Doesn't connect", "There's no link between the two, so you'd type the address in both."),
+    ("What we set up for you", "Fields for the house, tags for the agents, your towns and your hours. Setup is free.")])),
   ("calc", dict(k="calls", h="What your call volume would cost.", bg="night", lede="Forty calls at three minutes is 120 AI minutes, about half of what's included. Go higher for spring.", calls=40, mins=3, people=2)),
  ],
  faqh="What inspectors want to know",
  faq=[
-  ("Does it book the inspection?", "No. It takes the request with the date they need, and you or your office confirm the time. Agents hear that someone will call back, so call back fast."),
-  ("How much does it cost for a one-person company?", "$198 a month, the same as for ten. That covers 250 AI minutes, 1,000 minutes of your own calls and 2,000 texts. If you miss two calls a week, a good voicemail greeting may be all you need."),
+  ("What happens after it takes the message?", "The summary goes on the caller's record, you get an alert, and a call-back task is waiting. Agents hear that someone will call back, so call back fast and the job is yours to schedule."),
+  ("How much does it cost for a one-person company?", "$198 a month, the same as for ten. That covers 250 AI minutes, 1,000 minutes of your own calls and 2,000 texts. Set that against your fee for one inspection you'd have lost."),
   ("What if an agent wants me right now?", "The AI can't put them through because they ask. You can set a key on the menu, like press 1 for an inspection this week, that rings your cell first and goes to a message if you can't get to it."),
   ("What about a new caller who hangs up?", "If the AI has picked up, you'll have whatever they said. If nobody and nothing picks up and they leave no voicemail, all you get is a line in the call list. That's the case for letting the AI answer."),
   ("Can I keep my number?", "Yes, we move it over. It's on your yard signs and in a lot of agents' phones, so don't change it. See [[/business-phone/business-phone-number|what a move takes]]."),

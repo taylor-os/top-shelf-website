@@ -9,7 +9,7 @@ P = dict(
   price="**Ours is $198 a month** for a shared number with the customer list, schedule and invoices attached.", note="Regular prices, read December 26, 2026, from quo.com and ringcentral.com.",
   pick=[dict(h="Quo, if you text", price="$95 a month for five on Starter", p="Texts to US and Canadian numbers are included under its fair use policy. Everyone gets a number. No “press 1” menu until Business, which is $165 for five."),
         dict(h="RingCentral, if you transfer", price="$150 a month for five on Core", p="Menus with several levels come on every plan, and calls inside the country are unlimited. You get 25 texts a person."),
-        dict(us=True, h="Top Shelf, if you run jobs", price="$198 a month, up to 10 people", p="Texting and menus both, plus the CRM. It costs more than Quo, so it has to replace something you pay for or something you do by hand.")]),
+        dict(us=True, h="Top Shelf, if you run jobs", price="$198 a month, up to 10 people", p="Texting and menus both, plus the CRM. The extra over Quo pays for the schedule, the estimates and the invoices you'd otherwise buy or do by hand.")]),
  body=[
   ("table", dict(h="Two plans each, five people.", lede="AI answering is figured on 80 calls of three minutes.", us=4,
    cols=["Quo Starter", "Quo Business", "RingCentral Core", "RingCentral Advanced", "Top Shelf"],
@@ -28,11 +28,12 @@ P = dict(
   ("answer", dict(h="Which one fits a small crew?", ps=[
     "Quo, most of the time. Five people pay $95 for calls and texts, and a shared number means whoever's free can answer the thread. You can quit from the app whenever you like.",
     "RingCentral pulls ahead when callers need to be sorted before a person picks up. Quo's menus start on Business, so for five people who want a menu, RingCentral Core is $15 a month less.",
+    "Then there's what the crew does after the call. If somebody has to book it, price it and bill it, ours does all of that and the phone, and the sixth person doesn't change the price.",
     "## Is Quo phone service good?",
     "It's a good fit for two to ten people who share a number. Its weak spots, from its own pages: a fair use policy that lets it add charges for heavy use, and summaries of your team's own calls that wait for Business. One solo gardener wrote in the App Store on April 19, 2026 about a week of rejected texting registrations. The carriers make everybody register, us included.",
     "## Who is RingCentral's biggest competitor?",
     "Nextiva, for an office that wants the same kind of system. Quo competes for the small end, where people care about texting and price. Here's [[/alternatives/ringcentral-vs-nextiva|RingCentral against Nextiva]] if that's the choice you're really making."],
-   box=dict(h="Buy one of theirs and skip us when", no=True, li=["You need a phone and nothing else", "There are only two or three of you", "You call other countries", "You want desk phones. RingCentral rents them", "You already have a CRM you'd keep"]))),
+   box=dict(h="Know this about our line", no=True, li=["It's meant for US customers, not calls to other countries", "You answer in a browser or on your cell, not a desk phone", "It comes with our CRM and works inside it"]))),
   ("calls", dict(h="One evening call, on ours.", lede="Wind took some shingles off a house in Prosper. The crew is home for the night, so the AI picks up. It's a message taker: it won't give Glenn a price or a time.", biz="Highline Roofing", takes=[
     dict(tab="Shingles in the yard", when="8:18 PM", title="Glenn Avery, shingles down", lines=[
       ("ai", "You're talking with Highline Roofing's AI assistant. I can take your details so someone can call you back. How can I help?"),
@@ -55,7 +56,7 @@ P = dict(
     ("Quo bills AI by the call", "About 100 calls for $49. A ten-minute call uses the same as a one-minute call. Past your credits it stops unless you've switched overages on."),
     ("RingCentral bills AI by the minute", "100 minutes for $39 on top of a phone plan, then 50¢. Chatty callers cost more."),
     ("RingCentral renews itself", "It runs again for the same length as your first term unless you say no 30 days ahead. Quo lets you cancel in the app, and doesn't refund what you've paid.")])),
-  ("calc", dict(h="See what our side comes to.", lede="The total holds from one person to 10. For two people that's a lot. For nine, RingCentral Core is $270 and Quo Starter is $171, both without a CRM.", people=5, on=["phone"])),
+  ("calc", dict(h="See what our side comes to.", lede="The total holds from one person to 10. At nine people, RingCentral Core is $270 and Quo Starter is $171, both without a CRM.", people=5, on=["phone"])),
  ],
  faq=[
   ("How much does Quo cost a month?", "$19 a person on Starter, $33 on Business and $47 on Scale. On a yearly plan it's $15, $23 and $35. Each person comes with one number, and extra numbers are $5."),
@@ -63,7 +64,7 @@ P = dict(
   ("Is Quo the same as OpenPhone?", "Yes, OpenPhone changed its name to Quo. If you're on it now and thinking of leaving, start at [[/alternatives/openphone-alternative|OpenPhone alternative]]."),
   ("Which one is better for a business that sends photos?", "Quo has the roomier texting. One caution: two App Store reviews, from 2023 and August 2026, say photos or videos didn't always reach clients. Ours sends photos and PDFs up to 5 MB each. It doesn't send video."),
   ("Can five people share one number on both?", "On Quo, yes. Starter allows up to 10 paid users on a shared number. RingCentral's menus can sort callers on one number. Ask how its team shares texts. With ours, one line serves everybody on the account and nobody pays per seat."),
-  ("Why would I pay $198 when Quo is $95?", "You wouldn't, for a phone. You'd pay it if you also want the schedule, estimates, invoices and customer list, and you're buying those somewhere else for more than $103 or keeping them on paper. See [[/features/service-business-software|what that software does]]."),
+  ("Why would I pay $198 when Quo is $95?", "Because the other $103 is the schedule, estimates, invoices and customer list, for up to 10 people. Hold it against what you pay for those today, or the evenings you spend doing them on paper. See [[/features/service-business-software|what that software does]]."),
   ("Do you sell the phone without a contract?", "Yes, together with the CRM. It's month to month with 30 days' notice, and your data goes with you at no charge.")],
  more=["/alternatives/openphone-alternative", "/alternatives/ringcentral-vs-nextiva", "/business-phone/two-way-texting", "/business-phone/business-phone-app", "/business-phone/auto-attendant", "/software/roofing-crm"],
- close=dict(h="Count last week's texts.", p="Then count the calls you had to transfer. Bring us both and we'll tell you whether it's Quo, RingCentral or us."))
+ close=dict(h="Count last week's texts.", p="Then count how many were about a visit, a price or a bill. Bring us the number and we'll show you that same week in a demo, with each text beside its job."))

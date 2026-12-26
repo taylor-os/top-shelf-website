@@ -1,20 +1,20 @@
 P = dict(
  acc="224 150 176", want="crm", nav="CRM for small business",
- hub="For people on a spreadsheet: whether you need one, what the words mean, and the price at 1, 5, 10 and 25 people.",
- title="CRM for Small Business: Do You Even Need One Yet? | Top Shelf",
- desc="On a spreadsheet or a notebook? See when a small business CRM is worth it, what week one looks like, and what three of them cost at 1, 5, 10 and 25 people.",
+ hub="For people on a spreadsheet: when it's time, what the words mean, and the price at 1, 5, 10 and 25 people.",
+ title="CRM for Small Business: What You Get and What It Costs | Top Shelf",
+ desc="On a spreadsheet or a notebook? See what a small business CRM does with your list, what week one looks like, and what three of them cost at 1, 5, 10 and 25 people.",
  hero=dict(kind="app", biz="salon-spa", tab="Clients",
   h1="CRM for small business, explained to a notebook person.",
-  lede="A CRM is your customer notebook, except everyone can read it and it speaks up when something's due. You may not need one yet. Here's how to tell.",
+  lede="A CRM is your customer notebook, except everyone can read it and it speaks up when something's due. If two of you talk to customers, you're ready for it. Open a client in the one below and see.",
   price="**$99 a month** flat for 1 to 10 people. We load your list for you."),
  body=[
-  ("answer", dict(h="Keep the spreadsheet if it's still working.", ps=[
+  ("answer", dict(h="What it does that a spreadsheet can't.", ps=[
     "A CRM, short for customer relationship management, is a program that keeps each customer on their own page: how to reach them, what they bought, what was said, what's next. A spreadsheet can do the first two. It can't do “what's next,” because it just sits there.",
-    "If you're the only one who opens it and you call people back the same day, don't buy anything. Clean up the columns and spend the money elsewhere.",
+    "A CRM does. It puts the customer who's waiting on a call on one list, and the bill nobody paid on another. You open it in the morning and the day is already sorted.",
     "## The point where it stops working",
     "It's usually a person, not a number of customers. You hire somebody, and now two people have two versions. Or you go on vacation and learn how much of the business was in your head.",
     "## What CRM should a small business use?",
-    "If there are two of you and you mainly keep track of contacts, start with a free one. HubSpot has a free plan for 2 users and 1,000 contacts, and Salesforce has one for 2 users. If you book appointments or send bills too, pay for one that does those."],
+    "If you book appointments or send bills, one that does those too, so the name, the visit and the money share a page. That's how ours works, at one price up to ten people. If all you keep is contacts and there are two of you, HubSpot and Salesforce both have free plans."],
    box=dict(h="It's time if two of these are true", li=["More than one person talks to customers", "You've apologized for a missed call back this month", "You scroll through texts to find an address", "People ask “same as last time” and you have to guess", "The list has a tab called “old” or “new new”"]))),
   ("story", dict(biz="salon-spa", h="What a page in the notebook turns into.", lede="Lumen Wellness is a made-up salon with eight people working today. Your business may never mix hair color, but you've got something just as easy to forget.", steps=[
     ("A row becomes a person", "Tara comes every eight weeks, sees Jade, likes cool tones and hates bangs. If Jade is out, somebody else can take care of her.", "Clients"),
@@ -29,7 +29,7 @@ P = dict(
          ["25 people", "$500", "$625", "$2,500", "**$199**"],
          ["How it's charged", "$20 a seat", "$25 a user", "From $100 a user, billed yearly", "By team size"],
          ["Free version", "Yes, 2 users", "Yes, 2 users", "No, a 30-day trial", "No, a sample you can click"]],
-   note="Read December 26, 2026. HubSpot had a new-customer deal that day, $10 a seat month to month. Under five people, HubSpot Starter costs less than we do. Top Shelf is our own product.",
+   note="Read December 26, 2026. HubSpot had a new-customer deal that day, $10 a seat month to month. Top Shelf is our own product.",
    src=[("HubSpot CRM pricing", "https://www.hubspot.com/pricing/crm"), ("HubSpot plans", "https://www.hubspot.com/pricing/suite"), ("Salesforce small business pricing", "https://www.salesforce.com/small-business/pricing/"), ("Salesforce Pro Suite", "https://www.salesforce.com/small-business/pro-suite/"), ("Salesforce free CRM", "https://www.salesforce.com/crm/free-crm/")])),
   ("steps", dict(h="Your first week, once your list is in.", bg="blue", steps=[
     ("Days one and two: just look people up", "Every time somebody calls, open their page. Fix what's wrong and add one thing you know. Don't touch any other screen."),
@@ -46,13 +46,13 @@ P = dict(
  ],
  faqh="Asked by people buying their first one",
  faq=[
-  ("What is the best CRM for a small company?", "The one your least patient employee will open every day. Pick two, put your last ten customers in each and use them for a week. For contacts and email, try HubSpot. For calendar, bills and customers together, try the sample on this page."),
-  ("Can ChatGPT make a CRM?", "It can make you a tidier spreadsheet, and that might be all you need right now. Ask it to combine duplicate names and split the address into columns. Take phone numbers out first if you don't want to share them."),
+  ("What is the best CRM for a small company?", "The one your least patient employee will open every day. Pick two, put your last ten customers in each and use them for a week. Start with the sample on this page, which has the calendar, the bills and the customers together."),
+  ("Can ChatGPT make a CRM?", "It can make you a tidier spreadsheet. It can't tell your team who's due back tomorrow, or take a deposit. If you want those, skip the tidying and send us the list as it is. We'll load it and ask you about the doubles."),
   ("What will I have to do to get started?", "Send your list, tell us how you work, and look over the demo. We load everything. You don't have to clean the list first, though we'll ask about names that appear twice."),
   ("Which kinds of small business is yours for?", "Service companies, salons, car lots and real estate agents each get their own version. A shop, studio or office gets the general one: contacts, a pipeline, tasks and a booking link, and we set it up for you. If you're not sure, see [[/industries.html|industries]]."),
-  ("Is $99 a lot for three people?", "Next to HubSpot Starter at $60 for three, it's $39 more. You'd pay it for a calendar with your whole team's day on it, and for us doing the setup. If you only need contacts and quotes, the cheaper one is the better buy."),
+  ("Is $99 a lot for three people?", "Next to HubSpot Starter at $60 for three, it's $39 more. You'd pay it for a calendar with your whole team's day on it, and for us doing the setup. At five people the two are a dollar apart, and past that ours costs less."),
   ("Can I see it without talking to a salesperson?", "Yes. The sample at the top works with no form. For a version with your own kind of business in it, we do call you first."),
   ("What if I hate it?", "Stop. It's month to month with 30 days' notice, and your customer list goes with you at no charge."),
   ("Will it replace my bookkeeping?", "No. The CRM knows who owes you. It doesn't know what you spent. Our [[/ledgerpro.html|bookkeeping add-on]] is $50 a month, or keep the person who does it now.")],
  more=["/features/crm-for-service-business", "/alternatives/hubspot-alternatives", "/features/all-in-one-crm", "/alternatives/gohighlevel-vs-hubspot", "/features/business-management-software-for-small-business", "/software/spa-software"],
- close=dict(h="Send us the spreadsheet, tabs and all.", p="We'll look at it and tell you whether you've outgrown it. If you have, you'll get a demo set up for your business. If you haven't, keep your $99."))
+ close=dict(h="Send us the spreadsheet, tabs and all.", p="We'll look at what's in it, call you about how you work, and send a demo set up for your kind of business. You'll see where each tab ends up."))

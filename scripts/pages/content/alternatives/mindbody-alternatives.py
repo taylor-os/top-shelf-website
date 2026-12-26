@@ -1,15 +1,15 @@
 P = dict(
  trade="salon", acc="196 206 132", want="crm", nav="Mindbody alternatives",
- hub="Your contract date first, then four chairs priced five ways, then who should stay for the classes.",
+ hub="Your contract date first, then four chairs priced five ways, then how your client list moves.",
  title="Mindbody Alternatives: Check Your Contract First | Top Shelf",
  desc="Mindbody alternatives for salons and spas, starting with how to get out: notice, renewal and data. Then booking, deposits, card fees and price for four chairs.",
  hero=dict(kind="pick", biz="salon-spa", tab="Checkout",
   h1="Mindbody alternatives, starting with your end date.",
   lede="Find your order form before you book a single demo. Mindbody lists terms of 12, 24 and 36 months, and says a fixed term can't be cancelled partway unless your form allows it. Once you know the date, the choice gets simple: are you replacing a class schedule, or an appointment book?",
   price="**Ours is $99 a month** for 1 to 10 people, month to month. We replace the appointment book.", note="Prices and contract terms read December 26, 2026, on Mindbody's site and the others'.",
-  pick=[dict(h="Stay with Mindbody", price="From $79 a month per location", p="You run classes, you have a big team at one address, or its app sends you people. Users are unlimited, so it doesn't charge you for hiring."),
-        dict(h="Go to GlossGenius", price="$56 a month on Gold, up to 9 people", p="You're a salon or spa that sells packages and memberships and never wants to read a contract again."),
-        dict(us=True, h="Come to us", price="$99 a month", p="You book people one at a time, some rent and some are on commission, and you'd like a human to set it up.")]),
+  pick=[dict(us=True, h="Top Shelf", price="$99 a month", p="For people you book one at a time. Online booking, booth rent and commission are in it, and a human sets it up with you."),
+        dict(h="Mindbody", price="From $79 a month per location", p="Classes, unlimited users and an app that sends you people, on a term of 12, 24 or 36 months."),
+        dict(h="GlossGenius Gold", price="$56 a month, up to 9 people", p="Packages and memberships for salons and spas, with no contract.")]),
  body=[
   ("steps", dict(h="Getting out without paying twice.", steps=[
     ("Find the date and count back", "Notice has to be in at least 30 days before the term ends, or it renews. Put a reminder at 60 days so you're not doing it on the last night."),
@@ -31,10 +31,10 @@ P = dict(
     "**They do different jobs, so most studios aren't choosing between them.** ClassPass is something your customers buy, to try classes at many places. Mindbody is what your business runs on. One can bring a stranger to Tuesday spin. The other knows whether she paid.",
     "So don't cancel your software because ClassPass fills some spots. And if new faces are the only thing you'd miss, Mindbody charges 20% of a first purchase from its app, up to $30. Count how many came that way last month.",
     "## If classes are your whole day",
-    "We'd probably tell you to stay, or to look at other class software. We do have a gym setup with members, classes, waitlists, check-in and personal training. It isn't a replacement for charging monthly dues, so talk to us before you count on it.",
+    "Ask us about our gym setup. It has members, weekly classes with waitlists, desk check-in and personal training. It isn't a replacement for charging monthly dues, so if dues are how you get paid, Mindbody has the edge there.",
     "## If you see people one at a time",
     "Then you've been paying for a class machine to run an appointment book. Hair, nails, facials and massage are what our [[/software/spa-software|spa]] and [[/software/hair-salon-software|hair salon]] setups are for."],
-   box=dict(no=True, h="You'd miss these with us", li=["Being found in the Mindbody app", "Rooms and equipment you can book", "Marketing email and texts on autopilot, from Ultimate", "An AI that turns missed calls into bookings", "Support at 3 AM", "A published price for each extra location"]))),
+   box=dict(no=True, h="What Top Shelf doesn't do", li=["List you in an app where strangers browse", "Book rooms or equipment", "Let AI book a missed call. It takes the message", "Post a price for a second location. Call us for that"]))),
   ("rows", dict(h="Four gripes, and whose they are.", bg="slate", lede="We read these in December. Each comes from one or two people, and the links are under the price table. Where there's no year, we only have the month.", rows=[
     ("Renewed for another year", "Two App Store reviewers, one in November 2024 and one in September 2026, said trying to cancel got them 12 more months. Hence the 60-day reminder above."),
     ("No early way out", "A third, in October, said Mindbody asked for the whole rest of the contract. That matches its terms, so read yours before you sign with anybody."),
@@ -49,11 +49,11 @@ P = dict(
  faqh="Thinking of moving off Mindbody",
  faq=[
   ("How much does Mindbody cost a month?", "It starts at $79 a month per location. The two higher plans aren't priced on the page, and you talk to sales. There's no onboarding fee. Moving your data in may cost something, and a branded app is an add-on with no price shown."),
-  ("Are Booker and Mindbody the same?", "Check the name on your order form, since that's the contract that counts. The Mindbody pages we read describe Starter, Accelerate and Ultimate and nothing called Booker, so we can't compare its price for you."),
-  ("What is the best gym scheduling app?", "For a gym that bills dues and fills classes, one made for that, and Mindbody is a fair pick if you'll use most of it. Try the member's side on your own phone first. If booking a class takes more than a few taps, they'll text you instead."),
+  ("Do you handle booth rent and commission?", "Yes. A renter gets their own login, hours, services and private clients, and rent is charged weekly or monthly. For everybody else it adds up commission and tips. It isn't payroll, so you pay them the way you do now."),
+  ("Can clients book themselves online?", "Yes. They choose the service, the person and a real opening on that person's calendar, from a link you can put on your website or in your bio. Your front desk can book any date for them."),
   ("How do you move our client list?", "You export the CSV files from Mindbody and send us the one with clients. We load it free, along with your services, staff and hours. We don't bring over class passes or balances, so print those and honor them by hand until they're used up."),
-  ("What happens to memberships and packages if we switch?", "We don't have either one. GlossGenius lists both on all its plans, Booksy includes both, and Fresha lists memberships. If a good part of your income is monthly, choose one of those. [[/alternatives/vagaro-vs-glossgenius|See GlossGenius next to Vagaro]]."),
-  ("Is Vagaro a good alternative to Mindbody?", "Of the Mindbody alternatives here, it's the one closest to what you have. It's $60 for four calendars, you can cancel anytime, and it says it serves beauty, wellness and fitness too. The extras are priced one by one. We go through them in [[/alternatives/vagaro-alternatives|Vagaro alternatives]]."),
+  ("What happens to memberships and packages if we switch?", "We don't sell either one. Let clients use up what they've paid for, then put your regulars on standing appointments, every 1 to 12 weeks. If a good part of your income is monthly plans, GlossGenius lists both, and it's [[/alternatives/vagaro-vs-glossgenius|next to Vagaro here]]."),
+  ("Is Vagaro a good alternative to Mindbody?", "It's close to what you have: $60 for four calendars, cancel anytime, and it says it serves beauty, wellness and fitness too. The extras are priced one by one, and we go through them in [[/alternatives/vagaro-alternatives|Vagaro alternatives]]. Ours is one price, with somebody to set it up."),
   ("Do you cost more than Mindbody?", "More than Starter, by $20 a month for one address. Over a year that's $1,188 with us and $948 there. You'd be paying for no term, a person who sets it up, and booth rent and commission handled.")],
  more=["/software/spa-software", "/alternatives/vagaro-alternatives", "/software/med-spa-crm", "/alternatives/vagaro-vs-glossgenius", "/software/massage-booking-software", "/web-design/spa-web-design"],
- close=dict(h="When does your term end?", p="Give us the date and how many people take clients. If it's eight months off, we'll say wait, and we'll call you back in six."))
+ close=dict(h="When does your term end?", p="Give us the date and how many people take clients. We'll line up your booking page, menu and staff hours so you can open the new book the week the old one ends."))

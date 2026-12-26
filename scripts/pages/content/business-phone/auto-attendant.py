@@ -56,11 +56,11 @@ P = dict(
     ("Have it call you first", "Work on a draft, then have it ring your phone and play the menu before customers hear it. If the new one's worse, undo it.")])),
  ],
  faq=[
-  ("How much does an auto attendant cost?", "Ours comes with the $99 phone line, which needs the $99 CRM, so $198 a month for a team of up to 10. If a menu is all you're after, a plain phone plan can be cheaper. RingCentral lists menus on every plan it sells, and Quo has them above its Starter plan. We read both sites on December 26, 2026."),
+  ("How much does an auto attendant cost?", "Ours comes with the $99 phone line, which needs the $99 CRM, so $198 a month for a team of up to 10. We build the first menu with you, free. RingCentral lists menus on every plan it sells, and Quo has them above its Starter plan, but both charge for each person on the phone. We read both sites on December 26, 2026."),
   ("How do I set up an auto attendant?", "Write the greeting, decide who each key rings, then decide what happens when they don't answer. With ours you do that on one page, and we do the first one for you. Other phone companies have a similar screen, usually under call routing."),
   ("Can I record the greeting myself?", "Yes. Record your own voice, or type the words and a computer voice reads them. Your own voice is worth the two minutes."),
   ("Can a key ring more than one person?", "Yes. A key can ring a group: everyone at once, one after another, or taking turns."),
-  ("Do I need a phone tree if it's just me?", "Probably not. With one person, every key rings the same cell and the caller can tell. Start with a good [[/templates/business-voicemail-greeting|voicemail greeting]] and add a menu when you add a person."),
+  ("Do I need a phone tree if it's just me?", "Two keys are plenty: one that rings your cell for work that can't wait, and one that takes a message for the rest. Pair it with a good [[/templates/business-voicemail-greeting|voicemail greeting]]. The day you hire somebody, add a key for them. It doesn't cost more."),
   ("Can regular customers skip the menu?", "Yes. The line can look at who's calling and ring the person that customer belongs to. New callers get the menu."),
   ("Can the AI replace the menu?", "It can answer in its place and take a message, but it won't send a call to someone because the caller asked. Callers reach a person by pressing a key. There's more on [[/business-phone/ai-receptionist-for-small-business|what the AI does on a call]].")],
  more=["/business-phone/small-business-phone-system", "/business-phone/call-forwarding-for-business", "/templates/business-voicemail-greeting", "/business-phone/business-phone-number", "/business-phone/after-hours-answering-service", "/alternatives/quo-vs-ringcentral"],

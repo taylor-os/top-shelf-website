@@ -16,7 +16,7 @@ P = dict(
          ["A year: 8 months at 4, then 4 months at 9", "$2,968", "$3,108", "**$1,188**"],
          ["QuickBooks sync", "Yes, from Essentials up", "Yes", "No"],
          ["Leaving", "No long contract required", "30 days' written notice before the term ends", "30 days' notice, any month"]],
-   note="Regular month-to-month prices, read December 26, 2026. Service Fusion charges extra for job photos on Starter and includes them on Plus at $399. The PaintScout and Paint Estimator programs are made for painters, but we haven't read their prices, so they aren't here. We make Top Shelf.",
+   note="Regular month-to-month prices, read December 26, 2026. Service Fusion charges extra for job photos on Starter and includes them on Plus at $399. We make Top Shelf.",
    src=[("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/"), ("Service Fusion pricing", "https://www.servicefusion.com/pricing"), ("Service Fusion agreement", "https://www.servicefusion.com/subscription-agreement")])),
   ("story", dict(biz="painting", h="One day at Foxglove, starting the evening before.", lede="Foxglove Painting is our sample: an owner, an office manager and three leads. Tap along and check us.", steps=[
     ("5:48 PM, somebody hates her oak", "Sabrina has 28 doors and 9 drawers she wants white. An AI receptionist wrote it down, and in the morning Stuart offered her Thursday at 9, with samples. That part takes our phone line, $99 a month more.", "Inbox"),
@@ -37,13 +37,11 @@ P = dict(
     ("Send the link when they sign", "Approving doesn't charge a card. Your office sends a separate link for the deposit by email, or by text with the phone line. Order the paint after it clears."),
     ("Walk the rooms, then bill the rest", "Touch up with the customer there. The invoice comes off the job with the deposit already taken away. If they hand you a check for part of it, record that amount and the balance stays open.")])),
   ("answer", dict(h="What's the best software for a painting business?", ps=[
-    "It depends on which part of your week goes wrong.",
-    "**If it's the estimate,** and you want room sizes turned into gallons and hours, look at the tools built only for painters. Ours holds your price per foot and adds up the lines. It doesn't do the paint math. We're plain about that on the [[/software/painting-estimating-software|painting estimating page]].",
-    "**If it's everything around the estimate,** you want what we make. The lead gets an answer, the quote gets one follow-up after three days, the job lands on somebody's row, and you can send the bill the day you finish.",
+    "**One that keeps working after the estimate goes out.** In ours the lead gets an answer, the quote gets one follow-up after three days, the job lands on somebody's row, and you can send the bill the day you finish.",
+    "The estimate itself runs on your price per foot. You type the footage and it adds up the lines. It doesn't turn room sizes into gallons and hours, which is the one thing painter-only tools are built around. See a whole downstairs priced on the [[/software/painting-estimating-software|painting estimating page]].",
     "## Is that a painting contractor CRM?",
-    "Yes. The CRM is the customer half: names, addresses, gate codes, colors, photos, texts and old bills on one page. We start from our home service setup and fit it to painters. It didn't come out of the box as painting software, and we'd sooner tell you now.",
-    "If you paint alone and only want tidy estimates, Joist Pro is $17 a month and will do."],
-   box=dict(h="You won't find these in ours", no=True, li=["Square feet turned into gallons", "A preview of colors on their photo", "A map of the crews", "Billing by stage of the job", "Payroll", "A way to work with no signal"]))),
+    "Yes. The CRM is the customer half: names, addresses, gate codes, colors, photos, texts and old bills on one page. We start from our home service setup and add the paint fields before you log in."],
+   box=dict(h="What it doesn't do", no=True, li=["A preview of colors on their photo", "A map of the crews", "Billing by stage of the job", "Payroll", "A way to work with no signal"]))),
   ("rows", dict(h="Rain, helpers and people who move.", bg="slate", rows=[
     ("Rain on a Thursday", "Drag Jarrod's visit to Friday and see what it bumps. Interior jobs with flexible owners are worth a tag, so you know who to call for a wet morning."),
     ("A helper who started Monday", "He sees the jobs he's on and nothing else. He can add photos and check off the prep list, but he can't change a price."),
@@ -55,7 +53,7 @@ P = dict(
  faq=[
   ("What software do contractors use?", "Small crews tend to choose an estimate app or a field service program with a schedule in it. Builders with long projects use something heavier. We lay out who fits where on [[/software/contractor-software|contractor software]]."),
   ("What is the best CRM for painting contractors?", "Take the one your lead painter will open with wet hands. Before you pay, have him find a color, add a photo and look up tomorrow's address on his own phone."),
-  ("What is the best estimating software for painters?", "If you want the program to measure and count gallons, compare the painter-only tools first. If you already know your price per foot, you need speed, options and a signature, and ours has those."),
+  ("What is the best estimating software for painters?", "One you can finish in the driveway. If you know your price per foot, ours lets you send up to three options, get a typed signature from their phone and have one follow-up go out while you're on the next house."),
   ("Can customers approve a color in it?", "They approve the estimate, and the color can be written in the line they're signing. There's no color picker for the customer. Keep putting samples on the wall."),
   ("Do I have to text from it?", "No. Estimates, bills and the overdue reminder can go by email with the plain $99 plan. Texting customers takes the phone line, which is $99 a month more for the whole team."),
   ("Will you move my customer list over?", "Yes, at no charge. Send a spreadsheet or whatever your old program gives you. If you've got colors written in a notebook, start with the customers who call back every year."),

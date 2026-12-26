@@ -17,6 +17,15 @@ P = dict(
             sign=["Client signature and date", "Contractor signature and date"],
             foot="Every line above comes from the signed contract or a signed change order.")),
     body=[
+        ("story", dict(
+            h="The Quinn bath, back when the tile was going in",
+            lede="Ridgeway is made up, and so are the Quinns. These screens are the same job a few weeks before the bill at the top of this page.",
+            biz="contractor",
+            steps=[
+                ("The price they said yes to", "Quinn Bath, primary bath, $18,900, approved. The work on the invoice starts from here, so nobody retypes it.", "Estimates", "Recently approved"),
+                ("Tile day, with a name on it", "Beth sets shower tile at the Quinns' at 7:30, then she's at the Moreno bath at 11 to grout and seal. Luis and Omar have their own rows.", "Schedule"),
+                ("What's paid sits next to what isn't", "The Quinns' $5,670 deposit came in by card. Above it, the Cole kitchen owes $9,050 today and the Hale patio cover has had its reminder.", "Invoices"),
+            ])),
         ("table", dict(
             h="Three invoices for one bathroom",
             lede="Most remodels get billed more than once. Use the same form each time and change what goes on the lines.",
@@ -57,15 +66,6 @@ P = dict(
                 ["One-day repair", "One price for the repair, one line for anything extra", "“Due today”"],
                 ["Working on your own by the hour", "One line for each week or each task, with the hours", "Your legal name. They may also ask you for a W-9"],
             ])),
-        ("story", dict(
-            h="The Quinn bath, back when the tile was going in",
-            lede="Ridgeway is made up, and so are the Quinns. These screens are the same job a few weeks before the bill at the top of this page.",
-            biz="contractor",
-            steps=[
-                ("The price they said yes to", "Quinn Bath, primary bath, $18,900, approved. The work on the invoice starts from here, so nobody retypes it.", "Estimates", "Recently approved"),
-                ("Tile day, with a name on it", "Beth sets shower tile at the Quinns' at 7:30, then she's at the Moreno bath at 11 to grout and seal. Luis and Omar have their own rows.", "Schedule"),
-                ("What's paid sits next to what isn't", "The Quinns' $5,670 deposit came in by card. Above it, the Cole kitchen owes $9,050 today and the Hale patio cover has had its reminder.", "Invoices"),
-            ])),
         ("texts", dict(
             h="“What's the $420 for?”", who="Ridgeway Builders",
             lede="In the CRM the final bill goes out with a link. The question still comes, and this time the answer takes one text.",
@@ -82,7 +82,7 @@ P = dict(
         ("When should a contractor's invoice be due?", "Whatever the contract says. If it doesn't say, agree on it before the first bill. A week is easy to remember for a homeowner. Builders and property companies usually have a pay date of their own, so ask what day your bill has to be in."),
         ("How should I number them?", "Pick a number and count up. If a job gets several bills, some builders add a letter, like 2093A and 2093B, so they sort together. Don't reuse a number, even for a bill you canceled."),
         ("Do I need the client to sign the invoice?", "Usually not, since they signed the contract. On this form the signature is for the walkthrough: it says you both looked at the finished job. A lawyer can tell you what a final payment or a lien release should say in your state."),
-        ("Does your CRM send a separate invoice for each stage?", "No. It keeps one invoice for the job and counts every payment against it. The deposit has its own link. If your bank or architect needs stage billing, we're the wrong fit, and [[/alternatives/buildertrend-alternatives|these builder platforms]] are a better place to look."),
+        ("Does your CRM send a separate invoice for each stage?", "It keeps one invoice for the job and counts every payment against it, so the client always sees what's left. The deposit has its own link. It doesn't make a new invoice for each stage, which some banks and architects ask for. We put ourselves next to [[/alternatives/buildertrend-alternatives|the bigger builder platforms]] if you want to compare."),
     ],
     more=["/software/contractor-invoice-software", "/templates/contractor-estimate-template", "/software/contractor-crm", "/software/contractor-estimating-software", "/templates/work-order-template", "/answering/answering-service-for-contractors"],
     dig="More for contractors",

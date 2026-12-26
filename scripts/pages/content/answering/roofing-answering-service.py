@@ -31,7 +31,7 @@ P = dict(
     msg=[("Caller", "Henry Voss, estimate is out"), ("Needs", "Wants to talk through his two options"), ("Said", "Insurance paid less than option 1. Neighbor's roofer can start Monday"), ("Call back", "Tonight before 9")],
     next="Carla, who does sales, has his estimate open when she dials. It's 6:58.")]),
  body=[
-  ("calc", dict(k="calls", calls=140, mins=3, people=8, bg="slate", h="A hail month adds about $17 to the bill.", lede="140 storm calls at three minutes is 420 minutes. You get 250 with the line, so 170 are extra, at 10¢ each. Slide it back to 30 for a dry month and you're at $198.")),
+  ("calc", dict(k="calls", calls=140, mins=3, people=8, bg="slate", h="A hail month adds about $17 to the bill.", lede="140 storm calls at three minutes is 420 minutes. You get 250 with the line, so 170 are extra, at 10¢ each. Slide it back to 30 for a dry month and there's nothing extra.")),
   ("table", dict(h="Twelve messages by 7 AM. Who gets the ladder?", bg="brown", lede="The AI doesn't rank them. It writes down what people said, which is how you'd sort them anyway.",
    cols=["What it tells you", "When you go"],
    rows=[["“It's coming through the light fixture”", "Water has a way in right now", "First, with a tarp"],
@@ -48,8 +48,8 @@ P = dict(
   ("answer", dict(h="What should a roofing answering service do after a storm?", ps=[
     "Pick up when everyone calls at once, and get down enough that you send the right truck. Ours does that. It takes a name, what happened, a number and a good time to call. Homeowners add the rest without being asked, because they've been staring at it since dawn.",
     "It won't promise a tarp by noon or say what a policy pays for. In a storm week you don't want anyone promising either one in your name.",
-    "## When to hire live people",
-    "If you're running storm crews in three towns and need inspection slots filled while the homeowner's still on the line, get a live service or a person for the season. An AI that takes messages will leave your office with too many call backs."],
+    "## A hundred call backs is a lot of dialing",
+    "You don't have to make them one by one. Tag everybody on Winding Creek and send one text with the day Brent will be on the street. If you'd rather have slots filled while the homeowner's still on the line, a live service for the season can do that."],
    box=dict(h="A message worth reading has", li=["Inside, outside or both", "One story or two", "About how old the roof is", "Whether there's a claim open", "The day the adjuster's coming", "Who else is bidding"]))),
   ("story", dict(biz="roofing", h="What Carla has open when she calls Henry.", lede="Big estimates rarely get a no. They go quiet for six weeks. This is a sample [[/software/roofing-crm|roofing CRM]], set up at the same $99.", steps=[
     ("Both prices, line by line", "Option 1 is $17,840. Option 2, impact rated, is $21,300. She can talk through tear-off, shingles and flashing without digging for a PDF.", "Estimates", "open"),
@@ -61,13 +61,13 @@ P = dict(
     ("Give leaks their own key", "Press 1 can ring Brent, then Wade. Everyone else rings the office, and the AI takes whatever the office can't."),
     ("Add names to the alerts", "Most weeks Trish is enough. In April, put Carla and your crew lead on too, then take them off in June.")])),
  ],
- faqh="Roofers ask, and people with roofs ask",
+ faqh="Roofers ask",
  faq=[
   ("How much do answering services cost?", "Live ones mostly bill by the minute or the call, so a storm is when they cost the most. Ours is $198 a month with 250 AI minutes in it, then 10¢ a minute. The [[/business-phone/answering-service-cost|cost page]] works it out at four sizes of month."),
   ("How many calls can it take at once?", "It has no hold line for neighbors to sit in. Before you go live we call your number from two phones together, so you can hear what the second caller gets on a hail day."),
-  ("How much should I pay for a roof inspection?", "Many roofers look for free because they'd like the job. A paid inspection makes sense when you're buying a house or want an opinion from someone who isn't selling the roof. Either way, ask for photos and a written report."),
-  ("What is the 25% rule for roofing?", "It's best known from Florida's building code. Repair more than a quarter of a roof section within a year, and that section may have to be brought up to current code. Newer roofs can be exempt. Other places have their own rules, so ask your city."),
-  ("How do you spot a roofing scammer?", "They knock right after the storm, want the whole check up front, offer to make your deductible disappear, and can't name a local job. If you're the honest one, put your address, your license if your state has one, and real photos on [[/web-design/roofing-web-design|your roofing site]]."),
+  ("What happens to the estimates once they're sent?", "If a homeowner goes quiet, one follow-up goes out by itself after three days. You can see every open one in a list, with what it's worth."),
+  ("Can the crew see the photos from the inspection?", "Yes. They're on the job, along with the address and the notes, so the crew knows about the steep side before they unload."),
+  ("Do you build websites for roofers too?", "Yes, $499 one time, and it's yours. After a storm, people check who's local before they call, so put your address and real photos of your work on [[/web-design/roofing-web-design|your roofing site]]."),
   ("Will it talk to adjusters and suppliers?", "It answers them like anyone else and writes down what they need. Give the ones you hear from often an extension, and they can skip it."),
   ("Can I turn it on only when it storms?", "Yes, the line is $99 either way. With the AI off, unanswered calls go to voicemail with a written copy. A new caller who hangs up there leaves you only a number in the call list, so turn it back on before the weather does.")],
  more=["/software/roofing-crm", "/guides/how-to-get-roofing-leads", "/templates/roofing-estimate-template", "/web-design/roofing-web-design", "/answering/answering-service-for-contractors", "/business-phone/ai-answering-service"],

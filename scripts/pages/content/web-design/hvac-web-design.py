@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="site", site="hvac",
   h1="HVAC web design that's ready for the first hot week.",
   lede="In May nobody thinks about their air conditioner. Then it hits 98 and every one of them is on a phone, in a hot house, calling down a list. Get the site sorted before that week.",
-  price="**$499 one time.** No monthly fee to us, and the site is yours."),
+  price="**$499 one time.** The site is yours. You pay a hosting company to keep it online, and there's no monthly fee to us."),
  body=[
   ("table", dict(h="Three people land on the same page.", lede="Most HVAC sites talk to one of them. Yours should give each a place to go.",
    cols=["What they want to see", "What the form should ask", "What sends them away"],

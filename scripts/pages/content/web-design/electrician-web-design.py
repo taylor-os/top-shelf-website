@@ -47,7 +47,7 @@ P = dict(
  faqh="What electricians want to know",
  faq=[
   ("How much does an electrician website cost?", "Ours is $499, once. A web address and hosting come on top, and you pay those companies yourself. For the going rate elsewhere, with sources, see [[/guides/how-much-does-a-website-cost|what websites cost]]."),
-  ("Is AI replacing electricians?", "It isn't pulling wire through a 1986 attic. It is answering the questions your customers used to ask you, so your site needs to say things a chatbot can't: your prices, your cities, your work."),
+  ("Who gets the call when I'm in an attic?", "The site sends you the form either way. For the ones who dial, we sell a phone line with an AI that answers when you can't, takes the name, number and what's dead, and sends it to you. You call back from the driveway. It runs with our CRM."),
   ("Do I need separate pages for EV chargers and generators?", "If you want more of either, yes. Someone who types “generator installer” is ready to spend, and a page on generators, with one you put in, is a better answer than a line in a list."),
   ("Can people upload a panel photo to the form?", "Some shops want that and some would rather get it by text. Tell us which when we talk, and we'll say whether an upload fits in your build."),
   ("Can we look for apprentices on the site?", "A short page with the pay range, the hours and who trains them can do it. Put a real name on it. It gives you somewhere to send people when you hear of a good one."),

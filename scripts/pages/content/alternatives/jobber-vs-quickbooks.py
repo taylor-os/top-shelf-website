@@ -7,9 +7,9 @@ P = dict(
   h1="Jobber vs QuickBooks: one runs jobs, one keeps books.",
   lede="Jobber tells your electrician where to be at 11:30. QuickBooks tells you whether the month made money. A lot of crews end up paying for the pair, so here's what each covers and what it adds up to.",
   price="**Ours does both for $149 a month**, for up to 10 people.", note="QuickBooks prices read December 26, 2026. Jobber's pricing page wouldn't open for us.",
-  pick=[dict(h="Start with Jobber if", price="Four plans, priced by team size. See getjobber.com", p="You have people in the field, quotes to chase and a calendar that keeps changing."),
-        dict(h="Start with QuickBooks if", price="$38 to $340 a month", p="You already know where everyone is. The trouble is taxes, payroll or knowing what you made."),
-        dict(us=True, h="Price ours if", price="$99 a month, plus $50 for LedgerPro", p="You're about to buy both and would like one company to set them up.")]),
+  pick=[dict(h="Jobber runs the work", price="Four plans, priced by team size. See getjobber.com", p="People in the field, quotes to chase and a calendar that keeps changing."),
+        dict(h="QuickBooks keeps the books", price="$38 to $340 a month", p="Taxes, payroll and knowing what you made."),
+        dict(us=True, h="Ours covers both", price="$99 a month, plus $50 for LedgerPro", p="The schedule, the quotes, the bills and the books. One company sets them up, and ten people can log in.")]),
  body=[
   ("rows", dict(h="Whose job is it?", bg="blue", lede="Six things that happen in a week at an electrical shop, and which of the two handles them.", rows=[
     ("A customer calls about a dead kitchen circuit", "**Jobber.** The request, the quote and the visit are what it's for. QuickBooks can take a lead from a form on your site, on Essentials and up."),
@@ -33,9 +33,9 @@ P = dict(
    src=[("Jobber's product summary", "https://www.getjobber.com/llms.txt"), ("Jobber pricing", "https://www.getjobber.com/pricing/"), ("QuickBooks Online pricing", "https://quickbooks.intuit.com/pricing/"), ("QuickBooks customer tools", "https://quickbooks.intuit.com/get-customers/"), ("QuickBooks payment rates", "https://quickbooks.intuit.com/payments/payment-rates/"), ("QuickBooks payroll pricing", "https://quickbooks.intuit.com/payroll/pricing/"), ("QuickBooks job costing", "https://quickbooks.intuit.com/accounting/job-costing/"), ("QuickBooks estimates", "https://quickbooks.intuit.com/accounting/estimates-proposals/"), ("Intuit Field Service Management", "https://quickbooks.intuit.com/learn-support/en-us/help-article/intuit-billing-issues/intuit-field-service-management-setup-support/L0slx4pR1_US_en_US")])),
   ("answer", dict(h="Do I need QuickBooks if I have Jobber?", ps=[
     "You need books somewhere. Jobber says of itself that it isn't a general accounting platform. So you'd keep QuickBooks Online and let the two sync, add Jobber's own bookkeeping subscription, or hand your numbers to a bookkeeper.",
-    "If you already have QuickBooks and it's in good shape, keeping it and adding Jobber is the least disruptive choice. The sync is a real reason to choose Jobber over us.",
+    "If your QuickBooks is in good shape and you want job software that syncs with it, Jobber does that and ours doesn't. If you're starting fresh on both, read on.",
     "## Is Jobber worth paying for?",
-    "It is if you've got enough visits that somebody spends the evening on scheduling and quotes. Look at last week: count the calls you made to tell people where to go, and the quotes nobody chased. If that's an hour a night, software pays for itself. If you do four jobs a week, a calendar and QuickBooks will hold you a while longer.",
+    "It is if you've got enough visits that somebody spends the evening on scheduling and quotes. Look at last week: count the calls you made to tell people where to go, and the quotes nobody chased. If that's an hour a night, you need the job side fixed, whichever name is on it.",
     "## Where we fit",
     "You're starting with neither, or you're unhappy with both. The CRM runs the crew and LedgerPro keeps the books, from the same people, at one flat price."],
    box=dict(h="Three ways to cover both", li=["Jobber plus QuickBooks Essentials: Jobber's quote plus $85", "Our CRM plus QuickBooks Essentials: $99 + $85 = $184, with totals entered by hand", "Our CRM plus LedgerPro: $99 + $50 = $149", "None of the three includes payroll. QuickBooks sells it as an add-on. We don't offer it"]))),
@@ -53,7 +53,7 @@ P = dict(
   ("Does Jobber work with QuickBooks Desktop?", "No. Its own product summary says QuickBooks Online only. If you're on Desktop, [[/alternatives/housecall-pro-vs-jobber|Housecall Pro]] lists both versions."),
   ("Can QuickBooks schedule my crew?", "Not on the regular Online plans. Intuit sells shift and job schedules with its payroll product, and work order dispatch as Intuit Field Service Management."),
   ("Why are people leaving QuickBooks?", "We can't speak for them. If your own reason is the monthly price, or that you only need the basics, our [[/alternatives/quickbooks-alternative|QuickBooks alternative page]] shows when switching saves money and when it doesn't."),
-  ("Does Top Shelf sync with either one?", "No. We can load your customer list from a spreadsheet at no charge, whichever one it comes out of. After that, it stands on its own."),
-  ("I'm a solo electrician. Which first?", "QuickBooks Simple Start is $38, and the Free plan covers two invoices a month, or unlimited if you qualify for QuickBooks Payments and turn it on. Get the books right, then add job software when you hire. When you do, here's [[/software/crm-for-electrician|what a CRM does for an electrician]].")],
+  ("Can my customers come over from either one?", "Yes. Send us the list as a spreadsheet, whichever one it comes out of, and we load it at no charge. Old invoices and past entries stay behind, so save those reports first."),
+  ("I'm a solo electrician. Which first?", "Whichever half is costing you work. If calls and quotes slip while you're in an attic, start with the job side: here's [[/software/crm-for-electrician|what a CRM does for an electrician]], at $99. If it's only the books, QuickBooks Simple Start is $38, and its Free plan covers two invoices a month.")],
  more=["/bookkeeping/bookkeeping-software-for-small-business", "/alternatives/quickbooks-alternative", "/alternatives/housecall-pro-vs-jobber", "/software/crm-for-electrician", "/software/home-service-crm", "/software/contractor-invoice-software"],
  close=dict(h="Not sure which half is broken?", p="Tell us what you did last night after dinner: the schedule, the quotes or the receipts. We'll start the demo there."))

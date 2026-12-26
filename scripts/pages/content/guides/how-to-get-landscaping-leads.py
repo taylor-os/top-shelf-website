@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="app", biz="landscaping", tab="Schedule",
   h1="How to get landscaping leads without driving farther.",
   lede="Look at today's stops. Each one has a neighbor on both sides who can see your trailer. A yard next door adds one mow and no windshield time, so work that street before you buy a name across the county.",
-  price="The first steps are free. **The CRM is $99 a month** for up to 10 people, in and out of season."),
+  price="**The CRM is $99 a month** for up to 10 people, in and out of season. The door tags cost you a trip to the printer."),
  body=[
   ("rows", dict(h="Start within sight of the trailer.", lede="Four places to look, closest first.", rows=[
     ("First: both sides and across the street", "Hang a tag on five doors at every stop this week. At eight stops a day that's 40 doors, on streets where you're already parked."),
@@ -63,7 +63,7 @@ P = dict(
   ("How do landscaping companies find clients?", "Mostly close by. Neighbors see the truck, a customer tells her sister, somebody searches on a Saturday. The companies that grow are the ones who write those names down and call in February."),
   ("What is the fastest way to generate leads?", "Door tags, today, on the streets you're already mowing. For something faster you'd pay for ads, and then you have to answer the phone from the mower."),
   ("What is the 3-5-7 rule in landscaping?", "It's a planting rule: use odd numbers, like three, five or seven of the same plant, because even groups look stiff. It's handy at the walkthrough. “I'd put five of these here” sounds like a plan, and plans sell."),
-  ("How do I keep weekly customers from dropping off?", "Same day, same crew, and tell them when rain moves it. You can turn on a plan that bills each month. The visits have to go on the calendar by hand, so if you run hundreds of lawns a week, buy software made for routes."),
+  ("How do I keep weekly customers from dropping off?", "Same day, same crew, and tell them when rain moves it. In our CRM you can turn on a plan that bills each month, and the gate code and mowing notes stay with the yard. Your office puts the visits on the calendar by hand. That's fine for three crews like the sample, and a lot of clicking at hundreds of lawns a week, where route software fits better."),
   ("Should I give a price over the phone?", "Give a starting price and a reason to walk it. “Mowing starts at $55. Let me see the gate and I'll send you the real number today.”"),
   ("What do I do in the slow months?", "Go through every estimate nobody answered last year. In the [[/software/landscaping-business-software|CRM]] they're all in one list. Email the people who asked about beds before you print a single flyer."),
   ("Who answers while we're running mowers?", "Our phone line, $99 a month on top of the CRM, has an [[/answering/landscaping-answering-service|AI that takes the message]]: the address, the gate, when to call. You call back with a price.")],

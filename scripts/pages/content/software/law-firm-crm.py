@@ -22,14 +22,14 @@ P = dict(
     ("Consults sit next to court", "Monday has Elliot Maddox in court at nine and Colin's will and trust consult at 11:30. You type the court dates in. The calendar won't work out a filing deadline for you.", "Calendar")])),
   ("answer", dict(h="Isn't this what our case software does?", ps=[
     "**Mostly, no.** Case software begins when someone signs. CRM stands for customer relationship management, and in a law firm the useful part of that comes earlier: who asked for help, who heard back, who sat down with a lawyer and who never decided.",
-    "Some legal programs have an intake side. If yours does and your staff uses it, you may not need another one. If new callers are on a legal pad or in somebody's email, that's what this is for.",
+    "Some legal programs have an intake side. Look at where last week's callers really went. If they're on a legal pad or in somebody's email, that's the list this one keeps.",
     "## Two programs, one handoff",
     "The two don't connect. When a person signs, your office opens the matter in the case software and types the name one more time. In return, your prospects aren't mixed in with your clients."],
    box=dict(no=True, h="Leave these where they are now", li=["The conflict search itself", "Case files, pleadings and evidence", "Time entries and trust accounting", "Deadlines worked out from court rules", "Anything a client told you in confidence"]))),
   ("pick", dict(h="Which one fits your firm?", pick=[
-    dict(h="Software made only for law firms", price="Ask for a quote", p="Lawmatics is one you'll run into. Choose this kind if you want long intake forms and e-signed fee agreements in one program built around lawyers. We didn't read their prices for this page."),
-    dict(h="HubSpot, if it's one or two of you", price="$0 for two people, then $20 a seat", p="A solo with a part-time assistant can start free and learn what a pipeline is. Prices read December 26, 2026. Our [[/alternatives/hubspot-alternatives|HubSpot page]] has the details and sources."),
-    dict(us=True, h="Top Shelf, if you want it set up", price="$99 a month for up to 10", p="We build the stages, the fields and the consult link, and load your contact list. You need somebody in the office who'll make the calls. No software does that part.")])),
+    dict(us=True, h="Top Shelf, if you want it set up", price="$99 a month for up to 10", p="We build the stages, the fields and the consult link, and load your contact list. You need somebody in the office who'll make the calls. No software does that part."),
+    dict(h="Software made only for law firms", price="Ask each company", p="Lawmatics is one you'll run into. This is the kind with long intake forms and e-signed fee agreements built in. Ours leaves the signing to the tool you use now."),
+    dict(h="HubSpot, built by you", price="$0 for two people, then $20 a seat", p="A general sales tool, so someone in the office sets up the stages and the fields. Prices read December 26, 2026. Our [[/alternatives/hubspot-alternatives|HubSpot page]] has the details and sources.")])),
   ("table", dict(h="Six intake questions, and where each answer goes.", lede="The form on your site stays short: name, email, phone, company and a message. Your staff asks the rest on the first call and types it into fields we add for you.",
    cols=["What your staff asks", "Where it's kept"],
    rows=[["Who's calling", "Full name, any earlier last name, best number, OK to leave a message?", "The contact"],
@@ -45,7 +45,7 @@ P = dict(
  faq=[
   ("What CRM do law firms use?", "Three kinds. Some use a program made for legal intake, some use the intake part of their case software, and plenty of small firms use a general CRM or a spreadsheet. Ours is a general one that we arrange for a law office. It wasn't written only for lawyers."),
   ("What are the top 10 legal CRMs?", "Most lists like that are written by a company that's on them. Shorten yours with three questions. Does it do conflict checks, or do we? What's the price with everyone in the office on it? What happens to our contacts if we leave? Our answers are: you do, $99 for up to 10 people, and they go with you at no charge."),
-  ("What are the top 3 CRM platforms?", "Salesforce, HubSpot and Pipedrive are big general names, and all three were made for sales teams. A firm can bend one to fit, and [[/alternatives/hubspot-vs-pipedrive|this comparison]] shows what two of them cost by the seat."),
+  ("What are the top 3 CRM platforms?", "Salesforce, HubSpot and Pipedrive are big general names, and all three were made for sales teams. A firm can bend one to fit. We do the bending for you on ours, and [[/alternatives/hubspot-vs-pipedrive|this comparison]] shows what two of them cost by the seat."),
   ("Can a prospect book a consult without calling?", "Yes, with a link where people choose an open time. It has one length and the same hours each day you're open. You may want to send the link after the names clear, so nobody is sitting across from the wrong person."),
   ("Can we collect the retainer with it?", "You can make an invoice and share a link to pay it by card, once your Helcim account is connected. The CRM knows nothing about trust accounts. Ask whoever handles yours before you take a retainer through any card link, ours included."),
   ("Will it follow up on its own?", "It can send a message, wait a few days and then give someone a task. For a person deciding on a divorce lawyer, we'd skip the message and have a human call."),
