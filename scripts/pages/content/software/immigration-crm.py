@@ -3,7 +3,7 @@ P = dict(
  hub="What an immigration office gets at each size, callers in several languages, and the stages before anyone signs.",
  title="Immigration CRM for Law Firm Intake, $99 a Month | Top Shelf",
  desc="An immigration CRM for the weeks before someone signs: every caller, the language they speak and who calls back next. $99 a month for up to 10 people, set up for you.",
- hero=dict(kind="app", biz="legal", tab="Intake",
+ hero=dict(kind="app", biz="immigration", tab="Intake",
   h1="An immigration CRM for everyone who hasn't signed yet.",
   lede="A cousin gives out your number. A husband calls, then his wife fills in the form. Two weeks later somebody asks who was supposed to ring them back. This keeps every inquiry in one list, with the language they speak and the next step.",
   price="**$99 a month** for up to 10 people, lawyers and front desk alike.",
@@ -17,10 +17,10 @@ P = dict(
          ["11 to 25 people", "**Yes**", "New staff can read the whole conversation before they dial. Agreements still get e-signed in your other software", "$199 a month"],
          ["26 or more, or two offices", "**Ask first**", "We'd want to hear how the offices share callers", "Call us"]],
    note="The phone line is another $99 a month, for one number the office shares, if you want calls and texts on the same record.")),
-  ("story", dict(biz="legal", h="What it does between the first hello and a signed agreement.", lede="This sample is Halcourt & Vale, a made-up general practice. Look for Gina: she's an immigration caller, and they don't take those. In your office, on an immigration CRM set up for you, she'd be the good news. Skip its Matters, Calendar and Reports tabs, its conflict checks and the bookings its AI makes. Yours wouldn't have them.", steps=[
-    ("Everybody lands in one list", "Gina Lockhart is marked “Immigration, not our area.” Next to her is a will, a custody change and a voicemail. On yours, the second line would say family, work or citizenship, with the language they'd like to speak. Leave out anything that gives away someone's status.", "Intake"),
-    ("The ones who went home to think", "Families often decide together, and sometimes the person paying is in another state. These people had a consult and haven't answered. Owen Pace is due a text. Tomas Ibarra is due a call.", "Follow-ups", "The text they get + Due today:3"),
-    ("Who said what, and when", "Brenda Coyle needs to talk to her husband. That's the whole message, and it tells your staff not to push today. Anyone who picks up her file can see it.", "Messages", "list")])),
+  ("story", dict(biz="immigration", h="What it does between the first hello and a signed agreement.", lede="Alder Gate is a made-up office with one attorney, Ines, and Teresa at the front desk. The five people on their list this morning speak five languages.", steps=[
+    ("Everybody lands in one list", "Lucia Benitez filled in the web form. Sunil Reddy walked in. A cousin sent Hoa Tran. The line under each name says family, work or citizenship, and the language to call back in. Leave out anything that gives away someone's status.", "Intake"),
+    ("The ones who went home to think", "Families often decide together, and sometimes the person paying is in another state. Mateo Rivas is waiting on his boss, so he's due a text. Imran Qadir is talking it over with his brother, so somebody calls.", "Follow-ups", "The text you send + Due today:3"),
+    ("Who said what, and when", "Lucia asks in Spanish what time you close. Farah is ready to sign. Mateo's boss is still reading. Whoever sits down at the desk next can see all three and answer in the right language.", "Messages", "list")])),
   ("answer", dict(h="Can it track case stages and deadlines?", ps=[
     "**Stages, yes. Legal deadlines, no.** We set up the stages with you, and somebody in your office moves the card. It won't look up a receipt number, read a notice, or work out when a response is due.",
     "You can give a person a task with a date on it, such as “ask for the marriage certificate again.” Treat that as a sticky note that several people can see. The date on a government notice goes in your case software and on your docket, where your office already looks.",

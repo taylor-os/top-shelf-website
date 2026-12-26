@@ -58,6 +58,7 @@ FRAME = """([sel, nudge]) => {
 # and anything else names the parts of the screen to show, in order, "Today:4 + Tomorrow" for four of today's rows and then tomorrow's.
 VIEW = """([biz, tab, view]) => {
   const T = window.TRY[biz].s, keep = T[tab];
+  if (!keep) throw Error(`${biz} has no ${tab}`);
   if (view) {
     const s = structuredClone(keep), all = [...s.l || [], ...s.r || []];
     if (view === 'list') s.b = null, s.l = [{rows: keep.b[0].chat.list.map(x => { const [n, w, t, u] = x.split('|'); return `@|${n}|${t}|${u ? 'b:New' : ''}|${w}` })}];

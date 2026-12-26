@@ -7,7 +7,7 @@ P = dict(
   h1="Tekmetric vs Shopmonkey, for a four-bay shop.",
   lede="These two do the same job: repair orders, start to finish. One charges by the shop, the other by plan and people. We make the piece that goes beside either one: the calls you miss and the work people put off.",
   price="**Ours is $99 a month** for up to 10 people, next to the shop software you choose.",
-  note="Free setup, no contract. The Repairs tab in the sample belongs to our car dealer version. Texts and calls take the phone line, $99 more.",
+  note="Free setup, no contract. Texts and calls take the phone line, $99 more.",
   pick=[dict(h="Lean toward Tekmetric if", price="$199 to $439 a month", p="You've got a lot of people logging in, and you either text from another phone or you're ready for the top plan."),
         dict(h="Lean toward Shopmonkey if", price="$299 to $519 for six people", p="You want texting without buying the biggest plan, or you want an AI phone add-on with a printed price."),
         dict(us=True, h="Add ours if", price="$99, or $198 with a phone line", p="Cars get fixed fine, and what falls through is missed calls and declined work nobody brings up again.")]),
@@ -44,7 +44,7 @@ P = dict(
          ["Getting help", "October 16, 2025: slow replies, and a job clock that kept running", "January 1 and March 20, 2025: long waits"]],
    note="Read December 26, 2026. Shopmonkey's are the older ones, so ask what's been fixed since.",
    src=[("Tekmetric app reviews", "https://apps.apple.com/us/app/tekmetric-mobile/id6480447255"), ("Shopmonkey app reviews", "https://apps.apple.com/us/app/shopmonkey-for-techs-2-0/id6444575468")])),
-  ("story", dict(biz="auto-repair", h="The part neither one had to sell you.", lede="Apex is a made-up shop. This sample also shows a repairs board from our car dealer version. A repair shop's account gets a simple board of cars in its place, set up with your steps.", steps=[
+  ("story", dict(biz="auto-repair", h="The part neither one had to sell you.", lede="Apex is a made-up shop. Its board of cars is a simple one, and we set yours up with your own steps.", steps=[
     ("The calls that came in while Dana was busy", "Keisha and Ben got the AI. One caller left a voicemail and got a text back. Lupe left 31 seconds about the A/C on her Volvo. Each is a line somebody can call back.", "Phone"),
     ("The struts from last month", "Gary put off $860 of front struts. There's a task with his name on it, and it's due today.", "Tasks"),
     ("Yes to the brakes, no to the flush", "Brenda's answer sits on her own record: $615 approved, brake fluid flush declined, 61,280 miles. When she's back at 66,000, you know what to ask about.", "Customers", "Brenda Ormsby + Estimate")])),

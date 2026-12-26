@@ -3,7 +3,7 @@ P = dict(
  hub="Coat, clip and temper for every dog in the house, a text that settles the matting charge, and prices for a shop of four.",
  title="Dog Grooming Software That Knows Every Coat | Top Shelf",
  desc="Dog grooming software with online booking and one record per owner, where each dog has its own coat, clip and temper notes. $99 a month for up to 10 people.",
- hero=dict(kind="app", biz="pets", tab="Appointments",
+ hero=dict(kind="app", biz="groom", tab="Appointments",
   h1="Dog grooming software that remembers who hates the dryer.",
   lede="Wren knows Cooper shakes until you sit on the floor with him. Wren is off Thursday. Each owner has one record, and every dog on it gets its own fields for coat, clip and temper, so whoever has the table can do Cooper her way.",
   price="**$99 a month** for up to 10 people: groomers, bathers and the front desk.",
@@ -20,7 +20,7 @@ P = dict(
          ["Fields for coat, clip and temper", "Ask what you can add", "Ask what you can add", "We add them and load your list"]],
    note="Read December 26, 2026, before card fees. Square charges by location. We make Top Shelf.",
    src=[("Square Appointments pricing", "https://squareup.com/us/en/appointments/pricing"), ("Square Appointments", "https://squareup.com/us/en/appointments")])),
-  ("story", dict(biz="pets", h="Tuesday at Maple & Mutt, ten dogs.", lede="Juliet owns it. Casey runs the desk. Wren and Silas groom, and Gia trains. The sample also has tabs for estimates and invoices. Yours wouldn't, because you'd take the money at checkout.", steps=[
+  ("story", dict(biz="groom", h="Tuesday at Maple & Mutt, ten dogs.", lede="Juliet owns it. Casey runs the desk. Wren and Silas groom, and Gia trains. You'd take the money at checkout, when the dog goes home.", steps=[
     ("A new doodle, 7:36 last night", "Walter's 2, about 60 pounds, matted behind the ears and nervous with dryers. The AI wrote that down. Casey offered Thursday at 3:15 and asked for his rabies record. Calls and texts take the phone line.", "Inbox"),
     ("Two tables, no guessing", "Biscuit and Pepper came at 8:00. Silas has Bear, a doodle cut, from 10:30, and nothing else fits until he's done. A two-hour coat takes two hours on the calendar.", "Schedule"),
     ("The card you'd want before he's on the table", "Scout is one of Gia's, but look at what's there: breed, a medium double coat, sweet and shy with men, and the date on his rabies shot.", "Customers", "open"),

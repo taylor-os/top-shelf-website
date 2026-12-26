@@ -20,7 +20,7 @@ P = dict(
          ["AI that answers calls", "Not on the page we read", "Not on the page we read", "No", "Yes, 250 minutes. Takes messages"]],
    note="Read December 26, 2026, on Square's own page. Top Shelf is our own product. Card fees are extra with either one.",
    src=[("Square Appointments pricing", "https://squareup.com/us/en/appointments/pricing")])),
-  ("story", dict(biz="auto-detailing", h="Dee's Saturday, first call to last payment.", lede="Kestrel Lane is a made-up shop with four bays. Skip its Automations screen and its rebook list, because your account wouldn't have those. The five parts below are how it works.", steps=[
+  ("story", dict(biz="auto-detailing", h="Dee's Saturday, first call to last payment.", lede="Kestrel Lane is a made-up shop with four bays. Here's how the day runs, from the first message to the last car.", steps=[
     ("Before opening. What came in overnight", "The AI took a message from Raymond Overton, who wants 10:30, and one from a stranger asking about ceramic coating. It didn't promise either of them anything. Dee calls back.", "Phone"),
     ("8:00. Four bays, nearly full", "A Civic for headlights, a Sierra for a full detail, a Forester at 11:30 that still owes a deposit. You set how many cars you take at once, and the booking page only offers times with room for the whole job. An online booking that owes a deposit lets go of its time after an hour.", "Calendars"),
     ("10:30. Keys on the hook", "Check-in turns the booking into a work order. The Tahoe is Trey's and it's in progress. Paul Denton's Sierra is having its last look. A detailer sees the cars and the work, and not the prices.", "Work orders"),

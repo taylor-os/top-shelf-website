@@ -19,7 +19,7 @@ P = dict(
   ("story", dict(biz="legal", h="Watch the people between yes and no.", lede="Halcourt & Vale is a law office we made up. You'd get your own stages and your own practice areas.", steps=[
     ("Every inquiry has a column", "Consult booked, retainer sent, active, closed. Renee Odell is flagged “Check conflicts” and Colin Wheatley says “Cleared.” Those flags are set by a person who ran the check somewhere else.", "Matters"),
     ("The undecided get their own list", "Brenda Coyle, Tomas Ibarra and Owen Pace are still thinking. That's $3,500, $5,000 and $2,400, or $10,900 in fees nobody has said no to. Each row has a next step on it, a text or a call.", "Follow-ups", "Due today:3 + This month"),
-    ("Consults sit next to court", "Monday has Elliot Maddox in court at nine and Colin's will and trust consult at 11:30. You type the court dates in. The calendar won't work out a filing deadline for you.", "Calendar")])),
+    ("The morning starts with a short list", "Three calls to make, two names to run and a task that says Celia is bringing the deed Thursday. Someone on your staff wrote each one with a date on it. Court dates and filing deadlines stay on the docket you keep now.", "Today")])),
   ("answer", dict(h="Isn't this what our case software does?", ps=[
     "**Mostly, no.** Case software begins when someone signs. CRM stands for customer relationship management, and in a law firm the useful part of that comes earlier: who asked for help, who heard back, who sat down with a lawyer and who never decided.",
     "Some legal programs have an intake side. Look at where last week's callers really went. If they're on a legal pad or in somebody's email, that's the list this one keeps.",

@@ -39,7 +39,7 @@ P = dict(
   ("steps", dict(h="The conflict check goes before the call back.", lede="We don't check conflicts. We get you the names early.", steps=[
     ("Read the names", "The caller's name comes through, and anyone else they mention. If the other party isn't in there, ask that first on the call back."),
     ("Run them your way", "Use the software you already trust. The call-back task stays open until somebody closes it."),
-    ("Cleared? Set the consult", "Your office picks the time and puts it on the schedule. Your office can text them the day before to confirm.")])),
+    ("Cleared? Set the consult", "Your office calls back with a time, and can text them the day before to confirm.")])),
   ("texts", dict(who="Halcourt & Vale", h="Sunday morning, after the names cleared.", lede="Your office sends these from the thread the call landed in.", msgs=[
     ("wh", "Sunday, 8:10 AM"), ("us", "Lucia, this is Tessa at Halcourt & Vale. Marcus Vale can talk with you at 9:30 this morning. Would that work?"), ("me", "Yes please. Do I need anything?"),
     ("us", "Just his full name. Please don't text what happened. Save it for the call."), ("me", "Ok. Thank you for calling me back last night")],

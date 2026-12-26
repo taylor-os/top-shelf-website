@@ -5,7 +5,7 @@ P = dict(
  desc="Vagaro alternatives compared for four chairs: booking, deposits, card fees, marketplace fees and price. Plus what you lose, and how to take your client list.",
  hero=dict(kind="pick", biz="salon-spa", tab="Today",
   h1="Vagaro alternatives, sorted by what's bugging you.",
-  lede="Leave to save money and you may be disappointed. For four chairs and $18,000 a month in cards, Vagaro and four rivals land within $48 of each other. So start with the thing that's actually wrong and work back from there.",
+  lede="A shop that leaves should get something for the trouble. For four chairs and $18,000 a month in cards, Vagaro and four rivals land within $48 of each other. So start with the thing that's actually wrong and work back from there.",
   price="**Top Shelf is $99 a month** for up to 10 people, or $198 with the phone line and texting.", note="Ours is one of the choices below. Prices read December 26, 2026.",
   pick=[dict(us=True, h="“I'm running three businesses in one room”", price="Top Shelf, $99 a month", p="Renters, commission and hourly under one roof, set up by a person who calls you back."),
         dict(h="“Every extra costs extra”", price="GlossGenius Gold, $56 a month", p="Deposits, waitlist, forms, packages and memberships are in the plan. It stops at nine people."),

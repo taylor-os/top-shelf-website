@@ -16,7 +16,7 @@ P = dict(
     ("5. Does anybody owe you money that you'd have to look up?", "“I think the Johnsons still do” is a yes."),
     ("6. If you got the flu tomorrow, would work stop?", "Could someone else see who's expecting you, and where? If it's all in your head, count it.")])),
   ("steps", dict(h="Add them up.", steps=[
-    ("None or one: you can wait", "What you have still works. Keep every customer in one place, so the list is ready for us to load the week you hire somebody. That's when question two turns into a yes."),
+    ("None or one: start the list now", "Put every customer in one place, with a number and the last job. We load that list for you, free, and the week a second person starts answering your phone, question two turns into a yes."),
     ("Two or three: move while it's easy", "The list is short, we load it for free, and nobody has old habits to break. Want proof first? Keep the columns further down for a month. The day someone stops filling them in, you have your answer."),
     ("Four or more: yes", "You're already paying for one in lost jobs and long evenings. Click through the sample below, then hand it to whoever answers your phone and watch their face. There's no free trial, so we send you a demo set up for your work before you decide.")])),
   ("table", dict(h="Notebook, spreadsheet or CRM.", bg="night", lede="The same chores, and how each one copes with them.", us=2,

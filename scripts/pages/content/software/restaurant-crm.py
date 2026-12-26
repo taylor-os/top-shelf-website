@@ -7,14 +7,14 @@ P = dict(
   h1="A restaurant CRM for the party of 26, not the table of two.",
   lede="A two-top books itself. A retirement dinner takes four emails, a menu, a deposit and a final count, and it all happens while you're on the line. This keeps each party on one card until the night it happens.",
   price="**$99 a month** for up to 10 people. Hosts and servers who don't log in don't count.",
-  note="The sample is a whole restaurant. Yours has its events, guests, messages and payments, next to the booking service and POS you already use. Free setup, no contract. Texting guests adds the phone line, $99 a month."),
+  note="It sits next to the booking service and POS you already use, and looks after events and guests. Free setup, no contract. Texting guests adds the phone line, $99 a month."),
  body=[
   ("rows", dict(h="Four people worth more than a table for two.", lede="A CRM for restaurants earns its money on guests who take some back and forth. These are ours, made up, with the thing that usually goes wrong.", rows=[
     ("The office manager", "Lunch for 18, second Tuesday of the month, if the first one goes well. She'll use whoever wrote back first. The trouble: her message sat in the general inbox through a weekend."),
     ("The daughter planning a retirement", "She has a headcount that keeps changing and a dad who hates surprises. The trouble: her deposit was talked about and never asked for."),
     ("The church that needs trays", "Eighty people, and their usual place closed. The trouble: whoever took the call wrote it on the back of a ticket. If trays are most of your business, there's a page on [[/software/catering-crm|catering]]."),
     ("The regulars", "Same booth, same bottle, every other Friday. The trouble: the server who knew them moved to Austin.")])),
-  ("story", dict(biz="restaurants", h="Ember & Oak's back office, on a Friday.", lede="Elena owns this place, and it doesn't exist. We're showing you the four screens you'd really get a version of. Tonight, Reservations, Floor plan and Waitlist aren't among them.", steps=[
+  ("story", dict(biz="restaurants", h="Ember & Oak's back office, on a Friday.", lede="Elena owns this place, and it doesn't exist. Her host still works from the booking service. This is where she keeps the parties and the people.", steps=[
     ("Parties move left to right", "Erin Callahan wants a room for a retirement, about 26 people. Halden & Pryor has a $2,280 proposal. The Nguyen family paid $400. At a glance you can see who you owe an answer, and who owes you one.", "Events"),
     ("Three things to say to the Wellers", "Booth 12. No cilantro for Mark. Sparkling water with lime for Tessa. Your staff types these in after service. The visit count is typed too, since your POS doesn't tell us who came.", "Guests", "open"),
     ("The count changed again", "Jenna Amberly thinks they're at 26 now. That message lands with everyone who runs events, and the number on her card gets fixed before anyone orders the salmon.", "Inbox", "list"),

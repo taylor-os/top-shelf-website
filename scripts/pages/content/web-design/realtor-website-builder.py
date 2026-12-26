@@ -22,7 +22,7 @@ P = dict(
     "## Where do-it-yourself sites go wrong",
     "The agent stops halfway. The template's sample homes are still up in June, with prices from a state you don't sell in. If you know that's you, let us finish it. We ask the questions over the phone, you answer from the car, and the sample homes never make it onto the page."],
    box=dict(h="Before you publish yours", li=["Your brokerage's name, shown the way your broker requires", "The notices your state makes agents post", "No homes you don't have the right to advertise", "Every sample home and fake review deleted", "The form tested from someone else's phone", "The web address in your own name"]))),
-  ("story", dict(site="realestate", h="What we'd build instead of a template.", lede="Elena Marsh isn't real. The parts of her site do a job, and you can copy the idea on any builder.", steps=[
+  ("story", dict(site="realestate", h="What we'd build instead of a template.", lede="Elena Marsh isn't real. Every part of her site has a job, and yours would get the same parts with your listings and your name on them.", steps=[
     ("One promise and two buttons", "Talk to me, or look at homes. A visitor who knows which one they want shouldn't have to open a menu.", ".hero"),
     ("A short row of listings", "Three homes with a price, a street and a photo big enough to judge. When one sells, it should come down the same day.", ".homes"),
     ("What working with you is like", "Three plain steps. First-time sellers don't know what happens after the sign goes up, and they're embarrassed to ask.", ".approach"),

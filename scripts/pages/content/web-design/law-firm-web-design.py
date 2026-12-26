@@ -35,7 +35,7 @@ P = dict(
     "## Small firm, small site",
     "A solo with two practice areas doesn't need thirty pages. A few honest ones, kept current, look better than a blog that stopped three years ago."],
    box=dict(h="Send us these before we start", li=["Your practice areas, most wanted first", "Attorney bios and bar admissions", "Photos of your people and your office", "Your disclaimer, or your bar's guidance", "How you charge for a first meeting", "Who reads new inquiries"]))),
-  ("texts", dict(who="Halcourt & Vale", h="From the form to a consult on the calendar.", lede="By itself, the website sends you a message. Add the [[/crm.html|CRM at $99 a month]] and each inquiry lands as a contact, so whoever does intake can put the consult on the schedule. To call and text from it too, add the phone line for another $99 a month. We'd set it up for your firm; there isn't a legal version sitting on the shelf.", msgs=[
+  ("texts", dict(who="Halcourt & Vale", h="From the form to a consult.", lede="By itself, the website sends you a message. Add the [[/crm.html|CRM at $99 a month]] and each inquiry lands as a contact, so whoever does intake can call back and send a link to pick a consult time. To call and text from it too, add the phone line for another $99 a month. We'd set it up for your firm; there isn't a legal version sitting on the shelf.", msgs=[
     ("wh", "Tuesday, 9:20 AM"), ("us", "Hi Karen, this is Halcourt & Vale returning your message. Is now a good time for a call?"), ("me", "I'm at work. After 12?"),
     ("us", "We'll call at 12:15. Please hold the details until we talk."), ("me", "Thank you"),
     ("wh", "After the call"), ("us", "You're set for Thursday at 3:00 at our office. Please bring the papers you received."), ("me", "I'll be there")],

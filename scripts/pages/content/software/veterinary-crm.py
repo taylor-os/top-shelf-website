@@ -9,7 +9,7 @@ P = dict(
   price="**$99 a month** for a clinic of up to 10, doctors, techs and front desk.",
   note="This doesn't replace your medical records software. It holds people, pets and follow-up. Free setup, no contract. Texting owners adds the phone line, $99 a month."),
  body=[
-  ("story", dict(biz="vet", h="A family with two pets, and a clinic with one phone.", lede="Wellspring is a clinic we invented. Its Schedule, Reminders, Estimates and Team tabs go further than the account we'd set up for you, so we've only pointed at parts you'd have.", steps=[
+  ("story", dict(biz="vet", h="A family with two pets, and a clinic with one phone.", lede="Wellspring is a clinic we invented. Exam times stay in your practice software, and this is the part that looks after the people.", steps=[
     ("Everyone under one roof", "Joanna Pruneda: a mobile number, Hazel the dog, Tofu the cat, and a note that says “Book both on the same day.” We add fields for the pets' names and kinds. The note is whatever your desk wants to remember.", "Clients & pets", "open"),
     ("Everyone who wrote in", "Joanna asks if Tofu can come too. Paige Whitcomb is thinking it over. Omar sent the records. Calls and texts are one list, so the person at the desk isn't checking two places. A website form adds the person to your contacts instead.", "Inbox", "list"),
     ("Who is where today", "Bandit goes home at 3:30, Waffles at 4:00. Your version would be a board of cards that a tech moves. When it says Ready, somebody texts the owner. It doesn't text by itself.", "Drop-offs")])),

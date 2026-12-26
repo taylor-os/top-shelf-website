@@ -3,7 +3,7 @@ P = dict(
  hub="Inquiry to booked date in six stages, one family's four years of shoots, and one lead from Saturday's form to a paid deposit.",
  title="CRM for Photographers: Inquiry to Shoot Day | Top Shelf",
  desc="A CRM for photographers who answer inquiries between shoots. Dates, deposits, shot notes and past sessions on one client. $99 a month for up to 10 people.",
- hero=dict(kind="app", biz="events", tab="Customers",
+ hero=dict(kind="app", biz="studio", tab="Customers",
   h1="A CRM for photographers who are shooting when it rings.",
   lede="She filled in your form Saturday at 2:00. You were at a wedding until eleven, and on Sunday you slept. By Monday she'd booked someone. Get each inquiry a reply, a call and a next step, with the date and the deposit written beside her name.",
   price="**$99 a month** for up to 10 people: shooters, editors and whoever runs the studio.",
@@ -29,7 +29,7 @@ P = dict(
     ("Year three, newborn", "$600. Feeds at ten, sleeps at eleven. Shot at home, north window, second floor."),
     ("Year four, first birthday", "$450. Asked for the same blanket. It's in the photo you texted her last time."),
     ("Next", "A task in September: fall family session. That's $5,700 so far, and nobody spent a dollar on ads for the last three.")])),
-  ("story", dict(biz="events", h="Borrow a venue's desk for a minute.", lede="Saffron & Slate books weddings the way you do: ask, hold, deposit, details, day. Read “tour” as “first call.” Skip the sample's Schedule, Bookings and Estimates tabs, because a studio's account doesn't have those.", steps=[
+  ("story", dict(biz="studio", h="Borrow a venue's desk for a minute.", lede="Saffron & Slate books weddings the way you do: ask, hold, deposit, details, day. Read “tour” as “first call.”", steps=[
     ("Who needs you before the shoot", "Jocelyn Weir called about an October wedding. Corinne has a question. Everett Langley's $19,470 is still open. Three names, and you could get to all of them before you pack the car.", "Today", "Needs attention + Follow up"),
     ("The card behind the couple", "Naomi's shows the date, 112 guests and what's due when, with her $3,500 deposit underneath. On yours, menu becomes locations and head count becomes the family list.", "Customers", "open"),
     ("The small question at 7:10", "Corinne wants to know if her mom can come too. It's in an inbox the whole office shares, so your associate could answer it while you're on a shoot.", "Inbox", "list"),

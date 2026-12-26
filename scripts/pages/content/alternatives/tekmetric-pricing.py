@@ -7,7 +7,7 @@ P = dict(
   h1="Tekmetric pricing is by the shop, and texting costs more.",
   lede="You pay the same with five people or ten. The jump comes when you want to text customers, because that's on the $439 plan. Our CRM sits next to it and covers what happens around the repair: who said no to struts last month, who still owes you, who to call today.",
   price="**$99 a month** for our CRM, for up to 10 people, next to whatever Tekmetric plan you have.",
-  note="Free setup, no contract. In the sample, skip the Repairs tab. It comes with our car dealer setup, and a repair shop gets a simpler board."),
+  note="Free setup, no contract. Texts and calls add the phone line, $99 a month."),
  body=[
   ("table", dict(h="Start, Grow and Scale, for a crew of five or ten.", lede="The first two rows match on purpose. Tekmetric doesn't count your people.", us=3,
    cols=["Start", "Grow", "Scale", "Top Shelf"],
@@ -33,7 +33,7 @@ P = dict(
     ("Is it follow-up you're missing, more than texting?", "Start at $199 with our $99 CRM comes to $298. Add our phone line for texting and it's $397, which is $42 less than Scale. You'd be working in two systems that don't talk to each other, and Scale has other things in it. Look at both."),
     ("Is there a second shop in the plan?", "Budget $70 a month more for each one. We ask you to call for more than one location as well."),
     ("Is it you and one tech?", "Start at $199 covers the inspections and records. If that's more than two people need yet, our $99 CRM can keep the customers and the follow-up while you write cars up on [[/templates/auto-repair-estimate-template|a free estimate template]].")])),
-  ("story", dict(biz="auto-repair", h="What we'd do beside it, all day.", lede="Tekmetric would have the repair orders. Apex, a pretend shop, uses the CRM for the people. (The repairs tab you'll see comes with our dealership setup, and yours would be a simpler board.)", steps=[
+  ("story", dict(biz="auto-repair", h="What we'd do beside it, all day.", lede="Tekmetric would have the repair orders. Apex, a pretend shop, uses the CRM for the people.", steps=[
     ("Who's in the shop, and what they agreed to", "Brenda's 330i has 61,280 miles on it. She said yes to $615 of brakes. We load your customers and cars from an export, and your counter adds notes like these.", "Customers", "Brenda Ormsby + Estimate"),
     ("A no gets a second chance", "Brenda skipped an $83 brake fluid flush, and Gary put off $860 of struts. Pick a date for each and the task comes back up.", "Tasks", "Due today + Declined work to revisit"),
     ("Who paid, and who hasn't", "Ed still owes $212.40 on his Jetta. Marcus has a link for $438.75. If you bill from the shop software instead, leave this tab alone.", "Payments")])),

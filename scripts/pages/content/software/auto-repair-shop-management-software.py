@@ -39,7 +39,7 @@ P = dict(
     "For a tow, a deposit or a quick job, you type the lines, make the invoice and share a pay link. If your invoice starts life as an estimate with labor and parts, let the shop system make it.",
     "For auto repair accounting software, we have LedgerPro at $50 a month with the CRM. It handles the bank account, bills and reports. It doesn't count parts on your shelf, and nothing we sell syncs with QuickBooks."],
    box=dict(h="Leave these to the shop system", no=True, li=["Repair orders and labor guides", "VIN lookup", "Digital inspection reports", "Ordering parts"]))),
-  ("story", dict(biz="auto-repair", h="Our half of the day, at Apex Auto Werks.", lede="Apex is invented. Its sample has a repairs board and text approvals from the setup we make for car dealers who fix their own cars. A standalone shop gets a plain pipeline of cars, with steps you name.", steps=[
+  ("story", dict(biz="auto-repair", h="Our half of the day, at Apex Auto Werks.", lede="Apex is invented. You'd get the same plain board of cars, with steps you name.", steps=[
     ("10:22 AM, Brenda answers", "“Do the brakes, skip the flush.” It's in writing, next to her name, before Caleb orders a thing.", "Texts"),
     ("Her car's page", "2018 BMW 330i, 61,280 miles, $615 approved, brake fluid declined. The next person to pick up the phone can read it.", "Customers", "Brenda Ormsby + Estimate"),
     ("Four things due today", "Two of them are due right now. One is Gary, who put off front struts last month. Nobody had to remember him.", "Tasks"),

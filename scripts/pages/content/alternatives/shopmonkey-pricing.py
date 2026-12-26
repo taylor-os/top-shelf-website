@@ -7,7 +7,7 @@ P = dict(
   h1="Shopmonkey pricing, once your whole shop logs in.",
   lede="The three plans come with three, four or five users. Most shops have more people than that, so we did the adding. Shopmonkey runs the repair orders. We handle what happens around them, the missed calls and the follow-up, and that's what its two priciest add-ons are for.",
   price="**Our CRM is $99 a month** for up to 10 people. Texts and calls add $99.",
-  note="Free setup, no contract. The sample's Repairs tab comes with our car dealer setup, so a repair shop wouldn't have it."),
+  note="Free setup, no contract. We name the steps on your board of cars the way your shop does."),
  body=[
   ("table", dict(h="Basic, Clever and Genius at five people and ten.", lede="Extra users are $20 a month each. Yearly prices are shown by the month.", us=3,
    cols=["Basic", "Clever", "Genius", "Top Shelf"],
@@ -38,7 +38,7 @@ P = dict(
     "**A smaller Shopmonkey plan** costs you nothing to try. If you're on Genius for its five users, Basic with two extra is $279. Ask what features you'd give up.",
     "**A paper repair order and a CRM** still works in a one or two-bay shop. You can start with [[/templates/auto-repair-invoice-template|our free invoice template]]."],
    box=dict(h="What stays in your shop software", no=True, li=["Repair orders, and estimates with labor built in", "Digital inspections", "Ordering parts"]))),
-  ("story", dict(biz="auto-repair", h="Follow-up, without the $349 add-on.", lede="Here's what our CRM does at Apex, a sample shop. Ignore its repairs board, which belongs to our car dealer setup. We'd build you a board of cars and what each is waiting on.", steps=[
+  ("story", dict(biz="auto-repair", h="Follow-up, without the $349 add-on.", lede="Here's what our CRM does at Apex, a sample shop. We'd build you the same board of cars, with what each one is waiting on.", steps=[
     ("Everyone who owes you an answer", "Alicia's Volvo is waiting on her okay. Priya's Q5 is done and she hasn't come for it. Names on the left, cars next to them.", "Customers"),
     ("Today's calls to make", "Tell Keisha her estimate before anyone turns a wrench. Ask Ed about his balance. Order Shawna's rear pads. Each one has a person and a day.", "Tasks"),
     ("Paid from a link before pickup", "Rhonda paid $684.20 from her phone. Marcus Bell has a link for $438.75 and hasn't opened his wallet yet. You make the invoice, copy its pay link and send it.", "Payments"),
