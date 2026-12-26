@@ -35,7 +35,7 @@ P = dict(
   ("story", dict(biz="landscaping", h="Karen's yard, before anybody drives to Fairview.", lede="Cedar & Sod is a sample we made up. Yours gets fields for the lot, the gate and the dog at the same $99.", steps=[
     ("The yard is in the message", "Ben reads it at 7:32 the next morning and texts Karen back. Ruth can walk the property Thursday at 4.", "Inbox"),
     ("Price it by the square foot", "Raul Mendez's 2,400 square feet of sod is $3,360 on four lines. A follow-up goes out if he's quiet for three days.", "Estimates", "open"),
-    ("Two mowing crews and a stone guy", "Each crew has its own row. Ty is on day two of a flagstone path, and that's one job with a visit for each day.", "Schedule"),
+    ("Two mowing crews and a stone guy", "Marco, Shawna and Ty each have a row. Ty is on day two of a flagstone path, and that's one job with a visit for each day.", "Schedule"),
     ("The code and the dog", "Gate on the left, code 1184, dog inside on Tuesdays. Whoever's mowing opens this on a phone at the curb.", "Customers", "open")])),
   ("rows", dict(h="Weekly mowing: what runs itself and what won't.", lede="Repeat work is most of your year, so read this part before you call us.", rows=[
     ("The bill can repeat", "Turn on plans, and a monthly, quarterly or yearly charge goes out on schedule, or to the card they saved with you."),
@@ -44,7 +44,7 @@ P = dict(
     ("Several properties, one customer", "Doug's three buildings each get an address, gate notes and an estimate, all under his name.")])),
   ("texts", dict(who="Cedar & Sod", h="Rain on Tuesday, sixty yards to tell.", lede="Tag your Tuesday people “Tuesday” and one text reaches all of them.", flip=True, msgs=[
     ("wh", "Tuesday, 8:05 AM"), ("us", "Morning! It's Cedar & Sod. The ground's too wet to mow today without leaving ruts, so we'll be there Wednesday instead."), ("me", "No problem. Can you skip the back? We've got a bounce house going up"),
-    ("us", "Sure thing. Front and sides only this week."), ("wh", "Wednesday, 10:20 AM"), ("us", "Shawna is on the way and will be there soon.")],
+    ("us", "Sure thing. Front and sides only this week."), ("wh", "Wednesday, 10:20 AM"), ("us", "Hi, Shawna from Cedar & Sod is on the way and will be there soon.")],
     list=["One send can go to 1,000 people, or only to those with the tag.", "Replies come back one by one, on each customer's own thread."])),
   ("table", dict(h="The phone changes with the season.", lede="What people ask for through the year, and what to do once you've called back.", bg="brown",
    cols=["The call", "What you do with it"],

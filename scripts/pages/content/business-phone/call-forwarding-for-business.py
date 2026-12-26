@@ -33,10 +33,10 @@ P = dict(
     "Look at last week's calls to your business number. If somebody returned every one the same day, keep the code. If you're finding out about calls on Monday that came in Thursday, you need a second and third place for them to go."],
    box=dict(h="What a code won't do", no=True, li=["Try a second person", "Follow your hours or holidays", "Show who's calling and what job they're on", "Tell the office a call was missed", "Keep the crew's cell numbers private when they call back"]))),
   ("rows", dict(h="A ring order for two trucks.", lede="This is Cedar & Sod's on a weekday. You'd swap in your own names.", rows=[
-    ("First, the office computer", "Ben sees who it is and which yard. Most calls end here, and nobody on a mower gets bothered."),
+    ("First, the office computer", "Ben sees who it is and what's booked for them. Most calls end here, and nobody on a mower gets bothered."),
     ("Second, Marco in truck 1", "If Ben's on the other line or out, it rings Marco's cell. He gets the business call without the customer getting his number."),
     ("Third, Shawna in truck 2", "Same thing. If she's paused herself for the afternoon, the call skips her and doesn't waste a turn."),
-    ("Then a message, never a dead end", "The AI takes it, or voicemail does. It turns into a task to call back, so it can't sit on one person's phone."),
+    ("Then a message, never a dead end", "The AI takes it, or voicemail does. The message turns into a task to call back, so it can't sit on one person's phone."),
     ("Taking turns instead", "When both crews are equals, have calls alternate. Otherwise the first name on the list hates you by Friday."),
     ("Known callers jump the line", "Give the HOA its own person. When the board president calls, it rings Ruth.")])),
   ("story", dict(biz="landscaping", h="Nobody asks “did anyone call them back?”", lede="Forwarded calls normally vanish into whoever's cell they landed on. Click through where these go.", steps=[
@@ -53,6 +53,6 @@ P = dict(
   ("Can I forward my current number to yours without moving it?", "Yes. Dial your company's code and send calls to the new line. You'd pay both bills, but it's a good way to try us before you [[/business-phone/business-phone-number|move the number]]."),
   ("Can calls go to someone outside the company?", "Yes. A step can forward to any US number, like a partner who covers your Sundays."),
   ("Can callers choose who they reach?", "Yes, with a short menu in front of the ring order. We wrote three you can copy on [[/business-phone/auto-attendant|auto attendant]]."),
-  ("Do I have to use the AI at the end?", "No. End with voicemail and your 1,000 talk minutes become 2,000 for the same $99. You can also turn on [[/business-phone/missed-call-text-back|a text to callers you missed]].")],
- more=["/business-phone/auto-attendant", "/business-phone/business-phone-line", "/business-phone/missed-call-text-back", "/answering/landscaping-answering-service", "/business-phone/business-phone-app", "/features/dispatch-software"],
+  ("Do I have to use the AI at the end?", "No. End with voicemail and your 1,000 talk minutes become 2,000 for the same $99. You can also turn on [[/business-phone/missed-call-text-back|a text back for missed calls]].")],
+ more=["/business-phone/auto-attendant", "/business-phone/business-phone-line", "/business-phone/missed-call-text-back", "/answering/landscaping-answering-service", "/business-phone/business-phone-app", "/answering/electrician-answering-service"],
  close=dict(h="Who should it ring first?", p="Send us the names in order and who covers for whom. If the free code will do, we'll say so and tell you which one to ask your phone company for."))

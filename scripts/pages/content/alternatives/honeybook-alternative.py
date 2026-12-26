@@ -33,15 +33,15 @@ P = dict(
    note="Read December 26, 2026. HoneyBook's pricing page had a sale running, so regular prices are shown. We make Top Shelf and wrote this page.",
    src=[("HoneyBook pricing", "https://www.honeybook.com/pricing"), ("HoneyBook plan facts", "https://www.honeybook.com/ai-information"), ("HoneyBook payments", "https://www.honeybook.com/product/online-payment-software"), ("HoneyBook texting", "https://www.honeybook.com/product/business-messaging"), ("Dubsado pricing", "https://www.dubsado.com/pricing"), ("Dubsado plan facts", "https://www.dubsado.com/llm-info"), ("Dubsado plan guide", "https://help.dubsado.com/en/articles/15920232-choose-the-right-dubsado-plan-for-your-business"), ("Dubsado fees", "https://help.dubsado.com/en/articles/15920643-dubsado-payments-processing-fees"), ("Square Appointments", "https://squareup.com/us/en/appointments/pricing"), ("HoneyBook on Google Play", "https://play.google.com/store/apps/details?id=com.honeybook.alfred"), ("Dubsado on the App Store", "https://apps.apple.com/us/app/dubsado/id6447585549?see-all=reviews&platform=iphone")])),
   ("rows", dict(h="How to avoid some HoneyBook fees.", lede="Say a client owes you $3,000. How they pay changes what you keep.", rows=[
-    ("They type in a Visa", "2.9% plus 25¢ is **$87.25**. This is the one most people pick if you don't say anything."),
-    ("They use Amex, or a saved card", "3.4% plus 9¢ makes it $102.09. If you run autopay on saved cards, you're paying this rate each time."),
+    ("They type in a Visa", "2.9% plus 25¢ is **$87.25**. That's HoneyBook's regular card rate."),
+    ("They use Amex, Discover or a saved card", "3.4% plus 9¢ makes it $102.09. If you run autopay on saved cards, you're paying this rate each time."),
     ("They pay from the bank", "1.5% is $45. Put the bank option first in your message and say why. Dubsado would take $5 on the same payment."),
     ("They hand you the card", "Tap to pay is 2.7% plus 10¢, so $81.10. It helps a little, when you're standing there.")])),
   ("story", dict(biz="landscaping", h="Cedar & Sod designs it, then digs it.", lede="Ruth draws the beds, prices them and sends a crew. That second half is where a client-paperwork app stops.", steps=[
     ("The price goes out", "Sofia's 30-foot retaining wall is $6,750. She gets a link and signs with her name when she's ready.", "Estimates"),
     ("Approved work gets people", "The Avery flagstone path was a $7,200 yes. Now Ty has it on day two of three.", "Schedule"),
     ("The crew sees the job", "Address, notes and photos on a phone in the yard. They only see their own.", "Jobs"),
-    ("The bill follows", "Paid by card, paid by text or still waiting, all in one table.", "Invoices")])),
+    ("The bill follows", "Paid or still waiting, all in one table. Texting the pay link takes the phone line, $99 more.", "Invoices")])),
   ("steps", dict(h="Taking your clients with you.", bg="night", steps=[
     ("Let current projects finish", "Leave signed contracts and payment plans where they are. Moving a half-paid wedding helps nobody."),
     ("Export your contacts", "You want names, emails, phones and addresses in a spreadsheet. Save copies of signed contracts too. HoneyBook lets you cancel in company settings."),

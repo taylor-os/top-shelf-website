@@ -5,7 +5,7 @@ P = dict(
  desc="Take work calls on the cell you already carry, from your business number, with the customer's job on screen. Runs in the phone's browser. $99 a month for the team.",
  hero=dict(kind="app", biz="contractor", tab="Customers",
   h1="A business phone app with the customer's job behind it.",
-  lede="Work calls and texts on your own cell, from the company's number. When a customer calls, their name and open job come up with it. It runs in your phone's browser, so there's nothing to download. Save it to your home screen and it opens like any other app.",
+  lede="Work calls and texts on your own cell, from the company's number. Answer in the app and the caller's name and open job come up. Let it ring your cell and you hear who's calling first. It runs in your phone's browser, so there's nothing to download. Save it to your home screen and it opens like any other app.",
   price="**$99 a month for the whole team's phone**, added to the $99 CRM. Nobody buys a second cell."),
  body=[
   ("answer", dict(h="Can I use my personal phone as a business phone?", ps=[
@@ -20,11 +20,11 @@ P = dict(
     ("iPhone", "Open it in Safari and add it to your home screen. There's nothing from us to download from Apple."),
     ("Android", "Same thing in Chrome: open it, save it to the home screen, turn on alerts."),
     ("The office computer", "Any browser, with a headset. The person at the desk and the person in the truck use the same login page."),
-    ("Your cell's normal ringer", "Have work calls ring your cell like a regular call. We check your number with a code first. Do this if you're in and out of the truck, because then the browser doesn't have to be open."),
+    ("Your cell's normal ringer", "Have work calls ring your cell like a regular call. You hear who's calling and press 1 to take it. We check your number with a code first. Do this if you're in and out of the truck, because then the browser doesn't have to be open."),
     ("Desk phones", "Ask us about the model before you buy one. If you want phones shipped to you and set up, a phone company is the better pick."),
     ("Bad signal", "In a basement with no bars, nothing here will ring. The caller goes to the next person or leaves a message.")])),
   ("story", dict(biz="contractor", h="Know who it is before you say hello.", lede="Ridgeway Builders does remodels. Nate, the owner, is on a site most of the day. This is what's behind his calls.", bg="slate", steps=[
-    ("The name and the job", "Someone from the Moreno bath calls. Nate sees grout and seal is on for today and the deposit's paid. He's not guessing which bathroom it is.", "Customers", "open"),
+    ("The name and the job", "Someone from the Moreno bath calls. Nate opens the record and sees grout and seal is on for today and the deposit's paid. He's not guessing which bathroom it is.", "Customers", "open"),
     ("Every call and text before this one", "Carla Whitfield's thread has her first message, the estimate and the follow-up. He can catch up while it rings.", "Inbox"),
     ("Straight to the work", "“When are you coming?” is on this screen. Nobody has to call the office and call back.", "Jobs"),
     ("Pick who gets a phone", "Luis can take work calls without being able to listen to everyone else's. You set that for each person, and it takes one switch.", "Team")])),
@@ -39,13 +39,13 @@ P = dict(
          ["An app to download", "Your phone's own", "Yes, and that's better if you live on the phone", "No, it opens in the browser"],
          ["Talk time", "Your cell plan", "Included in the US and Canada, under a fair use policy", "1,000 minutes for the team, then 2.5¢"],
          ["Jobs, estimates and invoices", "Somewhere else", "Another program", "Same screen as the call"],
-         ["Add a seventh person", "Nothing", "$33 more a month", "Nothing"]],
+         ["Add a fourth person", "Nothing", "$33 more a month", "Nothing"]],
    note="We make the last column. If you already have a CRM you like and only want a work number, buy Quo. If you'd be paying for both, read [[/business-phone/crm-with-calling|CRM with calling]].",
    src=[("Quo prices", "https://www.quo.com/pricing"), ("Quo's iPhone app", "https://apps.apple.com/us/app/quo-formerly-openphone/id1241817309")])),
  ],
  faq=[
   ("What is the cheapest way to have a business phone number?", "A single-person plan with a phone company. Quo's Starter was $19 a month, or $15 billed yearly, on December 26, 2026. Ours starts at $198 because the CRM comes with it. We go through the choices on [[/business-phone/business-phone-number|getting a business number]]."),
-  ("Is there a free virtual phone number for businesses?", "There are free numbers meant for one person, and some have rules about business use. Read those before you paint one on a truck. A free number you lose is an expensive one."),
+  ("Is there a free virtual phone number for businesses?", "There are free numbers meant for one person, and some have rules about business use. Read those, and find out who keeps the number if you stop, before you paint one on a truck."),
   ("What is the best small business phone system?", "If you're on the phone all day, one with unlimited calls and an app you download. If most of your calls are about a job, one that opens the job. We put [[/business-phone/small-business-phone-system|four phone systems side by side]]."),
   ("Do I have to keep the browser open for it to ring?", "To ring in the browser, yes. That's why most people in the field have calls ring their cell instead. The number, the history and the texts stay in the app either way."),
   ("Will customers ever see my personal number?", "Only if you dial them from your own keypad or text them from your own messages. Calls and texts you start in the app show the business number."),

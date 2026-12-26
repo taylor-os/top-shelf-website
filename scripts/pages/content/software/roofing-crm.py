@@ -10,7 +10,7 @@ P = dict(
  body=[
   ("story", dict(biz="roofing", h="Shingles in Glenn's back yard.", lede="Glenn Avery and Highline Roofing are made up. The night the wind came through isn't hard to picture.", steps=[
     ("8:18 PM, he calls and it gets picked up", "With the phone line on, the AI receptionist takes it down: two stories, roof about 12 years old, no leak he can see, home after 3. Trish texts him in the morning and offers 3:30.", "Inbox"),
-    ("Trish finds him a ladder", "Brent does inspections, and his last stop is over by 1:30. The tear-off in Allen stays where it is, with Eli on it all day.", "Schedule"),
+    ("Trish finds him a ladder", "Brent does inspections, and his last stop is over by 1:30. The tear-off in Allen stays where it is, with Eli on it until 1:00.", "Schedule"),
     ("Tomorrow already has the paperwork on it", "“Write up the inspection,” 10:00 AM, with Glenn's name. It sits right under day two of the Marlow roof.", "Jobs", "Tomorrow"),
     ("Then he joins the people deciding", "Three estimates are open, $41,690 between them. The oldest one has already had its follow-up, and nobody at Highline had to remember it.", "Estimates")])),
   ("answer", dict(h="What does CRM mean in roofing?", ps=[
@@ -23,11 +23,11 @@ P = dict(
     ("Tag it “waiting on adjuster”", "Every other Friday, send one text or email to everyone with that tag: have you heard anything yet? The replies come back to each address."),
     ("Put the adjuster on the record", "Name, number and the day they're coming out. If Brent ought to be there, book it like any other visit."),
     ("Photos that hold up later", "Each slope, the vents, the soft metal, a wide shot with the house number. They stay on the job, so June's pictures are there in October."),
-    ("Found more under the shingles?", "Send an add-on estimate from the job with the photo of the bad decking. It joins the job when the homeowner approves it."),
-    ("Deposit first, balance after the magnet sweep", "Text a link for each. If the balance runs late, one reminder goes out by itself."),
+    ("Found more under the shingles?", "Text them the photo of the bad decking, then send an add-on estimate from the job. It joins the job when the homeowner approves it."),
+    ("Deposit first, balance after the magnet sweep", "Email a link for each, or text it with the phone line. If the balance runs late, one reminder goes out by itself."),
     ("Write the estimate once", "Keep your prices per square in the price book. If you're still on paper, our [[/templates/roofing-estimate-template|free roofing estimate]] shows which lines to have.")])),
   ("texts", dict(who="Highline Roofing", h="Ten weeks from hail to tear-off.", lede="One follow-up goes out by itself three days after the estimate, and so does the day-before reminder. The weeks in between are Trish, working from the list of open estimates.", msgs=[
-    ("wh", "Week 1"), ("us", "Hi, it's Trish at Highline. Your roof estimate has both options and all 14 photos. **View your estimate**"), ("me", "Got it. Filing with insurance first"),
+    ("wh", "Week 1"), ("us", "Hi, it's Trish at Highline. Your roof estimate has both options. I'll text you the photos next. **View your estimate**"), ("me", "Got it. Filing with insurance first"),
     ("wh", "Week 4"), ("us", "Any word on when the adjuster is coming? Brent can meet them there."), ("me", "Thursday at 2!"), ("us", "He'll be there."),
     ("wh", "Week 8"), ("me", "They approved it. Took long enough"), ("us", "Glad to hear it. Here's the estimate again. Pick your option and we'll order shingles."), ("wh", "Week 10"), ("us", "Tear-off is tomorrow, between 7:00 and 8:00. Please move cars out of the driveway tonight.")],
     list=["Two options on one link, so nobody asks for a second estimate.", "Every message is on the address, so whoever picks up the phone knows the story."])),

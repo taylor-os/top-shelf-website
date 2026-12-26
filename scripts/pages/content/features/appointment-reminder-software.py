@@ -26,9 +26,9 @@ P = dict(
     ("wh", "Thursday, 11:00 AM"), ("us", "Hi Denise, this is Lumen Wellness: your Cut & blowout with Tess is Friday at 11:00 AM. Reply CONFIRM, or change it here: **Your visit**"), ("me", "Confirm"), ("us", "Thanks, Denise. You're confirmed for Friday at 11:00 AM."),
     ("wh", "Friday, 9:00 AM"), ("us", "See you soon, Denise! Cut & blowout with Tess, Friday at 11:00 AM."), ("me", "Can't wait. See you at 11!")],
     list=["Kayla's visit stays marked not confirmed. Somebody calls her at four, before the slot is worth nothing.", "Deposits do more than reminders for the clients who keep doing this. You can turn those on too."])),
-  ("story", dict(biz="plumbing", h="Same idea, with a van.", lede="Nobody is late to a house call but you. What you're heading off is a locked gate and an empty driveway.", steps=[
+  ("story", dict(biz="plumbing", h="Same idea, with a van.", lede="Here you're trying to avoid a locked gate and an empty driveway.", steps=[
     ("It's already switched on", "Appointment reminder, 9 AM the day before. On this sample, nine went out on Monday. You'd only come here to change the words or turn it off.", "Automations"),
-    ("The questions come back early", "Priya wrote to ask if 8:00 was still good for the drain. She asked at 7:10 AM, and not while Terrell was standing on her porch.", "Inbox", "list"),
+    ("The questions come back early", "Priya wrote to ask if 8:00 was still good for the drain. She asked at 7:10 AM, before Terrell had left for her house.", "Inbox", "list"),
     ("Move it before the truck does", "On a computer, drag the visit to another time or another plumber. The customer can be told with a text, and the crew sees the change.", "Schedule")])),
   ("answer", dict(h="What is the best software for appointment reminders?", ps=[
     "The one that's already holding your calendar. A reminder app that sits beside your schedule has to be told every time a visit moves, and the day somebody forgets is the day it reminds a client about the wrong time.",
@@ -44,7 +44,7 @@ P = dict(
          ["A phone line your team calls from", "No. Plus adds a number, but you can't call out on it", "Included in the $198"],
          ["Who should pick it", "One person, one chair", "A team that wants calls, texts and the calendar together"]],
    src=[("Square Appointments pricing", "https://squareup.com/us/en/appointments/pricing")])),
-  ("calc", dict(h="Reminders, the calendar and the line.", lede="Say you see 50 people a day, five days a week. At two texts each, that's about 2,000 a month, which is all the line includes. Extra texts are 1.5¢.", people=8, on=["phone"])),
+  ("calc", dict(h="Reminders, the calendar and the line.", lede="Say you see 50 people a day, five days a week. At two texts each, that's about 2,150 a month, a little more than the 2,000 the line includes. Extra texts are 1.5¢.", people=8, on=["phone"])),
  ],
  faqh="About reminders",
  faq=[

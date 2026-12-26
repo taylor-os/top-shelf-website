@@ -63,6 +63,6 @@ P = dict(
   ("Can it call the leads I buy?", "No, it only answers. Load bought names from a spreadsheet and your team calls or texts them from the same app. Make sure you have permission to contact them."),
   ("What does an answering service for solar cost?", "With us it's $99 for the CRM and $99 for the phone line. That's up to 10 people and 250 AI minutes, then 10¢ a minute. See [[/pricing.html|every price]]."),
   ("Do callers hang up when they hear AI?", "Some do. Check your call list after two weeks. You can also have it answer only [[/business-phone/after-hours-answering-service|after hours]], and take the daytime calls yourselves."),
-  ("What if we don't get many calls yet?", "Then start with [[/business-phone/missed-call-text-back|a text back to missed callers]] and a better website.")],
+  ("What if we don't get many calls yet?", "Then start with [[/business-phone/missed-call-text-back|a text back to callers who leave a voicemail]] and a better website.")],
  more=["/business-phone/ai-receptionist-for-small-business", "/business-phone/missed-call-text-back", "/business-phone/ai-receptionist-cost", "/software/home-service-crm", "/business-phone/after-hours-answering-service", "/answering/electrician-answering-service"],
  close=dict(h="Answer the next one at 7:20 PM.", p="Tell us where you install and who does your surveys. We'll set up the line and the fields you need, then send you a demo."))

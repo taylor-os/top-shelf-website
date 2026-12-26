@@ -10,7 +10,7 @@ P = dict(
  body=[
   ("table", dict(h="Twelve checks, and how we did.", lede="Take this list to any service business CRM you're looking at. We grade ourselves first.", us=0, bg="slate",
    cols=["Ours", "Why you'd care"],
-   rows=[["1. New requests stay on a list until someone deals with them", "**Yes**", "Most lost work was never turned down. It was forgotten"],
+   rows=[["1. New requests stay on a list until someone deals with them", "**Yes**", "Most lost work is a request somebody forgot about"],
          ["2. It asks how they found you", "**Yes**, with a report", "You'll know which ad to stop paying for"],
          ["3. Quiet estimates get a nudge", "**Yes**, once, after three days", "A second nudge should come from a person"],
          ["4. Customers approve from a link", "**Yes**, with a typed signature", "No printer, no “I never agreed to that”"],

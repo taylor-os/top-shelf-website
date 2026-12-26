@@ -18,7 +18,7 @@ from pathlib import Path
 HERE, ROOT, SITE = Path(__file__).parent, Path(__file__).resolve().parents[2], "https://www.topshelfsolutions.io"
 LIVE = "--live" in sys.argv
 TODAY = datetime.date.today().isoformat()
-TEL = '<a class="btn ghost" href="tel:+14698333033">Call or text <span class="s-num">(469) 833-3033</span></a>'
+TEL = '<span class="btn ghost s-ct"><a href="tel:+14698333033">Call</a> or <a href="sms:+14698333033">text</a> <a class="s-num" href="tel:+14698333033">(469)&nbsp;833-3033</a></span>'
 HUBS = {  # folder: name in the breadcrumb, title, headline, first lines, product page, what the group links say
     "software": ("Software", "CRM and scheduling software by trade | Top Shelf", "One CRM, set up for your trade.", "Pick your trade or the job you need done. Every page has a working sample you can click through, with no form to fill out.", "/crm.html", "Software for other trades"),
     "answering": ("Answering", "Call answering by trade | Top Shelf", "Hear what your callers would hear.", "Pick your trade to see sample calls and the message your team gets after each one.", "/phone.html", "Call answering for other trades"),
@@ -244,7 +244,7 @@ def thread(b, p):
     ls = "".join(f"<li>{t(x)}</li>" for x in b.get("list", []))
     copy = top(b) + (f'<ul class="s-rows h-rv" style="grid-template-columns:1fr;margin-top:30px">{ls}</ul>' if ls else "")
     if not p.get("phone"):  # no text leaves an account without a phone line
-        copy += '<p class="s-note">' + ("Texting customers takes the CRM and the phone line, $99 a month each." if p.get("want") == "website" else "Shown with the phone line on, $99 a month more." + ("" if p.get("trade") in INDUSTRY else " Without it, invoices, reminders and follow-ups go by email.")) + "</p>"
+        copy += '<p class="s-note">' + ("Texting customers takes the CRM and the phone line, $99 a month each." if p.get("want") == "website" else "Shown with the phone line on, $99 a month more.") + "</p>"
     return f'<div class="s-txt{" fl" if b.get("flip") else ""}" style="margin:0 auto"><div>{copy}</div>{ph_}</div>'
 
 
@@ -274,9 +274,7 @@ def calc(b, p):
         left = f'<label>People on your team<output></output><input type="range" name="people" min="1" max="25" value="{b.get("people", 5)}"></label><label class="k"><input type="checkbox" name="phone"{ck("phone")}><span>Add a phone line for the whole team, $99 a month</span></label><label class="k"><input type="checkbox" name="books"{ck("books")}><span>Add LedgerPro bookkeeping, $50 a month</span></label><label class="k"><input type="checkbox" name="site"{ck("site")}><span>Add a website, $499 one time</span></label>'
         li = '<li data-l="crm"><span>Top Shelf CRM</span><b></b></li><li data-l="phone"><span>Phone line</span><b></b></li><li data-l="books"><span>LedgerPro</span><b></b></li><li data-l="site"><span>Website</span><b></b></li>'
         base, unit = 99 + 99 * ("phone" in c) + 50 * ("books" in c), "a month" + (", plus $499 once" if "site" in c else "")
-    fine = {"calls": "The line also includes 1,000 talk minutes and 2,000 texts a month. Past that it's 2.5¢ a talk minute and 1.5¢ a text. 26 or more people, call for pricing.", "site": "We go over hosting with you before you buy. The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25.", "crew": "Only people who log in count. 26 or more, or more than one location: call for pricing. Any text to a customer, automatic or typed, uses the phone line. Without it, invoices, reminders and follow-ups go by email. A phone line includes 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes a month, then 2.5¢, 1.5¢ and 10¢."}[k]
-    if p.get("trade") in INDUSTRY:  # only home services accounts send those by email
-        fine = fine.replace(" Without it, invoices, reminders and follow-ups go by email.", "")
+    fine = {"calls": "The line also includes 1,000 talk minutes and 2,000 texts a month. Past that it's 2.5¢ a talk minute and 1.5¢ a text. 26 or more people, call for pricing.", "site": "We go over hosting with you before you buy. The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25.", "crew": "Only people who log in count. 26 or more, or more than one location: call for pricing. Any text to a customer, automatic or typed, uses the phone line. A phone line includes 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes a month, then 2.5¢, 1.5¢ and 10¢."}[k]
     return f'<div class="s-calc" data-k="{k}"><div>{left}</div><div class="s-tot"><p>Your price</p><p class="n" aria-live="polite">${base}</p><p class="u">{unit}</p><ul>{li}</ul><a class="btn" href="/contact.html?want={p.get("want", "crm")}{ind(p)}#c-move">{"Get a website" if p.get("want") == "website" else "Get my demo"} <span aria-hidden="true">→</span></a></div></div><p class="s-note">{fine}</p>'
 
 

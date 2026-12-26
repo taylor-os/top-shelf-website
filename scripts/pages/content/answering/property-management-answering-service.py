@@ -45,7 +45,7 @@ P = dict(
     "If you want somebody to phone your plumber at midnight or explain the lockout policy, hire people. Ours won't make outgoing calls for you.",
     "## Applicants",
     "It asks an applicant the same things it asks everyone: name, need, number and a good time. It doesn't screen people, and it won't tell them they qualify."],
-   box=dict(h="After every call you have", li=["A summary on that person's record", "A request your office can act on", "A task to call them back", "The time of the call, in case anyone asks later", "An alert to the people you named"]))),
+   box=dict(h="After every call you have", li=["A summary on that person's record", "What they need, in a line or two", "A task to call them back", "The time of the call, in case anyone asks later", "An alert to the people you named"]))),
   ("story", dict(biz="property", h="From Tonya's ceiling to the owner's bill.", lede="This is a sample we made for a management company. It isn't ready-made. We set yours up around your buildings, still $99.", steps=[
     ("Tonya's message is waiting", "Unit, building and entry note, with every text you send her after that.", "Inbox"),
     ("It joins today's work orders", "Water heater in 204, a jammed disposal in unit 11, a dead outlet in 118. Each one shows who has it.", "Work orders"),

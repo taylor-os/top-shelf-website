@@ -9,7 +9,7 @@ P = dict(
   price="**Ours is $99 a month** for up to 10 people. Text reminders take the phone line, $198 together.", note="Read December 26, 2026, from squareup.com and vagaro.com. Regular prices.",
   pick=[dict(h="Square makes sense if", price="$0 a month on Free, $49 on Plus", p="You're starting out, you sell things besides services, or your clients show up. You pay only when a card runs."),
         dict(h="Vagaro makes sense if", price="$60 a month for four calendars", p="You want software made for beauty businesses, with a marketplace listing, and you take enough in cards for its lower rate to pay you back."),
-        dict(us=True, h="Ours makes sense if", price="$99 a month for 1 to 10 people", p="You have renters and employees under one roof, or you want the color notes, commission and rent set up for you.")]),
+        dict(us=True, h="Top Shelf makes sense if", price="$99 a month for 1 to 10 people", p="You have renters and employees under one roof, or you want the color notes, commission and rent set up for you.")]),
  body=[
   ("answer", dict(h="Is there anything better than Square?", ps=[
     "**For one person who doesn't want a monthly bill, probably not.** Free has an online booking site, reminders and unlimited staff calendars.",
@@ -33,17 +33,17 @@ P = dict(
          ["Being found by new clients", "No marketplace on the page we read", "Same", "Vagaro Marketplace listing. We read no per-client commission", "No marketplace"],
          ["Texting offers", "No", "500 texts, then 3¢", "$20 a month for 1,000", "With the phone line, 2,000 texts"],
          ["Trial", "It's free", "30 days", "30 days", "No trial"]],
-   note="Read December 26, 2026. Top Shelf belongs to us. If you take Vagaro's free card reader and stop processing with it inside 12 months, there's a $150 fee.",
+   note="Read December 26, 2026. Top Shelf belongs to us. If you take Vagaro's free card reader and stop processing with it inside 12 months, there's a $150 fee. New Vagaro customers were offered $23.99 a month for six months, and we used the regular price.",
    src=[("Square Appointments pricing", "https://squareup.com/us/en/appointments/pricing"), ("Square Appointments", "https://squareup.com/us/en/appointments"), ("Vagaro pricing", "https://www.vagaro.com/pro/pricing"), ("Vagaro plans and add-ons", "https://support.vagaro.com/hc/en-us/articles/22781768988187-Vagaro-Plans-Pricing-and-Premium-Features"), ("Vagaro card rates", "https://support.vagaro.com/hc/en-us/articles/115000595607-United-States-Credit-Card-Processing-Rates-and-Fees"), ("Vagaro import", "https://support.vagaro.com/hc/en-us/articles/18977260420123-Import-Your-Clients-Information"), ("Square export help", "https://squareup.com/help/us/en/article/7871-export-card-on-file-to-third-party-payment-processors"), ("GlossGenius plans", "https://glossgenius.help/articles/glossgenius-pricing-and-subscription-plans"), ("Square reviews on PissedConsumer", "https://square.pissedconsumer.com/review.html")])),
   ("table", dict(h="A $20,000 month, cards and software together.", lede="250 tickets at $80, all paid at the desk.", bg="night",
    cols=["Square Free", "Square Plus", "Vagaro"],
    rows=[["Card fees", "$557.50", "$537.50", "$515.50, with its $10 fee"], ["Software for four", "$0", "$49.00", "$60.00"], ["What leaves your account", "$557.50", "$586.50", "$575.50"]],
    note="Free wins at this size. With $80 tickets, Vagaro passes it at about $27,000 a month. If you need no-show fees, compare Vagaro with Plus, and Vagaro is $11 less here. It also passes along card network fees that vary, which we couldn't add in.")),
   ("story", dict(biz="salon-spa", h="Look over a front desk that runs on ours.", lede="Harper owns Lumen Wellness, which we invented. Everything on the screen is a sample.", steps=[
-    ("Who hasn't confirmed, who's due", "Kayla and Denise haven't said yes to tomorrow. Rachel is eight weeks out from her root touch-up. Harper sees both before her first client sits.", "Today", "Waiting on you + Due back"),
+    ("Who hasn't confirmed, who's due", "Kayla and Denise haven't said yes to tomorrow. Rachel is eight weeks out from her root touch-up. Confirming by text takes the phone line, $99 more.", "Today", "Waiting on you + Due back"),
     ("Close out Olivia", "Balayage, toner, bond treatment, blowout. Take the card, pick the tip, send the receipt.", "Checkout"),
     ("Remember Mei's birthday", "It's tomorrow, and her record says so. Notes, photos and formulas stay with the client when a stylist leaves.", "Clients")])),
-  ("rows", dict(h="What we have that they'd charge for, and the reverse.", lede="We're the smallest name on this page, so here's both sides.", rows=[
+  ("rows", dict(h="Two things we do for salons, and two of theirs.", lede="We didn't read how Square or Vagaro handle booth rent or standing visits, so ask them about the first two.", rows=[
     ("Ours: booth rent", "Set each renter's rent by the week or month. Their client list stays private from the rest of the shop."),
     ("Ours: standing appointments", "Every 1 to 12 weeks, booked ahead by you, for the regular who always wants Thursday."),
     ("Theirs: room and chair booking", "Square Premium assigns rooms, chairs and stations. We schedule people, and don't track the chair."),

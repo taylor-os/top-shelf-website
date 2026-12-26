@@ -24,7 +24,7 @@ P = dict(
                 ("What the customer told you", "Write their words. “Door isn't sealing” is worth more to a tech than “door issue,” and it settles the argument later about what you were called for."),
                 ("Who to ask for on site", "The person who called often isn't the person standing there. Put a name and a cell number for whoever opens the door."),
                 ("What was done", "Say the part, the place and the reading after. “Replaced gasket, cooler at 38” holds up. “Fixed cooler” doesn't."),
-                ("Still to do", "This is the line most forms leave off. It's where your next job is sitting."),
+                ("Still to do", "A lot of forms leave this line off, and it's where your next job is sitting."),
                 ("Parts and labor on their own lines", "Customers question one lump number. They rarely question a $142 gasket and an hour and a half of labor."),
                 ("The signature", "Get it before you load the truck. A signed total means nobody has to remember what was agreed to in the parking lot."),
             ])),
@@ -39,7 +39,7 @@ P = dict(
             box=dict(h="On this template", li=["Customer, address and site contact", "Date and arrival window", "Parts and labor that total themselves", "What they said, what you did, what's left", "Lines for two signatures", "An approval sentence you can reword"]))),
         ("story", dict(
             h="The same job when it isn't on paper",
-            lede="This sample company runs the cooler door job, and five others, off one screen. Pick a step.",
+            lede="This sample company runs the cooler door job, and six others, off one screen. Pick a step.",
             biz="maintenance",
             steps=[
                 ("The call turns into a work order", "The address, the contact and what they said are typed once. After that, nobody rewrites them on a clipboard.", "Work orders"),

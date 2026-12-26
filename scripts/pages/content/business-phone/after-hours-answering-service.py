@@ -44,7 +44,7 @@ P = dict(
    box=dict(h="Who gets told, and how", li=["You choose the people who get the alert", "It comes through the app and by email", "It comes by text too, once your line is approved for texting", "A call-back task waits until somebody does it", "The caller hears that someone will call back, with no time promised"]))),
   ("texts", dict(who="Copperline Plumbing", flip=True, h="Nadine, the next day.", lede="The AI's job ended with the message. From here on she hears from people.", msgs=[
     ("wh", "Wednesday, 7:10 AM"), ("us", "Morning Nadine, Gus at Copperline. Sounds like the shower drain. Ruben can come at 1:00 and open it up from below. OK to cut a small square of ceiling?"), ("me", "Yes, it's stained anyway. 1 is good"),
-    ("wh", "12:48 PM"), ("us", "Ruben is on the way and will be there soon."), ("wh", "3:20 PM"), ("us", "All fixed. Your invoice is here. **View and pay**"), ("me", "Paid! Kids are thrilled, sort of")])),
+    ("wh", "12:48 PM"), ("us", "Hi, Ruben from Copperline Plumbing is on the way and will be there soon."), ("wh", "3:20 PM"), ("us", "All fixed. Your invoice is here. **View and pay**"), ("me", "Paid! Kids are thrilled, sort of")])),
   ("calc", dict(k="calls", calls=40, mins=3, people=5, bg="slate", h="Price it on your night calls only.", lede="If your team answers all day, count only what comes in after closing, on weekends and on holidays.")),
  ],
  faq=[

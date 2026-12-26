@@ -20,7 +20,7 @@ P = dict(
     "Texting someone who wrote to you, or who gave you their number so you could, is ordinary business. Blasting people who never asked is where the fines are. Get a yes before you send offers, keep a note of it, and when somebody says stop, stop. A lawyer can tell you what your state adds.",
     "## Why do people turn on RCS?",
     "It's a newer kind of texting between cell phones, with sharper photos and a little “typing” sign. Don't plan your business around it. Plain texts and pictures reach every phone your customers own, and that's what ours sends."],
-   box=dict(h="What you can send", li=["Plain texts, any time you're approved", "Up to 5 photos or PDFs at once, 5 MB each", "Estimates and invoices, as a link", "A text to one tag, like every salt pool", "Up to 1,000 customers in one send", "A reply the AI drafts, after you've read it"]))),
+   box=dict(h="What you can send", li=["Plain texts, once you're approved", "Up to 5 photos or PDFs at once, 5 MB each", "Estimates and invoices, as a link", "A text to one tag, like every salt pool", "Up to 1,000 customers in one send", "A reply the AI drafts, after you've read it"]))),
   ("steps", dict(h="Getting approved to text.", bg="brown", steps=[
     ("You fill in one form", "Legal name, tax ID, address, website, and what you'll text about. It has to match your tax papers. A nickname on the form is a common reason for a no."),
     ("We file it", "Phone carriers want to know who's behind a business number before they pass its texts along. We send it in and don't charge for it."),
@@ -50,7 +50,7 @@ P = dict(
   ("Is double texting a red flag?", "On a date, ask your friends. For a business, one follow-up a day or two later is fine and often gets the answer. Three in a row with no reply is where people block you."),
   ("Can I stop an employee from seeing every text?", "You choose who gets texting at all. Anyone with it can open the customer threads, so don't put anything in there you wouldn't say in front of the crew."),
   ("Will AI answer my texts?", "There's a button that writes a reply for you to check, change and send. Nothing goes out from that button until a person presses send."),
-  ("What if someone calls and I'd rather text?", "Turn on [[/business-phone/missed-call-text-back|missed call text back]]. Callers you miss get a text from the same number, and their answer lands in the thread."),
+  ("What if someone calls and I'd rather text?", "Turn on [[/business-phone/missed-call-text-back|missed call text back]]. When you miss a customer, or a new caller who leaves a voicemail, they get a text from the same number. Their answer lands in the thread."),
   ("Can I just use my cell for this?", "With ten customers, sure. It falls apart when you're sick, or when a second person needs to know the gate code. More on that at [[/business-phone/business-phone-app|using your own cell for work]].")],
  more=["/business-phone/missed-call-text-back", "/features/text-to-pay", "/features/appointment-reminder-software", "/business-phone/business-phone-number", "/business-phone/business-phone-app", "/answering/pool-service-answering-service"],
  close=dict(h="Text us at (469) 833⁠-⁠3033.", p="That's our own business number. Ask us anything this page left out, or fill out the form and we'll call you."))

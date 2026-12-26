@@ -5,8 +5,8 @@ P = dict(
  desc="Electrician web design that treats a tripped breaker and a panel upgrade differently. Custom site, $499 one time, with permits and prices explained. See a sample.",
  hero=dict(kind="site", site="electrician",
   h1="Electrician web design for panels and dead outlets.",
-  lede="Half your visitors have a breaker that won't stay on. The other half are pricing a panel because a car charger is on its way. They look alike in a search box, and they need different things from your site.",
-  price="**$499 one time.** You hold the site. You pay the host. We don't bill you monthly."),
+  lede="Some of your visitors have a breaker that won't stay on. Others are pricing a panel because a car charger is on its way. They look alike in a search box, and they need different things from your site.",
+  price="**$499 one time.** You own the site and pay the host, and we don't bill you monthly."),
  body=[
   ("table", dict(h="A service call and a project, side by side.", lede="Mix them on one page and you'll bore one and scare the other.", bg="brown",
    cols=["Something quit working", "They're planning a project"],
@@ -37,8 +37,8 @@ P = dict(
    note="Sample prices from a made-up company. Use your own, and say the final number depends on what you find behind the cover.")),
   ("texts", dict(who="Brightpath Electric", flip=True, h="Leah's charger circuit, start to finish.", lede="With the [[/software/crm-for-electrician|electrician CRM]] and the phone line, a form about a charger turns into a visit, an approved price and a job, all from the office number.", msgs=[
     ("wh", "Wednesday"), ("us", "Hi Leah, Neil at Brightpath. For the charger, is your panel in the garage, and is there room for a double breaker?"), ("me", "Garage, yes. Two empty slots at the bottom I think"),
-    ("us", "That's what we need to know. Here's the price for a 60 amp circuit, permit included. **View and approve**"), ("me", "Approved! When?"), ("us", "Diego has Tuesday at 7:30. I'll file with the city today."),
-    ("wh", "Tuesday, 7:20 AM"), ("us", "Diego is on the way and will be there soon."), ("me", "Gate code is 4410 for the charger")],
+    ("us", "That's what we need to know. Here's the price for a 60 amp circuit, permit included. **View and approve**"), ("me", "Approved! When?"), ("us", "Hannah has Tuesday at 7:30. I'll file with the city today."),
+    ("wh", "Tuesday, 7:20 AM"), ("us", "Hannah is on the way and will be there soon."), ("me", "Gate code is 4410 for the charger")],
     list=["Panel size, permit status and gate code sit on the customer's record, in fields we add for you.", "Materials and labor come from your own price list.", "Photos of the finished panel stay with the job, ready for the website."])),
   ("story", dict(site="home", bg="slate", h="When electrical is one of three trades.", lede="Everline is a sample company that also does plumbing and air. If that's you, borrow from this one.", steps=[
     ("Electrical keeps its own card", "Panels, rewiring, lighting, chargers and generators are listed under it. The AC customers never have to see the word amp.", "#services"),
@@ -50,7 +50,7 @@ P = dict(
   ("Is AI replacing electricians?", "It isn't pulling wire through a 1986 attic. It is answering the questions your customers used to ask you, so your site needs to say things a chatbot can't: your prices, your cities, your work."),
   ("Do I need separate pages for EV chargers and generators?", "If you want more of either, yes. Someone who types “generator installer” is ready to spend, and a page on generators, with one you put in, is a better answer than a line in a list."),
   ("Can people upload a panel photo to the form?", "Some shops want that and some would rather get it by text. Tell us which when we talk, and we'll say whether an upload fits in your build."),
-  ("Can we look for apprentices on the site?", "A short page with the pay range, the hours and who trains them can do it. Put a real name on it. It's cheaper to add now than to pay for a listing every time."),
+  ("Can we look for apprentices on the site?", "A short page with the pay range, the hours and who trains them can do it. Put a real name on it. It gives you somewhere to send people when you hear of a good one."),
   ("Do you do web design for electricians who only take commercial work?", "Yes, and that front page looks nothing like this one. Tenant finish-outs, service contracts, your bonding and a contact for bids. Leave the porch lights off that one."),
   ("What if my best work is inside a wall?", "Photograph the rough-in. Straight runs, labeled breakers and clean boxes are something homeowners can recognize as careful, even if they couldn't say why.")],
  more=["/software/crm-for-electrician", "/answering/electrician-answering-service", "/software/electrician-software", "/web-design/home-service-web-design", "/software/electrical-scheduling-software", "/web-design/contractor-web-design"],

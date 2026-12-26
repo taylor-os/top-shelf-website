@@ -12,9 +12,9 @@ P = dict(
     ("Are you taking patients?", "“New patients welcome” is in the first two lines, with the town and who you see: kids, parents, grandparents. If you're full, say that here and save everyone a call.", "[data-sec=hero]"),
     ("Do you take my plan?", "A full list on one page, stamped with the date somebody last checked it. The date is what makes people believe the list.", "[data-sec=strip]"),
     ("Can you handle what we need?", "Yearly checkups, sick visits, ongoing care. Under sick visits it says to call before ten and ask about today, which is how a real front desk runs.", "[data-sec=services]"),
-    ("What do I do before I come?", "Forms, parking, the patient portal, refills. Current patients use this part more than new ones, so it needs to be easy to find twice a year.", "[data-sec=area]"),
+    ("What do I do before I come?", "Forms, parking, the patient portal, refills. Current patients come back for this part too, so it needs to be easy to find twice a year.", "[data-sec=area]"),
     ("Can someone call me?", "Name, phone, and who needs a doctor. “My dad” is a complete answer.", "[data-sec=form]")])),
-  ("rows", dict(h="A page for each provider, written like a person.", bg="slate", lede="After the plan list, this is where new patients spend their time. They're choosing somebody to be honest with.", rows=[
+  ("rows", dict(h="A page for each provider, written like a person.", bg="slate", lede="Once they know you take their plan, they want to see who they'd be talking to. They're choosing somebody to be honest with.", rows=[
     ("A recent photo", "Taken in the office, in whatever they wear to work. If the picture is ten years old, the patient notices in the first minute."),
     ("Who they like to see", "Newborns, teenagers, people managing three prescriptions. It helps patients sort themselves before your desk has to."),
     ("Training, kept short", "School, residency, board certification, languages spoken. A list is fine here. Nobody reads it as a paragraph."),
@@ -43,7 +43,7 @@ P = dict(
   ("steps", dict(h="Get these together first.", bg="night", steps=[
     ("From the front desk", "The plan list, office hours, holiday closings, and the five questions they answer most. That's half the site."),
     ("From each provider", "A photo, a short bio, and the ages or conditions they see. We go over what each page needs on the call."),
-    ("From whoever handles compliance", "Your privacy notice and any wording you have to post. We place it where you tell us. Your practice approves every page before it's public.")])),
+    ("From whoever handles compliance", "Your privacy notice and any wording you have to post. We place it where you tell us. Have one person at the practice read every page before it goes public.")])),
  ],
  faqh="Clinic owners and managers ask",
  faq=[

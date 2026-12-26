@@ -8,7 +8,7 @@ P = dict(
   lede="A panel change is a day of work, a wait, and an hour with the inspector. Book both visits on one job, see who's off, and fill the gaps with outlets and fans while the city makes up its mind.",
   price="**$99 a month** for up to 10 people, apprentices included."),
  body=[
-  ("table", dict(h="A week that has room in it.", lede="Next week at Brightpath Electric, our sample shop. One panel, one generator, one person off, and Friday left loose on purpose.",
+  ("table", dict(h="A week that has room in it.", lede="Next week at Brightpath Electric, our sample shop. One panel going in, one generator, one person off, and Diego's Friday held open on purpose.",
    cols=["Diego, master", "Hannah, journeyman", "Marcus, apprentice crew"],
    rows=[["Monday", "Whitman panel, **inspection visit** 8 to 10. Then two service calls", "Three service calls. The 2:00 slot stays open", "Under-cabinet lights, Prosper"],
          ["Tuesday", "Quinn panel, **first visit**. Power off 8 to 4", "Service calls", "With Diego at Quinn's"],
@@ -17,14 +17,14 @@ P = dict(
          ["Friday", "Held for anything that failed inspection", "Hot tub circuit", "Small jobs from the waiting list"]],
    note="Bold ones are second visits, inspections and days off. Those go on the calendar first. Service calls fit around them.")),
   ("story", dict(biz="electrical", h="How a yes turns into two dates.", lede="Marta Quinn hasn't approved her $3,940 panel yet. Say she does tonight. This is where you'd go next.", steps=[
-    ("The approval makes the job", "Panel, surge protector, labor and permit are already priced line by line. She types her name and the job is created, waiting for a visit.", "Estimates", "open"),
+    ("She signs, you make the job", "Panel, surge protector, labor and permit are already priced line by line. She types her name, you press one button to make the job, and it waits for a visit.", "Estimates", "open"),
     ("Find a whole day", "A panel eats a crew's day. Today shows why: Diego's on one until 11, and Hannah and Marcus are carrying the short calls around him.", "Schedule"),
     ("Keep the permit where you can see it", "Leah's record shows how. City, status, panel, gate code. When the office calls to book the inspector, it's all in one spot.", "Customers", "open"),
     ("Drop small work into the holes", "Tomorrow has a hot tub at 8:00 and smoke detectors at 1:00. That leaves a late-morning gap for an outlet or a dimmer.", "Jobs", "Tomorrow"),
     ("Let the reminders do the nagging", "Customers hear from you the day before each visit, so somebody's home to let the inspector in.", "Automations")])),
-  ("texts", dict(who="Brightpath Electric", flip=True, h="What Marcus gets before breakfast.", lede="Techs can have the day's stops sent to them, the evening before or in the morning. The full visit, with photos and notes, is on their phone.", msgs=[
-    ("wh", "Tuesday, 6:15 AM"), ("us", "Marcus, 1 stop today. 8:00 to 4:00, Marta Quinn, panel upgrade, with Diego."), ("me", "Got it. Is the panel at the shop or hers?"), ("us", "Shop. 40 space, by the back door. Bring the surge protector too."),
-    ("wh", "Wednesday, 6:15 AM"), ("us", "Marcus, 2 stops today. 8:00 to 10:00, Joel Barnes, kitchen outlets. 10:30 to 12:30, Grant Avery, two ceiling fans.")],
+  ("texts", dict(who="Brightpath Electric", flip=True, h="What Marcus gets the night before.", lede="With the phone line, the next day's stops are texted to each tech at 9 PM, and today's go out at 8 AM. The full visit, with photos and notes, is on their phone.", msgs=[
+    ("wh", "Monday, 9:00 PM"), ("us", "Hi Marcus, here's tomorrow: 1 stop. 8:00 to 4:00, Marta Quinn, panel upgrade."), ("wh", "Tuesday, 6:50 AM"), ("me", "Got it. Is the panel at the shop or hers?"), ("us", "Shop. 40 space, by the back door. Bring the surge protector too."),
+    ("wh", "Tuesday, 9:00 PM"), ("us", "Hi Marcus, here's tomorrow: 2 stops. 8:00 to 10:00, Joel Barnes, kitchen outlets. 10:30 to 12:30, Grant Avery, two ceiling fans.")],
     list=["The stops go out by themselves. The answers about the panel are Neil, typing.", "He sees his own visits and nobody else's.", "If you change his day after that, he gets an alert."])),
   ("answer", dict(h="How do you schedule around an inspector?", ps=[
     "Don't promise the customer an inspection time. Promise a day, and tell them the city sets the hour. Book your own person for the whole window the city gives you, with something small nearby on either side.",
@@ -37,7 +37,7 @@ P = dict(
   ("rows", dict(h="Four habits that keep the week standing.", bg="brown", rows=[
     ("Days off go in first", "Enter vacations and working hours for each person. Book Hannah on her Thursday off and it says so before you save."),
     ("One slot a day belongs to nobody", "Leave a two-hour hole. By noon it'll belong to a dead kitchen. If it doesn't, call someone off the waiting list."),
-    ("Keep a list of small stuff", "Approved jobs without a visit wait in a tray next to the calendar. Dimmers, doorbells and exit lights live there until a gap opens."),
+    ("Keep a list of small stuff", "Jobs without a visit wait in a tray next to the calendar. Dimmers, doorbells and exit lights live there until a gap opens."),
     ("Don't stack two panels", "If Tuesday's runs over, Wednesday's customer is standing in a dark house. Put service work between them.")])),
   ("calc", dict(h="Everyone on the calendar, one bill.", lede="Master, journeyman, apprentice, the person in the office. They all count the same.", people=5)),
  ],

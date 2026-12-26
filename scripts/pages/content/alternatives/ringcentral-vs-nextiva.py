@@ -40,12 +40,12 @@ P = dict(
          ["80 calls, 5 minutes each", "$189", "$100", "$15 past the line"],
          ["200 calls, 3 minutes each", "$289", "$199", "$35 past the line"],
          ["How it's priced", "$39 with a phone plan, 100 minutes, then 50¢", "$100 for 100 conversations, then 99¢", "250 minutes, then 10¢"]],
-   note="Ours is cheaper for a reason. It takes a message and nothing more. Ask the other two what theirs will do on a call, because you may want the extra. More on that at [[/business-phone/ai-receptionist-cost|what an AI receptionist costs]].")),
+   note="Ours is cheaper for a reason. All it does is take a message. Ask the other two what theirs will do on a call, because you may want the extra. More on that at [[/business-phone/ai-receptionist-cost|what an AI receptionist costs]].")),
   ("story", dict(biz="maintenance", h="A 6:12 AM call, if the phone lived with the work.", lede="Tri-County Facility Services is made up. The cafe's cooler door isn't sealing, and nobody's in the office yet.", steps=[
     ("The message is typed out", "Walk-in door, 44 degrees inside, opens at 7, wants someone before lunch. Paul reads it with his coffee.", "Inbox"),
     ("Ike gets it at noon", "Hillcrest Cafe goes on Ike's list after the bookstore lamps. Paul texts the manager from the same thread.", "Work orders"),
     ("The bill goes to the number that called", "Nobody copies a phone number from a call log. The cafe is already a customer with an address.", "Invoices")])),
-  ("rows", dict(h="Reasons to buy a phone company's phone.", lede="We lose these. Go with one of the two above if any of them is you.", rows=[
+  ("rows", dict(h="Reasons to buy a phone company's phone.", lede="If any of these is you, go with one of the two above.", rows=[
     ("You're on the phone all day", "Our 1,000 minutes come to about nine a person each workday for five people. Our bill would reach RingCentral Core's $259 at 3,440 talk minutes, or its yearly $209 at 1,440."),
     ("You want phones on desks", "RingCentral rents them. Ours answers in a browser or on your cell."),
     ("You call other countries", "Get their international rates. Our line is meant for US customers."),
@@ -53,10 +53,10 @@ P = dict(
   ("calc", dict(k="calls", h="Your calls on our line.", lede="Set how many calls the AI would take and how long people talk. The total includes the CRM.", calls=80, mins=3, people=5, bg="slate")),
  ],
  faq=[
-  ("Who is RingCentral's biggest competitor?", "Of the companies we price, Nextiva comes closest: same kind of plan, nearly the same money. If you're a team of two or three, Quo undercuts both, and that's a [[/alternatives/quo-vs-ringcentral|separate comparison]]."),
+  ("Who is RingCentral's biggest competitor?", "Of the companies we price, Nextiva comes closest: same kind of plan, nearly the same money. If you're a team of two or three, Quo Starter is $19 a person, less than RingCentral Core or Nextiva Business, and that's a [[/alternatives/quo-vs-ringcentral|separate comparison]]."),
   ("What are the top 5 VoIP providers?", "We've only read three closely enough to talk about: RingCentral, Nextiva and Quo. A list of five from us would be two guesses. Price those three with your real headcount and you'll learn more than from a ranking."),
   ("Is Nextiva cheaper than RingCentral?", "On its smallest plan, yes. Nextiva Go is $15 a person, or $10 on a yearly plan, with 50 texts, and Nextiva pitches it at people working alone. On the plans with automatic recording they tie at $35 and $25."),
-  ("Which one sends more texts?", "Nextiva, on the plans a small team would buy: 500 a person on Business against 100 on RingCentral Advanced and 200 on Ultra. Neither number is for blasting a list. Nextiva says so on its price page."),
+  ("Which one sends more texts?", "Nextiva, on the plans a small team would buy: 500 a person on Business against 100 on RingCentral Advanced and 200 on Ultra. Nextiva's price page says its texts aren't for campaigns or bulk sending."),
   ("Do both of them lock me in?", "Both renew for another term as long as the first unless you give at least 30 days' notice, and both say you owe the rest if you leave a term early. Ours is month to month with 30 days' notice."),
   ("Can I use Top Shelf only for the phone?", "No. The line is a part of the CRM, so $198 is the least you'd pay. If you're happy with the software you book jobs in, buy a phone from one of these two."),
   ("What happens to our number if we switch?", "It comes along. Leave the current account open while we handle the transfer. The steps are on the [[/business-phone/business-phone-line|business phone line]] page.")],

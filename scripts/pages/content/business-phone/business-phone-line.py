@@ -35,11 +35,11 @@ P = dict(
   ("steps", dict(h="Keeping the number on your trucks.", steps=[
     ("Don't cancel anything yet", "Keep paying your current phone company until the number has moved. A number on a cancelled account is much harder to move."),
     ("We move it", "Give us the number and who it's with. We handle the move and the texting registration, and neither one costs extra."),
-    ("Call it from your cell", "Work on your greeting and who rings, test it, then make it live. Not ready to move? Start on a new number and decide later.")])),
+    ("Have it call you first", "Work on your greeting and who rings, have it ring your phone so you can hear it, then make it live. Not ready to move? Start on a new number and decide later.")])),
   ("calc", dict(h="Add people without adding phones.", lede="The line stays $99 when you hire. The CRM goes up once, when you pass 10 people.", people=5, on=["phone"])),
  ],
  faq=[
-  ("Who has the cheapest business phone line?", "Not us, if a number is all you want. Quo's Starter plan was $15 a person a month, paid yearly, when we read its site on December 25, 2026. Ours makes sense when you also need the CRM, or have enough people that paying for each one adds up."),
+  ("Who has the cheapest business phone line?", "Not us, if a number is all you want. Quo's Starter plan was $19 a person a month, or $15 billed yearly, when we read its site on December 26, 2026. Ours makes sense when you also need the CRM, or have enough people that paying for each one adds up."),
   ("What is the best small business phone service?", "If you spend hours a day on the phone, pick one with unlimited calls. If your trouble is messages getting lost between the phone and the job, pick one that's built into the software where you book. We priced four of them on [[/business-phone/small-business-phone-system|small business phone systems]]."),
   ("Can I get a business phone with my EIN?", "You don't buy ours with an EIN or a credit line. It's month to month. Texting is separate: phone carriers want businesses registered before they send texts, and we handle that with you."),
   ("Can I buy the phone line without the CRM?", "No. The line lives inside the [[/crm.html|CRM]], so the least you'd pay is $198 a month for the two."),

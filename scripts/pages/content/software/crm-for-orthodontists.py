@@ -19,7 +19,7 @@ P = dict(
          ["Not yet", "Sam, 8. The doctor said look again in a year", "Task twelve months out, so he isn't forgotten"]],
    note="Move the card when something changes. Your coordinator sees the whole board, and so can you.")),
   ("answer", dict(h="Doesn't our practice software already do this?", ps=[
-    "**It does the treatment. This does the maybe.** Practice software is made for people who have said yes: the schedule, the images, the treatment plan, the ledger. A parent who left the consult saying “we'll talk about it” is barely in there at all.",
+    "**Only for families who have started.** Practice software is made for people who have said yes: the schedule, the images, the treatment plan, the ledger. A parent who left the consult saying “we'll talk about it” is barely in there at all.",
     "An orthodontic CRM holds that in-between list. It knows the family's name and number, who sent them, what day they came in and what they were waiting on. It gives somebody in your office a reason to call on a certain Tuesday.",
     "## They run side by side",
     "The two aren't connected. Your front desk still books visits where they book them now, and types the family in once more when they start. For a list this short, that takes a minute. If you need one login for all of it, ask your practice software company what they sell for new-patient follow-up first."],
@@ -27,7 +27,7 @@ P = dict(
   ("rows", dict(h="Four reasons parents go quiet.", lede="An orthodontist CRM is only as good as the notes in it, and it's rarely the braces. Write down which one it is, because the next call is different for each.", rows=[
     ("The other parent wasn't in the room", "She has to explain it all at dinner and gets half of it wrong. Offer a ten-minute call with both of them, and put the time on the card."),
     ("They're getting a second opinion", "Good. Ask which day it is and set the task for the day after. You'd like to be the office that rang when they had two folders in front of them."),
-    ("The money needs a month", "A bonus, a new insurance year, an older sister finishing up. Take the date they gave you and call on it. Early feels pushy and late feels like you forgot."),
+    ("The money needs a month", "A bonus, a new insurance year, an older sister finishing up. Take the date they gave you and call on it. A week early feels pushy."),
     ("The kid doesn't want them", "Sixth grade is a hard year for a new smile. Ask if they'd like to come say hello with no exam, and leave the card in Deciding until they do.")])),
   ("steps", dict(bg="slate", h="Count one month of consults.", steps=[
     ("Write three numbers", "Say you saw 30 new families. Eighteen started and four told you no. These are example numbers, so use yours."),

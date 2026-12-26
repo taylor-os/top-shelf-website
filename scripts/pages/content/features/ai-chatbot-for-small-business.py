@@ -8,15 +8,15 @@ P = dict(
   lede="Ours is for home service companies only, and it needs our phone line. It chats on your website, writes down who wants what, and puts it in the CRM below for your team to call back.",
   price="**$198 a month**: the $99 CRM plus the $99 phone line, with the website chat included."),
  body=[
-  ("texts", dict(who="Northpoint Air", web=True, h="A Tuesday night chat, start to finish.", lede="Northpoint Air is a made-up heating and air company. Nobody in the office was awake for this one.", bg="slate", msgs=[
+  ("texts", dict(who="Northpoint Air", web=True, h="A Tuesday night chat, start to finish.", lede="Northpoint Air is a made-up heating and air company. The office had been closed for hours.", bg="slate", msgs=[
     ("wh", "9:20 PM, on a phone"), ("me", "is it bad if my ac outside unit is humming but the fan doesnt spin"), ("us", "That's worth having someone look at. Would you like us to set up a visit? If so, what's your full name?"), ("me", "Joel Ferris. how much is that gonna cost me"),
-    ("us", "Every job is different, so we don't give prices in chat. Someone can take a look and give you the exact price before any work starts. What's the address, with the ZIP?"), ("me", "2210 Tanager Ct, Allen 75013. cell is 469 555 0157"), ("us", "Is it OK if we text you at that number? You can say no."),
+    ("us", "Every job is different, so we don't give prices in chat. Someone can take a look and give you the exact price before any work starts. What's the address, with the ZIP?"), ("me", "2210 Tanager Ct, Allen 75013. cell is 469 555 0157"), ("us", "Can we text you at that number about your request? Reply STOP to opt out. Saying yes is not a condition of purchase. Is that OK?"),
     ("me", "yes thats fine. can someone come thursday morning"), ("us", "Here's what I have: Joel Ferris, 2210 Tanager Ct in Allen, outside unit hums and the fan won't spin, Thursday morning if possible. Is that right?"), ("me", "yep"), ("us", "Thank you, Joel. The office will be in touch soon.")],
-    list=["It asks one thing at a time and doesn't guess at the broken part.", "No number and no range, even if he pushes on price.", "A yes to texts is saved. A no is respected, and it doesn't ask again.", "He'd like Thursday. He hasn't been promised it.", "It reads everything back before saving. The request and the whole chat are then in the CRM."])),
+    list=["It asks one thing at a time and doesn't guess at the broken part.", "No number and no range, even if he pushes on price.", "The real texting question is a few lines longer, because texting rules call for the fine print. A yes is saved, and after a no it won't ask again.", "He'd like Thursday. He hasn't been promised it.", "It reads everything back before saving. The request and the whole chat are then in the CRM."])),
   ("rows", dict(h="What it says when it doesn't know.", bg="brown", lede="It answers from your hours, your service area, what you do and the notes you give it. Past that, it stops.", rows=[
     ("“Do you work on boilers?”", "If boilers aren't in your notes, it says someone from the office will follow up. It won't take a guess to be polite."),
     ("“Your competitor said $400. Is that fair?”", "It won't judge the price or point them anywhere else. It offers to have someone come look."),
-    ("“Are you a real person?”", "It says it's an AI and keeps helping."),
+    ("“Are you a real person?”", "It says it's an AI and goes on with its questions."),
     ("“It's really bad, I need someone now.”", "It tells them to call your number. A chat box is the wrong place to wait.")])),
   ("story", dict(biz="hvac", h="Then a person takes over.", lede="A chat request needs the same thing as an overnight call: somebody to act on it. Here's where that happens in the sample.", steps=[
     ("It's waiting in the morning", "Marisol's Today screen has a short list of who needs an answer. Chat requests come in with the calls and texts that need a reply.", "Today"),
@@ -34,7 +34,7 @@ P = dict(
    box=dict(no=True, h="It won't", li=["Give a price, a range or a ballpark", "Put a visit on your calendar", "Promise a day or a time", "Diagnose the problem", "Hand off to a live person in the chat window"]))),
   ("table", dict(h="What a few other chatbots charge.", lede="They aren't the same product, so read the second column too.", us=3, bg="slate",
    cols=["HubSpot customer agent", "Pipedrive LeadBooster", "Housecall Pro CSR AI", "Top Shelf"],
-   rows=[["Price", "50 credits for each conversation it resolves, which is 50¢ at the extra-credit rate", "From $32.50 a month per company, on top of Lite or Growth", "Its page gives no price. Ask", "$198 a month with the CRM and phone line"],
+   rows=[["Price", "50 credits for each conversation, which is 50¢ at the extra-credit rate", "From $32.50 a month per company, on top of Lite or Growth", "Its page gives no price. Ask", "$198 a month with the CRM and phone line"],
          ["Good fit for", "Teams on HubSpot with lots of support questions", "Sales teams that already use Pipedrive", "Home service shops on Housecall Pro", "Home service shops that want one app"],
          ["Worth knowing", "The Starter platform includes 500 credits a month, about 10 conversations", "It bundles a chatbot, live chat and web forms", "It handles calls and chats", "Takes requests only. A person sets the time"]],
    note="Read December 26, 2026. Top Shelf is our own product.",

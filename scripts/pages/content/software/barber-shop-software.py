@@ -35,7 +35,7 @@ P = dict(
    box=dict(h="In the barbershop setup", li=["Same-day line and check-in screen", "Online booking by barber, 14 days out", "Standing cuts", "Tips on card or cash", "Booth rent, weekly or monthly", "Commission by barber", "A review request after they pay"]))),
   ("rows", dict(h="Two barbers rent, one's on commission.", lede="Plenty of shops are three businesses with one pole out front. It handles that.", rows=[
     ("Renters stay their own boss", "Own login, own prices, own hours, own private clients. A renter can connect their own card account, so their money goes to them."),
-    ("Rent isn't an awkward talk", "It's charged weekly or monthly, on schedule. You're not counting twenties on a Friday."),
+    ("Rent shows up on schedule", "It's charged weekly or monthly. You're not counting twenties on a Friday."),
     ("Commission is added up for you", "See each barber's cuts, tiers and tips, then print what they're owed. You pay them however you do now."),
     ("The cut goes on the card", "“1.5 on the sides, scissor on top, square the back.” Add a photo. When his barber's out, the next one can match it.")])),
  ],

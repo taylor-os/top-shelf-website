@@ -24,7 +24,7 @@ P = dict(
   ("table", dict(h="Four ways contractors end up with a website.", lede="Ours is the last row. Check the first one before you spend anything.",
    cols=["What you pay", "Good if", "Watch for"],
    rows=[["**It came with your job software**", "Included. Jobber says a website comes with all of its plans", "You already pay for Jobber and want something up today", "Ask what happens to it if you change software"],
-         ["**You build it**", "$348 a year for Squarespace Core, paid up front", "You like fiddling with it, and it's raining", "Photos and words are on you"],
+         ["**You build it**", "$348 a year for Squarespace Core, paid up front", "You like fiddling with it, and it's raining", "You build it, and you're the one who fixes it"],
          ["**A platform builds it**", "$499 plus the Premium plan at WordPress.com", "Five basic pages will do, and your content is ready", "The plan renews every year"],
          ["**We build it**", "$499 once, plus hosting and your web address", "You want it designed around your work, and you want to own it", "It doesn't include a monthly search service"]],
    note="Read December 26, 2026. Regular prices. Top Shelf is our company.",
@@ -36,7 +36,7 @@ P = dict(
     ("Photos stay with the job", "The Moreno bath has a dozen, kept with the address and what's been paid, so the next picture for the website is easy to find. When a client adds work halfway through, that change order goes out as an add-on estimate for them to approve.", "Customers", "open")])),
   ("answer", dict(h="What makes a contractor's website believable?", ps=[
     "Details a fake company wouldn't bother with. Your license number if your state issues one, your insurance, the name of the person who shows up, the towns, and photos with your own sawhorses in them.",
-    "Homeowners have all heard about the guy who took the deposit and vanished. Say how yours works. “Half to order materials, the rest when you've walked it with me” is the most reassuring sentence you can put online, and it costs you nothing.",
+    "Homeowners have all heard about the guy who took the deposit and vanished. Say how yours works. “Half to order materials, the rest when you've walked it with me” answers the question before they have to ask it. Some states cap how much a contractor can take up front, so check yours before you post a number.",
     "## Say what you won't do",
     "No roofs, no gas lines, nothing under $200. A short “not our thing” list saves both of you a call, and it makes the rest easier to trust."],
    box=dict(h="Photos to take this week", li=["Your truck, clean, with the name showing", "You, on a job, not in a studio", "One room before you touch it", "The same room, same corner, finished", "Floor protection and plastic, mid-job", "A detail you're proud of, up close"]))),
@@ -46,7 +46,7 @@ P = dict(
  ],
  faqh="Contractors ask us these",
  faq=[
-  ("How much does it cost to pay someone to design a website?", "$499 from us, and you're done paying us for it. Other done-for-you prices start around there and go past $5,000. The [[/guides/how-much-does-a-website-cost|cost guide]] names names."),
+  ("How much does it cost to pay someone to design a website?", "$499 from us, and you're done paying us for it. WordPress.com charges $499 plus a yearly plan for a basic site, and its custom work starts at $5,000. The [[/guides/how-much-does-a-website-cost|cost guide]] names names."),
   ("Can ChatGPT do website design?", "It'll write a page and even the code behind it. What you'd get is a page about a contractor, with no address, no license and photos of houses that don't exist. If you use it, use it to clean up your spelling, and supply the facts yourself."),
   ("Is web design still worth paying for when I have Facebook?", "Facebook is good for people who already follow you. A stranger with your name from a neighbor looks you up, and what they find should answer “is he legit” without asking them to log in."),
   ("Do you do web design for contractors who only work commercial?", "Yes. That one leads with trades you self-perform, insurance limits and who to send plans to. Homeowner photos go away."),

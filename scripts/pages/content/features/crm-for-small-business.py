@@ -34,7 +34,7 @@ P = dict(
   ("steps", dict(h="Your first week, once your list is in.", bg="blue", steps=[
     ("Days one and two: just look people up", "Every time somebody calls, open their page. Fix what's wrong and add one thing you know. Don't touch any other screen."),
     ("Midweek: new appointments go in the CRM", "Leave the old ones on paper. Only write new ones in the new place, so you never copy anything twice."),
-    ("Friday: send one bill or one reminder", "Pick a friendly customer. When it works, do the next five. Keep the notebook in a drawer for a month in case you want it.")])),
+    ("Friday: make one real bill", "Pick a friendly customer. When it works, do the next five. Keep the notebook in a drawer for a month in case you want it.")])),
   ("rows", dict(h="The sales words, translated.", bg="brown", lede="Software for CRM is sold in a language nobody speaks at work. Here's what they mean by it.", rows=[
     ("Lead", "Someone who asked about you and hasn't bought yet."),
     ("Pipeline", "A list of those people, sorted by how close they are to yes."),
@@ -54,5 +54,5 @@ P = dict(
   ("Can I see it without talking to a salesperson?", "Yes. The sample at the top works with no form. For a version with your own kind of business in it, we do call you first."),
   ("What if I hate it?", "Stop. It's month to month with 30 days' notice, and your customer list goes with you at no charge."),
   ("Will it replace my bookkeeping?", "No. The CRM knows who owes you. It doesn't know what you spent. Our [[/ledgerpro.html|bookkeeping add-on]] is $50 a month, or keep the person who does it now.")],
- more=["/features/crm-for-service-business", "/alternatives/hubspot-alternatives", "/features/all-in-one-crm", "/alternatives/gohighlevel-vs-hubspot", "/features/business-management-software-for-small-business", "/features/appointment-reminder-software"],
+ more=["/features/crm-for-service-business", "/alternatives/hubspot-alternatives", "/features/all-in-one-crm", "/alternatives/gohighlevel-vs-hubspot", "/features/business-management-software-for-small-business", "/software/spa-software"],
  close=dict(h="Send us the spreadsheet, tabs and all.", p="We'll look at it and tell you whether you've outgrown it. If you have, you'll get a demo set up for your business. If you haven't, keep your $99."))

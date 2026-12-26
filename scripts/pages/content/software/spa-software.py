@@ -33,7 +33,7 @@ P = dict(
     ("The nail tech who rents from you", "She gets her own login, services, hours and private client list. Her rent is charged weekly or monthly."),
     ("A deposit on the three-hour booking", "Turn deposits on after you connect card payments. Choose an amount, a percent or just a card on file."),
     ("Allergies on the client's name", "Lash glue, latex, fragrance. Add before-and-after photos too, so the next provider isn't guessing."),
-    ("Processing time isn't dead time", "While a mask or a color sets, that gap can open up for another client."),
+    ("Use the processing time", "While a mask or a color sets, that gap can open up for another client."),
     ("Reviews without the awkward ask", "After a paid visit, the client gets a request with your review link by email, or by text if you have the phone line.")])),
   ("pick", dict(h="Three ways spas start with us.", pick=[
     dict(us=True, h="Just the CRM", price="$99 a month", p="Booking page, calendars, checkout, client notes and staff earnings. We load your service menu and client list free."),
@@ -44,7 +44,7 @@ P = dict(
  faq=[
   ("What is spa software used for?", "Taking bookings, keeping each provider's day straight, checking clients out, and knowing who hasn't been back. The bigger systems add rooms, memberships and retail. Buy the extras you'll open every week and skip the others."),
   ("What is the best billing software for a spa?", "Look for one that puts several providers on one ticket, takes the deposit off and splits the tip. Ours does those. If most of your money comes from monthly memberships, buy software that bills those, such as GlossGenius, which lists them on every plan."),
-  ("What is the best CRM software for spas?", "The one your providers will really write notes in. A CRM earns its place when a new aesthetician opens a name and sees the last visit, the reaction to the peel and who she usually books. Tap a name in the sample to see the layout."),
+  ("What is the best CRM software for spas?", "The one your providers will really write notes in. A CRM earns its place when a new aesthetician opens a name and sees the last visit, the reaction to the peel and who she usually books. Open Clients in the sample to see how one is laid out."),
   ("Can clients cancel by themselves?", "Yes, from a private link, inside the cancellation window you set. After that they have to reach you, and you decide about the fee."),
   ("What do we need to take cards?", "A Helcim account connected to the CRM. You can use a Helcim reader, a saved card or cash. Ask us for the card rates. Tapping a card on your own phone isn't available."),
   ("Does it suit a med spa?", "For bookings, reminders and checkout, yes. Keep treatment details and signed consents in the system you use for those. We also build [[/web-design/med-spa-web-design|med spa websites]]."),

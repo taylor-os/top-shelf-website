@@ -26,7 +26,7 @@ P = dict(
          ["10: you, two in the office, five techs, two apprentices", "Five. Get the apprentices settled in writing", "Quote", "$399 a month", "$99 a month"],
          ["10, for a year", "Same five, plus any you hire", "Quote x 12, plus setup if there is any", "$4,788", "$1,188"]],
    note="The technician column is our reading of ServiceTitan's help article on managed technicians, which applies to customers on that pricing model. Ask which model you'd be on. Housecall Pro at ten is its $329 Max plan plus two users at $35. Top Shelf is ours, and texting from it adds the $99 phone line.",
-   src=[("ServiceTitan pricing", "https://www.servicetitan.com/pricing"), ("ServiceTitan on managed technicians", "https://help.servicetitan.com/docs/managed-and-non-managed-technicians-in-fma.md"), ("ServiceTitan terms", "https://www.servicetitan.com/legal/terms-of-use"), ("Projul on ServiceTitan pricing", "https://projul.com/blog/servicetitan-pricing-analysis-2026/"), ("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/")])),
+   src=[("ServiceTitan pricing", "https://www.servicetitan.com/pricing"), ("ServiceTitan on managed technicians", "https://help.servicetitan.com/docs/managed-and-non-managed-technicians-in-fma.md"), ("ServiceTitan terms", "https://www.servicetitan.com/legal/terms-of-use"), ("ServiceTitan's own summary, with competitors", "https://www.servicetitan.com/llms.txt"), ("Projul on ServiceTitan pricing", "https://projul.com/blog/servicetitan-pricing-analysis-2026/"), ("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/")])),
   ("steps", dict(h="Three moves to a real number.", bg="blue", steps=[
     ("Ask from the pricing page", "Press Get Pricing at servicetitan.com/pricing. Give your true headcount. A quote built on eight techs is no use to a shop with four."),
     ("Name the package", "It sells Core, Demand AI, Field AI and MAX. Ask for Core first, then have each extra shown as its own line so you can cross some off."),
@@ -37,7 +37,7 @@ P = dict(
          ["Estimates", "Core. One-click three-option proposals come from Pricebook Pro", "Included, up to three options, built by hand"],
          ["Invoices", "Core", "Included, with one automatic reminder on a late bill"],
          ["Customers booking online", "Scheduling Pro", "They send a request from your site and you set the time"],
-         ["Automatic review requests", "Marketing Pro", "Included"],
+         ["Automatic review requests", "Marketing Pro", "Included. You switch it on"],
          ["Vehicle GPS", "Fleet Pro. Asset tracking is another add-on", "Not offered"],
          ["AI on the phone", "AI Virtual Agent, books jobs", "Comes with the $99 phone line. Takes messages, doesn't book"],
          ["Setup and training", "Provided. The page states no fee, so ask", "Free"],

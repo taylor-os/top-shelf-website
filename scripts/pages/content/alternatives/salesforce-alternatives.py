@@ -8,7 +8,7 @@ P = dict(
   lede="Salesforce can be shaped into almost anything, and somebody has to do the shaping. If that person doesn't exist where you work, look smaller. Ours is strongest for businesses that book jobs or visits. For a sales floor, we'll point you elsewhere.",
   price="**We make Top Shelf: $99 a month** for up to 10 people, and we do the setup.", note="Regular prices from each company, read December 26, 2026.",
   pick=[dict(h="Stay, on a smaller plan", price="$0 for two people, or $25 a user", p="You like Salesforce and pay for more of it than you open. The Free and Starter suites are lighter than what most people picture."),
-        dict(h="Move to a sales CRM", price="HubSpot from $20 a seat, Pipedrive from $14", p="Your team calls leads all day and lives in a pipeline. Both are quicker to learn."),
+        dict(h="Move to a sales CRM", price="HubSpot from $20 a seat, Pipedrive from $14 billed yearly", p="Your team calls leads all day and lives in a pipeline. Start with the cheapest plan of either one and see what's missing."),
         dict(us=True, h="Move to a job CRM", price="$99 a month, flat", p="A won deal means sending a person to a building. You need a schedule, an estimate and an invoice.")]),
  body=[
   ("table", dict(h="Four systems at five people, then at ten.", lede="Multiply first, then compare. Per-user prices look small until the whole office is on them.", us=3,
@@ -18,21 +18,21 @@ P = dict(
          ["Ten, entry plan", "$250", "$200", "$140", "$99"],
          ["Ten, one plan up", "$1,000 (Pro Suite)", "$1,000 (Sales Hub Professional), plus $1,500 once", "$390 (Growth)", "$99"],
          ["Commitment", "Starter by the month or year. Pro is a yearly contract", "Professional is a yearly commitment", "Those rates are for a year paid up front", "None. 30 days' notice"],
-         ["Who sets it up", "You, an admin or a consultant", "You on Starter. Paid onboarding on Professional", "You, and it's short", "We do"],
-         ["What takes a specialist", "Flows, custom objects and outside apps, all on Pro", "Professional, where onboarding is required", "Little. Automations start on Growth", "Adding pipelines and fields. You ask, we add them"],
+         ["Who sets it up", "You, an admin or a consultant", "You on Starter. Paid onboarding on Professional", "You", "We do"],
+         ["What takes a specialist", "Flows, custom objects and outside apps, all on Pro", "Professional, where onboarding is required", "Automations, which start on Growth", "Adding pipelines and fields. You ask, we add them"],
          ["Quotes", "Pro Suite", "Yes", "Smart Docs, an add-on on Lite and Growth", "Yes, up to three options"],
          ["Dispatching a crew", "Not on the small-business pages", "Not on the pages we read", "Not on the pages we read", "Yes"]],
-   note="Read December 26, 2026. Pipedrive's pricing page wouldn't open, so its figures come from a Pipedrive article. A second Pipedrive article lists Growth from $34. Top Shelf is our product.",
+   note="Read December 26, 2026. Pipedrive's pricing page wouldn't open, so its figures come from a Pipedrive article and are for yearly billing. A second Pipedrive article lists Growth from $34. Top Shelf is our product.",
    src=[("Salesforce small business pricing", "https://www.salesforce.com/small-business/pricing/"), ("Salesforce Free Suite", "https://www.salesforce.com/crm/free-crm/"), ("Salesforce Starter", "https://www.salesforce.com/small-business/starter/"), ("Salesforce Pro Suite", "https://www.salesforce.com/small-business/pro-suite/"), ("HubSpot CRM pricing", "https://www.hubspot.com/pricing/crm"), ("HubSpot Sales Hub", "https://www.hubspot.com/pricing/sales"), ("Pipedrive plan prices", "https://www.pipedrive.com/en/blog/pipedrive-vs-trello"), ("Pipedrive's second price list", "https://www.pipedrive.com/en/blog/pipedrive-vs-pipeline"), ("Pipedrive automation limits", "https://support.pipedrive.com/en/article/automation-limits"), ("StartupOwl on Salesforce", "https://startupowl.com/reviews/salesforce"), ("Starter Suite review", "https://work-management.org/crm/salesforce-starter-suite-review/"), ("Salesforce on the App Store", "https://apps.apple.com/us/app/salesforce/id404249815?see-all=reviews&platform=iphone")])),
   ("answer", dict(h="Who is Salesforce's biggest competitor?", ps=[
     "**For a small company, HubSpot.** Both are free for two people, both sell a cheap starter plan, and both get expensive on the plan above it. That's our read from comparing prices. We don't have market share numbers.",
-    "**For a large one, usually Microsoft.** Big companies weigh Salesforce against Microsoft's Dynamics 365. We haven't priced Dynamics and it's not for a ten-person shop, so it stays out of the table.",
+    "**For a large one, probably Microsoft,** whose CRM is Dynamics 365. We haven't read its prices, so it stays out of the table.",
     "## Which CRM is better than Salesforce?",
     "Whichever one your people will update on a bad day. Ask who enters the data. Trained salespeople with a manager checking can handle Salesforce, and its reports will reward them. A field tech with wet gloves needs two taps.",
     "## Is Salesforce too much for ten people?",
     "On Starter, no. On Pro, look hard at the yearly number: 10 x $100 x 12 is **$12,000**, on a contract, before any help building it."],
-   box=dict(h="What you'd miss from Salesforce", no=True, li=["Custom objects and apps built on Pro", "AppExchange, its app marketplace", "Forecasts and deep sales reports", "Marketing emails: 2,000 a month on Starter", "A name every salesperson you hire has used"]))),
-  ("rows", dict(h="Why people say they're leaving.", lede="Four complaints we could trace to a page, and what we'd make of each.", bg="blue", rows=[
+   box=dict(h="What you'd miss from Salesforce", no=True, li=["Custom objects and apps built on Pro", "AppExchange, its app marketplace", "Forecasts and deep sales reports", "Marketing emails: 2,000 a month on Starter", "A name most salespeople already know"]))),
+  ("rows", dict(h="Four complaints about Salesforce we could trace.", lede="Two review sites and one App Store review, all linked under the table, and what we'd make of each.", bg="blue", rows=[
     ("“Overkill” for small companies", "StartupOwl, a review site, says Reddit posts often warn small businesses off for this reason. We'd agree about Pro and disagree about Free Suite."),
     ("The step from $25 to $100", "A Starter Suite review at work-management.org lists it as a drawback. Quotes, forecasts and Flows all sit on the far side of that step."),
     ("Getting out of a yearly deal", "StartupOwl also reports Trustpilot complaints about slow support and canceling annual contracts. Before you sign Pro, write the end date on a wall."),
@@ -41,7 +41,7 @@ P = dict(
     ("The building is the account", "Oakmont's record says who to ask for, which door works before 7 and how many work orders are open.", "Customers"),
     ("The opportunity is an estimate", "Pecan Row's lighting job is $8,240. It's on a list of two, so nobody needs a forecast to find it.", "Estimates"),
     ("Closed won means Tuesday at noon", "Ike, Rosa and Dev have seven visits between them, each at a real address.", "Schedule"),
-    ("The books see it when it's billed", "Two invoices are open, for $460 together.", "Invoices")])),
+    ("Then the bill goes out", "Two invoices are open, for $460 together.", "Invoices")])),
   ("steps", dict(h="Get out clean, in three moves.", bg="night", steps=[
     ("Check the contract", "Starter can be monthly. Pro is billed for the year, so find the renewal date before you plan anything."),
     ("Export less than you think", "Contacts, companies and the deals still open. Ten years of closed activity can go in a folder, where you'll never look at it."),
@@ -57,4 +57,4 @@ P = dict(
   ("Can it work if we don't send crews out?", "If people book appointments with you, yes. A consultant or a law office gets contacts, a pipeline, tasks and a booking link, set up by us at the same $99. For ten people cold calling, choose Pipedrive."),
   ("How long is the Salesforce trial?", "30 days on the paid suites. We don't run a trial. You can click through the sample above, and we'll send a demo after a call.")],
  more=["/alternatives/hubspot-alternatives", "/alternatives/pipedrive-alternatives", "/features/custom-crm", "/features/crm-for-small-business", "/software/crm-for-car-dealership", "/features/all-in-one-crm"],
- close=dict(h="Name the three screens you open.", p="Everyone on Salesforce uses about three. Tell us yours and how many people log in, and we'll show you those three in ours."))
+ close=dict(h="Name the three screens you open.", p="Tell us which parts of Salesforce you use every day and how many people log in. We'll show you where each one is in ours, or tell you it isn't there."))

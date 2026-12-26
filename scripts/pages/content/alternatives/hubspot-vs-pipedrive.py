@@ -28,9 +28,9 @@ P = dict(
   ("answer", dict(h="Is Pipedrive better than HubSpot?", ps=[
     "**For a small team that sells by phone, yes.** You can explain the whole screen in one minute: deals on the left are new, deals on the right are nearly won. Automations come with Growth at $39 a seat, while HubSpot's step after Starter is $100. And there's no onboarding fee on the pages we read.",
     "**For one or two people, no.** HubSpot is free and Pipedrive isn't. Start there and spend nothing until something hurts.",
-    "**For marketing, no again.** Pipedrive sells email campaigns and web forms as add-ons. HubSpot was made for that work.",
+    "**For marketing, no again.** Pipedrive sells email campaigns as an add-on on every plan, and web forms as one on Lite and Growth. HubSpot has forms and email in the same login.",
     "## Which one needs an expert?",
-    "Neither, at the entry level. HubSpot Professional does, and the required $1,500 onboarding is HubSpot telling you so. On Pipedrive the work is deciding your stages. Five honest ones beat eleven hopeful ones."],
+    "Neither, at the entry level. HubSpot Professional is the one to get help with, and HubSpot requires $1,500 of onboarding for it. On Pipedrive the work is deciding your stages. Start with about five."],
    box=dict(h="Settle it in one line", li=["Two people and a website form: HubSpot free", "Five people on the phones: Pipedrive Growth, $195", "Ten people and a marketing manager: HubSpot Professional", "Chairs, rooms or crews to fill: neither one"]))),
   ("steps", dict(h="Test both in one afternoon.", bg="blue", steps=[
     ("Pick ten real leads", "Take five live ones, three gone quiet and two you lost. Made-up leads make every CRM look good."),
@@ -42,7 +42,7 @@ P = dict(
     ("The sale ends at the counter", "Olivia's balayage, less her $55 deposit, leaves $235 and a tip.", "Checkout"),
     ("Mornings start with gaps", "Three open slots, and two people who haven't confirmed tomorrow.", "Today")])),
   ("rows", dict(h="Before you pick the third option.", bg="night", lede="Our limits, since we've listed everybody else's.", rows=[
-    ("We're not a sales floor tool", "There's no forecasting, lead scoring or call coaching. If you hire closers, buy Pipedrive."),
+    ("We're not a sales floor tool", "There's no forecasting and no lead scoring. If you hire closers, buy Pipedrive."),
     ("We have few connections", "No marketplace, no QuickBooks sync, no Google Calendar sync. HubSpot lists over 2,000 integrations and Pipedrive over 500."),
     ("Salons book online, crews don't", "Salon and spa clients take an open time themselves, up to 14 days ahead. In field trades the customer sends a request and you set the visit."),
     ("Texts need the line", "Reminders to clients go by text, so a salon should budget $198 a month for the CRM and the phone line together.")])),
@@ -53,7 +53,7 @@ P = dict(
   ("Can I move from HubSpot to Pipedrive later?", "Yes. Export contacts and deals as spreadsheets, and Pipedrive imports them. Email templates and automations get rebuilt by hand. The other direction works the same way."),
   ("Does Pipedrive have email marketing?", "As an add-on called Campaigns, on every plan. Pipedrive says it's under $20 a month for around 1,000 subscribers. Web forms and chat come in a different add-on, from $32.50 a month per company."),
   ("What do reviewers say about Pipedrive?", "One App Store reviewer wrote in January 2024 that the phone app was missing many of the core features. More of that, with sources, is on [[/alternatives/pipedrive-alternatives|our Pipedrive alternatives page]]."),
-  ("Which has better reports?", "We haven't run them side by side. HubSpot goes deeper on sales teams, with calls recorded and written out for you. At the entry level both answer the question an owner asks: what's open, and who's working on it."),
+  ("Which has better reports?", "We haven't run them side by side. HubSpot goes deeper for sales teams, and it can record calls and write them out. At the entry level both answer the question an owner asks: what's open, and who's working on it."),
   ("We book appointments but aren't a salon. Does yours work?", "Yes, with a plainer version. We set up contacts, a pipeline, tasks and a link where people choose an open time, at $99. Trades that send crews get the [[/software/home-service-crm|home service setup]]."),
   ("Should I look at Salesforce too?", "If someone on staff will run it. Starter is $25 a user, and the plan with quotes and forecasts is $100. We compared it on [[/alternatives/salesforce-alternatives|the Salesforce page]].")],
  more=["/alternatives/pipedrive-alternatives", "/alternatives/hubspot-alternatives", "/alternatives/salesforce-alternatives", "/features/crm-for-small-business", "/software/spa-software", "/features/appointment-reminder-software"],

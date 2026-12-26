@@ -5,13 +5,13 @@ P = dict(
  desc="Auto repair website design for $499 one time. Explain your inspection photos, how approval works and what can wait, then ask for the car. See two sample sites.",
  hero=dict(kind="site", site="auto",
   h1="Auto repair website design that shows the worn part.",
-  lede="Drivers aren't afraid of brakes. They're afraid of being sold brakes. If you photograph what you find and wait for a yes, that's the best thing about your shop, and it's probably nowhere on your website.",
-  price="**$499 one time** for one shop. It's yours, and the hosting account is in your name."),
+  lede="Drivers worry about being sold brakes they don't need. If you photograph what you find and wait for a yes, that's the best thing about your shop, and it's probably nowhere on your website.",
+  price="**$499 one time.** It's yours, and the hosting account is in your name."),
  body=[
   ("story", dict(site="auto", h="Four parts of the page that calm people down.", lede="Apex Auto Werks is a repair shop we made up. Look at what it says before it asks for anything.", steps=[
-    ("How it works, before what it costs", "Inspection with photos, a written estimate, your approval, then the repair. Four short lines under the headline, and the fear of a surprise bill is dealt with.", ".hero__steps"),
+    ("How it works, before what it costs", "Inspection with photos, a clear estimate, your approval, then the repair. Those four short lines take on the fear of a surprise bill first.", ".hero__steps"),
     ("Services a driver can recognize", "“If it squeals, grinds or pulls to one side, bring it in.” Write yours from what people say at the counter.", "#services"),
-    ("A look inside the bays", "Tidy floor, good light, a sentence about showing people their own car on the lift.", ".split"),
+    ("A look inside the bays", "Tidy floor, good light, and a sentence about walking people out to their car to show them what's wrong.", ".split"),
     ("A button that asks about the car", "What it's doing and what they drive. Your service writer can call back sounding prepared.", ".cta")])),
   ("rows", dict(h="Things you do every day and never mention.", lede="Each of these is worth a paragraph, and the first two are worth a page. Only claim the ones that are true at your shop.", rows=[
     ("Inspections with photos", "Put a real one on the site. A pad down to the metal beside a new pad needs no caption. Say who takes the pictures and when the driver gets them."),
@@ -36,7 +36,7 @@ P = dict(
     ("What happens between drop-off and pickup", "Photos at check-in, a message if something extra turns up, another when it's ready. Any shop that keeps cars overnight could borrow this section.", ".visit-wrap")])),
   ("answer", dict(h="What should an auto repair website include?", ps=[
     "What you fix, what you drive in, where to leave the car and how you'll ask before you spend their money. Add your warranty on parts and labor in one sentence, your hours, and a phone number that dials when it's pressed.",
-    "Then give the big jobs a page each. Somebody searching for “car shakes when I brake” is describing a rotor, and a page that starts with the shaking will make more sense to them, and to Google, than one titled Brake Services.",
+    "Then give the big jobs a page each. Somebody searching for “car shakes when I brake” is often describing a rotor, and a page that starts with the shaking will make more sense to them than one titled Brake Services.",
     "## Linking up what you already use",
     "If your shop software gives you a booking page, we can put its link behind the button. If it doesn't, the form on the site takes the request and you call back with a time."],
    box=dict(h="Photograph these on Monday", li=["A worn pad next to a new one", "A dirty cabin filter, held up to the light", "Your lead tech pointing at something real", "The waiting room and the coffee", "The front of the building from the road", "The night drop box, with the slot showing"]))),
@@ -49,6 +49,6 @@ P = dict(
   ("How do I get back the work people decline?", "Write it down with a month next to it, then ask once, kindly, when the month comes. A line on your site helps too: “Told us to wait? We'll remind you, and the inspection still counts.” Only say that if you'll do it."),
   ("Should I name the makes I don't work on?", "Yes. “We don't do diesels” saves you a call and a tow bill for somebody else. Be friendly about it and say who does."),
   ("Do I need a website if my Google reviews are good?", "The reviews get you a look. The driver still wants to know if you'll touch a 14-year-old Volvo and where to leave the key. Send your review link by text or email after a good job, and let the site answer the rest."),
-  ("Can you do one site for two locations?", "Yes, with a page for each address, its own hours and its own number. Tell us on the form so we can talk about it before you pay.")],
+  ("Can you do one site for two locations?", "Yes. Each address should show its own hours and its own number. Tell us about both on the form so we can plan for it.")],
  more=["/guides/auto-repair-shop-website-cost", "/features/crm-for-service-business", "/web-design/website-redesign-cost", "/business-phone/missed-call-text-back", "/software/crm-for-car-dealership", "/business-phone/two-way-texting"],
  close=dict(h="What did you talk a customer out of?", p="Put that story on the form. It's the kind of thing a good shop does, and we'd like to build your page around it. We'll call you."))

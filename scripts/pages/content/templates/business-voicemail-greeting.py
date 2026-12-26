@@ -50,7 +50,7 @@ P = dict(
                 "## The part people get wrong",
                 "“We'll get back to you as soon as possible” tells nobody anything. “We'll call before lunch” does. Pick a time you'll really meet, even if it's tomorrow.",
                 "## Recording it",
-                "Stand up. Sit in the truck with the engine off, since it's the quietest room you own. Read it once to yourself, then talk it instead of reading it. Smile at the name of your business and nowhere else.",
+                "Sit in the truck with the engine off, since it's the quietest room you own. Read it once to yourself, then talk it instead of reading it. Smile at the name of your business and nowhere else.",
             ],
             box=dict(h="Leave these out", no=True, li=["“Your call is important to us”", "“As soon as possible”", "Last month's holiday hours", "Music under your voice", "A list of everything you do", "An apology longer than the greeting"]))),
         ("rows", dict(
@@ -58,9 +58,9 @@ P = dict(
             lede="A good recording gets you more messages. It doesn't get you the people who hang up when they hear one. These do more:",
             rows=[
                 ("Ring more than one phone", "On a [[/business-phone/business-phone-line|Top Shelf line]] a call can ring the office, then you, then whoever's next, before anything records."),
-                ("Text back the hang-ups", "Turn on [[/business-phone/missed-call-text-back|missed-call text back]] and someone who left no message still gets a text from your number."),
+                ("Text back the people you know", "Turn on [[/business-phone/missed-call-text-back|missed-call text back]] and a customer who hangs up still gets a text from your number. So does a new caller who leaves a voicemail."),
                 ("Let the AI take the message", "It answers, asks what they need and the best number, and puts a written summary on the customer's record. You decide when it picks up."),
-                ("Read voicemail instead of dialing in", "Messages land in the same inbox as your texts, so whoever is free can call back."),
+                ("Read voicemail instead of dialing in", "Each message comes with a written copy, so whoever is free can read it and call back."),
             ])),
         ("calls", dict(
             h="What your caller gets when nobody has to leave a voicemail",
@@ -74,15 +74,15 @@ P = dict(
             h="Change it in ten minutes, then forget it",
             bg="brown",
             steps=[
-                ("Pick two", "One for when you're closed and one for when you're working. The holiday ones can wait for the holiday."),
-                ("Say it, don't read it", "Copy the script, change any word you'd never use, and record it standing up."),
+                ("Pick two", "One for when you're closed and one for when you're working. The holiday ones can wait. Only use the ones that ask for a text or a photo if your number can receive them."),
+                ("Say it, don't read it", "Copy the script, change any word you'd never use, and record it somewhere quiet."),
                 ("Call yourself", "Use a different phone. Check that your name is clear and the beep comes when you expect it."),
             ])),
     ],
     faqh="Voicemail greeting questions",
     faq=[
         ("What is a good greeting for a business voicemail?", "One that names the business, says when you'll call and asks for what you need to help. “You've reached Copperline Plumbing. We're on the other line. Leave your name and number and we'll call you back within two hours” is plenty."),
-        ("How long should a voicemail greeting be?", "Under 20 seconds, which is about 45 to 50 words. Most of the scripts here come in under that."),
+        ("How long should a voicemail greeting be?", "Under 20 seconds, which is about 45 to 50 words. The scripts here run about 25 to 40 words."),
         ("Is “Hear it” a real recording?", "It's your own phone or computer reading the words out loud, so the voice depends on the device. It's there to check the length and catch anything clumsy. Record the real one yourself, because people like hearing who they'll be talking to."),
         ("Should I use a professional voice?", "For a shop with a front desk, it can fit. For a small crew, the owner's voice does better work than a stranger's, as long as it's clear and there's no compressor running behind you."),
         ("Can I use these for a personal cell I also use for work?", "Yes. Use one of the “On the job” scripts with your name in it. If work calls have taken over the phone, a separate [[/business-phone/small-business-phone-system|business phone line]] keeps the two apart."),

@@ -9,7 +9,7 @@ P = dict(
   price="**$99 a month** for up to 10 people. $199 for 11 to 25."),
  body=[
   ("story", dict(biz="contractor", h="One bathroom, five places you'd look for it.", lede="Ridgeway Builders is a sample company. The Moreno bath is a $17,200 job, and its last tile visit is this morning.", steps=[
-    ("It starts as a price", "The Moreno job came through here, the way the Quinn bath just did. The client types their name on the estimate, and the lines they agreed to become the job. Nobody retypes them.", "Estimates", "Recently approved"),
+    ("It starts as a price", "The Moreno job came through here, the way the Quinn bath just did. The client types their name on the estimate, you press one button, and the lines they agreed to become the job. Nobody retypes them.", "Estimates", "Recently approved"),
     ("Then it needs people and days", "Beth finishes tile at Quinn's at 10:30 and starts grout at the Moreno bath at 11:00. A bathroom takes a lot of visits. They all hang on the same job.", "Schedule"),
     ("What everyone's allowed to forget", "Open Moreno and it's written down: contract amount, deposit paid, the next visit, and 12 photos from the site this week.", "Customers", "open"),
     ("The money stays attached", "$4,300 has come in on the bath. The other $12,900 is still to bill, on the same invoice, once Beth seals the floor.", "Invoices"),
@@ -38,7 +38,7 @@ P = dict(
     "## When the job grows",
     "Somebody opens a wall. Send an add-on estimate from the job. When they approve it, the new lines join the open job and land on the same invoice. Until they approve it, you haven't agreed to do it for free."],
    box=dict(h="Stuck to every job", li=["The estimate they signed", "Each visit, and who went", "Before and after photos", "Notes from the crew", "Your checklist", "Papers signed on site", "The invoice and every payment"]))),
-  ("calc", dict(h="Jobs aren't counted. People are.", lede="Run five jobs or fifty. The price goes by how many people log in.", people=8)),
+  ("calc", dict(h="Run five jobs or fifty.", lede="The price goes by how many people log in, so a busy month costs the same.", people=8)),
  ],
  faqh="Asked about job management",
  faq=[

@@ -18,7 +18,8 @@ P = dict(
          ["Estimates", "Line items, images and optional extras", "Up to three priced choices on one estimate, a typed signature, and one follow-up three days later if they go quiet"],
          ["Invoices", "Made from the job, with cards, bank payments and Tap to Pay by plan", "Made from the job. A pay link, a saved card or a card reader. **You lose** Tap to Pay"],
          ["Texts with customers", "Two-way, with reminders and on-my-way texts", "The same, once you add a phone line for $99. That makes it $198"],
-         ["Review requests", "Automatic ones are in Marketing Tools, a paid add-on", "Included. Send one from the job, or turn on the automatic one for paid bills"],
+         ["Calls after hours", "Jobber Receptionist is a paid add-on. The price wasn't given", "The phone line answers them with AI, takes a message and alerts whoever you pick. Same $99 as the texting, so $198 covers both"],
+         ["Review requests", "Automatic ones are in Marketing Tools, a paid add-on that comes with Plus", "Included. Send one from the job, or turn on the automatic one for paid bills"],
          ["Website", "Included on all plans", "**You lose** the free one. Ours is $499 once, and it's yours"],
          ["No signal", "The field app works offline", "**You lose** that. Ours needs a connection"],
          ["QuickBooks Online", "Syncs", "**You lose** the sync. Our own bookkeeping is $50 a month"]],
@@ -31,7 +32,7 @@ P = dict(
     "One App Store reviewer who likes Jobber still called it overpriced for what you get. Connecteam, which sells a competing product, says it gets pricey as a team grows. Those are two voices, one with something to sell, so weigh them that way.",
     "## When leaving is a mistake",
     "If the trouble is that nobody updates it, a new app won't cure that. Pick one habit, like tapping done before the truck moves, and give it two weeks. If the habit sticks and you still hate the bill, call us."],
-   box=dict(h="Free, and useful before you switch", li=["Our work order and estimate templates, no form", "The sample CRM on this page. Click anything", "Your own customer export, saved somewhere safe", "Joist's 14-day trial, if you only send quotes and bills"]))),
+   box=dict(h="Free, and useful before you switch", li=["Our work order and roofing estimate templates, no form", "The sample CRM on this page. Click anything", "Your own customer export, saved somewhere safe", "Joist's 14-day trial, if you only send quotes and bills"]))),
   ("steps", dict(h="How your customers get here.", bg="brown", steps=[
     ("Pull the list", "Export your clients from Jobber as a spreadsheet while your account is open. Save copies of old invoices and job photos too, because what we load is the customer list."),
     ("Hand it over", "Send us the file. We load names, numbers, emails and addresses at no charge, and set up the screens for your trade before your crew sees them."),
@@ -59,5 +60,5 @@ P = dict(
   ("What happens to customers with a link to my Jobber portal?", "Those links belong to Jobber, so tell people the new way to reach you. Here each customer gets a private link with no password, where they can approve an estimate, pay a bill or move a visit."),
   ("How long am I locked in with you?", "You aren't. It's by the month, and 30 days' notice ends it. Your data goes with you and we don't charge for it. The [[/pricing.html|full price list]] fits on one page."),
   ("Can I keep my phone number?", "If you add our phone line, we can file to move your number over. That goes through the phone companies, so we won't promise a date. Until it's done, your calls ring where they ring now.")],
- more=["/alternatives/jobber-pricing", "/alternatives/housecall-pro-vs-jobber", "/alternatives/service-fusion-alternative", "/features/crm-for-service-business", "/software/plumbing-crm", "/features/job-management-software"],
+ more=["/alternatives/jobber-pricing", "/alternatives/housecall-pro-vs-jobber", "/alternatives/service-fusion-alternative", "/features/crm-for-service-business", "/software/electrician-software", "/features/job-management-software"],
  close=dict(h="Name the one thing you'd miss.", p="Tell us the Jobber feature you use most. If we don't have it, you'll hear that on the first call and keep what you've got."))

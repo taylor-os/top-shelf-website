@@ -9,9 +9,9 @@ P = dict(
   price="**$499 one time.** Your firm owns it, with no monthly bill from us."),
  body=[
   ("story", dict(site="accountant", h="The shoebox visitor, step by step.", lede="Hadley & Moss is a two-partner CPA firm that we made up. See how much it settles before anyone calls.", steps=[
-    ("It leads with dates", "When returns are due, and to send papers three weeks before. That line does your chasing for you. The March date can move when the 15th lands on a weekend, so check this strip every January.", "[data-sec=strip]"),
-    ("It sorts him out", "Personal, business, monthly books. He has a side business, so he needs the first two, and the card for personal returns says “that side business” out loud.", "[data-sec=services]"),
-    ("It hands him a checklist", "Last year's return, W-2s and 1099s, mortgage interest, bank statements, mileage. If he shows up with those, your first meeting is half as long.", "[data-sec=area]"),
+    ("It leads with dates", "When returns are due, and to send papers three weeks before. That line does your chasing for you. Either date can move when the 15th lands on a weekend or a holiday, so check this strip every January.", "[data-sec=strip]"),
+    ("It sorts him out", "Personal, business, monthly books. He started a small business, and the card for personal returns says “that side business” out loud, so he knows where to begin.", "[data-sec=services]"),
+    ("It hands him a checklist", "Last year's return, W-2s and 1099s, mortgage interest, bank statements, mileage. If he shows up with those, your first meeting goes a lot faster.", "[data-sec=area]"),
     ("It asks one sorting question", "“Personal, business or both?” That's enough to decide who calls him. No income, no Social Security number.", "[data-sec=form]"),
     ("It says who you are", "“Taxes done. Questions answered.” Then two partners, one town, families and small businesses. Someone looking for a big-firm audit knows to move along.", "[data-sec=hero]")])),
   ("table", dict(h="Let the front page change with the calendar.", lede="The same visitor wants something different in February than in October. Plan on swapping one strip and one button a few times a year.", bg="brown",
@@ -21,9 +21,9 @@ P = dict(
          ["Early April", "“I'm not going to make it.”", "How you handle extensions, and that more time to file isn't more time to pay"],
          ["Summer", "“I got a letter.”", "What to do with a notice, and who at the firm reads it"],
          ["October to December", "“Can I still do something about this year?”", "Planning meetings, before the year closes"]],
-   note="Who makes those swaps, you or someone you hire, is worth settling early. Ask us on the call, before you pay.")),
+   note="Put the swap dates on somebody's calendar in December, while there's still time to think.")),
   ("answer", dict(h="How should clients send you tax documents?", ps=[
-    "Through the secure upload tool your tax or practice software gives you, and nowhere else. The website's job is to point there. We put a “Send documents” button in the menu, on every page, so people quit attaching W-2s to emails.",
+    "Through the secure upload tool your tax or practice software gives you, or in person. Regular email isn't a safe place for a Social Security number. The website's job is to point to the upload tool. We put a “Send documents” button in the menu, on every page, so people quit attaching W-2s to emails.",
     "The contact form is for people who aren't clients yet. It asks for a name, a phone number and what they need done. A short line above it says not to send tax papers or Social Security numbers that way.",
     "## Three buttons, three kinds of people",
     "New people need “Ask for a call.” Clients need “Send documents.” Everyone who owes you needs “Pay an invoice.” Name them exactly that. “Client center” makes people guess."],

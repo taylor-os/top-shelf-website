@@ -28,7 +28,7 @@ P = dict(
     "## Which is better, OpenPhone or RingCentral?",
     "For a small team that texts, OpenPhone (Quo). Texts come with every plan, while RingCentral's first plan has 25 a person. RingCentral is the pick for menus at a lower price and for bigger offices. [[/alternatives/quo-vs-ringcentral|Quo vs RingCentral]] has the plans next to each other."],
    box=dict(h="Stay on Quo if", no=True, li=["There are fewer than five of you", "You'd miss having a number for each person", "It already feeds a CRM you like", "You talk well past 1,000 minutes a month", "You send customers video"]))),
-  ("texts", dict(h="Same kind of thread. Now it has a job on it.", lede="Priya texts Copperline Plumbing. Whoever answers can see her drain is on Terrell's list for 8:00, with her address, without asking her.", who="Copperline Plumbing", msgs=[
+  ("texts", dict(h="The same kind of thread, with the job beside it.", lede="Priya texts Copperline Plumbing. Whoever answers can see her drain is on Terrell's list for 8:00, with her address, without asking her.", who="Copperline Plumbing", msgs=[
     ("wh", "7:10 AM"), ("me", "Is 8:00 still good for the drain?"), ("us", "Morning Priya, it's Maria. Yes, Terrell has you first. He'll text when he's on the way."), ("me", "Great. Come to the side door, the front one sticks"),
     ("wh", "7:41 AM"), ("us", "Terrell from Copperline is on the way and will be there soon."),
     ("wh", "10:20 AM"), ("us", "Hi Priya, here's the bill for the kitchen drain. You can pay by card from the link."), ("me", "Paid. Thanks!")],

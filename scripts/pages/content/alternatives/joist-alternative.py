@@ -28,7 +28,7 @@ P = dict(
          ["Invoices", "Yes", "Yes, with online payments from Standard", "One per job, with a deposit and part payments"],
          ["Fee on a $4,000 card payment", "$140.09 (3.49% + 49¢)", "$116.30 on Visa (2.9% + 30¢)", "Runs through Helcim. Ask for your rate"],
          ["Bank transfer", "1%, never more than $15", "1% + 30¢, up to $10", "Ask Helcim"],
-         ["QuickBooks", "Yes", "QuickBooks Online", "No sync"],
+         ["QuickBooks", "QuickBooks Online", "QuickBooks Online", "No sync"],
          ["Answering your phone", "AI Receptionist from $49 more", "Not on the pages we read", "Phone line with AI, $99 more"]],
    note="Read December 26, 2026, sale prices left out. Contractor Foreman's yearly plans come with a 30-day trial. Top Shelf is ours, so check our column hardest.",
    src=[("Joist pricing", "https://www.joist.com/pricing/"), ("Joist payments", "https://www.joist.com/features/payments/"), ("Joist QuickBooks sync", "https://www.joist.com/features/quickbooks-sync/"), ("Joist on the Run plan", "https://www.joist.com/press/joist-introduces-run-plan/"), ("Contractor Foreman plans", "https://contractorforeman.com/plans/"), ("Joist on Google Play", "https://play.google.com/store/apps/details?id=com.joistapp.android.joist&hl=en"), ("Joist on the App Store", "https://apps.apple.com/us/app/joist-estimate-invoice-maker/id592163563")])),
@@ -38,7 +38,7 @@ P = dict(
     ("Look up a house", "The Moreno bath keeps its $17,200 contract, its paid deposit and twelve site photos on one record.", "Customers"),
     ("Collect the balance", "Hale's patio cover still owes $12,400, and the overdue reminder already went.", "Invoices")])),
   ("rows", dict(h="What two Joist reviewers wrote, and two limits of ours.", lede="Four small things that matter at 6 PM in a driveway.", rows=[
-    ("The price went up again", "A Google Play reviewer who'd been on Joist for ten years was unhappy about another increase. It's one person. If yours went up, compare today's bill with the plan table above."),
+    ("The price went up again", "A Google Play reviewer who'd been on Joist for ten years was unhappy about another increase. It's one person. If yours went up, compare today's bill with the prices on this page."),
     ("The edit that vanished", "One App Store reviewer said leaving the app halfway through an edit lost their changes. Try that on your own phone before you blame the app."),
     ("Ours isn't in the app stores", "Top Shelf opens in the browser on any phone, and you add it to the home screen. It needs a signal. If you bid in basements with no bars, remember that."),
     ("Ours takes a phone call to start", "You can't sign up alone at midnight. We call you, set up your price list and forms, and load your customers.")])),
@@ -47,7 +47,7 @@ P = dict(
  faqh="Leaving Joist: what contractors ask",
  faq=[
   ("How do my Joist clients get into Top Shelf?", "Send us your client list as a spreadsheet. If you can't get one out of the app, ask Joist support for it. We load names, numbers and addresses at no charge. Finish old invoices in Joist so the payments stay with them."),
-  ("Is Top Shelf cheaper than Joist?", "Only next to Run, and by a dollar. Basics at $10, Pro at $17 and Elite at $32 all cost less than we do. You'd come here for the crew calendar and the customer records."),
+  ("Is Top Shelf cheaper than Joist?", "Only next to Run at its regular monthly price, and by a dollar. Run paid yearly comes to less than ours. Basics at $10, Pro at $17 and Elite at $32 all cost less than we do. You'd come here for the crew calendar and the customer records."),
   ("What's a good free estimate app instead?", "We haven't checked every free app, so we won't name one. If you send a few bids a month, a form you fill in and print costs nothing. Ours is on the [[/templates/roofing-estimate-template|roofing estimate template page]], and the layout works for other trades."),
   ("Can I take a deposit before I buy lumber?", "Yes. Put the deposit on the estimate, then text or email a link to pay it. It shows on the job. You need card payments connected through Helcim, and texting takes the phone line."),
   ("Does it make a materials list or do takeoffs?", "No takeoffs. You can build a price book with your services, materials and costs, then pull lines from it. If you price from plans, stay with a takeoff tool."),

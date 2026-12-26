@@ -12,7 +12,7 @@ P = dict(
     ("Saturday: who he is and what he's driving", "Walk-in, 2016 Equinox LT, trading a 2009 Impala, working with Andre. The next thing to do is written under it: call Wednesday about the down payment.", "Customers", "open"),
     ("The car goes on hold, on the lot and on paper", "118,400 miles, $11,995, marked on hold. The next salesperson sees that before he hands over the keys for a test drive.", "Inventory"),
     ("Wednesday can't slip by", "Andre's call is on the task list, and it turns red when it's late. So does the missing set of photos of the Impala.", "Tasks"),
-    ("The numbers, on one page", "Price, trade, tax, title and money down, with $10,482.19 left. Below it you can see the paperwork hasn't been started.", "Deals")])),
+    ("The numbers, on one page", "Price, trade, tax, title and money down, with $10,482.19 left. The list beside it shows the paperwork hasn't been started.", "Deals")])),
   ("answer", dict(h="What is a CRM at a car dealership?", ps=[
     "**It's the list of everyone who might buy a car from you, with the car, the salesperson and the next step beside each name.** It starts at the first call or website form and keeps going past the sale, because that buyer has a sister who needs a car in August.",
     "It isn't your accounting system. Bigger stores also run a dealer management system for the general ledger, factory paperwork and parts. A small independent lot can often get by with a CRM, a bookkeeper and a forms program.",
@@ -28,7 +28,7 @@ P = dict(
     ("Up to 60 photos each", "Your cars show on an inventory page we host, with a form to ask about that exact car. There's a live feed too, if you'd rather keep them on your own site."),
     ("Buyers Guides", "Print the window sheet from the car's own page, so the VIN on the glass matches the VIN in the file."),
     ("Desk it and send it", "Price, trade, fees and tax, with a grid of payments. A manager signs off, and the buyer gets a quote on a link."),
-    ("Get it front-line ready", "Repair orders, photos and a clock for your tech. You can see which cars are waiting on parts and which are waiting on nobody."),
+    ("Get it front-line ready", "Repair orders, photos and a clock for your tech. You can see which cars are waiting on parts and which ones nobody has started."),
     ("Which ones have been here too long", "Reports show sales and inventory age. Take them to the auction with you.")])),
   ("table", dict(h="In the box, extra, or somewhere else.", lede="Dealers get sold a lot of software. Check this list before you cancel anything.",
    cols=["With Top Shelf", "What that means"],
@@ -50,6 +50,6 @@ P = dict(
   ("Is this for franchise dealers?", "No. There's no factory reporting and no link to a dealer management system. It's for independent used-car lots. The price is for one location, so call us if you have two. If your lot runs in an unusual way, read about [[/features/custom-crm|how we change the layout]]."),
   ("Can I bring in my cars and customers?", "Yes. You can load cars, customers and open deals from a spreadsheet, or send us the file and we'll do it for free."),
   ("Do I need a new website for the inventory page?", "No. We can host the page and you link to it, or your web person can use the live feed. If the site itself is the problem, [[/websites.html|we build one for $499]], one time."),
-  ("Can it text a customer back when we miss a call?", "Yes, with the phone line, once you turn it on and the carriers have approved your texting. Here's [[/business-phone/missed-call-text-back|how that works]].")],
+  ("Can it text a customer back when we miss a call?", "Yes, if they're in your customer list or they leave a voicemail. It needs the phone line, your OK to turn it on, and the carriers' approval of your texting. Here's [[/business-phone/missed-call-text-back|how that works]].")],
  more=["/features/custom-crm", "/business-phone/two-way-texting", "/features/crm-for-small-business", "/business-phone/ai-receptionist-for-small-business", "/guides/how-much-does-a-website-cost", "/features/all-in-one-crm"],
  close=dict(h="Tell us how many cars and how many salespeople.", p="We call you, walk a lead from the website to a sold tag, and send a demo with your kind of lot in it. If you carry your own notes, say so and we'll go over that too."))

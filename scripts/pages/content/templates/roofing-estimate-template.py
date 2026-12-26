@@ -25,7 +25,7 @@ P = dict(
                 "2,000 square feet of **roof** is 20 squares. At the sample prices above, tear-off, shingles and underlayment run $488 a square, so $9,760 before waste, metal and vents. Those prices are ours for the example. Put in your own.",
                 "Watch the trap in the question. A house with 2,000 square feet of **living space** has a bigger roof than that once you count the garage, the overhangs and the pitch.",
                 "## The line that saves the argument",
-                "Nobody can see the decking until the old roof is off. Write the price per sheet on the estimate, and write that you'll call first. It's one sentence, and it's the one homeowners thank you for.",
+                "Nobody can see the decking until the old roof is off. Write the price per sheet on the estimate, and write that you'll call first. Then a bad sheet is a phone call instead of an argument over the bill.",
             ],
             box=dict(h="Before you hand it over", li=["Squares, pitch, layers and stories", "Every layer of the job on its own line", "A price per sheet for bad decking", "What's not included, like gutters", "A date the price runs out", "Photos they can match to the notes"]))),
         ("story", dict(
@@ -34,7 +34,7 @@ P = dict(
             biz="roofing",
             steps=[
                 ("Two options on one estimate", "Standard shingles or impact rated, side by side, so the talk is about which one and not whether.", "Estimates"),
-                ("A nudge three days later", "If nobody has approved it, one follow-up goes out by itself. You wrote the words.", "Automations"),
+                ("A nudge three days later", "If nobody has approved it, one follow-up goes out by itself, in words you can change.", "Automations"),
                 ("Storm week, in one list", "Every inspection, callback and tear-off for the day, by crew.", "Schedule"),
                 ("Photos stay with the house", "When the adjuster calls in March, the October photos are on that customer's record.", "Customers"),
                 ("The approved one becomes the bill", "Take the deposit by card, then send the balance when the yard is clean.", "Invoices"),

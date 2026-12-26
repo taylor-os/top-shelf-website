@@ -2,7 +2,7 @@ P = dict(
  trade="clinic", acc="150 190 178", want="website", nav="Web design for therapists",
  hub="A quiet first page, fees in plain sight, and a form that asks for a first name and a good time to call.",
  title="Web Design for Therapists: a Calm Site for $499 | Top Shelf",
- desc="Web design for therapists, $499 one time and yours to keep. See a sample counseling site with open fees, first-session answers and a form that stays private.",
+ desc="Web design for therapists, $499 one time and yours to keep. See a sample counseling site with open fees, first-session answers and a form that asks for very little.",
  hero=dict(kind="site", site="therapist",
   h1="Web design for therapists, calm enough for 11 PM.",
   lede="That's when a lot of people finally look. They've had your name for three weeks, the house is asleep, and one crowded page will send them back to bed. This sample gives them one sentence, one photo and one small thing to do.",
@@ -10,7 +10,7 @@ P = dict(
  body=[
   ("story", dict(site="therapist", h="Follow a nervous first-timer down the page.", lede="Quiet Harbor Counseling is made up. Pick a moment and see what she sees.", steps=[
     ("She lands, and nothing shouts", "“A calm place to say it out loud.” Then who it's for, which town, and that video is an option. There's no pop-up and no chat bubble asking how it can help.", "[data-sec=hero]"),
-    ("She learns the price without asking", "Fifty minutes, $160, and a receipt she can send to her insurance. Many people would close the page before they'd email a stranger about money.", "[data-sec=strip]"),
+    ("She learns the price without asking", "Fifty minutes, $160, and a receipt she can send to her insurance. Emailing a stranger to ask about money is hard, so some people never do.", "[data-sec=strip]"),
     ("She finds her own words", "“When your mind won't stop running at 2 AM.” People recognize a night like that faster than they recognize the name of a method. Your training can go one click deeper.", "[data-sec=services]"),
     ("She sees the chair she'd sit in", "The room, the light, the sofa. Use photos of your real office, with nobody in them.", "[data-sec=work]"),
     ("She asks for a call", "First name, a phone or an email, and the best time to reach her. The form never asks why she's writing.", "[data-sec=form]")])),
@@ -28,7 +28,7 @@ P = dict(
     "## Intake forms and video links",
     "Keep both in the practice software you use now. We put a button on your site that opens it. The website itself holds contact requests and nothing clinical."],
    box=dict(h="Leave these off the form", no=True, li=["What's wrong", "Diagnosis or medication", "Date of birth", "Insurance number", "Name of a past therapist", "A big empty box that invites a story"]))),
-  ("rows", dict(h="Insurance and fees, said once and clearly.", bg="slate", lede="Money questions stop more first calls than you'd think. Whichever of these is you, put it on one page and link it from the top menu.", rows=[
+  ("rows", dict(h="Insurance and fees, said once and clearly.", bg="slate", lede="A money question can be enough to put off a first call. Whichever of these is you, put it on one page and link it from the top menu.", rows=[
     ("You're in network", "Name each plan. Add the date you last checked the list, and tell people to confirm their own copay with the insurer."),
     ("You're private pay", "Say so early and without apology. Give the fee, how long the session is, and how payment works."),
     ("You give a superbill", "Most visitors have never heard the word. “A receipt you can send to your insurance” is clearer, and it's what our sample says."),
@@ -38,9 +38,9 @@ P = dict(
     ("Give the paperwork its own spot", "Forms, parking and the insurance list sit together, so your front desk isn't answering the same email all week.", "[data-sec=area]"),
     ("Ask who it's for", "One line lets a parent write in for a teenager without telling the whole story.", "[data-sec=form]")])),
   ("steps", dict(h="What we'd ask you for.", steps=[
-    ("How you talk", "Send the way you'd explain your work to a friend. A few voice memos are fine. It keeps the site from sounding like a brochure."),
+    ("How you talk", "Think about how you'd explain your work to a friend. That's the tone the site should have, so tell us about it on the call."),
     ("What's true today", "Your license and state, fees, plans, office address, whether you do video, and whether you're taking new clients."),
-    ("Four photos", "One of you looking like yourself, and three of the office with the lights on. We go over the rest on the call, before you pay.")])),
+    ("Four photos", "One of you looking like yourself, and three of the office with the lights on. If the waiting room has a view or a good chair, get that too.")])),
  ],
  faqh="Therapists ask us",
  faq=[

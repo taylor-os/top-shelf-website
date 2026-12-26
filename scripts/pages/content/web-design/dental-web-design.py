@@ -20,12 +20,12 @@ P = dict(
     ("Kids have a card of their own", "Six cards, from cleanings to implants to “Kids & Family.” Each can lead to its own page, because a parent and a person pricing implants want different things.", "#services"),
     ("The nervous get a section", "Blankets, headphones, sedation options, in plain words. Write what you really offer and leave out anything you'd have to explain away later.", ".section--mint"),
     ("Insurance, and no insurance", "Both answers share one band with one button. On your site we'd send that button straight to the list above.", ".band"),
-    ("Call, or send a request", "Two choices, both easy to hit with a thumb. The form behind it needs a name, a phone and a good time to call.", ".cta-band")])),
+    ("Call, or send a request", "Two choices, both easy to hit with a thumb. On yours, we'd keep the form behind the button to a name, a phone and a good time to call.", ".cta-band")])),
   ("answer", dict(h="Can you put before and after photos on a dental website?", ps=[
     "Yes, with the patient's written OK for that use. A yes to photos for the treatment file isn't a yes to your home page. Ask separately, say where the picture will appear, and keep the signed form in your own records.",
-    "Then send us only the approved ones. Crop to the smile where you can, and name the file “veneers-2” instead of the patient's last name. If someone changes their mind, the photo comes down.",
+    "Then send us only the approved ones. Crop to the smile where you can, and name the file “veneers-2” instead of the patient's last name. If someone changes their mind, take the photo down.",
     "## Say what the picture shows",
-    "“Four veneers, upper front” is a caption. “You can have this smile too” is a promise. Mouths differ, so add a line saying results do too. No signed photos yet? Pictures of your team and your rooms work fine until you have some."],
+    "“Four veneers, upper front” is a caption. “You can have this smile too” is a promise. Mouths differ, so add a line saying results do too. State dental boards have advertising rules of their own, so check yours before a photo goes up. No signed photos yet? Pictures of your team and your rooms work fine until you have some."],
    box=dict(h="For each photo, have", li=["A signed OK that says “website”", "The date it was signed", "The treatment, in three or four words", "Both shots in the same light", "No name in the file", "A person at the office who can pull it"]))),
   ("steps", dict(h="Tell new patients exactly what happens.", bg="brown", steps=[
     ("Before", "How to get a time, which forms to do at home, how to get X-rays sent over, and when to show up. Link the forms from your own dental software so nothing private passes through the website."),
@@ -48,7 +48,7 @@ P = dict(
   ("What is the 3 second rule in web design?", "It says a visitor decides in about three seconds whether to stay. For a dentist, those seconds should cover the word “dentist,” your town, a friendly face and a button. A slow slideshow of stock smiles spends them all."),
   ("Can patients pick a time themselves?", "On the site they ask for a visit and your desk confirms it, since a cleaning and a crown don't fit the same slot. If your practice software has its own booking page, we'll link the button to it."),
   ("What should the contact form leave out?", "Symptoms, dates of birth, insurance IDs and photos of teeth. A name, a phone number and a good time to call will do. The rest goes into your own system once you're talking."),
-  ("We have an orthodontist on staff. Same site?", "Usually, with its own page and its own button, because those visitors are weighing cost over many months. If you want help keeping up with consults, look at the [[/software/crm-for-orthodontists|CRM for orthodontists]]."),
+  ("We have an orthodontist on staff. Same site?", "Usually. Give it its own button, because those visitors are weighing cost over many months. If you want help keeping up with consults, look at the [[/software/crm-for-orthodontists|CRM for orthodontists]]."),
   ("Do you work with our practice software?", "We link to its forms, booking page and bill pay if it has them. We don't connect to patient files, and we don't want to. Our optional CRM keeps the names and numbers of people who asked for a visit.")],
  more=["/software/crm-for-orthodontists", "/web-design/medical-web-design", "/web-design/med-spa-web-design", "/business-phone/call-recording-for-business", "/web-design/website-redesign-services", "/guides/how-much-does-a-website-cost"],
  close=dict(h="Bring your plan list to the call.", p="Even a photo of the sheet taped up by the front desk. Fill out the short form, and we'll talk through how a parent would read it."))

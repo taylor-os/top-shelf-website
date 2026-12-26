@@ -43,7 +43,7 @@ P = dict(
     ("Now she has a record", "Hers will look like the one open here: gallons, salt or chlorine, which side the gate's on, the code, and when the dog's inside. Setup includes adding those fields, and whoever drives there next has them.", "Customers", "open")])),
   ("texts", dict(who="Clearwater Pool Co.", h="Quinn's pool, Friday night to Saturday noon.", lede="Dale calls Mark first. The texts after that stay on the Quinn record.", flip=True, msgs=[
     ("wh", "Friday, 5:55 PM"), ("us", "Mark, Dale at Clearwater. Good talking to you. Ty will be there at 7:30 tomorrow to look at that pump and treat the water. Can the dog stay inside?"), ("me", "Sure. Is it going to be ready by 2?"),
-    ("us", "I can't promise you clear water by then. We'll know more once the pump's running and he's tested it."), ("wh", "Saturday, 7:21 AM"), ("us", "Ty is on the way and will be there soon."),
+    ("us", "I can't promise you clear water by then. We'll know more once the pump's running and he's tested it."), ("wh", "Saturday, 7:21 AM"), ("us", "Hi, Ty from Clearwater Pool Co. is on the way and will be there soon."),
     ("wh", "Saturday, 8:40 AM"), ("us", "It was the timer, not the pump. It's running now and he's treated it. Please keep the kids out until I text you a good reading."), ("me", "Will do. Thank you for coming on a Saturday")])),
   ("answer", dict(h="Is an AI receptionist a good fit for pool service?", ps=[
     "It's a good fit when the owner still runs a route. You can't answer with wet hands, and the people calling are mostly fine with a call back that evening.",

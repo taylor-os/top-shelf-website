@@ -8,7 +8,7 @@ P = dict(
   lede="On this sample screen, an AI answered Rick at 6:38 PM. It wrote down that his panel was buzzing and one breaker was warm. It didn't tell him what was wrong, because that's an electrician's job. That's about the right split.",
   price="**$99 a month** for the CRM. AI call answering comes with the phone line, $99 more."),
  body=[
-  ("table", dict(h="Hand it this. Keep that.", lede="The five places AI saves an electrical shop time today, and what a person still has to do in each one.",
+  ("table", dict(h="Hand it this. Keep that.", lede="Five places AI can save an electrical shop some time, and what a person still has to do in each one.",
    cols=["Let it", "You still"],
    rows=[["Estimates", "Turn your notes into clear line items and a plain-English scope", "Set the quantities and prices, and walk the job"],
          ["Load questions", "Lay out the arithmetic step by step from numbers you give it", "Run the real load calculation, to the code your city has adopted"],
@@ -32,7 +32,7 @@ P = dict(
     ("It takes the message", "Rick gets asked for his name, what he needs, his number and a good time to call back. The AI says it's an AI. It gives no advice and no price. The summary lands here, and the people you choose get an alert.", "Inbox"),
     ("It drafts, you send", "Neil's reply to Rick has a time in it and tells him to leave the breaker off. AI can write a first draft of a text like that. A person decides on the time, adds the warning and presses send.", "Inbox"),
     ("It can start an estimate", "We can turn on AI that drafts an estimate from photos. It's an extra setup. Marta's panel, surge protector and labor would still get checked against your price list before she sees a number.", "Estimates", "open"),
-    ("The rest isn't AI at all", "Reminders, on-my-way texts and the unpaid bill notice are plain rules you switch on. They do the same thing every time, which is what you want from them.", "Automations")])),
+    ("The rest isn't AI at all", "Reminders and the unpaid bill notice are plain rules, and the on-my-way text goes out when an electrician taps a button. They do the same thing every time, which is what you want from them.", "Automations")])),
   ("texts", dict(who="Brightpath Electric", h="Same question, before and after a human read it.", lede="Priya asks if she can put a hot tub on her old panel. The draft was polite and a little too sure of itself. Here's what Neil sent.", msgs=[
     ("wh", "Monday, 1:12 PM"), ("me", "Can my panel handle a hot tub? It's 100 amp"), ("wh", "AI draft, not sent: “Yes, most 100 amp panels can support a hot tub with a dedicated circuit!”"),
     ("us", "Hi Priya, maybe. It depends what else is on it. Diego needs to look at the panel and add up the load before we can say yes. Is your dryer or range electric?"), ("me", "Both electric"),
@@ -45,7 +45,7 @@ P = dict(
   ("Can AI do an electrical load calculation?", "It can walk through the arithmetic if you give it every number. It can also skip a demand factor or invent a rating without telling you. Treat it as a second pair of eyes on your own calculation, and never as the one you submit."),
   ("Can AI read a panel photo and tell me what's wrong?", "It can describe what's in the picture. It can't feel heat, hear a buzz, torque a lug or see behind the cover. Don't quote a repair or clear a panel from a photo."),
   ("Will AI replace electricians?", "Not the ones with tools. Somebody has to pull the wire, pass the inspection and stand behind it. Office work is where you'll see it: calls, write-ups and follow-ups."),
-  ("How do you make $10,000 a month using AI?", "The AI won't make it. The work will. If your average service ticket is $350, another $10,000 is 29 more paid calls a month, before wages and wire. AI helps if it catches calls you'd have missed and gets estimates out the same night."),
+  ("How do you make $10,000 a month using AI?", "By selling more work. If your average service ticket is $350, another $10,000 is 29 more paid calls a month, before wages and wire. AI helps if it catches calls you'd have missed and gets estimates out the same night."),
   ("Does your AI book jobs or quote prices?", "No. It takes a message and says someone will call back. Some companies sell one that books. For electrical work we think a person should hear “the breaker feels warm” before anyone's given a slot next Tuesday. [[/answering/electrician-answering-service|Read three sample calls]]."),
   ("Do callers know they're talking to an AI?", "Yes. Ours says so in its first sentence. You can change the greeting, the voice and what it knows about your business."),
   ("Do I need AI to run an electrical shop?", "No. A clear schedule and fast estimates will do more for you this month. Get those right with [[/software/electrician-software|software for the whole shop]], then add AI where you're still behind.")],

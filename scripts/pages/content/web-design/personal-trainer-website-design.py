@@ -2,7 +2,7 @@ P = dict(
  trade="fitness", acc="236 142 92", want="website", nav="Personal trainer website design",
  hub="Session packs with real math, open times on the page, and a first step a beginner will take.",
  title="Personal Trainer Website Design for $499, Not a Rental | Top Shelf",
- desc="Personal trainer website design for $499, one time. See a sample trainer site with a priced first session, a session pack table and this week's open times.",
+ desc="Personal trainer website design for $499, one time. See a sample trainer site with a priced first session and open times, plus a session pack table you can copy.",
  hero=dict(kind="site", site="trainer",
   h1="Personal trainer website design for people scared of gyms.",
   lede="Your next client hasn't worked out in nine years. He found you on Instagram, liked four posts, and now wants to know what it costs and whether he'll feel stupid. A link in your bio should lead somewhere that answers both.",
@@ -11,7 +11,7 @@ P = dict(
   ("story", dict(site="trainer", h="Coach Dee's page, top to bottom.", lede="Dee Lawson and Groundwork Training are made up. The order of the page is the part to steal.", steps=[
     ("Strong enough for what?", "“For your life.” It's about carrying groceries and picking up grandkids, so a beginner feels invited. Say who you train and where in the next line.", "[data-sec=hero]"),
     ("One cheap way to start", "First session, $40, and it counts toward the first month. He doesn't have to choose a package from someone he's never met.", "[data-sec=strip]"),
-    ("Three ways to train", "One on one, small group, outdoors. Each says what a week looks like, which is what he's trying to picture.", "[data-sec=services]"),
+    ("Three ways to train", "One on one, small group, outdoors. Each has a line on how it works, which is what he's trying to picture.", "[data-sec=services]"),
     ("This week's open times", "Monday at 6, Tuesday at noon, Wednesday evening. Five openings look more real than “flexible scheduling.” Put this up only if you'll keep it current.", "[data-sec=area]"),
     ("The only question worth asking", "“What do you want to be able to do?” He can answer that. A box asking for weight and injuries makes him close the tab.", "[data-sec=form]")])),
   ("table", dict(h="Put your session packs in a table.", lede="These numbers are invented to show the layout. The column that sells is the last one.", bg="brown",
@@ -24,7 +24,7 @@ P = dict(
    note="Under the table, say when a pack expires, how much notice you want for a cancellation, and what happens to unused sessions if they move away.")),
   ("answer", dict(h="What does a personal trainer need on a website?", ps=[
     "Who you help, where you train them, what it costs, what the first session is like, and a way to reach you. Add a photo of you coaching a person, instead of one of you flexing alone. Many trainers can fit all of that on a single long page.",
-    "Certifications go near your photo, with the full name of the issuer. If you train out of someone else's gym, say whether your clients need a membership there. It's the question that stalls more sign-ups than price.",
+    "Certifications go near your photo, with the full name of the issuer. If you train out of someone else's gym, say whether your clients need a membership there. People hesitate over that one and may not ask.",
     "## Transformation photos and success stories",
     "Use them only with the client's written permission, and tell the honest version: how long it took and what else changed. Skip anything that sounds like a promise. A caption like “first pull-up, after five months” tells her story without telling a stranger what will happen to him."],
    box=dict(h="Get these ready", li=["A photo of you working with someone", "Your prices, even if you're unsure of them", "Certifications and insurance", "Where you train, and parking", "Your cancellation rule", "One client story, with permission"]))),
@@ -34,11 +34,11 @@ P = dict(
     ("Counting sessions", "The website shows what a pack costs. It doesn't know that Marcus has three left. Whatever you use to track that today, keep using it."),
     ("Workouts", "If clients follow a program in an app, link to the login. New visitors only need to know that they get one.")])),
   ("story", dict(site="gym", h="Got a space of your own? Look at Larkspur.", lede="A second sample, this one for a made-up strength club with classes and several coaches. Take what fits a studio.", steps=[
-    ("Your first class, in four steps", "Ask, hear back, show up, choose a plan. It even says what shoes to wear. Beginners read this section twice.", ".steps"),
+    ("Your first class, in four steps", "Ask, hear back, show up, choose a plan. It even says what shoes to wear. A nervous beginner will want every line of it.", ".steps"),
     ("Two plans, side by side", "Open gym or unlimited classes, with the price and the sign-up fee showing. When there are only two, people can choose.", ".plans-band"),
     ("Coaches with something to do", "Each name says which class that person teaches, so a visitor knows who'll be there on Tuesday.", ".team"),
     ("Hours and address, high up", "Drop-in people and lost people both need these. They sit right under the photo.", ".facts")])),
-  ("texts", dict(who="Groundwork Training", h="A form at noon, a first session on Thursday.", lede="The site sends you the request. If you add [[/crm.html|the CRM at $99 a month]], it's saved as a contact you can put a task on, so a busy day on the floor doesn't bury it.", msgs=[
+  ("texts", dict(who="Groundwork Training", h="A form at noon, a first session on Saturday.", lede="The site sends you the request. If you add [[/crm.html|the CRM at $99 a month]], it's saved as a contact you can put a task on, so a busy day on the floor doesn't bury it.", msgs=[
     ("wh", "Tuesday, 12:40 PM"), ("us", "Hey Ron, it's Dee. You wrote that you want to get off the floor without grabbing the couch. I like that one."), ("me", "Ha. It's embarrassing"),
     ("us", "It's a great place to start. I have Thursday at 6 AM or Saturday at 9. Which is better?"), ("me", "Saturday. What do I bring"),
     ("us", "Shoes you can walk in and some water. We'll talk first, then move a little."), ("me", "Ok see you then")],
@@ -52,6 +52,6 @@ P = dict(
   ("Can clients buy a session pack on the site?", "We can put a button on it that opens the payment page you use now. If you run our CRM with card payments connected, you can make an invoice with a pay link and send it to the client. We don't sell software that counts down a pack."),
   ("Can people grab a training time from the page?", "The form asks and you confirm. If you use a booking app, we'll link its page to the button. With the CRM, we can set up a booking link for first sessions that shows only the hours you open."),
   ("I train people online. Does website design for personal trainers still cost the same?", "Same $499. The page changes, though. It needs how check-ins work, what you need from them, how fast you reply and which time zone you're in, since nobody can come look at your gym."),
-  ("What if I move to a different gym?", "It's your site on your web address, so it moves with you. Change the address, the parking note and the photos. How changes work after launch is something we settle on the call, before you pay.")],
+  ("What if I move to a different gym?", "It's your site on your web address, so it moves with you. The address, the parking note and the photos will need changing, and the page your clients have bookmarked stays the same.")],
  more=["/web-design/chiropractor-web-design", "/web-design/affordable-website-design", "/features/text-to-pay", "/business-phone/business-phone-number", "/web-design/web-design-for-therapists", "/guides/how-much-does-a-website-cost"],
  close=dict(h="Send your bio link somewhere better.", p="Tell us who you train and what a first session costs. It's a short form, and we'll call between clients."))

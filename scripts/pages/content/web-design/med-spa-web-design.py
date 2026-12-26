@@ -16,11 +16,11 @@ P = dict(
     ("All right, what now?", "One button and a phone number. We'd have yours say “Ask for a consult,” because she isn't ready to book a syringe.", ".cta")])),
   ("answer", dict(h="Can a med spa show before and after photos?", ps=[
     "Only with the patient's written OK, and only for the places that form names. If it covers her treatment file and nothing else, the photo stays there. A website, an Instagram post and a poster in the lobby are three separate things to agree to.",
-    "Keep the full set in your own record system. Send us just the approved shots, cropped so nobody could name her, with no patient name in the file. When someone takes back permission, that photo comes off the site.",
+    "Keep the full set in your own record system. Send us just the approved shots, cropped so nobody could name her, with no patient name in the file. If someone takes back permission, take that photo off the site.",
     "## Captions that don't promise",
     "Say what was done and how long after the second picture was taken. Same angle, same light, no filter. Then say plainly that results vary. Ask your medical director or your lawyer what your state wants beside each one."],
    box=dict(h="Don't post it if", no=True, li=["The OK was only spoken", "A tattoo, room or necklace gives her away", "The light changed between shots", "The caption says “like new”", "Nobody can find the signed form"]))),
-  ("rows", dict(h="Four pages that settle nerves.", bg="slate", lede="Which ones fit in your $499 build is something we go over with you before you pay.", rows=[
+  ("rows", dict(h="Four pages that settle nerves.", bg="slate", lede="Start with the one your front desk explains most often.", rows=[
     ("The consult", "How long it takes, what it costs, whether the fee goes toward treatment, and that she can leave without booking. That last line is the most useful one on the site."),
     ("Who treats you", "Every injector and aesthetician with a photo, a license and who supervises. People look for this, and they worry when it's missing."),
     ("What it costs", "A starting price by unit, area or session. “Price depends on your consult” is fair, as long as there's a number next to it."),
@@ -40,7 +40,7 @@ P = dict(
     ("A form with nothing personal in it", "Name, phone, days that work. She can say what she's curious about in the room, with the door closed.", "[data-sec=form]")])),
   ("texts", dict(who="Lumen Wellness", flip=True, h="Answer the request without giving her away.", lede="Her phone lights up on a conference table. Write every message as if someone else will read it first.", msgs=[
     ("wh", "Wednesday, 1:05 PM"), ("us", "Hi Andrea, it's Paige at Lumen. Thanks for your note. Is now an OK time to talk?"), ("me", "In a meeting. Text is fine"),
-    ("us", "Sure. We have Friday at 5:30 or Monday at noon with Paige. 30 minutes, and there's no need to decide anything that day."), ("me", "Friday 5:30 please"),
+    ("us", "Sure. We have Friday at 5:30 or Monday at noon. It's 30 minutes, and there's no need to decide anything that day."), ("me", "Friday 5:30 please"),
     ("us", "You're set for Friday at 5:30. Park behind the building and use the side door if you like."), ("me", "Oh that's great, thank you")],
     list=["Say “your visit,” never the treatment.", "Offer two times. It's easier to answer than “when works?”", "If someone wants the whole day's calendar handled, see [[/software/spa-software|our spa software]]."])),
  ],

@@ -19,7 +19,7 @@ P = dict(
     ("Waterproofing before tile", "Nobody will ever see it again. It's also the first thing they'll ask about if there's a stain downstairs."),
     ("The things you moved", "Shut-offs, junction boxes, the vent. Take one wide and one close."),
     ("Done, with the lights on", "For their file, for the review you're about to ask for, and for the [[/web-design/construction-web-design|website]].")])),
-  ("texts", dict(who="Ridgeway Builders", h="A shower niche, approved before lunch.", lede="Extras are fine. Extras you argue about in the driveway six weeks later aren't.", flip=True, msgs=[
+  ("texts", dict(who="Ridgeway Builders", h="A shower niche, approved before lunch.", lede="The price and the yes are both in writing before anyone cuts, so there's nothing to argue about in the driveway six weeks later.", flip=True, msgs=[
     ("wh", "Wednesday, 9:20 AM"), ("me", "Is it too late to add a niche in the shower wall?"), ("us", "Not if we do it before the backer board goes up tomorrow. I'll price it now."), ("wh", "10:05 AM"),
     ("us", "Here's the add-on for the niche, $640. **View and approve**"), ("me", "Approved! Can it be eye level?"), ("us", "Yes. Beth will mark it on the stud and send you a photo before she cuts."), ("wh", "Thursday, 8:15 AM"), ("me", "Perfect right there")],
     list=["It's an add-on estimate from the open job. Once they approve, it's on that job with the first price.", "They type their name and check a box. You both have it in writing."])),

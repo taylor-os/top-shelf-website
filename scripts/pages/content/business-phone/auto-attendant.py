@@ -5,7 +5,7 @@ P = dict(
  desc="Copy an auto attendant menu for two trucks, a small office or a front counter. See who each key rings, what happens after closing, and what it costs: $198 with a CRM.",
  hero=dict(kind="pick", biz="plumbing", tab="Inbox",
   h1="An auto attendant that sends callers to the right person.",
-  lede="An auto attendant is the recorded voice that says “press 1.” Here's one for a plumbing shop with three plumbers and one person in the office. Three of the things a caller can do, and who picks up.",
+  lede="An auto attendant is the recorded voice that says “press 1.” Here's one for a plumbing shop with three plumbers and one person in the office, and who picks up when a caller presses a key or doesn't.",
   price="**$198 a month**: the $99 phone line the menu runs on, and the $99 CRM it's part of.",
   pick=[dict(us=True, h="Press 1 for a repair", price="Rings Ruben, then Kelsey, then Terrell", p="Leaks, clogs, no hot water. It tries one cell at a time, so three plumbers don't all drop their tools for the same call."),
         dict(h="Press 2 about a bill", price="Rings Maria at her computer", p="She has the invoice open before she's done saying hello. The plumbers never hear about it."),
@@ -26,7 +26,7 @@ P = dict(
   ("table", dict(h="The plumbing shop's menu, drawn out as a phone tree.", lede="Read it left to right. Every row has to end with a person or a message, or you've built a trap.", bg="brown",
    cols=["Who it rings", "If they don't pick up", "After 5 PM"],
    rows=[["1, a repair", "Ruben, Kelsey, Terrell, in that order", "The AI takes a message", "Straight to the AI"],
-         ["2, a bill", "Maria", "Her voicemail, with the words typed out", "Same voicemail"],
+         ["2, a bill", "Maria", "Her voicemail, with the words typed out", "Straight to the AI"],
          ["3, new work", "A second short menu", "Gus, the owner, gets the call", "Straight to the AI"],
          ["3, then 1, a water heater", "Kelsey", "Gus", "Straight to the AI"],
          ["No key at all", "Everyone in the office group at once", "The AI takes a message", "Straight to the AI"]],
@@ -53,7 +53,7 @@ P = dict(
   ("steps", dict(h="Build yours from your own call log.", bg="slate", steps=[
     ("Sort your last 30 calls", "Make a pile for each reason. Most shops end up with two or three piles worth a key. The leftovers go to “stay on the line.”"),
     ("Give each pile a name", "One person or one group for each key, and a second place to go when they're busy. We build it with you at setup."),
-    ("Call it from your own cell", "Work on a draft and test it with a real call before customers hear it. If the new one's worse, undo it.")])),
+    ("Have it call you first", "Work on a draft, then have it ring your phone and play the menu before customers hear it. If the new one's worse, undo it.")])),
  ],
  faq=[
   ("How much does an auto attendant cost?", "Ours comes with the $99 phone line, which needs the $99 CRM, so $198 a month for a team of up to 10. If a menu is all you're after, a plain phone plan can be cheaper. RingCentral lists menus on every plan it sells, and Quo has them above its Starter plan. We read both sites on December 26, 2026."),

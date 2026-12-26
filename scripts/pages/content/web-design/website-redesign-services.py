@@ -8,20 +8,20 @@ P = dict(
   lede="Your old site has a few things going for it: an address people know, a page or two that Google sends visitors to, a decade of photos. We save those and rebuild everything around them.",
   price="**$499 one time** for the whole redesign. It's your site when we're done."),
  body=[
-  ("compare", dict(h="Cedar & Sod, before and after.", lede="This is a pair of samples for a made-up yard company, built to show the kind of change we make. Same phone number, same services, same trucks.", before="landscapingold", after="landscaping",
-   bcap="“Welcome To Our Website!” takes the best spot on the page. The services are a list down the side, and the price is nowhere.",
+  ("compare", dict(h="Cedar & Sod, before and after.", lede="This is a pair of samples for a made-up yard company, built to show the kind of change we make. Same company, same kind of work.", before="landscapingold", after="landscaping",
+   bcap="“Welcome To Our Website!” takes the best spot on the page. The services are a list down the side. There's no price and no phone number in sight.",
    acap="The yard gets the best spot. Under it is a starting price for mowing, and a button to ask about yours.")),
   ("story", dict(site="landscaping", h="Where the old parts went.", lede="Nothing about the company changed. Press a part to see what we did with it.", steps=[
     ("The welcome paragraph became one line", "Two paragraphs about quality service turned into three towns and four jobs. A visitor learns more from that and reads less.", "[data-sec=hero]"),
     ("“Please see our Contact Us page” became a price", "Mowing from $55 a visit, with instructions for getting a price on your own yard. The old site made you ask.", "[data-sec=strip]"),
     ("The gallery link became the page", "On the old one, photos were a click away under a menu item. Now you scroll through finished yards on the way to the form.", "[data-sec=work]"),
     ("“Serving the metroplex” became a list", "Five towns, each with its mowing day. Someone in Lucas can see that Thursday is theirs.", "[data-sec=area]")])),
-  ("rows", dict(bg="brown", h="What we read on the old site first.", lede="Before anyone picks a color, we go through what you've got. It's the part of a redesign that's easiest to skip and hardest to undo.", rows=[
+  ("rows", dict(bg="brown", h="What we read on the old site first.", lede="Before anyone picks a color, we go through what you've got. Skip this part and you can lose things that are hard to get back.", rows=[
     ("Which pages people land on", "If you have visitor numbers, we look at them with you. If you don't, we go by what shows up when we search for your company and your services."),
     ("What the page titles say", "The words in the browser tab, which Google often shows as your headline. On old sites half of them say “Home.”"),
     ("Who holds the web address", "Sometimes it's you. Sometimes it's a nephew, or a company that closed. We find out before the build, since it can hold up the switch."),
     ("What else uses that address", "Company email is the big one. We write down its settings so your mail isn't touched."),
-    ("Which facts are still true", "You mark up the services, prices, people and towns. It takes about one cup of coffee."),
+    ("Which facts are still true", "You mark up the services, prices, people and towns. Nobody else can do this one for you."),
     ("What's worth copying over", "Photos you own, reviews you've been given, and any page a customer has thanked you for.")])),
   ("table", dict(h="An old address, and where it goes now.", lede="When a page moves, its old address should carry the visitor to the new one without them noticing. The usual tool is a permanent forward, called a 301 redirect. For our sample company the list would look like this.",
    cols=["Forwards to", "Why there"],
@@ -44,12 +44,12 @@ P = dict(
  ],
  faqh="Redesign questions, answered plainly",
  faq=[
-  ("How much should a website redesign cost?", "For a local business with a handful of pages, we think $499 is fair, and that's what we charge. The [[/web-design/website-redesign-cost|redesign cost page]] sets that next to the other routes, including the ones where you don't need us."),
+  ("How much should a website redesign cost?", "For a local business, we think $499 is fair, and that's what we charge. The [[/web-design/website-redesign-cost|redesign cost page]] sets that next to the other routes, including the ones where you don't need us."),
   ("Can AI redesign my existing website?", "It can give you a fresh layout quickly. What it can't know is that your best customers find you through one old page about French drains, that you quit doing irrigation in the spring, or that the photo it picked isn't your crew. Somebody has to check those."),
   ("Will my site go offline during the redesign?", "It shouldn't. The old one stays where it is until the new one is ready and you've said yes to it."),
   ("What if I can't get into my old website?", "Often we don't need to. We can see what the public sees and rebuild from that. What we do need is control of the web address. If somebody else has it, ask for it in writing now, because that's the slow part."),
   ("Can you redesign it and leave it on my current platform?", "Tell us which one you're on and what you like about it. Our price is for a site we build and you own. If you're happy with Wix or Squarespace, restyling there on your current plan may be all you need."),
-  ("Who looks after it once it's live?", "It's your site, on hosting you pay for. How changes get made afterward is something we settle with you on the call, before you pay, so there's no guessing later."),
+  ("Who looks after it once it's live?", "You do. It's your site, on hosting you pay for, so you decide who works on it. There's no monthly bill from us for having it."),
   ("Do you do redesigns for my kind of business?", "Probably. Look at the pages for [[/web-design/dental-web-design|dental offices]], [[/web-design/contractor-web-design|contractors]] or [[/web-design/restaurant-web-design|restaurants]] to see how different they come out.")],
  more=["/web-design/website-redesign-cost", "/web-design/landscaping-web-design", "/guides/how-much-does-a-website-cost", "/web-design/frisco-web-design", "/web-design/affordable-website-design", "/features/crm-for-service-business"],
  close=dict(h="Which page would you hate to lose?", p="Put that on the form with your current web address. We'll start the call there and work outward."))

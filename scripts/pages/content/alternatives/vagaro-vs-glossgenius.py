@@ -1,14 +1,14 @@
 P = dict(
  trade="salon", acc="236 150 186", want="crm", nav="Vagaro vs GlossGenius",
- hub="Four chairs on each one: the plan, the card fees, deposits and waitlists, and what neither of them bills you for.",
+ hub="Four chairs on each one: the plan, the card fees, deposits and waitlists, and who should pick which.",
  title="Vagaro vs GlossGenius: Four Chairs, Priced Out | Top Shelf",
- desc="Vagaro is $60 a month for four chairs and GlossGenius is $56. Card fees come out 40 cents apart in our example. So here's what should decide it.",
+ desc="Vagaro is $60 a month for four chairs and GlossGenius is $56. With card fees added, our example comes out 40 cents apart. Here's what should decide it.",
  hero=dict(kind="pick", biz="salon-spa", tab="Calendar",
   h1="Vagaro vs GlossGenius: four chairs, $4 apart.",
-  lede="Price won't settle this one. Vagaro brings a marketplace where new clients can find you, and sells the extras one at a time. GlossGenius puts more in the plan and caps how many people you can have. We make salon software too, and it costs more than both.",
+  lede="Price won't settle this one. Vagaro brings a marketplace where new clients can find you, and sells the extras one at a time. GlossGenius puts more in the plan and caps your headcount until its $168 plan. We make salon software too, and it costs more than both.",
   price="**Ours is $99 a month** for up to 10 people. With text reminders it's $198.", note="Regular prices, read December 26, 2026, from each company's own pages.",
   pick=[dict(h="Book with Vagaro if", price="$60 a month for four calendars", p="You want to be listed where people search for a salon, you want help at 2 AM, or you'll grow past nine people and don't want the price to jump."),
-        dict(h="Book with GlossGenius if", price="$56 a month on Gold, up to 9 people", p="You want deposits, a waitlist, forms, packages and memberships in one price, and one card rate with no monthly card fee."),
+        dict(h="Book with GlossGenius if", price="$56 a month on Gold, up to 9 people", p="You want deposits, a waitlist, forms, packages and memberships in one price, and one in-person card rate with no monthly card fee."),
         dict(us=True, h="Book a call with us if", price="$99 a month, or $198 with the phone line", p="You have booth renters, or you want someone to set the whole thing up and answer the shop phone too.")]),
  body=[
   ("table", dict(h="What four stylists get.", lede="Vagaro is its base plan with three more calendars. GlossGenius is Gold, because Standard only allows one extra person.", us=2,
@@ -43,7 +43,7 @@ P = dict(
     ("One ticket, two stylists", "Olivia's comes to $290. Her $55 deposit is already off, so she owes $235 plus the tip, and Harper and Tess each get credit for their part.", "Checkout")])),
   ("rows", dict(h="Why anyone would pay us more than $60.", lede="Four reasons. If none of them is you, buy one of the other two.", bg="night", rows=[
     ("You rent chairs", "Each renter gets their own login, services, hours and private clients. You charge rent by the week or month, and they can take cards into their own account."),
-    ("You don't want to set it up", "We build the menu, hours and staff with you for free. For comparison, Vagaro lists a one-on-one training session at $100."),
+    ("You don't want to set it up", "We build the menu, hours and staff with you for free. Vagaro lists a one-on-one training session at $100, and its workshops and videos are free."),
     ("The shop phone is the problem", "Our phone line puts calls and texts on the client's record. The AI takes a message when you're mid-foil. It won't book. GlossGenius sells one that does, for $50 a month."),
     ("You forget to ask for reviews", "A request goes out after a paid visit, on from the start.")])),
   ("calc", dict(h="Add the phone line and look again.", lede="If you want clients reminded by text, this is our real price, and it's well over both of theirs.", people=4, on=["phone"], bg="slate")),

@@ -11,9 +11,9 @@ P = dict(
   ("answer", dict(h="Is it legal to record business calls?", ps=[
     "In the US, usually yes, if you tell people. The federal rule lets a person on the call record it. Many states follow that. Some, California among them, want everyone on a private call to agree first.",
     "Trouble starts when the caller is in one state and you're in another. The simple habit that covers most of it: announce the recording at the start of every call, both directions, no matter where the caller lives. A person who hears the notice and keeps talking has been told.",
-    "We make software, and we aren't lawyers. Read the pages linked below, then ask a lawyer in your state before you switch it on. It's a short question and a cheap one.",
+    "We make software, and we aren't lawyers. Read the pages linked below, then ask a lawyer in your state before you switch it on.",
     "## Can a company record your calls without you knowing?",
-    "In some states a person on the call can, since they're the one who agreed. In others that's against the law. Either way, a customer who finds out later won't care which kind of state it was."],
+    "In some states a person on the call can, since they're the one who agreed. In others that's against the law. Whatever your state allows, we'd tell people anyway."],
    box=dict(h="How ours is set", li=["Recording is off until you turn it on", "The notice to callers is already on when you do", "Kept 30, 90 or 365 days, your pick", "Only people you allow can hear every call", "Each time somebody plays one, it's logged", "Top Shelf staff can play them too, and that gets logged"]))),
   ("table", dict(h="What the law pages say.", lede="Three to start with. Yours may be different, and laws change.",
    cols=["Who has to agree", "Where it's written"],

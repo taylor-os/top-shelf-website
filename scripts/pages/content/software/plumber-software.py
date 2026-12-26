@@ -23,7 +23,7 @@ P = dict(
     ("9:00, one open afternoon", "Ruben's on a leaking heater, then a tankless flush, then a gas line. Kelsey's full until 2:00. Terrell is done at noon, so the next backed-up drain has a home.", "Schedule"),
     ("Lunch, the big ones", "Doug's repipe is out at $6,900 and Sofia's tankless at $4,410. Those are the two worth a phone call from Gus. The follow-up text only goes once.", "Estimates", "Waiting on customers"),
     ("4:30, what came in", "$2,843.75 this week on a water heater, a slab leak and a faucet. Hillcrest Cafe's $295 is due today.", "Invoices"),
-    ("The part you hang on to", "Luis said the photos made his insurance call easy. Terrell didn't do anything special. He took them on his phone and they stayed with the job.", "Reviews")])),
+    ("The part you hang on to", "Luis said the photos made his insurance call easy. Nobody did anything special. The plumber took them on his phone and they stayed with the job.", "Reviews")])),
   ("table", dict(h="A leak, a clog, a tank and a repipe.", lede="Four jobs that ask for different things from the same software.", bg="brown",
    cols=["Before you go", "While you're there", "Afterward"],
    rows=[["Leak at 11 PM", "Did they find the valve? Which floor? A message with that in it beats a missed call.", "Photo of the wet cabinet before you touch it", "After-hours service call on its own line, so nobody's surprised"],
@@ -45,7 +45,7 @@ P = dict(
   ("steps", dict(h="Getting a plumbing shop moved over.", steps=[
     ("We load the houses", "Send the customer list from your old software, or a spreadsheet. We put it in free."),
     ("You price ten things", "You'll start with service call, drain cleaning, heater install, faucets, wax rings, supply lines and a few more. Fill in your numbers. The rest can wait."),
-    ("One plumber goes first", "Give it to the one who complains the most. If he can find an address, add two photos and send a bill by Friday, everyone can.")])),
+    ("One plumber goes first", "Give it to the one who complains the most. If he can find an address, add two photos and close out a job by Friday, everyone can.")])),
   ("calc", dict(h="Add the phone line and see.", lede="It's ticked, since leaks don't keep office hours. Untick it if your calls are covered.", people=4, on=["phone"])),
  ],
  faqh="From plumbers shopping for software",

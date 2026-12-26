@@ -25,7 +25,7 @@ P = dict(
     ("Give them a number to think about", "A starting price per visit. People comparing four companies drop the ones who won't say.", "[data-sec=strip]"),
     ("Show the route", "Each town has its day. It tells a neighbor you're nearby every Tuesday anyway.", "[data-sec=area]"),
     ("Let them ask at night", "Name, phone, address and what they want done. You answer in the morning with a price or a time to come look.", "[data-sec=form]")])),
-  ("texts", dict(who="Everline Home Services", flip=True, h="The request is in. Now answer it first.", lede="The website emails you whatever people send. If you'd like it to land next to your schedule, the [[/software/home-service-crm|home service CRM]] turns each form into a customer and a request, and the phone line lets your office text back from the same screen.", msgs=[
+  ("texts", dict(who="Everline Home Services", flip=True, h="The request is in. Now answer it first.", lede="The website sends you whatever people fill in. If you'd like it to land next to your schedule, the [[/software/home-service-crm|home service CRM]] turns each form into a customer and a request, and the phone line lets your office text back from the same screen.", msgs=[
     ("wh", "Tuesday, 7:42 AM"), ("us", "Good morning Renee, this is Everline. You wrote that the furnace clicks but won't light. We have 10 to 12 or 2 to 4 today."), ("me", "10 to 12 please. Dog is friendly"),
     ("wh", "10:06 AM"), ("us", "Your technician is on the way and will be there soon."),
     ("wh", "11:20 AM"), ("us", "It's the igniter. Here's the price to replace it now. **View and approve**"), ("me", "Approved, thank you"),
@@ -46,7 +46,7 @@ P = dict(
    box=dict(h="Leave these off", no=True, li=["A video that plays with sound", "“Serving the entire metroplex”", "Stock photos of models in tool belts", "A form with twelve boxes", "Reviews you can't back up", "Hours you don't really keep"]))),
  ],
  faq=[
-  ("How much for web design services?", "Ours is $499, once, for a home service company with an ordinary number of services. You pay hosting and the web address yourself. The [[/guides/how-much-does-a-website-cost|website cost guide]] has other companies' prices with the date we read them."),
+  ("How much for web design services?", "Ours is $499, once. You pay hosting and the web address yourself. The [[/guides/how-much-does-a-website-cost|website cost guide]] has other companies' prices with the date we read them."),
   ("Can I do my own web design from home?", "Yes, plenty of owners do, with Wix or Squarespace and a few free evenings. The layout goes quicker than you'd expect. The words, the photos and the phone version are where the evenings go."),
   ("Can customers book a visit from the website?", "They send a request with the problem and the times that work. You confirm. We leave the last word to your office because only your office knows the morning job is running long."),
   ("Can my Google reviews show up on the site by themselves?", "We don't offer a live feed. We put a few of your real reviews on the page and link to your Google profile, where people can read the rest and see that nobody edited them."),

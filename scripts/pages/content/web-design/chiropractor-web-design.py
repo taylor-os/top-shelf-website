@@ -5,7 +5,7 @@ P = dict(
  desc="Chiropractor web design for $499, paid once. See a sample with the first-visit price, evening hours and a three-line form, and get wording for care plans.",
  hero=dict(kind="site", site="chiropractor",
   h1="Chiropractor web design for someone who can't sit down.",
-  lede="He bent over to tie a shoe and now he's standing in the kitchen with a phone. He wants to know what the first visit costs, whether you're open after work, and what's going to happen to his back. The sample answers all of it with his thumb.",
+  lede="He bent over to tie a shoe and now he's standing in the kitchen with a phone. He wants to know what the first visit costs, whether you're open after work, and what's going to happen to his back. He can get all three from the sample with one thumb.",
   price="**$499 one time.** You own the site and pay the hosting company yourself."),
  body=[
   ("story", dict(site="chiropractor", h="Three offices are open on his phone. Win here.", lede="We invented Straightline Chiropractic to show you this. Pick a part.", steps=[
@@ -25,7 +25,7 @@ P = dict(
     ("When you check progress", "Say at which visit you stop and look again. It shows there's a point where the plan can change or end."),
     ("Paying as they go", "If they can pay one visit at a time, put that in bold. If you sell a prepaid block, explain what happens to the money when they stop early."),
     ("What they can do at home", "A page of stretches or desk setup, in your words, is useful to patients you already have. They'll send it to a coworker, too.")])),
-  ("table", dict(h="The insurance questions your front desk hears all day.", lede="Put these on one page and link it from every screen. Your staff gets some of its morning back.",
+  ("table", dict(h="The insurance questions your front desk hears all day.", lede="Put these on one page and link it from every screen. Your staff can point callers to it.",
    cols=["What people assume", "What to put on the page"],
    rows=[["Do you take my plan?", "Yes, if you take any", "The plans by name, and the date someone last checked"],
          ["What will I owe?", "Only the copay", "That it depends on the plan, and that you'll look before the first visit if they call"],
@@ -35,7 +35,7 @@ P = dict(
    note="Your office supplies the plan list and the prices. We don't check anyone's coverage.")),
   ("story", dict(site="medical", bg="brown", h="Another office site to compare it with.", lede="Prairie Oak Family Medicine, also invented, is quieter and leans on paperwork. If you share a building with other providers, this style may suit you better.", steps=[
     ("The plan list gets the headline spot", "The strip that sells a $75 visit on the first sample answers “do you take my plan?” on this one. Same place on the page, a different first worry.", "[data-sec=strip]"),
-    ("Everything to do before coming in", "New patient forms, the insurance list, parking. Each is a link, so you can change one without touching the rest.", "[data-sec=area]"),
+    ("Everything to do before coming in", "New patient forms, the insurance list, parking. Each is its own link, so nobody has to dig through one long page.", "[data-sec=area]"),
     ("A calmer first screen", "One room, one line, one button. Compare it with the bolder one above and tell us which feels like your office.", "[data-sec=hero]")])),
   ("calc", dict(k="site", bg="slate", h="Price the site, then decide on the rest.", people=3, lede="The CRM is optional. We set it up for a chiropractic office at the same $99: contacts, tasks, a new-patient pipeline and a booking link for first visits. Exam notes and billing stay in the system you use now.")),
  ],
@@ -46,7 +46,7 @@ P = dict(
   ("What software do chiropractor offices use?", "Usually a practice system for notes, billing and the schedule, and sometimes a second tool for calls and follow-up. We only do the second kind. [[/features/crm-for-small-business|Our CRM]] keeps names, numbers and who still needs a call back. The clinical side stays where it is."),
   ("What are the Three T's of chiropractic? Should they be on my site?", "Thoughts, traumas and toxins, the old shorthand for what puts stress on a body. If you teach it, give it a page. Keep it off the first screen, where a new visitor is looking for a price and a time."),
   ("Can a patient book right from the page?", "They send a request and your office sets the time. Got a scheduling link in your practice software? We'll put it on the button. With the CRM we can set up a link that shows open times for first visits only."),
-  ("Do patient reviews belong on the site?", "Real ones, used with permission, and none that read like a promise of a cure. A link to your Google reviews lets people read all of them, the grumpy one included."),
+  ("Do patient reviews belong on the site?", "Check your state board's advertising rules first. If they're allowed, use real ones, with permission, and none that read like a promise of a cure. A link to your Google reviews lets people read all of them, the grumpy one included."),
   ("What do I need to have ready?", "Your hours, your first-visit price, the plans you take, a photo of you, and four of the office. A shot of the front door from the parking lot helps more than you'd expect.")],
  more=["/web-design/medical-web-design", "/web-design/web-design-for-therapists", "/web-design/personal-trainer-website-design", "/software/massage-booking-software", "/business-phone/auto-attendant", "/guides/how-much-does-a-website-cost"],
  close=dict(h="What does your first visit cost?", p="If you can answer that in one sentence, you've got the top of your home page. Send the short form and we'll call to work out the rest."))

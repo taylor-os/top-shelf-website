@@ -32,7 +32,7 @@ P = dict(
     ("“The cost is quite high”", "That reviewer's point was that you have to use all of it to get your money back. Fair test: list the parts you opened last month."),
     ("Setup was tough", "Another reviewer said onboarding was hard and the advisors kept changing. Our setup is done for you, but you'll still spend a call or two on it."),
     ("Too much on the screen", "A third said the number of features makes it hard to get around. Your newest apprentice is the one to ask."),
-    ("And the reason to stay", "Depth. If a manager runs the week from those reports, a smaller system will feel like losing an instrument panel. Ours has a handful of reports where theirs has a library.")])),
+    ("And the reason to stay", "Depth. If a manager runs the week from those reports, ours will feel thin. We have a handful, and theirs can be custom built and sent on a schedule.")])),
   ("answer", dict(h="Is Housecall Pro or ServiceTitan better?", ps=[
     "Under ten people, Housecall Pro. It posts the price, it says long contracts aren't required, and you can use it for 14 days before paying. From about ten techs up, with a dispatcher and a service manager, ServiceTitan is the stronger system.",
     "Housecall Pro says itself that it may not suit deep stock control or complex commercial work. If either is a big share of your week, that settles it. The [[/alternatives/housecall-pro-vs-servicetitan|full comparison by shop size]] has the prices.",
@@ -50,7 +50,7 @@ P = dict(
  ],
  faqh="Leaving ServiceTitan without a mess",
  faq=[
-  ("Is ServiceTitan worth the money?", "For the shop it's made for, it can be. It says it starts at four trucks. If you have three and no plan for a fifth, you're paying for the growth you decided against."),
+  ("Is ServiceTitan worth the money?", "For the shop it's made for, it can be. It says it starts at four trucks. If you have three and no plan for a fourth, you're paying for growth you decided against."),
   ("I'm stuck in my contract for months. Can I do anything now?", "Yes. Get your customer list out while you have full access, clean up duplicates, and look at replacements without a clock on you. We'll set up near your end date, so you aren't paying us while you wait."),
   ("How do my customers move over?", "Ask ServiceTitan for a customer export as a spreadsheet, and send it to us. Names, numbers and addresses get loaded free. Save old invoices, photos and equipment notes as files, because the customer list is what we load."),
   ("Do I lose my price book?", "Not the prices, if you save a copy. We keep services, materials, costs and codes in ours. Bring the list to the first call and we'll look at the size of it together."),

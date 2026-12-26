@@ -36,7 +36,7 @@ P = dict(
          ["Housecall Pro, by the month", "$189 x 12 = $2,268", "$189 x 12 = $2,268", "$399 x 12 = $4,788"],
          ["**Top Shelf CRM**", "$99 x 12 = $1,188", "$99 x 12 = $1,188", "$99 x 12 = $1,188"],
          ["**Top Shelf CRM and phone line**", "$198 x 12 = $2,376", "$198 x 12 = $2,376", "$198 x 12 = $2,376"]],
-   note="Compare the last row if you text customers from the software, because ours needs the phone line for that. With it, a crew of five pays about what Connect is listed at. The gap opens as you hire. Jobber rows use the review site's prices. Housecall Pro's are its own, read December 26, 2026.",
+   note="Compare the last row if you text customers from the software, because ours needs the phone line for that. With it, a crew of five pays about what Connect is listed at by the month, and Connect paid yearly is $588 less than ours. At ten people ours is lower. Jobber rows use the review site's prices. Housecall Pro's are its own, read December 26, 2026.",
    src=[("Contractor ToolStack on Jobber pricing", "https://contractortoolstack.com/software/jobber/pricing/"), ("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/")])),
   ("rows", dict(h="What pushes a Jobber bill up.", lede="Six things to price before you compare it with anything.", rows=[
     ("The next hire", "$29 a month for each person past your plan's limit. Two sites we read, the review site and Connecteam, give the same number."),
@@ -47,7 +47,7 @@ P = dict(
     ("Card fees", "The review site lists 2.9% plus 30 cents. On a $2,180 water heater that's $63.52. Every card company takes a cut, ours included, so ask us for our rates too.")])),
   ("story", dict(biz="electrical", h="What the $99 covers for five people.", bg="slate", lede="Brightpath Electric has an owner, an office manager and three in the field. Compare each screen with the plan you'd be buying.", steps=[
     ("Dispatch", "One row for each electrician. Drag a visit to move it. Jobber adds team locations and routes, and we don't.", "Schedule"),
-    ("Estimates", "Three are waiting, $16,600 in all, and each can hold up to three prices. Jobber lets the customer tick extras instead.", "Estimates"),
+    ("Estimates", "Three are waiting, $16,600 in all, and each can hold up to three prices. On Jobber the customer can tick extras.", "Estimates"),
     ("Invoices", "Made from the finished job, paid by card from a link. Both of us do this part well.", "Invoices"),
     ("The people", "Five logins on this screen, room for five more, same bill.", "Team")])),
   ("calc", dict(h="Now yours.", lede="The phone line is ticked so it's a fair match for a plan with texting. Untick it if you don't need it.", people=5, on=["phone"])),

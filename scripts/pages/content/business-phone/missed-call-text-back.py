@@ -5,7 +5,7 @@ P = dict(
  desc="Copy five missed call texts for new customers, regulars, after hours and more. Then see one sent from your business number, with the reply on the customer's record.",
  hero=dict(kind="app", biz="electrical", tab="Inbox",
   h1="Missed call text back, from your own number.",
-  lede="You're with a customer and the phone rings out. A text from your business goes to the caller, and they answer it instead of dialing the next company. Their reply waits here, in one thread. Need the words first? Five are below, free to copy.",
+  lede="You're up a ladder and the phone rings out. If the caller's a customer, or someone new who leaves a voicemail, a text from your business goes right to them. Their reply waits here, in one thread. Need the words first? Five are below, free to copy.",
   price="**$198 a month**: the $99 CRM and the $99 phone line the texts go out from."),
  body=[
   ("rows", dict(h="Five texts to copy.", lede="Put your name where it says so. Each one asks a single thing, because people answer one question.", rows=[
@@ -15,8 +15,8 @@ P = dict(
     ("When it's a regular", "\"Hey [First name], sorry I missed you. Is this about [the job], or something new?\""),
     ("When you've already quoted them", "\"Hi [First name], it's [Business]. Saw your call. Any questions on the estimate? I can go over it by text or call you tonight.\""),
     ("What to leave out of all five", "Prices, links and a paragraph about your awards. A stranger won't tap a link from a number they called once.")])),
-  ("texts", dict(who="Brightpath Electric", h="One missed call, four minutes later.", lede="Lisa called while Neil was on the other line. She was still holding her phone when the text showed up.", flip=True, msgs=[
-    ("wh", "Missed call, 2:14 PM"), ("us", "Sorry we missed your call. It's Brightpath Electric. Reply here or call back at (469) 555-0136."), ("me", "Hi, I bought a hot tub and it needs to be wired up"),
+  ("texts", dict(who="Brightpath Electric", h="One missed call, four minutes later.", lede="Lisa called while Neil was on the other line, and left a short voicemail. She was still holding her phone when the text showed up.", flip=True, msgs=[
+    ("wh", "Missed call with a voicemail, 2:14 PM"), ("us", "Sorry we missed your call. It's Brightpath Electric. Reply here or call back at (469) 555-0136."), ("me", "Hi, I bought a hot tub and it needs to be wired up"),
     ("wh", "2:18 PM, Neil"), ("us", "Hi, this is Neil. Congrats! Is it already on the pad? And who am I talking to?"), ("me", "Lisa Moreno. It comes Thursday"), ("us", "Diego can look at the panel tomorrow at 8 and price it. Does that work?"), ("me", "Perfect, thank you")],
     list=["The first message is automatic. Everything after it is a person.", "Neil didn't call her back and play phone tag. She was at work and couldn't talk anyway."])),
   ("answer", dict(h="What is missed call text back?", ps=[
@@ -24,7 +24,7 @@ P = dict(
     "It works because of timing. The caller is still looking at their phone. Ten minutes later they've already explained the problem to someone else.",
     "## Text back or AI receptionist?",
     "Different moments. The [[/business-phone/ai-answering-service|AI answers the call]], so there's nothing missed and the caller doesn't get this text. The text back is for calls that nothing answered. If your callers don't like talking to software, leave the AI off and use the text."],
-   box=dict(h="How ours behaves", li=["Off until you switch it on", "Sends from your business number after a missed call", "Uses your wording", "One a day at most to the same number", "Needs your line approved for business texting", "The missed call also becomes a task to call back"]))),
+   box=dict(h="How ours behaves", li=["Off until you switch it on", "Goes to your customers, and to new callers who leave a voicemail", "Uses your wording and your business number", "One a day at most to the same number", "Needs your line approved for business texting", "Those same calls become a task to call back"]))),
   ("story", dict(biz="electrical", h="Then the reply has somewhere to go.", bg="slate", lede="A text back is only worth something if the answer turns into a job. Here's where ours ends up.", steps=[
     ("The switch", "Missed-call text back is on this list, with your number and your hours. Your wording is yours to change.", "Settings"),
     ("The thread", "Calls and texts from one person stay together. Whoever's free can answer.", "Inbox"),
@@ -33,12 +33,13 @@ P = dict(
   ("steps", dict(h="Turn it on in this order.", steps=[
     ("Get approved to text", "Phone carriers want a business registered before it sends texts. We file that for you. Until it's approved, nothing goes out."),
     ("Pick your words", "The automatic text can't tell a regular from a stranger. Use the first one above, and keep the others for when you reply by hand."),
-    ("Miss a call on purpose", "Ring your business from your own cell and let it go. Read the text the way a customer would. You only get one a day, so make it count.")])),
+    ("Miss a call on purpose", "Ring your business from your own cell, let it go and leave a voicemail. Read the text the way a customer would. You only get one a day, so make it count.")])),
   ("calc", dict(h="What you'd pay for it.", lede="The text back is part of the phone line, which goes with the CRM. 2,000 texts a month are included.", people=2, on=["phone"])),
  ],
  faq=[
   ("What do I text back after a missed call?", "Say sorry, say who you are and ask one easy question. \"Sorry we missed your call. It's [Business]. What can we help with?\" is enough."),
-  ("How fast does the text go out?", "Right after the missed call. Late at night, quiet hours apply, so don't count on it texting somebody at midnight. For those calls, look at [[/business-phone/after-hours-answering-service|after hours answering]]."),
+  ("How fast does the text go out?", "Right after the missed call, or after the voicemail if they leave one. Late at night, quiet hours apply, so don't count on it texting somebody at midnight. For those calls, look at [[/business-phone/after-hours-answering-service|after hours answering]]."),
+  ("Does every missed caller get one?", "No. People already in your customer list do. A new number has to leave a voicemail of a few seconds first. If a stranger hangs up without a word, the call shows in your list but no text goes out. To catch those callers, have the AI answer."),
   ("Will it text the same person over and over?", "No. If someone calls four times in an afternoon, they get one text that day. You still get the task to call them."),
   ("Why did I get a text after a missed call?", "The business you called has this turned on. If you know the business, it's fine to answer. If you never called them, don't reply or tap anything."),
   ("Can you *67 a text?", "No. *67 hides your number on a voice call. It does nothing for a text. If a caller hides their number from you, there's nowhere to send a text back."),

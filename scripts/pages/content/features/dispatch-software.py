@@ -5,15 +5,15 @@ P = dict(
  desc="Drag a job to another tech, move a late one and text the customer the new window. Dispatch software for crews of 1 to 25 that work at people's homes. $99 a month.",
  hero=dict(kind="app", biz="home-services", tab="Schedule",
   h1="Dispatch software for when the 8:00 job runs until noon.",
-  lede="Everyone's visits sit side by side on one board. Pull one across to somebody else, and they each get an alert. It's for plumbers, heating techs, handymen and other crews who work at a customer's address. If you dispatch freight, this isn't it.",
+  lede="Everyone's visits sit side by side on one board. Pull one across to somebody else, and they each get an alert. It's for electricians, plumbers, heating techs, handymen and other crews who work at a customer's address. If you dispatch freight, this isn't it.",
   price="**$99 a month** for up to 10 people, the dispatcher included."),
  body=[
   ("story", dict(biz="home-services", h="Two jobs go long before 9:30.", lede="Everline is our made-up shop. Marcus does the plumbing. Kyle and Tia do heating and air. Here's what the office does with it.", steps=[
     ("7:00, the plan everyone agreed to", "Nine visits, three each, nobody left without a name on it. Marcus is already draining Owen's water heater.", "Schedule"),
-    ("8:40, Gloria's furnace needs a part", "Kyle can have the igniter and be back at 1:00, but that's when he's due at Carla's tune-up. Drag Carla down to Tia's row at 2:30, right behind Alan's inspection. Kyle and Tia both get an alert, and Gloria gets her heat today.", "Schedule"),
+    ("8:40, Gloria's furnace needs a part", "Kyle can have the igniter and be back at 1:00, but that's when he's due at Carla's tune-up, as the board stands. Drag Carla down to Tia's row at 2:30, right behind Alan's inspection. Kyle and Tia both get an alert, and Gloria gets her heat today.", "Schedule"),
     ("9:10, the water heater won't come out", "Owen's job still says Working, and Marcus was due at Priya's clogged drain at 9:30. Nobody else on this crew clears drains. So Priya moves to noon, and Megan's noon flush has to go somewhere.", "Jobs", "Today:5 + Tomorrow"),
-    ("Tomorrow has room", "A thermostat at 8:00 and a running toilet at 9:00. Megan's heater works fine, so she goes in after the toilet. Three visits moved and nobody was forgotten.", "Jobs", "Tomorrow"),
-    ("Techs only see what's theirs", "Tia opens her phone to her own four stops now, with Carla's added. She doesn't have to read the whole board to find them.", "Team")])),
+    ("Tomorrow has room", "A thermostat at 8:00 and a running toilet at 9:00. Megan's heater works fine, so she goes in after the toilet. That's three visits moved, and it isn't 9:30 yet.", "Jobs", "Tomorrow"),
+    ("Techs only see what's theirs", "This is where you set it, a switch for each person. Leave the office pages off for Tia and her phone opens to her own stops, with Carla's added.", "Team")])),
   ("table", dict(h="Two customers, one 10:00 slot. Who gives?", lede="Whatever software you use, somebody has to make this call. Write the rule down once, so the office isn't guessing with a customer on hold.",
    cols=["Can it move?", "What to tell them"],
    rows=[["Water running, no heat, no power", "No. It takes the slot", "“We're coming today. Here's the window.”"],
@@ -43,7 +43,7 @@ P = dict(
   ("rows", dict(h="Small things that save a phone call.", rows=[
     ("It speaks up about a double booking", "Put Marcus in two houses at 9:30 and it names the job he already has. You can still press Book anyway."),
     ("It knows who's on vacation", "Enter days off and working hours for each person. Try to give Kyle a visit on his day off and it tells you before you save."),
-    ("Nothing sits without a time", "Approved work with no visit yet waits in its own tray, so a yes from last Thursday doesn't get buried."),
+    ("Nothing sits without a time", "Jobs with no visit yet wait in their own tray, so last Thursday's doesn't get buried."),
     ("Windows, not minutes", "Promise 8 to 10 instead of 8:15. You set the arrival windows you offer."),
     ("The way in is on the visit", "Gate code, which door, the dog's name. A tech who's never been there can still get in."),
     ("Move it from the truck", "Dragging is for a computer. On a phone, tap the visit and choose a new time or person.")])),

@@ -23,6 +23,7 @@ P = dict(
          ["AI answering", "$100, up to 100 conversations", "$49, about 100 calls", "$109, by the minute", "Included, 250 minutes"],
          ["All in, monthly", "$275", "$214", "$284", "$198 with the CRM"],
          ["All in, phones paid yearly", "$225", "$164", "$234", "$198. We only bill monthly"],
+         ["Call recording", "Every call", "Automatic", "Automatic", "Automatic, once you turn it on"],
          ["Texts", "2,500 for five", "Included, fair use policy", "500 for five", "2,000, then 1.5¢ each"],
          ["Talk minutes", "Unlimited, US and Canada", "Included, fair use policy", "Unlimited in the country", "1,000, then 2.5¢ each"],
          ["Phone menu", "Yes", "Yes, from this plan up", "Yes, on every plan", "Yes"],

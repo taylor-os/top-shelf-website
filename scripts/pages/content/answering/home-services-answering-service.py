@@ -30,7 +30,7 @@ P = dict(
      ("ai", "Thanks, Darnell. Can you tell me a little more?"), ("cl", "It's just that one room. House is maybe from the seventies. Should I stop using the dryer?"),
      ("ai", "I can't advise you on that. I'll put the question in your message. Is this the best number?"), ("cl", "It is. Tonight's fine, till ten."), ("ai", "Thank you. Someone will call you back.")],
     msg=[("Caller", "Darnell Price, already a customer"), ("Needs", "Kitchen lights dim when the dryer starts"), ("Said", "One room, 1970s house. Asked if he should stop using the dryer"), ("Call back", "Tonight, until 10")],
-    next="The message sits on the same record as his water heater. A plumbing customer may be about to become an electrical one.")]),
+    next="The message sits on the same record as his water heater. Whoever calls him back can see you've been in the house before.")]),
  body=[
   ("steps", dict(h="Send each trade to its own phone first.", steps=[
     ("Give every trade a key", "“For heating and air, press 1. Plumbing, press 2. Electrical, press 3.” Each key rings the people you pick, all at once or one after another."),
@@ -68,7 +68,7 @@ P = dict(
   ("How much is a telephone answering service with no CRM?", "We don't sell one. The line only comes with the CRM."),
   ("Can one line cover several company names?", "One line answers with one greeting. A second brand would want its own number, which is another $99 a month."),
   ("Will it tell a caller we don't do that kind of work?", "It knows the services and towns you've typed in. If it isn't sure, it says somebody will cover it on the call back."),
-  ("What if two people call at the same time?", "Both get answered. You'll notice on the first cold morning of the year."),
+  ("What if two people call at the same time?", "The second call goes to the next person in that trade's group. If nobody's free, the AI answers it."),
   ("Does the AI put the job on our schedule?", "No. It leaves a message, a request and a call-back task. Your office sets the time from the [[/software/home-service-crm|home service CRM]]."),
   ("Can we keep the number that's on our vans?", "Yes. We handle the transfer.")],
  more=["/software/home-service-crm", "/answering/hvac-answering-service", "/answering/answering-service-for-plumbers", "/web-design/home-service-web-design", "/features/dispatch-software", "/business-phone/auto-attendant"],
