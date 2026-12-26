@@ -20,12 +20,12 @@ addEventListener('message',e=>{const f=fr.find(x=>x.contentWindow===e.source),d=
   if(d.tsTryPick&&g){g.dataset.tab=d.tsTryPick;$$('iframe[src]',g).forEach(x=>x!==f&&say(x))}if(d.tsTryTouch&&g&&g._stop)g._stop()});
 
 /* steps beside a sample: they run on their own until someone picks one */
-$$('.s-story').forEach(S=>{const L=$$('.s-steps li',S),D=6500;let i=0,t=0,run=!RM,on=false,last=0;
+$$('.s-story').forEach(S=>{const L=$$('.s-steps li',S),D=6500;let i=0,t=0,run=!RM&&innerWidth>1080,on=false,last=0;
   const go=n=>{i=n;t=0;L.forEach((l,k)=>{l.classList.toggle('on',k===n);$('button',l).setAttribute('aria-expanded',k===n);const b=$('i',l);if(b)b.style.transform='scaleX(0)'});const b=L[n].dataset;if(b.tab)S.dataset.tab=b.tab;if(b.sel)S.dataset.sel=b.sel;$$('iframe[src]',S).forEach(say)};
   S._stop=()=>{run=false;const b=$('i',L[i]);if(b)b.style.transform='scaleX(0)'};
-  L.forEach((l,k)=>$('button',l).addEventListener('click',()=>{S._stop();go(k);
-    // on a phone the sample is pinned above the steps: keep the one just picked out from under it
-    if(innerWidth<=760)setTimeout(()=>{const d=l.getBoundingClientRect().top-$('.s-stage',S).getBoundingClientRect().bottom;if(d<0)scrollBy({top:d-6,behavior:RM?'instant':'smooth'})},380)}));
+  L.forEach((l,k)=>$('button',l).addEventListener('click',()=>{const y=l.getBoundingClientRect().top;S._stop();go(k);
+    // on a phone each step holds its own picture: hold the tapped line still while the one above closes, then bring it up
+    if(innerWidth<=1080){scrollBy({top:l.getBoundingClientRect().top-y,behavior:'instant'});scrollBy({top:l.getBoundingClientRect().top-76,behavior:RM?'instant':'smooth'})}}));
   const tick=n=>{if(!on||!run)return;t+=last?Math.min(60,n-last):0;last=n;$('i',L[i]).style.transform=`scaleX(${Math.min(1,t/D)})`;if(t>=D)go((i+1)%L.length);requestAnimationFrame(tick)};
   new IntersectionObserver(E=>{on=E[0].isIntersecting;last=0;if(on)requestAnimationFrame(tick)},{threshold:.35}).observe(S);go(0)});
 

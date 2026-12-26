@@ -31,7 +31,7 @@ P = dict(
   ("calc", dict(k="calls", calls=150, mins=3, people=5, h="Now try your own month.", lede="Drag it to a slow month and to your worst one. The gap between them is what you're budgeting for.")),
   ("story", dict(biz="plumbing", h="What else is on that $198 bill.", lede="Most answering services end with a message. Half of this price is the software you run the job on.", steps=[
     ("The message and the reply", "Teresa called at 10:52 PM about water under her sink. Maria answered her from the same screen the next morning.", "Inbox"),
-    ("Your schedule", "Each plumber has a row. Drag the job to where there's room.", "Schedule"),
+    ("Your schedule", "Every job shows which plumber has it. Drag one to where there's room.", "Schedule"),
     ("Your estimates", "Four are open here. Customers approve from a link, and one follow-up goes out after three days.", "Estimates"),
     ("Your invoices", "Text the bill, take a card, and let one reminder go out when somebody's late.", "Invoices")])),
  ],

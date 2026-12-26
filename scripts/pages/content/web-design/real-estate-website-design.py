@@ -14,7 +14,7 @@ P = dict(
     "## About MLS and IDX",
     "The $499 site doesn't pull in the MLS. You add your own listings to a section we build, or we link to your search page if your brokerage gives you one. If you want an IDX feed on the site, ask us on the call. We'll be straight about what we can and can't do today."],
    box=dict(h="Worth having on day one", li=["Your photo, license details and brokerage", "Links to the two TREC notices: Information About Brokerage Services and Consumer Protection", "Your active and sold listings", "Two or three neighborhood pages", "A form for buyers and one for sellers", "Reviews you have permission to use", "The fair housing notice your broker requires"]))),
-  ("story", dict(site="realestate", h="Scroll it like a buyer would.", lede="Elena Marsh is an agent we made up. Each step takes you to that part of her site.", steps=[
+  ("story", dict(site="realestate", h="Look at it like a buyer would.", lede="Elena Marsh is an agent we made up. Each step takes you to that part of her site.", steps=[
     ("Meet the agent", "One line in her own voice before any numbers show up. People hire a person for this, so the site sounds like one.", ".statement"),
     ("Look at a few homes", "Price, street, beds and baths, with a big photo. Three good ones on the front page and the rest one tap away.", ".homes"),
     ("Check that she's local", "She grew up there and she says which streets get the morning sun. Yours would name your streets.", ".spread"),

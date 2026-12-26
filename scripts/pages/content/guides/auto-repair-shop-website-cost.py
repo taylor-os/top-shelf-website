@@ -19,9 +19,9 @@ P = dict(
    src=[("WordPress.com pricing", "https://wordpress.com/pricing/"), ("WordPress.com domain prices", "https://wordpress.com/support/domains/domain-pricing-and-available-tlds/"), ("WordPress.com design service", "https://wordpress.com/website-design-service/"), ("Wix plans", "https://www.wix.com/plans"), ("Wix domain prices", "https://www.wix.com/domains/tld-list/tlds/net-domain"), ("Wix booking", "https://www.wix.com/scheduling-software"), ("Squarespace pricing", "https://www.squarespace.com/pricing"), ("Squarespace domain renewals", "https://support.squarespace.com/hc/en-us/articles/46053584246797-Domain-refund-policy"), ("Acuity Scheduling", "https://acuityscheduling.com/pricing")])),
   ("story", dict(site="auto", h="What a driver looks for before they call.", lede="Apex Auto Werks is a sample shop. Press a part and the site moves to it.", steps=[
     ("Will you work on my car?", "Say it in the first line. “All makes” or “German only” saves both of you a phone call.", ".hero"),
-    ("The makes, spelled out", "People search for their own car. A strip with Toyota, Ford and BMW on it answers them in a second.", ".marquee"),
+    ("The makes, spelled out", "People search for their own car. A strip with the makes you work on answers them in a second.", ".marquee"),
     ("The thing that's wrong with it", "Check engine light, brakes, A/C. Name jobs the way a driver would, not the way your parts supplier does.", ".svc"),
-    ("Your bays and your people", "A clean floor and a tech who looks you in the eye. This is the photo that beats the dealership.", ".split"),
+    ("Your bays and your people", "A clean floor and a shop that looks cared for. Put your own crew in the picture and it beats the dealership's.", ".split"),
     ("Trucks and vans, if you want that work", "A plumber with four vans is worth more than four oil changes. Give fleet owners a section with one person to ask for.", ".split--rev"),
     ("One button, all the way down", "Ask what they drive and what it's doing. That's enough to call back with a real answer.", ".cta")])),
   ("answer", dict(h="The yearly upkeep on a shop website.", ps=[

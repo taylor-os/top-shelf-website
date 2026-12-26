@@ -22,8 +22,8 @@ P = dict(
   ("story", dict(biz="contractor", h="A Tuesday at a five-person builder.", lede="Nate owns Ridgeway Builders, a company we made up. Six job sites, three crews, one Tuesday.", steps=[
     ("6:50 AM, coffee and the first screen", "Six jobs today, what's owed, which bids are still out, and the three things that need Nate before he leaves the house.", "Today"),
     ("7:00, everyone knows where to go", "Luis is hanging cabinets at the Delgado kitchen, then setting footings for the Avery deck. Omar hangs siding in McKinney until eleven, then fixes a header in Prosper.", "Schedule"),
-    ("7:10, the client changes something", "The Delgados want the pendants moved six inches. It's a text in the Inbox, second from the top, so the answer is there when the electrician asks who said so.", "Inbox"),
-    ("9:30, a look at the board", "Three crews are working and three visits are still ahead. Tomorrow's countertop template and footing inspection are already lined up.", "Jobs"),
+    ("7:10, the client changes something", "The Delgados want the pendants moved six inches. It's a text in the Inbox, second from the top, so the answer is there when the electrician asks who said so.", "Inbox", "list"),
+    ("9:30, a look at the board", "Three crews are working and three visits are still ahead. Tomorrow's countertop template and footing inspection are already lined up.", "Jobs", "Today + Tomorrow"),
     ("After the last walkthrough", "The Chens left five stars, and the review talks about a tile change that was priced and approved by text the same day.", "Reviews")])),
   ("answer", dict(h="How to choose contractor software.", ps=[
     "Write down the last three things that cost you money. A bid nobody chased. A wall opened up without a signed price. A final payment that took six weeks. Then watch how each product handles those three things, and ignore the rest of the tour.",

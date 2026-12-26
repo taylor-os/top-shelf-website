@@ -44,8 +44,8 @@ P = dict(
     ("The alert goes to a licensed hand", "Pick who gets the text, the email and the app alert. When the weekend changes hands, change the name.")])),
   ("story", dict(biz="electrical", h="Then it's a job, with a permit and a price.", lede="The message is already in the CRM your crew works from.", steps=[
     ("Rick got an answer", "The note about the warm breaker, and Neil's text telling him to leave it off until Diego gets there.", "Inbox"),
-    ("Line by line, materials and all", "Marta Quinn's estimate has the 200 amp panel, the surge protector, then labor and permit. It's $3,940 in all.", "Estimates"),
-    ("Permit status on the record", "Leah Turner's shows a 100 amp panel from 1994, the permit filed with the city, the gate code and three panel photos. We add fields like those when we set you up.", "Customers"),
+    ("Line by line, materials and all", "Marta Quinn's estimate has the 200 amp panel, the surge protector, then labor and permit. It's $3,940 in all.", "Estimates", "open"),
+    ("Permit status on the record", "Leah Turner's shows a 100 amp panel from 1994, the permit filed with the city, the gate code and three panel photos. We add fields like those when we set you up.", "Customers", "open"),
     ("The inspection is its own visit", "The Whitman panel upgrade is underway. Add the inspection as a second visit on the same job, so it's on somebody's day.", "Jobs")])),
   ("answer", dict(h="Should an AI answer an electrician's phone?", ps=[
     "Yes, for writing things down. No, for deciding. It can't tell a nuisance trip from a bad connection, and ours isn't allowed to try. It won't tell anyone to flip a breaker or say that something sounds fine.",

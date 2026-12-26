@@ -18,10 +18,10 @@ P = dict(
          ["Total due", "$612.00", "The number and the pay link are what they came for."]],
    note="Made-up company, made-up prices. What's taxable depends on your state and on whether the building is a home or a business.")),
   ("story", dict(biz="hvac", h="From finished job to paid.", lede="Follow the bill through the sample, including the one that didn't get paid.", steps=[
-    ("The tech adds what went in", "Pick the diagnostic, the motor and the capacitor from your price list. The three jobs still waiting on payment sit right beside today's work.", "Jobs"),
+    ("The tech adds what went in", "Pick the diagnostic, the motor and the capacitor from your price list. The three jobs still waiting on payment are on the same screen as today's work.", "Jobs", "Today:4 + Waiting on payment"),
     ("The bill goes out", "Ben Whitaker paid $428.75 by card. Nina Castillo paid for her igniter from the text. You can see who's paid without calling the bank.", "Invoices"),
     ("The late one gets a nudge", "Karen hasn't paid. Once a bill is past due, one reminder goes out with the pay link. After that, you decide whether to send another or call.", "Automations"),
-    ("The bill stays with the unit's history", "Joan Ellery's record shows the $129.00 she paid in April and the visit it was for.", "Customers")])),
+    ("The bill stays with the unit's history", "Joan Ellery's record shows the $129.00 she paid in April and the visit it was for.", "Customers", "open")])),
   ("answer", dict(h="How do you create an HVAC invoice?", ps=[
     "Start with the job, not a blank form. Put the customer's name and the service address at the top, since a landlord's billing address and the house with the dead furnace are often two places. Then the date, the unit you worked on, each part, the labor, tax and the total.",
     "Write each line so it makes sense in a year. \"Replaced 45/5 capacitor, upstairs condenser\" settles a warranty question. \"AC repair\" starts one. If your state wants your license number on the bill, have it on every one.",

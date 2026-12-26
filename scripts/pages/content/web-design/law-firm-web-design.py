@@ -2,13 +2,13 @@ P = dict(
  trade="law", acc="204 170 116", want="website", nav="Law firm web design",
  hub="Practice area pages, wording that doesn't promise an outcome, and an intake form that stops short of the confidential part.",
  title="Law Firm Web Design, $499 One Time | Top Shelf",
- desc="A custom law firm website for $499, paid once: your practice areas in plain words, a consultation form and wording your firm approves. Scroll through a sample.",
+ desc="A custom law firm website for $499, paid once: your practice areas in plain words, a consultation form and wording your firm approves. Look through a sample.",
  hero=dict(kind="site", site="law",
   h1="Law firm web design for people having a bad week.",
   lede="Someone was just served papers, or got a call from the county jail, or lost a parent. They're reading your site on a phone at the kitchen table. It should say what you handle, who'll call them back and what to do next.",
   price="**$499 one time.** The site belongs to your firm. No monthly fee to us."),
  body=[
-  ("story", dict(site="law", h="Read this sample as a new client would.", lede="Halcourt & Vale is a firm we made up. Pick a line and the page moves there.", steps=[
+  ("story", dict(site="law", h="Read this sample as a new client would.", lede="Halcourt & Vale is a firm we made up. Pick a line to see that part.", steps=[
     ("Find your problem on the list", "People don't search for “litigation.” They search for custody, a DWI or a will. Each practice area gets a card in plain words, with more detail behind it.", "#practice"),
     ("Learn who'll be handling it", "A lot of clients worry they'll meet the partner once and never again. If you do the work yourself, say so here, next to a photo of you and your office.", ".split"),
     ("See what the first month looks like", "Four short steps take the mystery out of hiring a lawyer. Say when you talk about cost, because everybody is wondering.", ".steps"),

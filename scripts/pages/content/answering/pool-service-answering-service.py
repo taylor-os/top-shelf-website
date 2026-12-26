@@ -40,7 +40,7 @@ P = dict(
     ("Her pool, in her words", "Green after the storm, in the ground, about 15,000 gallons, salt, gate on the left.", "Inbox"),
     ("Ty has room after the heater", "Jesse and Amber are on their routes. Ty's on repairs, and he's clear once the Jennings heater is done at one.", "Schedule"),
     ("One estimate for both", "The cleanup and weekly service go out together, $465. She approves it from her phone.", "Estimates"),
-    ("Now she has a record", "Gallons, salt or chlorine, which side the gate's on, the code, and when the dog's inside. Setup includes adding those fields, and whoever drives there next has them.", "Customers")])),
+    ("Now she has a record", "Hers will look like the one open here: gallons, salt or chlorine, which side the gate's on, the code, and when the dog's inside. Setup includes adding those fields, and whoever drives there next has them.", "Customers", "open")])),
   ("texts", dict(who="Clearwater Pool Co.", h="Quinn's pool, Friday night to Saturday noon.", lede="Dale calls Mark first. The texts after that stay on the Quinn record.", flip=True, msgs=[
     ("wh", "Friday, 5:55 PM"), ("us", "Mark, Dale at Clearwater. Good talking to you. Ty will be there at 7:30 tomorrow to look at that pump and treat the water. Can the dog stay inside?"), ("me", "Sure. Is it going to be ready by 2?"),
     ("us", "I can't promise you clear water by then. We'll know more once the pump's running and he's tested it."), ("wh", "Saturday, 7:21 AM"), ("us", "Ty is on the way and will be there soon."),

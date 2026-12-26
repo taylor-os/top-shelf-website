@@ -2,7 +2,7 @@ P = dict(
  area="Plano, Texas", acc="158 200 146", want="website", nav="Plano web design",
  hub="For shops and service companies in Plano, from 15th Street to Legacy, by a company based in DFW.",
  title="Plano Web Design for Local Shops, $499 | Top Shelf",
- desc="Plano web design from a DFW company: a custom site for $499 one time, built around your side of town. Scroll a sample for a made-up Plano florist.",
+ desc="Plano web design from a DFW company: a custom site for $499 one time, built around your side of town. See a sample for a made-up Plano florist.",
  hero=dict(kind="site", site="plano",
   h1="Plano web design from down the road.",
   lede="We're based in DFW, so you won't have to explain where 15th Street is, or why a customer near Legacy won't cross 75 at five o'clock. Tell us which side of town you serve and we'll build the site around it.",

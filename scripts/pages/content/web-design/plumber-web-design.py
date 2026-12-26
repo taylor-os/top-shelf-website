@@ -18,7 +18,7 @@ P = dict(
     ("The one standing in water", "A phone number and a button on the first screen, both big enough for a wet thumb.", "[data-sec=hero]"),
     ("The one who asks about price first", "The call-out fee gets its own strip, right under the photo. No digging for it.", "[data-sec=strip]"),
     ("The one with an old water heater", "Leaks, water heaters and drains are split up, because those three people need to hear different things from you.", "[data-sec=services]"),
-    ("The one who got a bad job last time", "Straight copper, clean joints, a tidy tankless install. Your own photos do the convincing.", "[data-sec=work]"),
+    ("The one who got a bad job last time", "A finished bathroom, a water filter hung straight, a new kitchen faucet. Your own photos do the convincing.", "[data-sec=work]"),
     ("The one who can wait until morning", "A slow drain at 11 PM isn't a phone call. It's three boxes: name, phone and what's leaking.", "[data-sec=form]")])),
   ("rows", dict(h="Photos plumbers forget to take.", lede="Most of your good work ends up behind drywall. Get the picture before it's closed up.", rows=[
     ("The corroded one, then the new one", "Same angle, before and after. A green, crusted shutoff valve next to a new one explains the job to anybody."),
@@ -31,7 +31,7 @@ P = dict(
     ("wh", "Noon"), ("us", "Your new heater is in. Here's the invoice. **View and pay**")],
     list=["Before and after photos stay with the job.", "We can add a field for water heater age, so it's there the next time they call.", "Would you rather have something pick up at 10 PM? Read about [[/answering/answering-service-for-plumbers|answering for plumbers]]."])),
   ("story", dict(site="home", bg="slate", h="Plumbing plus two other trades.", lede="If you also run HVAC or electric, look at Everline, another company we made up. One phone number covers all three.", steps=[
-    ("Give each trade a card", "Plumbing gets its own list: leaks, water heaters, drains, repipes. A customer with a clog never has to read about furnaces.", "#services"),
+    ("Give each trade a card", "Plumbing gets its own list: leaks, water heaters, drains, repipes. A customer with a clog never has to read about furnaces.", "#services", "plumbing"),
     ("Sell the yearly plan", "A water heater flush and a look at every shutoff, once a year. A plan like that needs a real explanation, so it gets a section to itself.", "#membership")])),
  ],
  faq=[

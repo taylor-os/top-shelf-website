@@ -38,8 +38,8 @@ P = dict(
   ("story", dict(biz="hvac", h="Where a third choice makes sense.", lede="Northpoint Air has a made-up owner, an office manager and three techs. Here's what they'd use instead.", steps=[
     ("Six messages, already written", "Visit confirmation, reminder, on-my-way, estimate follow-up, review request, unpaid invoice. Marisol changed a few words and chose which ones to run.", "Automations"),
     ("One thread per customer", "Denise called at 9:47 PM about no heat upstairs. Marisol called her back that night, and Dana confirmed the visit by text in the morning, from the same screen.", "Inbox"),
-    ("Techs in columns", "A heat pump change-out fills Cole's morning while Andre and Tess run service calls.", "Schedule"),
-    ("Quotes with two choices", "Lorraine has a 3 ton system priced two ways. She signs for the one she wants.", "Estimates"),
+    ("See who has what", "A heat pump change-out fills Cole's morning while Andre and Tess run service calls.", "Schedule"),
+    ("Quotes with two choices", "Lorraine has a 3 ton system priced two ways. She signs for the one she wants.", "Estimates", "open"),
     ("The ask after the job", "Turn on the review text and it goes out when the bill is paid.", "Reviews")])),
   ("calc", dict(h="Slide it to your headcount.", lede="From one person to ten, the price holds still. It changes once, at eleven.", people=10)),
  ],

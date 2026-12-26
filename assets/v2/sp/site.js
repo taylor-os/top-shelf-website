@@ -18,7 +18,7 @@ plumber:{n:'Copperline Plumbing',ph:'(469) 555-0127',nav:['Repairs','Water heate
 hvac:{n:'Northpoint Air',ph:'(469) 555-0118',nav:['Cooling','Heating','Tune-ups','Financing'],
  h:'Comfortable by dinner.',l:'AC and heating repair, tune-ups and new systems across North Texas.',c:'Book a visit',img:W+'hvac2.jpg',
  strip:['Fall tune-up, $129','We clean it, test it and tell you what’s wearing out. Text TUNE to book.','Book a tune-up'],
- st:'Keep it running',s:[['No cool, no heat','Same screen, any season: tell us the symptom and when you’re home.','hvac/hvac-01-outdoor-air-conditioning-condenser.webp'],['Tune-ups','Twice a year, before summer and before the first freeze.','hvac/hvac-06-pleated-air-filter-heavily.webp'],['New systems','Two or three options with the price on each.','hvac/hvac-05-ductless-mini-split-head.webp']],
+ st:'Keep it running',s:[['No cool, no heat','Same screen, any season: tell us the symptom and when you’re home.','hvac/hvac-01-outdoor-air-conditioning-condenser.webp'],['Tune-ups','Twice a year, before summer and before the first freeze.','/assets/v2/sp/img/air-filter.webp'],['New systems','Two or three options with the price on each.','hvac/hvac-05-ductless-mini-split-head.webp']],
  wt:'Recent installs',w:['hvac/hvac-07-rooftop-commercial-hvac-package.webp','hvac/hvac-02-high-efficiency-gas-furnace.webp','hvac/hvac-04-sleek-smart-thermostat-mounted.webp'],
  at:'Service area',a:['Plano','Frisco','Allen','McKinney','Prosper','Celina','The Colony'],ft:'What is it doing?',f:['Name','Phone','System and symptom']},
 construction:{n:'Ridgeway Builders',ph:'(469) 555-0152',nav:['Projects','Services','Process','About'],
@@ -34,10 +34,10 @@ plano:{n:'Juniper & Twine',ph:'(469) 555-0166',nav:['Today’s flowers','Wedding
  wt:'From our bench',w:['/assets/img/library/food_retail/food_retail-07-florist-workbench-fresh-cut.webp|72% 50%/220%','/assets/img/library/food_retail/food_retail-07-florist-workbench-fresh-cut.webp|58% 88%/330%','/assets/img/library/food_retail/food_retail-07-florist-workbench-fresh-cut.webp|4% 38%/290%'],
  at:'We deliver to',a:['Downtown Plano','Willow Bend','Legacy','Murphy','Allen','Richardson'],ft:'Order or ask',f:['Name','Phone','Who are they for?']},
 affordable:{n:'Sunday Crust',ph:'(469) 555-0104',nav:['Bread','Pastry','Cakes','Find us'],
- h:'Bread worth getting up for.',l:'Sourdough, croissants and cakes to order. Open at 6:30, until it’s gone.',c:'Order a cake',img:'/assets/img/library/food_retail/food_retail-04-bakery-display-case-filled.webp',
+ h:'Bread worth getting up for.',l:'Sourdough, croissants and cakes to order. Open at 6:30, until it’s gone.',c:'Order a cake',img:'/assets/v2/sp/img/bread-case.webp',
  strip:['Preorder for Saturday','Tell us by Thursday night and we’ll have it boxed with your name on it.','Preorder'],
- st:'On the shelf',s:[['Sourdough','Country, seeded and rye. Baked overnight.','/assets/img/library/food_retail/food_retail-04-bakery-display-case-filled.webp'],['Coffee','Espresso, drip and a very good latte.','/assets/img/library/food_retail/food_retail-02-latte-rosetta-art-ceramic.webp'],['Catering','Trays for offices and showers, two days’ notice.','/assets/img/library/food_retail/food_retail-10-elegant-catering-buffet-spread.webp']],
- wt:'Inside the shop',w:['/assets/img/library/food_retail/food_retail-01-cosy-cafe-interior-warm.webp','/assets/img/library/food_retail/food_retail-02-latte-rosetta-art-ceramic.webp','/assets/img/library/food_retail/food_retail-10-elegant-catering-buffet-spread.webp'],
+ st:'On the shelf',s:[['Sourdough','Country, seeded and rye. Baked overnight.','/assets/v2/sp/img/bread-case.webp'],['Coffee','Espresso, drip and a very good latte.','/assets/img/library/food_retail/food_retail-02-latte-rosetta-art-ceramic.webp'],['Catering','Trays for offices and showers, two days’ notice.','/assets/v2/sp/img/catering.webp']],
+ wt:'Inside the shop',w:['/assets/v2/sp/img/cafe.webp','/assets/img/library/food_retail/food_retail-02-latte-rosetta-art-ceramic.webp','/assets/v2/sp/img/catering.webp'],
  at:'Pickup and delivery',a:['Main Street shop','Saturday market','Office trays'],ft:'What are we baking?',f:['Name','Phone','Date and how many people']}};
 const u=s=>s[0]==='/'?s:L+s,bg=s=>{const[p,z]=s.split('|');return`background-image:url(${u(p)})`+(z?`;background-position:${z.split('/')[0]};background-size:${z.split('/')[1]}`:'')};
 function draw(){const k=location.hash.slice(1)in D?location.hash.slice(1):'plumber',d=D[k],b=`<a class="b">${d.c}</a>`,tel=`<a class="tel">${d.ph}</a>`;

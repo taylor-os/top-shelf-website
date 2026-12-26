@@ -9,7 +9,7 @@ P = dict(
   price="**$99 a month** for up to 10 people. Add bookkeeping for $50."),
  body=[
   ("story", dict(biz="plumbing", h="A leaking tank, billed the day it's fixed.", lede="Copperline Plumbing is our sample shop. Here's how its money moves.", steps=[
-    ("They say yes to a price first", "A 50 gallon gas heater, an expansion tank, labor and tax, all on the estimate. The customer types their name to approve it, so nobody's surprised later.", "Estimates"),
+    ("They say yes to a price first", "A 50 gallon gas heater, an expansion tank, labor and tax, all on the estimate. The customer types their name to approve it, so nobody's surprised later.", "Estimates", "open"),
     ("Ruben shoots the mess, then the fix", "Owen Fischer's heater is leaking at the base. One photo of the rust, one of the new tank, a note about the shut-off, and the job's ready to bill.", "Jobs"),
     ("The bill comes from the job", "Darnell Price paid $2,140 by card. Terrence Hall still owes $412 for a disposal, and his reminder has already gone out.", "Invoices"),
     ("Then the easy ask", "Turn on the review request and it goes out when a bill is paid in full. Luis Ramirez mentioned the photos in his.", "Reviews")])),

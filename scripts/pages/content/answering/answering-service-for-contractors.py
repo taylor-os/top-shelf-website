@@ -33,9 +33,9 @@ P = dict(
  body=[
   ("story", dict(biz="contractor", h="Carla's kitchen, from the message to the deposit.", lede="Remodels take weeks to land. Keep the whole thing in one place while they make up their mind.", steps=[
     ("The message is your first set of notes", "Size, the wall, the March start and the best time to call. Joy texts her back to set the walkthrough.", "Inbox"),
-    ("The bid goes out as a link", "Demo, cabinets, electrical and finish on their own lines, $48,600 in all. Give her two or three options if you want. One follow-up goes out by itself after three days.", "Estimates"),
-    ("Then find the days", "Luis, Beth and Omar each have a row. Book as many visits as the job needs under one job, and slide one over when the tile's late.", "Schedule"),
-    ("Everybody sees the job", "Contract amount, deposit paid, inspection time and this week's site photos, on the customer's record.", "Customers")])),
+    ("The bid goes out as a link", "Demo, cabinets, electrical and finish on their own lines, $48,600 in all. Give her two or three options if you want. One follow-up goes out by itself after three days.", "Estimates", "open"),
+    ("Then find the days", "Every visit shows who's on it: Luis, Beth or Omar. Book as many visits as the job needs under one job, and slide one over when the tile's late.", "Schedule"),
+    ("Everybody sees the job", "Contract amount, deposit paid, the next visit and this week's site photos, on the customer's record.", "Customers", "open")])),
   ("texts", dict(who="Ridgeway Builders", h="The six inches that used to cost you an argument.", lede="She calls, the AI writes it down, and your office prices it as an add-on estimate from the job. Nothing moves until she says yes.", msgs=[
     ("wh", "Today, 11:34 AM"), ("us", "Hi Ana, Joy at Ridgeway. Yes, we can move both pendants. It's an extra trip for the electrician plus a patch. The price is here. **View and approve**"),
     ("me", "That's fair. Approved"), ("us", "Thanks! Luis will leave that section open until it's done."), ("wh", "Thursday"), ("us", "Here's a photo of the island lights. Centered now."), ("me", "Perfect")],

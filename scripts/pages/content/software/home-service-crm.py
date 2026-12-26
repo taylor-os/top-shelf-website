@@ -5,12 +5,12 @@ P = dict(
  desc="One CRM for a company that sends out a plumber, an HVAC tech and a handyman on the same day. See what changes for each trade. $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="home-services", tab="Schedule",
   h1="A home service CRM for every trade on your trucks.",
-  lede="Heat pumps on one row, kitchen drains on the next. Everyone works from the same calendar and customer list, and the plumber never has to scroll past the furnace jobs.",
+  lede="Heat pumps and kitchen drains go on one schedule. Everyone works from the same calendar and customer list, and the plumber never has to scroll past the furnace jobs.",
   price="**$99 a month** for up to 10 people, in any mix of trades."),
  body=[
   ("story", dict(biz="home-services", h="Two trades, three techs, nine calls.", lede="Everline is a made-up company that does HVAC and plumbing. This is its Tuesday.", steps=[
     ("Sort the day by who can do the work", "Marcus takes the water heater and the drain. Kyle and Tia split the heating calls. If one runs long, drag the next visit to another time or another person.", "Schedule"),
-    ("Everybody's jobs in one list", "The office sees all nine, plus three finished jobs still waiting on payment. It doesn't matter which trade did them.", "Jobs"),
+    ("Everybody's jobs in one list", "The office sees all nine, plus three finished jobs still waiting on payment. It doesn't matter which trade did them.", "Jobs", "Today:5 + Waiting on payment"),
     ("Price a softener and an AC the same way", "Four estimates are open for $11,540: a water softener, a 3 ton AC, a tankless heater and some hose bibs. Same screen, same signature, same follow-up.", "Estimates"),
     ("Give each person only their part", "Tia sees her own jobs and can take a card. She can't hear everyone's calls or change the settings. You set that for each person.", "Team")])),
   ("table", dict(h="What changes from trade to trade.", lede="The calendar, texts, estimates and invoices are the same for everybody. These are the parts we set up differently.", bg="brown",

@@ -2,7 +2,7 @@ P = dict(
  trade="hvac", acc="255 138 91", want="website", nav="HVAC web design",
  hub="Three visitors, three paths: no heat tonight, a tune-up next month, or a new system this year.",
  title="HVAC Web Design for July and January, $499 | Top Shelf",
- desc="HVAC web design that splits the no-heat call from the tune-up and the new system quote. $499 one time, you own it. Scroll a sample on a phone.",
+ desc="HVAC web design that splits the no-heat call from the tune-up and the new system quote. $499 one time, you own it. See a sample on a phone.",
  hero=dict(kind="site", site="hvac",
   h1="HVAC web design that's ready for the first hot week.",
   lede="In May nobody thinks about their air conditioner. Then it hits 98 and every one of them is on a phone, in a hot house, calling down a list. Get the site sorted before that week.",
@@ -18,7 +18,7 @@ P = dict(
     ("Hot house, right now", "The headline promises comfort by dinner, with a phone number next to it. Put your real response time there, or leave it off.", "[data-sec=hero]"),
     ("Planning ahead", "A seasonal strip near the top. Run the fall tune-up now and swap it for the spring one when the weather turns.", "[data-sec=strip]"),
     ("Not sure what's wrong", "Repairs, tune-ups and new systems, each with a line in the words a homeowner uses. “Blowing warm air” beats “refrigerant diagnostics.”", "[data-sec=services]"),
-    ("Shopping for a replacement", "A straight condenser pad, clean line set, new thermostat on the wall. They want to see how you leave a job.", "[data-sec=work]"),
+    ("Shopping for a replacement", "Rooftop units, a new furnace, a thermostat set straight on the wall. They want to see how you leave a job.", "[data-sec=work]"),
     ("Sending it in from work", "Name, phone, and the system and symptom. A no-heat form at lunch can be a visit that evening if you've got the room.", "[data-sec=form]")])),
   ("answer", dict(h="What is the best website design for HVAC companies?", ps=[
     "The best HVAC website puts repair first in July and January and tune-ups first in spring and fall. It loads quickly on a phone, shows a price for something, names the towns and brands you cover, and has a number you can tap from any part of the page.",

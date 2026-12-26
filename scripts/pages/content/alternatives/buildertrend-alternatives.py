@@ -43,7 +43,7 @@ P = dict(
     list=["The approval has their typed name on it.", "The extra work goes on the open job, so it's on the bill at the end.", "Site photos stay with the job, for the day someone asks what was behind the wall."])),
   ("story", dict(biz="contractor", h="Six jobs, three crews, one screen.", bg="brown", lede="Poke around Ridgeway's week.", steps=[
     ("Who's at which house", "Luis has cabinets, Beth has shower tile, Omar is on siding.", "Jobs"),
-    ("Carla's kitchen, two ways", "A $48,600 estimate with two options, sent as a link. The follow-up went out Monday.", "Estimates"),
+    ("Carla's kitchen, two ways", "A $48,600 estimate with two options, sent as a link. The follow-up went out Monday.", "Estimates", "open"),
     ("The deposit that's late", "The Ortiz porch hasn't paid its $1,150 deposit. The reminder's been sent, and you can see it before anyone orders lumber.", "Invoices")])),
  ],
  faqh="Before you switch from Buildertrend",

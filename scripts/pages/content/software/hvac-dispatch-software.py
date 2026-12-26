@@ -11,8 +11,8 @@ P = dict(
   ("story", dict(biz="hvac", h="Drop a no-heat call into a full Tuesday.", lede="Eight visits, three techs and one more family with no heat. Tap through how Dana fits them in.", steps=[
     ("7:30 AM and everybody's booked", "Cole is on the Garcia change-out until 11. Andre is headed to a furnace in Allen that lights and quits. Tess has tune-ups and a thermostat that reads five degrees off.", "Schedule"),
     ("Denise has been cold since last night", "Her heat pump quit upstairs at 6 PM and there are two kids at home. Marisol called her back last night. Dana sees Andre is free after two and confirms 2:15 by text.", "Inbox"),
-    ("Then the rooftop unit runs long", "Lakeview Dental's unit keeps tripping and Andre isn't getting off that roof. Tess wraps up Hal Jennings' tune-up at 2:00, so Dana drags Denise from Andre to Tess. Both of them get an alert about the change.", "Schedule"),
-    ("Tess walks in knowing the equipment", "Any tech who picks up a call can open the record. Look at Joan Ellery's: a 2017 Carrier furnace, a 16x25x4 filter and a tune-up last April.", "Customers"),
+    ("Then the rooftop unit runs long", "At noon Andre has the Lakeview Dental roof and Tess has Hal Jennings' tune-up. The roof unit keeps tripping, so Andre won't make Denise's 2:15. Tess is done at 2:00, so Dana hands the visit to her. Both of them get an alert about the change.", "Schedule"),
+    ("Tess walks in knowing the equipment", "Any tech who picks up a call can open the record. Look at Joan Ellery's: a 2017 Carrier furnace, a 16x25x4 filter and a tune-up last April.", "Customers", "open"),
     ("The customer hears from you first", "When Tess taps On my way, Denise gets a text. Tomorrow's customers get their reminder today, without Dana picking up the phone.", "Automations")])),
   ("table", dict(h="What each one does when the plan changes.", lede="Most shops start on one of the first two. They hold up fine until about the third truck.", us=2,
    cols=["Whiteboard", "Group text", "Top Shelf board"],

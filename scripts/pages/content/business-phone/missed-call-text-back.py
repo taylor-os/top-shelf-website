@@ -28,7 +28,7 @@ P = dict(
   ("story", dict(biz="electrical", h="Then the reply has somewhere to go.", bg="slate", lede="A text back is only worth something if the answer turns into a job. Here's where ours ends up.", steps=[
     ("The switch", "Missed-call text back is on this list, with your number and your hours. Your wording is yours to change.", "Settings"),
     ("The thread", "Calls and texts from one person stay together. Whoever's free can answer.", "Inbox"),
-    ("The job", "Look under Tomorrow. Lisa Moreno, hot tub hookup, 8:00 AM. That started as a call nobody picked up.", "Jobs"),
+    ("The job", "Look under Tomorrow. Lisa Moreno, hot tub hookup, 8:00 AM. That started as a call nobody picked up.", "Jobs", "Tomorrow + Waiting on payment"),
     ("The price", "Send the estimate by text as well. Customers approve it from the link.", "Estimates")])),
   ("steps", dict(h="Turn it on in this order.", steps=[
     ("Get approved to text", "Phone carriers want a business registered before it sends texts. We file that for you. Until it's approved, nothing goes out."),

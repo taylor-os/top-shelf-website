@@ -12,7 +12,7 @@ P = dict(
     ("A manager reports it", "With the phone line on, the cafe calls at 6:12 AM and the request is in the Inbox with what's wrong and when they open.", "Inbox"),
     ("It gets an owner", "Paul turns it into a work order, adds the gasket size and gives it to Ike.", "Work orders"),
     ("It lands in Ike's day", "The noon slot is open and he's close by. The schedule shows it to the office and to him.", "Schedule"),
-    ("The site's history is there", "Each site has a record like Oakmont's: ask for Amy at the front desk, use the side door before 7, and what was closed last week.", "Customers"),
+    ("The site's history is there", "Each site has a record like Oakmont's: ask for Amy at the front desk, use the side door before 7, and what was closed last week.", "Customers", "open"),
     ("Closed, invoiced, paid", "The invoice goes out from the finished work order. If it goes overdue, a reminder goes out.", "Invoices")])),
   ("answer", dict(h="What belongs on a work order?", ps=[
     "Enough that a tech who has never been to the site can do the job without calling you. Where it is, who to ask for, how to get in, what's wrong, what to bring and when it has to be done.",

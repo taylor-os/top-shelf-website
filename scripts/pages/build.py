@@ -22,7 +22,7 @@ TEL = '<a class="btn ghost" href="tel:+14698333033">Call or text <span class="s-
 HUBS = {  # folder: name in the breadcrumb, title, headline, first lines, product page, what the group links say
     "software": ("Software", "CRM and scheduling software by trade | Top Shelf", "One CRM, set up for your trade.", "Pick your trade or the job you need done. Every page has a working sample you can click through, with no form to fill out.", "/crm.html", "Software for other trades"),
     "answering": ("Answering", "Call answering by trade | Top Shelf", "Hear what your callers would hear.", "Pick your trade to see sample calls and the message your team gets after each one.", "/phone.html", "Call answering for other trades"),
-    "web-design": ("Web design", "Web design by trade and city | Top Shelf", "A website built for what you do, $499.", "Pick your trade or city. Each page shows a sample site you can scroll through.", "/websites.html", "Websites for other businesses"),
+    "web-design": ("Web design", "Web design by trade and city | Top Shelf", "A website built for what you do, $499.", "Pick your trade or city. Each page shows a sample site.", "/websites.html", "Websites for other businesses"),
     "alternatives": ("Alternatives", "Software comparisons and alternatives | Top Shelf", "Side by side, with the prices.", "Prices come from each company's own site, with the date we read them. We also say when the other one is the better buy.", "/compare.html", "More comparisons"),
     "business-phone": ("Business phone", "Business phone, texting and AI answering | Top Shelf", "One phone line, inside your CRM.", "What a line costs, what the AI receptionist says, and what happens to a call you miss.", "/phone.html", "More about the phone line"),
     "features": ("Features", "What the CRM does, one job at a time | Top Shelf", "Look at one part of the CRM at a time.", "Each page takes one job the CRM does and shows it working.", "/crm.html", "More of what the CRM does"),
@@ -62,7 +62,7 @@ def t(s):
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
 
 
-BAD, ALL = [], {}
+BAD, NOPIC, ALL = [], [], {}
 for _f in (HERE / "content").rglob("*.py"):
     ALL[f"/{_f.parent.name}/{_f.stem}"] = runpy.run_path(str(_f))["P"]
 plain = lambda s: re.sub(r"\*\*|\[\[[^|\]]+\||\]\]", "", s)
@@ -85,12 +85,31 @@ def frame(src, w, h, title):
     return f'<iframe data-src="{src}" data-w="{w}" data-h="{h}" title="{a(title)}"></iframe>'
 
 
-def lap(src, w=960, h=540, title=""):
-    return f'<figure class="h-lap s-lap"><div class="h-bez"><div class="h-scr">{frame(src, w, h, title)}</div></div><div class="h-base"></div></figure>'
+def lap(src, w=960, h=540, title="", pic=""):
+    return f'<figure class="h-lap s-lap"><div class="h-bez"><div class="h-scr">{frame(src, w, h, title)}{pic}</div></div><div class="h-base"></div></figure>'
 
 
-def ph(src, title=""):
-    return f'<figure class="h-ph s-ph"><div class="h-pscr">{frame(src, 390, 844, title)}</div></figure>'
+def ph(src, title="", pic=""):
+    return f'<figure class="h-ph s-ph"><div class="h-pscr">{frame(src, 390, 844, title)}{pic}</div></figure>'
+
+
+def still_name(key, sel, view=""):
+    """view: what the phone picture opens on when the plain screen doesn't show what the step says, see stills.py."""
+    n = re.sub(r"[^a-z0-9]+", "-", f"{sel} {view}".lower().replace("data-sec", "")).strip("-")
+    return f"{key}-" + ("top" if n == "hero" else n)
+
+
+def still(name, alt, wide=False):
+    """A picture of the sample, made by stills.py. Phones and tablets show it where a computer shows the live sample."""
+    ws, h, size = ((900, 1600), 900, "94vw") if wide else ((600, 1170), 2532, "min(74vw, 300px)")
+    src = f"/assets/v2/sp/st/{name}-"
+    if not (ROOT / f"{src[1:]}{ws[1]}.webp").is_file():
+        NOPIC.append(name)
+    return f'<img class="s-still" src="{src}{ws[0]}.webp" srcset="{src}{ws[0]}.webp {ws[0]}w, {src}{ws[1]}.webp {ws[1]}w" sizes="{size}" width="{ws[1]}" height="{h}" alt="{a(alt)}" loading="lazy" decoding="async">'
+
+
+def stories(p):
+    return [b for kind, b in p["body"] if kind == "story"]
 
 
 SAMPLES = {"law": ("/websites/halcourt-vale/index.html", "Halcourt & Vale"), "restaurant": ("/websites/ember-and-oak/index.html", "Ember & Oak"), "realestate": ("/websites/elena-marsh-realty/index.html", "Elena Marsh Real Estate"), "auto": ("/websites/apex-auto-werks/index.html", "Apex Auto Werks"), "home": ("/websites/everline-home-services/index.html", "Everline Home Services")}
@@ -111,7 +130,7 @@ def app(biz):
 
 def site(key):
     src, n = SAMPLES[key]
-    return lap(src, 1280, 720, f"Sample website for {n} on a computer. Scroll it.") + ph(src, f"Sample website for {n} on a phone. Scroll it.")
+    return lap(src, 1280, 720, f"Sample website for {n} on a computer. Scroll it.", still(still_name(key, "top") + "-d", f"Sample website for {n} on a computer", True)) + ph(src, f"Sample website for {n} on a phone. Scroll it.", still(still_name(key, "top"), f"Sample website for {n} on a phone").replace("min(74vw, 300px)", "27vw"))
 
 
 def takes(c):
@@ -146,7 +165,7 @@ def hero(p):
         inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div>{takes(h)}</div>'
         attr = ""
     elif k == "site":
-        inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div><div><div class="s-site">{site(h["site"])}</div><p class="s-cap">Scroll either screen. {t(SAMPLES[h["site"]][1])} is a sample we made up. <a href="{SAMPLES[h["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a></p></div></div>'
+        inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div><div><div class="s-site">{site(h["site"])}</div><p class="s-cap"><span class="s-big">Scroll either screen. </span>{t(SAMPLES[h["site"]][1])} is a sample we made up. <a href="{SAMPLES[h["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a></p></div></div>'
         attr = ' data-demo="site"'
     else:  # pick
         inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div>{pick(h["pick"])}<div class="s-dev" style="margin-top:44px">{app(h["biz"])}</div><p class="s-cap">Top Shelf, the one we make. Use its menu to look around. {t(BIZ[h["biz"]])} is a made-up company with made-up numbers.</p></div>'
@@ -163,11 +182,12 @@ def top(b):
 
 def story(b, p):
     demo = "site" if b.get("site") else "app"
-    li = "".join(f'<li data-{"sel" if demo == "site" else "tab"}="{a(s[2])}"><button type="button" aria-expanded="false">{t(s[0])}</button><div><p>{t(s[1])}</p></div><i aria-hidden="true"></i></li>' for s in b["steps"])
+    key, name = (b["site"], SAMPLES[b["site"]][1]) if demo == "site" else (b["biz"], BIZ[b["biz"]])
+    pic = lambda s: f'<figure class="h-ph s-sph"><div class="h-pscr">{still(still_name(key, *s[2:]), f"{name}, sample {'website' if demo == 'site' else 'CRM'} on a phone: {plain(s[0])}")}</div></figure>'
+    li = "".join(f'<li data-{"sel" if demo == "site" else "tab"}="{a(s[2])}"><button type="button" aria-expanded="false">{t(s[0])}</button><div><div class="s-sb"><p>{t(s[1])}</p>{pic(s)}</div></div><i aria-hidden="true"></i></li>' for s in b["steps"])
     dev = site(b["site"]) if demo == "site" else app(b["biz"])
     attr = 'data-demo="site"' if demo == "site" else f'data-demo="app" data-biz="{b["biz"]}" data-tab="{a(b["steps"][0][2])}"'
     full = f'. <a href="{SAMPLES[b["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a>' if demo == "site" else ""
-    name = SAMPLES[b["site"]][1] if demo == "site" else BIZ[b["biz"]]
     line = '<p class="s-note">Calls and texts in this sample use the phone line, $99 a month more.</p>' if demo == "app" and not p.get("phone") and any(s[2] in ("Inbox", "Automations") for s in b["steps"]) else ""
     return f'<div class="s-story" {attr}>{top(b)}<div class="s-g"><ol class="s-steps">{li}</ol><div class="s-stage">{dev}<p class="s-cap">Sample {"website" if demo == "site" else "CRM"}, {t(name)}{full}</p></div></div>{line}</div>'
 
@@ -356,7 +376,7 @@ def hub(f):
     trail = f'<ol class="s-crumb" aria-label="Where you are"><li><a href="/">Top Shelf</a></li><li aria-current="page">{n}</li></ol><h1 class="s-h1">{h1}</h1>'
     if p["want"] == "website":
         key = "home" if f == "web-design" else "affordable"
-        top_ = f'<section class="s-hero s-h-site" data-bg="#0B0906" data-demo="site"><div class="s-in s-split"><div>{trail}<p class="s-hl">{lede}</p>{cta(p)}</div><div><div class="s-site">{site(key)}</div><p class="s-cap">Scroll either screen. {SAMPLES[key][1].replace("&", "&amp;")} is a sample we made up.</p></div></div></section>'
+        top_ = f'<section class="s-hero s-h-site" data-bg="#0B0906" data-demo="site"><div class="s-in s-split"><div>{trail}<p class="s-hl">{lede}</p>{cta(p)}</div><div><div class="s-site">{site(key)}</div><p class="s-cap"><span class="s-big">Scroll either screen. </span>{SAMPLES[key][1].replace("&", "&amp;")} is a sample we made up.</p></div></div></section>'
     else:
         tab = {"answering": "Inbox", "business-phone": "Inbox", "features": "Automations"}.get(f, "Today")
         biz = "hvac" if tab == "Inbox" else "home-services"  # Everline's inbox shows a call the AI booked, which it doesn't do
@@ -403,6 +423,8 @@ def main():
     left = [f"/{f}/{x.stem}" for f in HUBS for x in sorted((ROOT / f).glob("*.html")) if x.stem != "index" and f"/{f}/{x.stem}" not in PAGES]
     if left:
         print("files here that are not part of this build, so do not publish this folder as it is:", left)
+    if NOPIC:
+        sys.exit(f"no picture for {sorted(set(NOPIC))}: run scripts/pages/stills.py")
     if BAD:
         sys.exit(f"links to pages that don't exist: {sorted(set(BAD))}")
     if LIVE:

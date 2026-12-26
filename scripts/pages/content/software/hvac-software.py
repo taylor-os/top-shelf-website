@@ -20,10 +20,10 @@ P = dict(
    note="Housecall Pro also mentions a separate package for HVAC, plumbing and electrical with prices it doesn't list, so ask about it. Its QuickBooks sync starts on Essentials.",
    src=[("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/"), ("Jobber's product summary", "https://www.getjobber.com/llms.txt"), ("ServiceTitan pricing", "https://www.servicetitan.com/pricing"), ("ServiceTitan terms", "https://www.servicetitan.com/legal/terms-of-use")])),
   ("story", dict(biz="hvac", h="Marisol's Tuesday, start to finish.", lede="Three techs out, eight jobs, one family that lost heat overnight.", steps=[
-    ("6:50 AM, one screen", "Eight jobs today, $1,247.50 unpaid on three invoices, $23,840 in open estimates. At the top: Denise has no heat upstairs, and Sam wants two filters brought along to his tune-up.", "Today"),
+    ("6:50 AM, one screen", "Eight jobs today, $1,247.50 unpaid on three invoices, $23,840 in open estimates. At the top: Denise has no heat upstairs, and Sam wants two filters brought along to his tune-up.", "Today", "Needs attention + Next up"),
     ("7:30, trucks roll", "Cole's on a heat pump change-out in Frisco. Andre is on his way to a furnace that won't stay lit. The office moves things around as the day changes.", "Schedule"),
     ("Noon, work gets written down", "Techs add notes and photos and run your checklist on their phones. The office can see which jobs are working and which are still ahead.", "Jobs"),
-    ("3 PM, chasing the big ones", "Lorraine Beck has two prices for a 3 ton system, 14.3 SEER2 at $9,480 or 17 SEER2 at $12,350. The follow-up already went, so nobody has to remember her.", "Estimates"),
+    ("3 PM, chasing the big ones", "Lorraine Beck has two prices for a 3 ton system, 14.3 SEER2 at $9,480 or 17 SEER2 at $12,350. The follow-up already went, so nobody has to remember her.", "Estimates", "open"),
     ("5 PM, who paid", "Three bills paid this week for $1,304.25. The late ones have had their reminder.", "Invoices")])),
   ("rows", dict(h="Go straight to the part that's hurting.", lede="Each of these has its own page and its own working sample.", rows=[
     ("The schedule blows up daily", "See how a rush call goes onto a full board, and who gets told, on the [[/software/hvac-dispatch-software|HVAC dispatch]] page."),

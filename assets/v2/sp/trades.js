@@ -130,7 +130,7 @@ mk('property',{label:'Property management',biz:'Larkfield Property Management',w
  lines:['Flashing and decking|$2,150.00','Shingles, 3 squares|$980.00','Interior ceiling patch|$620.00','Total|$3,750.00|total'],
  inv:['Elm Court owner|November repairs|a:Due today|$864.00','Birchwood owner|Unit 7 paint|a:Reminder sent|$540.00','Elm Court owner|Lock change, 301|g:Paid by card|$165.00','Birchwood owner|Gutter cleaning|g:Paid by card|$380.00'],
  tomorrow:['|Unit 22, Birchwood|Smoke detector chirp||9:00 AM','|Unit 301, Elm Court|Turnover starts||10:00 AM'],
- record:['Tenant|Marcus D.','Lease ends|August 31','Entry|OK to enter, cat inside','Owner|Elm Court owner'],
+ record:['Tenant|Marcus D.','Lease ends|August 31','Entry|OK to enter, cat inside','Owner|Birchwood owner'],
  history:['#wrench-screwdriver|Dishwasher leak fixed|October','#chat-bubble-left|3 texts with tenant|This week'],
  rev:['Unit 7, Birchwood|5|Mon|Deposit came back fast and they answered every text.','Elm Court owner|5|Sat|I can see every repair and what it cost.'],
  auto:AU('a repair visit','tech','Review request|When the bill is paid|5 this week')});

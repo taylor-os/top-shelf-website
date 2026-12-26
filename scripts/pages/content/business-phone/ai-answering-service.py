@@ -41,7 +41,7 @@ P = dict(
    box=dict(h="Not something it does", no=True, li=["Quote a price or a range", "Promise what time someone will come", "Put an appointment on your calendar", "Transfer because the caller asked", "Speak a language other than English", "Pretend to be a person"]))),
   ("story", dict(biz="electrical", h="Rick called about a buzzing panel.", lede="It's 6:38 PM and Brightpath is closed. See what's left behind when the call ends.", steps=[
     ("Read the message in ten seconds", "One breaker feels warm and he's switched it off. The house is from 1986. He wants someone tomorrow. Neil's reply is right under it.", "Inbox"),
-    ("It's the first thing Simone sees", "Rick is at the top of what needs attention, above a text with a gate code.", "Today"),
+    ("It's the first thing Simone sees", "Rick is at the top of what needs attention, above a text with a gate code.", "Today", "Needs attention + Next up"),
     ("Rick now has a record", "He's in the list with a Call back mark, so if he phones again, whoever picks up knows who he is.", "Customers")])),
   ("rows", dict(h="You decide how much it answers.", rows=[
     ("As backup", "Your phones ring first. The AI steps in when nobody gets there."),

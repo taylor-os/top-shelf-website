@@ -33,7 +33,7 @@ P = dict(
          ["Greets walk-ins", "No", "Yes", "No"],
          ["Writes it down", "Every call, on the customer's record", "If they remember", "You listen and type"]])),
   ("story", dict(biz="hvac", h="Where the message goes.", lede="Straight into the app your team already has open. This sample belongs to an HVAC company.", steps=[
-    ("It shows up in the Inbox", "Calls, texts and voicemails are in one thread for each customer.", "Inbox"), ("You put it on the schedule", "Pick the person and the time. The customer gets a reminder the day before.", "Schedule"), ("The history builds itself", "Next time that customer calls, whoever answers knows what happened last time.", "Customers")])),
+    ("It shows up in the Inbox", "Calls, texts and voicemails are in one thread for each customer.", "Inbox"), ("You put it on the schedule", "Pick the person and the time. The customer gets a reminder the day before.", "Schedule"), ("The history builds itself", "Next time that customer calls, whoever answers knows what happened last time.", "Customers", "open")])),
   ("calc", dict(k="calls", calls=80, mins=3, people=4, h="What it would cost you.", lede="Set how many calls you get and how long they run.")),
  ],
  faq=[

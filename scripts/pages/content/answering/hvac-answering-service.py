@@ -33,8 +33,8 @@ P = dict(
    box=dict(h="What the AI does on a call", li=["Says it's an AI in the first sentence", "Answers around the clock, or only when you miss a call", "Gets the name, the problem, the number and a good time", "Alerts the people you choose, by app, email and text", "Saves the summary on the customer's record", "Makes a call-back task so nobody forgets"]))),
   ("story", dict(biz="hvac", h="In the morning, the message is waiting where you book the job.", lede="Denise called at 9:47 PM. Follow what happens to her message.", steps=[
     ("Denise is at the top of the Inbox", "Marisol, the owner, saw the alert and called her back that night. The call and every text are in one thread, so Dana knows that in the morning.", "Inbox"),
-    ("Dana drops her on the schedule", "Each tech is a row. Andre has room at 2:15, so she gets the slot.", "Schedule"),
-    ("Andre reads up before he drives", "The address, past visits and what the caller said are on the record.", "Customers"),
+    ("Dana drops her on the schedule", "Every visit shows who has it. Andre is free at 2:15, so she gets the slot.", "Schedule"),
+    ("Andre reads up before he drives", "The address and past visits are on the record. What the caller said is in the thread.", "Customers", "open"),
     ("Kevin's quote gets a follow-up", "His replacement AC went out with three options. If he hasn't answered in three days, a follow-up goes out.", "Estimates")])),
   ("calc", dict(k="calls", calls=80, mins=3, people=6, h="What your calls would cost.", lede="Slide it to a normal month, then to the first hot week of June.")),
   ("rows", dict(h="Set it for July, then set it back.", bg="brown", rows=[

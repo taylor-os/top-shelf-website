@@ -41,9 +41,9 @@ P = dict(
     ("The people on alerts get a text", "The alert goes to the people you pick, by app, email and text. They read what the caller said and decide who's going out.")])),
   ("story", dict(biz="plumbing", h="Teresa's leak, the next morning.", bg="slate", lede="The message is sitting in the same app you use to book and bill, so nobody retypes it.", steps=[
     ("Maria reads it with her coffee", "Teresa's name is up top in the Inbox, with the note about the valve. Maria texts back from there.", "Inbox"),
-    ("She looks for a gap", "Ruben, Kelsey and Terrell each have a row, so she can see who gets to Plano first.", "Schedule"),
-    ("The old jobs are there too", "Open Pat Sullivan and you'll see a 40 gallon gas heater from 2014, the shut-off on the left side of the garage, and four before and after photos from August. We add fields like heater age when we set you up.", "Customers"),
-    ("The trip charge goes on the bill", "Keep it in your price book as its own item. It goes on the invoice, and they pay by card from a text.", "Invoices")])),
+    ("She looks for a gap", "Every job shows its time and whether it's Ruben's, Kelsey's or Terrell's, so she can see who frees up first.", "Schedule"),
+    ("The old jobs are there too", "Open Pat Sullivan and you'll see a 40 gallon gas heater from 2014, the shut-off on the left side of the garage, and four before and after photos from August. We add fields like heater age when we set you up.", "Customers", "open"),
+    ("The trip charge goes on the bill", "Keep it in your price book as its own item and add it to the invoice. The list shows who paid by card, who paid by text and who still owes.", "Invoices")])),
   ("answer", dict(h="AI or a live answering service for a plumbing company?", ps=[
     "Go live if you want somebody to calm people down, quote your trip charge and put the call on your board at 2 AM. Those services usually charge for the time or the calls you use.",
     "Go with ours if you'd call the customer back yourself anyway and you just need the call caught.",

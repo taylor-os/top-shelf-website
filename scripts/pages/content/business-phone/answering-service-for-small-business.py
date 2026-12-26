@@ -31,7 +31,7 @@ P = dict(
     "The word gets used for both. Sometimes it's a live person working from somewhere else, sometimes it's software. Ask one question: \"Who, or what, will my customer be talking to at 7 PM?\" A straight company answers in one sentence."],
    box=dict(h="Ask before you sign", li=["Does the caller know if it's AI?", "What's my bill at 80 calls? At 150?", "Where does the message show up?", "Who gets told when it can't wait?", "What happens to my number if I leave?", "How long is the contract?"]))),
   ("story", dict(biz="hvac", h="The four hours nobody had to sit there.", lede="This HVAC company has five people and no receptionist. Click a step.", steps=[
-    ("Marisol opens her day", "Eight jobs, a no-heat call from last night and a customer asking for filters. She can see which one to deal with first.", "Today"),
+    ("Marisol opens her day", "Eight jobs, a no-heat call from last night and a customer asking for filters. She can see which one to deal with first.", "Today", "Needs attention + Next up"),
     ("Dana answers in the same place", "The message from the AI and the texts are one list. She confirms Denise for 2:15 today and moves on.", "Inbox"),
     ("The estimate behind the call", "The calls that turn into bigger work get a price by text. One follow-up goes out if they're quiet for three days.", "Estimates"),
     ("Paid without a phone call", "Customers pay from the link. An overdue bill gets one reminder, which is one less call for Dana to make.", "Invoices")])),

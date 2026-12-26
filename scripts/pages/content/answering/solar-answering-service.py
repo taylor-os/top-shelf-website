@@ -47,8 +47,8 @@ P = dict(
   ("story", dict(biz="solar", h="A sale that takes two months, on one record.", lede="We don't have a ready-made solar version. We set the CRM up for installers at the same $99, with fields for the roof and the bill. Here's a sample.", steps=[
     ("Howard's call", "What he told the AI is saved with his number, and Theo's text about Thursday's survey is right under it.", "Inbox"),
     ("Surveys on the board", "Wade has roofs, Janelle has proposal calls and Rob's crew has an install.", "Schedule"),
-    ("What you know about the house", "The Hollis record has it owned, composition from 2019 and a summer bill near $380.", "Customers"),
-    ("The proposal", "Pete Lawson has two options on a 9.2 kW system, total and line items showing. He approves from the link.", "Estimates")])),
+    ("What you know about the house", "The Hollis record has it owned, composition from 2019 and a summer bill near $380.", "Customers", "open"),
+    ("The proposal", "Pete Lawson's 9.2 kW system, with every line item and the total showing. He approves from the link.", "Estimates", "open")])),
   ("texts", dict(who="Sunfield Solar", h="Most people aren't ready the week they call.", flip=True, lede="They want to ask a brother-in-law, wait on a roof, or see what the next bill does. The CRM sends one follow-up three days after the proposal. After that, tag them and text everyone in the same boat at once.", msgs=[
     ("wh", "March"), ("us", "Hi Pete, it's Janelle at Sunfield. Your proposal is ready, with and without the battery. **View your options**"), ("me", "Thanks. We want to see a summer bill first"),
     ("us", "Makes sense. I'll check back when it's hot."), ("wh", "July"), ("us", "Hi Pete, Janelle again. How did the June bill look?"), ("me", "Ugly. $430"), ("me", "Can you send the one with the battery again?")],

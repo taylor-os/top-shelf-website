@@ -10,9 +10,9 @@ P = dict(
  body=[
   ("story", dict(biz="contractor", h="One kitchen lead, from voicemail to walkthrough to bid.", lede="Carla Whitfield is a made-up homeowner in Allen. Press a step to see where she is.", steps=[
     ("She calls after the crew has gone home", "Go back to December 2, 5:51 PM. With the phone line on, the message is already written down: about 180 square feet, one wall moving, hoping for March. Joy texts her at 7:32 the next morning and offers Thursday at 5:30. The bid ends up on the same thread.", "Inbox"),
-    ("Nate prices it two ways", "The bid is $48,600, broken into demo, cabinets and tops, electrical and plumbing, and finish. Keeping the wall is $41,300. Carla opens both from a text.", "Estimates"),
+    ("Nate prices it two ways", "The bid is $48,600, broken into demo, cabinets and tops, electrical and plumbing, and finish. Keeping the wall is $41,300. Carla opens both from a text.", "Estimates", "open"),
     ("The weekend goes by with no answer", "It went out Friday. The follow-up went out Monday without anyone writing it, and her name is on Nate's first screen so he can call too.", "Today"),
-    ("Sold clients keep the same record", "Look at the Moreno bath. The contract amount, the deposit, the next visit and the address are together, with the approval and the site photos under them.", "Customers")])),
+    ("Sold clients keep the same record", "Look at the Moreno bath. The contract amount, the deposit, the next visit and the address are together, with the approval and the site photos under them.", "Customers", "open")])),
   ("answer", dict(h="What is a CRM for contractors?", ps=[
     "It's the place where every person who has asked you for a price lives, along with what they asked for, what you quoted and what happened next. CRM stands for customer relationship management. On a remodeling job that means knowing who's waiting on you and who you're waiting on.",
     "A general contractor has fewer customers than a plumber and a lot more riding on each one. The gap between the first call and a signed estimate can be weeks. A walkthrough, a trip to the tile store and a talk with a spouse all happen in there, and any one of them is where a lead gets forgotten.",

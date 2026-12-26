@@ -16,7 +16,7 @@ P = dict(
    box=dict(h="Worth writing down at every house", li=["Water heater size, fuel and year", "Where the main shut-off is, and whether it turns", "Pipe material you ran into", "Cleanout location", "Gate code and which door", "Photos from before and after"]))),
   ("story", dict(biz="plumbing", h="A 10:52 PM leak and the workday after it.", lede="Copperline is made up. The way a lead slips away at night isn't.", steps=[
     ("Teresa has water under the sink", "She shut the valve and it slowed to a drip. With the phone line on, her message has the street, what she's done so far, and that she wants a call before 8. Maria answers by text at 7:32 with a time.", "Inbox"),
-    ("Kelsey checks the next house", "She's going to Pat Sullivan's for a toilet that runs all night. The record says the tank in his garage is from 2014, so she'll have a look at that while she's there.", "Customers"),
+    ("Kelsey checks the next house", "She's going to Pat Sullivan's for a toilet that runs all night. The record says the tank in his garage is from 2014, so she'll have a look at that while she's there.", "Customers", "open"),
     ("Brenda is still thinking it over", "Her 50 gallon replacement was quoted at $2,180 on Friday. No answer by Monday, so a follow-up went out on its own.", "Estimates"),
     ("The good ones say so in public", "Alan wrote that Ruben walked him through two options before touching anything. Asking for a review takes one tap from the finished job.", "Reviews")])),
   ("steps", dict(h="How a new caller stays on your list until they book.", bg="slate", steps=[

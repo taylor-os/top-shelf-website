@@ -33,7 +33,7 @@ P = dict(
     ("A key for the on-call person", "Give them an extension. A regular who knows to press 2 gets a phone ringing in somebody's pocket."),
     ("Or voicemail, if you'd rather", "Leave the AI off and callers leave a voicemail. You get it with the words written out.")])),
   ("story", dict(biz="plumbing", h="What 10:52 last night looks like at 7 AM.", lede="Teresa called Copperline long after closing. This is the same sample, the next morning.", steps=[
-    ("She's on the first screen", "Under Needs attention: Teresa Adkins, water under the kitchen sink.", "Today"),
+    ("She's on the first screen", "Under Needs attention: Teresa Adkins, water under the kitchen sink.", "Today", "Needs attention + Next up"),
     ("The whole message is there", "She shut the valve and it slowed to a drip. The house is in Plano. She wants a call before 8. Maria texts her at 7:32 with a plumber and a time.", "Inbox"),
     ("She's in your customer list", "She had never called before last night. Now she's a record marked Call back.", "Customers")])),
   ("answer", dict(h="What is an after hours answering service?", ps=[

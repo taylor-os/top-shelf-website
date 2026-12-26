@@ -41,8 +41,8 @@ P = dict(
    box=dict(h="Three ways to cover both", li=["Jobber plus QuickBooks Essentials: Jobber's quote plus $85", "Our CRM plus QuickBooks Essentials: $99 + $85 = $184, with totals entered by hand", "Our CRM plus LedgerPro: $99 + $50 = $149", "None of the three includes payroll. QuickBooks sells it as an add-on. We don't offer it"]))),
   ("story", dict(biz="electrical", h="From a buzzing panel to a paid invoice.", lede="Brightpath Electric is our sample. Simone owns it and Neil runs the office.", steps=[
     ("Rick's message", "He called at 6:38 PM about a buzzing panel in a 1986 house. The breaker's off and he wants someone tomorrow.", "Inbox"),
-    ("A spot with Diego", "Neil looks down three rows, finds the gap and drops the visit in.", "Schedule"),
-    ("The gate code is on file", "The address and gate code are saved for the next visit, and photos stay with the job. We can add fields for panel size and permit.", "Customers"),
+    ("A spot with Diego", "Neil looks down the day, sees where Diego has a gap and drops the visit in.", "Schedule"),
+    ("The gate code is on file", "The address and gate code are saved for the next visit, and photos stay with the job. We can add fields for panel size and permit.", "Customers", "open"),
     ("Money in, money owed", "Three bills unpaid, three paid this week. Neil can see which is which without opening the bank.", "Invoices")])),
   ("calc", dict(h="Both halves on one bill.", lede="LedgerPro is ticked. Take it off if QuickBooks is staying.", people=5, on=["books"], bg="brown")),
  ],

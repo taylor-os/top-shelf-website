@@ -11,8 +11,8 @@ P = dict(
   ("story", dict(biz="hvac", h="Set it up like you'd explain it to a new hire.", lede="Who gets the call, when, and what happens if they don't pick up.", steps=[
     ("Your number and your hours", "Northpoint is open Monday to Saturday, 7 to 6. Those hours decide which path a call takes. Holidays go in the same place.", "Settings"),
     ("Who hears what", "Techs here can't listen to every call. The owner and the office can. You flip that for each person or role.", "Team"),
-    ("Calls and texts in one thread", "Sam texts about filters, Denise called last night. Anybody in the office can answer either one without asking who has the phone.", "Inbox"),
-    ("The person behind the number", "Open the customer and you see the address, the last visit and what they paid.", "Customers")])),
+    ("Calls and texts in one thread", "Sam texts about filters, Denise called last night. Anybody in the office can answer either one without asking who has the phone.", "Inbox", "list"),
+    ("The person behind the number", "Open the customer and you see the address, the last visit and what they paid.", "Customers", "open")])),
   ("rows", dict(h="A day of calls in a five-person office.", lede="Same number all day. What it does changes with the hour.", rows=[
     ("7:02 AM, first call", "The front desk phone and Dana's computer both ring. She sees the name before she says hello."),
     ("9:40 AM, two at once", "Dana's on a call, so the second one moves to the next person in the service group."),

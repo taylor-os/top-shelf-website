@@ -2,13 +2,13 @@ P = dict(
  trade="roofing", acc="242 163 58", want="website", nav="Roofing web design",
  hub="Storm damage requests, a photo gallery by roof type and a page for each town you work in.",
  title="Roofing Web Design for $499, and You Own It | Top Shelf",
- desc="A custom roofing website for $499 one time: storm damage requests, project photos and town pages. No monthly fee to us. Scroll through a sample.",
+ desc="A custom roofing website for $499 one time: storm damage requests, project photos and town pages. No monthly fee to us. Look through a sample.",
  hero=dict(kind="site", site="roofing",
   h1="Roofing web design that gets you on the roof.",
   lede="After a storm, homeowners look at several roofers and call the ones who look real. We build you a site with your own work on it, and a form they can finish in the driveway.",
   price="**$499 one time.** No monthly fee to us. You own it."),
  body=[
-  ("story", dict(site="roofing", h="Five things a roofing site has to do.", lede="Pick one and the sample scrolls to it.", steps=[
+  ("story", dict(site="roofing", h="Five things a roofing site has to do.", lede="Pick one to see it on the sample.", steps=[
     ("Say what you do in one glance", "A real roof, your name, the counties you cover and one button. People decide in a few seconds whether you're local.", "[data-sec=hero]"),
     ("Catch the storm crowd", "After hail, the first question is whether they have damage. A strip near the top offers the check and says what they'll get back.", "[data-sec=strip]"),
     ("Split repair from replacement", "Someone with one leak doesn't want a sales pitch for a new roof. Each job gets its own space, and its own page if you want one.", "[data-sec=services]"),

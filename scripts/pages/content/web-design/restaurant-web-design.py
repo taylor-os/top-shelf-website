@@ -11,7 +11,7 @@ P = dict(
   ("story", dict(site="restaurant", h="What they look for, in the order they look.", lede="Ember & Oak is a chophouse we made up. Tap through it.", steps=[
     ("Is it open, and can we get in?", "Tonight's hours, a Reserve button and a phone number sit together on the first screen. Nobody should have to open three pages to learn you're closed on Mondays.", ".hero"),
     ("What's the food like?", "Three dishes with photos and prices. That's enough to settle an argument in a car. The full menu is one tap further.", ".grid-3"),
-    ("Is it our kind of place?", "A photo of the bar and the room tells people whether to bring the kids or a date.", ".split"),
+    ("Is it our kind of place?", "One good photo from the bar tells people whether to bring the kids or a date.", ".split"),
     ("Could we do the party there?", "Private events get their own section, because one rehearsal dinner can be worth a slow Tuesday.", ".cta-band"),
     ("Where do we park?", "Address, hours and phone again at the bottom, for whoever scrolled straight past everything else.", ".footer")])),
   ("answer", dict(h="Put the menu on the page, not in a PDF.", ps=[

@@ -18,7 +18,7 @@ P = dict(
   ("story", dict(biz="electrical", h="Service calls and panel days in one week.", lede="Brightpath Electric is made up. Diego, Hannah and Marcus are in the field, with Simone and Neil back at the office.", steps=[
     ("A panel is buzzing", "Rick's house was built in 1986, one breaker feels warm, and he's already shut it off. Neil texts back first thing with a time and tells him to leave it off.", "Inbox"),
     ("Diego's morning is spoken for", "The Whitman 200 amp upgrade has him until 11. Short calls go to Hannah and Marcus, so half a dead kitchen doesn't wait on a panel swap.", "Schedule"),
-    ("Marta's estimate is still open", "New panel, surge protection, labor and permit come to $3,940. It went out Friday, and the follow-up went Monday without Simone touching it.", "Estimates"),
+    ("Marta's estimate is still open", "New panel, surge protection, labor and permit come to $3,940. It went out Friday, and the follow-up went Monday without Simone touching it.", "Estimates", "open"),
     ("The dryer circuit is paid", "Ben paid $512 by card. Two older bills got their reminder, and the HOA's is due today.", "Invoices")])),
   ("table", dict(h="A line-item estimate for an EV charger circuit.", lede="Leah approved this one from her phone. It's a sample, and tax is left off to keep it short.",
    cols=["Price", "What to spell out"],
