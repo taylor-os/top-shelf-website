@@ -181,6 +181,13 @@ def scripts(c):
     return f'<div class="s-scr"><div class="fl">{inp}</div><div class="s-chips" role="group" aria-label="Pick a situation">{chips}</div>{gs}</div>'
 
 
+def review():
+    """The Google review link maker. review.js does the work, on the page."""
+    return '''<div class="s-rev"><div class="in"><label><span>Your business name</span><input class="bz" autocomplete="organization" placeholder="Copperline Plumbing"></label><label><span>Your Place ID, or the review link from your Google profile</span><input class="id" autocomplete="off" spellcheck="false" placeholder="ChIJ..."></label><p class="er" role="status"></p><p class="nt">Made on this page. We never see what you type.</p></div>
+<div class="out"><p class="wt">Your link, your code and a card for the counter show up here.</p><div class="rs"><p class="tg">Your review link</p><a class="ln" target="_blank" rel="noopener"></a><p class="ac"><button type="button" data-do="link">Copy the link</button><button type="button" data-do="msg">Copy a ready message</button></p><p class="ms"></p></div>
+<div class="cd"><b class="q">How did we do?</b><div class="qr"></div><p>Point your camera here to leave <span class="nm">us</span> a Google review.</p></div><p class="ac pr"><button type="button" data-do="print">Print the card</button><button type="button" data-do="save">Save the code</button></p></div></div>'''
+
+
 # --- hero --------------------------------------------------------------------
 def hero(p):
     h = p["hero"]
@@ -198,8 +205,8 @@ def hero(p):
     elif k == "site":
         inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div><div><div class="s-site">{site(h["site"])}</div><p class="s-cap"><span class="s-big">Scroll either screen. </span>{t(SAMPLES[h["site"]][1])} is a sample we made up. <a href="{SAMPLES[h["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a></p></div></div>'
         attr = ' data-demo="site"'
-    elif k in ("sheet", "scripts"):
-        inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div>{sheet(h["sheet"]) if k == "sheet" else scripts(h["scripts"])}</div>'
+    elif k in ("sheet", "scripts", "review"):
+        inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div>{sheet(h["sheet"]) if k == "sheet" else scripts(h["scripts"]) if k == "scripts" else review()}</div>'
         attr = ""
     else:  # pick
         inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div>{pick(h["pick"])}<div class="s-dev" style="margin-top:44px">{app(h["biz"])}</div><p class="s-cap">Top Shelf, the one we make. Use its menu to look around. {t(BIZ[h["biz"]])} is a made-up company with made-up numbers.</p></div>'
@@ -365,7 +372,7 @@ def shell(title, desc, url, body, ld, trade=""):
 {body}
 </main>
 {fix(ftr)}
-<script src="/assets/v2/sp/page.js"></script><script src="/assets/v2/site/menu.js"></script>
+<script src="/assets/v2/sp/page.js"></script>{"<script src=/assets/v2/sp/review.js></script>" if p["hero"]["kind"] == "review" else ""}<script src="/assets/v2/site/menu.js"></script>
 <script src="/assets/site/concierge.js?v=1233" defer></script>
 <script src="/assets/events.js?v=2" defer></script>
 <script src="/assets/v2/site/chat-dodge.js" defer></script>
