@@ -137,7 +137,7 @@ def hero(p):
     k = h["kind"]
     head, lede = f'<h1 class="s-h1">{t(h["h1"])}</h1>', f'<p class="s-hl">{t(h["lede"])}</p>'
     price = f'<p class="s-hp">{t(h["price"])}</p>'
-    note = f'<p class="s-cn">{t(h.get("note", "Fill out a short form. We call you to talk it through." if p.get("want") == "website" else "Free setup. No contract. We call you, then send a demo."))}</p>'
+    note = f'<p class="s-cn">{t(h.get("note", "Fill out a short form. We call you to talk it through." if p.get("want") == "website" else "Free setup. No contract. We call you, then send a demo." if p.get("phone") else "Free setup, no contract. Texting customers adds the phone line, $99 a month."))}</p>'
     act = price + cta(p) + note
     if k == "app":
         inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div><div class="s-dev">{app(h["biz"])}</div><p class="s-cap">Go ahead, click around. {t(BIZ[h["biz"]])} is a made-up company with made-up numbers.</p></div>'
@@ -181,6 +181,8 @@ def thread(b, p):
     ph_ = f'<figure class="h-ph s-thread" aria-label="Sample text messages"><div class="h-pscr"><div class="s-th"><header>{t(b["who"])}<small>Text messages</small></header><ol>{li}</ol></div></div></figure>'
     ls = "".join(f"<li>{t(x)}</li>" for x in b.get("list", []))
     copy = top(b) + (f'<ul class="s-rows h-rv" style="grid-template-columns:1fr;margin-top:30px">{ls}</ul>' if ls else "")
+    if not p.get("phone"):  # no text leaves an account without a phone line
+        copy += '<p class="s-note">' + ("Texting customers takes the CRM and the phone line, $99 a month each." if p.get("want") == "website" else "Shown with the phone line on, $99 a month more. Without it, invoices, reminders and follow-ups go by email.") + "</p>"
     return f'<div class="s-txt{" fl" if b.get("flip") else ""}" style="margin:0 auto"><div>{copy}</div>{ph_}</div>'
 
 
@@ -210,7 +212,7 @@ def calc(b, p):
         left = f'<label>People on your team<output></output><input type="range" name="people" min="1" max="25" value="{b.get("people", 5)}"></label><label class="k"><input type="checkbox" name="phone"{ck("phone")}><span>Add a phone line for the whole team, $99 a month</span></label><label class="k"><input type="checkbox" name="books"{ck("books")}><span>Add LedgerPro bookkeeping, $50 a month</span></label><label class="k"><input type="checkbox" name="site"{ck("site")}><span>Add a website, $499 one time</span></label>'
         li = '<li data-l="crm"><span>Top Shelf CRM</span><b></b></li><li data-l="phone"><span>Phone line</span><b></b></li><li data-l="books"><span>LedgerPro</span><b></b></li><li data-l="site"><span>Website</span><b></b></li>'
         base, unit = 99 + 99 * ("phone" in c) + 50 * ("books" in c), "a month" + (", plus $499 once" if "site" in c else "")
-    fine = {"calls": "The line also includes 1,000 talk minutes and 2,000 texts a month. Past that it's 2.5¢ a talk minute and 1.5¢ a text. 26 or more people, call for pricing.", "site": "We go over hosting with you before you buy. The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25.", "crew": "Only people who log in count. 26 or more, or more than one location: call for pricing. Calling and texting back and forth with customers uses the phone line. A phone line includes 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes a month, then 2.5¢, 1.5¢ and 10¢."}[k]
+    fine = {"calls": "The line also includes 1,000 talk minutes and 2,000 texts a month. Past that it's 2.5¢ a talk minute and 1.5¢ a text. 26 or more people, call for pricing.", "site": "We go over hosting with you before you buy. The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25.", "crew": "Only people who log in count. 26 or more, or more than one location: call for pricing. Any text to a customer, automatic or typed, uses the phone line. Without it, invoices, reminders and follow-ups go by email. A phone line includes 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes a month, then 2.5¢, 1.5¢ and 10¢."}[k]
     return f'<div class="s-calc" data-k="{k}"><div>{left}</div><div class="s-tot"><p>Your price</p><p class="n" aria-live="polite">${base}</p><p class="u">{unit}</p><ul>{li}</ul><a class="btn" href="/contact.html?want={p.get("want", "crm")}{ind(p)}#c-move">{"Get a website" if p.get("want") == "website" else "Get my demo"} <span aria-hidden="true">→</span></a></div></div><p class="s-note">{fine}</p>'
 
 

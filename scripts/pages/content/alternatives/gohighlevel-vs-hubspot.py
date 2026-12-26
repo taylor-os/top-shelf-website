@@ -36,7 +36,7 @@ P = dict(
     ("HubSpot Professional is a commitment", "The five-seat Sales Hub math for year one: $500 x 12, plus $1,500 for onboarding. **$7,500**, and the terms don't let you downgrade mid-term."),
     ("Both want an owner", "Pick the person who'll run it before you pick the software. If the honest answer is \"me, at night,\" choose the smaller tool.")])),
   ("story", dict(biz="hvac", h="Where a third choice makes sense.", lede="Northpoint Air has a made-up owner, an office manager and three techs. Here's what they'd use instead.", steps=[
-    ("Six texts, already written", "Visit confirmation, reminder, on-my-way, estimate follow-up, review request, unpaid invoice. Marisol changed a few words and chose which ones to run.", "Automations"),
+    ("Six messages, already written", "Visit confirmation, reminder, on-my-way, estimate follow-up, review request, unpaid invoice. Marisol changed a few words and chose which ones to run.", "Automations"),
     ("One thread per customer", "Denise called at 9:47 PM about no heat upstairs. Marisol called her back that night, and Dana confirmed the visit by text in the morning, from the same screen.", "Inbox"),
     ("Techs in columns", "A heat pump change-out fills Cole's morning while Andre and Tess run service calls.", "Schedule"),
     ("Quotes with two choices", "Lorraine has a 3 ton system priced two ways. She signs for the one she wants.", "Estimates"),

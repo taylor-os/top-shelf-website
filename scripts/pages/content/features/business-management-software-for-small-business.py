@@ -10,14 +10,14 @@ P = dict(
  body=[
   ("story", dict(biz="maintenance", h="Pecan Row Offices, start to finish.", lede="A made-up customer of a made-up building repair company. Watch one name move through five screens.", steps=[
     ("They're on the list", "Pecan Row called about replacing old lights. From then on there's one record for them, and it's marked with an open estimate.", "Customers"),
-    ("They get a price", "New lighting on two floors, $8,240, sent by text on Friday. Nobody answered, so a follow-up went out Monday by itself.", "Estimates"),
+    ("They get a price", "New lighting on two floors, $8,240, sent on Friday. Nobody answered, so a follow-up went out Monday by itself.", "Estimates"),
     ("Meanwhile, the small stuff gets booked", "Six exit signs, today at noon. Dev has the address on his phone.", "Schedule"),
-    ("They pay from a text", "A lock change came to $264. The link went to their phone, and it's marked paid.", "Invoices"),
+    ("They pay from a link", "A lock change came to $264. The link went to their phone, and it's marked paid.", "Invoices"),
     ("They tell other people", "Five stars on Friday, because every job came with a photo. Asking for it took one tap.", "Reviews")])),
   ("table", dict(h="The same jobs, bought one at a time.", lede="Five people, regular month-to-month prices. You may not need every row, so cross out what you wouldn't buy.", us=1, bg="slate",
    cols=["Bought separately", "In Top Shelf"],
    rows=[["Customer list and leads", "HubSpot Starter: $20 a seat, so $100 for five", "Included"],
-         ["Appointments with text reminders", "Acuity Scheduling Standard: $34, up to 6 calendars", "Included. Your team sets the time"],
+         ["Appointments with reminders", "Acuity Scheduling Standard: $34, up to 6 calendars", "Included. Your team sets the time"],
          ["Estimates and invoices", "QuickBooks Online Plus: $140 for 5 users, **and it keeps your books**", "Included. Bookkeeping is LedgerPro, $50 more"],
          ["Review requests", "Jobber sells automatic ones in a paid add-on. We couldn't find its price", "Included"],
          ["Total each month", "$274 for the three with prices", "**$99, or $149 with LedgerPro**"]],

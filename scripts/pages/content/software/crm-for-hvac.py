@@ -36,9 +36,9 @@ P = dict(
  ],
  faq=[
   ("How much does an HVAC CRM cost?", "Top Shelf is $99 a month for 1 to 10 people and $199 a month for 11 to 25. There's no setup fee and no contract. Many other CRMs charge for each user, so ask for the total for your whole crew before you compare."),
-  ("Is it too much for a two-truck shop?", "Two trucks is where it helps early, because the owner is usually the one doing the office work at night. You can run just the customer list, the schedule and texted invoices, and turn on the rest later."),
+  ("Is it too much for a two-truck shop?", "Two trucks is where it helps early, because the owner is usually the one doing the office work at night. You can run just the customer list, the schedule and the invoices, and turn on the rest later."),
   ("Can it track equipment and filter sizes?", "Yes. We add fields to the customer's record for the system, the brand, the install year, the filter size and anything else your techs ask for. It's part of setup."),
-  ("How do tune-up reminders work?", "Tag the customers who want tune-ups, then text or email all of them at once, up to 1,000 at a time. If you sell a maintenance plan, its bill can go out on its own every month, quarter or year."),
+  ("How do tune-up reminders work?", "Tag the customers who want tune-ups, then email all of them at once, up to 1,000 at a time. With the phone line you can text them. If you sell a maintenance plan, its bill can go out on its own every month, quarter or year."),
   ("Does it work with QuickBooks?", "No, there's no QuickBooks sync. If you want the books handled next to the CRM, [[/ledgerpro.html|LedgerPro]] is $50 a month extra."),
   ("What happens to our customer list if we leave?", "It goes with you. We give you your data at no charge and ask for 30 days' notice."),
   ("Can my techs use it on their phones?", "Yes. It opens in the browser on any phone, tablet or computer, and techs can add it to their home screen. Tap around the sample at the top of this page to see it.")],

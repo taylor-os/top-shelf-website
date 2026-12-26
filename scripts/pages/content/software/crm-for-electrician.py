@@ -2,7 +2,7 @@ P = dict(
  trade="electrical", acc="245 209 92", want="crm", nav="CRM for electricians",
  hub="Panel, permit and gate code on the record, a sample EV charger estimate, and the visit for the inspector.",
  title="CRM for Electricians: Panels, Permits and Estimates | Top Shelf",
- desc="Panel size, permit status and past work on every customer, with itemized estimates they approve by text. A CRM for electricians at $99 a month for up to 10 people.",
+ desc="Panel size, permit status and past work on every customer, with itemized estimates they approve on their phone. A CRM for electricians at $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="electrical", tab="Customers",
   h1="A CRM for electricians that remembers every panel.",
   lede="100 amps, 1994, permit filed with the city, gate code 4410. That's what Hannah sees about Leah Turner's house before she's out of the van.",
@@ -46,7 +46,7 @@ P = dict(
  ],
  faq=[
   ("How much does a CRM for an electrician cost?", "Top Shelf is $99 a month for 1 to 10 people and $199 for 11 to 25. We do the setup free, there's no contract, and you give 30 days' notice if you want to stop."),
-  ("What is the best CRM for electricians?", "Look for one that holds the panel and the permit. Look for panel and permit details on the record, estimates with real material lines, and a schedule in the same app. We make this one, so click through it and judge for yourself, then see [[/alternatives/housecall-pro-vs-jobber|how it sits next to Housecall Pro and Jobber]]."),
+  ("What is the best CRM for electricians?", "Look for panel and permit details on the record, estimates with real material lines, and a schedule in the same app. We make this one, so click through it and judge for yourself, then see [[/alternatives/housecall-pro-vs-jobber|how it sits next to Housecall Pro and Jobber]]."),
   ("What are the top 3 CRM tools for electricians?", "ServiceTitan, Housecall Pro and Jobber are three that electrical contractors look at, and each does things ours doesn't. ServiceTitan says it's meant for four trucks and up. Our page on [[/alternatives/housecall-pro-vs-servicetitan|Housecall Pro and ServiceTitan]] has the prices we could find."),
   ("Do you really need a CRM in 2026?", "Not if you wire new houses for two builders and never meet the homeowner. You do if you run service calls, because the next job at that house usually goes to whoever remembers it."),
   ("Can it track permits and inspections?", "Yes, as details on the record and visits on the schedule. We add permit fields for you at setup, and you book the inspector's visit under the same job. It doesn't file with the city or check the status for you."),

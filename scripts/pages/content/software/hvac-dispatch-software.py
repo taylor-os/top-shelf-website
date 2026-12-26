@@ -2,7 +2,7 @@ P = dict(
  trade="hvac", acc="112 190 232", want="crm", nav="HVAC dispatch software",
  hub="A full day board with a no-heat call dropped in, the tech swapped and the customer told.",
  title="HVAC Dispatch Software With a Board You Can Click | Top Shelf",
- desc="Drag a no-heat call onto a full day, switch the tech and text the customer the new window. HVAC dispatch software at $99 a month for up to 10 people.",
+ desc="Drag a no-heat call onto a full day, switch the tech and let the customer know the new window. HVAC dispatch software, $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="hvac", tab="Schedule",
   h1="HVAC dispatch software for days that fall apart by nine.",
   lede="Everybody's day is side by side on one board. Drag a visit to another tech and both of them get an alert, or drag it to another hour. The text to the customer is already written.",

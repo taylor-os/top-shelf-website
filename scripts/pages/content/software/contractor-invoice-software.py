@@ -1,11 +1,11 @@
 P = dict(
  trade="contractor", acc="134 200 170", want="crm", nav="Contractor invoice software",
  hub="Deposits, part payments and extra work on one invoice, and a straight answer on billing by stage.",
- title="Contractor Invoice Software With Deposits by Text | Top Shelf",
- desc="Ask for the deposit by text, price extra work before you do it, take part payments and send one clear invoice. $99 a month for up to 10 people. Try it here.",
+ title="Contractor Invoice Software With Card Deposits | Top Shelf",
+ desc="Send a link for the deposit, price extra work before you do it, take part payments and send one clear invoice. $99 a month for up to 10 people. Try it here.",
  hero=dict(kind="app", biz="electrical", tab="Invoices",
   h1="Contractor invoice software that asks for the money.",
-  lede="Bill the job from the driveway. The client gets a text, pays by card from the link, and if the due date goes by, a reminder goes out that you didn't have to write.",
+  lede="Bill the job from the driveway. The client gets a link, pays by card, and if the due date goes by, a reminder goes out that you didn't have to write.",
   price="**$99 a month** for up to 10 people. Estimates, jobs and invoices are all in it."),
  body=[
   ("rows", dict(h="The math on one $12,000 bathroom.", lede="Made-up numbers, in the order the money really moves on a small remodel.", rows=[

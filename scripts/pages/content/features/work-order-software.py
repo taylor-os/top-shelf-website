@@ -23,14 +23,14 @@ P = dict(
   ("rows", dict(h="Who runs their day on this.", bg="brown", lede="We set the screens up for your kind of work, at the same price.", rows=[
     ("Property maintenance", "Units, tenants and entry notes. There's a page on how the calls work for [[/answering/property-management-answering-service|property managers]]."), ("Facilities and handyman crews", "Ten small jobs at six sites, with a photo on each."),
     ("HVAC and refrigeration", "Units by site and a history on each one. See [[/software/hvac-software|HVAC software]]."), ("Electrical service", "Panels, permits and gate codes on the record. See [[/software/crm-for-electrician|CRM for electricians]]."),
-    ("Plumbing service", "Before and after photos that go with the invoice. See [[/software/plumbing-crm|plumbing CRM]]."), ("Contractors with punch lists", "Small fixes tracked one by one so the last payment isn't held up. See [[/software/contractor-software|contractor software]].")])),
+    ("Plumbing service", "Before and after photos, saved with the job. See [[/software/plumbing-crm|plumbing CRM]]."), ("Contractors with punch lists", "Small fixes tracked one by one so the last payment isn't held up. See [[/software/contractor-software|contractor software]].")])),
   ("texts", dict(who="Tri-County Facility Services", h="The customer hears from you without asking.", lede="A few short texts save as many phone calls.", msgs=[
     ("wh", "Tuesday, 6:14 AM"), ("us", "Hi, it's Paul at Tri-County. Got your request about the walk-in door. Ike will be there at noon with the gasket."), ("me", "Great, tell him to use the back door"),
     ("wh", "11:41 AM"), ("us", "Ike is on the way and will be there soon."), ("wh", "12:50 PM"), ("us", "Door is sealing again. Your invoice is here. **View and pay**"), ("me", "Paid. Thanks for getting here before lunch")])),
   ("calc", dict(h="Every tech included.", lede="You don't pay more for the tech who only needs to see today's list.", people=7, bg="blue")),
  ],
  faq=[
-  ("How much does work order software cost?", "Top Shelf is $99 a month for 1 to 10 people and $199 for 11 to 25. Work orders, schedule, estimates, invoices and automatic texts are all in that price. Calling and texting back and forth uses the phone line, $99 a month more."),
+  ("How much does work order software cost?", "Top Shelf is $99 a month for 1 to 10 people and $199 for 11 to 25. Work orders, schedule, estimates and invoices are all in that price, and they go to customers by email. To call and text customers, add the phone line for $99 a month more."),
   ("Can techs close a work order from their phone?", "Yes. They open it on their phone, add notes and photos, and mark it done. The office sees it change."),
   ("Can customers send requests themselves?", "Yes. The form on your website puts the request in the CRM, and you pick the time. If you don't have a site, we build them for [[/websites.html|$499]]."),
   ("Can I turn a work order into an invoice?", "Yes. The customer and the work are already there, so you add the price and text it."),

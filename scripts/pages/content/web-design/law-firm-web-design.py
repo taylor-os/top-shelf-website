@@ -14,7 +14,7 @@ P = dict(
     ("See what the first month looks like", "Four short steps take the mystery out of hiring a lawyer. Say when you talk about cost, because everybody is wondering.", ".steps"),
     ("Ask for a consultation", "One button and one phone number. The form behind it asks for a name, a number, an email and the kind of matter.", ".cta-band"),
     ("Read the fine print", "The footer says the site isn't legal advice, that writing in doesn't make someone a client, and that past results don't predict theirs. Your firm supplies or approves that wording.", ".footer")])),
-  ("table", dict(h="Say what you do without promising how it ends.", lede="Law firm copy goes wrong in the same few places. We write around them, and you get the last read.", us=1,
+  ("table", dict(h="Say what you do without promising how it ends.", lede="Law firm copy goes wrong in the same few places. The table shows safer ways to say it, and you get the last read before anything goes up.", us=1,
    cols=["Often seen on law sites", "How we'd write it"],
    rows=[["The headline", "“We win.” “We'll get your charges dropped.”", "“Criminal defense in Denton County. Call us before your first court date.”"],
          ["Your experience", "“Specialist,” a word many states limit to certified lawyers", "The courts you appear in, the matters you take, any board certification you hold"],

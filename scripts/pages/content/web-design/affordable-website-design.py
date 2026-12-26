@@ -4,7 +4,7 @@ P = dict(
  title="Affordable Website Design: What $499 Buys | Top Shelf",
  desc="Affordable website design with the whole list: what's in a $499 custom site, what isn't, and what Wix, Squarespace and WordPress.com leave to you.",
  hero=dict(kind="site", site="affordable",
-  h1="Affordable website design, with nothing hidden.",
+  h1="Affordable website design, with the limits spelled out.",
   lede="A custom site for $499, once. Below is everything that's in it, everything that isn't, and the cheaper ways to do it yourself. If one of those suits you better, take it.",
   price="**$499, one time.** No plan, no monthly fee to us. You own the site."),
  body=[
@@ -15,7 +15,7 @@ P = dict(
          ["**Wix Light**", "$17 a month, paid yearly", "Design, writing and photos. No payments, invoices or booking on this plan. Booking starts on Core, $29", "More than 2,000 templates to start from"],
          ["**Squarespace Basic**", "$19 a month, paid yearly", "Design, writing and photos. It keeps 2% of online store sales", "Support around the clock, and a 14-day trial with no card"],
          ["**WordPress.com, built for you**", "$499, plus the Premium plan", "Sending your content", "Five basic pages within 4 business days of getting your content"],
-         ["**Top Shelf**", "$499 once, plus hosting and your web address", "Photos, answers to our questions, and a yes or no on the draft", "This one's ours. Custom design, and you own the site"]],
+         ["**Top Shelf**", "$499 once, plus hosting and your web address", "Photos, answers to our questions, any words you have, and a yes or no on the draft", "This one's ours. Custom design, and you own the site"]],
    note="Read December 26, 2026. Regular prices, not the holiday sales. WordPress.com's prices are before tax. Top Shelf is our own company, so weigh that row accordingly.",
    src=[("Wix plans", "https://www.wix.com/plans"), ("Wix booking", "https://www.wix.com/scheduling-software"), ("Squarespace pricing", "https://www.squarespace.com/pricing"), ("WordPress.com pricing", "https://wordpress.com/pricing/"), ("WordPress.com payment fees", "https://wordpress.com/support/monetize-your-site/"), ("WordPress.com design service", "https://wordpress.com/website-design-service/"), ("WordPress.com domains", "https://wordpress.com/support/domains/domain-pricing-and-available-tlds/")])),
   ("answer", dict(h="What cheap websites usually leave out.", ps=[
@@ -32,7 +32,7 @@ P = dict(
   ("table", dict(h="What's in, and what isn't.", bg="brown", lede="We'd like you to know this before the call.",
    cols=["In the $499?", "The details"],
    rows=[["**A design made for you**", "Yes", "Built around your business, on phones and computers"],
-         ["**The writing**", "Talk to us", "Tell us what you do, and we go over the wording on the call"],
+         ["**The writing**", "Settle it on the call", "Ask who writes the words before you order. Bring what you have, even if it's rough notes"],
          ["**A contact and booking form**", "Yes", "People send a request and you confirm the time"],
          ["**A logo**", "Yes, if you need one", "Already have one? We use it"],
          ["**Titles and structure for Google**", "Yes", "Part of the build. We don't sell rankings"],

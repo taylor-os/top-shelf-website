@@ -43,7 +43,7 @@ P = dict(
   ("texts", dict(who="Halcourt & Vale", h="Sunday morning, after the names cleared.", lede="Your office sends these from the thread the call landed in.", msgs=[
     ("wh", "Sunday, 8:10 AM"), ("us", "Lucia, this is Tessa at Halcourt & Vale. Marcus Vale can talk with you at 9:30 this morning. Would that work?"), ("me", "Yes please. Do I need anything?"),
     ("us", "Just his full name. Please don't text what happened. Save it for the call."), ("me", "Ok. Thank you for calling me back last night")],
-    list=["Partners can hear every call while everyone else is kept to their own clients.", "Call recording is off until you turn it on."])),
+    list=["You choose who on your team can hear calls.", "Call recording is off until you turn it on."])),
   ("story", dict(site="law", h="Most of them read your website before they dial.", bg="slate", lede="This is a sample site we built. A site is $499 one time, with or without the phone.", steps=[
     ("Say what you handle in the first line", "Lucia didn't know if the firm took criminal cases. Say it in the headline.", ".hero"),
     ("List your practice areas in plain words", "Say \"divorce and custody.\" People hiring their first lawyer don't search for \"family law solutions.\"", "#practice"),

@@ -38,7 +38,7 @@ P = dict(
     ("Fleet", "Turnaround, how you bill and who picks up the phone. Write it for somebody who loses money when a van sits."),
     ("The makes you know best", "If half your lot is Subarus, say so on a page about Subarus."),
     ("Tow-ins and drop-offs", "Where to leave the car after closing, where the key goes and when you'll call. Drivers need this one most when you're not there.")])),
-  ("calc", dict(k="site", h="Start with the site. Add on later.", lede="The $499 is for the website alone. If you'd like requests, estimates and texts to customers in one app, check the box for the [[/crm.html|CRM]].", people=6)),
+  ("calc", dict(k="site", h="Start with the site. Add on later.", lede="The $499 is for the website alone. If you'd like requests, estimates and invoices in one app, check the box for the [[/crm.html|CRM]]. Texting customers takes the phone line too.", people=6)),
  ],
  faqh="What shop owners ask about websites",
  faq=[
@@ -48,7 +48,7 @@ P = dict(
   ("What do you need from me to build it?", "Your services, your hours, the makes you work on and a dozen phone photos of the shop. We make a logo if you need one."),
   ("Should I put prices on it?", "Put the ones that don't change, like an oil change or a diagnostic. For the rest, say how the estimate works and that nobody touches the car until the customer says yes."),
   ("Will it bring in more cars?", "It can turn more searches into calls. Nobody can promise you a spot on Google. The site has to be readable, load on a phone and say what you fix and where, and we build it that way."),
-  ("Do you have software for the shop too?", "Yes. The CRM has a setup for repair shops with digital inspections and estimates customers approve by text, $99 a month for up to 10 people. Try the auto repair sample on the [[/crm.html|CRM page]]. You don't need it to buy the website."),
+  ("Do you have software for the shop too?", "Yes. The CRM has a setup for repair shops with digital inspections and estimates customers approve from a link, $99 a month for up to 10 people. Sending that link by text takes the phone line, another $99 a month. Try the auto repair sample on the [[/crm.html|CRM page]]. You don't need it to buy the website."),
   ("What if I already have a website?", "Look at it on your phone and try to call yourself. If that takes more than two taps, or the site belongs to a company you stopped paying, starting over for $499 may be the cheaper fix. The [[/guides/how-much-does-a-website-cost|general cost guide]] covers other kinds of businesses.")],
  more=["/guides/how-much-does-a-website-cost", "/web-design/affordable-website-design", "/web-design/plano-web-design", "/features/business-management-software-for-small-business", "/web-design/roofing-web-design", "/business-phone/missed-call-text-back"],
  close=dict(h="Text us three photos of your shop.", p="Out front, the bays and the people. Fill out the short form and we'll call to talk about the cars you want more of. It's $499, one time."))
