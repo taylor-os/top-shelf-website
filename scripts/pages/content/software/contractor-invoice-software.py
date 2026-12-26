@@ -9,7 +9,7 @@ P = dict(
   price="**$99 a month** for up to 10 people. Estimates, jobs and invoices are all in it."),
  body=[
   ("rows", dict(h="The math on one $12,000 bathroom.", lede="Made-up numbers, in the order the money really moves on a small remodel.", rows=[
-    ("Estimate: $12,000", "The client opens it from a text, types their name and agrees. The scope becomes the job."),
+    ("Estimate: $12,000", "The client opens it from the link, types their name and agrees. The scope becomes the job."),
     ("Deposit: $3,600", "The estimate shows the deposit. You text a link to pay it, and tile gets ordered when it lands."),
     ("Extra work: $650", "They want a second light over the vanity. You send an add-on estimate from the job. They approve it, and it joins the open job at the agreed price."),
     ("Invoice: $12,650", "Made from the job, with the original scope and the extra as lines the client has already said yes to."),
@@ -25,7 +25,7 @@ P = dict(
   ("story", dict(biz="electrical", h="From approved price to paid invoice.", lede="This sample is a small electrical contractor. The office bills the same way for a remodel or a repair.", steps=[
     ("The price is agreed in writing", "Under Recently approved, the Whitman panel upgrade is at $4,150. What the client said yes to is what you'll bill.", "Estimates"),
     ("The work gets done and documented", "Diego has been on that panel since 7. Notes and photos stay with the job.", "Jobs"),
-    ("The invoice goes out by text", "Unpaid ones sit on top. Under them are a dryer circuit paid by card and six can lights paid from the text.", "Invoices"),
+    ("The invoice goes out", "Unpaid ones sit on top. Under them are a dryer circuit paid by card and six can lights paid from the text.", "Invoices"),
     ("Late ones get a reminder", "The unpaid invoice reminder is switched on. It goes once, when the bill is overdue, in words you've edited.", "Automations")])),
   ("table", dict(h="What a contractor pays to send invoices.", lede="If all you want is an invoice app for contractors who work alone, one of the other two may cost you less.", us=2, bg="slate",
    cols=["QuickBooks Online", "Housecall Pro", "Top Shelf"],
@@ -46,7 +46,7 @@ P = dict(
   ("How do I create an invoice as a contractor?", "Start from the approved estimate so the lines match what the client signed. Add approved extras, take off the deposit, put a due date on it and send it the day you finish. In Top Shelf the job already holds all of that, so you check the total and text it."),
   ("What is the best self-employed invoice software?", "If you send one or two bills a month, QuickBooks Online has a free plan that covers that. If you're self-employed and also juggling estimates, a calendar and callbacks, pay for something that ties them together. Ours costs the same for one person as for ten, so it makes more sense once you have help and a [[/software/contractor-software|whole job to run]]."),
   ("What is the best invoice app for subcontractors?", "Ask your general contractors how they want to be billed. If they take a normal invoice, any app that texts a clear bill with a pay link will do. If they want a pay application on their own form, get one that makes that form. Ours doesn't."),
-  ("Can I take a deposit before I order materials?", "Yes. The deposit shows on the estimate, and you send a link to pay it by text or email. The approval page itself doesn't have a pay button, so sending the link is a separate tap."),
+  ("Can I take a deposit before I order materials?", "Yes. The deposit shows on the estimate, and you send a link to pay it by email, or by text with the phone line. The approval page itself doesn't have a pay button, so sending the link is a separate tap."),
   ("How do I bill for change orders?", "Send the extra as an add-on estimate from the job before anyone does the work. Once the client approves it, it goes on the open job and then on the invoice."),
   ("Does it remind people who haven't paid?", "Yes. One automatic reminder with the pay link goes out once the invoice is overdue. You can send more by hand, and the unpaid total is on your first screen."),
   ("Can my bookkeeper use it?", "Give them a login with only what they need. For the books themselves, [[/ledgerpro.html|LedgerPro]] takes in your invoices and payments for $50 a month more. It doesn't sync with QuickBooks.")],

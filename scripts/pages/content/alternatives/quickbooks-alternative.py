@@ -24,7 +24,7 @@ P = dict(
          ["Five people", "$140 a month (Plus)", "Ask Jobber", "$149 a month, up to 10 people"],
          ["Bank transactions", "Syncs them and learns your categories", "Their bookkeeper closes the books every month", "Bring them in, match or categorize, reconcile"],
          ["Receipts", "Receipt capture in the mobile app, which Free doesn't include", "Not on the pages we read", "Take a photo, approve it, then it posts"],
-         ["Invoices", "Yes. Two a month on Free, or unlimited with QuickBooks Payments if you qualify", "Made in Jobber itself", "Yes, and the CRM sends them by text"],
+         ["Invoices", "Yes. Two a month on Free, or unlimited with QuickBooks Payments if you qualify", "Made in Jobber itself", "Yes, and the CRM emails them. With the phone line, it texts them too"],
          ["Card payments", "2.99% on an invoice, 2.5% in person", "Varies by plan", "Through Helcim. Rates on request"],
          ["Accountant", "2 on Simple Start, none on Free", "Ask Jobber", "Read-only login"],
          ["Payroll", "From $50 a month, plus $7 per employee", "Not on the pages we read", "No"],

@@ -13,7 +13,7 @@ P = dict(
     ("It gets an owner", "Paul turns it into a work order, adds the gasket size and gives it to Ike.", "Work orders"),
     ("It lands in Ike's day", "The noon slot is open and he's close by. The schedule shows it to the office and to him.", "Schedule"),
     ("The site's history is there", "Each site has a record like Oakmont's: ask for Amy at the front desk, use the side door before 7, and what was closed last week.", "Customers"),
-    ("Closed, invoiced, paid", "The invoice goes out by text from the finished work order. If it goes overdue, a reminder goes out.", "Invoices")])),
+    ("Closed, invoiced, paid", "The invoice goes out from the finished work order. If it goes overdue, a reminder goes out.", "Invoices")])),
   ("answer", dict(h="What belongs on a work order?", ps=[
     "Enough that a tech who has never been to the site can do the job without calling you. Where it is, who to ask for, how to get in, what's wrong, what to bring and when it has to be done.",
     "Then the closing half, which paper usually loses: what was done, the parts used, a photo or two, and how long it took. That half is what you bill from, and what you show a customer who asks about it in March.",

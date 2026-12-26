@@ -12,8 +12,8 @@ P = dict(
     ("With the phone line, a call comes in overnight", "A homeowner calls at 9:47 PM because the heat pump is blowing cold air. The message is in the Inbox with the brand, the age and how long it's been out.", "Inbox"),
     ("Dana finds an opening", "The schedule gives each tech a row. Andre has room after his noon call, so the visit goes there and he sees it on his phone.", "Schedule"),
     ("Andre reads the history in the driveway", "The record shows the system, the filter size and the last visit. He knows what he's walking up to before he knocks.", "Customers"),
-    ("She gets two prices by text", "Repair or replace, each with its own total. She approves one from her phone, and if she waits, a follow-up goes out three days later.", "Estimates"),
-    ("The invoice is paid by the time he leaves", "It goes out by text and she pays by card. If it goes overdue, a reminder goes out on its own.", "Invoices")])),
+    ("She gets two prices to pick from", "Repair or replace, each with its own total. She approves one from her phone, and if she waits, a follow-up goes out three days later.", "Estimates"),
+    ("The invoice is paid by the time he leaves", "It goes out as a link and she pays by card. If it goes overdue, a reminder goes out on its own.", "Invoices")])),
   ("answer", dict(h="What does a CRM do for an HVAC company?", ps=[
     "It keeps one record per customer and ties everything to it: the equipment, the visits, the calls and texts, the estimates and the money. When the phone rings in July, whoever answers can see it's a 2017 heat pump that got a capacitor last August.",
     "Without one, that history lives in a tech's memory, a paper folder and somebody's text messages. It works until that person is on a roof.",

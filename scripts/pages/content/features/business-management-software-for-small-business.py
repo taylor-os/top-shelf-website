@@ -32,7 +32,7 @@ P = dict(
   ("rows", dict(h="Set up for the business you have.", lede="We change the screens and the words during setup. Ask to see your kind on the call.", rows=[
     ("Service companies", "Crews, trucks and house calls. [[/software/home-service-crm|See it for home services]]."),
     ("Repair and upkeep crews", "Requests that turn into jobs with photos. [[/features/work-order-software|See work orders]]."),
-    ("Auto shops", "Digital inspections, and estimates the customer approves by text."),
+    ("Auto shops", "Digital inspections, and estimates the customer approves from a link."),
     ("Salons and gyms", "Deposits to hold a spot, and memberships that bill each month."),
     ("Offices with clients", "Law, property and other desks where the call log matters. We set these up with you, at the same $99."),
     ("Shops and restaurants", "Catering, events and regulars go in the CRM. Your register stays your register.")])),

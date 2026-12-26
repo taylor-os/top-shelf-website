@@ -19,7 +19,7 @@ P = dict(
    note="Made-up company, made-up prices. What's taxable depends on your state and on whether the building is a home or a business.")),
   ("story", dict(biz="hvac", h="From finished job to paid.", lede="Follow the bill through the sample, including the one that didn't get paid.", steps=[
     ("The tech adds what went in", "Pick the diagnostic, the motor and the capacitor from your price list. The three jobs still waiting on payment sit right beside today's work.", "Jobs"),
-    ("The bill goes out by text and email", "Ben Whitaker paid $428.75 by card. Nina Castillo paid for her igniter from the text. You can see who's paid without calling the bank.", "Invoices"),
+    ("The bill goes out", "Ben Whitaker paid $428.75 by card. Nina Castillo paid for her igniter from the text. You can see who's paid without calling the bank.", "Invoices"),
     ("The late one gets a nudge", "Karen hasn't paid. Once a bill is past due, one reminder goes out with the pay link. After that, you decide whether to send another or call.", "Automations"),
     ("The bill stays with the unit's history", "Joan Ellery's record shows the $129.00 she paid in April and the visit it was for.", "Customers")])),
   ("answer", dict(h="How do you create an HVAC invoice?", ps=[
@@ -52,4 +52,4 @@ P = dict(
   ("Can I bill a new-construction job in stages?", "Not by stage. Each job has one invoice, and you can take a deposit and as many payments as you like against it. If you bill a builder at rough-in and again at trim-out, look at contractor billing software."),
   ("Do invoices sync to QuickBooks?", "No. [[/ledgerpro.html|LedgerPro]] is our bookkeeping add-on at $50 a month, and it gets your invoices and payments from the CRM.")],
  more=["/software/hvac-software", "/software/crm-for-hvac", "/software/hvac-dispatch-software", "/software/contractor-invoice-software", "/alternatives/quickbooks-alternative", "/answering/hvac-answering-service"],
- close=dict(h="Read us your last invoice.", p="We'll call, set up a demo with your kind of line items, and show you what your customer would get by text."))
+ close=dict(h="Read us your last invoice.", p="We'll call, set up a demo with your kind of line items, and show you what your customer would get."))

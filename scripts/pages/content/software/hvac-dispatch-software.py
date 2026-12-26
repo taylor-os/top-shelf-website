@@ -18,7 +18,7 @@ P = dict(
    cols=["Whiteboard", "Group text", "Top Shelf board"],
    rows=[["A visit moves to another tech", "Whoever's in the office knows", "Whoever read the last message knows", "Office and techs see the same board"],
          ["The tech finds out", "You call him", "If he checks his phone on the ladder", "Alert when he's put on a visit or taken off it"],
-         ["The customer finds out", "You call them too", "Somebody texts from their own phone", "A text with the new window is drafted for you to send"],
+         ["The customer finds out", "You call them too", "Somebody texts from their own phone", "With the phone line, a text with the new window is drafted for you to send"],
          ["Gate code, dog, which unit", "A sticky note", "Forty messages up", "On the address, one tap from the visit"],
          ["Next summer, same unit quits", "Wiped off in March", "On a tech's old phone", "On the customer's record, with who went and what they did"]])),
   ("texts", dict(who="Northpoint Air", flip=True, h="Bumping someone goes easier when you tell them early.", lede="A start-up check on a working furnace can wait a day. A house with no heat can't. Here's what Paul would get if Dana moved his visit to make room.", msgs=[
@@ -38,7 +38,7 @@ P = dict(
     "For a shop with two to ten techs, look for four things: moving a visit has to be quick, the tech has to find out right away, the customer has to get a text, and the unit's history has to be there when the tech pulls up. Everything past that is worth paying for only if you'll use it daily.",
     "## Where ours stops",
     "Top Shelf doesn't put trucks on a map, plan routes or pick the nearest tech for you. Your dispatcher decides. If you need GPS on every van, we compared two companies that sell it in [[/alternatives/housecall-pro-vs-servicetitan|Housecall Pro vs ServiceTitan]]."],
-   box=dict(h="On the board", li=["Day, week and month views", "Drag to a new time, day or person on a computer", "Tap to move it on a phone", "Arrival windows you choose", "Visits by status: scheduled, on the way, working", "A text to each tech with the day's stops, if you want it"]))),
+   box=dict(h="On the board", li=["Day, week and month views", "Drag to a new time, day or person on a computer", "Tap to move it on a phone", "Arrival windows you choose", "Visits by status: scheduled, on the way, working", "With the phone line, a text to each tech with the day's stops"]))),
   ("calc", dict(h="Put a price on your board.", lede="Dispatchers, installers and the summer helper all count the same. You don't pay per tech.", people=7)),
  ],
  faq=[

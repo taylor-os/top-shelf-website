@@ -36,9 +36,9 @@ P = dict(
   ("story", dict(biz="home-services", h="See Top Shelf run the same day.", lede="The same day, from the first call to the review. Pick a step.", steps=[
     ("See the day", "Jobs, who's out, what's unpaid and what needs an answer, on the first screen.", "Today"),
     ("Move a job", "Each tech is a row. Drag the new call to where there's room.", "Schedule"),
-    ("Send the estimate", "It goes out by text. If they don't answer, the follow-up sends itself.", "Estimates"),
+    ("Send the estimate", "It goes out as a link. If they don't answer, the follow-up sends itself.", "Estimates"),
     ("Get paid", "They pay by card from the link. If a bill goes overdue, a reminder goes out.", "Invoices"),
-    ("Ask for the review", "Send your review link from the job in one tap, or turn on a text that goes out when the bill is paid.", "Reviews")])),
+    ("Ask for the review", "Send your review link from the job in one tap, or let the request go out when the bill is paid.", "Reviews")])),
   ("calc", dict(h="Your crew, your price.", lede="Slide past five and see where it changes.", people=5)),
  ],
  faq=[
