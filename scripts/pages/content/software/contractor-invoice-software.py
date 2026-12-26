@@ -23,8 +23,8 @@ P = dict(
     "Your business name and number, the client and the job site address, each line of work in words they'd use, materials, tax, what's been paid, what's owed and when. Put approved extras on their own lines. That's where most arguments start."],
    box=dict(no=True, h="Buy something else if you need", li=["Billing by percent complete", "AIA pay application forms", "QuickBooks sync", "Payment plans for your clients", "Tap to pay on your phone", "Payroll"]))),
   ("story", dict(biz="electrical", h="From approved price to paid invoice.", lede="This sample is a small electrical contractor. The office bills the same way for a remodel or a repair.", steps=[
-    ("The price is agreed in writing", "The Whitman panel upgrade was approved at $4,150. What the client said yes to is what you'll bill.", "Estimates"),
-    ("The work gets done and documented", "Diego has been on that panel since 7. Notes and photos stay with the job, for the day somebody asks what they paid for.", "Jobs"),
+    ("The price is agreed in writing", "Under Recently approved, the Whitman panel upgrade is at $4,150. What the client said yes to is what you'll bill.", "Estimates"),
+    ("The work gets done and documented", "Diego has been on that panel since 7. Notes and photos stay with the job.", "Jobs"),
     ("The invoice goes out by text", "Unpaid ones sit on top. Under them are a dryer circuit paid by card and six can lights paid from the text.", "Invoices"),
     ("Late ones get a reminder", "The unpaid invoice reminder is switched on. It goes once, when the bill is overdue, in words you've edited.", "Automations")])),
   ("table", dict(h="What a contractor pays to send invoices.", lede="If all you want is an invoice app for contractors who work alone, one of the other two may cost you less.", us=2, bg="slate",

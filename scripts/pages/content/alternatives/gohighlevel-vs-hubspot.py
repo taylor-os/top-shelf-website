@@ -2,7 +2,7 @@ P = dict(
  acc="236 140 104", want="crm", nav="GoHighLevel vs HubSpot",
  hub="Flat price against per seat, worked out for 5 and 10 people, and which one needs a specialist.",
  title="GoHighLevel vs HubSpot: The Cost at 5 and 10 People | Top Shelf",
- desc="GoHighLevel is $97 a month flat. HubSpot Starter is $20 a seat, and Professional is $1,450 a month. Who each one suits, with prices read December 26, 2026.",
+ desc="GoHighLevel is $97 a month flat. HubSpot Starter is $20 a seat. HubSpot Professional is $1,450 for 6 seats, on a yearly commitment. See who each one suits.",
  hero=dict(kind="pick", biz="hvac", tab="Automations",
   h1="GoHighLevel vs HubSpot, priced for a small team.",
   lede="Choose HighLevel for marketing at a flat price. Choose HubSpot when salespeople will live in it all day. If your team works out of vans, read to the end before you buy either.",
@@ -19,7 +19,7 @@ P = dict(
    box=dict(h="Ten people, by the month", li=["HighLevel Starter: $97, plus usage", "HubSpot Starter: 10 x $20 = $200", "HubSpot Sales Hub Professional, yearly commitment: 10 x $100 = $1,000, plus $1,500 once", "HubSpot Professional platform, yearly commitment: $1,450 with 6 seats, plus 4 x $50 = $1,650", "Top Shelf: $99"]))),
   ("table", dict(h="Limits that show up after you sign.", lede="Plan prices are easy to find. These rows are the ones worth reading twice.", us=2, bg="slate",
    cols=["HighLevel", "HubSpot", "Top Shelf"],
-   rows=[["Five people", "$97 a month (Starter)", "$100 a month (Starter), or $500 (Sales Hub Professional)", "$99 a month"],
+   rows=[["Five people", "$97 a month (Starter)", "$100 a month (Starter), or $500 on a yearly commitment (Sales Hub Professional)", "$99 a month"],
          ["Contacts", "Unlimited", "1,000 on the free plan", "No charge by the contact"],
          ["Texting", "$0.00747 a segment, plus carrier fees", "$75 a month add-on with 1,000 segments. Needs Sales Hub Professional or Enterprise", "With a phone line, $99 a month, 2,000 texts included"],
          ["Phone", "On every plan. $0.0166 a minute out, $0.01165 in", "One number and 500 calling minutes on Starter", "Same $99 line, 1,000 talk minutes"],
@@ -37,7 +37,7 @@ P = dict(
     ("Both want an owner", "Pick the person who'll run it before you pick the software. If the honest answer is \"me, at night,\" choose the smaller tool.")])),
   ("story", dict(biz="hvac", h="Where a third choice makes sense.", lede="Northpoint Air has a made-up owner, an office manager and three techs. Here's what they'd use instead.", steps=[
     ("Six texts, already written", "Visit confirmation, reminder, on-my-way, estimate follow-up, review request, unpaid invoice. Marisol changed a few words and chose which ones to run.", "Automations"),
-    ("One thread per customer", "Denise called at 9:47 PM about no heat upstairs. Dana answered her by text in the morning, from the same screen.", "Inbox"),
+    ("One thread per customer", "Denise called at 9:47 PM about no heat upstairs. Marisol called her back that night, and Dana confirmed the visit by text in the morning, from the same screen.", "Inbox"),
     ("Techs in columns", "A heat pump change-out fills Cole's morning while Andre and Tess run service calls.", "Schedule"),
     ("Quotes with two choices", "Lorraine has a 3 ton system priced two ways. She signs for the one she wants.", "Estimates"),
     ("The ask after the job", "Turn on the review text and it goes out when the bill is paid.", "Reviews")])),
@@ -53,4 +53,4 @@ P = dict(
   ("Which one is better for contractors?", "Of these two, HighLevel, since it has a product for field work on its top plan. Then compare it with [[/software/contractor-crm|a CRM set up for contractors]] before you spend $497 a month."),
   ("When is Top Shelf the wrong choice?", "When you need funnels, ad campaigns, deep sales reporting, thousands of app connections or QuickBooks sync. We don't do those. If you're coming off HighLevel for other reasons, [[/alternatives/gohighlevel-alternative|this page covers the move]].")],
  more=["/alternatives/gohighlevel-alternative", "/features/business-management-software-for-small-business", "/software/home-service-crm", "/software/contractor-crm", "/software/crm-for-hvac", "/alternatives/housecall-pro-vs-jobber"],
- close=dict(h="Tell us who'll be logging in.", p="Give us your headcount and what each person does all day. We'll set up a demo around that, or point you back to one of the other two."))
+ close=dict(h="Tell us who'll be logging in.", p="Give us your headcount and what each person does all day. We'll set up a demo around that."))

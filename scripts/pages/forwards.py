@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Points old page addresses in .htaccess at the closest new search page, and gives the new folders clean addresses.
-Run after `build.py --live`. A forward changes only when its new page exists in this folder, so held pages are skipped."""
+Run after `build.py --live`. A forward changes only when its new page is in sitemap.xml, so held pages are skipped."""
 import re
 from pathlib import Path
 
@@ -47,11 +47,12 @@ def target(old):
 def main():
     f = ROOT / ".htaccess"
     s, n = f.read_text(encoding="utf-8"), 0
+    live = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 
     def one(m):
         nonlocal n
         new = target(m[1])
-        if new and (ROOT / f"{new}.html").is_file():
+        if new and f"/{new}</loc>" in live:
             n += 1
             return f"Redirect 301 {m[1]} /{new}"
         return m[0]

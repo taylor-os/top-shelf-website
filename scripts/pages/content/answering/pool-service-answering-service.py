@@ -22,7 +22,7 @@ P = dict(
      ("ai", "Thanks, Joy. Can you tell me a little more?"), ("cl", "It's got a hot tub, and there's a box in the garage that says salt on it. Somebody should probably just take this over."),
      ("ai", "I'll pass that on. Is this the best number, and what time is good?"), ("cl", "Yes, lunchtime."), ("ai", "Got it. Someone will call you back.")],
     msg=[("Caller", "Joy Kessler, new, Celina"), ("Needs", "Weekly service for a house they just bought"), ("Said", "Pool with a hot tub, salt system. Never owned one"), ("Call back", "Lunchtime")],
-    next="That's a weekly customer for as long as she owns the house, and she called while everyone was out."),
+    next="She could be a weekly customer for years, and she called while everyone was out."),
    dict(tab="Gate left open", when="5:20 PM", title="The gate was open and the dog got out", lines=[
      ("ai", "You're talking with Clearwater Pool Co.'s AI assistant. I can take your details so someone can call you back. How can I help?"),
      ("cl", "Your guy left my side gate open and my dog was two streets over when I got home."),
@@ -32,12 +32,12 @@ P = dict(
     next="The AI doesn't argue or promise anything. Dale calls her himself before dinner.")]),
  body=[
   ("rows", dict(h="A pool company's phone has its own calendar.", bg="brown", lede="The calls bunch up, and they do it on the days your techs are busiest.", rows=[
-    ("The first warm weekend", "Everybody takes the cover off at once and wants an opening by Saturday. A list with names and water color beats a full voicemail box."),
-    ("The day after a storm", "Leaves, runoff and a tripped timer. Half of it is one-visit work and some of it turns into weekly service."),
+    ("The first warm weekend", "Everybody looks at the pool at once and wants an opening by Saturday. You want names and water color, and a voicemail box fills up."),
+    ("The day after a storm", "Leaves, runoff and a tripped timer. Some of those one-time visits turn into weekly service."),
     ("Friday afternoon", "People look at the water because company's coming. If you're going to text one tech one extra stop, you want to know which yard has the party."),
     ("The first freeze", "Pumps, pipes and a lot of worried questions. The AI won't tell them what to do about it. You can record your own freeze message to play before it answers.")])),
   ("story", dict(biz="pool", h="How a green pool becomes a weekly customer.", lede="Sherry Vance wasn't a customer. She called at 8:15 in the morning, when the route trucks had already left.", steps=[
-    ("Her pool, in her words", "Green after the storm, in the ground, about 15,000 gallons, salt, gate on the left. Kim answers her by text.", "Inbox"),
+    ("Her pool, in her words", "Green after the storm, in the ground, about 15,000 gallons, salt, gate on the left.", "Inbox"),
     ("Ty has room after the heater", "Jesse and Amber are on their routes. Ty's on repairs, and he's clear once the Jennings heater is done at one.", "Schedule"),
     ("One estimate for both", "The cleanup and weekly service go out together, $465. She approves it from her phone.", "Estimates"),
     ("Now she has a record", "Gallons, salt or chlorine, which side the gate's on, the code, and when the dog's inside. Setup includes adding those fields, and whoever drives there next has them.", "Customers")])),
@@ -46,7 +46,7 @@ P = dict(
     ("us", "I can't promise you clear water by then. We'll know more once the pump's running and he's tested it."), ("wh", "Saturday, 7:21 AM"), ("us", "Ty is on the way and will be there soon."),
     ("wh", "Saturday, 8:40 AM"), ("us", "It was the timer, not the pump. It's running now and he's treated it. Please keep the kids out until I text you a good reading."), ("me", "Will do. Thank you for coming on a Saturday")])),
   ("answer", dict(h="Is an AI receptionist a good fit for pool service?", ps=[
-    "It's a good fit for a company where the owner still runs a route. You can't answer with wet hands, and the people calling are mostly fine with a call back that evening.",
+    "It's a good fit when the owner still runs a route. You can't answer with wet hands, and the people calling are mostly fine with a call back that evening.",
     "It's a poor fit if you sell remodels and new builds, where one caller could be your whole spring and should hear a person. For those, put your salesperson's cell on the first key of the phone menu and let the AI have the rest.",
     "## What it won't say",
     "It won't tell someone how much shock to add or if the water's safe to swim in. It also won't promise that a tech can come today."],
@@ -55,9 +55,9 @@ P = dict(
  ],
  faqh="Pool company questions",
  faq=[
-  ("How much is an answering service for pool service?", "$198 a month for up to 10 people, for the CRM and the line. You get 250 AI minutes, which covers something like 80 short calls, and it's 10¢ a minute past that. There's no contract to carry through the winter."),
+  ("How much is an answering service for pool service?", "$198 a month for up to 10 people, for the CRM and the line. You get 250 AI minutes, which covers something like 80 short calls, and it's [[/business-phone/ai-receptionist-cost|10¢ a minute past that]]. There's no contract to carry through the winter."),
   ("Does it know which pool is calling?", "If the number's already on a customer, the call goes on that customer's record with the gate code and past visits. If it's a new number, it starts a new record."),
-  ("Do you have a version made for pool companies?", "We set the CRM up for pool service at the same $99, with fields for gallons, salt, gate side and the dog. The sample on this page shows how it could look."),
+  ("Do you have a version made for pool companies?", "We set the CRM up for pool service at the same $99, with fields for gallons, salt, gate side and the dog."),
   ("Will it build my weekly routes?", "No. It doesn't plan routes or map them, and weekly stops don't add themselves to the schedule. If you have routing software you like, keep it."),
   ("Can it bill for weekly service?", "Yes. Turn on plans and the monthly bill goes out on schedule, or their saved card gets charged. Repairs go on their own invoice."),
   ("Can my techs see messages on their phones?", "Techs open it in their phone's browser and see their own stops. Alerts go to the people you name."),

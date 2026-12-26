@@ -72,7 +72,7 @@ a = lambda s: html.escape(s, quote=True)
 def cta(p, words=None):
     w = p.get("want", "crm")
     label = words or {"website": "Get a website, $499"}.get(w, "Get my demo")
-    return f'<div class="s-ctas"><a class="btn" href="/contact.html?want={w}#c-move">{label} <span aria-hidden="true">→</span></a>{TEL}</div>'
+    return f'<div class="s-ctas"><a class="btn" href="/contact.html?want={w}{ind(p)}#c-move">{label} <span aria-hidden="true">→</span></a>{TEL}</div>'
 
 
 def crumb(p):
@@ -95,6 +95,13 @@ def ph(src, title=""):
 
 SAMPLES = {"law": ("/websites/halcourt-vale/index.html", "Halcourt & Vale"), "restaurant": ("/websites/ember-and-oak/index.html", "Ember & Oak"), "realestate": ("/websites/elena-marsh-realty/index.html", "Elena Marsh Real Estate"), "auto": ("/websites/apex-auto-werks/index.html", "Apex Auto Werks"), "home": ("/websites/everline-home-services/index.html", "Everline Home Services")}
 SAMPLES |= {k: (f"/assets/v2/sp/site.html#{k}", n) for k, n in {"roofing": "Highline Roofing", "plumber": "Copperline Plumbing", "hvac": "Northpoint Air", "construction": "Ridgeway Builders", "plano": "Juniper & Twine", "affordable": "Sunday Crust"}.items()}
+INDUSTRY = {"law": "legal", "restaurant": "restaurants", "auto": "auto-repair", "realestate": "real-estate"}  # the rest of TRADES are home services on the contact form
+
+
+def ind(p):
+    return f'&industry={INDUSTRY.get(p["trade"], "home-services")}' if p.get("trade") else ""
+
+
 BIZ = {"hvac": "Northpoint Air", "plumbing": "Copperline Plumbing", "electrical": "Brightpath Electric", "contractor": "Ridgeway Builders", "solar": "Sunfield Solar", "pool": "Clearwater Pool Co.", "property": "Larkfield Property Management", "maintenance": "Tri-County Facility Services", "home-services": "Everline Home Services", "legal": "Halcourt & Vale", "restaurants": "Ember & Oak", "auto-repair": "Apex Auto Werks", "real-estate": "Elena Marsh Real Estate", "salon-spa": "Lumen Wellness"}
 
 
@@ -139,10 +146,10 @@ def hero(p):
         inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div>{takes(h)}</div>'
         attr = ""
     elif k == "site":
-        inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div><div><div class="s-site">{site(h["site"])}</div><p class="s-cap">Scroll either screen. {t(SAMPLES[h["site"]][1])} is a sample we made up.</p></div></div>'
+        inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div><div><div class="s-site">{site(h["site"])}</div><p class="s-cap">Scroll either screen. {t(SAMPLES[h["site"]][1])} is a sample we made up. <a href="{SAMPLES[h["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a></p></div></div>'
         attr = ' data-demo="site"'
     else:  # pick
-        inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div>{pick(h["pick"])}<div class="s-dev" style="margin-top:44px">{app(h["biz"])}</div><p class="s-cap">Top Shelf, the one we make. Click around. {t(BIZ[h["biz"]])} is a made-up company with made-up numbers.</p></div>'
+        inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div>{pick(h["pick"])}<div class="s-dev" style="margin-top:44px">{app(h["biz"])}</div><p class="s-cap">Top Shelf, the one we make. Use its menu to look around. {t(BIZ[h["biz"]])} is a made-up company with made-up numbers.</p></div>'
         attr = f' data-demo="app" data-biz="{h["biz"]}" data-tab="{a(h.get("tab", "Today"))}"'
     return f'<section class="s-hero s-h-{k}" data-bg="#0B0906"{attr}>{inner}</section>'
 
@@ -159,8 +166,14 @@ def story(b, p):
     li = "".join(f'<li data-{"sel" if demo == "site" else "tab"}="{a(s[2])}"><button type="button" aria-expanded="false">{t(s[0])}</button><div><p>{t(s[1])}</p></div><i aria-hidden="true"></i></li>' for s in b["steps"])
     dev = site(b["site"]) if demo == "site" else app(b["biz"])
     attr = 'data-demo="site"' if demo == "site" else f'data-demo="app" data-biz="{b["biz"]}" data-tab="{a(b["steps"][0][2])}"'
+    full = f'. <a href="{SAMPLES[b["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a>' if demo == "site" else ""
     name = SAMPLES[b["site"]][1] if demo == "site" else BIZ[b["biz"]]
-    return f'<div class="s-story" {attr}>{top(b)}<div class="s-g"><ol class="s-steps">{li}</ol><div class="s-stage">{dev}<p class="s-cap">Sample {"website" if demo == "site" else "CRM"}, {t(name)}</p></div></div></div>'
+    return f'<div class="s-story" {attr}>{top(b)}<div class="s-g"><ol class="s-steps">{li}</ol><div class="s-stage">{dev}<p class="s-cap">Sample {"website" if demo == "site" else "CRM"}, {t(name)}{full}</p></div></div></div>'
+
+
+def shot(b, p):
+    w = "/assets/v2/ledgerpro/w/bank-2left-d-4k-"
+    return top(b) + f'<figure class="h-lap s-shot"><div class="h-bez"><div class="h-scr"><img src="{w}1600.webp" srcset="{w}1200.webp 1200w, {w}1600.webp 1600w" sizes="(min-width:1100px) 1000px, 92vw" width="1600" height="900" alt="{a(b["alt"])}" loading="lazy" decoding="async"></div></div><div class="h-base"></div></figure><p class="s-cap">{t(b["cap"])}</p>'
 
 
 def thread(b, p):
@@ -189,7 +202,7 @@ def calc(b, p):
         base, unit = 198, "a month"
     elif k == "site":
         left = f'<label>People on your team<output></output><input type="range" name="people" min="1" max="25" value="{b.get("people", 3)}"></label><label class="k"><input type="checkbox" name="crm"><span>Add the CRM, so website requests land in it</span></label><label class="k"><input type="checkbox" name="phone"><span>Add a phone line, $99 a month (needs the CRM)</span></label>'
-        li = '<li data-l="site"><span>Website</span><b></b></li><li><span>Monthly fee to Top Shelf for the site</span><b>$0</b></li><li><span>Hosting and your web address</span><b>You pay direct</b></li>'
+        li = '<li data-l="site"><span>Website</span><b></b></li><li data-l="crm" hidden><span>Top Shelf CRM</span><b></b></li><li data-l="phone" hidden><span>Phone line</span><b></b></li><li><span>Monthly fee to Top Shelf for the site</span><b>$0</b></li><li><span>Hosting and your web address</span><b>You pay direct</b></li>'
         base, unit = 499, "one time"
     else:
         c = b.get("on", [])
@@ -197,8 +210,8 @@ def calc(b, p):
         left = f'<label>People on your team<output></output><input type="range" name="people" min="1" max="25" value="{b.get("people", 5)}"></label><label class="k"><input type="checkbox" name="phone"{ck("phone")}><span>Add a phone line for the whole team, $99 a month</span></label><label class="k"><input type="checkbox" name="books"{ck("books")}><span>Add LedgerPro bookkeeping, $50 a month</span></label><label class="k"><input type="checkbox" name="site"{ck("site")}><span>Add a website, $499 one time</span></label>'
         li = '<li data-l="crm"><span>Top Shelf CRM</span><b></b></li><li data-l="phone"><span>Phone line</span><b></b></li><li data-l="books"><span>LedgerPro</span><b></b></li><li data-l="site"><span>Website</span><b></b></li>'
         base, unit = 99 + 99 * ("phone" in c) + 50 * ("books" in c), "a month" + (", plus $499 once" if "site" in c else "")
-    fine = {"calls": "The line also includes 1,000 talk minutes and 2,000 texts a month. Past that it's 2.5¢ a talk minute and 1.5¢ a text. 26 or more people, call for pricing.", "site": "We go over hosting with you before you buy. The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25.", "crew": "26 or more people, or more than one location: call for pricing. A phone line includes 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes a month, then 2.5¢, 1.5¢ and 10¢."}[k]
-    return f'<div class="s-calc" data-k="{k}"><div>{left}</div><div class="s-tot"><p>Your price</p><p class="n" aria-live="polite">${base}</p><p class="u">{unit}</p><ul>{li}</ul><a class="btn" href="/contact.html?want={p.get("want", "crm")}#c-move">{"Get a website" if p.get("want") == "website" else "Get my demo"} <span aria-hidden="true">→</span></a></div></div><p class="s-note">{fine}</p>'
+    fine = {"calls": "The line also includes 1,000 talk minutes and 2,000 texts a month. Past that it's 2.5¢ a talk minute and 1.5¢ a text. 26 or more people, call for pricing.", "site": "We go over hosting with you before you buy. The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25.", "crew": "Only people who log in count. 26 or more, or more than one location: call for pricing. Calling and texting back and forth with customers uses the phone line. A phone line includes 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes a month, then 2.5¢, 1.5¢ and 10¢."}[k]
+    return f'<div class="s-calc" data-k="{k}"><div>{left}</div><div class="s-tot"><p>Your price</p><p class="n" aria-live="polite">${base}</p><p class="u">{unit}</p><ul>{li}</ul><a class="btn" href="/contact.html?want={p.get("want", "crm")}{ind(p)}#c-move">{"Get a website" if p.get("want") == "website" else "Get my demo"} <span aria-hidden="true">→</span></a></div></div><p class="s-note">{fine}</p>'
 
 
 def table(b, p):
@@ -219,7 +232,7 @@ def steps(b, p):
     return top(b) + '<ol class="s-123 h-rv">' + "".join(f"<li><h3>{t(x)}</h3><p>{t(y)}</p></li>" for x, y in b["steps"]) + "</ol>"
 
 
-BLOCK = {"story": (story, "blue"), "texts": (thread, "night"), "rows": (rows, "brown"), "answer": (answer, "paper"), "calc": (lambda b, p: top(b) + calc(b, p), "night"), "table": (table, "slate"), "steps": (steps, "blue"), "calls": (lambda b, p: top(b) + '<div style="height:34px"></div>' + takes(b), "night"), "pick": (lambda b, p: top(b) + pick(b["pick"]), "night")}
+BLOCK = {"shot": (shot, "blue"), "story": (story, "blue"), "texts": (thread, "night"), "rows": (rows, "brown"), "answer": (answer, "paper"), "calc": (lambda b, p: top(b) + calc(b, p), "night"), "table": (table, "slate"), "steps": (steps, "blue"), "calls": (lambda b, p: top(b) + '<div style="height:34px"></div>' + takes(b), "night"), "pick": (lambda b, p: top(b) + pick(b["pick"]), "night")}
 
 
 # --- links -------------------------------------------------------------------

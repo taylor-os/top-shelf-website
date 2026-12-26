@@ -30,7 +30,7 @@ P = dict(
          ["Total", "$1,275.00", "She types her name, ticks the box, and it becomes a job."]],
    note="Your price list holds what you pay and what you charge for each material, so you can see the margin before you send it. When copper moves, change it in one place.")),
   ("answer", dict(h="What is a CRM in electrical work?", ps=[
-    "CRM stands for customer relationship management, which is a long way to say one record for each customer. For an electrician it holds the house, the panel, the permits, the estimates, the texts and the bills, and it keeps after the people who haven't decided yet.",
+    "CRM stands for customer relationship management, which is a long way to say one record for each customer. For an electrician it holds the house, the panel, the permits, the estimates, the texts and the bills, and it sends one follow-up to people who haven't answered.",
     "A general sales CRM can store names and deals. It won't know that a customer has a main house and a barn on separate meters, and it won't put Diego on the schedule. That's why most electricians want one that comes with jobs, estimates and invoices.",
     "## How much does a CRM usually cost?",
     "Two ways. Some charge for each user, some charge by team size. For three people the gap is small. By the time you have six electricians, two helpers and an office manager, it isn't. Ours is $99 a month up to 10 people and $199 from 11 to 25. Everything's listed on the [[/pricing.html|pricing page]]."],
@@ -46,7 +46,7 @@ P = dict(
  ],
  faq=[
   ("How much does a CRM for an electrician cost?", "Top Shelf is $99 a month for 1 to 10 people and $199 for 11 to 25. We do the setup free, there's no contract, and you give 30 days' notice if you want to stop."),
-  ("What is the best CRM for electricians?", "The best electrician CRM is one your crew will fill in. Look for panel and permit details on the record, estimates with real material lines, and a schedule in the same app. We make this one, so click through it and judge for yourself, then see [[/alternatives/housecall-pro-vs-jobber|how it sits next to Housecall Pro and Jobber]]."),
+  ("What is the best CRM for electricians?", "Look for one that holds the panel and the permit. Look for panel and permit details on the record, estimates with real material lines, and a schedule in the same app. We make this one, so click through it and judge for yourself, then see [[/alternatives/housecall-pro-vs-jobber|how it sits next to Housecall Pro and Jobber]]."),
   ("What are the top 3 CRM tools for electricians?", "ServiceTitan, Housecall Pro and Jobber are three that electrical contractors look at, and each does things ours doesn't. ServiceTitan says it's meant for four trucks and up. Our page on [[/alternatives/housecall-pro-vs-servicetitan|Housecall Pro and ServiceTitan]] has the prices we could find."),
   ("Do you really need a CRM in 2026?", "Not if you wire new houses for two builders and never meet the homeowner. You do if you run service calls, because the next job at that house usually goes to whoever remembers it."),
   ("Can it track permits and inspections?", "Yes, as details on the record and visits on the schedule. We add permit fields for you at setup, and you book the inspector's visit under the same job. It doesn't file with the city or check the status for you."),

@@ -8,9 +8,9 @@ P = dict(
   lede="Estimates, crews, site photos, client texts and payments in one app. It's made for remodelers and builders with a handful of jobs open at once and one person in the office, if that.",
   price="**$99 a month** for 1 to 10 people. $199 for 11 to 25."),
  body=[
-  ("table", dict(h="The prices, before anything else.", lede="A crew of eight, paying month to month. One of these is ours, and two wouldn't show us a price.", us=0, bg="slate",
+  ("table", dict(h="The prices, before anything else.", lede="A crew of eight, paying month to month. One of these is ours. We couldn't open the pricing pages of two others.", us=0, bg="slate",
    cols=["Top Shelf", "Housecall Pro", "Jobber", "Buildertrend"],
-   rows=[["Eight people", "$99 a month", "$329 a month (Max, 8 users)", "We couldn't open its pricing page. See getjobber.com", "We couldn't open its pricing page. See buildertrend.com"],
+   rows=[["Eight people", "$99 a month", "$329 a month (Max, 8 users)", "Ask for a quote at getjobber.com", "Ask for a quote at buildertrend.com"],
          ["Who it says it's for", "Small service and contracting crews, 1 to 25 people", "Home service businesses", "Home and commercial service businesses", "Residential construction"],
          ["Crew schedule", "Visits by person and day. A job can hold as many as it needs", "Schedule and dispatch", "Drag-and-drop calendar", "**Full project schedule** with items, assignees and templates"],
          ["Extra work", "Add-on estimate, approved by link", "Not on the pages we read", "Not on the pages we read", "**Change orders** that go onto invoices"],
@@ -21,10 +21,10 @@ P = dict(
    src=[("Housecall Pro pricing", "https://www.housecallpro.com/pricing/"), ("Housecall Pro plan summary", "https://www.housecallpro.com/llm-info/"), ("Jobber's product summary", "https://www.getjobber.com/llms.txt"), ("Buildertrend schedule", "https://helpcenter.buildertrend.net/s/article/Schedule-Overview"), ("Buildertrend invoices", "https://helpcenter.buildertrend.net/s/article/Invoice-Overview"), ("Buildertrend bids", "https://helpcenter.buildertrend.net/s/article/November-Product-Updates"), ("Buildertrend job costing", "https://helpcenter.buildertrend.net/s/article/Job-Costing-Budget-Overview"), ("Buildertrend selections", "https://helpcenter.buildertrend.net/s/article/Selections-Overview"), ("Buildertrend reports", "https://helpcenter.buildertrend.net/s/article/Reports-Overview"), ("Buildertrend client portal", "https://helpcenter.buildertrend.net/s/article/Navigating-The-Client-Portal")])),
   ("story", dict(biz="contractor", h="A Tuesday at a five-person builder.", lede="Nate owns Ridgeway Builders, a company we made up. Six job sites, three crews, one Tuesday.", steps=[
     ("6:50 AM, coffee and the first screen", "Six jobs today, what's owed, which bids are still out, and the three things that need Nate before he leaves the house.", "Today"),
-    ("7:00, everyone knows where to go", "Luis is hanging cabinets at the Delgado kitchen, then setting footings for the Avery deck. Omar frames in McKinney until eleven, then fixes a header in Prosper.", "Schedule"),
-    ("7:10, the client changes something", "The Delgados want the pendants moved six inches. It's a text on their thread, so the answer is there when the electrician asks who said so.", "Inbox"),
-    ("Noon, a look at the board", "Three crews are working and three visits are still ahead. Tomorrow's countertop template and footing inspection are already lined up.", "Jobs"),
-    ("After the last walkthrough", "The Moreno bath left five stars, and the review talks about a tile change that was priced and approved by text the same day.", "Reviews")])),
+    ("7:00, everyone knows where to go", "Luis is hanging cabinets at the Delgado kitchen, then setting footings for the Avery deck. Omar hangs siding in McKinney until eleven, then fixes a header in Prosper.", "Schedule"),
+    ("7:10, the client changes something", "The Delgados want the pendants moved six inches. It's a text in the Inbox, second from the top, so the answer is there when the electrician asks who said so.", "Inbox"),
+    ("9:30, a look at the board", "Three crews are working and three visits are still ahead. Tomorrow's countertop template and footing inspection are already lined up.", "Jobs"),
+    ("After the last walkthrough", "The Chens left five stars, and the review talks about a tile change that was priced and approved by text the same day.", "Reviews")])),
   ("answer", dict(h="How to choose contractor software.", ps=[
     "Write down the last three things that cost you money. A bid nobody chased. A wall opened up without a signed price. A final payment that took six weeks. Then watch how each product handles those three things, and ignore the rest of the tour.",
     "The best contractor software for you is the one your lead carpenter will open on a job site. If it takes him more than a minute to find the address and add a photo, he'll go back to texting you, and you'll be the software again.",
@@ -32,7 +32,7 @@ P = dict(
     "Go that way if you build custom homes or run additions that last half a year. You'll want bids from subs next to each other, clients picking finishes against an allowance, one schedule for the whole build, and reports on work in progress. Buildertrend describes all of that, and we don't do it. We wrote up [[/alternatives/buildertrend-alternatives|the alternatives]] too, in case it's more than you need."],
    box=dict(h="Ask on every demo", li=["What's the total for my whole crew?", "Show me a price change halfway through a job", "Open it on a phone, outside", "Who loads my client list, and what does that cost?", "Can the crew see the job without the price?", "What do I keep if I cancel?"]))),
   ("texts", dict(who="Ridgeway Builders", h="The last two weeks of a bathroom.", lede="This is where small jobs drag. The punch list, the final number and the check that's “in the mail.”", msgs=[
-    ("wh", "Monday, 6:00 PM"), ("us", "Hi, it's Ridgeway. Just a reminder that Beth is coming tomorrow at 11 to grout and seal. Reply here if that needs to change."), ("me", "See her then. The niche light flickers too"), ("us", "Added to her list."),
+    ("wh", "Monday, 9:00 AM"), ("us", "Hi, Ridgeway Builders here. Your visit is tomorrow, Tuesday, between 11:00 and 1:00. Reply here if you need to change it."), ("me", "See you then. The niche light flickers too"), ("us", "Added to her list."),
     ("wh", "Tuesday, 10:50 AM"), ("us", "Beth is on the way and will be there soon."), ("wh", "Tuesday, 2:20 PM"), ("us", "Grout's in and the niche light is fixed. Here's the balance. **View and pay your invoice**"), ("me", "Looks perfect. Paid"),
     ("wh", "Wednesday"), ("us", "Thank you for having us in your home. Would you leave us a review? **Review us on Google**")],
     list=["Clients get a private link with no login. Their visits, estimates, invoices and signed documents are there.", "Checklists and photos stay with the job, so the punch list isn't on the back of a receipt."])),

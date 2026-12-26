@@ -50,3 +50,5 @@ footer{display:flex;justify-content:space-between;padding:28px 48px;border-top:1
  .x-construction .pic{inset:70px 18px 50% 18px}.x-construction .tx h1{font-size:58px!important}
  .x-plano .hero{align-items:end}.x-plano .pic{inset:0 0 54% 20%;border-radius:0 0 0 130px}.x-plano .tx h1{font-size:62px!important}
  .x-affordable .pic{inset:58% 18px 0}.x-affordable .tx{padding-top:88px!important}}
+/* the florist shows its photos before its services, so it doesn't share the bakery's order */
+.x-plano{display:flex;flex-direction:column}.x-plano .svc{order:1}.x-plano .ar{order:2}.x-plano .fm{order:3}.x-plano footer{order:4}.x-plano .wk{padding-top:72px;padding-bottom:0}

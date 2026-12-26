@@ -2,7 +2,7 @@ P = dict(
  trade="contractor", acc="233 161 91", want="crm,phone", phone=True, nav="Answering service for contractors",
  hub="A kitchen bid, a change on a job in progress and a delivery at a locked gate, all while you're on a ladder.",
  title="Answering Service for Contractors on a Ladder | Top Shelf",
- desc="Stay on the ladder. An AI answers your contractor line, takes down the job, the size and the start date, and saves it for tonight. $198 a month with the CRM.",
+ desc="Stay on the ladder. An AI answers your contractor line, takes down the job, the number and a good time to call, and saves it for tonight. $198 a month with the CRM.",
  hero=dict(kind="call", biz="Ridgeway Builders",
   h1="An answering service for contractors who are up a ladder.",
   lede="You can't stop a saw every time the phone buzzes. An AI receptionist answers, tells people it's an AI, and has the whole message ready when you climb down.",
@@ -25,23 +25,23 @@ P = dict(
     next="It's in writing with a time on it. Luis holds the drywall, and Joy sends a price before anybody moves a box."),
    dict(tab="Delivery", when="7:05 AM", title="Lumber truck at a locked gate", lines=[
      ("ai", "You're talking with Ridgeway Builders' AI assistant. I can take your details so someone can call you back. How can I help?"),
-     ("cl", "Yeah, I've got your trusses. I'm at the Whitman job and the gate's locked."),
+     ("cl", "Yeah, I've got your siding. I'm at the Whitman job and the gate's locked."),
      ("ai", "Okay, you're at the Whitman job with a delivery. What's your name?"), ("cl", "Ray, with the lumber yard. I can give it fifteen minutes and then I've got another drop."),
      ("ai", "Fifteen minutes. Is this the best number, Ray?"), ("cl", "Yep, call this one."), ("ai", "I'll pass that on now. Someone will call you back.")],
-    msg=[("Caller", "Ray, lumber yard driver"), ("Needs", "Whitman gate is locked, has the trusses"), ("Said", "Leaves in 15 minutes for his next drop"), ("Call back", "Right away")],
+    msg=[("Caller", "Ray, lumber yard driver"), ("Needs", "Whitman gate is locked, has the siding"), ("Said", "Leaves in 15 minutes for his next drop"), ("Call back", "Right away")],
     next="The alert goes to three phones. Omar's already on that job, so he walks over and opens it.")]),
  body=[
   ("story", dict(biz="contractor", h="Carla's kitchen, from the message to the deposit.", lede="Remodels take weeks to land. Keep the whole thing in one place while they make up their mind.", steps=[
     ("The message is your first set of notes", "Size, the wall, the March start and the best time to call. Joy texts her back to set the walkthrough.", "Inbox"),
     ("The bid goes out as a link", "Demo, cabinets, electrical and finish on their own lines, $48,600 in all. Give her two or three options if you want. One follow-up goes out by itself after three days.", "Estimates"),
     ("Then find the days", "Luis, Beth and Omar each have a row. Book as many visits as the job needs under one job, and slide one over when the tile's late.", "Schedule"),
-    ("Everybody sees the job", "Contract amount, inspection time and the site photos from this week, on the customer's record.", "Customers")])),
+    ("Everybody sees the job", "Contract amount, deposit paid, inspection time and this week's site photos, on the customer's record.", "Customers")])),
   ("texts", dict(who="Ridgeway Builders", h="The six inches that used to cost you an argument.", lede="She calls, the AI writes it down, and your office prices it as an add-on estimate from the job. Nothing moves until she says yes.", msgs=[
     ("wh", "Today, 11:34 AM"), ("us", "Hi Ana, Joy at Ridgeway. Yes, we can move both pendants. It's an extra trip for the electrician plus a patch. The price is here. **View and approve**"),
-    ("me", "That's fair. Approved"), ("us", "Thanks! Luis will leave that section open until it's done."), ("wh", "Thursday"), ("us", "New photo of the island lights is on the job. Centered now."), ("me", "Perfect")],
+    ("me", "That's fair. Approved"), ("us", "Thanks! Luis will leave that section open until it's done."), ("wh", "Thursday"), ("us", "Here's a photo of the island lights. Centered now."), ("me", "Perfect")],
     list=["Once it's approved, the extra goes on the open job and onto the bill.", "Her approval is saved on the job."])),
   ("rows", dict(h="What a message is worth on a job site.", lede="What it connects to in the [[/software/contractor-crm|contractor CRM]].", rows=[
-    ("Deposits", "Show the deposit on the estimate, then text a link to pay it. You see it's paid before you order cabinets."),
+    ("Deposits", "Show the deposit on the estimate, then [[/software/contractor-invoice-software|text a link to pay it]] before you order cabinets."),
     ("Payments as the work goes", "Take as many payments as you like against the job's invoice, for any amount up to what's owed."),
     ("Photos on the job", "The crew adds before and after shots from their phones. When a homeowner calls about a crack, you can look at the wall from last week."),
     ("Subs who call your number", "Give your lead carpenter an extension. The plumber presses it and gets him, and you stay out of it."),
@@ -62,7 +62,7 @@ P = dict(
   ("What do contractors usually charge per hour?", "It depends on the trade and the town, and a lot of remodelers price by the job. If callers ask, the AI leaves that conversation to you."),
   ("What should you not say to a contractor?", "\"Whatever you think\" tends to be the expensive one. Give your budget, the date you need it and what you won't bend on. Tell the AI and it's in the message."),
   ("How do you get a contractor to respond?", "Say where the job is, what it is, roughly how big, and when you can talk. If you're the contractor, that's the message you want waiting for you."),
-  ("Can it answer only when I don't?", "Yes. Your phone rings first and the AI takes it if you don't. You can also have it take every call on a day you're pouring concrete."),
+  ("Can it answer only when I don't?", "Yes. Your phone rings first. You can also have it take every call on a day you're pouring concrete."),
   ("Does my crew need another app?", "No. Calls, texts, jobs and photos are in the same place, in the browser on any phone. They add it to their home screen.")],
  more=["/software/contractor-crm", "/software/contractor-software", "/software/contractor-invoice-software", "/business-phone/missed-call-text-back", "/web-design/construction-web-design", "/alternatives/buildertrend-alternatives"],
  close=dict(h="Leave the phone in the truck.", p="Tell us what you build and how big the crew is. We'll load your customers, set up the line and send you a demo."))

@@ -5,7 +5,7 @@ P = dict(
  desc="A custom roofing website for $499 one time: storm damage requests, project photos and town pages. No monthly fee to us. Scroll through a sample.",
  hero=dict(kind="site", site="roofing",
   h1="Roofing web design that gets you on the roof.",
-  lede="Homeowners look at three or four roofers after a storm and call the ones who look real. We build you a site with your own work on it, and a form they can finish in the driveway.",
+  lede="After a storm, homeowners look at several roofers and call the ones who look real. We build you a site with your own work on it, and a form they can finish in the driveway.",
   price="**$499 one time.** No monthly fee to us. You own it."),
  body=[
   ("story", dict(site="roofing", h="Five things a roofing site has to do.", lede="Pick one and the sample scrolls to it.", steps=[
@@ -29,13 +29,13 @@ P = dict(
     ("wh", "Monday"), ("us", "Luis is on the way and will be there soon."), ("us", "Here are your roof photos and two options. **View and approve**"), ("me", "Approved the repair. Thank you!"), ("wh", "The next week"), ("us", "Thanks for trusting us with your roof. Mind leaving a review? **Review us on Google**")],
     list=["Photos stay with the job.", "If an estimate sits for three days, a follow-up goes out.", "Send your review link from the job in one tap, or have it go out when the bill is paid."])),
   ("steps", dict(h="How we build it.", bg="brown", steps=[
-    ("You send photos and towns", "Fill out the short form. We call to talk about the work you want more of, and you text us photos from your phone."), ("We design and write it", "You get a site made for your company, with the words written for you. Tell us what to change."), ("It goes live and it's yours", "We put it on your web address. You pay the hosting company directly, and we don't charge a monthly fee.")])),
+    ("You send photos and towns", "Fill out the short form. We call to talk about the work you want more of, and you text us photos from your phone."), ("We design it", "You get a site made for your company. Tell us what to change."), ("It goes live and it's yours", "We put it on your web address. You pay the hosting company directly, and we don't charge a monthly fee.")])),
  ],
  faq=[
   ("How much does a roofing website cost?", "Ours is $499, paid once. After that you pay for hosting and your web address directly. Our [[/guides/how-much-does-a-website-cost|website cost guide]] goes through what other options run."),
-  ("Do I need my own photos?", "They help more than anything else on the site. Phone photos of finished roofs are fine. If you're short, we can start with stock photos and swap yours in."),
+  ("Do I need my own photos?", "They help more than anything else on the site. Phone photos of finished roofs are fine. If you're short, start with the best three and tell us on the call."),
   ("Can people request a storm inspection on the site?", "Yes. The form can ask for the address, when the storm hit and what they've noticed. It comes to you as a message, or straight into the CRM if you have it."),
-  ("Will it show up on Google?", "It's built so Google can read it, with a page for each service and town you want. Nobody can promise a spot, and reviews on your Google profile matter as much as the site."),
+  ("Will it show up on Google?", "It's built so Google can read it, and we go over which service and town pages fit in the build before you pay. We can't promise a spot, and reviews on your Google profile help people choose you too."),
   ("Do I need the CRM too?", "No. You can buy the website by itself. The [[/crm.html|CRM]] is there when you want requests, estimates and follow-ups in one app."),
   ("Who owns the website?", "You do. If you stop working with us, the site stays yours.")],
  more=["/web-design/construction-web-design", "/guides/how-much-does-a-website-cost", "/web-design/affordable-website-design", "/software/contractor-crm", "/answering/answering-service-for-contractors"],

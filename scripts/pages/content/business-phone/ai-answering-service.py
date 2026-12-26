@@ -2,15 +2,15 @@ P = dict(
  acc="96 200 190", want="crm,phone", phone=True, nav="AI answering service",
  hub="Three awkward calls, and a side by side of AI, live operators and voicemail.",
  title="AI Answering Service: What It Says, What It Won't Do | Top Shelf",
- desc="Hear an AI answering service handle a caller who wants a person, one who wants advice and one asking your hours. $198 a month with the CRM, 250 AI minutes included.",
+ desc="Read an AI answering service handle a caller who wants a person, one who wants advice and one asking your hours. $198 a month with the CRM, 250 AI minutes included.",
  hero=dict(kind="call", biz="Brightpath Electric",
   h1="An AI answering service, tested on the awkward calls.",
   lede="Any AI can handle an easy call. Here's ours with a caller who asks for a human, one who wants free advice and one who only wants your hours. It says it's an AI in the first sentence, and its job is to take a good message.",
   price="**$198 a month**, CRM and phone line together, up to 10 people.",
   takes=[
-   dict(tab="Wants a person", when="11:15 AM", title="Asked for a human twice", lines=[
+   dict(tab="Wants a person", when="11:15 AM", title="Asked for a person", lines=[
      ("ai", "You're talking with Brightpath Electric's AI assistant. I can take your details so someone can call you back. How can I help?"), ("cl", "Can I just talk to a person?"), ("ai", "I can't transfer you, but I can get a message to the team right away. What do you need?"), ("cl", "You're really a robot, huh?"), ("ai", "Yes, I'm an AI. A person will call you back."),
-     ("cl", "Fine. It's Marlene Ortega. My porch lights quit after the rain."), ("ai", "Thank you, Marlene. Is the number you're calling from the best one?"), ("cl", "Yes, and I'm around till three."), ("ai", "I'll tell them before three. Thanks for calling.")],
+     ("cl", "Fine. It's Marlene Ortega. My porch lights quit after the rain."), ("ai", "Thank you, Marlene. Is the number you're calling from the best one?"), ("cl", "Yes, and I'm around till three."), ("ai", "Around till three, got it. Thank you, Marlene. Someone will call you back.")],
     msg=[("Caller", "Marlene Ortega"), ("Needs", "Porch lights out since the rain"), ("Said", "Would rather talk to a person"), ("Call back", "Today, before 3 PM")],
     next="She wasn't charmed, but she stayed on. Neil sees she wants a person and calls her himself."),
    dict(tab="Wants advice", when="7:40 PM", title="Bigger breaker for the dryer?", lines=[
@@ -20,7 +20,7 @@ P = dict(
     next="It didn't guess at an answer that could burn a house down. Diego has the symptoms before he dials."),
    dict(tab="Just your hours", when="12:05 PM", title="Open on Saturdays?", lines=[
      ("ai", "You're talking with Brightpath Electric's AI assistant. I can take your details so someone can call you back. How can I help?"), ("cl", "Quick one. Do you guys work Saturdays?"), ("ai", "Our hours are Monday to Friday, 7 to 5. Would you like someone to call you about a job?"), ("cl", "Maybe. I need a ceiling fan hung and I'm at work all week."), ("ai", "I can pass that along. What's your name?"),
-     ("cl", "Yolanda Price."), ("ai", "Thanks, Yolanda. When should they call this number?"), ("cl", "Lunch is best, around noon."), ("ai", "I'll let them know. Have a good day.")],
+     ("cl", "Yolanda Price."), ("ai", "Thanks, Yolanda. When should they call this number?"), ("cl", "Lunch is best, around noon."), ("ai", "Thank you. Someone will call you back.")],
     msg=[("Caller", "Yolanda Price, new"), ("Needs", "Ceiling fan hung"), ("Said", "Works weekdays, asked about Saturday"), ("Call back", "Around noon")],
     next="She got her answer in one line, and you got a job lead out of an hours question.")]),
  body=[

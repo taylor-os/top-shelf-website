@@ -55,7 +55,7 @@ addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape')return close(
 // always there in the footer
 const nav=document.querySelector('.foot-nav');if(nav){const b=document.createElement('button');b.type='button';b.className='qz-foot';b.textContent='What do you pay now?';b.addEventListener('click',openIt);nav.appendChild(b)}
 // the once-a-visit opening
-if(!get(sessionStorage,'ts_sq_shown')&&Date.now()-(+get(localStorage,'ts_sq_dismissed')||0)>WEEK){let hand=0;
+if(!document.querySelector('.s-hero')&&!get(sessionStorage,'ts_sq_shown')&&Date.now()-(+get(localStorage,'ts_sq_dismissed')||0)>WEEK){let hand=0;
   ['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,()=>{hand=Date.now()},{passive:true}));
   const busy=()=>R.classList.contains('mopen')||document.querySelector('.tsc-panel.open')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
   const go=()=>{if(open||busy()||get(sessionStorage,'ts_sq_shown'))return;openIt()};

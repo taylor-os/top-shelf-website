@@ -14,7 +14,7 @@ P = dict(
      ("ai", "Thanks for calling about it. What's your first and last name?"), ("cl", "Rick Dalton. I turned that breaker off. House is from 1986."),
      ("ai", "I'll put that in the message, Rick. Is this the best number to call you back?"), ("cl", "It is."), ("ai", "When is a good time?"), ("cl", "Now's good. I'd like somebody out here tomorrow."), ("ai", "I'll pass that on now. Someone will call you back.")],
     msg=[("Caller", "Rick Dalton, (469) 555-0171"), ("Needs", "Garage panel buzzing, one breaker warm"), ("Said", "He turned that breaker off. 1986 house"), ("Call back", "Now. Wants a visit tomorrow")],
-    next="Diego's phone gets the alert. He calls Rick, asks which breaker, and decides tonight or tomorrow himself."),
+    next="Simone, the owner, gets the alert. She calls Rick, asks which breaker, and decides tonight or tomorrow herself."),
    dict(tab="Half the house out", when="Saturday, 9:12 PM", title="Half out, other lights too bright", lines=[
      ("ai", "You're talking with Brightpath Electric's AI assistant. I can take your details so someone can call you back. How can I help?"),
      ("cl", "Half my house just went out. And the weird part is the lights that still work got really bright, then dim."),
@@ -32,27 +32,26 @@ P = dict(
  body=[
   ("table", dict(h="What they say, and what you hear.", bg="slate", lede="The AI doesn't sort these for you. It writes down the caller's words, because the words are how you can tell.",
    cols=["What might be behind it", "Can it wait?"],
-   rows=[["\"It smells like something's burning by the outlet\"", "A loose connection cooking behind the plate", "No. Somebody calls right now"],
-         ["\"Half the house is out and some lights got brighter\"", "A lost neutral, in the panel or on the utility's side", "No. Somebody calls right now"],
+   rows=[["\"Half the house is out and some lights got brighter\"", "A lost neutral, in the panel or on the utility's side", "No. Somebody calls right now"],
          ["\"The breaker feels warm\"", "A tired breaker or a loose lug", "Call tonight, then decide"],
          ["\"It trips every time I run the microwave\"", "Too much on one circuit", "Usually until morning"],
          ["\"The bathroom outlets quit\"", "A GFCI tripped in the garage", "Usually, and it might be a two-minute call"],
          ["\"The city left a correction notice\"", "A failed inspection with a date on it", "Until the office opens"]],
    note="You'd know better than this chart, which is why a licensed person should make the call.")),
-  ("steps", dict(h="Let the hot ones ring a person first.", bg="brown", lede="You lay out the path a call takes. For an electrical shop, we'd suggest this one.", steps=[
-    ("A short menu", "\"If something is hot, buzzing or smells burnt, press 1.\" That key goes straight to your on-call electrician."),
+  ("steps", dict(h="Let the hot ones ring a person first.", bg="brown", lede="You lay out the path a call takes. We'd suggest this one.", steps=[
+    ("A short menu", "\"If a panel is buzzing or a breaker feels warm, press 1.\" That key goes straight to your on-call electrician."),
     ("Everyone else gets your office", "If nobody picks up, the AI does. Outlets, ceiling fans, chargers and people asking about price all get answered."),
     ("The alert goes to a licensed hand", "Pick who gets the text, the email and the app alert. When the weekend changes hands, change the name.")])),
-  ("story", dict(biz="electrical", h="Then it's a job, with a permit and a price.", lede="The message is already in the CRM your crew works from. Follow a few of Brightpath's.", steps=[
+  ("story", dict(biz="electrical", h="Then it's a job, with a permit and a price.", lede="The message is already in the CRM your crew works from.", steps=[
     ("Rick got an answer", "The note about the warm breaker, and Neil's text telling him to leave it off until Diego gets there.", "Inbox"),
-    ("Line by line, materials and all", "Marta Quinn's estimate has the 200 amp panel, the surge protector, then labor and permit. She can see what $3,940 buys.", "Estimates"),
+    ("Line by line, materials and all", "Marta Quinn's estimate has the 200 amp panel, the surge protector, then labor and permit. It's $3,940 in all.", "Estimates"),
     ("Permit status on the record", "Leah Turner's shows a 100 amp panel from 1994, the permit filed with the city, the gate code and three panel photos. We add fields like those when we set you up.", "Customers"),
     ("The inspection is its own visit", "The Whitman panel upgrade is underway. Add the inspection as a second visit on the same job, so it's on somebody's day.", "Jobs")])),
   ("answer", dict(h="Should an AI answer an electrician's phone?", ps=[
-    "Yes, for writing things down. No, for deciding. It can't tell a nuisance trip from a fire starting in a wall, and ours isn't allowed to try. It won't tell anyone to flip a breaker or say that something sounds fine.",
+    "Yes, for writing things down. No, for deciding. It can't tell a nuisance trip from a bad connection, and ours isn't allowed to try. It won't tell anyone to flip a breaker or say that something sounds fine.",
     "So the setup matters more than the voice. If the alert goes to an office inbox nobody opens until Monday, you've bought a nicer voicemail. Send it to an electrician's phone.",
     "## When to pay for live people instead",
-    "If you do a lot of after-hours service and want someone to stay on with the caller and dispatch a truck, a live service that works with the trades is worth the money. Ask how they bill, since [[/business-phone/answering-service-cost|per-minute charges]] add up on nervous callers."],
+    "If you do a lot of after-hours service and want someone to stay on with the caller and dispatch a truck, a live service is worth the money. Ask how they bill, since [[/business-phone/answering-service-cost|per-minute charges]] add up on nervous callers."],
    box=dict(h="It never does these", no=True, li=["Tells a caller it's safe", "Gives instructions about a breaker", "Quotes a service call or a panel", "Says when a truck will get there", "Answers a permit or code question"]))),
   ("calc", dict(k="calls", calls=50, mins=3, people=3, h="Three electricians or ten, it's the same bill.", lede="Set your headcount, then guess at the calls you miss while you're in an attic.")),
  ],

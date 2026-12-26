@@ -11,7 +11,7 @@ P = dict(
   ("table", dict(h="The cheapest ways to get a website.", lede="The lowest price is zero. What changes as you pay more is how much of the work lands on you.",
    cols=["What you pay", "What's left for you to do", "Where it beats us"],
    rows=[["**Wix, free**", "$0, for as long as you like", "All of it. And the site sits on a Wix address, not yours", "You can practice tonight and lose nothing"],
-         ["**WordPress.com Premium**", "$8 a month, paid yearly", "Design, writing and photos. It takes 4% of payments you collect, on top of the card fee", "The lowest paid plan here, and domain renewals stay at the same price"],
+         ["**WordPress.com Premium**", "$8 a month, paid yearly", "Design, writing and photos. It takes 4% of payments you collect, on top of the card fee", "Domain renewals stay at the same price. WordPress.com also has a $4 a month Personal plan, paid yearly, meant for personal sites"],
          ["**Wix Light**", "$17 a month, paid yearly", "Design, writing and photos. No payments, invoices or booking on this plan. Booking starts on Core, $29", "More than 2,000 templates to start from"],
          ["**Squarespace Basic**", "$19 a month, paid yearly", "Design, writing and photos. It keeps 2% of online store sales", "Support around the clock, and a 14-day trial with no card"],
          ["**WordPress.com, built for you**", "$499, plus the Premium plan", "Sending your content", "Five basic pages within 4 business days of getting your content"],
@@ -19,11 +19,11 @@ P = dict(
    note="Read December 26, 2026. Regular prices, not the holiday sales. WordPress.com's prices are before tax. Top Shelf is our own company, so weigh that row accordingly.",
    src=[("Wix plans", "https://www.wix.com/plans"), ("Wix booking", "https://www.wix.com/scheduling-software"), ("Squarespace pricing", "https://www.squarespace.com/pricing"), ("WordPress.com pricing", "https://wordpress.com/pricing/"), ("WordPress.com payment fees", "https://wordpress.com/support/monetize-your-site/"), ("WordPress.com design service", "https://wordpress.com/website-design-service/"), ("WordPress.com domains", "https://wordpress.com/support/domains/domain-pricing-and-available-tlds/")])),
   ("answer", dict(h="What cheap websites usually leave out.", ps=[
-    "The words. A builder hands you a nice empty box, and three weekends later the About page still says “Welcome to our website.” Writing is the part most owners get stuck on, and a template can't do it.",
+    "The words. A builder gives you the layout, and some will draft words with AI, and three weekends later the About page still says “Welcome to our website.” Writing is the part most owners get stuck on, and a template can't do it.",
     "After that, it's the phone version. A page can look fine on a laptop while the button hides under the menu on a phone. Google uses the phone version of your site to rank it, so check that one first.",
     "The last thing is titles. Every page needs a name and a short description that tell Google what's on it. Plenty of cheap website design goes live with “Home” as the title.",
     "## Rent or own",
-    "A builder plan is rent. Three years of Wix Light is $612 at the regular price, and Squarespace Basic is $684, before you renew the web address. Stop paying and the plan ends. With ours, you pay once and keep the site, and you choose who hosts it."],
+    "A builder plan is rent. Three years of Wix Light is $612 at the regular price, and Squarespace Basic is $684, before you renew the web address. Stop paying and the plan ends. With ours, you pay $499 once and keep the site. Hosting and the web address are extra, and you choose who hosts it."],
    box=dict(h="Ask before you hire anyone cheap", li=["Who owns it when I stop paying?", "Whose name is on the web address?", "Is the writing included?", "Can I see it on a phone first?", "What does a change cost next year?", "Is this my design or a template?"]))),
   ("story", dict(site="auto", h="Same price, a repair shop.", lede="The bakery up top is one sample. Apex Auto Werks is another made-up business, and it needed a completely different site.", steps=[
     ("Services in the driver's words", "Six cards: brakes, check engine light, tires and so on. A driver knows the noise, not the part.", "#services"),
@@ -32,10 +32,10 @@ P = dict(
   ("table", dict(h="What's in, and what isn't.", bg="brown", lede="We'd like you to know this before the call.",
    cols=["In the $499?", "The details"],
    rows=[["**A design made for you**", "Yes", "Built around your business, on phones and computers"],
-         ["**The writing**", "Yes", "We write it from what you tell us, and you correct it"],
+         ["**The writing**", "Talk to us", "Tell us what you do, and we go over the wording on the call"],
          ["**A contact and booking form**", "Yes", "People send a request and you confirm the time"],
          ["**A logo**", "Yes, if you need one", "Already have one? We use it"],
-         ["**Titles and structure for Google**", "Yes", "Part of the build. Nobody can promise where you'll rank"],
+         ["**Titles and structure for Google**", "Yes", "Part of the build. We don't sell rankings"],
          ["**Hosting and web address**", "No", "You pay those companies directly, and we help you set it up"],
          ["**Monthly SEO work**", "No", "We don't include an ongoing search service"],
          ["**Online store, ordering or reservations**", "No", "We can link to a tool you already use. Need it built in? We talk it through on the call"],
@@ -59,4 +59,4 @@ P = dict(
   ("Is affordable website design for small business any good for getting found?", "It can be, if each page is about one real thing you do and it reads well on a phone. A cheap site with your own photos and prices will do better than an expensive one that says nothing."),
   ("Can I see one for my kind of business?", "Probably. There are samples for [[/web-design/restaurant-web-design|restaurants]], [[/web-design/plumber-web-design|plumbers]], [[/web-design/law-firm-web-design|law firms]] and more, all the same price.")],
  more=["/guides/how-much-does-a-website-cost", "/web-design/restaurant-web-design", "/web-design/plano-web-design", "/web-design/real-estate-website-design", "/guides/auto-repair-shop-website-cost", "/features/business-management-software-for-small-business"],
- close=dict(h="One price, one short form.", p="Tell us what you do. We call, and if a free Google listing is all you need this year, we'll say that."))
+ close=dict(h="One price, one short form.", p="Tell us what you do. We call, talk it through and answer what the table didn't."))

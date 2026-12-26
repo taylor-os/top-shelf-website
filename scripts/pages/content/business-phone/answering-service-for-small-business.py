@@ -9,7 +9,7 @@ P = dict(
   price="**Ours is $198 a month**, CRM and phone line, for up to 10 people.", note="The AI tells every caller it's an AI. No contract, free setup.",
   pick=[dict(h="Stick with voicemail if", price="You probably have it now", p="Your callers are regulars who'll wait. You return calls the same day, and a new customer by phone is rare."),
         dict(h="Hire live people if", price="Usually billed by the minute or the call", p="Callers are upset, need a real conversation, or are about to spend a lot. Ask any service for the full total at your number of calls."),
-        dict(us=True, h="Use our AI if", price="$198 a month, 250 AI minutes included", p="You're on a ladder when the phone rings, most calls are requests for work, and you want them written down where you book jobs.")]),
+        dict(us=True, h="Use our AI if", price="$198 a month, 250 AI minutes included", p="You're on a job when the phone rings, most calls are requests for work, and you want them written down where you book jobs.")]),
  body=[
   ("table", dict(h="A shop with 80 calls to cover.", lede="Say three minutes each. That's 240 minutes, or four hours of talking, spread across a whole month.", us=3,
    cols=["Forward to your cell", "Someone at a desk", "A live service", "Top Shelf AI"],
@@ -25,14 +25,14 @@ P = dict(
     ("Mark the ones worth money", "New customers and people with a problem today. Skip the supply house, your brother-in-law and the warranty robots."),
     ("Look at the hour", "Missed at 10 AM means you need help while you work. Missed at 8 PM means you need nights. Those can be two different answers.")])),
   ("answer", dict(h="What is the best answering service for small businesses?", ps=[
-    "For most small service businesses, the owner misses calls for one reason: their hands are full. They don't need a call center. They need the phone answered, the name spelled right and a message they can act on at the next stop. AI does that for a flat price.",
+    "For most small service businesses, the owner misses calls for one reason: their hands are full. They need the phone answered and a message they can act on at the next stop. AI does that for a flat price.",
     "For a counselor, a funeral home or a lawyer whose callers are having the worst week of their lives, we'd lean toward a person. A caller like that will forgive a wait before they forgive a machine.",
     "## What about a virtual receptionist?",
     "The word gets used for both. Sometimes it's a live person working from somewhere else, sometimes it's software. Ask one question: \"Who, or what, will my customer be talking to at 7 PM?\" A straight company answers in one sentence."],
    box=dict(h="Ask before you sign", li=["Does the caller know if it's AI?", "What's my bill at 80 calls? At 150?", "Where does the message show up?", "Who gets told when it can't wait?", "What happens to my number if I leave?", "How long is the contract?"]))),
   ("story", dict(biz="hvac", h="The four hours nobody had to sit there.", lede="This HVAC company has five people and no receptionist. Click a step.", steps=[
     ("Marisol opens her day", "Eight jobs, a no-heat call from last night and a customer asking for filters. She can see which one to deal with first.", "Today"),
-    ("Dana answers in the same place", "The message from the AI and the texts are one list. She offers Denise 2:15 today and moves on.", "Inbox"),
+    ("Dana answers in the same place", "The message from the AI and the texts are one list. She confirms Denise for 2:15 today and moves on.", "Inbox"),
     ("The estimate behind the call", "The calls that turn into bigger work get a price by text. One follow-up goes out if they're quiet for three days.", "Estimates"),
     ("Paid without a phone call", "Customers pay from the link. An overdue bill gets one reminder, which is one less call for Dana to make.", "Invoices")])),
   ("rows", dict(h="You can mix them.", rows=[

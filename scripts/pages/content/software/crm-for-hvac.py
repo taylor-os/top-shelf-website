@@ -9,8 +9,8 @@ P = dict(
   price="**$99 a month** for up to 10 people. That covers the office and every tech."),
  body=[
   ("story", dict(biz="hvac", h="Follow one no-heat call through the CRM.", lede="Pick a step and the sample moves with you.", steps=[
-    ("The call comes in overnight", "A homeowner calls at 9:47 PM because the heat pump is blowing cold air. The message is in the Inbox with the brand, the age and how long it's been out.", "Inbox"),
-    ("Dana finds an opening", "The schedule shows each tech in a column. Andre has room after his noon call, so the visit goes there and he sees it on his phone.", "Schedule"),
+    ("With the phone line, a call comes in overnight", "A homeowner calls at 9:47 PM because the heat pump is blowing cold air. The message is in the Inbox with the brand, the age and how long it's been out.", "Inbox"),
+    ("Dana finds an opening", "The schedule gives each tech a row. Andre has room after his noon call, so the visit goes there and he sees it on his phone.", "Schedule"),
     ("Andre reads the history in the driveway", "The record shows the system, the filter size and the last visit. He knows what he's walking up to before he knocks.", "Customers"),
     ("She gets two prices by text", "Repair or replace, each with its own total. She approves one from her phone, and if she waits, a follow-up goes out three days later.", "Estimates"),
     ("The invoice is paid by the time he leaves", "It goes out by text and she pays by card. If it goes overdue, a reminder goes out on its own.", "Invoices")])),
@@ -20,15 +20,15 @@ P = dict(
     "## The part that pays for it",
     "HVAC has two rushes and two slow stretches a year. A CRM helps most in the slow ones. Tag your tune-up customers once, then text the whole tag in March and September, before the first hot week and the first freeze, when you want the calendar full."],
    box=dict(h="On each customer's record", li=["System, brand and filter size, in fields we add for you", "Every address, with gate codes", "Every visit, with who went", "Estimates sent, and which option they picked", "Calls, texts and voicemails", "What they've paid and what they owe"]))),
-  ("texts", dict(who="Northpoint Air", h="What your customer sees on their phone.", lede="You write the wording once. The CRM fills in the name, the tech and the time.", msgs=[
-    ("wh", "Tuesday, 6:00 PM"), ("us", "Hi Joan, this is Northpoint Air. a reminder that Andre is coming tomorrow between 7:30 and 9:00 for the furnace. Reply here if you need to change it."), ("me", "We're good, thanks"),
+  ("texts", dict(who="Northpoint Air", h="What your customer sees on their phone.", lede="You write the wording once. The CRM fills in the name, the day and the time.", msgs=[
+    ("wh", "Tuesday, 9:00 AM"), ("us", "Hi Joan, Northpoint Air here. Your visit is tomorrow, Wednesday, between 8:00 and 10:00. Reply here if you need to change it."), ("me", "We're good, thanks"),
     ("wh", "Wednesday"), ("us", "Andre is on the way and will be there soon."), ("us", "Your estimate has two options. **View and approve**"), ("me", "Went with the repair, thank you"),
     ("us", "All done. **View and pay your invoice**"), ("wh", "October"), ("us", "Hi Joan, it's Northpoint Air. We're booking fall tune-ups now. Which day works for you?")],
     list=["The day-before reminder saves you the trip where nobody's home.", "The on-my-way text goes out when the tech taps one button.", "The October text is one message, sent to everyone you tagged for tune-ups."])),
   ("rows", dict(h="Set up around how HVAC shops work.", lede="We change the layout and screens to fit you. It's still $99 a month.", rows=[
     ("Tune-up plans that bill themselves", "Turn on memberships and sell a monthly, quarterly or yearly plan. The bill goes out on schedule, and you book the visits when you want them."),
     ("Repair or replace, side by side", "Put up to three options in one estimate, each with its own total. The customer picks one and signs from the link."),
-    ("Two-day installs next to 40-minute calls", "A change-out can fill a crew's column while your service techs keep moving through theirs. More on that on the [[/software/hvac-dispatch-software|dispatch page]]."),
+    ("Two-day installs next to 40-minute calls", "A change-out can fill your installers' rows while your service techs keep moving through theirs. More on that on the [[/software/hvac-dispatch-software|dispatch page]]."),
     ("Techs see their own jobs", "You choose who sees prices, who can take a card and who can change the schedule."),
     ("Calls in the same app", "Add a [[/answering/hvac-answering-service|phone line that answers when you can't]] and every call lands on the customer's record."),
     ("Your list comes over with you", "Send us the spreadsheet or an export from what you use now. We load it for free.")])),
@@ -41,6 +41,6 @@ P = dict(
   ("How do tune-up reminders work?", "Tag the customers who want tune-ups, then text or email all of them at once, up to 1,000 at a time. If you sell a maintenance plan, its bill can go out on its own every month, quarter or year."),
   ("Does it work with QuickBooks?", "No, there's no QuickBooks sync. If you want the books handled next to the CRM, [[/ledgerpro.html|LedgerPro]] is $50 a month extra."),
   ("What happens to our customer list if we leave?", "It goes with you. We give you your data at no charge and ask for 30 days' notice."),
-  ("Can my techs use it on their phones?", "Yes. It opens in the browser on any phone, tablet or computer, and techs can add it to their home screen. The sample at the top of this page shows both sizes.")],
+  ("Can my techs use it on their phones?", "Yes. It opens in the browser on any phone, tablet or computer, and techs can add it to their home screen. Tap around the sample at the top of this page to see it.")],
  more=["/software/hvac-software", "/software/hvac-dispatch-software", "/software/hvac-invoice-software", "/answering/hvac-answering-service", "/web-design/hvac-web-design", "/alternatives/housecall-pro-vs-servicetitan"],
  close=dict(h="See it with your own trucks on the schedule.", p="Tell us how many techs you run. We call you, walk through it, and send you a demo set up for HVAC."))

@@ -2,7 +2,7 @@ P = dict(
  trade="plumbing", acc="111 199 199", want="crm", nav="Plumbing invoice software",
  hub="A sample water heater invoice, how to bill the call-out fee, and where your bookkeeping should live.",
  title="Plumbing Invoice Software, With a Sample Water Heater Bill | Top Shelf",
- desc="How to bill the call-out fee, show the photos and get a water heater paid the same day. Plumbing invoice software at $99 a month, with bookkeeping for $50 more.",
+ desc="How to bill the call-out fee and get a water heater paid the same day. Plumbing invoice software at $99 a month, with bookkeeping for $50 more.",
  hero=dict(kind="app", biz="plumbing", tab="Invoices",
   h1="Plumbing invoice software for people with wet hands.",
   lede="Tap the tank, the expansion valve and the labor off your price list. The total is done, the text goes out, and the customer pays before you've coiled the hose.",
@@ -32,7 +32,7 @@ P = dict(
     ("wh", "Monday, 3:40 PM"), ("us", "Hi Terrence, here's your invoice from Copperline Plumbing for $412.00. You can look it over and pay here: **View and pay**"), ("me", "Got it, will do tonight"),
     ("wh", "Tuesday of the next week"), ("us", "Hi Terrence, this is Copperline Plumbing. Your invoice is past due, with $412.00 still open. You can look it over and pay here: **View and pay**"),
     ("me", "Totally forgot. Can I do half now?"), ("us", "Sure. Put in $206 now and the rest by Friday."), ("us", "Hi Terrence, Copperline Plumbing got your payment of $206.00 (card). $206.00 left. Your invoice: **View**")],
-    list=["Your office decides who can split a bill. The invoice keeps track of what's left.", "If they'd rather pay by check, mark it paid and the reminder won't go."])),
+    list=["A customer can pay part now and the rest later. The invoice keeps track of what's left.", "If they'd rather pay by check, mark it paid and the reminder won't go."])),
   ("answer", dict(h="Do you need invoicing or accounting software?", ps=[
     "Probably both, and they do different jobs. Invoice software for plumbers gets the customer to pay: parts, labor, photos, a link. Accounting software for plumbers tells you and your tax person whether you made money. It handles the bank account, the supply house receipts and the year-end numbers.",
     "Trouble starts when one is stretched to cover the other. Books kept in an invoicing app are hard to match to the bank. Jobs run out of accounting software leave the plumber calling the office for an address.",
@@ -54,7 +54,7 @@ P = dict(
  ],
  faq=[
   ("What is the best software to use for invoicing as a plumber?", "One that starts from the job. If the address, parts and photos are already there, the bill takes a minute. If you only send a few invoices a month and don't need a schedule, a plain invoicing app will cost you less than ours."),
-  ("What is the best accounting software for plumbers?", "The one your accountant will open. For many shops that's QuickBooks Online. If you want the field side and the books from one company, our CRM with LedgerPro is $149 a month for up to 10 people."),
+  ("What is the best accounting software for plumbers?", "For many shops it's QuickBooks Online, because their accountant already uses it. If you want the field side and the books from one company, our CRM with LedgerPro is $149 a month for up to 10 people."),
   ("Can QuickBooks be used for a plumbing business?", "Yes, for estimates, invoices, bank feeds and the books. The scheduling in its plans is meant for phone and video meetings, so you'd still need something to run the trucks. We cover other options in [[/alternatives/quickbooks-alternative|QuickBooks alternatives]]."),
   ("Can I put before and after photos with a plumbing job?", "Yes. They're saved on the job from the plumber's phone. You can also have Today list any finished job that has no photos, so you catch it while the plumber still remembers."),
   ("Can my plumber take a card in the kitchen?", "Yes. He can key it in, charge a card the customer saved with you, or use a Helcim card reader. If they'd rather do it themselves, text the link."),

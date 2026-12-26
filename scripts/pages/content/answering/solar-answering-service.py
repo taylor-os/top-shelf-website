@@ -2,7 +2,7 @@ P = dict(
  trade="solar", acc="255 194 74", want="crm,phone", phone=True, nav="Solar answering service",
  hub="Own or rent, roof age and power bill, in the caller's words. Plus how to work out what a lead costs you.",
  title="Solar Answering Service: Tell Buyers From Browsers | Top Shelf",
- desc="Someone finally calls about solar at 7:20 PM. An AI answers and writes down the roof, the power bill and whether they own the home. See the lead it leaves you.",
+ desc="Someone finally calls about solar at 7:20 PM. An AI answers and writes down what they tell it about the home. See the lead it leaves you.",
  hero=dict(kind="call", biz="Sunfield Solar",
   h1="A solar answering service for calls you already paid for.",
   lede="Homeowners look at the electric bill after dinner, and that's when they call. An AI receptionist picks up, says that it's one, and leaves you a lead you can size up before you dial.",
@@ -46,9 +46,9 @@ P = dict(
     ("Ask on your website", "Say above the form what helps, like the bill and the roof. Whatever they type drops into the CRM next to your calls.")])),
   ("story", dict(biz="solar", h="A sale that takes two months, on one record.", lede="We don't have a ready-made solar version. We set the CRM up for installers at the same $99, with fields for the roof and the bill. Here's a sample.", steps=[
     ("Howard's call", "What he told the AI is saved with his number, and Theo's text about Thursday's survey is right under it.", "Inbox"),
-    ("Surveys on the board", "Wade has roofs, Janelle has proposal calls and Rob's crew has an install. One screen shows all three.", "Schedule"),
+    ("Surveys on the board", "Wade has roofs, Janelle has proposal calls and Rob's crew has an install.", "Schedule"),
     ("What you know about the house", "The Hollis record has it owned, composition from 2019 and a summer bill near $380.", "Customers"),
-    ("The proposal", "Pete Lawson has two options on a 9.2 kW system, total and line items showing. He approves from the link when he's ready.", "Estimates")])),
+    ("The proposal", "Pete Lawson has two options on a 9.2 kW system, total and line items showing. He approves from the link.", "Estimates")])),
   ("texts", dict(who="Sunfield Solar", h="Most people aren't ready the week they call.", flip=True, lede="They want to ask a brother-in-law, wait on a roof, or see what the next bill does. The CRM sends one follow-up three days after the proposal. After that, tag them and text everyone in the same boat at once.", msgs=[
     ("wh", "March"), ("us", "Hi Pete, it's Janelle at Sunfield. Your proposal is ready, with and without the battery. **View your options**"), ("me", "Thanks. We want to see a summer bill first"),
     ("us", "Makes sense. I'll check back when it's hot."), ("wh", "July"), ("us", "Hi Pete, Janelle again. How did the June bill look?"), ("me", "Ugly. $430"), ("me", "Can you send the one with the battery again?")],
@@ -57,7 +57,7 @@ P = dict(
  ],
  faqh="Installers ask us",
  faq=[
-  ("Does the AI ask if they own the home?", "It doesn't have that as a set question. Many homeowners say it on their own when asked to tell a little more, and you can request it in your greeting. If it isn't in the message, it's the first thing to ask when you call."),
+  ("Does the AI ask if they own the home?", "It doesn't have that as a set question. Many homeowners say it on their own when asked to tell a little more, and you can request it in your greeting."),
   ("Can an AI receptionist for solar set the site survey?", "No. It takes the time they'd like to be called. Your office sets the survey, and the homeowner gets a reminder text the day before."),
   ("Will it talk about tax credits or savings?", "No, and you wouldn't want it to. Rules change and every roof is different. It says someone will go over that."),
   ("Can it call the leads I buy?", "No, it only answers. Load bought names from a spreadsheet and your team calls or texts them from the same app. Make sure you have permission to contact them."),

@@ -35,7 +35,7 @@ P = dict(
     ("Sell the yearly plan", "A water heater flush and a look at every shutoff, once a year. A plan like that needs a real explanation, so it gets a section to itself.", "#membership")])),
  ],
  faq=[
-  ("How much does a plumbing website cost?", "$499 from us, one time. Hosting and the web address are yours to pay directly, whoever builds it. If you want to see that next to doing it yourself or hiring an agency, it's all in our [[/guides/how-much-does-a-website-cost|website price guide]]."),
+  ("How much does a plumbing website cost?", "$499 from us, one time. You pay for hosting and the web address directly. If you want to see that next to doing it yourself or hiring an agency, it's all in our [[/guides/how-much-does-a-website-cost|website price guide]]."),
   ("What is the best website builder for plumbers?", "If you're doing it yourself, Squarespace and Wix are both reasonable, and Wix has a free version to practice on. Pick the one whose phone version you like, since that's what a customer with a leak will see. If you'd sooner be under a house than in an editor, have it built."),
   ("Can customers book a plumber on the site?", "They send a request with the problem and when they're home. You look at your day and give them a time. Nothing lands on your schedule without you."),
   ("Can the form take a photo of the leak?", "Tell us on the call if you want that and we'll say whether it fits your build. The simple way works well too: your reply asks them to text one back."),

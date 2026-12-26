@@ -28,6 +28,9 @@ def test_links_land(f):
     assert not bad
     for u, frag in re.findall(r'href="(/[^"#?]*)(?:\?[^"#]*)?#([^"]+)"', s):  # jumps on a main page exist
         t = ROOT / (u.lstrip("/") or "index.html")
+        if t.name == "site.html":  # the sample picks its business by this word
+            assert f"\n{frag}:{{n:" in t.with_name("site.js").read_text(encoding="utf-8"), frag
+            continue
         if t.is_file():
             assert f'id="{frag}"' in t.read_text(encoding="utf-8"), f"{u}#{frag}"
 

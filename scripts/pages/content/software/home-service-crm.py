@@ -5,7 +5,7 @@ P = dict(
  desc="One CRM for a company that sends out a plumber, an HVAC tech and a handyman on the same day. See what changes for each trade. $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="home-services", tab="Schedule",
   h1="A home service CRM for every trade on your trucks.",
-  lede="Heat pumps in one column, kitchen drains in the next. Everyone works from the same calendar and customer list, and the plumber never has to scroll past the furnace jobs.",
+  lede="Heat pumps on one row, kitchen drains on the next. Everyone works from the same calendar and customer list, and the plumber never has to scroll past the furnace jobs.",
   price="**$99 a month** for up to 10 people, in any mix of trades."),
  body=[
   ("story", dict(biz="home-services", h="Two trades, three techs, nine calls.", lede="Everline is a made-up company that does HVAC and plumbing. This is its Tuesday.", steps=[
@@ -36,14 +36,14 @@ P = dict(
     ("Regulars who want a plan", "Turn on memberships and bill monthly, quarterly or yearly. You book the visits yourself."),
     ("Requests from your website", "People send what they need and you choose the time. If you don't have a site yet, [[/websites.html|ours are $499]].")])),
   ("texts", dict(who="Everline Home Services", flip=True, h="One company in their phone, not three.", lede="The customer saves your number once. Whoever's coming, the texts look the same.", msgs=[
-    ("wh", "Wednesday, 6:00 PM"), ("us", "Hi Megan, this is Everline. Marcus is coming tomorrow between 12 and 2 to flush the tankless heater. Reply here if you need to change it."), ("me", "Perfect. Do you guys do thermostats too?"), ("us", "We do. Want Tia to call you with a price?"), ("me", "Yes please"),
+    ("wh", "Wednesday, 9:00 AM"), ("us", "Hi Megan, Everline Home Services here. Your visit is tomorrow, Thursday, between 12:00 and 2:00. Reply here if you need to change it."), ("me", "Perfect. Do you guys do thermostats too?"), ("us", "We do. Want Tia to call you with a price?"), ("me", "Yes please"),
     ("wh", "Thursday"), ("us", "Marcus is on the way and will be there soon."), ("us", "Your thermostat estimate is ready. **View and approve**"), ("me", "Approved")],
     list=["The thermostat question landed on the same thread, so the office could sell the second job.", "Reminders go out the day before, on their own."])),
   ("calc", dict(h="Add a trade without adding a bill.", lede="Hiring your first electrician doesn't change the price until you pass 10 people in all.", people=7)),
  ],
  faqh="Home service CRM questions",
  faq=[
-  ("How much does a CRM usually cost?", "Most charge by the user or by plan size, so the price on the front page is rarely the price for your crew. Ours is $99 a month for 1 to 10 people and $199 for 11 to 25, with free setup. We list two others with dated prices on [[/alternatives/housecall-pro-vs-jobber|Housecall Pro vs Jobber]]."),
+  ("How much does a CRM usually cost?", "Most charge by the user or by plan size, so the price on the front page is rarely the price for your crew. Ours is $99 a month for 1 to 10 people and $199 for 11 to 25, with free setup. We compare two others on [[/alternatives/housecall-pro-vs-jobber|Housecall Pro vs Jobber]]."),
   ("What are the top 3 CRM platforms?", "The biggest names in general CRM are aimed at sales departments. In home services, owners more often weigh Jobber, Housecall Pro and ServiceTitan. We make a fourth one, smaller and flat-priced, and we'll tell you when one of those three suits you better."),
   ("Do you really need a CRM in 2026?", "If you're one person with steady regulars, maybe not. If you have techs, you already have a CRM. It's spread over a whiteboard, three phones and somebody's memory."),
   ("Can ChatGPT build me a CRM?", "It can get you a tracker for names and jobs. The hard parts are the ones customers touch: texts that arrive, links that take a card, logins that keep one tech out of another tech's jobs. Someone has to look after those every week."),

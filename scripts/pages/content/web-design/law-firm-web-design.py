@@ -2,21 +2,21 @@ P = dict(
  trade="law", acc="204 170 116", want="website", nav="Law firm web design",
  hub="Practice area pages, wording that doesn't promise an outcome, and an intake form that stops short of the confidential part.",
  title="Law Firm Web Design, $499 One Time | Top Shelf",
- desc="A custom law firm website for $499, paid once: a page per practice area, a consultation form and wording your firm approves. Scroll through a sample.",
+ desc="A custom law firm website for $499, paid once: your practice areas in plain words, a consultation form and wording your firm approves. Scroll through a sample.",
  hero=dict(kind="site", site="law",
   h1="Law firm web design for people having a bad week.",
   lede="Someone was just served papers, or got a call from the county jail, or lost a parent. They're reading your site on a phone at the kitchen table. It should say what you handle, who'll call them back and what to do next.",
   price="**$499 one time.** The site belongs to your firm. No monthly fee to us."),
  body=[
   ("story", dict(site="law", h="Read this sample as a new client would.", lede="Halcourt & Vale is a firm we made up. Pick a line and the page moves there.", steps=[
-    ("Find your problem on the list", "People don't search for “litigation.” They search for custody, a DWI or a will. Each practice area gets a card in plain words, and a page of its own behind it.", "#practice"),
+    ("Find your problem on the list", "People don't search for “litigation.” They search for custody, a DWI or a will. Each practice area gets a card in plain words, with more detail behind it.", "#practice"),
     ("Learn who'll be handling it", "A lot of clients worry they'll meet the partner once and never again. If you do the work yourself, say so here, next to a photo of you and your office.", ".split"),
     ("See what the first month looks like", "Four short steps take the mystery out of hiring a lawyer. Say when you talk about cost, because everybody is wondering.", ".steps"),
     ("Ask for a consultation", "One button and one phone number. The form behind it asks for a name, a number, an email and the kind of matter.", ".cta-band"),
     ("Read the fine print", "The footer says the site isn't legal advice, that writing in doesn't make someone a client, and that past results don't predict theirs. Your firm supplies or approves that wording.", ".footer")])),
   ("table", dict(h="Say what you do without promising how it ends.", lede="Law firm copy goes wrong in the same few places. We write around them, and you get the last read.", us=1,
    cols=["Often seen on law sites", "How we'd write it"],
-   rows=[["The headline", "“We win.” “We'll get your charges dropped.”", "“Criminal defense in Denton County. We're with you at every court date.”"],
+   rows=[["The headline", "“We win.” “We'll get your charges dropped.”", "“Criminal defense in Denton County. Call us before your first court date.”"],
          ["Your experience", "“Specialist,” a word many states limit to certified lawyers", "The courts you appear in, the matters you take, any board certification you hold"],
          ["Past cases", "A dollar figure standing alone", "What kind of case it was, with your disclaimer beside it, or no results page at all"],
          ["Cost", "“Affordable rates”", "Flat fee, hourly or contingency, and whether the first meeting is free"],
@@ -35,7 +35,7 @@ P = dict(
     "## Small firm, small site",
     "A solo with two practice areas doesn't need thirty pages. A few honest ones, kept current, look better than a blog that stopped three years ago."],
    box=dict(h="Send us these before we start", li=["Your practice areas, most wanted first", "Attorney bios and bar admissions", "Photos of your people and your office", "Your disclaimer, or your bar's guidance", "How you charge for a first meeting", "Who reads new inquiries"]))),
-  ("texts", dict(who="Halcourt & Vale", h="From the form to a consult on the calendar.", lede="By itself, the website sends you a message. Add the [[/crm.html|CRM at $99 a month]] and each inquiry lands as a contact, so whoever does intake can call, text and put the consult on the schedule. We'd set it up for your firm; there isn't a legal version sitting on the shelf.", msgs=[
+  ("texts", dict(who="Halcourt & Vale", h="From the form to a consult on the calendar.", lede="By itself, the website sends you a message. Add the [[/crm.html|CRM at $99 a month]] and each inquiry lands as a contact, so whoever does intake can put the consult on the schedule. To call and text from it too, add the phone line for another $99 a month. We'd set it up for your firm; there isn't a legal version sitting on the shelf.", msgs=[
     ("wh", "Tuesday, 9:20 AM"), ("us", "Hi Karen, this is Halcourt & Vale returning your message. Is now a good time for a call?"), ("me", "I'm at work. After 12?"),
     ("us", "We'll call at 12:15. Please hold the details until we talk."), ("me", "Thank you"),
     ("wh", "After the call"), ("us", "You're set for Thursday at 3:00 at our office. Please bring the papers you received."), ("me", "I'll be there")],
@@ -43,7 +43,7 @@ P = dict(
  ],
  faqh="What firms ask us about websites",
  faq=[
-  ("How much does it cost to build a law firm website?", "Ours is $499, paid once, for a custom design with the writing included in the build. You pay for hosting and your web address directly. Legal marketing agencies often sell a monthly package that adds ongoing search work, which is a different purchase. Our [[/guides/how-much-does-a-website-cost|website cost guide]] has prices from other companies."),
+  ("How much does it cost to build a law firm website?", "Ours is $499, paid once, for a custom design and a consultation form. You pay for hosting and your web address directly. Legal marketing agencies often sell a monthly package that adds ongoing search work, which is a different purchase. Our [[/guides/how-much-does-a-website-cost|website cost guide]] has prices from other companies."),
   ("Will the site follow my state bar's advertising rules?", "That call is yours. We'll write plainly, skip promises about results and add the disclaimers you give us. Before it goes live, a lawyer at your firm should read every page against your state's rules."),
   ("Is a website contact form confidential?", "Treat it as an ordinary message, not a safe place for case facts. We keep the form short and tell people not to send confidential details. Whether an inquiry creates any duty to that person is for your firm to decide."),
   ("Can people book a consultation on the site?", "They send a request with the type of matter and when they're free. Your office confirms the time after the conflict check. If you already use a scheduling link, we can put it on the button."),

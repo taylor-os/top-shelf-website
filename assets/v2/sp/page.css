@@ -66,7 +66,7 @@
 @keyframes sin{from{opacity:0;transform:translateY(10px)}}.s-take.play .s-tr li.on{animation:sin .45s cubic-bezier(.2,.7,.2,1)}
 .s-end .b,.s-take.play:not(.done) .s-end .a{display:none}.s-take.play:not(.done) .s-end .b{display:inline}
 .s-msg dd,.s-nx{transition:opacity .5s}
-html.sjs .s-take.play .s-msg dl div:not(.on) dd,html.sjs .s-take.play:not(.done) .s-nx{opacity:.12!important}
+html.sjs .s-take.play .s-msg dl div:not(.on) dd,html.sjs .s-take.play:not(.done) .s-nx{opacity:.5!important}
 html.sjs .s-take.play .s-tr li:not(.on){display:none}
 .s-h-call{padding-bottom:88px}.s-h-call .s-split{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}.s-h-call .s-take{gap:26px}
 
@@ -144,3 +144,7 @@ html.sjs .s-take.play .s-tr li:not(.on){display:none}
  .s-tw thead{display:none}.s-tw tr{display:block;padding:18px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}.s-tw tbody th{display:block;width:auto;padding:0 0 8px;border:0;font-size:18px}.s-tw td{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:8px 10px;border:0}.s-tw td::before{content:attr(data-l);font-size:14px;opacity:.72;font-weight:500}.s-tw td.us{border-radius:8px}
  .s-story .s-g{margin-top:30px}.s-stage{order:-1}}
 @media (prefers-reduced-motion:reduce){.s-main *{transition:none!important}}
+.s-cap a{color:inherit;text-underline-offset:3px;white-space:nowrap}.s-shot{max-width:1040px;margin:44px auto 0}.s-shot img{display:block;width:100%;height:auto}
+@media (min-width:1000px){.s-sw nav{flex-wrap:wrap}}
+/* on a phone the sample stays under the header while you pick steps, cropped to its top part */
+@media (max-width:760px){.s-story .s-stage{position:sticky;top:58px;z-index:3;margin:0 calc(var(--pad)*-1);padding:12px var(--pad) 10px;background:linear-gradient(var(--sbg,#0B0906) 93%,transparent)}.s-blue{--sbg:var(--blue)}.s-slate{--sbg:var(--slate)}.s-brown{--sbg:var(--brown)}.s-story .s-stage .s-ph{height:42vh;max-height:380px;width:min(74vw,300px);border-bottom-left-radius:0;border-bottom-right-radius:0;overflow:hidden}.s-story .s-stage .s-cap{margin:8px 0 0;font-size:13px}}

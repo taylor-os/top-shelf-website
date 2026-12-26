@@ -4,7 +4,7 @@ P = dict(
  title="AI Receptionist for Small Business: Read a Whole Call | Top Shelf",
  desc="An AI receptionist that says it's an AI, takes the message and puts it on the customer's record. $198 a month with a CRM for up to 10 people. See three calls.",
  hero=dict(kind="call", biz="Everline Home Services",
-  h1="An AI receptionist you can listen in on before you buy.",
+  h1="An AI receptionist whose calls you can read before you buy.",
   lede="Here's what it says, start to finish. It picks up when you can't, gets the caller's name, number and what they need, and hands your team a message they can act on.",
   price="**$198 a month**: the $99 CRM plus a $99 phone line for the whole team.",
   takes=[
@@ -13,10 +13,10 @@ P = dict(
      ("ai", "Thanks, Renee. Is this the best number to call you back?"), ("cl", "Yes. It's an old one, ten or eleven years."), ("ai", "I'll add that. When is a good time to call?"), ("cl", "Any time today, please."), ("ai", "Thank you. Someone will call you back.")],
     msg=[("Caller", "Renee Walsh, new"), ("Needs", "Water heater leaking in the garage"), ("Said", "Valve is off. Heater is 10 or 11 years old"), ("Call back", "Any time today, this number")], next="The people you picked get an alert while Renee is still looking for the mop."),
    dict(tab="Someone you know", when="8:35 AM", title="Gloria is running late", lines=[
-     ("ai", "You're talking with Everline Home Services' AI assistant. What can I pass along to the team?"), ("cl", "It's Gloria Banks. I've got you at nine and I'm stuck in traffic. I'll be home by nine thirty."), ("ai", "Thanks for the heads up, Gloria. I'll pass that on. Is this the best number for you?"), ("cl", "It is."), ("ai", "And a good time to call back, if they need to?"), ("cl", "Now's fine."), ("ai", "Got it. Thanks for calling.")],
+     ("ai", "You're talking with Everline Home Services' AI assistant. What can I pass along to the team?"), ("cl", "It's Gloria Banks. I've got you at nine and I'm stuck in traffic. I'll be home by nine thirty."), ("ai", "Thanks for the heads up, Gloria. I'll pass that on. Is this the best number for you?"), ("cl", "It is."), ("ai", "And a good time to call back, if they need to?"), ("cl", "Now's fine."), ("ai", "Got it. Thank you, Gloria. Someone will call you back.")],
     msg=[("Caller", "Gloria Banks, customer"), ("Needs", "Running late for her 9:00 visit"), ("Said", "Home by 9:30"), ("Call back", "Now is fine")], next="It's on Gloria's record, and the office can move the visit before the truck leaves."),
    dict(tab="Asking about price", when="6:20 PM", title="What does a visit cost?", lines=[
-     ("ai", "You're talking with Everline Home Services' AI assistant. What can I pass along to the team?"), ("cl", "What do you charge to come out?"), ("ai", "Someone will go over that with you on the call back. What do you need done?"), ("cl", "One bedroom's always hot. It's been like that since we moved in."), ("ai", "Got it. Can I get your name?"), ("cl", "Theo Lang."), ("ai", "Thanks, Theo. When's a good time to call this number?"), ("cl", "Tomorrow before noon."), ("ai", "I'll pass it along.")],
+     ("ai", "You're talking with Everline Home Services' AI assistant. What can I pass along to the team?"), ("cl", "What do you charge to come out?"), ("ai", "Someone will go over that with you on the call back. What do you need done?"), ("cl", "One bedroom's always hot. It's been like that since we moved in."), ("ai", "Got it. Can I get your name?"), ("cl", "Theo Lang."), ("ai", "Thanks, Theo. When's a good time to call this number?"), ("cl", "Tomorrow before noon."), ("ai", "Thank you, Theo. Someone will call you back.")],
     msg=[("Caller", "Theo Lang, new"), ("Needs", "Price for a visit, one bedroom always hot"), ("Said", "Since they moved in"), ("Call back", "Tomorrow before noon")], next="A name, a number and a reason to call, instead of a hang-up at 6:20.")]),
  body=[
   ("answer", dict(h="Is an AI receptionist worth it?", ps=[
@@ -29,13 +29,12 @@ P = dict(
    cols=["AI receptionist", "Someone at your desk", "Voicemail"],
    rows=[["Cost", "$198 a month with the CRM, 250 AI minutes included", "Wages, plus payroll taxes and time off", "Free, or included"],
          ["When it answers", "Any hour, or only when you miss a call", "Their shift", "Always, but many callers hang up"],
-         ["Two calls at once", "Both get answered", "One waits", "Both go to the beep"],
          ["Hard conversations", "Takes a message", "Handles them", "No"],
          ["Greets walk-ins", "No", "Yes", "No"],
          ["Writes it down", "Every call, on the customer's record", "If they remember", "You listen and type"]])),
   ("story", dict(biz="hvac", h="Where the message goes.", lede="Straight into the app your team already has open. This sample belongs to an HVAC company.", steps=[
     ("It shows up in the Inbox", "Calls, texts and voicemails are in one thread for each customer.", "Inbox"), ("You put it on the schedule", "Pick the person and the time. The customer gets a reminder the day before.", "Schedule"), ("The history builds itself", "Next time that customer calls, whoever answers knows what happened last time.", "Customers")])),
-  ("calc", dict(k="calls", calls=80, mins=3, people=4, h="What it would cost you.", lede="Most calls run two to four minutes. Set yours.")),
+  ("calc", dict(k="calls", calls=80, mins=3, people=4, h="What it would cost you.", lede="Set how many calls you get and how long they run.")),
  ],
  faq=[
   ("How much does an AI receptionist cost for a small business?", "With us, $198 a month for up to 10 people. That's the CRM and a phone line with 250 AI minutes, about 80 calls at three minutes. Extra AI time is 10¢ a minute."),

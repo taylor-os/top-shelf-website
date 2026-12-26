@@ -6,13 +6,13 @@ P = dict(
  hero=dict(kind="app", biz="contractor", tab="Estimates",
   h1="The contractor CRM that follows up on every open bid.",
   lede="You spend two evenings pricing a kitchen, send it, and hear nothing. Three days later this sends the nudge for you, while you're setting cabinets for somebody else.",
-  price="**$99 a month** for up to 10 people: you, the office and your leads in the field."),
+  price="**$99 a month** for up to 10 people: you, the office and your crew. $199 for 11 to 25."),
  body=[
   ("story", dict(biz="contractor", h="One kitchen lead, from voicemail to walkthrough to bid.", lede="Carla Whitfield is a made-up homeowner in Allen. Press a step to see where she is.", steps=[
-    ("She calls after the crew has gone home", "It's 5:51 PM. With the phone line on, the message is already written down: about 180 square feet, one wall moving, hoping for March. Joy texts her at 7:32 the next morning and offers Thursday at 5:30.", "Inbox"),
-    ("Nate prices it two ways", "The bid is $48,600, broken into demo, cabinets and tops, electrical and plumbing, and finish. Carla opens it from a text, with the second option right beside it.", "Estimates"),
+    ("She calls after the crew has gone home", "Go back to December 2, 5:51 PM. With the phone line on, the message is already written down: about 180 square feet, one wall moving, hoping for March. Joy texts her at 7:32 the next morning and offers Thursday at 5:30. The bid ends up on the same thread.", "Inbox"),
+    ("Nate prices it two ways", "The bid is $48,600, broken into demo, cabinets and tops, electrical and plumbing, and finish. Keeping the wall is $41,300. Carla opens both from a text.", "Estimates"),
     ("The weekend goes by with no answer", "It went out Friday. The follow-up went out Monday without anyone writing it, and her name is on Nate's first screen so he can call too.", "Today"),
-    ("Sold clients keep the same record", "Look at the Moreno bath. The contract amount, the deposit, the next inspection and the address are together, with the approval and the site photos under them.", "Customers")])),
+    ("Sold clients keep the same record", "Look at the Moreno bath. The contract amount, the deposit, the next visit and the address are together, with the approval and the site photos under them.", "Customers")])),
   ("answer", dict(h="What is a CRM for contractors?", ps=[
     "It's the place where every person who has asked you for a price lives, along with what they asked for, what you quoted and what happened next. CRM stands for customer relationship management. On a remodeling job that means knowing who's waiting on you and who you're waiting on.",
     "A general contractor has fewer customers than a plumber and a lot more riding on each one. The gap between the first call and a signed estimate can be weeks. A walkthrough, a trip to the tile store and a talk with a spouse all happen in there, and any one of them is where a lead gets forgotten.",
@@ -38,7 +38,7 @@ P = dict(
   ("What are the top 3 CRM platforms?", "There's no official top three, and the big names are mostly built for office sales teams. For a contractor it makes more sense to line up one construction platform, one field service app and one simple CRM, then price your real crew on all three."),
   ("Can ChatGPT build me a CRM?", "It can help you make a decent spreadsheet or a rough app. You'd still need somewhere safe to keep client addresses, a way to send texts, card payments, and time to fix it on the morning it breaks. If you price kitchens for a living, that's a lot of evenings."),
   ("Will it follow up more than once?", "The automatic estimate follow-up goes out one time, three days after sending, if there's no answer. After that your open estimates stay in their own list until you win or lose them."),
-  ("Can my leads in the field see what we charge?", "Only if you let them. You choose what each person sees, so a lead carpenter can have the address, the scope and the photos without the contract amount."),
+  ("Can my crew see what we charge?", "Only if you let them. You choose what each person sees, so a lead carpenter can have the address, the scope and the photos without the contract amount."),
   ("We keep clients in a spreadsheet. Is that a problem?", "No, that's the easy case. Send it to us and we load it for free as part of setup."),
   ("Do I have to sign for a year?", "No. It's month to month with 30 days' notice, and your data goes with you at no charge if you leave.")],
  more=["/software/contractor-software", "/software/contractor-invoice-software", "/alternatives/buildertrend-alternatives", "/answering/answering-service-for-contractors", "/web-design/construction-web-design", "/software/home-service-crm"],

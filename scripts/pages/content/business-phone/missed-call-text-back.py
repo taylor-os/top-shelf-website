@@ -5,7 +5,7 @@ P = dict(
  desc="Copy five missed call texts for new customers, regulars, after hours and more. Then see one sent from your business number, with the reply on the customer's record.",
  hero=dict(kind="app", biz="electrical", tab="Inbox",
   h1="Missed call text back, from your own number.",
-  lede="You're up a ladder and the phone rings out. A text from your business goes to the caller, and they answer it instead of dialing the next company. Their reply waits here, in one thread. Need the words first? Five are below, free to copy.",
+  lede="You're with a customer and the phone rings out. A text from your business goes to the caller, and they answer it instead of dialing the next company. Their reply waits here, in one thread. Need the words first? Five are below, free to copy.",
   price="**$198 a month**: the $99 CRM and the $99 phone line the texts go out from."),
  body=[
   ("rows", dict(h="Five texts to copy.", lede="Put your name where it says so. Each one asks a single thing, because people answer one question.", rows=[

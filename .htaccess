@@ -45,6 +45,9 @@ RedirectMatch 301 ^/.+-review\.html$ /
 
   # Clean URL for the booking page: /booking serves booking.html.
   RewriteRule ^booking/?$ booking.html [L]
+
+  # Search pages: /software/crm-for-hvac serves software/crm-for-hvac.html.
+  RewriteRule ^(software|answering|web-design|alternatives|business-phone|features|guides)/([a-z0-9-]+)/?$ $1/$2.html [L]
 </IfModule>
 
 # Keep internal planning docs private: no HTTP access, no directory listing.
@@ -127,30 +130,30 @@ Redirect 301 /answers-marketing.html /faq.html
 Redirect 301 /answers-websites-seo.html /faq.html
 Redirect 301 /answers.html /faq.html
 Redirect 301 /appliance-repair-answering-service-cost.html /phone.html
-Redirect 301 /appliance-repair-website-cost.html /websites.html
+Redirect 301 /appliance-repair-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /auto-body-answering-service-cost.html /phone.html
-Redirect 301 /auto-body-shop-website-cost.html /websites.html
+Redirect 301 /auto-body-shop-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /auto-detailing-answering-service-cost.html /phone.html
-Redirect 301 /auto-detailing-website-cost.html /websites.html
+Redirect 301 /auto-detailing-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /auto-repair-answering-service-cost.html /phone.html
-Redirect 301 /auto-repair-shop-website-cost.html /websites.html
-Redirect 301 /automation-for-electricians.html /industries.html#home-services
-Redirect 301 /automation-for-garage-door-companies.html /industries.html#home-services
-Redirect 301 /automation-for-handyman-services.html /industries.html#home-services
+Redirect 301 /auto-repair-shop-website-cost.html /guides/auto-repair-shop-website-cost
+Redirect 301 /automation-for-electricians.html /software/crm-for-electrician
+Redirect 301 /automation-for-garage-door-companies.html /software/home-service-crm
+Redirect 301 /automation-for-handyman-services.html /software/home-service-crm
 Redirect 301 /automation-for-house-cleaning-companies.html /industries.html#home-services
-Redirect 301 /automation-for-hvac-companies.html /industries.html#home-services
+Redirect 301 /automation-for-hvac-companies.html /software/crm-for-hvac
 Redirect 301 /automation-for-landscapers.html /industries.html#home-services
 Redirect 301 /automation-for-painters.html /industries.html#home-services
 Redirect 301 /automation-for-pest-control-companies.html /industries.html#home-services
-Redirect 301 /automation-for-plumbers.html /industries.html#home-services
+Redirect 301 /automation-for-plumbers.html /software/plumbing-crm
 Redirect 301 /automation-for-real-estate-agents.html /industries.html#real-estate
-Redirect 301 /automation-for-roofers.html /industries.html#home-services
+Redirect 301 /automation-for-roofers.html /software/contractor-crm
 Redirect 301 /bankruptcy-answering-service-cost.html /phone.html
-Redirect 301 /bankruptcy-attorney-website-cost.html /websites.html
+Redirect 301 /bankruptcy-attorney-website-cost.html /web-design/law-firm-web-design
 Redirect 301 /barbershop-answering-service-cost.html /phone.html
-Redirect 301 /barbershop-website-cost.html /websites.html
+Redirect 301 /barbershop-website-cost.html /guides/how-much-does-a-website-cost
 Redirect gone /best-all-in-one-software-for-local-business.html
-Redirect 301 /best-crm-for-handyman.html /industries.html#home-services
+Redirect 301 /best-crm-for-handyman.html /software/home-service-crm
 Redirect 301 /best-crm-for-landscapers.html /industries.html#home-services
 Redirect 301 /best-crm-for-painters.html /industries.html#home-services
 Redirect gone /best-software-for-cleaning-business.html
@@ -162,13 +165,13 @@ Redirect gone /book-tune-ups-online.html
 Redirect gone /business-photo-refresh.html
 Redirect gone /can-one-company-do-website-crm-reviews.html
 Redirect 301 /chiropractic-answering-service-cost.html /phone.html
-Redirect 301 /chiropractor-website-cost.html /websites.html
+Redirect 301 /chiropractor-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /clio-alternative.html /compare.html
 Redirect 301 /commercial-real-estate-answering-service-cost.html /phone.html
-Redirect 301 /commercial-real-estate-website-cost.html /websites.html
+Redirect 301 /commercial-real-estate-website-cost.html /web-design/real-estate-website-design
 Redirect gone /cost-to-modernize-local-business-online.html
 Redirect 301 /criminal-defense-answering-service-cost.html /phone.html
-Redirect 301 /criminal-defense-lawyer-website-cost.html /websites.html
+Redirect 301 /criminal-defense-lawyer-website-cost.html /web-design/law-firm-web-design
 Redirect 301 /crm-by-industry.html /industries.html
 Redirect 301 /crm-for-appliance-repair.html /industries.html#home-services
 Redirect 301 /crm-for-auto-body-shops.html /industries.html#auto-repair
@@ -182,20 +185,20 @@ Redirect 301 /crm-for-criminal-defense-lawyers.html /industries.html#legal
 Redirect 301 /crm-for-day-spas.html /industries.html#salon-spa
 Redirect 301 /crm-for-dentists.html /industries.html#medical-dental
 Redirect 301 /crm-for-dermatologists.html /industries.html#medical-dental
-Redirect 301 /crm-for-electricians.html /industries.html#home-services
+Redirect 301 /crm-for-electricians.html /software/crm-for-electrician
 Redirect 301 /crm-for-estate-planning-attorneys.html /industries.html#legal
 Redirect 301 /crm-for-family-law-attorneys.html /industries.html#legal
 Redirect 301 /crm-for-fence-companies.html /industries.html#home-services
 Redirect 301 /crm-for-flooring-companies.html /industries.html#home-services
 Redirect 301 /crm-for-foundation-repair.html /industries.html#home-services
-Redirect 301 /crm-for-garage-door-companies.html /industries.html#home-services
-Redirect 301 /crm-for-general-contractors.html /industries.html#home-services
+Redirect 301 /crm-for-garage-door-companies.html /software/home-service-crm
+Redirect 301 /crm-for-general-contractors.html /software/contractor-crm
 Redirect 301 /crm-for-gyms.html /industries.html#fitness
 Redirect 301 /crm-for-hair-salons.html /industries.html#salon-spa
-Redirect 301 /crm-for-handyman-services.html /industries.html#home-services
+Redirect 301 /crm-for-handyman-services.html /software/home-service-crm
 Redirect 301 /crm-for-home-inspectors.html /industries.html#home-services
 Redirect 301 /crm-for-house-cleaning-companies.html /industries.html#home-services
-Redirect 301 /crm-for-hvac-companies.html /industries.html#home-services
+Redirect 301 /crm-for-hvac-companies.html /software/crm-for-hvac
 Redirect 301 /crm-for-immigration-lawyers.html /industries.html#legal
 Redirect 301 /crm-for-junk-removal.html /industries.html#home-services
 Redirect 301 /crm-for-landscapers.html /industries.html#home-services
@@ -213,12 +216,12 @@ Redirect 301 /crm-for-personal-injury-lawyers.html /industries.html#legal
 Redirect 301 /crm-for-personal-trainers.html /industries.html#fitness
 Redirect 301 /crm-for-pest-control-companies.html /industries.html#home-services
 Redirect 301 /crm-for-physical-therapists.html /industries.html#medical-dental
-Redirect 301 /crm-for-plumbers.html /industries.html#home-services
+Redirect 301 /crm-for-plumbers.html /software/plumbing-crm
 Redirect 301 /crm-for-pool-service.html /industries.html#home-services
 Redirect 301 /crm-for-pressure-washing.html /industries.html#home-services
 Redirect 301 /crm-for-property-management.html /industries.html#real-estate
 Redirect 301 /crm-for-real-estate-agents.html /industries.html#real-estate
-Redirect 301 /crm-for-roofers.html /industries.html#home-services
+Redirect 301 /crm-for-roofers.html /software/contractor-crm
 Redirect 301 /crm-for-solar-installers.html /industries.html#home-services
 Redirect 301 /crm-for-tire-shops.html /industries.html#auto-repair
 Redirect 301 /crm-for-transmission-shops.html /industries.html#auto-repair
@@ -230,22 +233,22 @@ Redirect 301 /crm-for-yoga-studios.html /industries.html#fitness
 Redirect 301 /custom-5-page-website.html /pricing.html
 Redirect gone /cut-cleaning-cancellations-no-shows.html
 Redirect 301 /day-spa-answering-service-cost.html /phone.html
-Redirect 301 /day-spa-website-cost.html /websites.html
+Redirect 301 /day-spa-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /dealers.html /industries.html#car-lots
 Redirect 301 /dental-office-answering-service-cost.html /phone.html
-Redirect 301 /dentist-website-cost.html /websites.html
-Redirect 301 /dermatologist-website-cost.html /websites.html
+Redirect 301 /dentist-website-cost.html /guides/how-much-does-a-website-cost
+Redirect 301 /dermatologist-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /dermatology-answering-service-cost.html /phone.html
 Redirect 301 /electrician-website-cost.html /websites.html
 Redirect 301 /estate-planning-answering-service-cost.html /phone.html
-Redirect 301 /estate-planning-attorney-website-cost.html /websites.html
+Redirect 301 /estate-planning-attorney-website-cost.html /web-design/law-firm-web-design
 Redirect 301 /family-law-answering-service-cost.html /phone.html
-Redirect 301 /family-law-attorney-website-cost.html /websites.html
+Redirect 301 /family-law-attorney-website-cost.html /web-design/law-firm-web-design
 Redirect 301 /fence-company-answering-service-cost.html /phone.html
-Redirect 301 /fence-company-website-cost.html /websites.html
+Redirect 301 /fence-company-website-cost.html /guides/how-much-does-a-website-cost
 Redirect gone /fill-hvac-slow-season.html
 Redirect 301 /flooring-answering-service-cost.html /phone.html
-Redirect 301 /flooring-company-website-cost.html /websites.html
+Redirect 301 /flooring-company-website-cost.html /guides/how-much-does-a-website-cost
 Redirect gone /follow-up-after-repair-automatically.html
 Redirect gone /follow-up-roofing-estimates-automatically.html
 Redirect gone /follow-up-unsold-hvac-estimates.html
@@ -261,20 +264,20 @@ Redirect 301 /for-criminal-defense-lawyers.html /industries.html#legal
 Redirect 301 /for-day-spas.html /industries.html#salon-spa
 Redirect 301 /for-dentists.html /industries.html#medical-dental
 Redirect 301 /for-dermatologists.html /industries.html#medical-dental
-Redirect 301 /for-electricians.html /industries.html#home-services
+Redirect 301 /for-electricians.html /software/crm-for-electrician
 Redirect 301 /for-estate-planning-attorneys.html /industries.html#legal
 Redirect 301 /for-family-law-attorneys.html /industries.html#legal
 Redirect 301 /for-fence-companies.html /industries.html#home-services
 Redirect 301 /for-flooring-companies.html /industries.html#home-services
 Redirect 301 /for-foundation-repair.html /industries.html#home-services
-Redirect 301 /for-garage-door-companies.html /industries.html#home-services
-Redirect 301 /for-general-contractors.html /industries.html#home-services
+Redirect 301 /for-garage-door-companies.html /software/home-service-crm
+Redirect 301 /for-general-contractors.html /software/contractor-crm
 Redirect 301 /for-gyms.html /industries.html#fitness
 Redirect 301 /for-hair-salons.html /industries.html#salon-spa
-Redirect 301 /for-handyman-services.html /industries.html#home-services
+Redirect 301 /for-handyman-services.html /software/home-service-crm
 Redirect 301 /for-home-inspectors.html /industries.html#home-services
 Redirect 301 /for-house-cleaning-companies.html /industries.html#home-services
-Redirect 301 /for-hvac-companies.html /industries.html#home-services
+Redirect 301 /for-hvac-companies.html /software/crm-for-hvac
 Redirect 301 /for-immigration-lawyers.html /industries.html#legal
 Redirect 301 /for-junk-removal.html /industries.html#home-services
 Redirect 301 /for-landscapers.html /industries.html#home-services
@@ -292,12 +295,12 @@ Redirect 301 /for-personal-injury-lawyers.html /industries.html#legal
 Redirect 301 /for-personal-trainers.html /industries.html#fitness
 Redirect 301 /for-pest-control-companies.html /industries.html#home-services
 Redirect 301 /for-physical-therapists.html /industries.html#medical-dental
-Redirect 301 /for-plumbers.html /industries.html#home-services
+Redirect 301 /for-plumbers.html /software/plumbing-crm
 Redirect 301 /for-pool-service.html /industries.html#home-services
 Redirect 301 /for-pressure-washing.html /industries.html#home-services
 Redirect 301 /for-property-management.html /industries.html#real-estate
 Redirect 301 /for-real-estate-agents.html /industries.html#real-estate
-Redirect 301 /for-roofers.html /industries.html#home-services
+Redirect 301 /for-roofers.html /software/contractor-crm
 Redirect 301 /for-solar-installers.html /industries.html#home-services
 Redirect 301 /for-tire-shops.html /industries.html#auto-repair
 Redirect 301 /for-transmission-shops.html /industries.html#auto-repair
@@ -307,12 +310,12 @@ Redirect 301 /for-veterinary-clinics.html /industries.html#vet
 Redirect 301 /for-window-cleaning.html /industries.html#home-services
 Redirect 301 /for-yoga-studios.html /industries.html#fitness
 Redirect 301 /foundation-repair-answering-service-cost.html /phone.html
-Redirect 301 /foundation-repair-website-cost.html /websites.html
+Redirect 301 /foundation-repair-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /gap-finder-demo.html /
 Redirect 301 /gap-map-demo.html /
 Redirect 301 /garage-door-website-cost.html /websites.html
 Redirect 301 /general-contractor-answering-service-cost.html /phone.html
-Redirect 301 /general-contractor-website-cost.html /websites.html
+Redirect 301 /general-contractor-website-cost.html /web-design/construction-web-design
 Redirect gone /get-found-listing-reviews.html
 Redirect 301 /get-found-package.html /pricing.html
 Redirect 301 /get-found-plus.html /pricing.html
@@ -327,18 +330,18 @@ Redirect gone /get-more-landscaping-reviews.html
 Redirect gone /get-more-maintenance-agreements.html
 Redirect gone /get-more-painting-reviews.html
 Redirect gone /get-more-pest-control-reviews.html
-Redirect 301 /gohighlevel-alternative.html /compare.html
+Redirect 301 /gohighlevel-alternative.html /alternatives/gohighlevel-alternative
 Redirect gone /google-business-profile-fix.html
 Redirect 301 /gym-answering-service-cost.html /phone.html
-Redirect 301 /gym-website-cost.html /websites.html
+Redirect 301 /gym-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /hair-salon-answering-service-cost.html /phone.html
-Redirect 301 /hair-salon-website-cost.html /websites.html
+Redirect 301 /hair-salon-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /handyman-website-cost.html /websites.html
 Redirect 301 /home-centered-review.html /
 Redirect 301 /home-inspection-answering-service-cost.html /phone.html
-Redirect 301 /home-inspector-website-cost.html /websites.html
-Redirect 301 /house-cleaning-website-cost.html /websites.html
-Redirect 301 /housecall-pro-alternative.html /compare.html
+Redirect 301 /home-inspector-website-cost.html /guides/how-much-does-a-website-cost
+Redirect 301 /house-cleaning-website-cost.html /guides/how-much-does-a-website-cost
+Redirect 301 /housecall-pro-alternative.html /alternatives/housecall-pro-vs-jobber
 Redirect gone /how-do-appliance-repair-companies-get-more-customers.html
 Redirect gone /how-do-auto-body-shops-get-more-customers.html
 Redirect gone /how-do-auto-detailers-get-more-clients.html
@@ -390,7 +393,7 @@ Redirect gone /how-do-window-cleaners-get-more-customers.html
 Redirect gone /how-do-yoga-studios-get-more-students.html
 Redirect gone /how-handymen-get-clients.html
 Redirect gone /how-local-business-gets-more-customers-online.html
-Redirect 301 /how-much-hvac-website-costs.html /websites.html
+Redirect 301 /how-much-hvac-website-costs.html /web-design/hvac-web-design
 Redirect gone /how-painters-find-clients.html
 Redirect gone /how-pest-control-companies-get-leads.html
 Redirect gone /how-to-get-more-landscaping-customers.html
@@ -399,7 +402,7 @@ Redirect gone /how-to-get-more-realtor-reviews.html
 Redirect gone /how-to-get-roofing-reviews.html
 Redirect gone /hvac-marketing-budget.html
 Redirect 301 /immigration-law-firm-answering-service-cost.html /phone.html
-Redirect 301 /immigration-lawyer-website-cost.html /websites.html
+Redirect 301 /immigration-lawyer-website-cost.html /web-design/law-firm-web-design
 Redirect 301 /in-house-vs-ai-receptionist.html /compare.html
 Redirect 301 /industry-auto.html /industries.html
 Redirect 301 /industry-bars.html /industries.html#restaurants
@@ -425,7 +428,7 @@ Redirect 301 /is-a-crm-worth-it-for-a-dermatology-practice.html /industries.html
 Redirect 301 /is-a-crm-worth-it-for-a-fence-company.html /industries.html#home-services
 Redirect 301 /is-a-crm-worth-it-for-a-flooring-company.html /industries.html#home-services
 Redirect 301 /is-a-crm-worth-it-for-a-foundation-repair-company.html /industries.html#home-services
-Redirect 301 /is-a-crm-worth-it-for-a-general-contractor.html /industries.html#home-services
+Redirect 301 /is-a-crm-worth-it-for-a-general-contractor.html /software/contractor-crm
 Redirect 301 /is-a-crm-worth-it-for-a-gym.html /industries.html#fitness
 Redirect 301 /is-a-crm-worth-it-for-a-hair-salon.html /industries.html#salon-spa
 Redirect 301 /is-a-crm-worth-it-for-a-home-inspector.html /industries.html#home-services
@@ -461,16 +464,16 @@ Redirect 301 /is-a-crm-worth-it-immigration-law.html /industries.html#legal
 Redirect gone /is-a-crm-worth-it.html
 Redirect gone /is-done-for-you-marketing-worth-it.html
 Redirect gone /is-intake-software-worth-it-personal-injury.html
-Redirect 301 /jobber-alternative.html /compare.html
+Redirect 301 /jobber-alternative.html /alternatives/housecall-pro-vs-jobber
 Redirect 301 /junk-removal-answering-service-cost.html /phone.html
-Redirect 301 /junk-removal-website-cost.html /websites.html
+Redirect 301 /junk-removal-website-cost.html /guides/how-much-does-a-website-cost
 Redirect gone /keep-handyman-schedule-full.html
 Redirect gone /keep-pest-control-customers-on-plan.html
-Redirect 301 /landscaping-website-cost.html /websites.html
+Redirect 301 /landscaping-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /leak-finder-demo.html /
 Redirect 301 /leak-map-demo.html /
 Redirect 301 /locksmith-answering-service-cost.html /phone.html
-Redirect 301 /locksmith-website-cost.html /websites.html
+Redirect 301 /locksmith-website-cost.html /guides/how-much-does-a-website-cost
 Redirect gone /losing-after-hours-calls.html
 Redirect gone /losing-jobs-to-better-websites.html
 Redirect gone /map-pack-push.html
@@ -487,20 +490,20 @@ Redirect 301 /marketing-for-criminal-defense-lawyers.html /industries.html#legal
 Redirect 301 /marketing-for-day-spas.html /industries.html#salon-spa
 Redirect 301 /marketing-for-dentists.html /industries.html#medical-dental
 Redirect 301 /marketing-for-dermatologists.html /industries.html#medical-dental
-Redirect 301 /marketing-for-electricians.html /industries.html#home-services
+Redirect 301 /marketing-for-electricians.html /software/crm-for-electrician
 Redirect 301 /marketing-for-estate-planning-attorneys.html /industries.html#legal
 Redirect 301 /marketing-for-family-law-attorneys.html /industries.html#legal
 Redirect 301 /marketing-for-fence-companies.html /industries.html#home-services
 Redirect 301 /marketing-for-flooring-companies.html /industries.html#home-services
 Redirect 301 /marketing-for-foundation-repair.html /industries.html#home-services
-Redirect 301 /marketing-for-garage-door-companies.html /industries.html#home-services
-Redirect 301 /marketing-for-general-contractors.html /industries.html#home-services
+Redirect 301 /marketing-for-garage-door-companies.html /software/home-service-crm
+Redirect 301 /marketing-for-general-contractors.html /software/contractor-crm
 Redirect 301 /marketing-for-gyms.html /industries.html#fitness
 Redirect 301 /marketing-for-hair-salons.html /industries.html#salon-spa
-Redirect 301 /marketing-for-handyman-services.html /industries.html#home-services
+Redirect 301 /marketing-for-handyman-services.html /software/home-service-crm
 Redirect 301 /marketing-for-home-inspectors.html /industries.html#home-services
 Redirect 301 /marketing-for-house-cleaning-companies.html /industries.html#home-services
-Redirect 301 /marketing-for-hvac-companies.html /industries.html#home-services
+Redirect 301 /marketing-for-hvac-companies.html /software/crm-for-hvac
 Redirect 301 /marketing-for-immigration-lawyers.html /industries.html#legal
 Redirect 301 /marketing-for-junk-removal.html /industries.html#home-services
 Redirect 301 /marketing-for-landscapers.html /industries.html#home-services
@@ -518,12 +521,12 @@ Redirect 301 /marketing-for-personal-injury-lawyers.html /industries.html#legal
 Redirect 301 /marketing-for-personal-trainers.html /industries.html#fitness
 Redirect 301 /marketing-for-pest-control-companies.html /industries.html#home-services
 Redirect 301 /marketing-for-physical-therapists.html /industries.html#medical-dental
-Redirect 301 /marketing-for-plumbers.html /industries.html#home-services
+Redirect 301 /marketing-for-plumbers.html /software/plumbing-crm
 Redirect 301 /marketing-for-pool-service.html /industries.html#home-services
 Redirect 301 /marketing-for-pressure-washing.html /industries.html#home-services
 Redirect 301 /marketing-for-property-management.html /industries.html#real-estate
 Redirect 301 /marketing-for-real-estate-agents.html /industries.html#real-estate
-Redirect 301 /marketing-for-roofers.html /industries.html#home-services
+Redirect 301 /marketing-for-roofers.html /software/contractor-crm
 Redirect 301 /marketing-for-solar-installers.html /industries.html#home-services
 Redirect 301 /marketing-for-tire-shops.html /industries.html#auto-repair
 Redirect 301 /marketing-for-transmission-shops.html /industries.html#auto-repair
@@ -533,61 +536,61 @@ Redirect 301 /marketing-for-veterinary-clinics.html /industries.html#vet
 Redirect 301 /marketing-for-window-cleaning.html /industries.html#home-services
 Redirect 301 /marketing-for-yoga-studios.html /industries.html#fitness
 Redirect 301 /massage-answering-service-cost.html /phone.html
-Redirect 301 /massage-therapist-website-cost.html /websites.html
+Redirect 301 /massage-therapist-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /med-spa-answering-service-cost.html /phone.html
-Redirect 301 /med-spa-website-cost.html /websites.html
+Redirect 301 /med-spa-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /mindbody-alternative.html /compare.html
 Redirect gone /miss-calls-hands-full.html
 Redirect gone /missed-call-goes-to-competitor.html
 Redirect gone /missed-calls-during-a-heat-wave.html
 Redirect 301 /mobile-mechanic-answering-service-cost.html /phone.html
-Redirect 301 /mobile-mechanic-website-cost.html /websites.html
+Redirect 301 /mobile-mechanic-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /mortgage-answering-service-cost.html /phone.html
-Redirect 301 /mortgage-broker-website-cost.html /websites.html
-Redirect 301 /mover-website-cost.html /websites.html
+Redirect 301 /mortgage-broker-website-cost.html /guides/how-much-does-a-website-cost
+Redirect 301 /mover-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /moving-company-answering-service-cost.html /phone.html
 Redirect 301 /nail-salon-answering-service-cost.html /phone.html
-Redirect 301 /nail-salon-website-cost.html /websites.html
+Redirect 301 /nail-salon-website-cost.html /guides/how-much-does-a-website-cost
 Redirect gone /not-showing-on-google-maps.html
 Redirect gone /not-showing-up-on-google.html
 Redirect 301 /one-page-website.html /pricing.html
 Redirect 301 /one-time-services.html /pricing.html
-Redirect 301 /online-booking-for-electricians.html /industries.html#home-services
-Redirect 301 /online-booking-for-garage-door-companies.html /industries.html#home-services
-Redirect 301 /online-booking-for-handyman-services.html /industries.html#home-services
+Redirect 301 /online-booking-for-electricians.html /software/crm-for-electrician
+Redirect 301 /online-booking-for-garage-door-companies.html /software/home-service-crm
+Redirect 301 /online-booking-for-handyman-services.html /software/home-service-crm
 Redirect 301 /online-booking-for-house-cleaning-companies.html /industries.html#home-services
-Redirect 301 /online-booking-for-hvac-companies.html /industries.html#home-services
+Redirect 301 /online-booking-for-hvac-companies.html /software/crm-for-hvac
 Redirect 301 /online-booking-for-landscapers.html /industries.html#home-services
 Redirect 301 /online-booking-for-painters.html /industries.html#home-services
 Redirect 301 /online-booking-for-pest-control-companies.html /industries.html#home-services
-Redirect 301 /online-booking-for-plumbers.html /industries.html#home-services
+Redirect 301 /online-booking-for-plumbers.html /software/plumbing-crm
 Redirect 301 /online-booking-for-real-estate-agents.html /industries.html#real-estate
-Redirect 301 /online-booking-for-roofers.html /industries.html#home-services
-Redirect 301 /optometrist-website-cost.html /websites.html
+Redirect 301 /online-booking-for-roofers.html /software/contractor-crm
+Redirect 301 /optometrist-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /optometry-answering-service-cost.html /phone.html
 Redirect 301 /orthodontic-answering-service-cost.html /phone.html
-Redirect 301 /orthodontist-website-cost.html /websites.html
+Redirect 301 /orthodontist-website-cost.html /guides/how-much-does-a-website-cost
 Redirect gone /painting-leads-without-lead-sellers.html
-Redirect 301 /painting-website-cost.html /websites.html
+Redirect 301 /painting-website-cost.html /guides/how-much-does-a-website-cost
 Redirect gone /panel-upgrade-quotes-go-cold.html
 Redirect 301 /personal-injury-answering-service-cost.html /phone.html
-Redirect 301 /personal-injury-lawyer-website-cost.html /websites.html
+Redirect 301 /personal-injury-lawyer-website-cost.html /web-design/law-firm-web-design
 Redirect 301 /personal-trainer-answering-service-cost.html /phone.html
-Redirect 301 /personal-trainer-website-cost.html /websites.html
-Redirect 301 /pest-control-website-cost.html /websites.html
+Redirect 301 /personal-trainer-website-cost.html /guides/how-much-does-a-website-cost
+Redirect 301 /pest-control-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /physical-therapy-answering-service-cost.html /phone.html
-Redirect 301 /physical-therapy-website-cost.html /websites.html
+Redirect 301 /physical-therapy-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /plumber-answering-service-cost.html /phone.html
-Redirect 301 /plumber-website-cost.html /websites.html
+Redirect 301 /plumber-website-cost.html /web-design/plumber-web-design
 Redirect 301 /podium-alternative.html /compare.html
 Redirect 301 /pool-service-answering-service-cost.html /phone.html
 Redirect 301 /pool-service-website-cost.html /websites.html
 Redirect 301 /pressure-washing-answering-service-cost.html /phone.html
-Redirect 301 /pressure-washing-website-cost.html /websites.html
+Redirect 301 /pressure-washing-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /preview.html /
 Redirect 301 /property-management-answering-service-cost.html /phone.html
 Redirect 301 /property-management-website-cost.html /websites.html
-Redirect 301 /real-estate-agent-website-cost.html /websites.html
+Redirect 301 /real-estate-agent-website-cost.html /web-design/real-estate-website-design
 Redirect 301 /real-estate-crm-cost.html /industries.html#real-estate
 Redirect gone /replacement-quotes-go-nowhere.html
 Redirect gone /review-reply-catch-up.html
@@ -606,7 +609,7 @@ Redirect gone /roof-inspection-no-shows.html
 Redirect 301 /roofing-ai-receptionist-cost.html /phone.html
 Redirect gone /roofing-leads-without-buying-them.html
 Redirect gone /roofing-slow-season-work.html
-Redirect 301 /roofing-website-cost.html /websites.html
+Redirect 301 /roofing-website-cost.html /web-design/roofing-web-design
 Redirect gone /sample-report.html
 Redirect gone /sample-seo-report.pdf
 Redirect 301 /servicetitan-alternative.html /compare.html
@@ -639,47 +642,47 @@ Redirect 301 /switching-from-hibu-thryv.html /compare.html
 Redirect 301 /take-back-your-website.html /pricing.html
 Redirect 301 /thryv-alternative.html /compare.html
 Redirect 301 /tire-shop-answering-service-cost.html /phone.html
-Redirect 301 /tire-shop-website-cost.html /websites.html
+Redirect 301 /tire-shop-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /transmission-answering-service-cost.html /phone.html
-Redirect 301 /transmission-shop-website-cost.html /websites.html
+Redirect 301 /transmission-shop-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /tree-service-answering-service-cost.html /phone.html
-Redirect 301 /tree-service-website-cost.html /websites.html
+Redirect 301 /tree-service-website-cost.html /guides/how-much-does-a-website-cost
 Redirect gone /turn-one-time-cleans-into-recurring.html
 Redirect gone /turn-pest-treatments-into-recurring-revenue.html
 Redirect 301 /urgent-care-answering-service-cost.html /phone.html
-Redirect 301 /urgent-care-website-cost.html /websites.html
+Redirect 301 /urgent-care-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /vagaro-alternative.html /compare.html
 Redirect 301 /veterinary-answering-service-cost.html /phone.html
-Redirect 301 /veterinary-website-cost.html /websites.html
+Redirect 301 /veterinary-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /weave-alternative.html /compare.html
 Redirect 301 /website-tune-up.html /pricing.html
 Redirect 301 /websites-seo-for-appliance-repair.html /websites.html
 Redirect 301 /websites-seo-for-auto-body-shops.html /websites.html
 Redirect 301 /websites-seo-for-auto-detailers.html /websites.html
-Redirect 301 /websites-seo-for-auto-repair-shops.html /websites.html
-Redirect 301 /websites-seo-for-bankruptcy-attorneys.html /websites.html
+Redirect 301 /websites-seo-for-auto-repair-shops.html /guides/auto-repair-shop-website-cost
+Redirect 301 /websites-seo-for-bankruptcy-attorneys.html /web-design/law-firm-web-design
 Redirect 301 /websites-seo-for-barbershops.html /websites.html
 Redirect 301 /websites-seo-for-chiropractors.html /websites.html
-Redirect 301 /websites-seo-for-commercial-real-estate.html /websites.html
-Redirect 301 /websites-seo-for-criminal-defense-lawyers.html /websites.html
+Redirect 301 /websites-seo-for-commercial-real-estate.html /web-design/real-estate-website-design
+Redirect 301 /websites-seo-for-criminal-defense-lawyers.html /web-design/law-firm-web-design
 Redirect 301 /websites-seo-for-day-spas.html /websites.html
 Redirect 301 /websites-seo-for-dentists.html /websites.html
 Redirect 301 /websites-seo-for-dermatologists.html /websites.html
 Redirect 301 /websites-seo-for-electricians.html /websites.html
-Redirect 301 /websites-seo-for-estate-planning-attorneys.html /websites.html
-Redirect 301 /websites-seo-for-family-law-attorneys.html /websites.html
+Redirect 301 /websites-seo-for-estate-planning-attorneys.html /web-design/law-firm-web-design
+Redirect 301 /websites-seo-for-family-law-attorneys.html /web-design/law-firm-web-design
 Redirect 301 /websites-seo-for-fence-companies.html /websites.html
 Redirect 301 /websites-seo-for-flooring-companies.html /websites.html
 Redirect 301 /websites-seo-for-foundation-repair.html /websites.html
 Redirect 301 /websites-seo-for-garage-door-companies.html /websites.html
-Redirect 301 /websites-seo-for-general-contractors.html /websites.html
+Redirect 301 /websites-seo-for-general-contractors.html /web-design/construction-web-design
 Redirect 301 /websites-seo-for-gyms.html /websites.html
 Redirect 301 /websites-seo-for-hair-salons.html /websites.html
 Redirect 301 /websites-seo-for-handyman-services.html /websites.html
 Redirect 301 /websites-seo-for-home-inspectors.html /websites.html
 Redirect 301 /websites-seo-for-house-cleaning-companies.html /websites.html
-Redirect 301 /websites-seo-for-hvac-companies.html /websites.html
-Redirect 301 /websites-seo-for-immigration-lawyers.html /websites.html
+Redirect 301 /websites-seo-for-hvac-companies.html /web-design/hvac-web-design
+Redirect 301 /websites-seo-for-immigration-lawyers.html /web-design/law-firm-web-design
 Redirect 301 /websites-seo-for-junk-removal.html /websites.html
 Redirect 301 /websites-seo-for-landscapers.html /websites.html
 Redirect 301 /websites-seo-for-locksmiths.html /websites.html
@@ -692,16 +695,16 @@ Redirect 301 /websites-seo-for-nail-salons.html /websites.html
 Redirect 301 /websites-seo-for-optometrists.html /websites.html
 Redirect 301 /websites-seo-for-orthodontists.html /websites.html
 Redirect 301 /websites-seo-for-painters.html /websites.html
-Redirect 301 /websites-seo-for-personal-injury-lawyers.html /websites.html
+Redirect 301 /websites-seo-for-personal-injury-lawyers.html /web-design/law-firm-web-design
 Redirect 301 /websites-seo-for-personal-trainers.html /websites.html
 Redirect 301 /websites-seo-for-pest-control-companies.html /websites.html
 Redirect 301 /websites-seo-for-physical-therapists.html /websites.html
-Redirect 301 /websites-seo-for-plumbers.html /websites.html
+Redirect 301 /websites-seo-for-plumbers.html /web-design/plumber-web-design
 Redirect 301 /websites-seo-for-pool-service.html /websites.html
 Redirect 301 /websites-seo-for-pressure-washing.html /websites.html
 Redirect 301 /websites-seo-for-property-management.html /websites.html
-Redirect 301 /websites-seo-for-real-estate-agents.html /websites.html
-Redirect 301 /websites-seo-for-roofers.html /websites.html
+Redirect 301 /websites-seo-for-real-estate-agents.html /web-design/real-estate-website-design
+Redirect 301 /websites-seo-for-roofers.html /web-design/roofing-web-design
 Redirect 301 /websites-seo-for-solar-installers.html /websites.html
 Redirect 301 /websites-seo-for-tire-shops.html /websites.html
 Redirect 301 /websites-seo-for-transmission-shops.html /websites.html
@@ -818,9 +821,9 @@ Redirect gone /why-yoga-studios-miss-calls.html
 Redirect gone /why-zillow-gets-my-leads.html
 Redirect gone /win-commercial-hoa-landscaping-contracts.html
 Redirect 301 /window-cleaning-answering-service-cost.html /phone.html
-Redirect 301 /window-cleaning-website-cost.html /websites.html
+Redirect 301 /window-cleaning-website-cost.html /guides/how-much-does-a-website-cost
 Redirect 301 /yoga-studio-answering-service-cost.html /phone.html
-Redirect 301 /yoga-studio-website-cost.html /websites.html
+Redirect 301 /yoga-studio-website-cost.html /guides/how-much-does-a-website-cost
 Redirect gone /assets/gap-quiz.js
 Redirect gone /assets/site.js
 RedirectMatch gone ^/preview/
@@ -831,7 +834,7 @@ RedirectMatch gone ^/preview/
 Redirect 301 /industries/auto-detailing-crm.html /industries.html#auto-detailing
 Redirect 301 /industries/auto-detailing-website.html /websites.html
 Redirect 301 /industries/auto-repair-crm.html /industries.html#auto-repair
-Redirect 301 /industries/auto-repair-website.html /websites.html
+Redirect 301 /industries/auto-repair-website.html /guides/auto-repair-shop-website-cost
 Redirect 301 /industries/car-lots-crm.html /industries.html#car-lots
 Redirect 301 /industries/car-lots-website.html /websites.html
 Redirect 301 /industries/fitness-crm.html /industries.html#fitness
@@ -843,9 +846,9 @@ Redirect 301 /industries/legal-website.html /websites.html
 Redirect 301 /industries/medical-dental-crm.html /industries.html#medical-dental
 Redirect 301 /industries/medical-dental-website.html /websites.html
 Redirect 301 /industries/real-estate-crm.html /industries.html#real-estate
-Redirect 301 /industries/real-estate-website.html /websites.html
+Redirect 301 /industries/real-estate-website.html /web-design/real-estate-website-design
 Redirect 301 /industries/restaurants-crm.html /industries.html#restaurants
-Redirect 301 /industries/restaurants-website.html /websites.html
+Redirect 301 /industries/restaurants-website.html /web-design/restaurant-web-design
 Redirect 301 /industries/retail-crm.html /industries.html#retail
 Redirect 301 /industries/retail-website.html /websites.html
 Redirect 301 /industries/salon-spa-crm.html /industries.html#salon-spa

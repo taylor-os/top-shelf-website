@@ -2,10 +2,10 @@ P = dict(
  acc="201 168 106", want="website", nav="How much a website costs",
  hub="Real prices to build it yourself, have it built or go fully custom, and what it costs to keep.",
  title="How Much Does a Website Cost? Real Prices, December 2026 | Top Shelf",
- desc="Build it yourself for about $100 to $370 a year, have a basic one built for around $500, or pay $5,000 and up for custom work. Real prices with sources.",
+ desc="Build it yourself for about $100 to $370 a year, have a basic one built for $499 plus a yearly plan, or pay $5,000 and up for custom work. Real prices with sources.",
  hero=dict(kind="site", site="affordable",
   h1="How much does a website cost?",
-  lede="About $100 to $370 a year if you build it yourself. Around $500 for a basic site someone builds for you. $5,000 and up for custom design from a big platform. We build custom small business sites for $499, once.",
+  lede="About $100 to $370 a year if you build it yourself. $499 plus a yearly plan for a basic site WordPress.com builds for you. From $5,000 for its custom design. We build custom small business sites for $499, once.",
   price="**$499 one time**, and you own it. You pay for hosting directly."),
  body=[
   ("table", dict(h="What you'd pay right now.", lede="Regular prices from each company's own site. We left out the holiday sales, because those end.", bg="slate",
@@ -31,9 +31,9 @@ P = dict(
     "Your time. Writing the words, sizing photos and getting it to look right on a phone can eat several weekends. If you'd bill those hours to a customer, add them to the price of doing it yourself."],
    box=dict(h="Things that raise the price", li=["An online store with lots of products", "Writing, if you hire it out", "A photographer", "Business email, often billed by the mailbox", "Fees on sales. Squarespace Basic takes 2% of store sales", "Changes, if you pay someone by the hour"]))),
   ("pick", dict(h="Which one should you buy?", bg="brown", pick=[
-    dict(h="Do it yourself", price="$96 to $348 a year", p="You like this kind of thing, your budget is close to zero, or you need something online by tonight."),
+    dict(h="Do it yourself", price="$96 to $348 the first year", p="You like this kind of thing, your budget is close to zero, or you need something online by tonight."),
     dict(us=True, h="Have us build it", price="$499 one time", p="You want it to look custom, you don't have the weekends, and you'd rather own it than rent it."),
-    dict(h="Hire an agency", price="$5,000 and up", p="You need a big store, a site in several languages, or a team on call to change it every week.")])),
+    dict(h="Go fully custom", price="From $5,000 at WordPress.com", p="You need a big store, a site in several languages, or a team on call. Agencies quote by the project, so ask for the total.")])),
   ("calc", dict(k="site", h="Add only what you need.", lede="The website works by itself. The CRM is there if you want requests, scheduling and invoices in one app.")),
  ],
  faqh="More on website costs",
@@ -46,4 +46,4 @@ P = dict(
   ("Why is yours $499?", "It covers one custom site for one small business, and the running costs are yours to pay directly. If you want a big online store or changes every week, that's a different job and we'd tell you on the call."),
   ("How long does it take?", "It depends on the site and how fast we get your photos. We go over it on the first call. Our [[/websites.html|website page]] shows the steps.")],
  more=["/web-design/affordable-website-design", "/guides/auto-repair-shop-website-cost", "/web-design/roofing-web-design", "/web-design/plano-web-design", "/web-design/restaurant-web-design", "/web-design/law-firm-web-design"],
- close=dict(h="Get yours priced on one call.", p="Tell us what you do and what you want people to do on the site. It's $499, and if you need something bigger we'll say so."))
+ close=dict(h="Get yours priced on one call.", p="Tell us what you do and what you want people to do on the site. It's $499, one time."))

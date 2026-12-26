@@ -8,7 +8,7 @@ P = dict(
   lede="The parts and labor are already on the job, so the invoice takes a minute. Text it, and the customer pays by card while your tech is loading the ladder.",
   price="**$99 a month** for up to 10 people. Schedule, estimates and customer records come with it."),
  body=[
-  ("table", dict(h="A sample HVAC invoice, line by line.", lede="A dental office's condenser fan quit. Northpoint Air put in a motor and a capacitor. It's the $612.00 bill at the top of the list in the sample above.",
+  ("table", dict(h="A sample HVAC invoice, line by line.", lede="A homeowner's condenser fan quit. Northpoint Air put in a motor and a capacitor. It's the $612.00 bill at the top of the list in the sample above.",
    cols=["Amount", "Why it gets its own line"],
    rows=[["Diagnostic visit", "$79.00", "They agreed to it on the phone, so show it, even if you credit it back later."],
          ["Condenser fan motor", "$364.00", "Name the part and which unit it went in. A line that says \"materials\" gets you a phone call."],
@@ -17,10 +17,10 @@ P = dict(
          ["Tax on parts", "$33.00", "8.25% in this sample. You set the rate and say whether services, materials or both get taxed."],
          ["Total due", "$612.00", "The number and the pay link are what they came for."]],
    note="Made-up company, made-up prices. What's taxable depends on your state and on whether the building is a home or a business.")),
-  ("story", dict(biz="hvac", h="From last screw to money in.", lede="Follow the bill through the sample, including the one that didn't get paid.", steps=[
+  ("story", dict(biz="hvac", h="From finished job to paid.", lede="Follow the bill through the sample, including the one that didn't get paid.", steps=[
     ("The tech adds what went in", "Pick the diagnostic, the motor and the capacitor from your price list. The three jobs still waiting on payment sit right beside today's work.", "Jobs"),
     ("The bill goes out by text and email", "Ben Whitaker paid $428.75 by card. Nina Castillo paid for her igniter from the text. You can see who's paid without calling the bank.", "Invoices"),
-    ("The late one gets a nudge", "Lakeview hasn't paid. Once a bill is past due, one reminder goes out with the pay link. After that, you decide whether to send another or call.", "Automations"),
+    ("The late one gets a nudge", "Karen hasn't paid. Once a bill is past due, one reminder goes out with the pay link. After that, you decide whether to send another or call.", "Automations"),
     ("The bill stays with the unit's history", "Joan Ellery's record shows the $129.00 she paid in April and the visit it was for.", "Customers")])),
   ("answer", dict(h="How do you create an HVAC invoice?", ps=[
     "Start with the job, not a blank form. Put the customer's name and the service address at the top, since a landlord's billing address and the house with the dead furnace are often two places. Then the date, the unit you worked on, each part, the labor, tax and the total.",
@@ -28,11 +28,11 @@ P = dict(
     "## Send it while you're still there",
     "A bill that shows up while the house is warming back up gets paid. One that shows up Friday competes with everything else in the mail. If you want to be strict, there's a setting that won't let a job be marked finished until it's paid in full."],
    box=dict(h="Check before you send", li=["The right address for that unit", "Every part named, with a price", "The diagnostic fee charged or credited", "Any deposit they've already paid", "When it's due", "A way to pay without calling you"]))),
-  ("texts", dict(who="Northpoint Air", h="Seven days, then a reminder.", lede="You choose the terms. This shop gives commercial accounts seven days, so the reminder goes the day after they run out.", msgs=[
+  ("texts", dict(who="Northpoint Air", h="Seven days, then a reminder.", lede="You choose the terms. This shop gives every bill seven days, so the reminder goes the day after they run out.", msgs=[
     ("wh", "October 6"), ("us", "Hi Karen, here's your invoice from Northpoint Air for $612.00. You can look it over and pay here: **View and pay**"),
     ("wh", "October 14"), ("us", "Hi Karen, this is Northpoint Air. Your invoice is past due, with $612.00 still open. You can look it over and pay here: **View and pay**"),
-    ("me", "So sorry, the doctor had to OK it. Paying now"), ("us", "Hi Karen, Northpoint Air got your payment of $612.00 (card). Your invoice: **View**"), ("me", "Can you come look at unit 1 while it's cool out?")],
-    list=["Homeowners can be due the day the job is finished, and offices can have more time.", "One automatic reminder per bill. You won't be the company that texts every morning.", "The receipt goes out on its own when the payment lands."])),
+    ("me", "So sorry, we were out of town. Paying now"), ("us", "Hi Karen, Northpoint Air got your payment of $612.00 (card). Your invoice: **View**"), ("me", "Can you look at the upstairs unit while it's cool out?")],
+    list=["Bills can be due the day the job is finished, or up to a year later. One setting covers every bill.", "One automatic reminder per bill. You won't be the company that texts every morning.", "The receipt goes out on its own when the payment lands."])),
   ("rows", dict(h="Every way an HVAC bill gets settled.", lede="Card payments run through Helcim. Ask us for rates.", rows=[
     ("Card, from their phone", "They open the text, look over the lines and enter a card. No login to set up."),
     ("Card, at the door", "The tech can key it in, use a card they've saved with you, or use a Helcim card reader."),
@@ -43,9 +43,9 @@ P = dict(
   ("calc", dict(h="No per-invoice fee from us.", lede="Send ten bills in February or two hundred in July. Your price only moves with the size of your team. Card processing is separate.", people=5)),
  ],
  faq=[
-  ("What is the best HVAC invoice app?", "The one your techs will use before they drive off. If all you need is a bill with a pay link, a plain invoicing app can do that. Ours makes sense when you also want the [[/software/hvac-dispatch-software|dispatch board]], estimates and [[/software/crm-for-hvac|equipment history]] in the same place, because the invoice fills in from the job."),
+  ("What is the best HVAC invoice app?", "It depends on what else you need. If all you need is a bill with a pay link, a plain invoicing app can do that. Ours makes sense when you also want the [[/software/hvac-dispatch-software|dispatch board]], estimates and [[/software/crm-for-hvac|equipment history]] in the same place, because the invoice fills in from the job."),
   ("What software do most HVAC companies use to bill?", "It splits. Some bill from accounting software, some from field service software like ServiceTitan, Housecall Pro or Jobber, and a lot still use a carbonless pad. Shops usually switch when they notice how many finished jobs never got billed."),
-  ("Is there free HVAC invoice software?", "QuickBooks Online has a free plan with one user and two invoices a month, as of December 26, 2026. That's fine for side work. Top Shelf has no free plan, but you can click through the sample without giving us your name."),
+  ("Is there free HVAC invoice software?", "QuickBooks Online has a free plan with one user and two invoices a month, or unlimited if you qualify for QuickBooks Payments and turn it on, as of December 26, 2026. That's fine for side work. Top Shelf has no free plan, but you can click through the sample without giving us your name."),
   ("Can customers pay an HVAC invoice by text?", "Yes. The invoice goes out as a link by text and email. They pay by card from the link once your Helcim account is connected."),
   ("When does the late reminder go out?", "The day after the due date. You set the terms: due when the job is finished, or a number of days after. One reminder goes on its own, and you can send more by hand."),
   ("Can I turn an approved estimate into the invoice?", "Yes. The estimate becomes the job and the job becomes the invoice, with the same lines. If you find a bad contactor on the day, send an add-on estimate, and once it's approved it goes on the same job."),

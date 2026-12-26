@@ -5,14 +5,14 @@ P = dict(
  desc="Drag a no-heat call onto a full day, switch the tech and text the customer the new window. HVAC dispatch software at $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="hvac", tab="Schedule",
   h1="HVAC dispatch software for days that fall apart by nine.",
-  lede="Everybody's day is side by side on one board. Drag a visit to another tech or another hour, and the tech gets an alert. The text to the customer is already written.",
+  lede="Everybody's day is side by side on one board. Drag a visit to another tech and both of them get an alert, or drag it to another hour. The text to the customer is already written.",
   price="**$99 a month** for up to 10 people, dispatcher and techs included."),
  body=[
   ("story", dict(biz="hvac", h="Drop a no-heat call into a full Tuesday.", lede="Eight visits, three techs and one more family with no heat. Tap through how Dana fits them in.", steps=[
     ("7:30 AM and everybody's booked", "Cole is on the Garcia change-out until 11. Andre is headed to a furnace in Allen that lights and quits. Tess has tune-ups and a thermostat that reads five degrees off.", "Schedule"),
-    ("Denise has been cold since last night", "Her heat pump quit upstairs at 6 PM and there are two kids at home. Dana sees Andre is free after two and texts her 2:15.", "Inbox"),
+    ("Denise has been cold since last night", "Her heat pump quit upstairs at 6 PM and there are two kids at home. Marisol called her back last night. Dana sees Andre is free after two and confirms 2:15 by text.", "Inbox"),
     ("Then the rooftop unit runs long", "Lakeview Dental's unit keeps tripping and Andre isn't getting off that roof. Tess wraps up Hal Jennings' tune-up at 2:00, so Dana drags Denise from Andre to Tess. Both of them get an alert about the change.", "Schedule"),
-    ("Tess walks in knowing the equipment", "Any tech who picks up a call can open the record. Look at Joan Ellery's: a 2017 Carrier heat pump, a 16x25x4 filter and a tune-up last April.", "Customers"),
+    ("Tess walks in knowing the equipment", "Any tech who picks up a call can open the record. Look at Joan Ellery's: a 2017 Carrier furnace, a 16x25x4 filter and a tune-up last April.", "Customers"),
     ("The customer hears from you first", "When Tess taps On my way, Denise gets a text. Tomorrow's customers get their reminder today, without Dana picking up the phone.", "Automations")])),
   ("table", dict(h="What each one does when the plan changes.", lede="Most shops start on one of the first two. They hold up fine until about the third truck.", us=2,
    cols=["Whiteboard", "Group text", "Top Shelf board"],
@@ -26,7 +26,7 @@ P = dict(
     ("us", "Thank you, Paul. We had a family without heat and you just helped us get there."), ("wh", "Later that morning"), ("us", "Hi Paul, Northpoint Air here. Your visit is tomorrow, Wednesday, between 8:00 and 10:00. Reply here if you need to change it."),
     ("wh", "Wednesday"), ("us", "Hi Paul, Cole from Northpoint Air is on the way and will be there soon.")],
     list=["You set the arrival windows. Two hours is the usual, and you can make them tighter for tune-ups.", "Replies land in the shared Inbox, so whoever's at the desk can answer."])),
-  ("rows", dict(h="Dispatching heating and air is its own job.", rows=[
+  ("rows", dict(h="Built for a day of heating and air calls.", rows=[
     ("The first 98 degree Monday", "Everyone's AC quits the same afternoon. Take the no-cool calls as requests first, then place them by who's worst off instead of who called loudest."),
     ("Change-outs that eat a morning", "Put two people on one visit. If the job needs a second day, add another visit under the same job."),
     ("Tune-ups are your cushion", "In April and October, tune-ups fill the board. They're also the first to move when something breaks, and those customers rarely mind."),

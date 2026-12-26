@@ -23,7 +23,9 @@ addEventListener('message',e=>{const f=fr.find(x=>x.contentWindow===e.source),d=
 $$('.s-story').forEach(S=>{const L=$$('.s-steps li',S),D=6500;let i=0,t=0,run=!RM,on=false,last=0;
   const go=n=>{i=n;t=0;L.forEach((l,k)=>{l.classList.toggle('on',k===n);$('button',l).setAttribute('aria-expanded',k===n);const b=$('i',l);if(b)b.style.transform='scaleX(0)'});const b=L[n].dataset;if(b.tab)S.dataset.tab=b.tab;if(b.sel)S.dataset.sel=b.sel;$$('iframe[src]',S).forEach(say)};
   S._stop=()=>{run=false;const b=$('i',L[i]);if(b)b.style.transform='scaleX(0)'};
-  L.forEach((l,k)=>$('button',l).addEventListener('click',()=>{S._stop();go(k)}));
+  L.forEach((l,k)=>$('button',l).addEventListener('click',()=>{S._stop();go(k);
+    // on a phone the sample is pinned above the steps: keep the one just picked out from under it
+    if(innerWidth<=760)setTimeout(()=>{const d=l.getBoundingClientRect().top-$('.s-stage',S).getBoundingClientRect().bottom;if(d<0)scrollBy({top:d-6,behavior:RM?'instant':'smooth'})},380)}));
   const tick=n=>{if(!on||!run)return;t+=last?Math.min(60,n-last):0;last=n;$('i',L[i]).style.transform=`scaleX(${Math.min(1,t/D)})`;if(t>=D)go((i+1)%L.length);requestAnimationFrame(tick)};
   new IntersectionObserver(E=>{on=E[0].isIntersecting;last=0;if(on)requestAnimationFrame(tick)},{threshold:.35}).observe(S);go(0)});
 
@@ -41,10 +43,10 @@ $$('.s-thread ol').forEach(o=>{const f=()=>{const l=$$('li',o);l.forEach(x=>x.st
 const usd=n=>'$'+(Math.round(n*100)%100?n.toFixed(2):Math.round(n).toLocaleString('en-US'));
 $$('.s-calc').forEach(C=>{const g=n=>$(`[name=${n}]`,C),v=n=>g(n)?+g(n).value:0,ck=n=>!!g(n)&&g(n).checked,set=(k,a,show=true)=>{const l=$(`[data-l=${k}]`,C);if(l){l.hidden=!show;$('b',l).textContent=a}};
   const f=()=>{$$('input[type=range]',C).forEach(r=>{const o=r.parentNode.querySelector('output');if(o)o.textContent=(+r.value).toLocaleString('en-US')+(r.dataset.u||'')});let tot=0,one=0;
-    const crm=v('people')>10?199:99;if(C.dataset.k!=='site'){tot+=crm;set('crm',usd(crm))}
+    const S=C.dataset.k==='site',crm=v('people')>10?199:99,has=!S||ck('crm');if(has)tot+=crm;set('crm',usd(crm),has);
     const line=C.dataset.k==='calls'||ck('phone');if(line)tot+=99;set('phone','$99',line);
     if(C.dataset.k==='calls'){const m=v('calls')*v('mins'),x=Math.max(0,m-250)*.1;tot+=x;set('min',m.toLocaleString('en-US'));set('over',usd(x),x>0)}
     if(ck('books'))tot+=50;set('books','$50',ck('books'));if(ck('site')||C.dataset.k==='site')one=499;set('site','$499 one time',one>0);
-    $('.n',C).textContent=usd(C.dataset.k==='site'&&!ck('crm')?499:tot);const u=$('.u',C);if(u)u.textContent=C.dataset.k==='site'&&!ck('crm')?'one time':'a month'+(one?', plus $499 once':'')};
-  C.addEventListener('input',f);f()});
+    $('.n',C).textContent=usd(S&&!has?499:tot);const u=$('.u',C);if(u)u.textContent=S&&!has?'one time':'a month'+(one?', plus $499 once':'')};
+  C.addEventListener('input',e=>{const t=e.target;if(C.dataset.k==='site'){if(t.name==='phone'&&t.checked)g('crm').checked=true;if(t.name==='crm'&&!t.checked)g('phone').checked=false}f()});f()});
 })();

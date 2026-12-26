@@ -2,7 +2,7 @@ P = dict(
  trade="plumbing", acc="92 200 232", want="crm,phone", phone=True, nav="Answering service for plumbers",
  hub="A leak at 10:52 PM, a backed-up main line, and the caller who only wants your call-out fee.",
  title="Answering Service for Plumbers, $198 a Month With CRM | Top Shelf",
- desc="An AI answers your plumbing line when you can't, writes down the leak, the shut-off and the address, and alerts whoever's on call. Read three sample plumbing calls.",
+ desc="An AI answers your plumbing line when you can't, writes down the problem, the number and a good time to call, and alerts your team. Read three sample calls.",
  hero=dict(kind="call", biz="Copperline Plumbing",
   h1="An answering service for plumbers with wet hands.",
   lede="You're under a slab or asleep, and somebody's kitchen is filling up. An AI receptionist answers, tells them it's an AI, and alerts the plumber you've put on call.",
@@ -38,15 +38,15 @@ P = dict(
    lede="The AI won't tell a caller how to stop the water. It takes messages and gives no advice. Your own recording can, and it plays first.", steps=[
     ("Your message plays", "Record it yourself or type it and let a voice read it. \"If water's running, close the main valve at the meter or where the pipe comes in the house. Then stay on the line.\""),
     ("The AI takes the details", "It asks for a name, what's going on, the number and a good time to talk."),
-    ("Your on-call plumber gets a text", "The alert goes to the people you pick, by app, email and text. He reads what the caller said and decides if he's putting his boots on.")])),
-  ("story", dict(biz="plumbing", h="Teresa's leak, the next morning.", bg="slate", lede="The message is sitting in the same app you use to book and bill, so nobody retypes it off a notepad.", steps=[
+    ("The people on alerts get a text", "The alert goes to the people you pick, by app, email and text. They read what the caller said and decide who's going out.")])),
+  ("story", dict(biz="plumbing", h="Teresa's leak, the next morning.", bg="slate", lede="The message is sitting in the same app you use to book and bill, so nobody retypes it.", steps=[
     ("Maria reads it with her coffee", "Teresa's name is up top in the Inbox, with the note about the valve. Maria texts back from there.", "Inbox"),
     ("She looks for a gap", "Ruben, Kelsey and Terrell each have a row, so she can see who gets to Plano first.", "Schedule"),
     ("The old jobs are there too", "Open Pat Sullivan and you'll see a 40 gallon gas heater from 2014, the shut-off on the left side of the garage, and four before and after photos from August. We add fields like heater age when we set you up.", "Customers"),
     ("The trip charge goes on the bill", "Keep it in your price book as its own item. It goes on the invoice, and they pay by card from a text.", "Invoices")])),
   ("answer", dict(h="AI or a live answering service for a plumbing company?", ps=[
     "Go live if you want somebody to calm people down, quote your trip charge and put the call on your board at 2 AM. Those services usually charge for the time or the calls you use.",
-    "Go with ours if you'd call the customer back yourself anyway and you just need the call caught. Two people can call at once and both get answered.",
+    "Go with ours if you'd call the customer back yourself anyway and you just need the call caught.",
     "## What does an answering service cost a plumber?",
     "Ours is $198 a month with the CRM, for up to 10 people. That includes 250 AI minutes, around 80 calls at three minutes each, then 10¢ a minute. For how the others charge, see [[/business-phone/answering-service-cost|what an answering service costs]]."],
    box=dict(h="It won't do these", no=True, li=["Quote your call-out fee or an hourly rate", "Walk someone through a shut-off", "Promise a plumber by a certain time", "Put the job on your schedule", "Speak anything but English"]))),
@@ -59,11 +59,11 @@ P = dict(
  ],
  faqh="What plumbers want to know",
  faq=[
-  ("Is there an AI receptionist for plumbers that knows plumbing?", "You tell it what you do, like drains, water heaters and repipes, along with your hours and the towns you cover. It isn't a plumber and it won't guess at the problem. It writes down what the caller says."),
+  ("Is there an AI receptionist for plumbers that knows plumbing?", "You tell it what you do, like drains, water heaters and repipes, along with your hours and the towns you cover. It won't guess at the problem. It writes down what the caller says."),
   ("What is a normal call out charge for a plumber?", "It depends on your town, the hour and whether you credit it toward the repair. The AI never gives a number. It takes the caller's name and tells them someone will go over it, so the price comes from you."),
   ("How much is a plumber service call per hour?", "Some shops charge by the hour and plenty have gone to flat prices by the job. Whichever you do, keep it in the price book in the [[/software/plumbing-crm|plumbing CRM]] so everybody on the crew quotes the same thing."),
   ("Do answering services still exist?", "Yes, with people and now with AI. What's changed is where the message goes. Ours goes on the customer's record and makes a call-back task."),
-  ("Can it cover nights only?", "Yes. Set your hours, and calls take a different path after you close. During the day your phones ring first. There's more on the [[/business-phone/after-hours-answering-service|after hours page]]."),
+  ("Can it cover nights only?", "Yes. Set your hours, and calls take a different path after you close. During the day your phones ring first. More on that [[/business-phone/after-hours-answering-service|here]]."),
   ("Can a caller get past it to a real plumber?", "If you give them an extension. Pressing it rings that person's phone. Asking the AI to transfer them won't work."),
   ("Do we have to change the number on our trucks?", "No. We move your number to the new line and handle the texting registration.")],
  more=["/software/plumbing-crm", "/business-phone/after-hours-answering-service", "/software/plumbing-invoice-software", "/business-phone/missed-call-text-back", "/business-phone/answering-service-cost", "/web-design/plumber-web-design"],

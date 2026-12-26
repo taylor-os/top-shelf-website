@@ -53,6 +53,9 @@ const form=$('#contact-form'),sel=form.elements.industry,boxes=$$('input[name="i
 // ?want=crm,phone ticks the boxes, like the live site
 try{const m=/[?&]want=([^&]*)/.exec(location.search);if(m){const w=decodeURIComponent(m[1]).toLowerCase().split(',').map(s=>s.trim());boxes.forEach(b=>{if(w.includes(b.value))b.checked=true});
   if(w.length&&!w.includes('crm')){const h=$('#c-move');h.textContent='Tell us about your business.';h.dataset.by='{}'}}   // the list-moving line is about the CRM
+  const iv=/[?&]industry=([a-z-]+)/.exec(location.search);if(iv&&[...sel.options].some(o=>o.value===iv[1]))sel.value=iv[1];
+  if(m&&m[1]==='website'){const put=(q,x)=>{const e=$(q);if(e){e.textContent=x;if(e.dataset.by)e.dataset.by='{}'}},st=$$('.c-nstep')[2];put('#c-h1','Tell us about your business. We’ll call about your website.');put('.h-lede','Fill out the form. Taylor calls you to hear about your business and what the site needs to do.');put('.c-hsub','A custom site for $499, one time. We call to talk through what you need.');
+    $('h3',st).textContent='We go over the plan';$('p:not(.c-nn)',st).textContent='We talk through the design, your photos, the hosting and the terms before you buy.';$('ul',st).innerHTML='<li>It’s $499, one time, with no monthly fee to us.</li><li>You pay the hosting company directly.</li><li>The site is yours when it’s done.</li>';const l=$('.h-more',st);l.href='websites.html';l.textContent='See the website details →';const n=$$('.c-ntabs li')[2];if(n)n.lastChild.textContent='We go over the plan'}
   const u=/[?&]users=([^&#]*)/.exec(location.search),us=form.elements.users;if(u&&[...us.options].some(o=>o.value===u[1])){us.value=u[1];us.closest('details').open=true}}catch(e){}
 // phone shows as (469) 555-0123 while typed; edits mid-number are left alone so the caret never jumps
 const ph=$('#c-phone',form);ph.addEventListener('input',()=>{if(ph.selectionStart!==ph.value.length)return;
