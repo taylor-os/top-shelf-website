@@ -1,4 +1,4 @@
-P = dict(
+P = dict(hold=True,
  trade="dealer", acc="112 176 214", want="crm", nav="CRM for car dealerships",
  hub="Leads tied to a car, a salesperson and a next step, with the inventory and the deal sheet in the same place.",
  title="CRM for Car Dealerships: Independent Lots, $99 | Top Shelf",

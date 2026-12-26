@@ -2,7 +2,7 @@
 """Builds the standalone search pages from scripts/pages/content/<folder>/<slug>.py (each holds one dict, P).
 
   python scripts/pages/build.py          every page, for a private preview
-  python scripts/pages/build.py --live   leaves out pages marked phone=True (held until a real call and text are tested)
+  python scripts/pages/build.py --live   leaves out pages marked phone=True (held until a real call and text are tested) and hold=True (waiting on Taylor)
                                          and every link to them, and writes them into sitemap.xml and llms.txt
 
 Text rules inside content: **bold** and [[/address|words]] for a link. Everything else is escaped.
@@ -41,7 +41,7 @@ def load():
         p = runpy.run_path(str(f))["P"]
         p["u"] = f"/{f.parent.name}/{f.stem}"
         p["folder"] = f.parent.name
-        if not (LIVE and p.get("phone")):
+        if not (LIVE and (p.get("phone") or p.get("hold"))):
             pages[p["u"]] = p
     return pages
 
@@ -57,7 +57,7 @@ def t(s):
         u, w = m[1], m[2]
         if u.split("#")[0].split("?")[0] in MAIN or u.split("#")[0] in PAGES or u.strip("/") in HUBS or u.startswith("tel:"):
             return f'<a class="t" href="{u}">{w}</a>'
-        if not (ALL.get(u) or {}).get("phone"):
+        if not ((ALL.get(u) or {}).get("phone") or (ALL.get(u) or {}).get("hold")):
             BAD.append(u)
         return w
     s = re.sub(r"\[\[([^|\]]+)\|([^\]]+)\]\]", link, s)

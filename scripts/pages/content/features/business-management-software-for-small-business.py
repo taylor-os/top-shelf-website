@@ -28,7 +28,7 @@ P = dict(
     "It doesn't mean every piece of paper your business makes. You'll still pay your people through a payroll service, and an accountant should still do your tax return. Any company that says its one app does the lot should show you the payroll screen.",
     "## The books sit next door",
     "[[/ledgerpro.html|LedgerPro]] is our bookkeeping add-on, $50 a month. Your invoices and payments go into it from the CRM, your bank transactions come in, and your accountant gets a read-only login. If you're happy with QuickBooks, keep it. The two don't sync, so somebody enters the totals."],
-   box=dict(no=True, h="You'll still need something else for", li=["Payroll and tax filings", "QuickBooks sync", "An online store or a cash register", "Customers picking their own time online", "A warehouse with bins and barcodes", "An app that works with no signal"]))),
+   box=dict(no=True, h="You'll still need something else for", li=["Payroll and tax filings", "QuickBooks sync", "An online store or a cash register", "Home service customers picking their own time online", "A warehouse with bins and barcodes", "An app that works with no signal"]))),
   ("rows", dict(h="Set up for the business you have.", lede="We change the screens and the words during setup. Ask to see your kind on the call.", rows=[
     ("Service companies", "Crews, trucks and house calls. [[/software/home-service-crm|See it for home services]]."),
     ("Repair and upkeep crews", "Requests that turn into jobs with photos. [[/features/work-order-software|See work orders]]."),

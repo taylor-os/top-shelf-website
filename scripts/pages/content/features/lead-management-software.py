@@ -27,7 +27,7 @@ P = dict(
     ("Gina needs a nudge", "Her $19,850 quote went out Monday. If she's quiet for three days, one follow-up goes by itself. After that it's up to a person.", "Estimates", "Waiting on customers")])),
   ("table", dict(h="Six follow-ups, and who sends each one.", lede="Lead follow up software should do the forgettable ones. The ones that win the work still sound like you.", bg="brown",
    cols=["What goes out", "Who sends it"],
-   rows=[["Right away", "“We got your message,” if the call was missed and you have the phone line", "The software"],
+   rows=[["Right away", "“We got your message,” by text, after a missed call from a customer you know or a new caller's voicemail. You switch it on, and it needs the phone line", "The software"],
          ["Within the hour", "A call. If they don't pick up, a text that says what you wanted to ask", "You"],
          ["The next morning", "One more try at a different time of day", "You"],
          ["The day before the visit", "A reminder with the time", "The software"],
@@ -37,7 +37,7 @@ P = dict(
   ("texts", dict(who="Sunfield Solar", web=True, h="A chat that ends with a name on the list.", lede="Sunday, 1:15 PM. The office is closed and somebody is on the website with last month's bill in her hand.", bg="night", msgs=[
     ("me", "do you guys do townhouses"), ("us", "We'd need someone to look at that one with you. Do you own the townhouse?"), ("me", "yes but theres an hoa"), ("us", "Good to know, I'll put that in the note. What's your name, and the best number to reach you?"),
     ("me", "Renata Cobb, 469 555 0172"), ("us", "Thanks, Renata. When's a good time to call?"), ("me", "monday after 4"), ("us", "Got it. Someone from the office will call you.")],
-    list=["Townhouse, HOA, after 4 on Monday. Whoever calls her back won't start from zero.", "It didn't say yes to the townhouse, because that wasn't in its notes.", "The real one also asks if it's okay to text her. We cut that part to keep this short."])),
+    list=["Townhouse, HOA, after 4 on Monday. Whoever calls her back won't start from zero.", "It didn't say yes to the townhouse, because that wasn't in its notes.", "The real one also asks for the address, asks if it's okay to text her, and reads it all back. We cut those parts to keep this short."])),
   ("table", dict(h="When somebody else's is the better buy.", lede="The big names are built for people who sell all day. If that's you, start with them.", us=3, bg="slate",
    cols=["HubSpot", "Salesforce", "Pipedrive", "Top Shelf"],
    rows=[["Free plan", "Yes. 2 users, 1,000 contacts", "Yes. 2 users", "No. A 14-day trial", "No. Click through the sample"],

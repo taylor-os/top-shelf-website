@@ -5,11 +5,11 @@ P = dict(
  desc="See an online booking system for small business the way a client does. Clean-up time, deposits and a double-booking check are in it. $99 a month, up to 10 people.",
  hero=dict(kind="app", biz="salon-spa", tab="Calendar",
   h1="An online booking system for small business owners.",
-  lede="Salons, spas, barbers and car detailers get full booking: service, person, open time, deposit. An office or studio gets a simple link where people choose an open time. A home service company gets a request form, and your office sets the time. Find yours below before you read on.",
+  lede="Salons, spas, barbers and car detailers get full booking: the service, an open time, and a deposit if you want one. An office or studio gets a simple link where people choose an open time. A home service company gets a request form, and your office sets the time. Find yours below before you read on.",
   price="**$99 a month** for up to 10 people, booking page included. We put in your services and hours for free."),
  body=[
   ("pick", dict(h="What your customers get, by trade.", bg="brown", pick=[
-    dict(us=True, h="Salon, spa, barber, car detailing", price="Full booking", p="By service and by person, up to 14 days ahead, with a deposit if you want one. Detailing customers choose the vehicle size and the work, see the price, then the times long enough to fit it."),
+    dict(us=True, h="Salon, spa, barber, car detailing", price="Full booking", p="Salon clients book by service and by person. Both kinds see 14 days ahead, and you can ask for a deposit. Detailing customers choose the vehicle size and the work, see the price, then the times long enough to fit it."),
     dict(h="Law, accounting, therapy, photos", price="A simple link to an open time", p="One visit length for each calendar and the same hours each day you're open. No service menu, prices, deposits or choice of person. The confirmation shows on the screen, and no reminder texts go out by themselves."),
     dict(h="Plumbing, HVAC, garage doors", price="A request, and you set the time", p="Name, address, what's wrong and which day suits them. A repair could take twenty minutes or all afternoon, so a person sets the time.")])),
   ("table", dict(h="The booking page, screen by screen.", bg="slate", lede="This is full booking, the first kind. A hair client is on her phone at 10 at night. The right side is what the page is doing while she taps.",
@@ -57,7 +57,7 @@ P = dict(
  ],
  faqh="Booking questions from owners",
  faq=[
-  ("What is the best online booking system for small businesses?", "One person taking appointments: Square's free plan, and don't overthink it. A salon or spa that wants a waitlist or packages: Vagaro. A team that also wants client records, checkout, staff pay and a shop phone line in one place: ours. [[/alternatives/square-vs-vagaro|Square and Vagaro, compared]]."),
+  ("What is the best online booking system for small businesses?", "One person taking appointments: Square's free plan, and don't overthink it. A salon or spa that wants a waitlist, gift cards or memberships: Fresha. A team that also wants client records, checkout, staff pay and a shop phone line in one place: ours. [[/alternatives/square-vs-vagaro|Square and Vagaro, compared]]."),
   ("How do I create an online booking system?", "List each service with its true length and price. Write down who does what, and their hours. Decide on clean-up time and a cancellation rule. Then put those in the software and book yourself from a phone. With ours, send us the list and we'll do the typing."),
   ("Is there a free booking system that I can use?", "Yes. Square Appointments has a free plan with a booking site and reminders, and you pay card fees when clients pay by card. If that covers you, use it."),
   ("Can I get a website with a booking system in it?", "Yes. We build a site for $499, one time, and the Book button opens your booking page. If you like the site you've got, put the same link on it. See [[/web-design/salon-website-design|a salon site with a Book button]]."),

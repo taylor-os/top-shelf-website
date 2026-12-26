@@ -40,7 +40,7 @@ P = dict(
   ("rows", dict(h="Read this before you move your books.", bg="night", lede="Changing bookkeeping software is a bigger job than changing an app.", rows=[
     ("Pick the first of a quarter", "Close the old period in FreshBooks, download the reports, then start clean. A mid-month switch makes two half months nobody wants to reconcile."),
     ("Bring the client list", "Export your clients as a spreadsheet and send it to us. We load names, emails, phones and addresses for free. Old invoices and past entries don't come across."),
-    ("Know what crosses over", "The CRM sends invoices and payments to LedgerPro. A finished job by itself doesn't. Somebody still makes the invoice, and somebody still approves receipts and matches the bank."),
+    ("Know what crosses over", "The CRM sends invoices and payments to LedgerPro. Finishing a job drafts the invoice for you. Somebody still checks it and sends it, approves receipts and matches the bank."),
     ("Ask your accountant first", "They can look at everything in LedgerPro and change nothing. If yours wants to make the entries, say so on our call before you pay for it.")])),
   ("calc", dict(h="Take the books off and put them back.", bg="slate", lede="LedgerPro is one checkbox. See what the CRM costs beside the invoicing app you'd keep.", people=2, on=["books"])),
  ],
@@ -53,5 +53,5 @@ P = dict(
   ("Is LedgerPro real accounting?", "It's double-entry, with bank reconciling, a tax center, a 1099 center for contractors you pay, and a record of every change. It doesn't run payroll or file your taxes, and it isn't tax advice."),
   ("What does it cost to take cards?", "Cards run through Helcim, and they quote your rate. QuickBooks posts its own: 2.99% on an invoice and 1% from a bank account. Ask for ours next to that. The [[/features/text-to-pay|text to pay page]] shows the customer's side."),
   ("I'm a one-person shop. Is $149 silly?", "If you send five invoices a month, yes. Use something cheap or free. Once missed follow-ups and lost addresses cost you a job, look at [[/features/crm-for-service-business|the CRM on its own]] for $99.")],
- more=["/alternatives/quickbooks-alternative", "/alternatives/jobber-vs-quickbooks", "/software/contractor-invoice-software", "/features/text-to-pay", "/features/crm-for-service-business", "/alternatives/joist-alternative"],
+ more=["/bookkeeping/bookkeeping-software-for-small-business", "/alternatives/quickbooks-alternative", "/alternatives/jobber-vs-quickbooks", "/software/contractor-invoice-software", "/features/text-to-pay", "/features/crm-for-service-business"],
  close=dict(h="How many clients did you bill last year?", p="Tell us that, how many people log in, and who does your taxes. We'll say whether LedgerPro makes sense or whether you should leave things alone."))

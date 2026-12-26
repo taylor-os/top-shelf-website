@@ -10,7 +10,7 @@ P = dict(
         price="Turn it into a schedule and a bill: $99 a month for up to 10 people",
         sheet=dict(
             file="cleaning-estimate-template", doc="Cleaning estimate", biz="Bright Corner Cleaning", no="0731", tax="8.25",
-            fields=[("Client", "Josie Whitlow, (214) 555-0119"), ("Date", "Monday, April 5"), ("Home", "3 bed, 2 bath, 2,000 sq ft, Richardson"), ("How often", "Every other Thursday, 1 to 3 PM"), ("Your team", "Nela and Joyce, the same two each time"), ("Price good until", "May 5")],
+            fields=[("Client", "Josie Whitlow, (214) 555-0170"), ("Date", "Monday, April 5"), ("Home", "3 bed, 2 bath, 2,000 sq ft, Richardson"), ("How often", "Every other Thursday, 1 to 3 PM"), ("Your team", "Nela and Joyce, the same two each time"), ("Price good until", "May 5")],
             cols=("First 12 weeks", "Visits or count", "Price each"),
             rows=[("First clean, top to bottom, hours of labor", "6", "45.00"), ("Regular visits, weeks 3 to 11", "5", "165.00"), ("Inside the oven, first visit", "1", "40.00"), ("Inside the fridge, first visit", "1", "30.00"), ("Inside of windows, panes", "14", "5.00"), ("Change the sheets on two beds, each visit", "5", "12.00")],
             notes=[("Getting in, pets and alarm", "Client is home for the first one. After that, a key in the lockbox. Two friendly dogs. We take door and alarm codes by phone, never on this page."), ("Skip or be careful with", "Skip the office. No vinegar or bleach on the stone counters. Leave the nursery door closed."), ("After 12 weeks, and if you need to move a visit", "$165 a visit plus tax, and $12 if we change the beds. Tell us by noon the day before and there's no charge.")],

@@ -4,7 +4,7 @@ P = dict(
  title="How to Get My Business on Google, Step by Step | Top Shelf",
  desc="How to get your business on Google for free: what to type, how Google checks it's really you, what gets a listing suspended, and words you can copy for your profile.",
  hero=dict(kind="scripts",
-  h1="How to get my business on Google, free, this week.",
+  h1="How to get my business on Google, free, in six steps.",
   lede="Go to business.google.com/add, sign in and type your business name. That's the door. Before you walk through it, fill in the boxes here. You'll have your description and your first replies ready to paste.",
   price="**The listing costs $0.** When it starts bringing calls, our CRM keeps track of them for $99 a month.", note="Copy these free, with no form. Texting customers from the CRM adds the phone line, $99 a month.",
   scripts=dict(
@@ -32,11 +32,11 @@ P = dict(
    cols=["What happens", "Don't trip on this"],
    rows=[["Video you record", "On your phone, at least 30 seconds, one take with no cuts. If you go to customers, show a street sign, your tools, and proof you run the place, like opening your lettered van with the key", "Keep bank numbers, tax numbers, ID and other people's faces out of it"],
          ["Phone or text", "A code comes to the business number", "Be next to that phone when you ask for it"],
-         ["Email", "A code comes to an address Google picks", "Make sure somebody still reads that inbox"],
-         ["Live video call", "You show a person the same things as they talk to you", "Do it at the shop or beside the van"],
+         ["Email", "Google emails the address shown on your screen, and you follow the steps in it", "Make sure somebody still reads that inbox"],
+         ["Live video call", "You show a person the same things as they talk to you", "It only runs during your posted hours, and you have to be at your business"],
          ["Postcard", "A code comes in the mail, usually within 14 days. It stops working after 30", "Don't ask for a second card. That kills the first code"]],
    note="Google says a review takes up to 5 business days, and sometimes longer. All of this was read on Google's help pages on December 26, 2026.",
-   src=[("Ways to verify", "https://support.google.com/business/answer/7107242?hl=en"), ("Verify with a video", "https://support.google.com/business/answer/14271705?hl=en"), ("Add or claim your profile", "https://support.google.com/business/answer/2911778?hl=en"), ("Service areas and hidden addresses", "https://support.google.com/business/answer/9157481?hl=en")])),
+   src=[("Ways to verify", "https://support.google.com/business/answer/7107242?hl=en"), ("Verify with a video", "https://support.google.com/business/answer/14271705?hl=en"), ("Add or claim your profile", "https://support.google.com/business/answer/2911778?hl=en"), ("Service areas and hidden addresses", "https://support.google.com/business/answer/9157481?hl=en"), ("Name and address rules", "https://support.google.com/business/answer/3038177?hl=en"), ("Why listings get suspended", "https://support.google.com/business/answer/13762416?hl=en"), ("Appeal a suspension", "https://support.google.com/business/answer/4569145?hl=en")])),
   ("answer", dict(h="What gets a Google listing suspended?", ps=[
     "**Google lists a few reasons outright:** a P.O. box used as the address, a pattern of broken rules on the account, or a linked Google account that's already restricted. If Google decides you aren't at the address you gave, the listing gets turned off too.",
     "A string of extra words in the name breaks the rules as well. So do a tagline, a phone number, a web address, your hours, or a town you've stuck on the end.",

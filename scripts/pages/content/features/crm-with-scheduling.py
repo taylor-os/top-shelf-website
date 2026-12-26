@@ -31,7 +31,7 @@ P = dict(
    note="Book someone twice, or on a day off, and you get a warning with their name on it before it saves. If you meant it, press Book anyway.")),
   ("texts", dict(who="Northpoint Air", h="Rescheduling by text, with a person reading.", bg="night", lede="This part takes the phone line, $99 a month more, so $198 together. Curtis has to move, and he does it while he's in a meeting.", msgs=[
     ("wh", "Tuesday, 3:10 PM"), ("me", "Hi its Curtis Webb, I have to work late tomorrow. can we do thurs instead"), ("us", "No problem, Curtis. Andre has Thursday between 8 and 10, or 1 and 3. Which is better?"), ("me", "1 to 3"),
-    ("us", "Hi Curtis, Northpoint Air here. Your visit has moved to Thursday, between 1:00 and 3:00."), ("me", "Perfect thank you")],
+    ("us", "Hi Curtis, your visit from Northpoint Air has moved to Thursday between 1:00 and 3:00. Reply here if that time doesn't work."), ("me", "Perfect thank you")],
     list=["Dana reads the first message and answers it. The calendar doesn't move because of a reply.", "She drags the visit to Thursday. The text with the new window is written for her, and she presses send.", "Andre gets an alert that his Wednesday changed.", "Customers can also open their own link and move the visit to another window you offer, if it's at least a day away."])),
   ("steps", dict(h="Three moves that save a phone call.", bg="blue", steps=[
     ("Book the next one before you hang up", "The fall tune-up is easiest to sell while you're thanking them for the spring one. Put it on her page now."),

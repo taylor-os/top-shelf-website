@@ -1,4 +1,4 @@
-P = dict(
+P = dict(hold=True,
  area="Dallas, Texas", acc="150 172 206", want="website", nav="Dallas web design",
  hub="For Dallas shops, offices and trades choosing who should build the site, and what it should say about their part of town.",
  title="Dallas Web Design for Local Businesses, $499 | Top Shelf",
@@ -37,7 +37,7 @@ P = dict(
   ("steps", dict(h="Shop three web designers in one week.", bg="slate", lede="Include us or don't. This works either way.", steps=[
     ("Monday: write five lines", "What you sell, who buys it, your part of Dallas, what you want people to do on the site, and one site you like. Send all three companies the same five lines."),
     ("Wednesday: ask for two numbers", "What it costs to build, and what you'd owe in month thirteen. If the second number comes with a long explanation, ask for it in writing."),
-    ("Friday: see who asked about you", "Put away the prices for a minute. Which one asked a question you had to think about? That's usually the one who'll write a page your customers recognize.")])),
+    ("Friday: see who asked about you", "Put away the prices for a minute. Which one asked a question you had to think about? That's usually the one who'll build a page your customers recognize.")])),
   ("calc", dict(k="site", people=5, h="Our number, before you call.", lede="Most people start with the site by itself. If requests come in faster than you can answer them, add the CRM, and a phone line if you want calls and texts in the same place.")),
  ],
  faqh="What Dallas owners ask first",

@@ -41,7 +41,7 @@ P = dict(
   ("story", dict(biz="real-estate", h="A good reply is no use if you forgot to send it.", lede="Elena Marsh is an agent we made up. Her CRM isn't clever about words. It remembers who's waiting, which is where most agents lose people.", steps=[
     ("Fourteen names before coffee", "Diane has an offer due at 6 PM. The Sorensens have to decide on repairs. Grace wants a call about last night's question. It's a list, and it's in order.", "Today"),
     ("The dates AI shouldn't guess", "Option period, loan approval, closing. Put in a Texas resale contract and it works out the deadlines. You check them against the paper.", "Deals"),
-    ("Every home you'd write about", "Mesquite Hollow is 2,212 square feet at $535,000. Copy the facts from here into the prompt, and the AI has less to make up.", "Listings")])),
+    ("What to tell the AI about a buyer", "The Burkharts want one story, a study and a patio, up to $650,000. Copy that into the follow-up prompt and leave their name out. The message comes back about them and nobody else.", "Contacts", "open")])),
   ("rows", dict(h="Four things to keep doing yourself.", bg="slate", lede="AI will try all four, and it'll sound sure of itself.", rows=[
     ("Pricing a house", "It hasn't seen the kitchen, or the neighbor's boat. Use your comps and your own eyes."),
     ("Reading a contract to a client", "It can miss a line that matters. Your broker or an attorney explains contracts."),
@@ -56,7 +56,7 @@ P = dict(
   ("Are realtors struggling in 2026?", "Some are. We don't have a figure we'd stand behind, and it differs by town. If your month is slow, call the people you've already helped before you pay for new leads. A birthday or a home anniversary is reason enough to call."),
   ("Do I have to tell clients I used AI?", "Ask your broker, because your brokerage may have a rule. Either way, the listing has your name on it and you answer for every word."),
   ("Does your CRM write listings for me?", "No. Use the prompts here. If you have the phone line, it can draft a text reply for you to fix and send. The [[/software/crm-for-real-estate-agent|real estate CRM]] is for keeping track of clients, showings and contract dates."),
-  ("Will it follow up with leads by itself?", "Not for agents from the start. It tells you who to call and you make contact. If you get leads by the hundred and want messages that send themselves, look at [[/alternatives/follow-up-boss-pricing|Follow Up Boss]] first."),
+  ("Will it follow up with leads by itself?", "Not for agents from the start. It tells you who to call and you make contact. If you get leads by the hundred and want follow-up emails that send themselves, look at [[/alternatives/follow-up-boss-pricing|Follow Up Boss]] first."),
   ("Is it connected to the MLS?", "No. You put in your own listings. It'll match your buyers to those, and not to everything on the market.")],
  more=["/software/crm-for-real-estate-agent", "/software/real-estate-transaction-management-software", "/answering/real-estate-answering-service", "/guides/best-ai-tools-for-small-business", "/web-design/realtor-website-builder", "/features/ai-crm-for-small-business"],
  close=dict(h="Who's still waiting for a reply from you?", p="Scroll your texts and find the oldest one. We'll call you, then send a demo with your kind of clients in it, so you can see where that name would have been."))

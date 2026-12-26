@@ -1,4 +1,4 @@
-P = dict(
+P = dict(hold=True,
  trade="dealer", acc="222 118 106", want="crm", nav="Used car dealer software",
  hub="The price for three lot sizes, a Saturday hour by hour, the math on a trade, and what a full dealer system adds.",
  title="Used Car Dealer Software for Small Independent Lots | Top Shelf",
@@ -6,13 +6,15 @@ P = dict(
  hero=dict(kind="app", biz="car-lots", tab="Inventory",
   h1="Used car dealer software, from the auction to the sale.",
   lede="Eighty-six cars on the lot, and somebody's asking about one that hasn't been washed yet. See every car, who wants it, which salesperson has them and what's still broken.",
-  price="**$99 a month** for up to 10 people, however many cars you stock."),
+  price="**$99 a month** for up to 10 people, however many cars you stock.",
+  note="Inventory, deal sheets, repairs, reports and import are in our Dealer Full Suite setup. Dealer Basic has customers, a pipeline and tasks, and none of those five. This page is about the Full Suite, so ask for it by name."),
  body=[
   ("table", dict(h="Three lots, three bills.", lede="You pay by the people who log in. A slow month with 20 cars and a good one with 90 cost the same.",
    cols=["The software", "With a phone line for texts and calls"],
    rows=[["You, a salesman and 25 cars", "$99 a month", "$198 a month"],
          ["8 people and 90 cars", "$99 a month", "$198 a month"],
          ["14 people and 200 cars", "$199 a month", "$298 a month"],
+         ["Inventory, deal sheets, repairs, import", "Full Suite only, not Dealer Basic", "Same"],
          ["Setup, and loading your customers", "$0", "$0"],
          ["Loans you carry yourself", "Ask us about loan tracking", "Same"],
          ["To quit", "30 days' notice", "30 days' notice"]],
@@ -34,7 +36,7 @@ P = dict(
          ["4:40", "She signs", "Tick off each notice as you hand it over", "Printing the contract, from your forms program"],
          ["5:30", "Money and title", "The down payment on the deal sheet. In Texas, a file for webDEALER", "Taking the payment, and sending the title in"]])),
   ("answer", dict(h="Is this a full dealer management system?", ps=[
-    "**No. A full dealer management system also does your accounting, prints the contract and connects to lenders and the credit bureaus.** Ours covers the car, the customer, the deal sheet and the shop.",
+    "**No. A full dealer management system also does your accounting, prints the contract and connects to lenders and the credit bureaus.** Our Full Suite covers the car, the customer, the deal sheet and the shop.",
     "A small independent lot can often get by with this, a forms program and a bookkeeper. Add up what you pay for those three before you compare.",
     "## When to buy the big one",
     "Your office manager closes the books inside the dealer system. You send every deal to six lenders. You have a parts counter, or a factory sign out front. Then get the full system, and ask whether its CRM is any good, because that's the piece people tend to replace.",
@@ -55,7 +57,7 @@ P = dict(
     ("From “a truck under $15,000”", "No car yet, just a want. Write it on the record and set a task for the day the next auction load lands."),
     ("From money you spent", "A report shows leads and cars sold by where they came from. The sample lot had 212 leads and 38 sales, or 18%. Drop the source that brings names and no buyers.")])),
   ("steps", dict(h="Get your cars in without closing for a day.", steps=[
-    ("Make one sheet of cars", "VIN, stock number, miles, price and cost, one row a car. The owner can load it, along with customers and open deals."),
+    ("Make one sheet of cars", "VIN, stock number, miles, price and cost, one row a car. On the Full Suite the owner can load it, along with customers and open deals."),
     ("Shoot the ten that matter", "Start with photos of the ten cars you most want gone. The rest can follow as they come out of detail."),
     ("Run one deal both ways", "Desk your next sale here and the way you do it now. When the two match to the penny, stop doing it the old way.")])),
  ],
@@ -66,7 +68,7 @@ P = dict(
   ("How much does a dealer CRM cost?", "Ours is $99 a month for up to 10 people, with the inventory and deal sheets in it. If a company asks for a demo before it'll say a price, ask for the total in the second year, not the first month."),
   ("What CRM do most car dealers use?", "We haven't found a count we'd put our name to. Ask two dealers you buy next to at the auction what they pay and what they'd drop. You'll learn more in five minutes than from a list online."),
   ("Will it put my cars on other websites?", "It puts them on a page we host, and there's a live feed your own website can use. It won't post to Marketplace for you. Need a site to feed? See [[/web-design/car-dealer-web-design|websites for car dealers]]."),
-  ("Can I get my cars and customers back out?", "Yes. Owners and sales managers can export both. If you leave, there's no fee for taking your data."),
+  ("Can I get my cars and customers back out?", "Yes. On the Full Suite, owners and sales managers can export both. If you leave, there's no fee for taking your data."),
   ("Does it work for two lots?", "Call us for that. The posted price is for one location.")],
  more=["/software/crm-for-car-dealership", "/software/buy-here-pay-here-software", "/web-design/car-dealer-web-design", "/features/lead-management-software", "/business-phone/crm-with-texting", "/features/crm-migration"],
  close=dict(h="How many cars are waiting on the shop right now?", p="Tell us that and how many people sell for you. We'll call, then send a demo with a few cars like yours on it, one of them stuck in the back."))

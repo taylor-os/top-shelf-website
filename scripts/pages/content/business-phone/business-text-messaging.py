@@ -22,7 +22,7 @@ P = dict(
     ("Then you wait", "The registry says the review of your texts can take 1 to 4 weeks. The carriers decide, so we don't promise a date. Calls work while you wait.")])),
   ("table", dict(h="STOP, and the other words you have to honor.", lede="When somebody opts out, the texts stop. These are federal rules and industry rules as of December 26, 2026.", bg="blue",
    cols=["What the rule says", "What to do about it"],
-   rows=[["Words that mean stop", "Stop, quit, end, revoke, opt out, cancel, unsubscribe", "Treat “please don't text me” the same way. You can't hide behind the exact word"],
+   rows=[["Words that mean stop", "Stop, quit, end, revoke, opt out, cancel, unsubscribe", "Treat “please don't text me” the same way"],
          ["How fast", "A reasonable time, 10 business days at the longest", "Do it the same day"],
          ["The goodbye text", "One message to confirm, with no ad in it", "“You won't get more texts from us.” Leave it there"],
          ["Sales hours", "No sales calls or texts before 8 AM or after 9 PM, the customer's time", "Watch out for customers who moved a time zone away"],
@@ -44,7 +44,7 @@ P = dict(
    note="Long texts are counted in parts, so we've called most of these two. A photo counts as three. Go over and each one is 1.5¢, so 500 extra is $7.50. Unused texts don't carry into the next month.")),
   ("story", dict(biz="plumbing", h="Where the texts live.", bg="slate", lede="A shared inbox is most of what separates a business text from a personal one.", steps=[
     ("One thread for each customer", "Calls and texts from the same person sit together. Anyone on the team can see what's been promised.", "Inbox"),
-    ("The routine ones send themselves", "A note that the visit is booked, a reminder the day before, a nudge on an old estimate. Each has an on and off switch.", "Automations"),
+    ("The routine ones send themselves", "A reminder the day before, a nudge on an old estimate, a note about a late bill. Each has an on and off switch. The note that a visit is booked takes one tap.", "Automations"),
     ("It's on the job, too", "Open a customer and you'll find the address, past visits and what they paid beside the messages.", "Customers", "open")])),
   ("calc", dict(h="Texting for a crew of six.", lede="Nobody gets charged per login, so the apprentice can have one.", people=6, on=["phone"])),
  ],

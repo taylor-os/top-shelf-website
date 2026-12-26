@@ -10,7 +10,7 @@ P = dict(
   note="Both companies' own pages, read December 26, 2026. Regular prices. Vagaro had a new-customer deal that day and we left it out.",
   pick=[dict(h="Mindbody, for a class schedule", price="From $79 a month per location", p="Yoga, spin, barre, a big list of teachers. Plan on a term, and on asking sales about the two higher plans."),
         dict(h="Vagaro, for chairs and tables", price="$60 a month for four calendars", p="Hair, nails, brows, skin. Try it for 30 days and cancel whenever you want."),
-        dict(us=True, h="Top Shelf, for a shop with moving parts", price="$99 a month", p="Two renters, three on commission, and a phone nobody can reach. We set it up. No classes.")]),
+        dict(us=True, h="Top Shelf, for a shop with moving parts", price="$99 a month", p="Two renters, three on commission, and a phone nobody can reach. We set it up. The salon setup has no classes.")]),
  body=[
   ("table", dict(h="Find your headcount.", lede="Count the people clients can book. Mindbody is its Starter plan.", us=2,
    cols=["Mindbody", "Vagaro", "Top Shelf"],
@@ -75,7 +75,7 @@ P = dict(
   ("Is Vagaro cheaper than Mindbody?", "Up to five people, yes. From six on, Mindbody Starter is lower, as long as email reminders are enough and you're fine with a term."),
   ("Which one is better for an esthetician?", "Alone, Vagaro at $30, or something cheaper still. With a few of you, Vagaro or GlossGenius. Mindbody starts to earn its price once you add rooms to reserve and a team, and rooms start on its Accelerate plan. We don't book rooms."),
   ("Can I move from Mindbody to Vagaro?", "Yes. You export CSV files from Mindbody, and Vagaro says its team does one free import for businesses coming from other software. Check your Mindbody end date before you pay for both."),
-  ("When is Top Shelf the wrong choice?", "If you sell classes, packages, memberships or gift cards, or if two people share a treatment room. We don't do those. You'd also pay us more than Vagaro at any size up to seven."),
+  ("When is Top Shelf the wrong choice?", "If you sell classes, packages, memberships or gift cards, or if two people share a treatment room. Our salon setup doesn't do those. You'd also pay us more than Vagaro up to seven people, about the same from eight to ten, and more again past ten."),
   ("What do I get from you that they don't list?", "Booth rent that bills itself, a person who builds your menu and loads your clients, and a [[/answering/salon-answering-service|phone line whose AI takes a message]] when every hand is busy. The line is $99 more.")],
  more=["/alternatives/mindbody-pricing", "/alternatives/vagaro-pricing", "/alternatives/vagaro-vs-glossgenius", "/software/spa-software", "/software/massage-booking-software", "/pricing.html"],
  close=dict(h="Classes or chairs?", p="Answer that and we can tell you in two minutes which of the three to buy. If it's classes, expect us to say Mindbody."))

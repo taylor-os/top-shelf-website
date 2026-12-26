@@ -37,12 +37,12 @@ P = dict(
    note="Read December 26, 2026. Card companies charge Vagaro network fees that it passes on: one that varies, and $1.25 a month from Mastercard. Those aren't in our totals. For software alone we're $68 more than Vagaro with its extras. What you'd get for that is a line that answers calls, and somebody to do the setup.",
    src=[("Vagaro card rates", "https://support.vagaro.com/hc/en-us/articles/115000595607-United-States-Credit-Card-Processing-Rates-and-Fees")])),
   ("answer", dict(h="How much does Vagaro cost to use?", ps=[
-    "**$30 a month for one person, $70 for five, and somewhere from $90 to $100 for ten or more.** Then add card fees, which for most salons are the bigger number. In the bill above they're $547.12 out of $677.12.",
+    "**$30 a month for one person, $70 for five, and somewhere from $90 to $100 for ten or more.** Then add card fees, which are the bigger number for a busy salon. In the bill above they're $547.12 out of $677.12.",
     "## How much does Vagaro charge per transaction?",
     "Over $4,000 a month in cards, it's 2.29% + 19¢ in person and a $10 monthly fee. Under that, it's 2.6% + 10¢ and no $10. A card on file, typed in or paid online is 3.5% + 19¢ either way. On a $65 ticket that's $1.68 at the desk or $2.47 from a saved card.",
     "## Which is cheaper, Square or Vagaro?",
     "For this shop, Square Free, at $588.80 with card fees. It leaves out no-show fees and the waitlist. Step up to Square Plus and it's $617.00 against $617.12, so forget the price and choose the calendar you like. We go through both on [[/alternatives/square-vs-vagaro|Square vs Vagaro]]."],
-   box=dict(h="Lines that surprise people", li=["$150 if you took the free card reader and stop processing within 12 months", "Some add-ons bill once more after you turn them off", "Payroll is $34 plus $5 for each employee", "A branded app is $100 a month, and the help center adds a one-time $100 development fee", "QuickBooks is $10. Xero says $30 on one page and $10 on another"]))),
+   box=dict(h="Lines that surprise people", li=["$150 if you took the free card reader and stop processing within 12 months", "Some add-ons bill once more after you turn them off", "Payroll is $34 plus $5 for each employee", "A branded app is $100 a month, and the help center adds a one-time $100 development fee", "QuickBooks is $10. Xero says $30 on one page and $10 on another", "Vera, the AI that answers client messages, is $10"]))),
   ("rows", dict(h="Already on Vagaro? Try these before you leave.", lede="They don't make us a dime. They might save you the trouble of moving.", rows=[
     ("Count calendars, then people", "You pay for people with a bookable calendar. If somebody left in spring and hers is still on, that's $10 a month for an empty column."),
     ("Run cards at the desk when you can", "A saved card costs 79¢ more than a tap on a $65 ticket. Keep it for deposits and no-shows."),

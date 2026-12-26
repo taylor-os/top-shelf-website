@@ -49,7 +49,7 @@ P = dict(
          ["Depreciation they hold back", "$4,200.00", "After the roof is done and they've seen the final bill"],
          ["The homeowner's deductible", "$2,500.00", "From the homeowner, to you"],
          ["**The roof**", "**$15,577.00**", ""]],
-   note="An example with made-up amounts, for a policy that pays full replacement cost. Some policies never pay the held-back part, so the homeowner has to ask their own insurer. Don't offer to cover the deductible. That can get a roofer in legal trouble. Use one invoice, with each check entered as it comes in.")),
+   note="An example with made-up amounts, for a policy that pays full replacement cost. Some policies never pay the held-back part, so the homeowner has to ask their own insurer. Don't offer to cover the deductible. Ask your state's insurance department what the law says where you work. Use one invoice, with each check entered as it comes in.")),
   ("steps", dict(h="Forty roofs to price by Friday.", lede="After a storm the slowest part isn't the ladder. It's the typing at night.", steps=[
     ("One set of prices for everybody", "Your prices per square are in the price book, so the two people you brought on for the season quote the same roof at the same price. If shingles jump that week, an owner or manager changes the item once."),
     ("Repairs out first", "A lifted ridge cap or two pipe boots can be priced and signed at the truck. Get those going while the full roofs wait on adjusters."),
@@ -59,7 +59,7 @@ P = dict(
  faqh="Roofing estimate questions, answered",
  faq=[
   ("How much should a 2000 sq ft roof cost?", "Ask 2,000 square feet of what. A 2,000 foot footprint at 8/12 is 27 squares once you add waste, and at the sample prices above that's $15,577, or about $577 a square. Two thousand feet of actual roof is 20 squares before waste. Your town, your shingle and your number of layers will move it."),
-  ("What is the 25% rule for roofing?", "It's a Florida building code rule about how much of a roof you can repair in 12 months before the rest has to meet current code, with exceptions. If you work somewhere else, call your city's building department before you quote a large repair. They'll tell you what applies on that street."),
+  ("What is the 25% rule for roofing?", "People mean a building code limit: repair more than a set share of the roof and the rest may have to meet current code too. Whether it applies depends on where you work. Call the city's building department before you quote a large repair. They'll tell you what applies on that street."),
   ("Which software is most commonly used for estimating?", "For insurance work, whatever the adjuster uses sets the tone. For retail roofs, many small companies still use a spreadsheet and a price per square. We don't have a survey to quote you."),
   ("Can I show standard and impact-rated shingles together?", "Yes, up to three options on one estimate. Tell them to ask their insurer whether a tougher shingle changes their premium. That's not yours to promise."),
   ("Can AI estimate a roof from photos?", "We can turn on AI that drafts an estimate from photos, as an extra setup. It can't get squares off a picture you took from the driveway, so you put in the measurements and check each line."),

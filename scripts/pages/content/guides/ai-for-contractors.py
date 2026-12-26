@@ -32,7 +32,7 @@ P = dict(
     ("wh", "12:50 PM"), ("us", "Hi Mr. Barnes, Joy at Ridgeway. Omar has the header open and found two rotted studs and wet sheathing next to it. Photos coming."), ("me", "Ugh. How bad"),
     ("us", "It's a day's work. New studs and sheathing before the header goes back: $180 in material and five hours at $85, so $605. Here it is to look over. **View and approve**"),
     ("wh", "1:20 PM"), ("me", "Approved. Glad you caught it"), ("us", "Thank you. It pushes the finish back one day, to Friday.")],
-    list=["Send an add-on estimate from the open job. Once they approve it, it goes on that job.", "Our CRM can draft the text. A person reads it and presses send.", "Photos first, price second. Nobody argues with a picture of rot."])),
+    list=["Send an add-on estimate from the open job. Once they approve it, it goes on that job.", "Our CRM can draft the text. A person reads it and presses send. Texting takes the phone line, $99 a month more.", "Photos first, price second. Nobody argues with a picture of rot."])),
   ("calls", dict(h="A call it can take while you're on a ladder.", lede="This AI answers our phone line, which is $99 a month on top of the CRM. It listens and writes things down. Renee pushes for a number, and it doesn't give one.", bg="blue", biz="Ridgeway Builders", takes=[
    dict(tab="Sunroom", when="2:35 PM", title="Sunroom on the back of a house", lines=[
      ("ai", "Ridgeway Builders, this is the AI assistant. What are you planning?"),
@@ -57,7 +57,7 @@ P = dict(
  faqh="AI on the job, plainly",
  faq=[
   ("Is there a ChatGPT for construction?", "Some construction programs have added their own AI, and plenty of new tools use the name. For scopes, letters and change orders, regular ChatGPT does the job. Before you pay for a “construction” version, ask what it knows that you didn't type in."),
-  ("How to make $10,000 a month using AI?", "AI won't hand it to you. It can help you stop losing work you've already looked at. If one more $20,000 job closes each month because the estimate went out the same night, and you keep half after your costs, there's the $10,000. We made those numbers up. Try it with your last three lost bids."),
+  ("How to make $10,000 a month using AI?", "AI won't hand it to you. It can help you stop losing work you've already looked at. Here's an example with numbers we made up. One more $20,000 job closes because the estimate went out the same night, and you keep 20% after your costs. That's $4,000, not $10,000. Nobody can promise you either one."),
   ("Can AI do a takeoff from plans?", "There are tools sold for it. Ours doesn't. If you try one, run it on a job you've already built and compare it with what you really bought."),
   ("Will clients care that AI wrote it?", "They care if it's wrong or sounds like a brochure. Read it out loud. If you'd never say it on their porch, change it."),
   ("What does the AI in your CRM do?", "It answers calls and takes a message, and it drafts texts for you to send. Both need the phone line, $99 a month more. It can draft estimates from photos if we turn that on. It doesn't quote or set your schedule. The full list is on [[/features/ai-crm-for-small-business|this page]]."),

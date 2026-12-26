@@ -42,7 +42,7 @@ P = dict(
     "Start with the cause. If four people say you never called back, no reply will help until you do. Then call the unhappy ones you can still reach and put it right. You can tell them it's fixed. You can't offer them anything for changing the review.",
     "Then ask everybody, every month. At ten a month, a place with 15 reviews and a bad patch has a different first page by fall.",
     "## Should I pay someone to clear it up?",
-    "Not if they promise removals. If they also offer to add good ones, hang up. Google can hide your reviews, stop new ones for a while and put a public warning on your profile, and the FTC can fine you for fakes."],
+    "Not if they promise removals. If they also offer to add good ones, hang up. Google can hide your reviews, stop new ones for a while and put a public warning on your profile, and under a federal rule, a court can fine a business that knowingly breaks it with fakes."],
    box=dict(no=True, h="Makes it worse", li=["Arguing in the replies", "Naming the customer's address or bill", "Asking friends who never hired you", "A discount for five stars", "Going silent for six months"]))),
   ("table", dict(h="What reputation management costs.", lede="From nothing to a yearly contract. Most one-truck and five-truck companies belong in the top two rows.", bg="night",
    cols=["Price", "What you're paying for"],

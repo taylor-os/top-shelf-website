@@ -10,12 +10,13 @@ P = dict(
  body=[
   ("table", dict(h="Putting it on WordPress, Wix or Squarespace.", bg="slate", lede="A chat is a small piece of code that has to run on every page. We do this part with you. What we need depends on who hosts your site.",
    cols=["Where the code goes", "What to check first"],
-   rows=[["WordPress", "The site's footer, or a plugin that adds code to every page", "On WordPress.com, whether your plan allows plugins or custom code"],
-         ["Wix", "The custom code page in your site's settings", "Whether you're on a paid plan with your own web address"],
-         ["Squarespace", "The code injection page in settings", "Whether your plan includes code injection. Cheaper ones may not"],
+   rows=[["WordPress", "The site's header or footer, through a free plugin that adds code to every page", "On WordPress.com, that you're on a paid plan. Free sites can't add it"],
+         ["Wix", "Custom Code, in your site's settings", "That the site is published and has its own web address connected"],
+         ["Squarespace", "The Code Injection panel", "That you're on Core, Plus or Advanced. Some older plans have it too"],
          ["A site somebody built for you", "The footer file", "Who has the login. Find that out before anything else"],
          ["A site we built", "We do it", "Nothing"]],
-   note="Those menus move around, so go by your builder's own help page if you can't find one. If your plan won't take outside code, you'd have to move up a plan or use a link to a request form. We'll tell you which before you pay us.")),
+   note="Those menus move around, so go by your builder's own help page if you can't find one. If your plan won't take outside code, you'd have to move up a plan or use a link to a request form. We'll tell you which before you pay us. We read the three help pages below on December 26, 2026.",
+   src=[("WordPress.com: adding code", "https://wordpress.com/support/adding-code-to-headers/"), ("Wix: custom code", "https://support.wix.com/en/article/embedding-custom-code-on-your-site"), ("Squarespace: code injection", "https://support.squarespace.com/hc/en-us/articles/205815908-Using-code-injection")])),
   ("steps", dict(h="What happens to a lead at 9 PM.", bg="blue", lede="Most chats on a plumber's site will be from somebody on a couch, after dinner.", steps=[
     ("9:06 PM, it gets the details", "Full name, address with the ZIP, the best cell, what's wrong and which day works. It reads them back and saves only after they say that's right."),
     ("9:09 PM, your office is told", "Everyone who handles requests gets an alert in the app, and the business gets an email. It isn't a text, so nobody's phone buzzes at dinner unless they want it to."),
@@ -49,7 +50,7 @@ P = dict(
  ],
  faqh="Before you put a chat on your site",
  faq=[
-  ("Is chat AI illegal?", "No. Some states have rules about telling people they're talking to a machine, and texting people afterward takes their permission. Ours says it's an AI when asked, and it asks before anyone texts. If you want it said up front, tell us before it goes on. If you're in a licensed trade, check your board's advertising rules."),
+  ("Is chat AI illegal?", "We don't know of a law against having one. Your state may want you to tell people they're talking to a machine, so ask a lawyer about yours. Texting people afterward takes their permission. Ours says it's an AI when asked, and it asks before anyone texts. If you want it said up front, tell us before it goes on. If you're in a licensed trade, check your board's advertising rules."),
   ("Can it book the job?", "No. It takes the day they'd like, and your office sets the time. A chat can't know that Ruben's stuck in Allen until two."),
   ("Will it slow my site down?", "Any chat adds something to load. After it's on, open your homepage on a phone with the Wi-Fi off. If it feels slower, tell us."),
   ("Do I need a new website for it?", "No. If yours is hard to read on a phone, though, fix that first, since that's where most people will open the chat. We build [[/web-design/home-service-web-design|home service websites]] for $499, one time."),

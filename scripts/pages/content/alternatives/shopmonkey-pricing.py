@@ -6,7 +6,8 @@ P = dict(
  hero=dict(kind="app", biz="auto-repair", tab="Texts",
   h1="Shopmonkey pricing, once your whole shop logs in.",
   lede="The three plans come with three, four or five users. Most shops have more people than that, so we did the adding. Shopmonkey runs repair orders and we don't. If you're only paying it for texts and follow-up, though, keep reading.",
-  price="**Our CRM is $99 a month** for up to 10 people. Texts and calls add $99."),
+  price="**Our CRM is $99 a month** for up to 10 people. Texts and calls add $99.",
+  note="Free setup, no contract. The sample's Repairs tab comes with our car dealer setup, so a repair shop wouldn't have it."),
  body=[
   ("table", dict(h="Basic, Clever and Genius at five people and ten.", lede="Extra users are $20 a month each. Yearly prices are shown by the month.", us=3,
    cols=["Basic", "Clever", "Genius", "Top Shelf"],
@@ -40,20 +41,20 @@ P = dict(
   ("story", dict(biz="auto-repair", h="Follow-up, without the $349 add-on.", lede="Here's what our CRM does at Apex, a sample shop. Ignore its repairs board, which belongs to our car dealer setup. We'd build you a board of cars and what each is waiting on.", steps=[
     ("Everyone who owes you an answer", "Alicia's Volvo is waiting on her okay. Priya's Q5 is done and she hasn't come for it. Names on the left, cars next to them.", "Customers"),
     ("Today's calls to make", "Tell Keisha her estimate before anyone turns a wrench. Ask Ed about his balance. Order Shawna's rear pads. Each one has a person and a day.", "Tasks"),
-    ("Paid by text before pickup", "Rhonda paid $684.20 from her phone. Marcus Bell has a link for $438.75 and hasn't opened his wallet yet.", "Payments"),
+    ("Paid from a link before pickup", "Rhonda paid $684.20 from her phone. Marcus Bell has a link for $438.75 and hasn't opened his wallet yet. You make the invoice, copy its pay link and send it.", "Payments"),
     ("The review, while the car still smells clean", "Send your Google link by text or email. You choose who gets it and when.", "Reviews")])),
   ("rows", dict(h="Three lines in Shopmonkey's terms, and one review.", bg="slate", lede="Read December 26, 2026. If you already pay them, start with the first one tonight.", rows=[
     ("Your renewal date is the deadline", "Contracts renew for the same length unless you cancel before that date. A yearly plan you forget about is another year."),
     ("The price can move when it renews", "The terms allow an increase at renewal with 30 days' notice. Watch for that email and ask about it the day it comes."),
     ("Paid is paid", "Fees aren't refunded. Export your customers and history while you still have a login, even if you're only thinking about leaving."),
-    ("What a tech wrote", "An App Store reviewer wrote on July 24, 2025 about inspections or photos disappearing since version 2.0. Ask what's changed, then have your own tech try it for a day.")])),
+    ("What a reviewer wrote", "An App Store reviewer wrote on July 24, 2025 about inspections or photos disappearing since version 2.0. Ask what's changed, then have your own tech try it for a day.")])),
   ("calc", dict(h="Price our side of it.", lede="This is the CRM, the phone line and the website. Your shop software is a separate bill.", people=6, on=["phone"])),
  ],
  faqh="Shopmonkey questions",
  faq=[
   ("Is Shopmonkey free?", "No. Plans start at $239 a month, or $215 a month paid yearly. The pricing page offers a demo, and we didn't see a free trial or a free plan there on December 26, 2026."),
   ("What is the most affordable software for auto repair shops?", "Of the two we've read closely, Tekmetric Start at $199 a month has the lowest printed price, and it doesn't go up with headcount. If you need texting in the shop system, Shopmonkey Basic is lower until you pass 13 people."),
-  ("What are the benefits of using Shopmonkey?", "Texting and email are unlimited on every plan, a phone number and call forwarding are built in, and it says it suits everything from single-bay shops to 100 locations or more. The AI phone add-on has a printed price, which is rare."),
+  ("What are the benefits of using Shopmonkey?", "Texting and email are unlimited on every plan, a phone number and call forwarding are built in, and it says it suits everything from single-bay shops to 100 locations or more. The AI phone add-on has a printed price, and we didn't find one for Tekmetric's."),
   ("How much are extra users on Shopmonkey?", "$20 a month each, past the three, four or five that come with the plan."),
   ("What does it cost to switch to Shopmonkey?", "Moving your data is listed at $500, one time. A card reader is $299 plus $10 a month. Ask if training is included."),
   ("Does Top Shelf do digital inspections?", "No. If a customer needs to see a photo of the worn pad next to an approve button, buy shop software. With our phone line you can text a photo and get a yes back, but it's a conversation, and it isn't a report."),

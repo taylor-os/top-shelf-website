@@ -5,7 +5,7 @@ P = dict(
  desc="Daycare website design for $499, one time. What parents check before they visit, how your Texas inspection record fits in, and what a tour request form should ask.",
  hero=dict(kind="site", site="medical",
   h1="Daycare website design for a parent touring three places.",
-  lede="She goes back to work in seven weeks. She's looking at your site at 11 PM with a baby asleep on her, and she'll visit three places at most. (The sample here is a family clinic. We haven't made a daycare one yet, but the parent reading it is the same.)",
+  lede="She goes back to work in seven weeks. She's looking at your site at 11 PM with a baby asleep on her, and she'll visit three places at most. (The sample here is a family clinic. We haven't made a daycare one, but the parent reading it is the same.)",
   price="**$499, one time.** You own it, and nothing goes to us monthly for the site."),
  body=[
   ("rows", dict(h="Six things she checks before booking a tour.", bg="blue", lede="Miss one and she'll guess, or call the place that answered it.", rows=[

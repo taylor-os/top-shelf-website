@@ -52,7 +52,7 @@ P = dict(
             ])),
         ("table", dict(
             h="In Texas, three trades need more on the page",
-            lede="A blank form from the internet won't have these. If you're licensed, add them to the Word file once and save it as your own.",
+            lede="A blank form from the internet won't have these. Both samples above are licensed work, plumbing and air conditioning, so they'd need them too. If you're licensed, add them to the Word file once and save it as your own.",
             cols=["What has to be on it"],
             rows=[
                 ["Air conditioning and heating", "Company name, address, phone and license number on proposals and invoices, with the state licensing department's notice"],

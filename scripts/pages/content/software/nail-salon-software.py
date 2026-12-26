@@ -26,14 +26,14 @@ P = dict(
     ("1:00, Joy is up next", "Her gel fill is on the desk's screen while the client ahead is still tapping a tip. Card, cash or a saved card, and the next one can sit.", "Checkout", "Tip + Up next")])),
   ("steps", dict(h="A walk-in, on a Saturday that's half booked.", bg="slate", steps=[
     ("She signs herself in", "There's a screen by the door, or she can join from her phone in the parking lot. She's in line for today, behind whoever came first."),
-    ("You keep the promises you made", "Booked clients stay on their tech's calendar. The line fills the gaps. Leave two techs off online booking on Saturdays and the line moves."),
+    ("You keep the promises you made", "Booked clients stay on their tech's calendar. The line fills the gaps. Keep two techs out of online booking and the line moves."),
     ("She waits wherever she likes", "With the phone line on, she gets a text when she's almost up. Without it, call her name like you do now.")])),
   ("rows", dict(h="The small things nail clients notice.", lede="All of this is in the $99.", rows=[
     ("“Same as last time”", "Almond, medium, the milky pink, no drill on the left ring finger. Write it on her name and add a photo of the set. The tech who covers can match it."),
     ("Asking for a tech by name", "She chooses Lena or “anyone” when she books. If you price by level, she sees the senior price before she commits."),
     ("Every other Thursday", "Put her fill in as a standing appointment, every 1 to 12 weeks. She stops calling, and you know that hour is spoken for."),
     ("Hands and feet, two techs", "Say it's a $45 gel manicure by one and a $60 pedicure by another. It's one $105 ticket, and each tech gets credit for her own line."),
-    ("A deposit on the long ones", "Switch deposits on for the two-hour set with art, once card payments are connected. A plain manicure doesn't need one."),
+    ("A deposit on the long ones", "Once card payments are connected, set a deposit as a percent, so the two-hour set asks for more than a plain manicure. Everyone who books online pays it. At the desk, you choose."),
     ("What each tech earned", "Commission, hours and tips by name, ready to print. If a tech rents her table, she has her own login and her own clients. You still pay people yourself.")])),
   ("answer", dict(h="What is the best software for nail salons?", ps=[
     "**The best nail salon software for you depends on how people get to your table.** If most walk in, you want a line and a clear view of who's free. If most book, you want each tech's calendar online. If you sell a wall of polish and gift cards, you want a real register first.",

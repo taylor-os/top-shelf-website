@@ -57,7 +57,7 @@ P = dict(
     ("wh", "Thursday, 4:50 PM"), ("us", "Hi Anita, thanks for the tour, and for holding the dog. Your patio is priced in gravel, pavers and flagstone. **View your estimate**"), ("me", "Wow, big spread. Does gravel get everywhere?"),
     ("us", "Some of it, yes. The steel edge holds most. If you'll have chairs on it every night, I'd look at the pavers."), ("wh", "Sunday, automatic"), ("us", "Hi Anita, checking in on your patio estimate from Cedar & Sod. Any questions?"),
     ("me", "We want pavers. Can we do it before my daughter's graduation?"), ("us", "Tell me the date and I'll look at Ty's days."), ("me", "Signed! May 22")],
-    list=["She sees each total and picks one. No account to make.", "Her deposit link goes out after she signs.", "If she'd wanted steps too, that's an add-on estimate on the same job."])),
+    list=["She sees each total and picks one. No account to make.", "Her deposit link goes out after she signs.", "If she'd wanted steps too, that's an add-on estimate on the same job.", "Texting takes the phone line, $99 a month more. Without it, the estimate goes by email."])),
   ("calc", dict(h="Winter crew or summer crew.", bg="slate", lede="Whoever logs in counts, and it's $99 through ten of them. Three in January and nine in May cost the same.", people=9)),
  ],
  faqh="Landscaping estimate questions",

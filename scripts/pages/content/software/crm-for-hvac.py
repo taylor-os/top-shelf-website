@@ -29,7 +29,7 @@ P = dict(
     ("Tune-up plans that bill themselves", "Turn on memberships and sell a monthly, quarterly or yearly plan. The bill goes out on schedule, and you book the visits when you want them."),
     ("Repair or replace, side by side", "Put up to three options in one estimate, each with its own total. The customer picks one and signs from the link."),
     ("Two-day installs next to 40-minute calls", "A change-out can fill your installers' rows while your service techs keep moving through theirs. More on that on the [[/software/hvac-dispatch-software|dispatch page]]."),
-    ("Techs see their own jobs", "You choose who sees prices, who can take a card and who can change the schedule."),
+    ("Techs see their own jobs", "Prices show on the job, and your costs only show to people you allow. You choose who can take a card and who can change the schedule."),
     ("Calls in the same app", "Add a [[/answering/hvac-answering-service|phone line that answers when you can't]] and every call lands on the customer's record."),
     ("Your list comes over with you", "Send us the spreadsheet or an export from what you use now. We load it for free.")])),
   ("calc", dict(h="What it costs for your shop.", lede="You pay by team size, so adding a tech in May doesn't change the bill until you pass 10 people.", people=6)),

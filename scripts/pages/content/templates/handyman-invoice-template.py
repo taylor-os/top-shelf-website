@@ -13,7 +13,7 @@ P = dict(
             fields=[("Bill to", "Lorna Pike, (469) 555-0182"), ("Date of visit", "Friday, September 18"), ("Address", "915 Larch Street, Garland"), ("Time in and out", "9:00 AM to 12:15 PM, then flat jobs"), ("Last visit", "April, fence and gutters"), ("Payment due", "Today")],
             cols=("Jobs and materials", "Hours or how many", "Price each"),
             rows=[("Two-hour visit: closet door, stair rail, gate latch", "1", "160.00"), ("Extra time: pantry shelf, squeaky step, hours", "1.25", "80.00"), ("Hang blinds, flat price per window", "4", "25.00"), ("Drywall patch, sanded and primed, flat", "2", "55.00"), ("Weather strip for the front door", "1", "24.60"), ("Hinges, screws and latch", "1", "31.15"), ("Regular customer discount", "1", "-20.00")],
-            notes=[("What got done", "All seven jobs on your list, plus the front door draft. Patches are primed and ready for your paint."), ("Didn't get to", "Attic ladder. The hinge has to be ordered, about $30."), ("Worth a look before winter", "Back fence, third post from the gate, is starting to lean.")],
+            notes=[("What got done", "Seven jobs on your list, plus the front door draft. Patches are primed and ready for your paint."), ("Didn't get to", "Attic ladder. The hinge has to be ordered, about $30."), ("Worth a look before winter", "Back fence, third post from the gate, is starting to lean.")],
             sign=["Customer signature and date", "Handyman signature and date"],
             foot="Thank you. If something I fixed isn't right, call me before you call anyone else.")),
     body=[
@@ -67,8 +67,8 @@ P = dict(
             lede="Tri-County is a made-up repair company with three techs. A one-truck setup has the same screens. We don't have a ready-made handyman version, so we fit it to your work with you, at the same $99.",
             biz="maintenance",
             steps=[
-                ("Small jobs, back to back", "A door closer, lamps, a gate motor. Tomorrow already has a carpet seam at 8 and paint touch-up at 1.", "Work orders", "Today:5 + Tomorrow"),
-                ("Bills the size of yours", "Hood light $119, playground latch $148, cabinet hinges $226. The latch is overdue, so its one reminder has gone out.", "Invoices"),
+                ("Small jobs, back to back", "A door closer and some shelves that pulled loose. The ballast on that list is an electrician's job, so leave that kind off yours. Tomorrow already has a carpet seam at 8 and paint touch-up at 1.", "Work orders", "Today:5 + Tomorrow"),
+                ("Bills the size of yours", "Door rehang $264, playground latch $148, cabinet hinges $226. The latch is overdue, so its one reminder has gone out.", "Invoices"),
                 ("Old customers, new photos", "Who to ask for, which door to use before 7, and the photos from last time. You wrote it down once.", "Customers", "open"),
             ])),
     ],

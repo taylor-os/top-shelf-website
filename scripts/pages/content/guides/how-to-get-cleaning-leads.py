@@ -49,7 +49,7 @@ P = dict(
     ("How to get in, and what to skip", "Door code 4471. Alarm by the coat rack. Keep the study shut because of the cat. Don't touch the office desk. It's on Colette's page, so a new person knows it too.", "Customers", "open"),
     ("Every kind of price in one list", "An office at $1,358.54 a month, a move-out at $454.65, a first clean at $373.46. The office already got its follow-up.", "Estimates")])),
   ("rows", dict(h="Set these up before the tenth regular.", lede="At nine houses you can remember it all. At fifteen you'll send somebody to the wrong door.", rows=[
-    ("A list for each kind of clean", "Regular, first time, move-out. Write each once and it's copied onto the job. Add that home's own odd rule, like the study door."),
+    ("One checklist, copied onto every clean", "Write your regular list once and each new clean starts with it. For a first clean or a move-out, add the extra lines on that job. Same for a home's odd rule, like the study door."),
     ("A plan that bills by the month", "You can turn on plans that bill monthly, quarterly or yearly. The visits don't put themselves on the calendar, though. Somebody still books each one."),
     ("Both people on the job", "Assign two or three names to a visit. There's no saved team you can pick in one tap."),
     ("Where each client came from", "Mark it the day they call. In six months you'll know if it was the neighbor cards or the ads.")])),
@@ -58,10 +58,10 @@ P = dict(
  faq=[
   ("How do I find clients for cleaning?", "Ask the ones you've got, then the houses on either side of them. After that it's Google, small offices and property managers. If you're brand new, clean for two people you know at a fair price and ask each for a review."),
   ("How do I get cleaning clients quickly?", "Tonight: ten messages. Tomorrow: two offices, in person. This week: get your Google listing verified, which can take a few days by itself. Ads are faster still if you can answer every call."),
-  ("How do I get leads for free?", "Steps one to four on this page cost nothing but time. The neighbor cards do the most for you, because a second house on the same street saves a drive."),
+  ("How do I get leads for free?", "Steps one to four on this page cost time and maybe a few printed cards. The neighbor cards do the most for you, because a second house on the same street saves a drive."),
   ("Should I buy cleaning leads?", "Buy a few and count. Ask what you get back for a wrong number, and whether three other cleaners got the same name. If two regulars don't come out of the first month, stop."),
-  ("Can I text everybody who ever called me?", "Not with a sale. Federal rules want written permission before promotional texts, and sales texts have to stay between 8 a.m. and 9 p.m. where they live. The notes on this page are written to one person you already know. Before you text a whole list, ask an attorney."),
+  ("Can I text everybody who ever called me?", "Not with a sale. The phone industry's own rules want written permission before promotional texts, and federal rules keep sales texts between 8 a.m. and 9 p.m. where the person lives. Send the first set of notes on this page to people you know, one at a time. Use the office and rental ones by email or in person. Before you text a whole list, ask an attorney."),
   ("What if I can't answer while I'm cleaning?", "Call back at lunch, the same day. If that isn't working, our [[/answering/home-services-answering-service|AI receptionist]] can take the message, on a phone line that's $99 more a month. It won't give a price or set a day."),
-  ("Do you have software made for cleaners?", "We take our home service CRM and set it up for cleaning before you start: your lists, your door-code fields, your teams. See [[/software/cleaning-business-software|cleaning business software]].")],
+  ("Do you have software made for cleaners?", "We take our home service CRM and set it up for cleaning before you start: your checklist, your door codes, your people. See [[/software/cleaning-business-software|cleaning business software]].")],
  more=["/software/cleaning-business-software", "/templates/cleaning-estimate-template", "/guides/how-to-get-more-google-reviews", "/web-design/local-business-website", "/software/janitorial-software", "/features/automated-review-requests"],
  close=dict(h="How many of your clients came once?", p="Bring us that list. We'll load it for free, call you, and send a demo set up for cleaning so you can start with the people who already let you in."))

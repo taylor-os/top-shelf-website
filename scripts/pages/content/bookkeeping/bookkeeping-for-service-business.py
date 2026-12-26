@@ -10,7 +10,7 @@ P = dict(
  body=[
   ("rows", dict(h="Your 20 minutes, in order.", bg="slate", lede="Pick a time you're already sitting down. Friday with a sandwich is good.", rows=[
     ("Minutes 1 to 4: who hasn't paid", "Open the unpaid invoices. In the sample above, it's three people and $1,247.50. Call the oldest one. Don't start with the easy one."),
-    ("Minutes 5 to 8: anything not billed", "Go down this week's finished jobs and check that each has an invoice. Finishing a job doesn't make one appear in your books. Somebody has to write the bill."),
+    ("Minutes 5 to 8: anything not billed", "Go down this week's finished jobs and check that each has an invoice. In our CRM the finished job drafts the bill, but it isn't out the door until somebody checks it and sends it."),
     ("Minutes 9 to 15: the bank", "Bring in this week's transactions. Say what each one was. Fuel, parts, insurance, a customer's payment. A week is maybe 30 lines. A year is 1,500 and you won't remember any of them."),
     ("Minutes 16 to 20: receipts", "Approve the photos from the week. If there's a charge with no receipt, text whoever had the card while they still remember buying it.")])),
   ("shot", dict(h="Six payments went in. The bank shows one.", bg="blue", lede="This is where people get stuck. Customers paid $264.50, $389, $412.25, $189, $318 and $270, and the bank says $1,842.75. LedgerPro shows you the six behind the one, so you match it and move on. Two lines here still need a look.",
@@ -42,10 +42,10 @@ P = dict(
  faqh="Owners who do their own books ask",
  faq=[
   ("How do I do my own bookkeeping for my small business?", "Open a business bank account and use it for everything. Record each dollar in and out, give it a category, and match the total to the bank every month. That's all bookkeeping is. The weekly routine above keeps it small enough to do."),
-  ("Can ChatGPT do my bookkeeping for me?", "No. It can suggest a category for a strange charge or explain what “accounts receivable” means. It can't see your bank, it can add things up wrong, and it has no memory of your truck loan. Don't paste in account numbers."),
-  ("Do jobs from the CRM show up in the books?", "A job by itself doesn't. Somebody makes the invoice first. LedgerPro has a feed for CRM invoices and payments, so ask us on the call what it covers for your trade, and have us show it to you."),
+  ("Can ChatGPT do my bookkeeping for me?", "No. It can suggest a category for a strange charge or explain what “accounts receivable” means. It doesn't keep a set of books, it can add things up wrong, and it won't know about your truck loan unless you tell it. Don't paste in account numbers."),
+  ("Do jobs from the CRM show up in the books?", "The invoice does, not the job itself. On a home service account we can turn on a feed that sends your CRM invoices, payments and refunds to LedgerPro. Receipts and bank lines you still handle in LedgerPro. Have us show it to you before you buy."),
   ("Cash or accrual?", "Ask your tax person before you start, and do what they say. In short, cash counts money when it moves, and accrual counts it when you've earned it. Switching later is a nuisance."),
-  ("What's the difference between a bookkeeper and an accountant?", "A bookkeeper keeps the record right all year. An accountant or tax preparer uses that record to file and give advice. The cleaner the first one is, the less you pay the second."),
+  ("What's the difference between a bookkeeper and an accountant?", "A bookkeeper keeps the record right all year. An accountant or tax preparer uses that record to file and give advice. The cleaner the first one is, the less the second has to untangle."),
   ("I'm a year behind. Where do I start?", "With this month. Get this month right and keep it right. Then work backward one month at a time, or pay someone to do the old ones. Our setup loads your customer list, not last year's books."),
   ("Can I keep QuickBooks and use your CRM?", "Yes. They don't talk to each other, so you'd type totals across once a week. Our [[/alternatives/quickbooks-alternative|QuickBooks page]] works out when that's cheaper than LedgerPro.")],
  more=["/bookkeeping/bookkeeping-software-for-small-business", "/alternatives/quickbooks-alternative", "/features/invoice-reminder", "/features/crm-with-invoicing", "/alternatives/jobber-vs-quickbooks", "/software/home-service-crm"],

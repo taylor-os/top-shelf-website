@@ -1,4 +1,4 @@
-P = dict(
+P = dict(hold=True,
  area="McKinney, Texas", acc="196 164 128", want="website", nav="McKinney web design",
  hub="For McKinney showrooms, shops and trades, from the old square to the far end of 380.",
  title="McKinney Web Design for Shops Worth the Drive | Top Shelf",

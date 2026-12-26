@@ -51,10 +51,10 @@ P = dict(
     "## When a live service fits better",
     "If warranty companies send you most of your work, they may want a slot on the calendar before they hang up. An AI that takes messages can't give them one."],
    box=dict(h="Known before the truck leaves", li=["Brand, and most of the model number", "What it does, and what it stopped doing", "How old it is", "Gas or electric, if they say", "Who they think is paying", "When they're home"]))),
-  ("story", dict(biz="maintenance", h="The part first. Then the time.", lede="This sample is a building repair company with a cafe on the phone. Swap the cooler for a dryer and the order of things is the same.", steps=[
-    ("44 degrees, said out loud", "The cafe's walk-in door isn't sealing. Paul can answer with a part and a time together: Ike, at noon, with the gasket.", "Inbox"),
-    ("Noon gives Ike a morning", "He has a dental office at 7:00 and a bookstore at 9:30. The gasket job is third in his row, so there's time to go get it.", "Schedule"),
-    ("The price they said yes to", "Door gasket and hinge, $386, approved from a link. In yours, parts and labor come out of [[/features/price-book-software|the price book]].", "Estimates", "Recently approved")])),
+  ("story", dict(biz="appliance", h="The part first. Then the time.", lede="Redbird Appliance Repair is a sample company with three techs. Its office works in that order, and you can click through how.", steps=[
+    ("He gave the brand. She wants the tag", "Gordon's Bosch dishwasher leaks at the bottom of the door. The AI wrote that down at 8:26 PM. Lucia offers Walt at 9 tomorrow and asks for a photo of the tag inside the door.", "Inbox"),
+    ("Booked because the part is in", "Noor's washer bearing sits third in Cassie's row, at 12:30. The words “part is in” are right there in the job, so nobody has to ask.", "Schedule"),
+    ("The price they said yes to", "Noor's bearing and seal, $465. The preschool's freezer fan motor, $328. In yours, parts and labor come out of [[/features/price-book-software|the price book]].", "Estimates", "Recently approved")])),
   ("table", dict(h="“It's under warranty.” Whose?", lede="Callers use one word for five different things. Sort it out on the call back and nobody argues in a kitchen.", bg="brown",
    cols=["Ask on the call back", "Who you'd likely bill"],
    rows=[["“It's not even a year old”", "The purchase date, and the brand", "The maker, if you do its warranty work"],

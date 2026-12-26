@@ -94,7 +94,7 @@ P = dict(
         ("When should I send the reminder?", "The day before, while there's still time to fill the slot. Add a short one two hours ahead if your visits are quick and people run late. Keep them inside normal hours. Nobody confirms anything at 6 in the morning."),
         ("What do I say when they cancel late?", "Say thanks for telling you, then offer the next time. If you charge for late changes, that belongs in the booking message, not in a surprise afterward."),
         ("Can Top Shelf send reminders for a dental or law office?", "Not automatically. That works for salons, spas, barbers and home services. An office can use the line to text by hand with the messages up top, and that may be plenty for ten visits a day."),
-        ("Do the replies come to me?", "On our line, yes. They land in one thread for each customer that your whole team can see. [[/business-phone/two-way-texting|Here's how two-way texting works]]."),
+        ("Do the replies come to me?", "On our line, yes. They land in one thread for each customer that your whole team can see. In our automatic reminders, ask for a C instead of a YES. A reply of C marks the visit confirmed for you. [[/business-phone/two-way-texting|Here's how two-way texting works]]."),
     ],
     more=["/features/appointment-reminder-software", "/business-phone/two-way-texting", "/business-phone/business-text-messaging", "/templates/business-voicemail-greeting", "/software/hair-salon-software", "/features/crm-with-scheduling"],
     dig="Fewer empty slots",

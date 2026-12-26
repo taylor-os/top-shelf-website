@@ -37,9 +37,9 @@ P = dict(
          ["$350 correction", "$100, where it caps", "$70.00", "$30, where it caps", "$0"]],
    note="Read December 26, 2026. Fresha's fee is 20% and never under $6. Mindbody's is 20% and never over $30. A $9 fee on a guy who comes back every two weeks is nothing. A $25.50 fee on somebody who was coming anyway is the part that hurts.",
    src=[("Mindbody pricing", "https://www.mindbodyonline.com/business/pricing")])),
-  ("rows", dict(h="Three barbers' gripes, and an old one.", lede="Single reviews, linked under the four-chair table. We'd want you to check each against your own account.", rows=[
+  ("rows", dict(h="Three gripes from providers, and an old one.", lede="Single reviews, linked under the four-chair table. We'd want you to check each against your own account.", rows=[
     ("Charged for his own client", "On PissedConsumer in July 2026, a barber said Boost billed him for people it hadn't sent. Pull last month's Boost charges and see how many names you already knew."),
-    ("The claim got turned down", "An App Store review from November said clients who used his own link could end up counted as Boost clients, and that Booksy decides the dispute. Keep a screenshot of where each one came from."),
+    ("Booksy decides the claim", "An App Store review from November said clients who used his own link could end up counted as Boost clients, and that it's up to Booksy to approve or deny a claim. Keep a screenshot of where each one came from."),
     ("Payouts held", "One provider wrote on SmartCustomer in December 2024 that payments were withheld after a chargeback. Every processor has rules on this. Ask for them in writing, ours too."),
     ("Slow loading", "Two Google Play reviews, from 2020 and 2021, complained of connection errors. That's a long time ago in app years, so give it little weight.")])),
   ("table", dict(h="A four-chair barbershop, the whole month.", lede="420 cuts at $42 is $17,640, run through each company's reader.", us=3,
@@ -52,10 +52,10 @@ P = dict(
          ["Deposit up front", "Not on the pages we read", "$10 a month, in the cart add-on", "Not called out", "Yes, once cards are connected"],
          ["Cut of a new client", "30% up to $100, Boost only", "None that we read", "None that we read", "None"],
          ["Same-day line for walk-ins", "Not on the pages we read", "Not on the pages we read", "Not on the page we read", "Yes, with a check-in screen"]],
-   note="Read December 26, 2026, before tax. At four chairs we save you nothing next to Booksy. Look here if walk-ins or rent are the problem, or if two more chairs are coming.",
+   note="Read December 26, 2026, before tax. Vagaro also passes on some card network fees, which aren't in here. At four chairs we save you nothing next to Booksy. Look here if walk-ins or rent are the problem, or if two more chairs are coming.",
    src=[("Booksy features", "https://biz.booksy.com/features"), ("Vagaro card rates", "https://support.vagaro.com/hc/en-us/articles/115000595607-United-States-Credit-Card-Processing-Rates-and-Fees"), ("Vagaro pricing", "https://www.vagaro.com/pro/pricing"), ("Booksy on PissedConsumer", "https://booksy.pissedconsumer.com/review.html"), ("Booksy app reviews", "https://apps.apple.com/us/app/booksy-biz-for-businesses/id725335996?see-all=reviews&platform=iphone"), ("Booksy on SmartCustomer", "https://www.smartcustomer.com/reviews/booksy.com"), ("Booksy on Google Play", "https://play.google.com/store/apps/details?hl=en_US&gl=US&id=net.booksy.business")])),
   ("steps", dict(h="Your clients, out of Booksy and in with us.", steps=[
-    ("Ask for them, today", "Booksy has you write to its support team at info.us@booksy.com for a copy of your list with contact details. Send that email before you mention leaving. It's yours to have either way."),
+    ("Ask for them, today", "Booksy has you write to its support team at info.us@booksy.com for a copy of your list with contact details. Send that email before you cancel anything, and open the file to check it."),
     ("Forward what they send", "We load the names and numbers for free. Then your services, lengths, prices and each barber's hours. If a barber rents, his clients go under his own login."),
     ("Tell people where to book now", "Text or say it at the chair: “New link, same me.” Turn Boost off, finish what's booked there, then cancel. Booksy is month to month, so there's no term to wait out.")])),
   ("story", dict(biz="salon-spa", bg="slate", h="The register, the book and the overdue list.", lede="Our sample is a salon called Lumen Wellness, which isn't real. The barbershop setup has these three screens as well, plus the walk-in line.", steps=[
@@ -68,7 +68,7 @@ P = dict(
   ("Who are Booksy's competitors?", "Vagaro, Fresha, GlossGenius and Square Appointments are the ones with prices on this page. Fresha and Vagaro are the closest, because they also put you in front of people who are searching."),
   ("Does Booksy take a percentage?", "Only with Boost on, and only once per new client: 30% of the first visit, up to $100. Without Boost there's no commission. Card fees are separate, 2.49% + 10¢ on its reader."),
   ("Can I turn Boost off and stay?", "Yes, and try that first. You keep the calendar, the free reminders and your reviews, and pay only for the seats. If it goes quiet, you've learned what Boost was worth."),
-  ("Do my Booksy reviews come with me?", "No. They live on your Booksy profile. We don't bring them over. After each paid visit our CRM asks the client for a review at your own Google link, so the next ones are somewhere you control."),
+  ("Do my Booksy reviews come with me?", "No. They live on your Booksy profile. We don't bring them over. After a paid visit our CRM asks the client for a review at your own Google link, once your texting or email is connected, so the next ones are somewhere you control."),
   ("Do you have a barber version?", "Yes, with the walk-in line on from the first day. It's on our [[/software/barber-shop-software|barber shop software page]], with five and ten chairs priced."),
   ("Do my clients need to download anything?", "No. Your Booksy alternative is a link. They tap it, choose a barber and an open time, and that's it. Put it in your bio where the Booksy link was."),
   ("Who answers the phone while I'm cutting?", "With the phone line, an AI takes the name, the number and what they want, and you call back between heads. It doesn't put them in the book. Booksy's own AI receptionist was still in beta when we read its page.")],

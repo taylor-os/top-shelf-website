@@ -19,7 +19,7 @@ P = dict(
          ["Microsoft 365 Copilot Business", "People who live in Word, Excel and Outlook", "$25.20 a person by the month, $21 paid yearly", "Office isn't included in that. Microsoft says answers “can sound polished and still be wrong”"],
          ["Grammarly", "Catching mistakes in what you wrote yourself", "Free. Pro $30 by the month, $144 by the year", "100 AI prompts a month on the free plan"],
          ["Otter", "Writing up meetings and talks", "Free. Pro $16.99, Business $30 a person", "The free plan stops at 30 minutes per conversation"],
-         ["Fireflies", "Notes from video calls", "Free. Pro $18, Business $29 a person", "Free storage is 400 minutes for the whole team, ever, not per month"],
+         ["Fireflies", "Notes from video calls", "Free. Pro $18, Business $29 a person", "Free storage is 400 minutes in total for the whole team, not 400 a month"],
          ["Zapier", "Moving information between apps", "Free. Professional from $29.99, Team from $103.50", "Free only does two-step jobs and checks every 15 minutes"],
          ["Perplexity", "Looking something up with the sources shown", "Free. Pro $20 a month, or $17 paid yearly", "Three of its deeper searches a day on the free plan"],
          ["Top Shelf (ours)", "Answering calls, drafting texts to customers", "$198 a month for up to 10 people: CRM plus phone line", "The AI won't book, quote or transfer. English only on calls. No use to you if you just want help writing"]],
@@ -57,10 +57,10 @@ P = dict(
  faq=[
   ("What is the best free AI tool for a small business?", "One of the big chat tools on its free plan. ChatGPT, Claude and Perplexity all have one. The free limits are real, though, so don't build your whole day on it."),
   ("Did you test these?", "No. We read each maker's own price page on December 26, 2026, plus their help pages for the weak spots. If a list says “tested,” look for what they tested and how."),
-  ("Is ChatGPT enough on its own?", "For writing, yes. It won't pick up your phone, and it won't remember who owes you money unless you tell it each time."),
+  ("Is ChatGPT enough on its own?", "For writing, yes. It won't pick up your phone, and it won't know who owes you money unless you tell it."),
   ("Which AI should I use for my trade?", "The tools are the same, but the prompts and the risks change. We've written it out for [[/guides/ai-for-contractors|contractors]], [[/guides/ai-for-plumbers|plumbers]], [[/guides/ai-for-electricians|electricians]] and [[/guides/ai-for-real-estate-agents|real estate agents]]."),
   ("Why is your own product on the list?", "Because answering the phone is a chore AI can help with, and we make one that does it. It costs more than the rest and does a different job. If your phone doesn't ring much, skip it."),
-  ("Can AI do my bookkeeping?", "It can explain a term or sort a list of expenses for you to check. It can't see your bank. Read [[/bookkeeping/bookkeeping-for-service-business|how to keep the books in 20 minutes a week]]."),
+  ("Can AI do my bookkeeping?", "It can explain a term or sort a list of expenses for you to check. It doesn't keep a set of books or match them to the bank each month. Read [[/bookkeeping/bookkeeping-for-service-business|how to keep the books in 20 minutes a week]]."),
   ("How often do these prices change?", "Often. Some had sales running the day we looked. Open the maker's page before you decide.")],
  more=["/features/ai-crm-for-small-business", "/business-phone/ai-receptionist-cost", "/features/ai-chatbot-for-small-business", "/guides/ai-for-home-services", "/guides/ai-for-contractors", "/guides/do-i-need-a-crm"],
- close=dict(h="Tell us the chore you hate.", p="If a $20 chat tool will fix it, that's what we'll say. If it's the phone or the follow-up, we'll send you a demo and you can call the AI yourself."))
+ close=dict(h="Tell us the chore you hate.", p="If a $20 chat tool will fix it, that's what we'll say. If it's the phone or the follow-up, we'll send you a demo."))

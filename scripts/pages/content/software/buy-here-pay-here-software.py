@@ -1,4 +1,4 @@
-P = dict(
+P = dict(hold=True,
  trade="dealer", acc="226 172 92", want="crm", nav="Buy here pay here software",
  hub="Who owes you today, who broke a promise, and what the software leaves for you to do by hand.",
  title="Buy Here Pay Here Software for Small Lots | Top Shelf",

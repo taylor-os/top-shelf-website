@@ -63,7 +63,7 @@ P = dict(
             h="Getting back to that house next spring",
             bg="brown",
             steps=[
-                ("Tag it while you're there", "Finish the job, add a tag like “spring wash” or “leaves by October.” It takes a few seconds, and you won't do it later."),
+                ("Tag it while you're there", "Finish the job, then tag the customer “spring wash” or “leaves by October.” It takes a few seconds, and you won't do it later."),
                 ("Write to the tag, not the whole list", "When the pollen's down, send everyone with that tag one message, up to 1,000 people. By email it's in the $99. By text it takes the phone line, $99 more."),
                 ("Offer the same price for the same work", "Their footage and last year's total are on the record. “Same as last April, $405 plus tax, want a week?” is the easiest quote you'll write all year."),
             ])),
@@ -77,7 +77,7 @@ P = dict(
         ("Can I use this for window cleaning or gutters?", "Yes. Count panes for glass and feet for gutters. If windows are most of your work, look at our [[/software/window-cleaning-crm|window cleaning CRM]] page."),
         ("What about roofs and soft washing?", "Give a roof its own line and write “low pressure” on it, so the customer knows you won't be blasting shingles. Same for stucco and old brick."),
         ("Do I need to say where the water goes?", "Ask your city before you wash a parking lot or anything with oil on it. Some have rules about wash water and storm drains, and it's better on your estimate than on a fine."),
-        ("Will the CRM remind customers when a year's gone by?", "Not by itself. It doesn't count the months since a visit. You tag the job, then message that tag when the season comes. More on what it does for the trade is under [[/software/pressure-washing-software|pressure washing software]]."),
+        ("Will the CRM remind customers when a year's gone by?", "Not by itself. It doesn't count the months since a visit. You tag the customer, then message that tag when the season comes. More on what it does for the trade is under [[/software/pressure-washing-software|pressure washing software]]."),
     ],
     more=["/software/pressure-washing-software", "/software/window-cleaning-crm", "/templates/cleaning-estimate-template", "/templates/landscaping-estimate-template", "/features/quoting-software", "/web-design/home-service-web-design"],
     dig="More for washing and exterior crews",

@@ -1,4 +1,4 @@
-P = dict(
+P = dict(hold=True,
  area="Richardson, Texas", acc="128 196 190", want="website", nav="Richardson web design",
  hub="For Richardson offices and shops whose customers check every detail before they call.",
  title="Richardson Web Design That Answers Everything | Top Shelf",
@@ -8,7 +8,7 @@ P = dict(
   lede="This is the Telecom Corridor, with UT Dallas up the road. A lot of your customers check details for a living, and they'll read your whole page before they ring you. We build sites that hold up to that.",
   price="**$499 one time** for an office or shop of any kind. You own it outright."),
  body=[
-  ("story", dict(site="richardson", h="First week of school, and the board's a blur.", lede="Clearwater Eye Care is a sample office. We made up the name, the hours and the phone number. The visitor is a parent with a note from the teacher.", steps=[
+  ("story", dict(site="richardson", h="First week of school, and the board's a blur.", lede="Clearwater Eye Care is a sample office. We made up the name and the phone number. The visitor is a parent with a note from the teacher.", steps=[
     ("The note from school, answered", "“See the board from the back row.” Under it, kids and grown-ups are both mentioned, so a parent knows this isn't the wrong kind of office.", "[data-sec=hero]"),
     ("When will the glasses be ready?", "Most lenses take five to seven days. It says “most,” which a careful reader will notice and trust.", "[data-sec=strip]"),
     ("What happens in the room", "About 40 minutes for an exam. For kids, no reading required. That one line gets a shy five-year-old through the door.", "[data-sec=services]"),

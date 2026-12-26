@@ -50,7 +50,7 @@ P = dict(
   ("What are the top 3 CRM tools?", "The names you'll hear most are Salesforce, HubSpot and Pipedrive, and all three lean toward sales teams. We put a few of them side by side, with prices for 1 to 25 people, on [[/features/crm-for-small-business|CRM for small business]]."),
   ("I searched for customer support software. Is this it?", "Probably not. Support software gives every complaint a ticket and tracks it until it's closed. This keeps the customer, and the calls and visits belong to them. If you answer hundreds of product questions a day, you want tickets."),
   ("Do I have to clean the list first?", "No. Cut the people you'd never want back, then send it. We'd rather sort a messy file than wait three weeks for a tidy one. The day-by-day version is in [[/features/crm-migration|CRM migration]]."),
-  ("Can I load another list next year?", "Home service owners and managers can load a CSV file themselves. Everyone else sends it to us. Either way, customers you already have are skipped."),
+  ("Can I load another list next year?", "Home service and real estate owners and managers can load a CSV file themselves, up to 5,000 rows at a time. For most other businesses, you send it to us. Either way, customers you already have are skipped."),
   ("Who can see all of it?", "You decide. A technician can be limited to the customers on his own jobs, while the office sees everybody."),
   ("Can I get my list back out?", "Yes. If you leave, your data goes with you and we don't charge for it. There's no contract, so 30 days' notice does it.")],
  more=["/features/crm-migration", "/guides/do-i-need-a-crm", "/features/best-simple-crm", "/features/custom-crm", "/features/crm-for-small-business", "/software/contractor-crm"],

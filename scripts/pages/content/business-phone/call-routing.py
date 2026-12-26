@@ -12,7 +12,7 @@ P = dict(
         dict(h="Two departments", price="One key each, and each backs up the other", p="Sales and repairs, new work and service. It takes a short menu, and a rule for when one side is out.")]),
  body=[
   ("steps", dict(h="Map 1: one owner, one cell.", bg="blue", lede="Say you clean gutters alone. Your business number rings your cell, and callers never see the cell's number.", steps=[
-    ("Ring your cell for 20 seconds", "Shorter is better here. Let it ring too long and your cell's own voicemail grabs the call, and the caller hears you say “hey, it's Rick” with no company name."),
+    ("Ring your cell for 20 seconds", "Shorter is better here, because the caller hears all of it. You press 1 to take the call, so your cell's own voicemail can't grab it and play “hey, it's Rick” with no company name."),
     ("No answer? Take a message", "The AI asks their name, what they need, the best number and a good time to call. Or use plain voicemail, which comes to you typed out."),
     ("Make a task out of it", "The message becomes a call to return with a name on it. If you're honest with yourself about sticky notes, this is the step you're paying for.")])),
   ("table", dict(h="Map 2: an office and a field crew.", lede="Brightpath Electric is a sample. Neil runs the office. Diego and Hannah are in vans. Marcus is still learning, so he isn't on the list.", bg="brown",
@@ -29,9 +29,9 @@ P = dict(
    rows=[["Rings first", "Brent, who does inspections", "Carla, who does estimates", "Trish in the office"],
          ["If they're busy", "Trish", "Trish", "Brent and Carla together"],
          ["If she is too", "The AI takes a message", "The AI takes a message", "The AI takes a message"],
-         ["Who gets the alert", "Brent and Trish", "Carla and Trish", "Trish"],
+         ["Who gets the AI's alert", "Everyone on your alert list", "The same people", "The same people"],
          ["When somebody's off", "Skip Brent, start with Trish", "Skip Carla, start with Trish", "No change"]],
-   note="Trish backs up both sides, so she shouldn't be first on either one. Need words for the menu? Copy them from [[/business-phone/auto-attendant|our auto attendant scripts]].")),
+   note="Trish backs up both sides, so she shouldn't be first on either one. If each key should alert different people, end it on its own voicemail box. Need words for the menu? Copy them from [[/business-phone/auto-attendant|our auto attendant scripts]].")),
   ("answer", dict(h="What does call routing mean?", ps=[
     "It's the list of rules your phone line follows between the first ring and the last one. Who rings, in what order, at what hours, and what the caller gets if everybody's busy.",
     "## What is a ring group?",
