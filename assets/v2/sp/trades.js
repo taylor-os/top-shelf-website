@@ -23,7 +23,7 @@ function mk(slug,o){
  Estimates:{sub:`<b>${E.length} open</b> · ${sum(E)} waiting on customers`,btn:'New estimate',l:[{t:'Waiting on customers',n:E.length,rows:E.map(r=>`@|${r[0]}|${r[1]}|${r[2]}|${r[3]}`)},{t:'Recently approved',rows:o.won.map(r=>'@|'+r)}],
   r:[{t:E[0][0],kv:o.lines},{note:'Sent by text Friday. An automatic follow-up went out Monday.'}]},
  Invoices:{sub:'Reminders go out automatically',btn:'New invoice',k:[`Unpaid|${sum(un)}|${un.length} invoices|a`,`Paid this week|${sum(pd)}|${pd.length} invoices|g`],b:[{tbl:{h:['Customer','Work','Status','Amount'],r:o.inv}}]},
- Reviews:{sub:'Ask happy customers for a Google review',btn:'Ask for a review',l:[{t:'New on Google',n:o.rev.length,rev:o.rev}],r:[{t:'Asked by text',n:4,rows:pd.slice(0,3).map((r,i)=>`|${r[0]}|${fn(i%S.length)}|b:Sent`)}]},
+ Reviews:{sub:'Ask every customer for a Google review',btn:'Ask for a review',l:[{t:'New on Google',n:o.rev.length,rev:o.rev}],r:[{t:'Asked by text',n:4,rows:pd.slice(0,3).map((r,i)=>`|${r[0]}|${fn(i%S.length)}|b:Sent`)}]},
  Automations:{sub:'<b>6 automatic texts</b>, all on, in your words',btn:'New automation',b:[{tog:o.auto}]},
  Team:{sub:`<b>${S.length+2} people</b> · your plan covers 1 to 10`,btn:'Invite someone',l:[{rows:[`@|${own}|Owner|n:Everything`,`@|${o.office}|Office manager|n:Everything`,...S.map(s=>`@|${s[0]}|${s[1]}|n:Own ${w}s`)]}],r:[{t:`What ${fn(2)} can do`,set:[`Sees own ${w}s||on`,'Send estimates and invoices||on','Take card payments||on','Hear every call||off','Change settings||off']}]},
  Settings:{sub:'How the CRM runs for your business',l:[{t:'Business',set:['Business hours|'+o.hours,'Business number|'+o.num,'Website requests|The form on your site lands here|on','Card payments|Taken in person and by text link|on']},{t:'Texts',set:['Text wording|Every automatic text is yours to edit','Missed-call text back|Sent when nobody picks up|on']}],r:[{t:'Who sees what',set:['Owner|Everything','Office manager|Everything','Field team|Their own '+w+'s']},{t:'Security',set:['Two-step login|On for everyone|on','Your data|Yours to take, no charge']}]}
@@ -179,4 +179,5 @@ mk('landscaping',{label:'Landscaping',biz:'Cedar & Sod',who:'Ruth Halloran',offi
  history:['#photo|Photo of the finished beds|October','#banknotes|Paid $220.00 by card|November'],
  rev:['Nina Castillo|5|Mon|They bagged every leaf and closed the gate behind them.','Paul Whitman|5|Sat|Ruth drew the beds on paper first and the price matched the paper.'],
  auto:AU('a visit','crew lead','Review request|When the bill is paid|5 this week')});
+window.MK=mk;window.MKAU=AU;/* for trades-2.js and trades-3.js */
 })();
