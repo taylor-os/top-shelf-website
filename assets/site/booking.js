@@ -122,6 +122,7 @@
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (d) {
         if (d && d.ok) {
+          if (window.tsTrack) window.tsTrack('book_call');
           el.innerHTML = stateHTML(
             '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5 11 15.5 16 9"/></svg>',
             'You&rsquo;re booked',

@@ -1,12 +1,12 @@
-/* Top Shelf conversion tracking (plan §12). Fires GA4 events for the money actions so
-   performance is measured in LEADS, not pageviews. In GA4, mark generate_lead /
-   click_to_call / book_call as Key Events so they count as conversions. Loaded on every
-   page. window.tsTrack lets the gap-quiz and chat widgets fire generate_lead on a
-   confirmed submit; both run on trade pages, so the trade tag rides along automatically. */
+/* Top Shelf lead tracking. Sends Google Analytics the actions that matter, so pages are judged by leads and not only visits:
+   generate_lead  the CRM confirmed the contact form or a chat lead (contact.js and concierge.js call tsTrack)
+   book_call      the CRM confirmed a booked call (booking.js calls tsTrack)
+   click_to_call  a tap on any phone number, including ones the chat writes in later
+   cta_click      a tap on a link to the contact or booking page
+   Taylor OS reads these names. Only the page and its trade are sent, never what a visitor typed. */
 (function () {
   var KEY = 'ts_trade';
-  // Remember the trade of the last trade page viewed, so a lead that lands on the shared
-  // (trade-less) thank-you.html is still attributable to the trade page it came from.
+  // the last trade page viewed, so a lead sent from the contact page still belongs to that trade
   function trade() {
     var t = (document.body && document.body.dataset.trade) || '';
     try {
@@ -17,23 +17,14 @@
   }
   function ev(name) {
     try {
-      if (window.gtag) gtag('event', name, { page_path: location.pathname, trade: trade() });
+      if (window.gtag) gtag('event', name, { trade: trade() });
     } catch (e) {}
   }
-  window.tsTrack = ev; // gap-quiz.js + site.js chat call this on a confirmed lead
-  function hook(selector, name) {
-    document.querySelectorAll(selector).forEach(function (a) {
-      a.addEventListener('click', function () { ev(name); });
-    });
-  }
-  trade(); // persist this page's trade on load, before any navigation away
-  hook('a[href^="tel:"]', 'click_to_call');
-  // Only the real scheduler (booking.html / /booking) counts as booking a call, NOT
-  // solution-booking.html or the online-booking-for-* money pages that the nav and footer
-  // link on every page.
-  hook('a[href^="booking"], a[href^="/booking"]', 'book_call');
-  hook('a[href*="contact"]', 'cta_click');
-  // generate_lead = a CONFIRMED audit request. The contact form redirects here on success;
-  // the gap-quiz and chat widgets call window.tsTrack('generate_lead') on their own success.
-  if (/thank-you/i.test(location.pathname)) ev('generate_lead');
+  window.tsTrack = ev;
+  trade();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'), h = a ? a.getAttribute('href') : '';
+    if (/^(tel|sms):/i.test(h)) ev('click_to_call');
+    else if (/^(https:\/\/www\.topshelfsolutions\.io)?\/?(contact|booking)(\.html)?([?#]|$)/i.test(h)) ev('cta_click');
+  }, true);
 })();

@@ -151,7 +151,7 @@ if (typeof document !== "undefined") {
       })
         .then(readReply)
         .then(function (d) {
-          if (d && d.ok) { location.href = "thank-you.html"; return; }
+          if (d && d.ok) { if (window.tsTrack) window.tsTrack("generate_lead"); location.href = "thank-you.html"; return; }
           fail("We couldn't send that just now.");
         })
         .catch(function () { fail("We couldn't reach our server."); });

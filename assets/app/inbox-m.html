@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox · Everline Home Services (technician phone)</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  /* laid out for 390x844; text >= 15px. Shared phone-app chrome, same as fp-get-paid-m */
+  .statusbar { height: 40px; font-size: 17px; }
+  .phone { padding-bottom: 70px; }
+  .phone .band { padding: 8px 16px 12px; align-items: center; }
+  .phone .band h1 { font-size: 28px; line-height: 34px; }
+  .band .sub { font-size: 16px; line-height: 22px; }
+  .wrap { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+  .tabs { height: 66px; }
+  .tabs a { font-size: 16px; gap: 3px; }
+
+  /* inbox */
+  .fld { height: 48px; border: 1px solid var(--line-strong); border-radius: 13px; background: var(--well); display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 17px; color: var(--muted-2); }
+  .fld svg { color: var(--muted); }
+  .fl { display: flex; gap: 8px; }
+  .fl a { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); font-size: 16px; font-weight: 500; color: var(--ink-2); }
+  .fl a.on { background: rgb(var(--b-500) / .16); border-color: rgb(var(--b-500) / .4); color: rgb(var(--b-700)); }
+  .fl a span { font-size: 15px; color: var(--muted); }
+  .cv { display: flex; align-items: center; gap: 10px; padding: 13px 14px 13px 10px; }
+  .cv + .cv { border-top: 1px solid var(--line-soft); }
+  .cv .dt { width: 9px; height: 9px; border-radius: 99px; flex-shrink: 0; }
+  .cv.unread .dt { background: rgb(var(--b-500)); }
+  .cv .av { width: 44px; height: 44px; font-size: 15px; background: var(--tint); color: var(--ink-2); }
+  .cv .av.hi { background: rgb(var(--b-500) / .16); color: rgb(var(--b-700)); }
+  .cv .tx { flex: 1; min-width: 0; }
+  .cv .nm { display: flex; align-items: baseline; gap: 6px; font-size: 17px; line-height: 23px; font-weight: 500; color: var(--ink-2); }
+  .cv .nm .when { margin-left: auto; font-size: 15px; font-weight: 400; color: var(--muted-2); white-space: nowrap; }
+  .cv .pv { margin-top: 2px; font-size: 16px; line-height: 21px; color: var(--muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .cv .pv .tag { color: rgb(var(--b-600)); }
+  .cv.unread .nm { color: var(--ink); font-weight: 600; }
+  .cv.unread .pv { color: var(--ink-2); }
+  .cv.unread .nm .when { color: rgb(var(--b-600)); font-weight: 600; }
+</style>
+</head>
+<body class="t-everline">
+<script src="icons.js"></script>
+<div class="phone">
+  <div class="statusbar"><span>7:41</span><span class="icons"><svg class="i s4"><use href="#wifi"/></svg><svg class="i s6"><use href="#battery-100"/></svg></span></div>
+  <header class="band">
+    <div><h1>Inbox</h1><p class="sub">Texts with your customers</p></div>
+  </header>
+
+  <div class="wrap">
+    <div class="fld"><svg class="i"><use href="#magnifying-glass"/></svg>Search texts</div>
+    <div class="fl"><a class="on">All</a><a>Unread<span>2</span></a></div>
+
+    <div class="card clip">
+      <div class="cv unread"><span class="dt"></span><span class="av hi">GB</span><div class="tx"><p class="nm">Gloria Banks<span class="when">Mon</span></p><p class="pv">C (confirmed for Tue, 8:00 AM)</p></div></div>
+      <div class="cv unread"><span class="dt"></span><span class="av">RO</span><div class="tx"><p class="nm">Raymond Ochoa<span class="when">Sun</span></p><p class="pv">Thanks, see you Tuesday.</p></div></div>
+      <div class="cv"><span class="dt"></span><span class="av">CM</span><div class="tx"><p class="nm">Carla Mendez<span class="when">Sat</span></p><p class="pv"><span class="tag">Automatic</span> · You're booked for Tue, Dec 2, 1:00 to 3:00 PM.</p></div></div>
+      <div class="cv"><span class="dt"></span><span class="av">TJ</span><div class="tx"><p class="nm">Tamara Jefferson<span class="when">Sat</span></p><p class="pv">Paid invoice, $264.50</p></div></div>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <a><span class="ic"><svg class="i s6"><use href="#home"/></svg></span>Today</a>
+    <a><span class="ic"><svg class="i s6"><use href="#wrench-screwdriver"/></svg></span>Jobs</a>
+    <a><span class="ic"><svg class="i s6"><use href="#phone"/></svg></span>Phone</a>
+    <a class="on"><span class="ic"><svg class="i s6"><use href="#inbox"/></svg></span>Inbox</a>
+    <a><span class="ic"><svg class="i s6"><use href="#ellipsis-horizontal"/></svg></span>More</a>
+  </nav>
+</div>
+<style>html,body{overflow:hidden}body{user-select:none;-webkit-user-select:none}
+.app>.main,.phone>:not(.tabs){pointer-events:none}
+.nav a,.tabs a{cursor:default}.nav a[href],.tabs a[href]{cursor:pointer}
+.nav a[href]:not(.on):hover{background:rgba(255,255,255,.07)}.tabs a[href]:not(.on):hover{opacity:.85}
+.nav a[href]:focus-visible,.tabs a[href]:focus-visible{outline:2px solid var(--focus,#d4a07a);outline-offset:-2px}</style>
+<script>(function(){var go={"Today": "today-m", "Jobs": "jobs-m", "Phone": "phone-m", "Inbox": "inbox-m"};[].forEach.call(document.querySelectorAll(".nav a,.tabs a"),function(a){
+var l=(a.querySelector(".lbl")||a).textContent.trim();if(!go[l]||a.classList.contains("on"))return;a.href="#"+go[l];
+a.addEventListener("click",function(e){e.preventDefault();parent.postMessage({tsApp:go[l]},"*")})})})();</script>
+</body>
+</html>

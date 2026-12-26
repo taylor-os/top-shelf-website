@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs · Everline Home Services (technician phone)</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  /* laid out for 390x844; text >= 15px. Shared phone-app chrome, same as fp-get-paid-m */
+  .statusbar { height: 40px; font-size: 17px; }
+  .phone { padding-bottom: 70px; }
+  .phone .band { padding: 8px 16px 12px; align-items: center; }
+  .phone .band h1 { font-size: 28px; line-height: 34px; }
+  .band .sub { font-size: 16px; line-height: 22px; }
+  .wrap { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+  .lab { display: flex; align-items: center; gap: 8px; margin: 4px 2px 0; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: .1em; color: var(--ink-2); }
+  .lab .count { padding: 0 8px; border-radius: 999px; background: var(--tint); font-size: 15px; letter-spacing: 0; }
+  .chip { font-size: 15px; line-height: 22px; padding: 1px 10px; font-weight: 500; }
+  .tm { width: 62px; flex-shrink: 0; text-align: center; padding: 7px 0; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line-soft); }
+  .tm b { display: block; font-size: 18px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tm small { display: block; font-size: 15px; line-height: 18px; font-weight: 600; color: var(--muted-2); }
+  .tabs { height: 66px; }
+  .tabs a { font-size: 16px; gap: 3px; }
+
+  /* jobs */
+  .fl { display: flex; gap: 8px; }
+  .fl a { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); font-size: 16px; font-weight: 500; color: var(--ink-2); }
+  .fl a.on { background: rgb(var(--b-500) / .16); border-color: rgb(var(--b-500) / .4); color: rgb(var(--b-700)); }
+  .fl a span { font-size: 15px; color: var(--muted); }
+  .fl a.on span { color: rgb(var(--b-600)); }
+  .jr { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; }
+  .jr + .jr { border-top: 1px solid var(--line-soft); }
+  .jr .tx { flex: 1; min-width: 0; }
+  .jr .n { font-size: 17px; line-height: 23px; font-weight: 600; }
+  .jr .w { font-size: 16px; line-height: 22px; color: rgb(var(--b-600)); }
+  .jr .a { font-size: 15px; line-height: 20px; color: var(--muted); }
+  .jr .chips { justify-content: flex-start; margin-top: 6px; }
+  .jr.pick { background: rgb(var(--b-500) / .08); box-shadow: inset 3px 0 0 rgb(var(--b-500)); }
+  .jr.done .tm b { color: var(--muted); }
+</style>
+</head>
+<body class="t-everline">
+<script src="icons.js"></script>
+<div class="phone">
+  <div class="statusbar"><span>7:41</span><span class="icons"><svg class="i s4"><use href="#wifi"/></svg><svg class="i s6"><use href="#battery-100"/></svg></span></div>
+  <header class="band">
+    <div><h1>My jobs</h1><p class="sub">Kyle Danner · HVAC</p></div>
+  </header>
+
+  <div class="wrap">
+    <div class="fl"><a class="on">Open<span>3</span></a><a>Done</a><a>All</a></div>
+
+    <p class="lab">TODAY · TUE, DEC 2<span class="count">3</span></p>
+    <div class="card clip">
+      <div class="jr pick"><div class="tm"><b>8:00</b><small>AM</small></div><div class="tx"><p class="n">Gloria Banks</p><p class="w">No heat, furnace won't light</p><p class="a">4418 Hollow Creek Dr, McKinney</p><p class="chips"><span class="chip blue">Scheduled</span><span class="chip green"><svg class="i s4"><use href="#check-circle"/></svg>Confirmed</span></p></div></div>
+      <div class="jr"><div class="tm"><b>10:30</b><small>AM</small></div><div class="tx"><p class="n">Raymond Ochoa</p><p class="w">Heat pump short cycling</p><p class="a">10:30 AM to 12:30 PM</p><p class="chips"><span class="chip blue">Scheduled</span></p></div></div>
+      <div class="jr"><div class="tm"><b>1:00</b><small>PM</small></div><div class="tx"><p class="n">Carla Mendez</p><p class="w">Furnace tune-up</p><p class="a">1:00 to 3:00 PM</p><p class="chips"><span class="chip blue">Scheduled</span></p></div></div>
+    </div>
+
+    <p class="lab">LAST DONE</p>
+    <div class="card clip">
+      <div class="jr done"><div class="tm"><b>Sat</b><small>NOV 29</small></div><div class="tx"><p class="n">Tamara Jefferson</p><p class="a">Invoice paid, $264.50</p><p class="chips"><span class="chip muted">Done</span><span class="chip green">Paid</span></p></div></div>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <a><span class="ic"><svg class="i s6"><use href="#home"/></svg></span>Today</a>
+    <a class="on"><span class="ic"><svg class="i s6"><use href="#wrench-screwdriver"/></svg></span>Jobs</a>
+    <a><span class="ic"><svg class="i s6"><use href="#phone"/></svg></span>Phone</a>
+    <a><span class="ic"><svg class="i s6"><use href="#inbox"/></svg></span>Inbox</a>
+    <a><span class="ic"><svg class="i s6"><use href="#ellipsis-horizontal"/></svg></span>More</a>
+  </nav>
+</div>
+<style>html,body{overflow:hidden}body{user-select:none;-webkit-user-select:none}
+.app>.main,.phone>:not(.tabs){pointer-events:none}
+.nav a,.tabs a{cursor:default}.nav a[href],.tabs a[href]{cursor:pointer}
+.nav a[href]:not(.on):hover{background:rgba(255,255,255,.07)}.tabs a[href]:not(.on):hover{opacity:.85}
+.nav a[href]:focus-visible,.tabs a[href]:focus-visible{outline:2px solid var(--focus,#d4a07a);outline-offset:-2px}</style>
+<script>(function(){var go={"Today": "today-m", "Jobs": "jobs-m", "Phone": "phone-m", "Inbox": "inbox-m"};[].forEach.call(document.querySelectorAll(".nav a,.tabs a"),function(a){
+var l=(a.querySelector(".lbl")||a).textContent.trim();if(!go[l]||a.classList.contains("on"))return;a.href="#"+go[l];
+a.addEventListener("click",function(e){e.preventDefault();parent.postMessage({tsApp:go[l]},"*")})})})();</script>
+</body>
+</html>

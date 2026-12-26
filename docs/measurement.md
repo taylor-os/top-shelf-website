@@ -12,21 +12,22 @@ performance is measured in **leads, not pageviews**. GA4 property is **`G-4QCCJ3
 
 | Event | Fires when | Means |
 |---|---|---|
-| `generate_lead` | a lead is **confirmed** by any of the three paths: the contact form redirects to `thank-you.html` on success, the gap-quiz widget completes a submit, or the chat widget completes a submit | a real free-audit request (each path counts as one lead) |
-| `click_to_call` | a `tel:` phone link is clicked | someone chose to call |
-| `book_call` | the scheduler link (`booking.html`) is clicked | someone went to book a call |
-| `cta_click` | a link to `contact.html` is clicked | someone headed for the audit form |
+| `generate_lead` | the CRM **confirms** the contact form or a chat lead, on the page where it was sent | a real request (each counts once) |
+| `book_call` | the CRM **confirms** a booked call | a call on the calendar |
+| `click_to_call` | any phone number is tapped, including ones the chat writes in | someone chose to call or text |
+| `cta_click` | a link to the contact or booking page is tapped | someone headed for a form |
 
-`book_call` fires only on the real scheduler, not on the `solution-booking.html` marketing
-page or the `online-booking-for-*` money pages that the nav and footer link everywhere.
+Only the page and its `trade` are sent, never what a visitor typed. Previews, localhost and tests are switched off in the
+page head, so they never count. Before 2026-12-26, `generate_lead` was counted on `thank-you.html` and `book_call` was a
+tap on the booking link, so don't compare those two across that date.
 
-Every event carries a **`trade`** parameter, so leads and calls are attributable to the
-trade page that produced them. On a trade page it comes straight from the page's
-`data-trade` (e.g. `plumbers`, `real-estate-agents`). For a lead that finishes on the shared
-`thank-you.html` (which has no trade of its own), the script carries the **last trade page
-the visitor viewed** that session, so contact-form leads stay attributable too. A visitor
-who never viewed a trade page shows an empty `trade` (a direct, untargeted lead). All 124
-indexable pages + the utility pages carry the script.
+**Every new page needs** the Google tag block from any main page's `<head>` and `assets/events.js?v=2` before `</body>`.
+A page for one trade also sets `<body data-trade="hvac">`. Check before each push:
+
+    python -m pytest scripts/tests/test_tracking.py
+
+Taylor OS (Top Shelf project, Website analytics) shows each page's visits, the leads, calls and bookings that started
+there, and where visits come from (google, chatgpt.com, direct).
 
 ---
 
