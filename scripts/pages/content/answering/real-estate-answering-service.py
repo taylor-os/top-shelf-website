@@ -1,0 +1,72 @@
+P = dict(
+ trade="realestate", acc="214 170 150", want="crm,phone", phone=True, nav="Real estate answering service",
+ hub="A couple parked at your sign, a seller at 8:45 PM and an agent with a deadline. Three calls you'd miss mid-showing.",
+ title="Real Estate Answering Service and AI Receptionist | Top Shelf",
+ desc="An answering service for realtors who are always in a showing. An AI answers, says it's an AI, and sends you the buyer, seller or deadline. $198 a month with the CRM.",
+ hero=dict(kind="call", biz="Elena Marsh Real Estate",
+  h1="A real estate answering service for agents mid-showing.",
+  lede="A couple is parked at your sign while you're holding a door open across town. An AI receptionist answers, tells them it's an AI, and sends you who they are and what they want after they hang up.",
+  price="**$198 a month** for you and up to nine others. That's the $99 real estate CRM and a $99 phone line.",
+  takes=[
+   dict(tab="Parked at the sign", when="Saturday, 1:20 PM", title="Buyers outside Quail Haven", lines=[
+     ("ai", "You're talking with Elena Marsh Real Estate's AI assistant. Elena's probably with a client, so I'll take your details and she can call you. What can I pass along?"),
+     ("cl", "We're parked in front of the one on Quail Haven. Is it still for sale, and could we get in today?"),
+     ("ai", "Elena can answer both of those. What's your first and last name?"), ("cl", "Hannah Mistry. My husband Dev's with me."),
+     ("ai", "Thanks, Hannah. Can you tell me a little more?"), ("cl", "We're already approved with our credit union, and no, we don't have an agent. We've got a sitter until four."),
+     ("ai", "Until four, I'll put that in. Is this the best number?"), ("cl", "Yes, call or text."), ("ai", "Thank you. Someone will call you back.")],
+    msg=[("Caller", "Hannah Mistry, new buyer"), ("Needs", "To see 4217 Quail Haven today"), ("Said", "Approved by a credit union. No agent. Sitter until 4"), ("Call back", "Now, call or text")],
+    next="Elena reads it on the way back to her car. Approved, no agent, free until four. She calls at 1:31."),
+   dict(tab="Thinking of selling", when="Tuesday, 8:45 PM", title="Owen wants to know what it's worth", lines=[
+     ("ai", "You're talking with Elena Marsh Real Estate's AI assistant. Elena's probably with a client, so I'll take your details and she can call you. What can I pass along?"),
+     ("cl", "I'm trying to figure out what my house is worth. A website says one thing and my neighbor says another."),
+     ("ai", "Elena can go over that with you. What's your first and last name?"), ("cl", "Owen Trask. My company's moving us to Boise."),
+     ("ai", "Got it, Owen. Can you tell me a little more?"), ("cl", "We'd like to be gone before school starts. The kitchen's original, I'll be honest with you."),
+     ("ai", "I'll write that down. When is a good time to call you?"), ("cl", "Lunch. I can step out at noon."), ("ai", "Noon, I'll put that in. Someone will call you back.")],
+    msg=[("Caller", "Owen Trask, new seller"), ("Needs", "What his house would sell for"), ("Said", "Job is moving to Boise. Wants out before school starts. Original kitchen"), ("Call back", "Noon")],
+    next="He's selling, and he has a date. Elena has the morning to pull what's sold nearby, so at noon she has something to say."),
+   dict(tab="An agent, on a clock", when="Monday, 4:05 PM", title="Repair answer on Prairie Clover", lines=[
+     ("ai", "You're talking with Elena Marsh Real Estate's AI assistant. Elena's probably with a client, so I'll take your details and she can call you. What can I pass along?"),
+     ("cl", "Kent Sorrel. I've got the buyers on Prairie Clover."),
+     ("ai", "Thanks, Kent. What should I tell her?"), ("cl", "They asked for thirty-two hundred in repairs. They'll take a twenty-four hundred credit and call it done. It has to be signed before the option runs out, tomorrow at five."),
+     ("ai", "A $2,400 credit, signed before five tomorrow. Is this the best number?"), ("cl", "It is. I'm up until nine or so."), ("ai", "I'll send it now. Someone will call you back.")],
+    msg=[("Caller", "Kent Sorrel, the buyers' agent"), ("Needs", "An answer on repairs at 1180 Prairie Clover"), ("Said", "Will take a $2,400 credit instead of $3,200 in repairs. Due tomorrow, 5 PM"), ("Call back", "Tonight, before 9")],
+    next="Elena has the Sorensens on the phone by 4:30, with a whole day left to sign.")]),
+ body=[
+  ("steps", dict(h="Your own clients can skip the AI.", lede="The phone line can look at who's calling before it decides who rings. Set it up once.", steps=[
+    ("Under contract? Straight to you", "Calls can follow the stage a client is in. The Sorensens' option ends tomorrow, so when Greg calls, your cell rings."),
+    ("Past clients, by tag", "Tag them, and choose who picks up: you first, then your assistant. The people who send you referrals shouldn't have to spell their names."),
+    ("New numbers get the AI", "Sign calls, website visitors and other agents ring you first. If you're in somebody's living room, the AI answers. A stranger who reaches voicemail may hang up, and then you'd have a phone number and nothing else.")])),
+  ("texts", dict(who="Elena Marsh", h="Eleven minutes after they called.", lede="A buyer at the curb will try the next sign if yours goes quiet. Elena called from the car, and texted from there on.", msgs=[
+    ("wh", "Saturday, 1:36 PM"), ("us", "Good talking to you, Hannah. 2:45 at 4217 Quail Haven. The owners will be out. Use the front door, the side gate sticks."), ("me", "Perfect. We're getting tacos, see you there"),
+    ("wh", "Saturday, 7:10 PM"), ("us", "Now that you've had a few hours, what would you change about it?"), ("me", "Upstairs bedrooms are tiny. We loved the yard"),
+    ("us", "That helps a lot. The one on Mesquite Hollow is all on one floor. Could you two do tomorrow at 1? We'd sign a buyer agreement first."), ("me", "Yes! Same sitter")],
+    list=["Elena typed every one of these. The AI only took the first call.", "Save what they said with the showing, so you're not asking again in a month.", "Book a showing for a buyer with no agreement on file, and the CRM warns you."])),
+  ("story", dict(biz="real-estate", h="Owen's a name on the board before you're home.", lede="This is Elena's CRM. Ours has a setup made for real estate, with buyers, sellers and contract dates in it.", steps=[
+    ("New lead, next to the ones you're working", "Owen is under New lead as a seller. The Burkharts are out looking, Diane's offer is out, and the Sorensens are under contract.", "Pipeline"),
+    ("Who to call this morning", "Fourteen people. Diane's answer is due by six. Grace Liu asked for a call last night.", "Today"),
+    ("The Prairie Clover dates", "Earnest money is in. The option ends tomorrow at 5:00. On a Texas resale contract the CRM works out the dates, and you confirm them.", "Deals"),
+    ("What a buyer told you in week one", "The Burkharts want one story, a study and a patio, between $500,000 and $650,000. No stairs, no busy road.", "Contacts", "open")])),
+  ("answer", dict(h="What does an AI receptionist for real estate do?", ps=[
+    "It answers when you can't, tells the caller it's an AI, and takes a message: who they are, what they need, the number and a good time. You get it by app and email, and by text once your line is approved for texting. There's a task to call them back.",
+    "It isn't an agent. It won't discuss price, set the showing or say if there's another offer. If a caller asks what kind of people live on the street, that goes in the message, and you answer it the way your fair housing class taught you.",
+    "## Be careful what you teach it",
+    "You can give it notes, such as the towns you work and Sunday's open house hours. Assume anything in there could be said to a stranger. Your seller's business belongs in the CRM."],
+   box=dict(h="Leave these out of its notes", no=True, li=["The lowest number your seller would take", "Why they're moving", "That another offer is on its way", "The lockbox code", "Which weekends the house sits empty"]))),
+  ("pick", dict(h="An AI, live operators, or an assistant.", bg="slate", lede="Agents price all three. Here's who we'd send where.", pick=[
+    dict(us=True, h="This one, if", price="$198 a month", p="You return your own calls and only need them caught. You'd like the message, the client and the contract dates in one place, and you don't have that yet."),
+    dict(h="A live service, if", price="Ask how they bill", p="You buy a lot of leads and want someone to ask about lenders and timing, then set the appointment while the caller's still on. A person does that far better."),
+    dict(h="An assistant, if", price="An hourly wage", p="You need somebody at the inspection, in the listing paperwork and on the phone. If the phone is the smallest part of it, an answering service won't fix your week.")])),
+  ("calc", dict(k="calls", calls=60, mins=4, people=1, h="One agent, sixty calls you couldn't take.", lede="Sellers like to tell you about the house, so we set this at four minutes. That's 240 of your 250.")),
+ ],
+ faqh="Agents and brokers ask",
+ faq=[
+  ("How much does it cost to have an answering service?", "With us, $198 a month for a team of up to 10: $99 for the CRM, $99 for the line. That includes 250 AI minutes, then it's 10¢ a minute. For other kinds, see [[/business-phone/answering-service-cost|how the bills compare]]."),
+  ("What is the best answering service for realtors?", "The one that matches who calls people back. If it's you, an AI that gets the message to your pocket is enough. If you want appointments set without lifting a finger, choose a live service that works with real estate, and listen to a few of its calls first."),
+  ("How much should I pay a real estate assistant?", "Start with hours, then your local wage. Ten hours a week is about 43 hours a month, so multiply that by what a good office person earns near you. Then list which hours are really phone calls."),
+  ("What is the 3-3-3 rule for real estate?", "There's no official one. Buyers often hear it as three months of expenses saved, three months of house payments in reserve, and three homes compared before an offer. Agents trade other versions about calls and follow-up."),
+  ("What should you not say to a real estate agent?", "If they're the listing agent, don't tell them your top number or how badly you want it. They work for the seller. The same goes for the listing agent's voicemail, and for an AI that writes down what you say."),
+  ("Can it give out details about a listing?", "Basics you've put in its notes, like open house hours. Price questions come to you. A better place for the details is [[/web-design/real-estate-website-design|your own website]], with the address on the sign."),
+  ("Does it work for a team?", "Yes. Each agent sees their own clients, and a menu can send callers to the right one. More on that in our [[/software/crm-for-real-estate-agent|CRM for real estate agents]]."),
+  ("Does it connect to the MLS?", "No. You add your own listings, and they can show on your site.")],
+ more=["/software/crm-for-real-estate-agent", "/software/real-estate-transaction-management-software", "/web-design/real-estate-website-design", "/answering/answering-service-for-mortgage-brokers", "/alternatives/follow-up-boss-pricing", "/business-phone/ai-receptionist-cost"],
+ close=dict(h="Put a number on your signs that gets answered.", p="Tell us if you work alone or with a team, and who should ring first. We'll set up the CRM and the line, then send you a demo."))

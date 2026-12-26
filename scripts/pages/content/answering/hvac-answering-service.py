@@ -30,12 +30,15 @@ P = dict(
     "The AI asks one short question at a time and writes down what they say. You give it the basics about your company, like the area you cover, the hours you keep and what you work on, so it can answer those too.",
     "## When a live person is the better pick",
     "The AI takes messages. It won't quote a repair, talk someone through a breaker or put the visit on the calendar. If your callers need a person every time, a live answering service will suit you better, and [[/business-phone/answering-service-cost|they usually bill by the minute]]."],
-   box=dict(h="What the AI does on a call", li=["Says it's an AI in the first sentence", "Answers around the clock, or only when you miss a call", "Gets the name, the problem, the number and a good time", "Alerts the people you choose, by app, email and text", "Saves the summary on the customer's record", "Makes a call-back task so nobody forgets"]))),
+   box=dict(h="What the AI does on a call", li=["Owns up to being an AI right away", "Covers nights, lunch, or the third line ringing in July", "Asks who's calling, what the system is doing and when to call", "Wakes up whoever has the on-call week", "Files the message under that home's address", "Leaves the office a call to make at 7 AM"]))),
   ("story", dict(biz="hvac", h="In the morning, the message is waiting where you book the job.", lede="Denise called at 9:47 PM. Follow what happens to her message.", steps=[
     ("Denise is at the top of the Inbox", "Marisol, the owner, saw the alert and called her back that night. The call and every text are in one thread, so Dana knows that in the morning.", "Inbox"),
     ("Dana drops her on the schedule", "Every visit shows who has it. Andre is free at 2:15, so she gets the slot.", "Schedule"),
     ("Andre reads up before he drives", "The address and past visits are on the record. What the caller said is in the thread.", "Customers", "open"),
     ("Kevin's quote gets a follow-up", "His replacement AC went out with three options. If he hasn't answered in three days, a follow-up goes out.", "Estimates")])),
+  ("rows", dict(h="What to tell it about your shop.", bg="slate", lede="You write a few lines of background. These are the ones HVAC callers ask about.", rows=[
+    ("Brands and fuels", "Which makes you service, and whether you touch boilers, mini-splits or propane."), ("How far you drive", "The towns you cover, so a caller two counties over hears it on the phone and not from your tech."),
+    ("Filters and thermostats", "Whether you'll drop off a filter or put in a thermostat the homeowner bought."), ("Your slow answer", "How soon somebody usually calls back in a heat wave. People wait better when they know.")])),
   ("calc", dict(k="calls", calls=80, mins=3, people=6, h="What your calls would cost.", lede="Slide it to a normal month, then to the first hot week of June.")),
   ("rows", dict(h="Set it for July, then set it back.", bg="brown", rows=[
     ("Only when you miss it", "Your phones ring first. If nobody picks up, the AI does."), ("After hours", "Set your weekly hours and holidays. After closing, calls take the path you choose."),
@@ -43,12 +46,12 @@ P = dict(
  ],
  faq=[
   ("What if someone calls at night with no heat?", "The AI takes the message, and the people you've put on alerts get it by app, email and text. If you'd rather have those calls ring somebody, put a short menu in front, like \"press 1 if you have no heat.\" That key can ring your on-call person's phone."),
-  ("How much does an HVAC answering service cost with Top Shelf?", "$198 a month for up to 10 people: $99 for the CRM and $99 for the phone line. The line includes 250 AI minutes, which is about 80 calls at three minutes each. After that it's 10¢ a minute."),
-  ("Will callers know it's an AI?", "Yes. It says so in the first sentence."),
+  ("How much does an HVAC answering service cost with Top Shelf?", "Six techs and office staff at Northpoint would pay $198: half for the CRM, half for the line. Figure three minutes for a no-heat call and the 250 AI minutes in the price cover about 80 of them. A minute past that is a dime."),
+  ("Will callers know it's an AI?", "Yes. Denise heard \"AI assistant\" before she said a word about her heat pump. Nobody should find that out halfway through."),
   ("Can it tell a no-heat call from a tune-up?", "It writes down what the caller needs, and the alert carries a short summary, so you can see which one can't wait until morning."),
   ("Does it give prices or book the visit?", "No. It takes the message and tells the caller someone will call back. You book it from the [[/software/hvac-dispatch-software|schedule]] once you've talked."),
-  ("Can we keep our phone number?", "Yes. We move your number over, or you can start with a new one."),
-  ("What if we get slammed during a heat wave?", "The AI answers the calls your team can't get to. Past 250 AI minutes you pay 10¢ a minute, so 100 extra minutes is $10."),
-  ("Can I buy the answering without the CRM?", "No, the phone line is part of the [[/software/crm-for-hvac|CRM]]. That's how the message ends up on the customer's record.")],
+  ("Can we keep our phone number?", "Yes, the one on your trucks and your yard signs can move over to us. Opening a second branch? Start that one on a fresh number."),
+  ("What if we get slammed during a heat wave?", "It can talk to one homeowner while your office talks to another. A bad week in July might run 100 minutes over, and that adds $10 to the bill."),
+  ("Can I buy the answering without the CRM?", "No. Denise's message has to land next to her Trane and her address, and that record lives in the [[/software/crm-for-hvac|HVAC CRM]].")],
  more=["/software/crm-for-hvac", "/software/hvac-dispatch-software", "/business-phone/after-hours-answering-service", "/business-phone/answering-service-cost", "/business-phone/missed-call-text-back", "/web-design/hvac-web-design"],
- close=dict(h="Put it on your number before the next cold snap.", p="Tell us your hours and who's on call. We set up the line, load your customer list and send you a demo. No contract."))
+ close=dict(h="Put it on your number before the next cold snap.", p="Tell us who has the on-call week and what counts as can't wait. We'll build the line around that and send you a demo."))

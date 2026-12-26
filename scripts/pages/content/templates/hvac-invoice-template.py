@@ -1,0 +1,81 @@
+P = dict(
+    nav="Free HVAC invoice template",
+    hub="A rooftop unit repair on one page, with the unit, the readings and the refrigerant.",
+    title="HVAC Invoice Template You Can Fill In Online, Free | Top Shelf",
+    desc="Free HVAC invoice template with space for the unit, serial, readings and refrigerant. A rooftop repair is filled in. Type over it, print it, or download it.",
+    want="crm", acc="126 211 160", trade="hvac",
+    hero=dict(
+        kind="sheet", h1="An HVAC invoice template with a line for the unit",
+        lede="Most invoice forms have nowhere to say which unit you fixed. This one does. A dental office's rooftop unit is the example, and it adds up as you type.",
+        price="Bill it from the job instead: $99 a month for up to 10 people",
+        sheet=dict(
+            file="hvac-invoice-template", doc="HVAC invoice", biz="Northpoint Air", no="5529", tax="8.25",
+            fields=[("Bill to", "Lakeview Dental, attn. office manager"), ("Date of service", "May 12"), ("Service address", "4100 Lakeview Parkway, Plano"), ("PO and terms", "PO 3308, due in 15 days"), ("Unit", "Rooftop unit 2, Trane 5 ton, 2014"), ("Model and serial", "Photo on file, serial ends in 2214")],
+            cols=("Parts and labor", "Qty or hours", "Price each"),
+            rows=[("Diagnostic visit, rooftop unit 2", "1", "129.00"), ("Condenser fan motor, 1/2 hp", "1", "412.00"), ("Run capacitor for the new motor", "1", "32.00"), ("Contactor, 3 pole, 40 amp", "1", "96.00"), ("Pleated filters, 16x25x2", "4", "14.00"), ("Labor, hours on the roof", "3", "125.00")],
+            notes=[("What was reported", "Unit 2 trips its breaker by mid-morning. Treatment rooms climb to 80°."), ("What we found and did", "Fan motor pulling 4.6 amps on a 3.4 amp plate, contactor points burned. Replaced both, with a new capacitor. No refrigerant added."), ("Readings when we left", "Return 74°, supply 56°. Fan at 3.1 amps. Ran 40 minutes without tripping. Motor: one year, parts.")],
+            sign=["Customer signature and date", "Technician signature and date"],
+            foot="Please pay by the due date above. When we add refrigerant, the type and the pounds are listed on their own line.")),
+    body=[
+        ("rows", dict(
+            h="Boxes your general invoice doesn't have",
+            lede="These six are why an HVAC bill needs its own form. Skip one and somebody climbs a ladder to find out.",
+            rows=[
+                ("Which unit", "“RTU 2” or “upstairs.” A building with four condensers and an invoice that says “AC” is a mystery by next summer."),
+                ("Age, model and serial", "The year tells you whether to fix it again. The serial is what the parts house and the warranty desk will ask for."),
+                ("Refrigerant, by type and pounds", "“R-410A, 2 pounds” is a line. “Freon” is an argument. If you added none, write that too."),
+                ("What it read when you left", "Return, supply, amps. When they call in three weeks, you'll know if it's the same problem."),
+                ("Filter size", "You were just holding it. Write it down and the next van has the right one."),
+                ("Two warranties", "The motor's maker covers the motor. You cover your labor, for as long as you say. Put both, because customers think it's one thing."),
+            ])),
+        ("table", dict(
+            h="One form, five kinds of call",
+            lede="How to fill in the same sheet when the season changes.",
+            cols=["What the lines look like", "The note that saves a callback"],
+            rows=[
+                ["No cool, first hot week", "Diagnostic, the part, labor. Keep it short, you have nine more", "“Coil needs cleaning, not done today”"],
+                ["No heat, first cold night", "Diagnostic at your after-hours price, igniter or sensor, labor", "The fault code you found on the board"],
+                ["Spring or fall tune-up", "One flat price, plus the filter", "Staple the [[/templates/hvac-service-checklist|service checklist]] to it"],
+                ["Service plan customer", "Visit at 0.00, “included in plan,” then parts at the member price", "Visits used and visits left"],
+                ["Rental house", "Bill to the owner, service address for the house", "Who let you in, and when"],
+            ])),
+        ("answer", dict(
+            h="When should an HVAC invoice be due?",
+            ps=[
+                "For a homeowner, when the work is done. The house is cooling down and you're standing there. For an office or a store, agree on the terms before the first visit, usually 15 or 30 days, and print them on every bill.",
+                "For a service plan, pick one date and stick to it: the same day each month, quarter or year.",
+                "## The dental office, added up",
+                "The visit is $129.00. The motor, capacitor and contactor are $540.00 together. Four filters are $56.00 and three hours at $125.00 are $375.00. That's $1,100.00. Tax at 8.25% is $90.75, and the total is $1,190.75.",
+                "Here the tax is on everything. Your state may treat a store and a house differently, or tax parts and not labor. The rules depend on your state and the kind of job: ask your tax person, then set the rate or type the tax as a line and leave the box at 0.",
+            ],
+            box=dict(h="Type these once, then save the Word file", li=["Business name, phone and email", "Contractor license number", "Your diagnostic price", "Payment terms, home and commercial", "How long you cover labor", "Where to send a check"]))),
+        ("story", dict(
+            h="Lakeview Dental, on the day it breaks",
+            lede="Find the noon job in our sample company. The invoice at the top of this page starts there.",
+            biz="hvac",
+            steps=[
+                ("It lands between two no-heat calls and dinner", "Andre has Joan Ellery and Curtis Webb without heat, then Lakeview Dental at noon with a rooftop unit tripping. You can see the squeeze before you promise anyone a time.", "Schedule"),
+                ("Three finished jobs, not paid yet", "Karen's fan motor is $612.00, Priya's thermostat $386.00 and Hal's capacitor $249.50. On paper those are three sheets under a clipboard.", "Jobs", "Today:5 + Waiting on payment"),
+                ("When another motor isn't the answer", "Kevin Park got a replacement AC priced three ways, listed here at $8,150.00. The unit's age is what starts that talk, so keep it on the record.", "Estimates", "Waiting on customers"),
+            ])),
+        ("texts", dict(
+            h="The office manager never had to call", who="Northpoint Air",
+            lede="She got one text when the tech left for her building and one with the bill.",
+            msgs=[("wh", "Tuesday, 11:40 AM"), ("us", "Andre is on the way to Lakeview Dental and will be there soon."), ("me", "Great. Roof hatch is in the supply closet, I'll leave it open"), ("wh", "3:25 PM"), ("us", "Unit 2 is running. It was the fan motor and a burned contactor. Invoice for $1,190.75: **View and pay**"), ("me", "Is that the one over the treatment rooms?"), ("us", "Yes. The one over the lobby is fine, but it's the same age. Want us to look at it while it's mild?"), ("me", "Please. And paid")],
+            list=["The on-my-way text is one tap for the tech. It says soon, not a number of minutes.", "If a bill goes overdue, one reminder goes out by itself with the link in it."])),
+        ("calc", dict(h="The template is free. Here's the other way.", lede="Dispatch, customer records, estimates and [[/software/hvac-invoice-software|HVAC invoicing]] for one monthly price. No charge per invoice.", people=6, bg="slate")),
+    ],
+    faqh="HVAC billing questions",
+    faq=[
+        ("Is this HVAC invoice template free for a business?", "Yes. Use it for paid work, change the wording, add your logo in the Word version. There's no sign-up, and nothing on it mentions us."),
+        ("Do I list refrigerant separately?", "Yes, with the type, the pounds and the price per pound. Put the pounds in the quantity box and the math is done for you. It also helps you spot a system that keeps losing charge, because the last invoice says how much went in."),
+        ("Should the diagnostic fee come off if they do the repair?", "That's your policy to set. If you waive it, show the fee and then a second line with a minus sign in front of the same amount. People like seeing that you kept your word."),
+        ("Does the customer need my cost for the motor?", "No, they need the price you're charging. If a commercial account's contract calls for cost plus a percent, attach the supply house receipt and keep the invoice to one line."),
+        ("How do I invoice a maintenance plan?", "Send the plan itself as one line on its billing date, and use a separate invoice for repairs. In the CRM you can turn on plans that bill monthly, quarterly or yearly, or charge a saved card. Your office still books the visits."),
+        ("Can I fill this out on my phone?", "Yes. Open this page on the phone, type over the sample and use the print button to save a PDF. Do it before you close the page, since nothing you type is kept."),
+        ("Can equipment details fill in by themselves?", "Not on a template. In our [[/software/crm-for-hvac|HVAC CRM]] the unit, year and filter size stay on the customer in fields we add for you, so the tech looks them up instead of asking again."),
+    ],
+    more=["/templates/hvac-service-checklist", "/software/hvac-invoice-software", "/software/hvac-estimating-software", "/software/hvac-software", "/answering/hvac-answering-service", "/web-design/hvac-web-design"],
+    dig="More for HVAC shops",
+    close=dict(h="What's under the clipboard right now?", p="Count the finished jobs you haven't billed. We'll load your customers and your price list for free, then call and show you those same jobs going out the day they're done."),
+)

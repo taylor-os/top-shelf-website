@@ -1,0 +1,80 @@
+P = dict(
+    nav="Free plumber invoice template",
+    hub="A Saturday night drain call, billed line by line, with the call-out fee and tax on parts.",
+    title="Plumber Invoice Template, Filled In: PDF, Word, Excel | Top Shelf",
+    desc="A free plumber invoice template with a real-looking drain call filled in: call-out fee, parts, labor and tax. Type over it and print, or download it blank.",
+    want="crm", acc="111 199 199", trade="plumbing",
+    hero=dict(
+        kind="sheet", h1="A plumber invoice template you can finish at the sink",
+        lede="It's showing a clogged kitchen line and a cracked trap on a Saturday night. Swap in your job, and the lines multiply and add themselves.",
+        price="Or let the job write the bill: $99 a month for up to 10 people",
+        sheet=dict(
+            file="plumber-invoice-template", doc="Plumbing invoice", biz="Copperline Plumbing", no="3316", tax="0",
+            fields=[("Bill to", "Frank Odom, (469) 555-0156"), ("Date and arrival", "Saturday, 9:15 PM"), ("Job address", "1212 Pecan Bend, Allen"), ("Plumber", "Terrell Banks"), ("Called about", "Kitchen sink backed up, leak in the cabinet"), ("Payment due", "On receipt")],
+            cols=("Work and parts", "Qty or hours", "Price each"),
+            rows=[("After-hours service call, Saturday night", "1", "149.00"), ("Cable kitchen drain, from the cleanout", "1", "225.00"), ("P-trap and tailpiece, 1-1/2 inch", "1", "40.00"), ("Quarter-turn shut-off valve, 3/8 inch", "2", "24.00"), ("Braided supply line, 20 inch", "2", "16.00"), ("Labor, trap, valves and supply lines", "1.5", "120.00"), ("Sales tax on parts, 8.25% of $120.00", "1", "9.90")],
+            notes=[("What we found", "Grease packed about 30 feet out. Trap cracked at the nut. Neither shut-off under the sink would close."), ("What we did", "Cabled to the main and ran hot water for ten minutes. Dry under the sink when we left at 11 PM. 6 photos, before and after."), ("Worth knowing", "Water heater is a 50 gallon gas from 2013. No leak tonight, but start planning for the next one.")],
+            sign=["Customer signature and date", "Plumber signature and date"],
+            foot="Parts carry their maker's warranty. Our labor on this repair is covered for: ____________")),
+    body=[
+        ("table", dict(
+            h="Write the line so nobody has to call you",
+            lede="Most billing calls start with three words the customer can't picture. Same work, better sentence.",
+            cols=["What ends up on the pad", "What to write"],
+            rows=[
+                ["Kitchen clog", "Snaked line", "Cleared grease from the kitchen line, about 30 feet out, through the cleanout by the back door"],
+                ["Leak in the cabinet", "Fixed leak", "Replaced cracked P-trap. Filled and drained both bowls, no drips"],
+                ["Running toilet", "Toilet repair", "New fill valve and flapper, hall bath. Water stops at the line"],
+                ["New water heater", "Install WH", "50 gallon gas heater, brand, model and serial, with expansion tank. Old one hauled off"],
+                ["Late call", "Trip", "After-hours service call, Saturday 9:15 PM, fee agreed on the phone"],
+            ])),
+        ("answer", dict(
+            h="How to make a plumbing bill",
+            ps=[
+                "Put who, where and when at the top. Under that, one line for coming out, one for each kind of part and one for the labor. Then tax, a total and the day it's due.",
+                "## Frank's bill, added up",
+                "It's $149.00 to come out on a Saturday night and $225.00 to clear the drain. The trap, two valves and two supply lines are $120.00. An hour and a half at $120.00 is $180.00. That makes $674.00. Tax on the parts is $9.90, so he owes $683.90.",
+                "## Why the tax box says 0",
+                "The box under the lines taxes everything above it. This sample only taxes parts, so the tax got a line of its own. If you tax the whole job, delete that line and type your rate in the box. The rules depend on your state and the kind of job: ask your tax person.",
+            ],
+            box=dict(h="Before you hand over the sheet", li=["Your license number, if your state wants it on bills", "The house you worked at, not only the billing address", "Parts named by size and type", "The photos mentioned, so they ask to see them", "Anything they turned down", "How to pay you"]))),
+        ("rows", dict(
+            h="Billing a leak that couldn't wait for Monday",
+            lede="Leaks and clogs like weekends. The bill for one gets looked at harder than a weekday bill, so build it while you're there.",
+            rows=[
+                ("Say the fee before you start the van", "Tell them the after-hours price on the phone and whether it comes off the repair. Then write it the same way on the invoice."),
+                ("Put your arrival time on it", "“Saturday, 9:15 PM” explains the first line better than any sentence about rates."),
+                ("Shoot the mess first", "One photo of the standing water, one of the cracked fitting, one of the dry cabinet. Insurance companies and landlords both ask."),
+                ("Read the water heater on your way out", "Size, fuel and the year off the label. It takes ten seconds, and it's how you get called before the tank lets go instead of after."),
+            ])),
+        ("texts", dict(
+            h="Frank's bill, over Sunday coffee", who="Copperline Plumbing",
+            lede="Nobody wants to do math at 11 PM. The invoice can go out in the morning with a link to pay it.",
+            msgs=[("wh", "Sunday, 8:30 AM"), ("us", "Morning Frank. Here's the invoice for last night's drain and trap, $683.90, with the photos to follow. **View and pay**"), ("me", "Paid. Thanks for coming out that late"), ("me", "How long does that water heater have left?"), ("us", "Hard to say, but it's from 2013. I'd rather swap it on a day you pick than one it picks. Want a price?"), ("me", "Sure, send it over")],
+            list=["They pay by card from the link. Card payments run through Helcim.", "The water heater question becomes an estimate on the same record."])),
+        ("story", dict(
+            h="Off the clipboard, one leak at a time",
+            lede="The same made-up shop on a Tuesday, with the paper gone.",
+            biz="plumbing",
+            steps=[
+                ("Last night's leak is written down", "Teresa Adkins called at 10:52 PM with water under the kitchen sink. The AI receptionist took her message, and Maria answered it first thing.", "Inbox"),
+                ("The tank's age is there before you knock", "Pat Sullivan has a 40 gallon gas heater from 2014, and the shut-off is on the left side of the garage. We add those fields for you.", "Customers", "open"),
+                ("The drain bill came from the job", "Hillcrest Cafe owes $295.00 for a cleared drain, due today. Parts and labor were already on the job, so nobody typed them twice.", "Invoices"),
+            ])),
+        ("calc", dict(h="What it costs to retire the invoice pad", lede="Everybody who logs in is covered by one price, whether you send six bills this week or sixty. [[/software/plumbing-invoice-software|Plumbing invoicing in the CRM]] shows the screens up close.", people=3)),
+    ],
+    faqh="Plumbers ask about invoices",
+    faq=[
+        ("Where can I get a free invoice template?", "You're on one. Fill it in at the top of this page and print it, or take the blank PDF, Word or Excel file. We don't ask for an email and there's no logo of ours on it."),
+        ("Can I make an invoice myself?", "Yes. An invoice needs your business name, the customer, the date, what you did, what it costs and when it's due. It doesn't have to come out of a program. Your state may want your license number or certain wording on it."),
+        ("Can ChatGPT make an invoice for me?", "It can lay one out and tidy up your wording. Check its adding, and don't let it fill gaps: it may invent a part number or a warranty you never offered. It also can't tell you who has paid."),
+        ("Do I bill the call-out fee if they say no to the repair?", "Bill it if you told them about it before you drove over. Send a one-line invoice for the visit, and write what you found and what you quoted in the notes. Plenty of those people call back when the drip gets worse."),
+        ("How do I show the service fee coming off the repair?", "Add a line called “Service call, credited to this job” and put a minus sign in front of the price. The total drops by that much, on this page and in the Excel file."),
+        ("Should I list what I paid for parts?", "No. List what the customer pays. If somebody finds the same valve cheaper online, the difference is the drive, the stock on your truck and the fact that you'll come back if it leaks."),
+        ("Should I put the water heater's age on the invoice?", "Yes, in the notes. It's a fact, it costs nothing, and it gives you a reason to follow up later. A [[/software/plumbing-crm|plumbing CRM]] keeps it with the address so you're not digging through old carbon copies."),
+        ("Can the customer pay from this template?", "Not from the paper or the PDF. For a pay link you'd need the CRM with card payments connected. Links go by email, or by text once you add the phone line at $99 a month."),
+    ],
+    more=["/software/plumbing-invoice-software", "/software/plumbing-crm", "/templates/work-order-template", "/software/plumber-scheduling-software", "/answering/answering-service-for-plumbers", "/guides/how-to-get-plumbing-leads"],
+    dig="More for plumbers",
+    close=dict(h="Got a stack of these on the dash?", p="Tell us how many are waiting to be typed up. We'll put your service call, your usual parts and your labor rate in the CRM at no charge, then call you with a demo."),
+)

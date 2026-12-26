@@ -18,7 +18,7 @@ from pathlib import Path
 HERE, ROOT, SITE = Path(__file__).parent, Path(__file__).resolve().parents[2], "https://www.topshelfsolutions.io"
 LIVE = "--live" in sys.argv
 TODAY = datetime.date.today().isoformat()
-TEL = '<span class="btn ghost s-ct"><a href="tel:+14698333033">Call</a> or <a href="sms:+14698333033">text</a> <a class="s-num" href="tel:+14698333033">(469)&nbsp;833-3033</a></span>'
+TEL = '<span class="btn ghost s-cl"><a href="tel:+14698333033">Call</a> or <a href="sms:+14698333033">text</a> <a class="s-num" href="tel:+14698333033">(469)&nbsp;833-3033</a></span>'
 HUBS = {  # folder: name in the breadcrumb, title, headline, first lines, product page, what the group links say
     "software": ("Software", "CRM and scheduling software by trade | Top Shelf", "One CRM, set up for your trade.", "Pick your trade or the job you need done. Every page has a working sample you can click through, with no form to fill out.", "/crm.html", "Software for other trades"),
     "answering": ("Answering", "Call answering by trade | Top Shelf", "Hear what your callers would hear.", "Pick your trade to see sample calls and the message your team gets after each one.", "/phone.html", "Call answering for other trades"),
@@ -55,7 +55,7 @@ def t(s):
 
     def link(m):
         u, w = m[1], m[2]
-        if u.split("#")[0].split("?")[0] in MAIN or u in PAGES or u.strip("/") in HUBS or u.startswith("tel:"):
+        if u.split("#")[0].split("?")[0] in MAIN or u.split("#")[0] in PAGES or u.strip("/") in HUBS or u.startswith("tel:"):
             return f'<a class="t" href="{u}">{w}</a>'
         if not (ALL.get(u) or {}).get("phone"):
             BAD.append(u)
@@ -123,7 +123,7 @@ def ind(p):
     return f'&industry={INDUSTRY.get(p["trade"], "home-services")}' if p.get("trade") else ""
 
 
-BIZ = {"hvac": "Northpoint Air", "plumbing": "Copperline Plumbing", "electrical": "Brightpath Electric", "contractor": "Ridgeway Builders", "solar": "Sunfield Solar", "pool": "Clearwater Pool Co.", "property": "Larkfield Property Management", "maintenance": "Tri-County Facility Services", "home-services": "Everline Home Services", "legal": "Halcourt & Vale", "restaurants": "Ember & Oak", "auto-repair": "Apex Auto Werks", "real-estate": "Elena Marsh Real Estate", "salon-spa": "Lumen Wellness", "roofing": "Highline Roofing", "landscaping": "Cedar & Sod", "car-lots": "Bramlett Motor Co.", "medical-dental": "Brightwater Dental", "vet": "Wellspring Animal Hospital", "auto-detailing": "Kestrel Lane Detail", "retail": "Field & Fawn", "fitness": "Larkspur Strength Club"}
+BIZ = {"hvac": "Northpoint Air", "plumbing": "Copperline Plumbing", "electrical": "Brightpath Electric", "contractor": "Ridgeway Builders", "solar": "Sunfield Solar", "pool": "Clearwater Pool Co.", "property": "Larkfield Property Management", "maintenance": "Tri-County Facility Services", "home-services": "Everline Home Services", "legal": "Halcourt & Vale", "restaurants": "Ember & Oak", "auto-repair": "Apex Auto Werks", "real-estate": "Elena Marsh Real Estate", "salon-spa": "Lumen Wellness", "roofing": "Highline Roofing", "landscaping": "Cedar & Sod", "car-lots": "Bramlett Motor Co.", "medical-dental": "Brightwater Dental", "vet": "Wellspring Animal Hospital", "auto-detailing": "Kestrel Lane Detail", "retail": "Field & Fawn", "fitness": "Larkspur Strength Club", "garage": "Oak & Iron Garage Doors", "cleaning": "Bright Corner Cleaning", "painting": "Foxglove Painting", "pest": "Sentry Oak Pest Control", "tree": "Longbranch Tree Care", "wash": "Clear Creek Exterior", "junk": "Haul & Holler", "moving": "Two Ladders Moving", "appliance": "Redbird Appliance Repair", "flooring": "Plankwell Floors", "restoration": "Harbor Dry Restoration", "events": "Saffron & Slate Events", "mechanic": "Roadside Wrench Mobile Mechanic", "pets": "Maple & Mutt"}
 
 
 def app(biz):

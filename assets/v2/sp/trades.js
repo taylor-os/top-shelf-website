@@ -14,7 +14,7 @@ function mk(slug,o){
  Today:{h:'Good morning, '+of,sub:`<b>${J.length} ${w}s today</b> · 3 things need you`,k:[`${W}s today|${J.length}|${S.length} people out`,`Booked|${o.week}|this week`,`Unpaid|${sum(un)}|${un.length} invoices|a`,`Open estimates|${E.length}|${sum(E)}`],
   l:[{t:'Next up',n:'4 of '+J.length,go:o.jobs_label||'Jobs',rows:late.slice(0,4).map(jr)}],
   r:[{t:'Needs attention',n:3,go:'Inbox',rows:[`#phone|${C.name}|${C.short}`,`#chat-bubble-left|${o.text.name}|${o.text.in}`]},{t:'Follow up',go:'Estimates',rows:[`#document-text|${E[0][0]}|${E[0][1].split(' · ')[0]} · ${E[0][3]}`]}]},
- Schedule:{sub:`Today · <b>${J.length} ${w}s</b>, none unassigned`,btn:'New '+w,b:[{sched:{staff:S.map((s,i)=>`${s[0]}|${s[1]} · ${J.filter(j=>j[0]==i).length} ${w}s`),from:7,to:15,ev:J.map(j=>[j[0],j[1],j[2],j[3],j[4],j[5]].join('|'))}}]},
+ Schedule:{sub:`Today · <b>${J.length} ${w}s</b>, none unassigned`,btn:'New '+w,b:[{sched:{staff:S.map((s,i)=>{const n=J.filter(j=>j[0]==i).length;return`${s[0]}|${s[1]} · ${n} ${w}${n===1?'':'s'}`}),from:7,to:15,ev:J.map(j=>[j[0],j[1],j[2],j[3],j[4],j[5]].join('|'))}}]},
  [o.jobs_label||'Jobs']:{sub:`${J.filter(j=>j[5]==='a').length} working · ${J.filter(j=>j[5]==='v').length} on the way · ${J.filter(j=>j[5]==='b').length} scheduled`,btn:'New '+w,l:[{t:'Today',n:J.length,rows:J.slice(0,7).map(jr)}],
   r:[{t:'Waiting on payment',n:un.length,go:'Invoices',rows:un.map(r=>`|${r[0]}|${r[1]}||${r[3]}`)},{t:'Tomorrow',rows:o.tomorrow}]},
  Customers:{sub:'Everyone you’ve worked for, in one list',btn:'New customer',l:[{rows:[...late.slice(0,5).map(j=>`@|${j[3]}|${j[6]} · today ${t(+j[1])}`),`@|${E[0][0]}|Estimate open|a:Estimate`,...(same?[]:[`@|${C.name}|Called ${C.when}|r:Call back`])]}],

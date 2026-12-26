@@ -138,8 +138,11 @@ def pdf(cs):
             g = b.new_page()
             g.set_content(f'<!doctype html><meta charset="utf-8"><style>{css}</style><header class="hd"></header><main class="h-main s-main"><section data-bg="#fff" style="--ac:{c["acc"]}">{build.sheet(c)}</section></main><script>{js}</script>')
             g.click("[data-do=blank]")
-            raw = g.pdf(path=str(OUT / f"{c['file']}.pdf"), format="Letter", print_background=True, margin=dict(top="0.4in", bottom="0.4in", left="0.55in", right="0.55in"))
-            n = len(re.findall(rb"/Type\s*/Page\b", raw))
+            for scale in (1, .95, .9, .85):  # a long form shrinks a little before it spills onto a second page
+                raw = g.pdf(path=str(OUT / f"{c['file']}.pdf"), format="Letter", scale=scale, print_background=True, margin=dict(top="0.4in", bottom="0.4in", left="0.55in", right="0.55in"))
+                n = len(re.findall(rb"/Type\s*/Page\b", raw))
+                if n == 1:
+                    break
             assert n == 1, f"{c['file']}: the blank PDF runs to {n} pages"
         b.close()
 
