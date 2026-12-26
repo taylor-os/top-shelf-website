@@ -31,8 +31,8 @@
 .s-main iframe{position:absolute;left:0;top:0;border:0;display:block;background:#0f1418;transform-origin:0 0}
 .s-dev{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,2vw,34px);align-items:end}
 .s-lap{--lm:5%;width:100%}.s-dev .s-ph{height:clamp(380px,37vw,560px)}
-.s-h-app .s-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:34px}
-.s-h-app .s-hl{margin:0}.s-h-app .s-in{max-width:1440px}
+.s-h-app .s-top,.s-h-pick .s-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:34px}
+.s-h-app .s-hl,.s-h-pick .s-hl{margin:0}.s-h-pick .s-pick{margin-top:0}.s-h-app .s-in,.s-h-pick .s-in{max-width:1440px}
 .s-h-app .s-r{padding-bottom:6px}
 
 /* hero with one phone or one website */
@@ -134,7 +134,7 @@ html.sjs .s-take.play .s-tr li:not(.on){display:none}
 .s-main .h-close{background:linear-gradient(var(--from,#121a22),#C9A86A 90px)}.s-end-in{max-width:900px}.s-end-in .h-h2{font-size:clamp(38px,5vw,76px)}
 .s-main .h-faq{background:linear-gradient(var(--from,#0B0906),#121a22 22vh)}.s-main .h-qa p+p{margin-top:-10px}
 
-@media (max-width:1080px){.s-h-app .s-top,.s-split,.s-h-site .s-split,.s-h-call .s-split,.s-story .s-g{grid-template-columns:minmax(0,1fr)}.s-h-app .s-top{gap:16px}.s-ans,.s-calc{grid-template-columns:minmax(0,1fr)}.s-dig .g{grid-template-columns:repeat(2,minmax(0,1fr))}.s-take{justify-content:start}}
+@media (max-width:1080px){.s-h-app .s-top,.s-h-pick .s-top,.s-split,.s-h-site .s-split,.s-h-call .s-split,.s-story .s-g{grid-template-columns:minmax(0,1fr)}.s-h-app .s-top,.s-h-pick .s-top{gap:16px}.s-ans,.s-calc{grid-template-columns:minmax(0,1fr)}.s-dig .g{grid-template-columns:repeat(2,minmax(0,1fr))}.s-take{justify-content:start}}
 @media (max-width:760px){.s-hero{padding:88px 0 44px;--sx:50%}.s-h1{font-size:clamp(37px,10.6vw,50px)}.s-ctas .btn{flex:1 1 100%;justify-content:center}
  .s-dev,.s-txt,.s-txt.fl{grid-template-columns:minmax(0,1fr)}.s-dev .s-lap,.s-stage .s-lap{display:none}.s-dev .s-ph,.s-stage .s-ph{display:block;height:auto;width:min(82vw,340px);margin:0 auto}
  .s-site .s-lap{width:100%}.s-site .s-ph{width:27%}

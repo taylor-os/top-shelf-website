@@ -34,8 +34,8 @@ TRADES = {"hvac": "HVAC", "plumbing": "Plumbing", "electrical": "Electricians", 
 
 
 def load():
-    pages = {}
-    for f in sorted((HERE / "content").rglob("*.py")):
+    pages, order = {}, (HERE / "order.txt").read_text().split()  # most searched first: lists and links follow it
+    for f in sorted((HERE / "content").rglob("*.py"), key=lambda f: order.index(f"/{f.parent.name}/{f.stem}") if f"/{f.parent.name}/{f.stem}" in order else 999):
         p = runpy.run_path(str(f))["P"]
         p["u"] = f"/{f.parent.name}/{f.stem}"
         p["folder"] = f.parent.name
@@ -141,12 +141,9 @@ def hero(p):
     elif k == "site":
         inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div><div><div class="s-site">{site(h["site"])}</div><p class="s-cap">Scroll either screen. {t(SAMPLES[h["site"]][1])} is a sample we made up.</p></div></div>'
         attr = ' data-demo="site"'
-    elif k == "pick":
-        inner = f'<div class="s-in">{crumb(p)}{head}{lede}{pick(h["pick"])}<div style="margin-top:10px">{act}</div></div>'
-        attr = ""
-    else:  # calc
-        inner = f'<div class="s-in">{crumb(p)}{head}{lede}{calc(h["calc"], p)}</div>'
-        attr = ""
+    else:  # pick
+        inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div>{pick(h["pick"])}<div class="s-dev" style="margin-top:44px">{app(h["biz"])}</div><p class="s-cap">Top Shelf, the one we make. Click around. {t(BIZ[h["biz"]])} is a made-up company with made-up numbers.</p></div>'
+        attr = f' data-demo="app" data-biz="{h["biz"]}" data-tab="{a(h.get("tab", "Today"))}"'
     return f'<section class="s-hero s-h-{k}" data-bg="#0B0906"{attr}>{inner}</section>'
 
 
@@ -303,7 +300,7 @@ ORG = {"@type": "Organization", "name": "Top Shelf Business Solutions", "url": S
 def ld(p):
     f, n = p["folder"], OFFERS[p.get("want", "crm")]
     offer = {"@type": "Offer", "price": n[1], "priceCurrency": "USD", "url": SITE + p["u"]}
-    thing = {"@type": "SoftwareApplication", "name": n[0], "applicationCategory": n[2], "operatingSystem": "Web, iOS, Android", "offers": offer, "provider": ORG} if n[2] else {"@type": "Service", "name": plain(p["nav"]), "serviceType": n[0], "areaServed": p.get("area", "United States"), "provider": ORG, "offers": offer}
+    thing = {"@type": "SoftwareApplication", "name": n[0], "applicationCategory": n[2], "operatingSystem": "Web", "offers": offer, "provider": ORG} if n[2] else {"@type": "Service", "name": plain(p["nav"]), "serviceType": n[0], "areaServed": p.get("area", "United States"), "provider": ORG, "offers": offer}
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x, "item": SITE + y} for i, (x, y) in enumerate([("Home", "/"), (HUBS[f][0], f"/{f}/"), (plain(p["nav"]), p["u"])])]},
         {"@type": "WebPage", "name": p["title"], "url": SITE + p["u"], "description": p["desc"], "dateModified": TODAY, "publisher": ORG},
@@ -337,15 +334,42 @@ def hub(f):
     items = re.findall(r"<li>.*?</li>", li, re.S)
     others = "".join(f'<li><a href="/{x}/">{HUBS[x][0]}</a></li>' for x in HUBS if x != f and any(q["folder"] == x for q in PAGES.values()))
     p = {"want": "website" if f in ("web-design", "guides") else "crm,phone" if f in ("answering", "business-phone") else "crm"}
-    body = f'''<section class="s-hero" data-bg="#0B0906"><div class="s-in"><ol class="s-crumb" aria-label="Where you are"><li><a href="/">Top Shelf</a></li><li aria-current="page">{n}</li></ol><h1 class="s-h1">{h1}</h1><p class="s-hl">{lede}</p>{cta(p)}</div></section>
-<section class="h-sec s-dig hub" data-bg="#0B0906" style="padding:20px 0 90px"><div class="s-in"><div class="g" style="margin-top:0"><ul>{"".join(items[:half])}</ul><ul>{"".join(items[half:])}</ul></div></div></section>
+    trail = f'<ol class="s-crumb" aria-label="Where you are"><li><a href="/">Top Shelf</a></li><li aria-current="page">{n}</li></ol><h1 class="s-h1">{h1}</h1>'
+    if p["want"] == "website":
+        key = "home" if f == "web-design" else "affordable"
+        top_ = f'<section class="s-hero s-h-site" data-bg="#0B0906" data-demo="site"><div class="s-in s-split"><div>{trail}<p class="s-hl">{lede}</p>{cta(p)}</div><div><div class="s-site">{site(key)}</div><p class="s-cap">Scroll either screen. {SAMPLES[key][1].replace("&", "&amp;")} is a sample we made up.</p></div></div></section>'
+    else:
+        tab = {"answering": "Inbox", "business-phone": "Inbox", "features": "Automations"}.get(f, "Today")
+        biz = "hvac" if tab == "Inbox" else "home-services"  # Everline's inbox shows a call the AI booked, which it doesn't do
+        top_ = f'<section class="s-hero s-h-app" data-bg="#0B0906" data-demo="app" data-biz="{biz}" data-tab="{tab}"><div class="s-in"><div class="s-top"><div>{trail}</div><div class="s-r"><p class="s-hl">{lede}</p>{cta(p)}</div></div><div class="s-dev">{app(biz)}</div><p class="s-cap">Go ahead, click around. {BIZ[biz]} is a made-up company with made-up numbers.</p></div></section>'
+    body = f'''{top_}
+<section class="h-sec s-dig hub" data-bg="#0B0906" style="padding:56px 0 90px"><div class="s-in"><div class="g" style="margin-top:0"><ul>{"".join(items[:half])}</ul><ul>{"".join(items[half:])}</ul></div></div></section>
 <section class="h-sec s-pad s-dig s-slate" data-bg="#121a22"><div class="s-in"><h2 class="h-h2">Or start somewhere else</h2><div class="g"><div><h3>By subject</h3><ul>{others}</ul></div><div><h3>Products</h3><ul>{"".join(f'<li><a href="{m}">{MAIN[m]}</a></li>' for m in ("/crm.html", "/websites.html", "/phone.html", "/ledgerpro.html"))}</ul></div><div><h3>Before you decide</h3><ul>{"".join(f'<li><a href="{m}">{MAIN[m]}</a></li>' for m in ("/pricing.html", "/industries.html", "/faq.html", "/contact.html"))}</ul></div></div></div></section>'''
     data = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": n, "item": f"{SITE}/{f}/"}]},
             {"@type": "CollectionPage", "name": title, "url": f"{SITE}/{f}/", "publisher": ORG, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + q["u"], "name": plain(q["nav"])} for i, q in enumerate(ps)]}}]}
     return shell(title, lede, f"/{f}/", body, data)
 
 
+def stamp():
+    """The footer list of search pages, on every main page. The search pages copy their footer from faq.html."""
+    cols = ""
+    for f, h in HUBS.items():
+        ps = [q for q in PAGES.values() if q["folder"] == f][:5]
+        if ps:
+            cols += f'<div><a href="/{f}/"><b>{h[0]}</b></a>' + "".join(f'<a href="{q["u"]}">{t(q["nav"])}</a>' for q in ps) + "</div>"
+    block = f'<!-- search pages --><nav class="wrap foot-more" aria-label="More pages">{cols}</nav><!-- /search pages -->' if cols else ""
+    for f in sorted(ROOT.glob("*.html")):
+        s = f.read_text(encoding="utf-8")
+        if '<footer class="foot">' not in s:
+            continue
+        head, foot = s.split('<footer class="foot">')
+        foot = re.sub(r"<!-- search pages -->.*?<!-- /search pages -->", "", foot, flags=re.S)
+        assert '<p class="wrap fine"' in foot, f
+        f.write_text(head + '<footer class="foot">' + foot.replace('<p class="wrap fine"', block + '<p class="wrap fine"', 1), encoding="utf-8", newline="\n")
+
+
 def main():
+    stamp()
     done = []
     for f in HUBS:
         d = ROOT / f

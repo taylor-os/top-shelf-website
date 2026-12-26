@@ -71,3 +71,8 @@ a.nw{white-space:nowrap;color:inherit}
 .rp .rp-row::-webkit-scrollbar{display:none}
 .rp-fit .h-rv{transform:none!important;transition:none!important}
 .rp-off{transition:opacity .25s!important}.rp-cut .rp-off{opacity:0!important}
+
+/* the list of search pages above the small print */
+.foot .foot-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 24px;margin:44px auto 0;padding-top:34px;border-top:1px solid rgba(201,168,106,.2)}
+.foot-more a{display:block;padding:5px 0;font-size:14.5px;line-height:1.4;text-decoration:none;opacity:.78}.foot-more a:hover{opacity:1;text-decoration:underline}.foot-more b{color:#C9A86A;font-weight:600;font-size:15px}.foot-more a:first-child{opacity:1}
+@media (max-width:760px){.foot .foot-more{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}.foot-more a{padding:8px 0}}
