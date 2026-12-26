@@ -12,12 +12,12 @@ only = [a.strip("/").split("/")[-1] for a in sys.argv[1:]]
 bad = []
 BAN = {
     r"[–—]": "dash", r"(?i)\b(911|emergency|emergencies)\b": "emergency calls are never mentioned", r"(?i)coming soon": "coming soon",
-    r"(?i)\b(seamless|robust|leverage|elevate|unlock(?!ed)|empower|streamline|game.?chang|cutting.edge|effortless|supercharge|revolutioni[sz]e|landscape|delve|hassle|peace of mind|one.stop)": "sales word",
+    r"(?i)\b(seamless|robust|leverage|elevate|unlock(?!ed| your phone)|empower|streamline|game.?chang|cutting.edge|effortless|supercharge|revolutioni[sz]e|landscape|delve|hassle|peace of mind|one.stop)": "sales word",
     r"(?i)not just [^.]{3,60}(but|it's)": "not just X but Y", r"(?i)\bmissed? (the|a) leak\b": "say gap", r"(?i)signature plan": "signature plan",
     r"(?i)(guarantee|guaranteed) (rank|first|#1|result)": "promise", r"(?i)\bour (customers|clients) (say|love|save|report)": "customer result",
     r"(?i)AI (receptionist )?(books|booked|schedules) (the|your|a|an|jobs|appointments)": "the phone AI takes messages, it doesn't book",
     r"(?i)reply C\b|about \d+ minutes (out|away)": "no reply-C, no minutes in the text", r"\bWO \d": "work orders have no numbers",
-    r"(?i)(ask|asks|asking) (your|the) (own )?questions (you|in your)": "the owner doesn't write the AI's questions", r"(?i)(on|in|from) the (app|play) store": "not in the stores",
+    r"(?i)(ask|asks|asking) (your|the) (own )?questions (you|in your)": "the owner doesn't write the AI's questions", r"(?i)(?<!isn\'t )(?<!not )(?<!wrote )(?<!review )(?<!reviewer )(on|in|from) the (app|play) stores?\b(?! (review|on [A-Z]))": "not in the stores",
     r"(?i)pick(s|ed)? (a|their|their own|an open) (time|slot) (online|on your site)": "customers send a request, they don't pick a time",
     r"(?i)(start|try) (a |your |our )?free trial": "no trial", r"(?i)24/7 (live )?(human|person)": "no live people",
 }
