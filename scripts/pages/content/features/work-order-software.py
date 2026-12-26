@@ -33,7 +33,7 @@ P = dict(
   ("How much does work order software cost?", "Top Shelf is $99 a month for 1 to 10 people and $199 for 11 to 25. Work orders, schedule, estimates and invoices are all in that price, and they go to customers by email. To call and text customers, add the phone line for $99 a month more."),
   ("Can techs close a work order from their phone?", "Yes. They open it on their phone, add notes and photos, and mark it done. The office sees it change."),
   ("Can customers send requests themselves?", "Yes. The form on your website puts the request in the CRM, and you pick the time. If you don't have a site, we build them for [[/websites.html|$499]]."),
-  ("Can I turn a work order into an invoice?", "Yes. The customer and the work are already there, so you add the price and text it."),
+  ("Can I turn a work order into an invoice?", "Yes. The customer and the work are already there, so you add the price and send it."),
   ("Does it do recurring work orders?", "Not by itself. You can sell a maintenance plan that bills monthly, quarterly or yearly, and you book its visits by hand. If you need hundreds of repeat orders to create themselves, look at a maintenance management system."),
   ("Is it built for a big facilities department?", "It's built for crews of 1 to 25. If you need asset depreciation, approval chains or a parts warehouse with bins, look at a full maintenance management system.")],
  more=["/software/contractor-software", "/software/home-service-crm", "/software/hvac-dispatch-software", "/features/business-management-software-for-small-business", "/software/contractor-invoice-software"],

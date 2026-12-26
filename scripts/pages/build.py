@@ -219,7 +219,7 @@ def calc(b, p):
 def table(b, p):
     us = b.get("us")  # index of our column, counted from 0 after the row label
     hd = "".join(f'<th scope="col"{" class=us" if i == us else ""}>{t(x)}</th>' for i, x in enumerate(b["cols"]))
-    tr = "".join(f'<tr><th scope="row">{t(r[0])}</th>' + "".join(f'<td data-l="{a(plain(b["cols"][i]))}"{" class=us" if i == us else ""}>{t(x)}</td>' for i, x in enumerate(r[1:])) + "</tr>" for r in b["rows"])
+    tr = "".join(f'<tr><th scope="row">{t(r[0])}</th>' + "".join(f'<td data-l="{a(plain(b["cols"][i]))}"{" class=us" if i == us else ""}><span>{t(x)}</span></td>' for i, x in enumerate(r[1:])) + "</tr>" for r in b["rows"])
     cap = f'<caption>{t(b["cap"])}</caption>' if b.get("cap") else ""
     src = f'<p class="s-src">{b_src(b["src"])}</p>' if b.get("src") else ""
     nt = f'<p class="s-note">{t(b["note"])}</p>' if b.get("note") else ""

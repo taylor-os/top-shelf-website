@@ -18,7 +18,7 @@ P = dict(
     "It answers the homeowner's worry fast. Is this company real, are they near me, and will they tell me the truth about my roof? Photos of your crew and your trucks, the towns you serve and a plain phone number answer most of it.",
     "Google needs help too. A page called “Roof repair in McKinney” that talks about McKinney roofs can show up for that search. A single page listing 30 towns in the footer usually won't.",
     "## Insurance questions",
-    "A lot of storm visitors want to know how a claim works. A short page on what you document, and what the homeowner has to do themselves, is one of the most useful things on a roofer's site. Give us your process and we write it up with you."],
+    "A lot of storm visitors want to know how a claim works. A short page on what you document, and what the homeowner has to do themselves, is one of the most useful things on a roofer's site. Bring your process to the call and we'll go over how it fits on the page."],
    box=dict(h="In the $499", li=["A custom design, made for your company", "Works on any phone", "Built so Google can read it", "Contact and booking form", "A logo, if you need one", "It's yours when it's done"]))),
   ("rows", dict(h="Pages most roofers end up wanting.", bg="blue", lede="Tell us which ones matter to you when we talk. We go over what fits in the build before you pay.", rows=[
     ("Roof repair", "Leaks, flashing, pipe boots and missing shingles, with what a visit looks like."), ("Roof replacement", "Materials you install, how long it takes and what happens to the old roof."),

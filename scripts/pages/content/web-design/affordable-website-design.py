@@ -19,7 +19,7 @@ P = dict(
    note="Read December 26, 2026. Regular prices, not the holiday sales. WordPress.com's prices are before tax. Top Shelf is our own company, so weigh that row accordingly.",
    src=[("Wix plans", "https://www.wix.com/plans"), ("Wix booking", "https://www.wix.com/scheduling-software"), ("Squarespace pricing", "https://www.squarespace.com/pricing"), ("WordPress.com pricing", "https://wordpress.com/pricing/"), ("WordPress.com payment fees", "https://wordpress.com/support/monetize-your-site/"), ("WordPress.com design service", "https://wordpress.com/website-design-service/"), ("WordPress.com domains", "https://wordpress.com/support/domains/domain-pricing-and-available-tlds/")])),
   ("answer", dict(h="What cheap websites usually leave out.", ps=[
-    "The words. A builder gives you the layout, and some will draft words with AI, and three weekends later the About page still says “Welcome to our website.” Writing is the part most owners get stuck on, and a template can't do it.",
+    "The words. A builder gives you the layout, and some will draft words with AI, and three weekends later the About page still says “Welcome to our website.” Writing is the part most owners get stuck on, so ask any company, us included, who does it.",
     "After that, it's the phone version. A page can look fine on a laptop while the button hides under the menu on a phone. Google uses the phone version of your site to rank it, so check that one first.",
     "The last thing is titles. Every page needs a name and a short description that tell Google what's on it. Plenty of cheap website design goes live with “Home” as the title.",
     "## Rent or own",
