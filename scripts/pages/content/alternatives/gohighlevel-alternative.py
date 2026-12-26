@@ -1,6 +1,6 @@
 P = dict(
  acc="104 196 178", want="crm,phone", nav="GoHighLevel alternative",
- hub="What HighLevel costs a five-person service shop, four other names compared, and how your contacts move over.",
+ hub="What HighLevel costs a five-person service shop, three other names compared, and how your contacts move over.",
  title="GoHighLevel Alternative for a Shop That Runs Jobs | Top Shelf",
  desc="HighLevel starts at $97 a month, but its Field Services product needs the $497 plan. Ours has the schedule, estimates and invoices for $99, up to 10 people.",
  hero=dict(kind="pick", biz="plumbing", tab="Today",

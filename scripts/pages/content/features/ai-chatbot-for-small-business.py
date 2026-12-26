@@ -5,8 +5,8 @@ P = dict(
  desc="An AI chatbot for home service websites that answers from your own facts, takes a name and number and never quotes a price. Read a whole chat before you buy.",
  hero=dict(kind="app", biz="hvac", tab="Today",
   h1="An AI chatbot for small business that hands you a lead.",
-  lede="It chats on your home service website, writes down who wants what, and puts it in the CRM below for your team to call back. It works at 9 PM the same as at noon, and it runs with our phone line.",
-  price="**$198 a month**: the $99 CRM plus the $99 phone line, with the website chat included."),
+  lede="It chats on the home service website we build you, writes down who wants what, and puts it in the CRM below for your team to call back. It works at 9 PM the same as at noon, and it runs with our phone line.",
+  price="**$198 a month**: the $99 CRM plus the $99 phone line, with the chat included. The website is $499, one time."),
  body=[
   ("texts", dict(who="Northpoint Air", web=True, h="A Tuesday night chat, start to finish.", lede="Northpoint Air is a made-up heating and air company. The office had been closed for hours.", bg="slate", msgs=[
     ("wh", "9:20 PM, on a phone"), ("me", "is it bad if my ac outside unit is humming but the fan doesnt spin"), ("us", "That's worth having someone look at. Would you like us to set up a visit? If so, what's your full name?"), ("me", "Joel Ferris. how much is that gonna cost me"),
@@ -45,7 +45,7 @@ P = dict(
   ("What is the best AI for small business use?", "For talking to your customers, use something that knows your business and has rules about what it can't say, like the chat above. For writing and thinking out loud, a general assistant like ChatGPT does well, and it has a free version. Those are two different purchases."),
   ("Is there a ChatGPT for small business?", "For your website, that's what this chat is: it answers from your own hours, towns and notes, and it saves the lead. OpenAI sells plans meant for teams too, but those are for you and your staff to use at work."),
   ("How will I know somebody used the chat?", "Everyone who handles requests gets an alert in the app, and the business gets an email. The request waits on the Today screen with a clock on it until a person calls, texts, emails or books them."),
-  ("Do I need a new website for it?", "No. We add it to the site you have. If you don't have one, [[/websites.html|we build them for $499]], one time."),
+  ("Do I need a new website for it?", "Yes, unless we built yours. The chat only goes on [[/websites.html|home service websites we build]], $499 one time. If you're keeping your current site, the same AI can answer your phone."),
   ("Why does a website chat need a phone line?", "They share one brain. The hours, service area and notes you write for the AI that answers calls are the same ones the chat uses. You also need the line to text people back. See [[/business-phone/ai-receptionist-for-small-business|how it sounds on a call]]."),
   ("Can the chat book the job?", "No. It takes the day they'd like and files a request. Your office confirms, because the chat can't know that a two-hour job is about to turn into five."),
   ("Will it annoy people who only want the phone number?", "Your number stays on the page, and the chat waits to be used. If you'd rather have only a form, keep the form. Both land in the same list of requests."),

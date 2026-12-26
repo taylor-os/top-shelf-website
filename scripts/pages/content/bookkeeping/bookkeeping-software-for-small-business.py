@@ -30,7 +30,7 @@ P = dict(
          ["Receipt photos", "Yes, in the mobile app. Not on Free", "Yes, by its Google Play listing", "Yes, approved before they post"],
          ["Payroll", "From $50 a month, plus $7 for each employee", "Ask", "No"],
          ["Your accountant", "Their own login on paid plans", "Ask which plans", "A read-only login"],
-         ["Crew calendar and customer records", "Not in these plans", "No crew calendar on the listings we read", "Yes, that's the CRM"],
+         ["Crew calendar and customer records", "Customer records, yes. The crew calendar is sold apart", "No crew calendar on the listings we read", "Yes, that's the CRM"],
          ["Books without anything else", "Yes", "Yes", "No. The CRM comes with it"]],
    note="Read December 26, 2026. FreshBooks' own price page wouldn't open for us, and its App Store listing doesn't say how often you're billed, so check with them. The table covers QuickBooks, FreshBooks and ours.",
    src=[("QuickBooks Online pricing", "https://quickbooks.intuit.com/pricing/"), ("QuickBooks payroll pricing", "https://quickbooks.intuit.com/payroll/pricing/"), ("FreshBooks on the App Store", "https://apps.apple.com/us/app/freshbooks-invoicing-app/id1052884030"), ("FreshBooks on Google Play", "https://play.google.com/store/apps/details?id=com.freshbooks.andromeda")])),

@@ -44,7 +44,7 @@ P = dict(
   ("rows", dict(h="How the third one works for you.", bg="night", lede="It depends a little on whether customers come to you or you go to them.", rows=[
     ("Salons book online, crews take requests", "Salon and spa clients take an open time themselves, up to 14 days ahead. In field trades the customer sends a request and you set the visit."),
     ("Client texts come with the phone line", "Reminders go by text, so a salon should budget $198 a month for the CRM and the line together."),
-    ("It follows visits, where the others follow deals", "You see who's coming in, who's due back and who still owes. There's no sales forecast and no lead scoring."),
+    ("It follows visits, where the others follow deals", "A salon sees who's coming in and who's due back. A crew sees who's next and who still owes. There's no sales forecast and no lead scoring."),
     ("It stands on its own", "The calendar, the client records and the checkout are already in it. It doesn't sync with QuickBooks or Google Calendar.")])),
  ],
  faqh="HubSpot or Pipedrive? More answers",

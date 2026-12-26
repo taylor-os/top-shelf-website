@@ -33,7 +33,7 @@ P = dict(
    box=dict(h="Before you compare two prices", li=["Is it monthly, or the yearly price shown by the month?", "How many of your people need a login?", "Is texting included, extra or missing?", "Is there a setup fee?", "Can you leave in the middle of the term?", "Who loads your customer list?"]))),
   ("rows", dict(h="What gets added after the plan.", bg="brown", lede="Every company does some of this, us included. Here's what each one's own pages say.", rows=[
     ("Onboarding you can't skip", "HubSpot charges $1,500 once with Sales Hub Professional and $3,000 with Marketing Hub Professional. Starter has no such fee listed."),
-    ("Texting", "HubSpot's add-on is $75 a month for 1,000 text segments. HighLevel bills each text. Follow Up Boss includes texting on its $499 plan. Ours comes with the phone line, which has 2,000 texts in it."),
+    ("Texting", "HubSpot's add-on is $75 a month for 1,000 text segments. HighLevel bills each text. Follow Up Boss includes texting on its $499 plan. Ours takes the $99 phone line, which has 2,000 texts in it."),
     ("Leads and campaigns", "Pipedrive lists LeadBooster at $32.50 a month for the company, and email campaigns as another add-on. HighLevel lists online listings at $30 and SEO at $79."),
     ("The year you agreed to", "On HubSpot Professional and Salesforce Pro Suite you commit for a year. HubSpot's terms say you can't cancel or drop to a smaller plan partway through, and don't offer refunds."),
     ("Seats nobody sits in", "Pipedrive says you pay for a seat whether or not someone is assigned to it. When a person leaves, remove the seat the same day."),

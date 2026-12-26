@@ -7,9 +7,9 @@ P = dict(
   h1="RingCentral alternatives for a team of five.",
   lede="RingCentral came to $259 a month for five people with 80 calls answered by its AI. Here are three other ways to go. One of them is ours, and it's the only one of the four with a CRM in the price.",
   price="**Ours is $198 a month**: a phone line for the team, and the CRM it's built into.", note="Prices read December 25, 2026, from each company's own site.",
-  pick=[dict(h="Go with Quo if", price="$214 a month for five, AI included", p="You want unlimited calls and you'll keep your current CRM. It connects to HubSpot, Salesforce and others. Its Starter plan gave us the lowest total for five people with AI answering, $124 paid yearly."),
-        dict(h="Go with Nextiva if", price="$225 a month for five, billed yearly", p="You're fine paying by the year for a lower price per person, and you want unlimited calls. It also connects to Salesforce, HubSpot and others."),
-        dict(us=True, h="Go with Top Shelf if", price="$198 a month, CRM included, up to 10 people", p="You run jobs, and you're tired of looking up a caller in one program while you talk to them in another.")]),
+  pick=[dict(us=True, h="Go with Top Shelf if", price="$198 a month, CRM included, up to 10 people", p="You run jobs, and you're tired of looking up a caller in one program while you talk to them in another."),
+        dict(h="Go with Quo if", price="$214 a month for five, AI included", p="You want unlimited calls and you'll keep your current CRM. It connects to HubSpot, Salesforce and others. Its Starter plan gave us the lowest total for five people with AI answering, $124 paid yearly."),
+        dict(h="Go with Nextiva if", price="$225 a month for five, billed yearly", p="You're fine paying by the year for a lower price per person, and you want unlimited calls. It also connects to Salesforce, HubSpot and others.")]),
  body=[
   ("table", dict(h="The bill for five people.", lede="Each one with 80 AI-answered calls a month, about three minutes long.", us=3,
    cols=["RingCentral Core", "Quo Business", "Nextiva Business", "Top Shelf"],
@@ -47,7 +47,7 @@ P = dict(
  faq=[
   ("What are some free alternatives to RingCentral?", "None of the three we priced was free. The lowest price per person was Nextiva Go at $10 a month, paid yearly. With AI answering added for five people, Quo Starter came out lowest at $124. We don't have a free plan or a trial either, just a [[/crm.html|sample you can click through]]."),
   ("Which is better, Ooma or RingCentral?", "This page covers RingCentral, Quo, Nextiva and us. To put Ooma beside them, get its total for your headcount, with AI answering if you want it, and the cost of person number six."),
-  ("What's the cheapest alternative for one person?", "For a phone alone, Nextiva Go at $10 a month, paid yearly. With AI answering, Quo Starter at $15 plus $49. If you also need somewhere to book the work and send the bill, ours does the phone, the AI and that."),
+  ("What's the cheapest alternative for one person?", "For a phone alone, Nextiva Go at $10 a month, paid yearly. With AI answering 80 calls a month, Quo Starter at $15, paid yearly, plus $49. If you also need somewhere to book the work and send the bill, ours does the phone, the AI and that."),
   ("Does Top Shelf's AI book appointments?", "Not on the phone. It takes the message, alerts your team and leaves a call-back task, and whoever calls back books it from the same screen."),
   ("Can I keep my RingCentral number?", "Yes, we can move it. Don't close the account first."),
   ("How is a line different from a user?", "They charge for each person. We charge for the number. One [[/business-phone/business-phone-line|business phone line]] has extensions for everybody, and a second number is another $99."),

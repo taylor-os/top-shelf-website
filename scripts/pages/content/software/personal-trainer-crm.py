@@ -39,7 +39,7 @@ P = dict(hold=True,
  ],
  faqh="Trainers ask",
  faq=[
-  ("What should a trainer's CRM keep track of?", "Who asked about training, who's in a pack, how many they have left and when they like to come. In ours, those sit on one client list you can read before your first session, so you know who to talk to today."),
+  ("What should a trainer's CRM keep track of?", "Who asked about training, who's in a pack, how many they have left and when they like to come. In ours, people who asked are on your leads list, and each client's packs and sessions are on their own record. Read it before your first session and you know who to talk to today."),
   ("Can I sell packs of different sizes?", "Yes. Every pack has its own number of sessions, its own length and its own end date. You could keep a ten-pack of full hours next to a five-pack of half hours, and each client's count runs on whichever one they bought."),
   ("What CRM do most gyms use?", "Usually gym software with memberships, billing and door check-in in one product, more than a plain CRM. Mindbody is one you'll hear about, and there's a price comparison on [[/alternatives/mindbody-alternatives|Mindbody alternatives]]. Ours is a gym setup too, and we switch on only what a trainer uses."),
   ("How much should a CRM cost?", "For one trainer, less than two hours of work a month. At $60 an hour, ours is an hour and forty minutes, and it stays there when you bring on a second coach. Our [[/features/crm-pricing|CRM pricing page]] goes through what drives the bill up."),

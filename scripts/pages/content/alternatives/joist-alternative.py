@@ -41,7 +41,7 @@ P = dict(
     ("The price went up again", "A Google Play reviewer who'd been on Joist for ten years was unhappy about another increase. It's one person. If yours went up, compare today's bill with the prices on this page."),
     ("The edit that vanished", "One App Store reviewer said leaving the app halfway through an edit lost their changes. Try that on your own phone before you blame the app."),
     ("Ours isn't in the app stores", "Top Shelf opens in the browser on any phone, and you add it to the home screen. It needs a signal, so send the basement bid from the driveway."),
-    ("Ours starts with a phone call", "We call you, set up your price list and forms, and load your customers. The first time you log in, your own work is already there.")])),
+    ("Ours starts with a phone call", "We call you, set up your price list and forms, and load your customers. The first time you log in, your customers and prices are already there.")])),
   ("calc", dict(h="Add your crew one at a time.", lede="Nobody costs extra until you pass ten.", people=5)),
  ],
  faqh="Leaving Joist: what contractors ask",

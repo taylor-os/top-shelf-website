@@ -58,7 +58,7 @@ P = dict(
  ],
  faqh="Housecall Pro billing questions",
  faq=[
-  ("What would we pay Top Shelf, all in?", "$99 a month for up to 10 people, or $199 for 11 to 25. Setup is free. Our bookkeeping is $50 more if you want it, and card processing is billed by the card company."),
+  ("What would we pay Top Shelf, all in?", "$99 a month for up to 10 people, or $199 for 11 to 25. Setup is free. A phone line for calls and texts is $99 more, our bookkeeping is $50 more if you want it, and card processing is billed by the card company."),
   ("What are the common complaints about Housecall Pro?", "We didn't gather reviews of it, so we won't invent a list. What we can show you is the price step at six people. It also says itself that it may not suit deep inventory or complex commercial projects."),
   ("What do two people pay?", "$189 a month, or $149 paid yearly, because Basic stops at one user. You'd have five seats and use two. Ours is $99 for two, and you don't buy seats you aren't using."),
   ("Is there a contract?", "Housecall Pro says it doesn't require long-term contracts. Its terms say plans renew by themselves and fees aren't prorated, so cancel before the date, not after. Ours is month to month with 30 days' notice."),

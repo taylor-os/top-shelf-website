@@ -14,7 +14,7 @@ P = dict(
          ["2. Explain work in plain English", "Paste your notes into the free version of ChatGPT and ask for four sentences a homeowner would follow", "**Text drafts.** AI writes a reply, you read it and send. Needs the phone line"],
          ["3. Rough out an estimate", "Say your notes out loud to your phone, then ask a chatbot to sort them into line items. You add every price", "**Estimates from photos.** An extra setup we turn on. It drafts, you fix and approve"],
          ["4. Train a new hire", "Describe how you do a water heater swap and ask for a checklist", "Paste it in as a checklist, and it's copied to each job. That part isn't AI, it's the $99 CRM"],
-         ["5. Answer people on your website", "A form and a big phone number", "**Website chat.** Takes details and a day they'd like. Needs the phone line"]],
+         ["5. Answer people on your website", "A form and a big phone number", "**Website chat.** Takes details and a day they'd like. Needs the phone line and a site we build"]],
    note="Top Shelf is our own product. Free plans have limits, and they change.")),
   ("scripts", dict(h="Copy these and change the details.", lede="Fill in your shop once. Then paste one into ChatGPT or whichever assistant you use.", bg="blue", scripts=dict(
     fill=[("name", "Your shop", "Copperline Plumbing"), ("town", "Your town", "Plano"), ("job", "The job", "replacing a 50 gallon gas water heater")],

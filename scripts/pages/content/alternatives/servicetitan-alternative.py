@@ -7,9 +7,9 @@ P = dict(
   h1="A ServiceTitan alternative for shops under ten people.",
   lede="You bought it to grow into. Now three techs use the board, one person uses the invoices, and the reports email themselves to nobody. Here's what a smaller system looks like, and what you'd miss.",
   price="**$99 a month** for up to 10 people. No term.", note="ServiceTitan facts read from its own site December 26, 2026. It posts no prices.",
-  pick=[dict(h="ServiceTitan, fully staffed", price="Your current quote", p="A shop with a manager on the scorecards every Monday, a parts department, and books in NetSuite or Sage Intacct."),
-        dict(h="Drop to Housecall Pro when", price="$189 a month for 5 people", p="You still need QuickBooks, online booking and GPS, with a posted price and no long contract."),
-        dict(us=True, h="Drop to Top Shelf when", price="$99 a month for 1 to 10 people", p="You live in the board, the estimate and the invoice, and want your techs to learn it before lunch.")]),
+  pick=[dict(us=True, h="Switch to Top Shelf when", price="$99 a month for 1 to 10 people", p="You live in the board, the estimate and the invoice, and want your techs to learn it before lunch."),
+        dict(h="ServiceTitan, fully staffed", price="Your current quote", p="A shop with a manager on the scorecards every Monday, a parts department, and books in NetSuite or Sage Intacct."),
+        dict(h="Drop to Housecall Pro when", price="$189 a month for 5 people", p="You still need QuickBooks, online booking and GPS, with a posted price and no long contract.")]),
  body=[
   ("steps", dict(h="Read your order form before you shop.", bg="blue", steps=[
     ("Find the end date", "The length of your term is written in the order form you signed. ServiceTitan's terms say leaving early means a fee equal to all the remaining payments, so this date decides everything else."),

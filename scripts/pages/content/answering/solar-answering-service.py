@@ -57,12 +57,12 @@ P = dict(
  ],
  faqh="Installers ask us",
  faq=[
-  ("Who sees the lead first?", "Whoever you put on the alerts. Send evenings to one salesperson and weekends to another, and change the names when the schedule changes."),
+  ("Who sees the lead first?", "Whoever you put on the alerts. It's one list, so put this week's salesperson on it and change the name when the schedule changes."),
   ("Can an AI receptionist for solar set the site survey?", "Your office sets it. The AI finds out when they'd like to be called, you agree on a time, and the homeowner gets a reminder text the day before."),
   ("Will it talk about tax credits or savings?", "It says someone will go over that. Rules change and every roof is different, so those numbers should come from you."),
   ("Can it call the leads I buy?", "Your team does that part. Load bought names from a spreadsheet, then call or text them from the same app. The AI only answers. Make sure you have permission to contact them."),
   ("What does an answering service for solar cost?", "With us it's $99 for the CRM and $99 for the phone line. That's up to 10 people and 250 AI minutes, then 10¢ a minute. See [[/pricing.html|every price]]."),
   ("Do callers hang up when they hear AI?", "Some may, and your call list will show you after two weeks. A key that rings your cell gives them another way in. You can also have it answer only [[/business-phone/after-hours-answering-service|after hours]], and take the daytime calls yourselves."),
-  ("What if we don't get many calls yet?", "Then each one matters more. Let the AI answer, and turn on [[/business-phone/missed-call-text-back|a text back]] for callers who leave a voicemail. If you need more calls to begin with, we build websites for $499, one time.")],
+  ("What if we don't get many calls yet?", "Then each one matters more. Let the AI answer, or use voicemail and turn on [[/business-phone/missed-call-text-back|a text back]] for callers who leave a message. If you need more calls to begin with, we build websites for $499, one time.")],
  more=["/business-phone/ai-receptionist-for-small-business", "/business-phone/missed-call-text-back", "/business-phone/ai-receptionist-cost", "/software/home-service-crm", "/business-phone/after-hours-answering-service", "/answering/electrician-answering-service"],
  close=dict(h="Answer the next one at 7:20 PM.", p="Tell us where you install and who does your surveys. We'll set up the line and the fields you need, then send you a demo."))

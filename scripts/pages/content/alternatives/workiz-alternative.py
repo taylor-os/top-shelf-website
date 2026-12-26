@@ -7,9 +7,9 @@ P = dict(
   h1="A Workiz alternative for when your twelve months are up.",
   lede="Under its terms, Workiz runs a year and then renews for another one. So work out two things: when you're allowed to go, and whether the thing bothering you would be any better somewhere else. We make Top Shelf, which has no yearly term, and we've matched it to six reasons people give.",
   price="**$99 a month** for up to 10 people, one month at a time.", note="Workiz facts are from its own pages and terms, read December 26, 2026.",
-  pick=[dict(h="What Workiz does well", price="Your current sales order", p="Customers book their own times, the office sees where techs are, and it syncs with QuickBooks Online. It's aimed at five techs and up."),
-        dict(h="Look at FieldPulse if", price="By quote, on a one-year term", p="The app drops out where you work. FieldPulse lists an offline mode. It asks for 60 days' notice, so you'd trade one calendar for another."),
-        dict(us=True, h="Change to Top Shelf if", price="$99 a month for 1 to 10 people", p="You're tired of the yearly term, the add-ons or the bigger plan, and your day is mostly calls, jobs and bills.")]),
+  pick=[dict(us=True, h="Change to Top Shelf if", price="$99 a month for 1 to 10 people", p="You're tired of the yearly term, the add-ons or the bigger plan, and your day is mostly calls, jobs and bills."),
+        dict(h="What Workiz does well", price="Your current sales order", p="Customers book their own times, the office sees where techs are, and it syncs with QuickBooks Online. It's aimed at five techs and up."),
+        dict(h="Look at FieldPulse if", price="By quote, on a one-year term", p="The app drops out where you work. FieldPulse lists an offline mode. It asks for 60 days' notice, so you'd trade one calendar for another.")]),
  body=[
   ("rows", dict(h="Say why you're leaving. Here's if we'd fix it.", lede="Four yes and two no.", rows=[
     ("“I don't want another year”", "**Yes.** One Software Finder reviewer said the mandatory one-year commitment really bothered them. Ours is month to month, with 30 days' notice."),

@@ -50,4 +50,4 @@ P = dict(
   ("Do I have to learn new software?", "Your team uses the CRM the calls land in. We set it up, load your customers and show you around before you start."),
   ("Can I stop if I don't like it?", "Yes, with 30 days' notice. Your number and your customer data go with you, and we don't charge for that.")],
  more=["/business-phone/answering-service-cost", "/business-phone/ai-answering-service", "/business-phone/ai-receptionist-for-small-business", "/answering/answering-service-for-contractors", "/answering/restaurant-answering-service", "/software/home-service-crm"],
- close=dict(h="Send us last month's missed calls.", p="Tell us how many you had and what time they came in. We'll show you which ones the AI would have caught, and what a month like that costs."))
+ close=dict(h="Send us last month's missed calls.", p="Tell us how many you had and what time they came in. We'll show you which ones the AI could have answered, and what a month like that costs."))

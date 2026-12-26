@@ -7,9 +7,9 @@ P = dict(
   h1="Nextiva alternatives, by the reason you want out.",
   lede="Price per person, the yearly commitment, or messages that never make it from the phone to the job. Each one points to a different replacement. Ours fixes the last one, so that's the one we'll show you.",
   price="**Ours is $198 a month**, the phone line and a CRM together, for up to 10 people.", note="Read December 26, 2026, from each company's own pages. Sales and switching deals left out.",
-  pick=[dict(h="Too much per person? Quo", price="$95 a month for five on Starter", p="Calls and texts to US and Canadian numbers come with it, under a fair use policy. You can cancel in its app at any time."),
-        dict(h="Barely text? RingCentral", price="$150 a month for five on Core", p="Same kind of phone company as Nextiva, with menus on its cheapest plan and $25 a month off for five people. Texts are only 25 a person."),
-        dict(us=True, h="Losing messages? Top Shelf", price="$198 a month, and the sixth person is free", p="Calls, texts, the schedule and the invoice sit on one customer. One line serves the whole crew.")]),
+  pick=[dict(us=True, h="Losing messages? Top Shelf", price="$198 a month, and the sixth person is free", p="Calls, texts, the schedule and the invoice sit on one customer. One line serves the whole crew."),
+        dict(h="Too much per person? Quo", price="$95 a month for five on Starter", p="Calls and texts to US and Canadian numbers come with it, under a fair use policy. You can cancel in its app at any time."),
+        dict(h="Barely text? RingCentral", price="$150 a month for five on Core", p="Same kind of phone company as Nextiva, with menus on its cheapest plan and $25 a month off for five people. Texts are only 25 a person.")]),
  body=[
   ("answer", dict(h="How much does Nextiva cost per month?", ps=[
     "**$15 a person on Go, $35 on Business and $100 on CX**, when you pay by the month. Pay for a year and those drop to $10, $25 and $75. The yearly numbers are the ones its price page shows first.",

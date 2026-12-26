@@ -50,7 +50,7 @@ P = dict(
  ],
  faqh="Before you unplug anything",
  faq=[
-  ("What is the best virtual phone service?", "For a crew that wants the job, the bill and the call in one place, ours. You're not paying for a phone and then paying again for the software you run the work in. We also set [[/alternatives/quo-vs-ringcentral|Quo and RingCentral side by side]] if it's down to those two."),
+  ("What is the best virtual phone service?", "For a crew that wants the job, the bill and the call in one place, ours. The $198 covers the phone and the software you run the work in. We also set [[/alternatives/quo-vs-ringcentral|Quo and RingCentral side by side]] if it's down to those two."),
   ("Can my team work from home on it?", "Yes. They sign in from any computer with a browser, or answer on their own cells. Customers call the same number and see the same number, wherever your people are sitting."),
   ("What are the downsides of VoIP?", "It needs power and decent internet. A shaky connection sounds shaky. Some alarm panels, elevators, card machines and fax machines expect an old phone line, so list those before you cancel. We go through a bad internet day on [[/business-phone/voip-phone-system-small-business|our VoIP page]]."),
   ("Is a virtual number a real phone number?", "Yes. It has a normal area code, people dial it like any other, and you can take it with you if you leave. Need a new one? See [[/business-phone/business-phone-number|how to choose a business number]]."),

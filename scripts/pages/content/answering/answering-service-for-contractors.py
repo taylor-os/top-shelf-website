@@ -48,7 +48,7 @@ P = dict(
     ("Inspection moved again", "The city calls at 7:40. The new time's in the message, and you drag the visit over."),
     ("The folks who are just looking", "They still get a polite answer. You decide if it's worth a drive.")])),
   ("answer", dict(h="A contractor answering service, or just voicemail?", ps=[
-    "Somebody who found you online has two other names on the list. They often won't talk to a recording. The AI answers, asks what they're building and gets a time to call, so you're still in the running at six o'clock.",
+    "Somebody who found you online has two other names on the list. They often won't talk to a recording. The AI answers, asks what they need and gets a time to call, so you're still in the running at six o'clock.",
     "People who already know you may well leave a voicemail and wait. Even then, a message with the job described and a task to call back makes for a shorter hour in the truck than playing recordings. The AI tells everybody someone will call, so keep that hour.",
     "## When a person is worth paying for",
     "Once somebody has to quote dates and juggle subs all day, that's an office manager's job. The AI covers their lunch, the evenings and the days they're out."],
@@ -60,7 +60,7 @@ P = dict(
   ("What is the average cost for an answering service?", "Ours is $198 a month with the CRM, with 250 AI minutes in it and 10¢ a minute after that. Others swing a lot, because many charge by the minute and contractor calls run long. There's more on [[/business-phone/answering-service-cost|this cost page]]."),
   ("Will it give out a price or a start date?", "No. If somebody asks what a deck costs, it says someone will go over that and keeps taking the message."),
   ("Can I keep the number that's on my truck and yard signs?", "Yes. We handle the transfer, and we file the registration that lets you text from it."),
-  ("Who hears about a call when I'm not looking at my phone?", "Whoever you pick. Put your lead carpenter and the office on the alerts too, and the message is on the customer's record for all of them to read."),
+  ("Who hears about a call when I'm not looking at my phone?", "You, and anyone in the office you pick. The message is on the customer's record too, so you're all reading the same thing."),
   ("Am I locked into a contract?", "No. It's month to month with 30 days' notice, and setup is free."),
   ("Can it answer only when I don't?", "Yes. Your phone rings first. You can also have it take every call on a day you're pouring concrete."),
   ("Does my crew need another app?", "No. Calls, texts, jobs and photos are in the same place, in the browser on any phone. They add it to their home screen.")],

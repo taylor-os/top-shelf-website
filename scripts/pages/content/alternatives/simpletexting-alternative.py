@@ -7,9 +7,9 @@ P = dict(
   h1="A SimpleTexting alternative for texts about real jobs.",
   lede="SimpleTexting is good at sending one message to a lot of people. Ours sends to your list too, then keeps every answer next to that customer's job. If you want a SimpleTexting alternative, it's probably because most of your texts are “what time are you coming?” and somebody is copying the answers into a calendar.",
   price="**Ours is $198 a month** for up to 10 people: calls, 2,000 texts, and the CRM.", note="Prices read December 26, 2026, from each company's own pages.",
-  pick=[dict(h="SimpleTexting, for big lists", price="$39 a month: 500 texts, a local number, 3 users", p="Mass texts, auto-replies, drip campaigns and as many contacts as you want. No contract, and it starts without a credit card."),
-        dict(h="Quo, for calls and chat", price="$19 a person a month", p="A phone number your team calls and texts from, with texts included under a fair use policy. You'd keep your customer list somewhere else."),
-        dict(us=True, h="Top Shelf, for jobs", price="$198 a month, up to 10 people", p="The customer who texts is already on the schedule. You answer, book, send the price and ask for the review from the same place.")]),
+  pick=[dict(us=True, h="Top Shelf, for jobs", price="$198 a month, up to 10 people", p="The customer who texts is already on the schedule. You answer, book, send the price and ask for the review from the same place."),
+        dict(h="SimpleTexting, for big lists", price="$39 a month: 500 texts, a local number, 3 users", p="Mass texts, auto-replies, drip campaigns and as many contacts as you want. No contract, and it starts without a credit card."),
+        dict(h="Quo, for calls and chat", price="$19 a person a month", p="A phone number your team calls and texts from, with texts included under a fair use policy. You'd keep your customer list somewhere else.")]),
  body=[
   ("answer", dict(h="How much does SimpleTexting cost?", ps=[
     "**$39 a month to start**: $29 for 500 texts and $10 for a local number. The first month adds $8, which is $4 to activate the number and $4 to register it. Three people can use it. Each one after that is $20 a month.",

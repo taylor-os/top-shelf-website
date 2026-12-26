@@ -47,7 +47,7 @@ P = dict(
  faq=[
   ("Can customers text the number they already call?", "Yes. It's one number for both. If you're moving yours over from another company, texting starts once the number has moved and you're approved."),
   ("Do customers need an app to text us?", "No. They text you the way they text anyone."),
-  ("Can we see who on our team sent a text?", "Have everybody sign with a first name, like Kim and Ty do above. The whole thread stays in one place, so the next person reads what was promised before typing."),
+  ("Can we see who on our team sent a text?", "Yes. Your side of the thread shows who sent each one. Have everybody sign with a first name too, like Kim and Ty do above, so the customer knows. The whole thread stays in one place, so the next person reads what was promised before typing."),
   ("Can I stop an employee from seeing every text?", "You choose who gets texting at all. Anyone with it can open the customer threads, so don't put anything in there you wouldn't say in front of the crew."),
   ("Will AI answer my texts?", "There's a button that writes a reply for you to check, change and send. Nothing goes out from that button until a person presses send."),
   ("What if someone calls and I'd rather text?", "Turn on [[/business-phone/missed-call-text-back|missed call text back]]. When you miss a customer, or a new caller who leaves a voicemail, they get a text from the same number. Their answer lands in the thread."),

@@ -5,7 +5,7 @@ P = dict(
  desc="Forward business calls free with a code from your phone company. If one cell isn't enough, ring your crew in order and get a message when nobody can pick up.",
  hero=dict(kind="call", biz="Cedar & Sod",
   h1="Call forwarding for business that has a plan B.",
-  lede="This lawn company's line rings two trucks in order, so a call has somewhere to go when the first person is running a mower. Here's what happens when neither one can answer. The free codes for sending calls to a single cell are right below.",
+  lede="This lawn company's line rings two trucks in order, so a call has somewhere to go when the first person is running a mower. Here's what happens when neither one can answer. The free codes for sending calls to a single cell are further down.",
   price="**$198 a month** for the ring order, the message and the CRM it lands in.",
   takes=[
    dict(tab="Both trucks busy", when="10:20 AM", title="Wants mulch before Saturday", sub="Rang Marco, then Shawna, then this", lines=[

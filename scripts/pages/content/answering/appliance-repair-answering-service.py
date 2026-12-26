@@ -49,7 +49,7 @@ P = dict(
     "Use the message to see what you might need, then get the photo by text. That's two steps, and it beats a second trip for a $30 part.",
     "It doesn't have a set question about the sticker. It asks for a name, the problem, a number and a time. Your greeting does the rest, since you can write that yourself.",
     "## Warranty companies that want a slot before they hang up",
-    "The AI takes messages, so it can't give them one. Give those companies an extension that rings your office, and they'll get a person and a time."],
+    "The AI takes messages, so it can't give them one. Give those companies an extension that rings your office, so they can reach a person who can."],
    box=dict(h="Known before the truck leaves", li=["Brand, and most of the model number", "What it does, and what it stopped doing", "How old it is", "Gas or electric, if they say", "Who they think is paying", "When they're home"]))),
   ("story", dict(biz="appliance", h="The part first. Then the time.", lede="Redbird Appliance Repair is a sample company with three techs. Its office works in that order, and you can click through how.", steps=[
     ("He gave the brand. She wants the tag", "Gordon's Bosch dishwasher leaks at the bottom of the door. The AI wrote that down at 8:26 PM. Lucia offers Walt at 9 tomorrow and asks for a photo of the tag inside the door.", "Inbox"),

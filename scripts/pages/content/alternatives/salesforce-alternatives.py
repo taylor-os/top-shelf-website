@@ -7,9 +7,9 @@ P = dict(
   h1="Salesforce alternatives for a company with no admin.",
   lede="Salesforce can be shaped into almost anything, and somebody has to do the shaping. If that person doesn't exist where you work, look smaller. Ours is made for businesses that book jobs or visits: the schedule, the estimate and the invoice are already there.",
   price="**We make Top Shelf: $99 a month** for up to 10 people, and we do the setup.", note="Regular prices from each company, read December 26, 2026.",
-  pick=[dict(h="Salesforce, on a smaller plan", price="$0 for two people, or $25 a user", p="The Free and Starter suites are lighter than what most people picture. Quotes, forecasts and Flows start on Pro, at $100 a user."),
-        dict(h="Move to a sales CRM", price="HubSpot from $20 a seat, Pipedrive from $14 billed yearly", p="Your team calls leads all day and lives in a pipeline. Start with the cheapest plan of either one and see what's missing."),
-        dict(us=True, h="Move to a job CRM", price="$99 a month, flat", p="A won deal means sending a person to a building. You need a schedule, an estimate and an invoice.")]),
+  pick=[dict(us=True, h="Top Shelf, a job CRM", price="$99 a month, flat", p="A won deal means sending a person to a building. You need a schedule, an estimate and an invoice."),
+        dict(h="Salesforce, on a smaller plan", price="$0 for two people, or $25 a user", p="The Free and Starter suites are lighter than what most people picture. Quotes, forecasts and Flows start on Pro, at $100 a user."),
+        dict(h="Move to a sales CRM", price="HubSpot from $20 a seat, Pipedrive from $14 billed yearly", p="Your team calls leads all day and lives in a pipeline. Start with the cheapest plan of either one and see what's missing.")]),
  body=[
   ("table", dict(h="Four systems at five people, then at ten.", lede="Multiply first, then compare. Per-user prices look small until the whole office is on them.", us=3,
    cols=["Salesforce", "HubSpot", "Pipedrive", "Top Shelf"],

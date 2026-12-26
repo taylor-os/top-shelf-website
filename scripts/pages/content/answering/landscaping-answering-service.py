@@ -37,9 +37,9 @@ P = dict(
     ("Price it by the square foot", "Raul Mendez's 2,400 square feet of sod is $3,360 on four lines. A follow-up goes out if he's quiet for three days.", "Estimates", "open"),
     ("Two mowing crews and a stone guy", "Marco, Shawna and Ty each have a row. Ty is on day two of a flagstone path, and that's one job with a visit for each day.", "Schedule"),
     ("The code and the dog", "Gate on the left, code 1184, dog inside on Tuesdays. Whoever's mowing opens this on a phone at the curb.", "Customers", "open")])),
-  ("rows", dict(h="How the CRM handles your weekly mowing.", lede="Repeat work is most of your year. The billing runs itself, and the calendar is yours.", rows=[
+  ("rows", dict(h="How the CRM handles your weekly mowing.", lede="Repeat work is most of your year. Once you turn on plans the billing repeats for you, and the calendar is yours.", rows=[
     ("The bill can repeat", "Turn on plans, and a monthly, quarterly or yearly charge goes out on schedule, or to the card they saved with you."),
-    ("You book the visits", "Next Tuesday's mow won't put itself on the calendar. Your office adds it, and can drag it to another day or another crew when it rains."),
+    ("You book the visits", "Next Tuesday's mow won't put itself on the calendar. Your office adds it, and can drag it to another day or another person when it rains."),
     ("Directions for the crew", "Each address has a directions link, and a crew can get the day's stops by text. There's no route map, so you decide the driving order."),
     ("Several properties, one customer", "Doug's three buildings each get an address, gate notes and an estimate, all under his name.")])),
   ("texts", dict(who="Cedar & Sod", h="Rain on Tuesday, sixty yards to tell.", lede="Tag your Tuesday people “Tuesday” and one text reaches all of them.", flip=True, msgs=[
@@ -64,7 +64,7 @@ P = dict(
  faqh="What lawn companies ask",
  faq=[
   ("How much does a landscaping answering service cost?", "$198 a month for up to 10 people, office and crews together. There's no contract to carry through the winter."),
-  ("What if they only want a price per cut?", "The AI says someone will go over that and gets the lot, the gate and a good time to call. You price it knowing the yard, while the other guy is guessing."),
+  ("What if they only want a price per cut?", "The AI says someone will go over that, then gets what they need and a good time to call. Ask for the lot size in your greeting, and you'll know more about the yard before you price it."),
   ("Can we bring our customer list in?", "Yes, from a spreadsheet. Then a regular's call lands on her own record, next to her address and gate notes."),
   ("Does the AI answer every call?", "Only the ones you want it to. Most owners will want their own phone to ring first. Hand it everything on a day the whole crew is running equipment."),
   ("What else does the AI do in the CRM?", "It can draft a text reply for you to read and send. There's more on [[/features/ai-crm-for-small-business|AI CRM for small business]]."),

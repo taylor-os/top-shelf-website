@@ -67,7 +67,7 @@ P = dict(
  faqh="From behind the counter",
  faq=[
   ("How much does an auto repair answering service cost?", "$198 a month for up to 10 people, CRM included, with 250 AI minutes. Past those it's 10¢ a minute, and there's no contract. Hold that up against [[/business-phone/answering-service-cost|how live services bill]]."),
-  ("Can the AI see if a car is finished?", "It can't see your bays. It takes the question and gets it to you. Text people when the car's ready and most of those calls stop, and you can do that from the same screen."),
+  ("Can the AI see if a car is finished?", "It can't see your bays. It takes the question and gets it to you. Text people when the car's ready and you'll get fewer of those calls. You can do that from the same screen."),
   ("Will customers put up with an AI receptionist at an auto repair shop?", "It says what it is in the first sentence, so nobody feels tricked. Add a key that rings the counter for anyone who'd rather have a person. Then read your first week of messages and see who you'd have missed."),
   ("Does it work with my shop software?", "You keep it, and the two run side by side. Messages, texts and call-backs live in our CRM, and you open the ticket where you always do. They don't connect, so a new customer's name gets typed in both."),
   ("What happens to a new caller if I leave the AI off?", "They get your voicemail. If they leave a message, you've got it, written out. If they hang up, all you have is a number in the call list. No task gets made and no text goes out."),

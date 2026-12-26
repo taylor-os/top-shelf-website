@@ -7,9 +7,9 @@ P = dict(
   h1="Pipedrive alternatives for what comes after the yes.",
   lede="Pipedrive is good at getting a deal to the last column. Then somebody has to survey a roof, order parts, send people and collect. If you do that half in a spreadsheet, you've found the reason you're searching. Ours is built for businesses that book jobs or appointments.",
   price="**$99 a month for up to 10 people**, with no charge by the seat.", note="Read December 26, 2026. Pipedrive's prices are from its own articles, because its pricing page wouldn't open.",
-  pick=[dict(h="What Pipedrive is for", price="$14 to $79 a seat, paid yearly", p="Work that's finished when the deal is signed. Software, advertising, wholesale and brokers fit here."),
-        dict(h="Swap to HubSpot when", price="$0 for two, $20 a seat after", p="You need marketing tied to the pipeline, or there are only two of you and free is the right price."),
-        dict(us=True, h="Switch to Top Shelf when", price="$99 a month for the team", p="Winning is the start: visits, crews, photos, deposits and a final bill.")]),
+  pick=[dict(us=True, h="Switch to Top Shelf when", price="$99 a month for the team", p="Winning is the start: visits, crews, photos, deposits and a final bill."),
+        dict(h="What Pipedrive is for", price="$14 to $79 a seat, paid yearly", p="Work that's finished when the deal is signed. Software, advertising, wholesale and brokers fit here."),
+        dict(h="Swap to HubSpot when", price="$0 for two, $20 a seat after", p="You need marketing tied to the pipeline, or there are only two of you and free is the right price.")]),
  body=[
   ("story", dict(biz="solar", h="One solar sale, past the last column.", lede="Sunfield is a sample solar company. There's no ready-made solar kit, so we'd set this up for you at the regular $99.", steps=[
     ("Two proposals out", "Pete's 9.2 kW system is $24,600 with two options. Gina's is $19,850. Pete got a follow-up on Monday.", "Estimates"),

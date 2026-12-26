@@ -59,7 +59,7 @@ P = dict(
  ],
  faqh="Texting from a CRM, answered",
  faq=[
-  ("Can we change the words in the texts?", "In most of them, yes. Edit the reminder once and it's changed for everybody who sends it. The automatic note about an overdue bill is the one with set words."),
+  ("Can we change the words in the texts?", "In most of them, yes. Edit the reminder once and it's changed for everybody who sends it. The automatic note about an overdue bill has set words."),
   ("What are the top 3 CRM platforms?", "Salesforce, HubSpot and Pipedrive are the names you'll hear most. All three were made for sales teams. Check the texting before you fall for one: on HubSpot it's an add-on to the higher sales plans. We go through [[/alternatives/hubspot-alternatives|other choices here]]."),
   ("Can I get the CRM and skip the texting?", "Yes, the [[/crm.html|CRM alone is $99]]. For home service companies the invoices, reminders and follow-ups go by email until you add the line."),
   ("Do the texts come from our own number?", "Yes, the same number customers call. If you're bringing one from another company, texting starts after it has moved and your registration is approved."),

@@ -21,7 +21,7 @@ P = dict(
  body=[
   ("answer", dict(h="Is an AI receptionist worth it?", ps=[
     "If you miss calls because you're working, yes. A lot of people won't leave a voicemail. They call the next company, and you never find out. One saved job can cover the month.",
-    "You don't have to hand it every call. Most days it can sit behind your own phone and take only the ones you can't reach. The same line has [[/business-phone/missed-call-text-back|missed call text back]] for the days you leave the AI off.",
+    "You don't have to hand it every call. Most days it can sit behind your own phone and take only the ones you can't reach. The same line has [[/business-phone/missed-call-text-back|missed call text back]] for the days you leave the AI off. It texts your customers, and new callers who leave a voicemail.",
     "## What it can't do",
     "It won't quote prices, talk a caller down for ten minutes, or transfer the call because they asked for you. It takes the message. A caller who knows your extension can press it and reach you."],
    box=dict(h="What it does every time", li=["Says it's an AI, first sentence", "Gets the name, the need, the number and a good time", "Alerts the people you choose, by app, email and text", "Puts the summary on the customer's record", "Makes a call-back task", "Answers at 2 AM the way it does at 2 PM"]))),
@@ -38,7 +38,7 @@ P = dict(
  ],
  faq=[
   ("How much does an AI receptionist cost for a small business?", "With us, $198 a month for up to 10 people. That's the CRM and a phone line with 250 AI minutes, about 80 calls at three minutes. Extra AI time is 10¢ a minute."),
-  ("Will people hang up on an AI?", "Some may, and many of the same people hang up on voicemail. You can see every call, so check after a week. If your callers would rather not, have it answer only after hours."),
+  ("Will people hang up on an AI?", "Some may, and some people hang up on voicemail too. You can see every call, so check after a week. If your callers would rather not, have it answer only after hours."),
   ("Can it book appointments?", "On the phone it takes the message and your team confirms the time. It never promises the caller a time."),
   ("What is the best AI receptionist for a small business?", "The one that puts the call where you'll act on it. Ours comes with the CRM, so nobody copies notes between apps, and the caller's name leads straight to the job, the estimate and the bill. [[/compare.html|Here's how our price sits]] next to Quo, Nextiva and RingCentral."),
   ("Can I change what it says?", "You choose the greeting and the voice, and you tell it about your hours, your area and what you do. The questions stay simple: name, need, number and a good time to call."),

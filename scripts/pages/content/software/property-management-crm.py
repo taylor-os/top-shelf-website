@@ -58,7 +58,7 @@ P = dict(
   ("What are the top 3 CRM platforms?", "HubSpot, Salesforce and Pipedrive come up most. They're made for sales teams, and you'd have to teach one what a unit is. We've done that part for you. Here's [[/alternatives/hubspot-vs-pipedrive|how two of them compare]]."),
   ("Can one owner have several buildings?", "Yes. One owner's record can hold every address, each with its own gate code and access notes. A repair at building B doesn't get mixed up with building A, and he still gets one person to talk to."),
   ("Is it already set up for property management?", "We do that for you before you log in. It starts as our home service setup, and we fit it to what you run: your buildings, your fields, your board of owners. That's free, and we load your list."),
-  ("How do tenants send in a repair?", "They call, text or fill in a form on your website. Texts and calls take the phone line. Whichever way it comes in, it's on one list with how long it has waited."),
+  ("How do tenants send in a repair?", "They call, text or fill in a form on your website. Texts and calls take the phone line. Forms and calls go on one list that shows how long each has waited. Texts land in your inbox."),
   ("Can an owner see everything about his building?", "He gets a private link with no password. It shows the visits, estimates and bills on his record, and he can approve or pay from there. It doesn't show rent or statements."),
   ("What happens if we stop using it?", "Give us 30 days' notice. Your owners, units and notes go with you at no charge. There's no contract to wait out."),
   ("What if we have two offices?", "Call us. The posted price is for one location with up to 25 people. Anything past that we price with you.")],

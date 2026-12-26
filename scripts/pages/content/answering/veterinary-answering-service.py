@@ -47,7 +47,7 @@ P = dict(
     ("Joanna, Hazel and Tofu", "When Joanna calls, whoever answers sees the dog and the cat. We add the pet fields for you.", "Clients & pets", "open"),
     ("Pickup without phone tag", "Teo asked if he could pay before he got there. The front desk made an invoice, copied its link and pasted it into the text.", "Inbox"),
     ("Paid from the car", "Bandit's $198.40 shows as paid, so nobody rings it up while a dog in a cone pulls on the leash.", "Payments")])),
-  ("rows", dict(h="Reach every family that's due for shots.", lede="One text to the right list fills a slow week.", rows=[
+  ("rows", dict(h="Reach the families who are due for shots.", lede="One text to the right list can help fill a slow week.", rows=[
     ("Text a whole month at once", "Tag the families whose pets are due, then send that tag one text. It can go to as many as 1,000 people."),
     ("Automatic reminders", "There's no “Rex is due for rabies” text that goes out by itself. If your practice system sends those, leave it on and use ours for the rest."),
     ("Where they book", "Share a booking link and they choose an open time. It's one visit length per calendar, so surgeries go through the front desk."),
@@ -63,7 +63,7 @@ P = dict(
  faqh="Asked by clinics",
  faq=[
   ("How much does a veterinary answering service cost?", "Ours is $198 a month for up to 10 people, CRM and phone line together, with 250 AI minutes. After that it's 10¢ a minute. We show how to [[/business-phone/answering-service-cost|compare that with other quotes]]."),
-  ("Can the on-call doctor change every week?", "Yes. Change the name on the alerts, and the number that key rings, when the schedule turns over. It takes a minute in settings."),
+  ("Can the on-call doctor change every week?", "Yes. Tell us when the schedule turns over, and we'll change the name on the alerts and the number that key rings."),
   ("What if they ask what an exam costs?", "The AI leaves prices to you. If owners ask all day, record the exam fee in your greeting and they'll hear it before they leave a message."),
   ("Can we keep our clinic's number?", "Yes. We move it over for you, so it still matches every magnet and vaccine tag you've handed out."),
   ("Does it ask for the pet's name?", "Most owners say it in their first sentence, and then it's in the message. Ask for it in your greeting if you want it every time."),

@@ -7,9 +7,9 @@ P = dict(
   h1="Vagaro alternatives, sorted by what's bugging you.",
   lede="Leave to save money and you may be disappointed. For four chairs and $18,000 a month in cards, Vagaro and four rivals land within $48 of each other. So start with the thing that's actually wrong and work back from there.",
   price="**Top Shelf is $99 a month** for up to 10 people, or $198 with the phone line and texting.", note="Ours is one of the choices below. Prices read December 26, 2026.",
-  pick=[dict(h="“Every extra costs extra”", price="GlossGenius Gold, $56 a month", p="Deposits, waitlist, forms, packages and memberships are in the plan. It stops at nine people."),
-        dict(h="“I need new faces, not software”", price="Booksy, $94.99 for four, plus tax", p="Turn Boost on when you're slow and off when you're full. You pay 30% of a new client's first visit, never more than $100."),
-        dict(us=True, h="“I'm running three businesses in one room”", price="Top Shelf, $99 a month", p="Renters, commission and hourly under one roof, set up by a person who calls you back.")]),
+  pick=[dict(us=True, h="“I'm running three businesses in one room”", price="Top Shelf, $99 a month", p="Renters, commission and hourly under one roof, set up by a person who calls you back."),
+        dict(h="“Every extra costs extra”", price="GlossGenius Gold, $56 a month", p="Deposits, waitlist, forms, packages and memberships are in the plan. It stops at nine people."),
+        dict(h="“I need new faces, not software”", price="Booksy, $94.99 for four, plus tax", p="Turn Boost on when you're slow and off when you're full. You pay 30% of a new client's first visit, never more than $100.")]),
  body=[
   ("table", dict(h="Four chairs on five calendars.", lede="Vagaro's in the first column so you can see what you'd be giving up.", us=4,
    cols=["Vagaro", "GlossGenius Gold", "Booksy", "Fresha Team", "Top Shelf"],

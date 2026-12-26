@@ -5,9 +5,9 @@ P = dict(
  desc="Birdeye quotes by location, on yearly agreements with 90 days' notice. Ours is $99 a month with review requests, no contract. Texting makes it $198.",
  hero=dict(kind="pick", biz="hvac", tab="Jobs",
   h1="A Birdeye alternative for one shop, not a hundred.",
-  lede="Birdeye says it's built for brands with many locations, and its customers often have 100 or more. You have one address and you want more Google reviews. Our CRM asks for them from the job you just got paid for.",
+  lede="Birdeye says it's built for brands with many locations, and its customers often have 100 or more. You have one address and you want more Google reviews. Our CRM lets you ask for them from the job you just got paid for.",
   price="**Ours is $99 a month** for up to 10 people, and review requests are part of it.", note="Texting customers takes our phone line too, $198 a month together. Other prices read December 26, 2026.",
-  pick=[dict(us=True, h="Top Shelf, for one shop", price="$99 a month, published, no contract", p="The review request goes out because the job got paid. The schedule, estimates and invoices are in the same place."),
+  pick=[dict(us=True, h="Top Shelf, for one shop", price="$99 a month, published, no contract", p="Send the review request from the job in one tap, or turn on the one that goes out when the bill is paid. The schedule, estimates and invoices are in the same place."),
         dict(h="Birdeye", price="By quote, per location", p="Listings, social posts, surveys and reviews across a lot of locations, usually on a yearly agreement."),
         dict(h="Podium", price="$399 a month on Core", p="Unlimited one-to-one texts and team members. The first term is 12 months, paid ahead, and HVAC companies are told to ask for their price.")]),
  body=[

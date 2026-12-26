@@ -2,7 +2,7 @@ P = dict(
  trade="contractor", acc="222 150 96", want="crm", nav="Buildertrend alternatives",
  hub="Four options for remodelers, sorted by whether you need selections and bids or just jobs that get billed.",
  title="Buildertrend Alternatives for Smaller Remodel Jobs | Top Shelf",
- desc="Do decks, baths and repairs? Compare four Buildertrend alternatives on price, estimates and scheduling, including ours at $99 a month for up to 10 people.",
+ desc="Do decks, baths and repairs? Compare Buildertrend with three alternatives on price, estimates and scheduling, including ours at $99 a month for up to 10 people.",
  hero=dict(kind="pick", biz="contractor", tab="Jobs",
   h1="Buildertrend alternatives for remodelers with short jobs.",
   lede="Building a house takes selections, bids and a long schedule. A bath takes a price, a crew, some photos and a bill that gets paid. If most of your work is the second kind, ours is set up for exactly that.",
@@ -11,7 +11,7 @@ P = dict(
         dict(h="Buildertrend", price="By quote", p="Custom homes, additions and whole-house remodels, with subs bidding and clients choosing finishes."),
         dict(h="Housecall Pro", price="$189 a month for 5 people", p="Repair and service calls, where someone books online and you're there and gone in an afternoon.")]),
  body=[
-  ("rows", dict(h="The short list, by the work you do.", bg="blue", lede="Ours first, then the three other names that come up most.", rows=[
+  ("rows", dict(h="The short list, by the work you do.", bg="blue", lede="Ours first, then Buildertrend, Jobber and Housecall Pro.", rows=[
     ("Top Shelf: small remodels and service work", "Flat $99 for the office and the crews, and we do the setup. The bid gets signed from a link, becomes a job with as many visits as it needs, and ends as a bill with the deposit already taken off. The screens are on the [[/software/contractor-crm|contractor CRM page]]."),
     ("Buildertrend: homes and big remodels", "Selections with allowances, bids from subs compared side by side, work-in-progress reports and a client portal for the whole build."),
     ("Jobber: crews with several small jobs a day", "Quotes with optional extras, drag-and-drop calendars, and job costing that compares labor and materials with what you billed."),

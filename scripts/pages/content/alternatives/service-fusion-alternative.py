@@ -7,9 +7,9 @@ P = dict(
   h1="A Service Fusion alternative priced for a small crew.",
   lede="Service Fusion charges by the plan and lets everybody log in. With thirty people that's a bargain. With five, you're covering seats nobody sits in. We make Top Shelf, so here's the arithmetic at five, fifteen and thirty people, and what's in each price.",
   price="**Top Shelf is $99 a month** for 1 to 10 people, $199 for 11 to 25.", note="Service Fusion's month-to-month prices, read December 26, 2026.",
-  pick=[dict(h="What Service Fusion is built for", price="$259 to $649 a month, any number of users", p="A long list of logins on one bill, with a QuickBooks sync. Truck GPS is an add-on."),
-        dict(h="Go to Housecall Pro if", price="$189 a month for five users", p="You want customers booking themselves online, QuickBooks kept in sync, and 14 days to test it without a card."),
-        dict(us=True, h="Come to Top Shelf if", price="$99 a month, up to 10 people", p="You have one shop and a handful of techs, and job photos, signatures and a customer page shouldn't cost extra.")]),
+  pick=[dict(us=True, h="Come to Top Shelf if", price="$99 a month, up to 10 people", p="You have one shop and a handful of techs, and job photos, signatures and a customer page shouldn't cost extra."),
+        dict(h="What Service Fusion is built for", price="$259 to $649 a month, any number of users", p="A long list of logins on one bill, with a QuickBooks sync. Truck GPS is an add-on."),
+        dict(h="Go to Housecall Pro if", price="$189 a month for five users", p="You want customers booking themselves online, QuickBooks kept in sync, and 14 days to test it without a card.")]),
  body=[
   ("rows", dict(h="Where unlimited users starts to pay off.", bg="brown", lede="Service Fusion's cheapest plan, Starter, against our price at the same headcount.", rows=[
     ("Five people", "$259 there, $99 here. That's $160 a month, or **$1,920 a year**."),

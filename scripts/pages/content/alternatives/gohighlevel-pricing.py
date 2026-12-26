@@ -51,7 +51,7 @@ P = dict(
     ("Nine stops, three techs", "Jesse and Amber have the weekly cleans. Ty has the repairs. Each of them sees only their own list.", "Schedule"),
     ("Three estimates still out", "$3,280 for the Jennings heater, $465 for a green pool and $1,140 for filters. That's $4,885, and the CRM already sent the Jennings follow-up.", "Estimates", "open"),
     ("Three bills still open", "They're $185, $185 and $240, which is $610. A reminder goes out once when a bill runs late.", "Invoices"),
-    ("Six messages, already written", "Reminders, on my way, follow-ups, review requests. Kim read them once, changed a few words and left them on. Switch off any you don't want.", "Automations")])),
+    ("Six messages, already written", "Reminders, on my way, follow-ups, review requests. Kim read them once, changed a few words and turned on the review request. Switch off any you don't want.", "Automations")])),
   ("steps", dict(h="Already paying them? Three things to look up.", bg="brown", lede="With these in hand, you'll know exactly what you're comparing us to.", steps=[
     ("Open the wallet, then the plan", "Read last month's usage by type. If AI is the big line, compare pay per use with the $50 and $97 AI plans. They're charged for each location."),
     ("Check who needs $297", "Unlimited is for running client accounts. One business with one location can usually look at Starter. Ask what you'd lose before you change."),

@@ -5,7 +5,7 @@ P = dict(
  desc="An AI receptionist answers the HVAC calls you can't, takes the details and alerts your team. $198 a month with the CRM. Read three sample calls start to finish.",
  hero=dict(kind="call", biz="Northpoint Air",
   h1="An HVAC answering service that picks up at 9:47 PM.",
-  lede="When your team can't get to the phone, an AI receptionist does. It tells the caller it's an AI, finds out what's wrong, and alerts whoever you've put on call.",
+  lede="When your team can't get to the phone, an AI receptionist does. It tells the caller it's an AI, finds out what's wrong, and alerts the people you pick.",
   price="**$198 a month**: the $99 CRM plus a $99 phone line for the whole team.",
   takes=[
    dict(tab="No heat, 9:47 PM", when="9:47 PM", title="No heat upstairs, two kids at home", lines=[
@@ -30,7 +30,7 @@ P = dict(
     "The AI asks one short question at a time and writes down what they say. You give it the basics about your company, like the area you cover, the hours you keep and what you work on, so it can answer those too.",
     "## When you want a person on the no-heat calls",
     "Put your own on-call tech first and let the AI catch what he can't. The homeowner gets somebody who knows furnaces. If nobody on your crew can take a night call, a live answering service can, and [[/business-phone/answering-service-cost|they usually bill by the minute]]."],
-   box=dict(h="What the AI does on a call", li=["Owns up to being an AI right away", "Covers nights, lunch, or the third line ringing in July", "Asks who's calling, what the system is doing and when to call", "Wakes up whoever has the on-call week", "Files the message under that home's address", "Leaves the office a call to make at 7 AM"]))),
+   box=dict(h="What the AI does on a call", li=["Owns up to being an AI right away", "Covers nights, lunch, or the third line ringing in July", "Asks who's calling, what the system is doing and when to call", "Alerts the people you pick", "Files the message under that home's address", "Leaves the office a call to make at 7 AM"]))),
   ("story", dict(biz="hvac", h="In the morning, the message is waiting where you book the job.", lede="Denise called at 9:47 PM. Follow what happens to her message.", steps=[
     ("Denise is at the top of the Inbox", "Marisol, the owner, saw the alert and called her back that night. The call and every text are in one thread, so Dana knows that in the morning.", "Inbox"),
     ("Dana drops her on the schedule", "Every visit shows who has it. Andre is free at 2:15, so she gets the slot.", "Schedule"),
@@ -45,7 +45,7 @@ P = dict(
     ("Straight to a person", "Give a tech an extension. A caller who presses it rings that phone."), ("No AI at all", "Send calls to voicemail, with a written copy. The line then includes 2,000 talk minutes for the same $99.")])),
  ],
  faq=[
-  ("What if someone calls at night with no heat?", "The AI takes the message, and the people you've put on alerts get it by app, email and text. If you'd rather have those calls ring somebody, put a short menu in front, like \"press 1 if you have no heat.\" That key can ring your on-call person's phone."),
+  ("What if someone calls at night with no heat?", "The AI takes the message, and the people you've put on alerts get it by app, email and text. They need office logins, since a technician login doesn't show new callers. If you'd rather have those calls ring somebody, put a short menu in front, like \"press 1 if you have no heat.\" That key can ring your on-call person's phone."),
   ("How much does an HVAC answering service cost with Top Shelf?", "Six techs and office staff at Northpoint would pay $198: half for the CRM, half for the line. Figure three minutes for a no-heat call and the 250 AI minutes in the price cover about 80 of them. A minute past that is a dime."),
   ("Will callers know it's an AI?", "Yes. Denise heard \"AI assistant\" before she said a word about her heat pump. Nobody should find that out halfway through."),
   ("Can it tell a no-heat call from a tune-up?", "It writes down what the caller needs, and the alert carries a short summary, so you can see which one can't wait until morning."),

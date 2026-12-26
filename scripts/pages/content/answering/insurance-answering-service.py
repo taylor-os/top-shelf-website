@@ -5,7 +5,7 @@ P = dict(
  desc="An insurance answering service run by AI, and it says so. Read a quote call, a claim call and a closing call, and the message your agency gets. $198 a month.",
  hero=dict(kind="call", biz="Birchline Insurance",
   h1="An insurance answering service that picks up day and night.",
-  lede="It's an AI, and it tells the caller that first. It takes the name, what they need, the number and a good time, then your agency calls back. It leaves rates and coverage to a licensed person, and tells the caller so.",
+  lede="It's an AI, and it tells the caller that first. It takes the name, what they need, the number and a good time, then your agency calls back. It leaves rates and coverage to a licensed person, and tells the caller someone will go over it with them.",
   price="**$198 a month** for up to 10 people: the $99 phone line and the $99 CRM the message is saved in.",
   takes=[
    dict(tab="Wants a quote", when="7:40 PM", title="Home and auto, renews on the 14th", sub="What the producer reads in the morning", lines=[
@@ -61,9 +61,9 @@ P = dict(
  faqh="What agents ask before turning it on",
  faq=[
   ("How much does it cost to have an answering service?", "Ours is $198 a month, with the CRM, for a team of up to 10. That includes 250 AI minutes, around 80 calls of three minutes, then 10¢ a minute. Live services usually bill by the call or the minute, and we laid out their prices on [[/business-phone/answering-service-cost|what an answering service costs]]."),
-  ("Who in the agency gets the message?", "Whoever you name. Send the weekend alerts to one producer, or to two phones in case one is on silent. The message is on the customer's record either way, so Monday's staff can read it."),
+  ("Who in the agency gets the message?", "Whoever you name, and it can be two people in case one phone is on silent. The message is on the customer's record either way, so Monday's staff can read it."),
   ("Can we keep the number on our signs and policies?", "Yes. We handle moving it to the new line, so nothing your customers have saved needs to change."),
-  ("What if a shopper would have hung up on voicemail?", "That's the caller you gain. A stranger who hangs up leaves you a number at best. The AI asks, so you get a name, a policy type and often the date it renews."),
+  ("What if a shopper would have hung up on voicemail?", "That's the caller you gain. A stranger who hangs up leaves you a number at best. The AI asks, so you get a name, what they're shopping for and a good time to call."),
   ("Will it send a claim to the insurance company?", "It gets the message to the people you choose, and they send the customer to the right company. Filing the claim itself stays with you and the carrier."),
   ("Do callers have to talk to an AI?", "Only if you want them to. They can press a key for a person's extension if you've set one up, and during office hours your team can answer first. You choose the hours the AI covers."),
   ("Is this set up for insurance, or for anybody?", "The CRM is set up for your agency by hand, free, at the same $99 a month: policy types, renewal dates and tags for how you work. Your management system stays where it is, and the two don't connect."),

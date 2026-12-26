@@ -37,7 +37,7 @@ P = dict(
     ("Send the link when they sign", "Approving doesn't charge a card. Your office sends a separate link for the deposit by email, or by text with the phone line. Order the paint after it clears."),
     ("Walk the rooms, then bill the rest", "Touch up with the customer there. The invoice comes off the job with the deposit already taken away. If they hand you a check for part of it, record that amount and the balance stays open.")])),
   ("answer", dict(h="What's the best software for a painting business?", ps=[
-    "**One that keeps working after the estimate goes out.** In ours the lead gets an answer, the quote gets one follow-up after three days, the job lands on somebody's row, and you can send the bill the day you finish.",
+    "**One that keeps working after the estimate goes out.** In ours the lead waits on one list until somebody answers it, the quote gets one follow-up after three days, the job lands on somebody's row, and you can send the bill the day you finish.",
     "The estimate itself runs on your price per foot. You type the footage and it adds up the lines. It doesn't turn room sizes into gallons and hours, which is the one thing painter-only tools are built around. See a whole downstairs priced on the [[/software/painting-estimating-software|painting estimating page]].",
     "## Is that a painting contractor CRM?",
     "Yes. The CRM is the customer half: names, addresses, gate codes, colors, photos, texts and old bills on one page. We start from our home service setup and add the paint fields before you log in."],

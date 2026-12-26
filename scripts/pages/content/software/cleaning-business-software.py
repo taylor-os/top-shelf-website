@@ -45,7 +45,7 @@ P = dict(
     list=["Two people in the office can answer from the same thread.", "“Key is with Dot in 6B” stays on Rhoda's address for next time."])),
   ("answer", dict(h="What is the best software for a cleaning business?", ps=[
     "**The one that lets a different team walk in and get it right.** Somebody calls out at 7:15. Whoever covers needs the code, the dog's name, the room to skip and the list, and she needs them on her phone before she's at the door. That's what ours is for.",
-    "It suits a week that's a mix of regulars, first cleans, move-outs and an office or two. Quotes get one follow-up without you, codes stop living in group chats, and the bill goes out from the job. One price covers up to ten of you, and it goes up to 25 people at one location.",
+    "It suits a week that's a mix of regulars, first cleans, move-outs and an office or two. Quotes get one follow-up without you, codes stop living in group chats, and the bill goes out from the job. One price covers up to ten of you, and it's $199 for 11 to 25.",
     "## Maid service software or a cleaning business CRM?",
     "Maid service software starts from the schedule. A CRM starts from the client: the calls, texts, quotes, visits and bills under one name. Ours is the second kind, with a calendar in it. If most of your work is in offices at night, read about [[/software/janitorial-software|janitorial contracts]] instead."],
    box=dict(h="What it doesn't do", no=True, li=["Payroll for your cleaners", "Teams on a live map", "QuickBooks sync", "Work in a house with no signal"]))),

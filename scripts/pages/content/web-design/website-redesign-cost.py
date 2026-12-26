@@ -53,4 +53,4 @@ P = dict(
   ("How often should a small business redo its site?", "When it fails the phone test, not on a schedule. Keep the hours and photos current and a plain, solid site can go for years."),
   ("Is it cheaper to start with a brand new site?", "From us it's the same bill either way. If you're comparing every route, including free ones, use the [[/guides/how-much-does-a-website-cost|full website price guide]].")],
  more=["/web-design/website-redesign-services", "/guides/how-much-does-a-website-cost", "/web-design/affordable-website-design", "/features/crm-for-small-business", "/web-design/med-spa-web-design", "/guides/auto-repair-shop-website-cost"],
- close=dict(h="Send us the link to the old one.", p="We'll look at it before we call, and come with a list of what we'd keep, what we'd change and what the $499 covers."))
+ close=dict(h="Send us the link to the old one.", p="We'll look at it before we call. Then we'll go over what we'd keep, what we'd change and what the $499 covers."))

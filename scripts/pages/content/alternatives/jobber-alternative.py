@@ -5,7 +5,7 @@ P = dict(
  desc="Leaving Jobber? Put it beside ours on dispatch, estimates, invoices and texts, see four options priced at 5 and 10 people, and move your customer list for free.",
  hero=dict(kind="pick", biz="plumbing", tab="Customers",
   h1="A Jobber alternative with one price for up to ten people.",
-  lede="If your bill goes up every time you hire, this fixes that. Your calendar, your quotes and your invoices come along, and we set all three up for your trade.",
+  lede="If your bill goes up every time you hire, this fixes that. Your customer list comes with you, and we set up the calendar, quotes and invoices for your trade.",
   price="**$99 a month**, and we move your customer list for free.", note="Other companies' prices read December 26, 2026. Regular prices, no sales.",
   pick=[dict(us=True, h="Top Shelf", price="$99 a month for 1 to 10 people", p="The calendar, quotes and invoices, at the same bill after your next hire. We do the setup."),
         dict(h="Jobber", price="Priced by plan and team size", p="Route planning, an app that works out of signal, and a QuickBooks Online sync."),

@@ -7,9 +7,9 @@ P = dict(
   h1="A QuickBooks alternative that comes with your CRM.",
   lede="LedgerPro is our bookkeeping: bank transactions, receipts, reconciling, and a login for your accountant. It comes with the CRM where you'd schedule the work and send the bill, so the jobs and the books have one price and one company to call.",
   price="**$149 a month**: the $99 CRM for up to 10 people, plus $50 for LedgerPro.", note="QuickBooks prices read December 26, 2026, without the new-customer discount.",
-  pick=[dict(h="QuickBooks, for more than one user", price="$85 to $340 a month", p="The price steps up with the number of people who log in. Payroll is an add-on, and crew scheduling is a separate product."),
-        dict(h="QuickBooks, for one user", price="$0, or $38 on Simple Start", p="Free sends two invoices a month, or unlimited if you qualify for QuickBooks Payments and turn it on."),
-        dict(us=True, h="LedgerPro with our CRM", price="$149 a month, up to 10 people", p="Customers, schedule, estimates and invoices, plus the bank, the receipts and a login for your accountant.")]),
+  pick=[dict(us=True, h="LedgerPro with our CRM", price="$149 a month, up to 10 people", p="Customers, schedule, estimates and invoices, plus the bank, the receipts and a login for your accountant."),
+        dict(h="QuickBooks, for more than one user", price="$85 to $340 a month", p="The price steps up with the number of people who log in. Payroll is an add-on, and crew scheduling is a separate product."),
+        dict(h="QuickBooks, for one user", price="$0, or $38 on Simple Start", p="Free sends two invoices a month, or unlimited if you qualify for QuickBooks Payments and turn it on.")]),
  body=[
   ("answer", dict(h="Should you leave QuickBooks?", ps=[
     "**Yes, if you're paying for a bigger plan because of its user count.** QuickBooks puts one user on Simple Start, three on Essentials at $85 and five on Plus at $140. A small shop can end up on a bigger plan just so the office and the owner can both log in. With us, up to 10 people log in to the CRM at the same price.",
@@ -35,7 +35,7 @@ P = dict(
   ("shot", dict(h="What the books look like.", lede="This is LedgerPro's Banking screen. A card deposit from the bank is matched to the six CRM payments inside it, and two transactions are left to review. [[/ledgerpro.html|See the rest of LedgerPro]].", alt="Sample LedgerPro Banking screen: a $1,842.75 card deposit matched to six CRM payments, with two transactions left to review", cap="Sample screen. Everline is a made-up company with made-up numbers.")),
   ("rows", dict(h="Do the math for a three-person office.", lede="The owner, the office manager and a part-time bookkeeper all log in. Prices are by the month.", rows=[
     ("Three logins plus a CRM: ours is less", "Essentials at $85 plus our CRM at $99 is **$184**. The CRM with LedgerPro is $149. You keep $35 a month, or $420 a year."),
-    ("One login for the books: $12 apart", "Simple Start at $38 plus our CRM at $99 is **$137**. LedgerPro with the CRM is $149. The $12 saves somebody from typing the CRM's totals into QuickBooks every week."),
+    ("One login for the books: $12 apart", "Simple Start at $38 plus our CRM at $99 is **$137**. LedgerPro with the CRM is $149. On a home service or car dealer account, the $12 saves somebody from typing the CRM's totals into QuickBooks every week."),
     ("Three logins and no CRM", "Essentials is $85. The other $64 in our price is the schedule, the estimates, the invoices and the customer list, so weigh it against what you use for those now."),
     ("Add payroll for five employees", "QuickBooks lists $50 plus 5 x $7, so $85 more. With us you'd use a payroll company, so get its price and add it to our side.")])),
   ("story", dict(biz="maintenance", h="The part that happens before the books.", lede="Tri-County is a made-up repair company. This is its CRM, where the billing starts.", steps=[

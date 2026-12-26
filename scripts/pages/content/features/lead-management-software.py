@@ -11,7 +11,7 @@ P = dict(
   ("rows", dict(h="One list, however they found you.", bg="slate", lede="Each new request has a time on it, like “Waiting 2h 3m.” The oldest is at the top.", rows=[
     ("The form on your website", "It lands on the list by itself, with what they typed. If you already have that phone or email, it goes on the customer you've got."),
     ("Calls the AI answers", "Name, number, what they want and when to call. It takes the message and stops there. Needs the phone line."),
-    ("Website chat", "It asks a few questions and hands over the answers. For home service companies, and it needs the phone line."),
+    ("Website chat", "It asks a few questions and hands over the answers. It goes on home service websites we build, and it needs the phone line."),
     ("Calls you answer yourself", "Type it in while they're talking. It takes a name, a number and what they're after.")])),
   ("answer", dict(h="Is there a timer on the first reply?", ps=[
     "**There's a clock. There isn't an alarm.** The wait counts up on the Today screen until a person calls, texts, emails or books them. The automatic “we got your message” text doesn't stop it, because nobody has really answered yet.",

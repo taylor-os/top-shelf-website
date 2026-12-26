@@ -2,7 +2,7 @@ P = dict(
  trade="electrical", acc="255 210 63", want="crm,phone", phone=True, nav="Electrician answering service",
  hub="A buzzing panel, half a house out and an EV charger. Which ones need a person tonight?",
  title="Electrician Answering Service That Alerts a Real Person | Top Shelf",
- desc="A warm breaker can't sit in voicemail. An AI takes the call, alerts your on-call electrician and leaves the judgment to him. $198 a month with the CRM.",
+ desc="A warm breaker can't sit in voicemail. An AI takes the call, alerts the people you pick and leaves the judgment to an electrician. $198 a month with the CRM.",
  hero=dict(kind="call", biz="Brightpath Electric",
   h1="An electrician answering service. You decide what can wait.",
   lede="An AI receptionist answers when your hands are in a panel. It tells the caller it's an AI, writes down what they see, hear and smell, and gets it to an electrician who can judge it.",
@@ -41,7 +41,7 @@ P = dict(
   ("steps", dict(h="Let the hot ones ring a person first.", bg="brown", lede="You lay out the path a call takes. We'd suggest this one.", steps=[
     ("A short menu", "\"If a panel is buzzing or a breaker feels warm, press 1.\" That key goes straight to your on-call electrician."),
     ("Everyone else gets your office", "If nobody picks up, the AI does. Outlets, ceiling fans, chargers and people asking about price all get answered."),
-    ("The alert goes to a licensed hand", "Pick who gets the text, the email and the app alert. When the weekend changes hands, change the name.")])),
+    ("The alert goes to a licensed hand", "Pick who gets the text, the email and the app alert. When the weekend changes hands, change the name. Whoever's on the list needs an office login. A technician login doesn't show new callers.")])),
   ("story", dict(biz="electrical", h="Then it's a job, with a permit and a price.", lede="The message is already in the CRM your crew works from.", steps=[
     ("Rick got an answer", "The note about the warm breaker, and Neil's text telling him to leave it off until Diego gets there.", "Inbox"),
     ("Line by line, materials and all", "Marta Quinn's estimate has the 200 amp panel, the surge protector, then labor and permit. It's $3,940 in all.", "Estimates", "open"),
@@ -49,9 +49,9 @@ P = dict(
     ("The inspection is its own visit", "The Whitman panel upgrade is underway. Add the inspection as a second visit on the same job, so it's on somebody's day.", "Jobs")])),
   ("answer", dict(h="Should an AI answer an electrician's phone?", ps=[
     "Yes, for writing things down. No, for deciding. It can't tell a nuisance trip from a bad connection, and ours isn't allowed to try. It gets the caller's own words to somebody who can.",
-    "So we spend setup on who hears about it. Send the alert to an electrician's phone, and the warm breaker gets a call back tonight.",
+    "So we spend setup on who hears about it. Have the alert come to your phone, and you can call about the warm breaker tonight.",
     "## What about a live service that dispatches?",
-    "With the menu below, a caller with a hot panel rings your on-call electrician without one. If you want somebody else to stay on the line and send the truck at 3 AM, a live service does that. Ask how it bills, since [[/business-phone/answering-service-cost|per-minute charges]] add up on nervous callers."],
+    "With the menu above, a caller with a hot panel rings your on-call electrician without one. If you want somebody else to stay on the line and send the truck at 3 AM, a live service does that. Ask how it bills, since [[/business-phone/answering-service-cost|per-minute charges]] add up on nervous callers."],
    box=dict(h="It never does these", no=True, li=["Tells a caller it's safe", "Gives instructions about a breaker", "Quotes a service call or a panel", "Says when a truck will get there", "Answers a permit or code question"]))),
   ("calc", dict(k="calls", calls=50, mins=3, people=3, h="Three electricians or ten, it's the same bill.", lede="Set your headcount, then guess at the calls you miss while you're in an attic.")),
  ],

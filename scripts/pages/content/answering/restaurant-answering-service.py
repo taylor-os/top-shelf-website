@@ -36,7 +36,7 @@ P = dict(
     dict(h="A reservation AI", price="Has to work with your booking system", p="For a dining room that fills by phone. It can see the book and seat somebody while they're on the line."),
     dict(h="An ordering AI", price="Has to talk to your register", p="For a place that lives on phoned-in takeout and needs the ticket in the kitchen.")])),
   ("answer", dict(h="What happens when somebody wants a table?", ps=[
-    "The AI writes down the name, the party size, the time and the number, and the people you choose get an alert. It can't see your book, so nothing's held until one of them calls back.",
+    "The AI writes down the name, the party size, the time and the number, and the people you choose get an alert. It can't see your book or take an order, so nothing's held until one of them calls back.",
     "To get fewer of those calls, put your online booking link on your website and in your Google listing, and say in the greeting that tables are booked there.",
     "Give it your hours too, so it has them when somebody asks if you're open Sunday.",
     "## What is the best AI answering service for restaurants?",

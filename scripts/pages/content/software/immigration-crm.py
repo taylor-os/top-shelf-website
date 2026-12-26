@@ -11,7 +11,7 @@ P = dict(
  body=[
   ("table", dict(h="What it does for a firm your size.", lede="Count the people who talk to someone before they're a client. That matters more than how many lawyers you have.",
    cols=["Worth it?", "Why", "What you'd pay"],
-   rows=[["You, alone", "**If you're in court a lot**", "The inquiries that come in while you're at a hearing are waiting in one list, each with a day to call", "$99 a month"],
+   rows=[["You, alone", "**If you're in court a lot**", "The inquiries that come in while you're at a hearing are waiting in one list, and you give each one a day to call", "$99 a month"],
          ["You and an assistant", "**Yes, if you share the calling**", "You stop both calling the same person back, and you stop both thinking the other one did", "$99 a month"],
          ["3 to 10 people", "**Yes**", "Inquiries come by phone, form, text and through the door, and no one person hears them all", "$99 a month"],
          ["11 to 25 people", "**Yes**", "New staff can read the whole conversation before they dial. Agreements still get e-signed in your other software", "$199 a month"],

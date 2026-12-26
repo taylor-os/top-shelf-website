@@ -13,7 +13,7 @@ P = dict(
    rows=[["[[/business-phone/ai-receptionist-for-small-business|Answers calls]]", "Says it's an AI, then takes down who's calling, why, and when to call back", "Calls back, prices it, sets the day", "The phone line. Any kind of business"],
          ["Writes the message", "Turns that call into a few lines on the customer's record, with a task to call back", "Reads it", "Comes with the calls it answers. Calls your team takes don't get a summary"],
          ["Drafts text replies", "Reads the thread and writes your next text", "Fixes it and presses send", "The phone line"],
-         ["[[/features/ai-chatbot-for-small-business|Chats on your website]]", "Takes the visitor's details and the day they'd like", "Confirms the time", "The phone line. Home service companies only"],
+         ["[[/features/ai-chatbot-for-small-business|Chats on your website]]", "Takes the visitor's details and the day they'd like", "Confirms the time", "The phone line, and a home service website we build"],
          ["Drafts an estimate from photos", "Suggests the lines for a price you'd build anyway", "Checks every line, sets the price, sends it", "Extra setup by us. Home service companies only"]],
    note="Voicemails are typed out for you as well. That's handy, but we wouldn't sell it to you as AI.")),
   ("calls", dict(h="Job one: the call.", lede="It has a short script and it sticks to it. Watch what it does when Marcy asks for a price.", biz="Northpoint Air", bg="night", takes=[

@@ -18,7 +18,7 @@ P = dict(
     "On Free you can't charge a no-show fee, keep a waitlist, send text marketing or put two staff on one appointment. Those start at Plus. Assigning rooms and chairs waits for Premium, at $149. Phone help on Free is weekdays only and ends after 90 days. A typed-in card, or one on file, costs 3.5% + 15¢ on every plan.",
     "## What percentage does Vagaro take?",
     "2.29% + 19¢ in person, plus a $10 monthly fee, once you run over $4,000 a month in cards. Below that it's 2.6% + 10¢ with no $10. Cards on file and online are 3.5% + 19¢. Vagaro also has a way to pay no subscription: you add a platform fee of up to 3% to what clients pay. Think about how your regulars would take that."],
-   box=dict(h="Signs you've outgrown free", li=["People skip, and you can't charge for it", "Two stylists work on the same client", "Half your clients pay from a saved card", "Somebody works out rent and commission on Sunday night", "You need a person on the phone after day 90"]))),
+   box=dict(h="Signs you've outgrown free", li=["People skip, and you can't charge for it", "Two stylists work on the same client", "You want to text offers to your clients", "Somebody works out rent and commission on Sunday night", "You need a person on the phone after day 90"]))),
   ("table", dict(h="Four chairs, line by line.", lede="Square charges by location. Vagaro charges by calendar.", us=3,
    cols=["Square Free", "Square Plus", "Vagaro", "Top Shelf"],
    rows=[["Four people, a month", "$0", "$49", "$60", "$99"],

@@ -5,7 +5,7 @@ P = dict(
  desc="Event venue software for the weeks after a tour: the hold and its last day, the quote, the follow-up and the deposit. $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="events", tab="Bookings",
   h1="Event venue software that keeps up with every tour and hold.",
-  lede="A couple tours on Tuesday and asks you to hold a Saturday. Write down the hold, the day it ends and who's calling them back, all on one booking. Send the price and the deposit link from the same place. If they go quiet, a follow-up goes out, and whoever picks up the phone can see where they stand.",
+  lede="A couple tours on Tuesday and asks you to hold a Saturday. Write down the hold, the day it ends and who's calling them back, all on that couple's record. Send the price and the deposit link from the same place. If they go quiet, a follow-up goes out, and whoever picks up the phone can see where they stand.",
   price="**$99 a month** for up to 10 people: tours, kitchen, event leads and the office.",
   note="We don't have a venue version sitting ready. We start from the setup our service companies use and fit it to your venue, at the same $99. The sample is a venue that also cooks."),
  body=[
@@ -55,12 +55,12 @@ P = dict(
  ],
  faqh="Venue managers ask",
  faq=[
-  ("What is the best event management software for venues?", "For one or two spaces and a small team, ours: tours, holds, the price, the deposit and the event sheet on one booking, with five people for $99 a month. The table above puts it beside HoneyBook and Dubsado."),
-  ("How much does event venue software cost?", "Ours is $99 a month until you pass ten logins, then $199 up to 25. A second location gets its own quote. Building your hold fields, request form and event checklist is included, and there's no contract to sit out."),
-  ("Can couples see which dates are open?", "They tell you the date they want and the head count in the request form, and you answer with what's free. Most owners would rather have that conversation than post an empty Saturday. If you need a site, [[/web-design/small-business-website-design|we build those for $499]]."),
+  ("What is the best event management software for venues?", "For one or two spaces and a small team, ours: tours, holds, the price, the deposit and the event sheet in one place, with five people for $99 a month. The table above puts it beside HoneyBook and Dubsado."),
+  ("How much does event venue software cost?", "Ours is $99 a month until you pass ten logins, then $199 up to 25. A second location gets its own quote. Building your hold fields and event checklist is included, and there's no contract to sit out."),
+  ("Can couples see which dates are open?", "They tell you the date they want and the head count in the request form, and you answer with what's free. That way you have the conversation before anyone sees an empty Saturday. If you need a site, [[/web-design/small-business-website-design|we build those for $499]]."),
   ("How do we take the deposit and the balance?", "Both go on one bill. Ask for the deposit and they pay it from the link by card, once your Helcim account is connected. Send the bill again when you want the balance. The automatic overdue reminder only goes out after the event is over, so set yourself a task to collect before the big day."),
   ("We cater too. Is this the right page?", "Start with this one if the room is what people come for. If you mostly cook for other people's rooms, read [[/software/catering-crm|the catering page]]."),
   ("Does it warn us about a double booking?", "It shows you, and you decide. The calendar has everything on that day, and the hold fields say who's first and until when. It won't block a second booking on the same room, so have one person look at the day before anybody says yes."),
-  ("What does setup involve?", "You send your client list and four or five past events, good and bad. We load the people, make the fields, the checklist and the request form, and show you a demo. It costs nothing extra and there's no contract.")],
+  ("What does setup involve?", "You send your client list and four or five past events, good and bad. We load the people, make the fields and the checklist, put your wording on the request form, and show you a demo. It costs nothing extra and there's no contract.")],
  more=["/software/catering-crm", "/software/crm-for-photographers", "/features/crm-with-scheduling", "/alternatives/honeybook-alternative", "/features/crm-with-payment-processing", "/features/custom-crm"],
  close=dict(h="Which couple loved the tour and went quiet?", p="Tell us how many rooms you have, who gives the tours and what you ask for a deposit. We'll set up the holds and the follow-ups first and send you a demo."))

@@ -45,7 +45,7 @@ P = dict(
  ],
  faqh="Alternatives to HubSpot: before you leave",
  faq=[
-  ("What would twelve people pay?", "With us, $199 a month, which covers 11 to 25 people. On HubSpot Starter, twelve seats at $20 come to $240, and texting customers isn't part of that plan."),
+  ("What would twelve people pay?", "With us, $199 a month, which covers 11 to 25 people, or $298 with the phone line for texting. On HubSpot Starter, twelve seats at $20 come to $240, and texting customers isn't part of that plan."),
   ("What do people complain about?", "We didn't collect HubSpot reviews for this page, so we won't hint at any. What we can point to is in its own terms: automatic renewal, no refunds, and no leaving early. Read those before you upgrade."),
   ("What are the top 3 CRM platforms?", "For a small company we'd test HubSpot, Salesforce and Pipedrive. That's an opinion from reading their prices, and [[/alternatives/salesforce-alternatives|the Salesforce page]] has all three in one table."),
   ("How do I get my contacts out of HubSpot?", "Export contacts, companies and open deals as spreadsheets while your account is active. Send us the contacts and we load them for free. Emails you've sent and your workflows stay behind, so save anything you'd want to reread."),

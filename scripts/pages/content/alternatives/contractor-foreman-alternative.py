@@ -2,7 +2,7 @@ P = dict(
  trade="contractor", acc="224 178 92", want="crm", nav="Contractor Foreman alternative",
  hub="Crew scheduling starts on its $199 plan. A year at every crew size, four reviews, and how to cancel.",
  title="Contractor Foreman Alternative: Five People for $99 | Top Shelf",
- desc="Contractor Foreman puts crew scheduling on its $199 plan. Ours is a flat $99 for up to ten people, schedule included. Compare a year at every size and the refund rules.",
+ desc="Contractor Foreman puts crew scheduling on its $199 plan. Ours is a flat $99 for up to ten people, schedule included. Compare a year at five sizes and the refund rules.",
  hero=dict(kind="pick", biz="contractor", tab="Schedule",
   h1="A Contractor Foreman alternative with the calendar included.",
   lede="Contractor Foreman's $139 plan covers three people and leaves crew scheduling out. That starts on Plus, at $199. If the calendar and the bids are what you came for, ours has both at $99, and every client gets a private link to approve and pay.",
@@ -42,7 +42,7 @@ P = dict(
          ["5 people", "$2,388", "$1,997", "$1,188", "$2,376"],
          ["10 people", "$3,348", "$2,654", "$1,188", "$2,376"],
          ["20 people", "$4,788", "$3,984", "$2,388", "$3,576"]],
-   note="From ten people up, we cost less with the phone line or without it. For three or five, we cost less until you add that line for texting. Then their yearly price is lower, by $1,112 for three and $379 for five. Working alone, their Basic plan costs half of ours.",
+   note="At ten people and at twenty, we cost less with the phone line or without it. From 11 to 15, adding the line puts us above their Pro plan. For three or five, we cost less until you add that line for texting. Then their yearly price is lower, by $1,112 for three and $379 for five. Working alone, their Basic plan costs half of ours.",
    src=[("Contractor Foreman plans", "https://contractorforeman.com/plans/")])),
   ("answer", dict(h="How is Contractor Foreman different from Buildertrend?", ps=[
     "**The price is public.** Contractor Foreman lists five plans by number of users. Buildertrend describes one plan with a rate set by job volume, team size and scope of work, so you have to ask.",
@@ -58,7 +58,7 @@ P = dict(
  ],
  faqh="Contractor Foreman and Top Shelf: what crews ask",
  faq=[
-  ("Is Top Shelf cheaper than Contractor Foreman?", "For five people by the month, yes: $99 against $199. For ten it's $99 against $279. The table of yearly totals above has every size, with our phone line counted and without."),
+  ("Is Top Shelf cheaper than Contractor Foreman?", "For five people by the month, yes: $99 against $199. For ten it's $99 against $279. The table of yearly totals above has five crew sizes, with our phone line counted and without."),
   ("What does my crew see when they log in?", "Their own jobs, with the address, the notes and the photos. You and the office see everything. Move a visit on your screen and it moves on their phone."),
   ("Can I keep my change orders?", "In a simpler form. You start an add-on estimate from the job, the client approves it by link, and the work goes on the bill. There's no change order log or numbering. The [[/software/remodeling-crm|remodeling page]] shows one on a shower niche."),
   ("Will it handle a job that runs six weeks?", "You can book as many visits as it needs, on any days, with more than one person on each. You can't bill by stage. One invoice per job, with a deposit and payments along the way."),

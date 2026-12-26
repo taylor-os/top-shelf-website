@@ -8,7 +8,7 @@ P = dict(
   lede="Housecall Pro is good software with a step in the price. Five people fit on Essentials. The sixth puts you on Max. If you're about to hire, or already past five, that step is worth looking at.",
   price="**$99 a month** from your first person to your tenth.", note="Housecall Pro's list prices, month to month, read December 26, 2026. A half-off deal was running, and we left it out.",
   pick=[dict(us=True, h="Top Shelf", price="$99 a month for 1 to 10 people", p="The schedule, estimates and getting paid, at one price while you hire. We set it up and load your customers."),
-        dict(h="Housecall Pro", price="$189 a month for up to 5", p="Online booking, QuickBooks sync, payroll and van GPS. Person six moves you to the $329 plan."),
+        dict(h="Housecall Pro", price="$189 a month for up to 5", p="Online booking, QuickBooks sync and payroll. Van GPS is $20 a van on top. Person six moves you to the $329 plan."),
         dict(h="Jobber", price="Priced by plan and team size", p="An app that works offline, and a website included. Its price page wouldn't open for us, so the numbers we have are secondhand.")]),
  body=[
   ("table", dict(h="The price at every size up to ten.", lede="Find your row. If you text customers from the software, use our last column, because texting takes our phone line.", us=2,

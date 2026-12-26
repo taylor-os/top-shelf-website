@@ -73,7 +73,7 @@ P = dict(
  ],
  faqh="What inspectors want to know",
  faq=[
-  ("What happens after it takes the message?", "The summary goes on the caller's record, you get an alert, and a call-back task is waiting. Agents hear that someone will call back, so call back fast and the job is yours to schedule."),
+  ("What happens after it takes the message?", "The summary goes on the caller's record, you get an alert, and a call-back task is waiting. Agents hear that someone will call back, so call back fast, while you're still the first inspector they've talked to."),
   ("How much does it cost for a one-person company?", "$198 a month, the same as for ten. That covers 250 AI minutes, 1,000 minutes of your own calls and 2,000 texts. Set that against your fee for one inspection you'd have lost."),
   ("What if an agent wants me right now?", "The AI can't put them through because they ask. You can set a key on the menu, like press 1 for an inspection this week, that rings your cell first and goes to a message if you can't get to it."),
   ("What about a new caller who hangs up?", "If the AI has picked up, you'll have whatever they said. If nobody and nothing picks up and they leave no voicemail, all you get is a line in the call list. That's the case for letting the AI answer."),

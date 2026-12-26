@@ -56,7 +56,7 @@ P = dict(
  faq=[
   ("How much does an AI answering service cost?", "With Top Shelf, $99 for the phone line plus $99 for the CRM it runs in. That includes 250 AI minutes, or about 80 calls of three minutes. We worked out bigger months on [[/business-phone/ai-receptionist-cost|AI receptionist cost]]."),
   ("Is there a free AI answering service?", "Ours isn't free, but looking is. Click through the [[/crm.html|sample CRM]] without filling anything in. When you're ready, we'll call you and send a demo of it answering as your business."),
-  ("Who gets the message, and how fast?", "It's on the customer's record when the call ends, and the alert goes to whoever you've picked by app and email. Text alerts start once your line is approved for texting."),
+  ("Who gets the message, and how fast?", "It's on the customer's record soon after the call ends, and the alert goes to whoever you've picked by app and email. Text alerts start once your line is approved for texting."),
   ("Is an AI phone answering system the same as a phone menu?", "They do different jobs. A menu makes callers press keys. This one lets them talk. You can use both, with a key for each person and the AI for everybody else."),
   ("What should I put in its notes?", "Your hours, your towns, the work you take and the work you don't. Leave prices out, since it won't quote them whatever you type. Questions about money come to you."),
   ("Is it good for a really small business?", "It helps most when the person doing the work is also the person answering. It also covers a front desk at lunch and after five. Here's [[/business-phone/answering-service-for-small-business|voicemail, AI and people compared]].")],

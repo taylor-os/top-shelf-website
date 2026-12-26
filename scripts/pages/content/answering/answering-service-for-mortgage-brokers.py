@@ -61,7 +61,7 @@ P = dict(
  faqh="Brokers and loan officers ask",
  faq=[
   ("How much does a mortgage answering service cost?", "$198 a month here, for the CRM and the line together. That includes 250 minutes of the AI, 1,000 minutes of your own talk time and 2,000 texts. Extra AI minutes are 10¢. For other ways it's billed, see [[/business-phone/answering-service-cost|answering service costs]]."),
-  ("Can it cover only evenings and Saturdays?", "Yes. Set your hours. While you're open, your phones ring first and the AI picks up what nobody gets to. After closing, calls can go straight to it."),
+  ("Can it cover only evenings and Saturdays?", "Yes. We set it to your hours. While you're open, your phones ring first and the AI picks up what nobody gets to. After closing, calls can go straight to it."),
   ("Will an AI receptionist for mortgage brokers take an application?", "It gets you to that point: a name, the loan they want and a time to talk. Send your own application link once you've spoken."),
   ("Could a caller give it a Social Security number?", "It doesn't ask for one. A caller could still blurt it out, and then it may end up in the summary. Your greeting can ask people not to share account or Social Security numbers."),
   ("Does it connect to our loan software?", "They stay separate. The CRM holds the person, the message and the follow-up, so shoppers don't get lost before there's a file. Whoever takes the application starts it where you start files now."),

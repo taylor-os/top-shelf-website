@@ -29,7 +29,7 @@ P = dict(
          ["Texting customers", "Add-on", "Needs the phone line, $99 a month for the whole team"],
          ["Business phone and voicemail", "Add-on", "Same line, same $99"],
          ["AI that takes a message", "Add-on", "Same line. It never quotes or books"],
-         ["AI chat on your website", "Add-on", "Same line, home services only"],
+         ["AI chat on your website", "Add-on", "Same line, on home service sites we build"],
          ["Bookkeeping", "Add-on", "[[/ledgerpro.html|LedgerPro]], $50 a month"],
          ["A website", "Add-on", "$499 once. You pay for hosting"],
          ["Payroll", "No", "Keep your payroll company"],

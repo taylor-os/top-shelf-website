@@ -61,6 +61,6 @@ P = dict(
   ("Can a good customer skip the line?", "Yes. The line can check who's calling and ring the person that customer is assigned to. You can also route by a tag, like “property manager.”"),
   ("Does everyone need a desk phone?", "No. Calls ring in a web browser and on the cells your team already carries. Read [[/business-phone/virtual-phone-system|how a shop runs without desk phones]]."),
   ("Who sets it up?", "We build the first map with you at no charge. After that you change it on one page: work on a draft, have it call you as a test, then make it live. You can undo it."),
-  ("Can the AI send a caller to the right person?", "Your map does that part. Callers reach a person because a step rang them or because they pressed a key. The AI sits at the end and takes a message, so nobody falls off the map.")],
+  ("Can the AI send a caller to the right person?", "Your map does that part, not the AI. Callers reach a person because a step rang them or because they pressed a key. The AI sits at the end and takes a message, so nobody falls off the map.")],
  more=["/business-phone/auto-attendant", "/business-phone/call-forwarding-for-business", "/business-phone/virtual-phone-system", "/business-phone/after-hours-answering-service", "/business-phone/business-phone-line", "/answering/electrician-answering-service"],
  close=dict(h="Tell us who should never be rung.", p="Everybody has one: the apprentice, the owner on Sundays. Give us your names in order and who's off limits, and we'll draw the map on a demo line you can call."))

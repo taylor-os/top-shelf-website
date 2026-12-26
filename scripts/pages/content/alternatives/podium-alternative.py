@@ -7,9 +7,9 @@ P = dict(
   h1="A Podium alternative you can leave any month.",
   lede="Podium's first term is 12 months, paid ahead, from $399 a month. Ours goes a month at a time, and the texts sit next to the job they're about. Here's who else does parts of what Podium does, what each one costs, and how your customer list moves.",
   price="**Ours is $198 a month with texting**, for up to 10 people: the $99 CRM and the $99 phone line.", note="Podium's prices are from its own page, read December 26, 2026.",
-  pick=[dict(h="What Podium does best", price="$399 or $599 a month", p="Texting without a limit. Logins and one-to-one texts aren't counted, for a desk where several people write to customers from morning to close."),
-        dict(h="Talk to Birdeye when", price="By quote", p="You have a long list of locations and want business listings, surveys and social posts run along with the reviews."),
-        dict(us=True, h="Talk to us when", price="$198 a month with texting", p="Most of your texts are about a job. The visit, the estimate and the bill sit next to the conversation.")]),
+  pick=[dict(us=True, h="Talk to us when", price="$198 a month with texting", p="Most of your texts are about a job. The visit, the estimate and the bill sit next to the conversation."),
+        dict(h="What Podium does best", price="$399 or $599 a month", p="Texting without a limit. Logins and one-to-one texts aren't counted, for a desk where several people write to customers from morning to close."),
+        dict(h="Talk to Birdeye when", price="By quote", p="You have a long list of locations and want business listings, surveys and social posts run along with the reviews.")]),
  body=[
   ("answer", dict(h="Who competes with Podium?", ps=[
     "**It depends which part of Podium you use.** For texting customers about jobs you also schedule and bill, it's us. For reviews it's Birdeye, which says it's built for brands with many locations. For one text to a whole list it's SimpleTexting, $39 a month for 500 texts and a local number. For a business number the team shares it's Quo, $19 a person a month on Starter.",
@@ -21,7 +21,7 @@ P = dict(
    cols=["Podium Core", "SimpleTexting", "Quo Starter", "Top Shelf with phone line"],
    rows=[["A month, five people", "$399 + $5 registration = $404", "$39, plus two extra users at $20 = $79", "5 x $19 = $95", "$198"],
          ["Twelve months", "$4,848", "$948", "$1,140", "$2,376"],
-         ["Asking for a review", "Ask which plan includes it", "Write a text and put your link in it", "Paste your link into a text", "One tap from the job, or by itself once the bill is paid"],
+         ["Asking for a review", "Ask which plan includes it", "Write a text and put your link in it", "Paste your link into a text", "One tap from the job, or by itself once the bill is paid, if you turn that on"],
          ["Texting one customer", "Unlimited", "Comes out of your 500", "Included in the US and Canada, under a fair use policy", "2,000 for the team, then 1.5¢ each"],
          ["Texting everybody", "250 credits a month", "This is its specialty", "Ask Quo", "Up to 1,000 customers a send, out of the 2,000"],
          ["Phone calls", "Add-on: $25 a user for five, plus $500 once", "No calling plan on its price page", "Included", "1,000 minutes, shared"],

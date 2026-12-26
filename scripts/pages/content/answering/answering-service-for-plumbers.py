@@ -5,7 +5,7 @@ P = dict(
  desc="An AI answers your plumbing line when you can't, writes down the problem, the number and a good time to call, and alerts your team. Read three sample calls.",
  hero=dict(kind="call", biz="Copperline Plumbing",
   h1="An answering service for plumbers with wet hands.",
-  lede="You're under a slab or asleep, and somebody's kitchen is filling up. An AI receptionist answers, tells them it's an AI, and alerts the plumber you've put on call.",
+  lede="You're under a slab or asleep, and somebody's kitchen is filling up. An AI receptionist answers, tells them it's an AI, and alerts the people you pick.",
   price="**$198 a month** covers the $99 CRM and a $99 phone line your whole shop shares.",
   takes=[
    dict(tab="Leak at 10:52 PM", when="10:52 PM", title="Water under the kitchen sink", lines=[
@@ -38,7 +38,7 @@ P = dict(
    lede="The AI won't tell a caller how to stop the water. It takes messages and gives no advice. Your own recording can, and it plays first.", steps=[
     ("Your message plays", "Record it yourself or type it and let a voice read it. \"If water's running, close the main valve at the meter or where the pipe comes in the house. Then stay on the line.\""),
     ("The AI takes the details", "It asks for a name, what's going on, the number and a good time to talk."),
-    ("The people on alerts get a text", "The alert goes to the people you pick, by app, email and text. They read what the caller said and decide who's going out.")])),
+    ("The people on alerts get a text", "The alert goes to the people you pick, by app, email and text. They read what the caller said and decide who's going out. If the plumber on call should get it too, we give him an office login, because a technician login doesn't show new callers.")])),
   ("story", dict(biz="plumbing", h="Teresa's leak, the next morning.", bg="slate", lede="The message is sitting in the same app you use to book and bill, so nobody retypes it.", steps=[
     ("Maria reads it with her coffee", "Teresa's name is up top in the Inbox, with the note about the valve. Maria texts back from there.", "Inbox"),
     ("She looks for a gap", "Every job shows its time and whether it's Ruben's, Kelsey's or Terrell's, so she can see who frees up first.", "Schedule"),
