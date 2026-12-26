@@ -30,7 +30,7 @@ P = dict(
    box=dict(h="On the page before you launch", li=["License and insurance, if your state issues a license", "Five or six written-up projects", "The towns where you'll take a job", "How deposits and payments work", "Who runs the job day to day", "A bid form that asks for timing"]))),
   ("rows", dict(h="Say the awkward parts out loud.", lede="Clients worry about four things and rarely ask. A short “How we work” page takes care of them, and it saves you the speech.", rows=[
     ("Deposits and payments", "What's due to start and what triggers the next check. If the site says it first, the contract isn't a surprise."),
-    ("Change orders", "“You'll see the price in writing before we do the extra work.” With our [[/software/contractor-crm|contractor CRM]], that's an add-on estimate they approve from a text."),
+    ("Change orders", "“You'll see the price in writing before we do the extra work.” With our [[/software/contractor-crm|contractor CRM]], that's an add-on estimate they approve from a link."),
     ("Subs in the house", "Who comes in, who lets them in and who's responsible. In the CRM, one job can hold as many visits as it needs, from demo to paint."),
     ("Dust, noise and bathrooms", "Where the crew parks, when they start, how you seal off the work. It's the least glamorous paragraph on the site and spouses read all of it.")])),
   ("story", dict(site="roofing", bg="slate", h="One trade, one site.", lede="Not every construction company builds additions. Highline Roofing, also made up, does a single thing and says so.", steps=[
@@ -43,7 +43,7 @@ P = dict(
   ("What are the 7 C's of website design?", "A classroom list: context, content, community, customization, communication, connection and commerce. For a builder, content and communication carry the weight. Show the jobs, then make it easy to reach you."),
   ("Can people upload plans or photos with a bid request?", "Tell us you need that and we'll go over it on the call. Plenty of builders skip it: the form gets the basics, and plans come by email once you've talked."),
   ("My project photos are bad. Now what?", "Go back to two or three clients you got along with and ask to take new ones. Daylight, lights on, counters cleared. Until then, start with the two or three good ones you have."),
-  ("Can the site send bids or take deposits?", "The website collects the request. Estimates, deposits by text link and invoices are in the [[/software/contractor-software|contractor software]], $99 a month for up to 10 people. You can buy either one alone."),
+  ("Can the site send bids or take deposits?", "The website collects the request. Estimates, invoices and deposit links by email are in the [[/software/contractor-software|contractor software]], $99 a month for up to 10 people. Sending those links by text takes the phone line, another $99 a month. You can buy either one alone."),
   ("Do you do web design for construction companies outside Texas?", "Yes. We can talk by phone and you can text us photos, so it doesn't matter where the job sites are.")],
  more=["/software/contractor-crm", "/software/contractor-software", "/web-design/roofing-web-design", "/alternatives/buildertrend-alternatives", "/guides/auto-repair-shop-website-cost", "/guides/how-much-does-a-website-cost"],
  close=dict(h="Which job are you proudest of?", p="Tell us about that one on the form. We'll call, ask how you ran it, and build the first project page around it."))

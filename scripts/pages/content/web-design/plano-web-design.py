@@ -2,7 +2,7 @@ P = dict(
  area="Plano, Texas", acc="158 200 146", want="website", nav="Plano web design",
  hub="For shops and service companies in Plano, from 15th Street to Legacy, by a company based in DFW.",
  title="Plano Web Design for Local Shops, $499 | Top Shelf",
- desc="Plano web design from a DFW company: a custom site for $499 one time, written around your side of town. Scroll a sample for a made-up Plano florist.",
+ desc="Plano web design from a DFW company: a custom site for $499 one time, built around your side of town. Scroll a sample for a made-up Plano florist.",
  hero=dict(kind="site", site="plano",
   h1="Plano web design from down the road.",
   lede="We're based in DFW, so you won't have to explain where 15th Street is, or why a customer near Legacy won't cross 75 at five o'clock. Tell us which side of town you serve and we'll build the site around it.",
@@ -26,7 +26,7 @@ P = dict(
    box=dict(h="Local details we'll ask for", li=["Cross streets, not only the address", "Where customers should park", "The neighborhoods you like working in", "Allen, Frisco, Richardson: which ones count?", "Photos of your building or your truck", "Anything you sponsor, like a school team"]))),
   ("steps", dict(h="Three steps, start to live.", bg="slate", steps=[
     ("The first one's about your customers", "Where they live, what they ask, what you wish they'd stop asking. We take notes and you send photos when you have a minute."),
-    ("Then you read the draft", "Look for anything a local would laugh at. If we put your shop on the wrong side of Preston Road, tell us."),
+    ("Then you look over the draft", "Look for anything a local would laugh at. If we put your shop on the wrong side of Preston Road, tell us."),
     ("Then it's live", "It goes on your own web address. You hold the hosting account, so the site stays put whether or not we ever talk again.")])),
   ("calc", dict(k="site", h="What would it come to for you?", people=4, lede="The site stands alone. If you'd like web requests, scheduling and invoices in one app, check the box for the CRM. Add the phone line for calls and texts. Service companies can start with the [[/software/home-service-crm|home service version]].")),
  ],

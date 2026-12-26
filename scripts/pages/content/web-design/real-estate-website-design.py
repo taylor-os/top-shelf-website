@@ -22,7 +22,7 @@ P = dict(
   ("pick", dict(h="Three ways to handle listings.", bg="brown", lede="Pick by how many homes you carry and what your brokerage already pays for.", pick=[
     dict(us=True, h="Your listings on your site", price="$499 one time", p="Best if you carry a handful at a time. Photos, price and a real description on a page you own. Ask us on the call how homes get added and removed after launch."),
     dict(h="A link to your search page", price="Included", p="Many brokerages and MLS boards give agents a search page. We put a clear “Search homes” button on your site that opens it."),
-    dict(h="A full IDX search", price="Talk to us first", p="Every home in the MLS, searchable on your own site. We haven't built that import, so it isn't in the $499. If you can't live without it, a company that specializes in IDX may suit you better.")])),
+    dict(h="A full IDX search", price="Talk to us first", p="Every home in the MLS, searchable on your own site. It isn't in the $499, and your MLS has to approve the feed. Ask us what's ready today before you buy. If you can't live without it, a company that specializes in IDX may suit you better.")])),
   ("rows", dict(h="A buyer and a seller need different forms.", bg="slate", lede="One “Contact me” box makes you play twenty questions later.", rows=[
     ("Buyers", "Area, price range, how soon, and whether they've talked to a lender yet. You'll know before you dial if this is a Saturday tour or a six-month conversation."),
     ("Sellers", "The address and when they'd like to move. That's enough for you to pull comps before the call."),
@@ -36,8 +36,8 @@ P = dict(
  ],
  faq=[
   ("How much does it cost to create a real estate website?", "$499 one time for ours, plus hosting and your web address, which you pay directly. Template sites made for agents are usually rented by the month, and IDX search costs extra with many of them. See [[/guides/how-much-does-a-website-cost|what websites cost]] if you're comparing."),
-  ("Can I make my own real estate website?", "Yes. Wix and Squarespace both let you build one, and it's a fair choice if you enjoy it and have the weekends. Agents tend to stall on the writing. If that's you, look at [[/web-design/affordable-website-design|what a low-cost site includes]] before you decide."),
-  ("Does the site connect to the MLS?", "No. The MLS import isn't built, so please don't buy the site expecting one. Your own listings go on by hand, and we can link to a search page you already have."),
+  ("Can I make my own real estate website?", "Yes. Wix and Squarespace both let you build one, and it's a fair choice if you enjoy it and have the weekends. If the weekends run out, look at [[/web-design/affordable-website-design|what a low-cost site includes]] before you decide."),
+  ("Does the site connect to the MLS?", "Not as part of the $499. An MLS or IDX feed needs your MLS's approval, so ask us what's ready today before you buy. Your own listings go on by hand, and we can link to a search page you already have."),
   ("What happens to my site if I switch brokerages?", "You keep it. The logo, brokerage name and notices will need updating, so ask us about changes on the call. That's the main reason to own one instead of using the page your office hands out."),
   ("Can ChatGPT make real estate videos?", "Other AI tools can turn listing photos into a short clip. Check them closely, because they invent windows and stretch rooms, and a buyer will notice at the showing. A slow walk through the house on your phone is safer, and we can link to it from the listing."),
   ("Can buyers book a showing on the website?", "They send a request with the home and the times that work for them. You confirm after you've checked with the seller and signed any buyer agreement you need before a tour."),

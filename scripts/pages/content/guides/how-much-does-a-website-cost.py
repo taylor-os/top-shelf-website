@@ -21,7 +21,7 @@ P = dict(
   ("story", dict(site="affordable", h="What $499 gets you from us.", lede="Sunday Crust is a bakery we made up. Pick a part and look at it.", steps=[
     ("A design made for your business", "Your colors, your photos and your name. You don't start from a template that three other shops in town are using.", "[data-sec=hero]"),
     ("What you sell, easy to find", "Your services or products in plain words, set up so Google can read them.", "[data-sec=services]"),
-    ("Proof you're good at it", "Your own photos do this better than anything we could write.", "[data-sec=work]"),
+    ("Proof you're good at it", "Your own photos do this better than any paragraph.", "[data-sec=work]"),
     ("A way to reach you", "A contact and booking form. It comes to you, or straight into the CRM if you have it.", "[data-sec=form]")])),
   ("answer", dict(h="Where the money goes after launch.", ps=[
     "Every website has two bills that never stop: hosting, which keeps it online, and the web address, which you renew each year. A .com renews for $13 to $21 a year at the companies above.",

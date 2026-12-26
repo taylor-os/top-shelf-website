@@ -168,7 +168,8 @@ def story(b, p):
     attr = 'data-demo="site"' if demo == "site" else f'data-demo="app" data-biz="{b["biz"]}" data-tab="{a(b["steps"][0][2])}"'
     full = f'. <a href="{SAMPLES[b["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a>' if demo == "site" else ""
     name = SAMPLES[b["site"]][1] if demo == "site" else BIZ[b["biz"]]
-    return f'<div class="s-story" {attr}>{top(b)}<div class="s-g"><ol class="s-steps">{li}</ol><div class="s-stage">{dev}<p class="s-cap">Sample {"website" if demo == "site" else "CRM"}, {t(name)}{full}</p></div></div></div>'
+    line = '<p class="s-note">Calls and texts in this sample use the phone line, $99 a month more.</p>' if demo == "app" and not p.get("phone") and any(s[2] in ("Inbox", "Automations") for s in b["steps"]) else ""
+    return f'<div class="s-story" {attr}>{top(b)}<div class="s-g"><ol class="s-steps">{li}</ol><div class="s-stage">{dev}<p class="s-cap">Sample {"website" if demo == "site" else "CRM"}, {t(name)}{full}</p></div></div>{line}</div>'
 
 
 def shot(b, p):
