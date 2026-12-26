@@ -36,7 +36,7 @@ P = dict(
     ("$1,748.24, before anyone orders it", "A Sub-Zero compressor is $890 by itself. Sylvia sees the part, the refrigerant and four hours of labor, and she says yes or no before you're stuck with it.", "Estimates", "open"),
     ("Three small ones, done", "An ice maker, a door gasket and a lid switch, $734.25 in all, paid this week. The cafe's $396 pump is due today.", "Invoices")])),
   ("steps", dict(h="From “I'll order it” to “it's in.”", steps=[
-    ("Get the yes and some money", "Send the estimate from the kitchen. Once they approve, your office sends a link for the deposit, or the tech takes a card there. Special orders you can't return should never go on a handshake."),
+    ("Get the yes and some money", "Send the estimate from the kitchen. Once they approve, they can pay the deposit from the same page, or the tech takes a card there. Special orders you can't return should never go on a handshake."),
     ("Write down who's waiting", "Put the part and its due date in the field on the customer, and tag them “waiting on part.” If you use purchase orders, write one, and set a task for the day the box is due."),
     ("Book trip two on the same job", "The first visit's photos and notes are already there, so any tech can finish it. Take the tag off when it's done. Whoever still has the tag on Friday gets a call.")])),
   ("texts", dict(who="Redbird Appliance Repair", h="The bearing's here. Is she?", lede="A second visit fails when the part shows up and the customer doesn't. Texting is part of our phone line, $99 a month more.", msgs=[

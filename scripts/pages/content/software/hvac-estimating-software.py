@@ -40,7 +40,7 @@ P = dict(
     ("wh", "Monday"), ("us", "Hi Kevin, Northpoint Air here. Your AC estimate has three options. **View your estimate**"),
     ("wh", "Thursday"), ("us", "Hi Kevin, checking in on your estimate from Northpoint Air. Any questions?"), ("me", "Is the two stage really quieter?"), ("us", "It is. It runs on low most of the day, so you'll hear it less from the back bedroom."), ("me", "Ok, signed the middle one"),
     ("wh", "Install day, 8:05 AM"), ("us", "Cole from Northpoint Air is on the way and will be there soon.")],
-    list=["He signs by typing his name and checking a box.", "Show the deposit on the estimate, then send a link to pay it.", "The on-my-way text is one tap from the truck."])),
+    list=["He signs by typing his name and checking a box.", "Show the deposit on the estimate. He can pay it by card once he's signed.", "The on-my-way text is one tap from the truck."])),
   ("steps", dict(h="Three times a year estimates write themselves.", lede="The best system leads are already in your customer list.", steps=[
     ("Tune-up season", "A tech finds a 15-year-old heat pump with a weak compressor. He notes it, takes a photo, and leaves an estimate while the homeowner's still thinking about July."),
     ("The first heat wave", "Phones go crazy, and each no-cool call is a repair or a replacement. Offer both on one estimate, repair as the first option and a new system as the second."),

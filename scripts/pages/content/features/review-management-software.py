@@ -36,7 +36,7 @@ P = dict(
      ("Nobody we know", [("You can't find them anywhere", "Hi {first}. I've looked through our jobs and can't find one under your name. We may have it under somebody else's, or this may be meant for another company. Please call {num} so I can sort it out. {person}, {name}")])]))),
   ("answer", dict(h="What is the best review management software?", ps=[
     "**For one location with a few new reviews a week, it's something that asks for you, plus your free Google Business Profile for the answers.** You can read and answer five reviews in the time it takes to log in to anything else.",
-    "Ours does the first part. You'd buy it to run the work, and asking for the review comes with it. If you want the asking to happen without you, that's [[/features/automated-review-requests|the automatic version]].",
+    "Ours does the first part. You'd buy it to run the work, and asking for the review comes with it. On a home service account it can also go out by itself after a paid job. {?See [[/features/automated-review-requests|the automatic version]].?}",
     "A full platform is for ten or more locations, or reviews on several sites at once. We've written up [[/alternatives/birdeye-pricing|what Birdeye costs]] and [[/alternatives/podium-pricing|what Podium costs]] if that's you."],
    box=dict(h="What the ask comes with", li=["Your own Google link, the same for every customer", "A record of who's been asked", "One press for everyone finished in the last 30 days", "The job, the photos and the bill behind each name", "The schedule and the estimates too"]))),
   ("calc", dict(h="The price for your crew.", lede="Leave the phone line off if email is fine for review requests.", people=5)),

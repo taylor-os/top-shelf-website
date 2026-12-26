@@ -51,7 +51,7 @@ P = dict(
  faq=[
   ("How much is Dubsado per month?", "$35 for Starter or $55 for Premier, billed monthly. By the year it's $335 or $525. Past the three free users, a group of 4 to 10 adds $25 a month, and each extra brand is $10."),
   ("Is Dubsado a CRM system?", "Yes, for client projects. It keeps clients, contracts, invoices and email together, and says it's for businesses of up to about 10 people, typically one or two. It isn't built for sales teams or for sending crews out."),
-  ("We're photographers. Should we switch to Top Shelf?", "You'd get contacts, a pipeline and a booking link at $99, all set up for you. You couldn't send your own contracts from it, so if every shoot starts with one, Dubsado or HoneyBook is the better fit."),
+  ("We're photographers. Should we switch to Top Shelf?", "You'd get contacts, a pipeline and a booking link at $99, all set up for you. You couldn't send your own contracts from it, which Dubsado and HoneyBook do. Studios that come to us want the calls, the texts and the follow-up in one place."),
   ("What do you set up for us?", "Your fields, your screens and your client list, at no charge. You tell us how a project runs and we lay it out that way. [[/features/custom-crm|Here's what we can change]]."),
   ("Can clients pay a deposit through you?", "Yes, by card. The estimate shows the deposit, and you send a link to pay it. It goes by email, or by text if you add the $99 phone line."),
   ("What does an interior or kitchen designer need?", "If you hire the trades and own the schedule, [[/software/remodeling-crm|our remodeling page]] follows a bath from bid to balance. If your part ends at the drawings, tell us how you quote and bill, and we'll show you which parts you'd use."),

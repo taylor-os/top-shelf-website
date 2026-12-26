@@ -61,7 +61,7 @@ P = dict(
             h="“Can you do the baseboards too?”", who="Foxglove Painting", flip=True,
             lede="When each room has its own price, that question takes one text to answer.",
             msgs=[("wh", "Monday, 3:20 PM"), ("us", "Hi Winifred, here are the three bedrooms, one price for each. **View and approve**"), ("me", "Thank you! My sister says I should do the baseboards too. How much is that?"), ("us", "152 feet, so $342.00. That makes it $2,682.00. Want me to add it?"), ("me", "Yes, before I talk myself out of it"), ("us", "Done, same link. Deposit is $804.60 once you've signed.")],
-            list=["She types her name to approve. The office sends the deposit link after that.", "You can change an estimate until it's answered."])),
+            list=["She types her name to approve. After that she can pay the deposit by card.", "You can change an estimate until it's answered."])),
         ("calc", dict(h="One price for the painters and whoever quotes", lede="We fit it to painting before you start: your rooms, your rates per foot, your color fields. That part is free.", people=6, bg="slate")),
     ],
     faqh="Questions painters and homeowners ask",

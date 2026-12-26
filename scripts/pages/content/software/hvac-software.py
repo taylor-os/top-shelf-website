@@ -25,11 +25,11 @@ P = dict(
     ("Noon, work gets written down", "Techs add notes and photos and run your checklist on their phones. The office can see which jobs are working and which are still ahead.", "Jobs"),
     ("3 PM, chasing the big ones", "Lorraine Beck has two prices for a 3 ton system, 14.3 SEER2 at $9,480 or 17 SEER2 at $12,350. The follow-up already went, so nobody has to remember her.", "Estimates", "open"),
     ("5 PM, who paid", "Three bills paid this week for $1,304.25. The late ones have had their reminder.", "Invoices")])),
-  ("rows", dict(h="Go straight to the part that's hurting.", lede="Each of these has its own page and its own working sample.", rows=[
+  ("rows", dict(h="Go straight to the part that's hurting.", lede="Start with the one that cost you a job last month.", rows=[
     ("The schedule blows up daily", "See how a rush call goes onto a full board, and who gets told, on the [[/software/hvac-dispatch-software|HVAC dispatch]] page."),
     ("Finished jobs aren't getting billed", "A sample bill from fan motor to final payment is on the [[/software/hvac-invoice-software|HVAC invoice]] page."),
     ("Nobody remembers the equipment", "System age, model, filter size and every past visit are covered under [[/software/crm-for-hvac|CRM for HVAC]]."),
-    ("Calls go to voicemail at night", "{?Read three written-out calls on the [[/answering/hvac-answering-service|HVAC answering service]] page.?} The phone line is $99 a month more."),
+    ("Calls go to voicemail at night", "{?Read three written-out calls on the [[/answering/hvac-answering-service|HVAC answering service]] page.?} An AI receptionist says it's an AI, takes the name, the address and what's wrong, and alerts the person you pick. The phone line is $99 a month more."),
     ("The website doesn't bring in work", "We build [[/web-design/hvac-web-design|HVAC websites]] for $499 one time. The request form feeds the same software."),
     ("The books are a shoebox", "[[/ledgerpro.html|LedgerPro]] adds bookkeeping for $50 a month and picks up payments from the CRM.")])),
   ("answer", dict(h="What is HVAC software, and how do you choose?", ps=[

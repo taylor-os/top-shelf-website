@@ -24,7 +24,7 @@ P = dict(
     ("us", "No, two coats on the walls in all three. The others add ceilings, then baseboards and doors."), ("me", "My husband says the ceilings are fine"), ("us", "They might be! Hold a sheet of printer paper up against one and see."),
     ("wh", "Sunday, 4:40 PM"), ("us", "Hi Naomi, checking in on the estimate for your downstairs. It's here if you'd like another look: **View estimate**"), ("me", "The paper test got us. Signed the middle one"),
     ("us", "Good eye. Your deposit is $850.62, and that holds the 14th: **Pay deposit**")],
-    list=["Sunday's message sent itself, three days after the first. It only goes once.", "$850.62 is 30% of $2,835.40. You work out the percent and type the deposit in dollars, and your office sends the link after she signs."])),
+    list=["Sunday's message sent itself, three days after the first. It only goes once.", "$850.62 is 30% of $2,835.40. You work out the percent and type the deposit in dollars, and she can pay it by card once she signs."])),
   ("table", dict(h="How many coats is that, really?", lede="The surface decides this, whatever the can promises. Miss it and the third coat is free, because you already gave her a price.", bg="brown",
    cols=["Plan on", "How to write the line"],
    rows=[["Same color, clean flat wall", "One or two", "“Two coats,” and be glad if one covers"],

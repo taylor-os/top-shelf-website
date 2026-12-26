@@ -10,7 +10,7 @@ P = dict(
  body=[
   ("story", dict(biz="roofing", h="The Marlow roof, from yes to balance due.", lede="Highline Roofing is a sample, and these are the numbers in it.", steps=[
     ("Approved at $15,980", "Tear-off and 29 squares. The Marlows signed from a link, and that signed price is what they'll be billed.", "Estimates", "Recently approved"),
-    ("A $5,000 deposit, paid by card", "The estimate shows the deposit. Trish sends the link for it once they approve. It sits at the top of this list, marked paid.", "Invoices"),
+    ("A $5,000 deposit, paid by card", "The estimate shows the deposit. Once they approve, they pay it from that page or from a link Trish sends. It sits at the top of this list, marked paid.", "Invoices"),
     ("The crew starts", "Eli has the tear-off at 7:00. If he finds bad decking, an add-on estimate goes out from this job, and nothing gets added without a yes.", "Jobs"),
     ("The rest gets asked for", "$15,980 less $5,000 leaves $10,980. If that goes past due, the unpaid invoice reminder sends once by itself.", "Automations")])),
   ("answer", dict(h="What CRM software can I use for invoicing?", ps=[

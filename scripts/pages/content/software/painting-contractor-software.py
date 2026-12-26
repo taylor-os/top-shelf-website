@@ -34,7 +34,7 @@ P = dict(
    note="In the CRM, each room is a line on the estimate, with its color in the words. Colors you'll need years later go in fields on the customer, like Claudia's doors and island. We add those fields for you. Notes and photos stay on the job.")),
   ("steps", dict(h="Collect before the paint store does.", steps=[
     ("Print the number on the estimate", "Thirty percent, a third, whatever you ask for. The customer sees it before typing their name to approve, so it isn't news on the phone later."),
-    ("Send the link when they sign", "Approving doesn't charge a card. Your office sends a separate link for the deposit by email, or by text with the phone line. Order the paint after it clears."),
+    ("Send the link when they sign", "Approving doesn't charge a card. She can pay the deposit from the same page once she's signed, or from a link your office emails, or texts with the phone line. Order the paint after it clears."),
     ("Walk the rooms, then bill the rest", "Touch up with the customer there. The invoice comes off the job with the deposit already taken away. If they hand you a check for part of it, record that amount and the balance stays open.")])),
   ("answer", dict(h="What's the best software for a painting business?", ps=[
     "**One that keeps working after the estimate goes out.** In ours the lead waits on one list until somebody answers it, the quote gets one follow-up after three days, the job lands on somebody's row, and you can send the bill the day you finish.",
