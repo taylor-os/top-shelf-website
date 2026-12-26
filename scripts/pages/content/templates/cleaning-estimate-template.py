@@ -1,0 +1,82 @@
+P = dict(
+    nav="Free cleaning estimate template",
+    hub="A first clean and five repeat visits on one page, with the team, the extras and how to get in.",
+    title="Cleaning Estimate Template for Repeat Visits | Top Shelf",
+    desc="Free house cleaning estimate template: a first clean, visits every other week, oven, fridge and windows, plus who's coming and how they get in. PDF, Word or Excel.",
+    want="crm", acc="122 208 200", trade="home",
+    hero=dict(
+        kind="sheet", h1="A cleaning estimate template for the first visit and the next five",
+        lede="Josie wants somebody every other week, starting with a deep clean. This page prices both, so she knows what day one costs and what every visit after it costs.",
+        price="Turn it into a schedule and a bill: $99 a month for up to 10 people",
+        sheet=dict(
+            file="cleaning-estimate-template", doc="Cleaning estimate", biz="Bright Corner Cleaning", no="0731", tax="8.25",
+            fields=[("Client", "Josie Whitlow, (214) 555-0119"), ("Date", "Monday, April 5"), ("Home", "3 bed, 2 bath, 2,000 sq ft, Richardson"), ("How often", "Every other Thursday, 1 to 3 PM"), ("Your team", "Nela and Joyce, the same two each time"), ("Price good until", "May 5")],
+            cols=("First 12 weeks", "Visits or count", "Price each"),
+            rows=[("First clean, top to bottom, hours of labor", "6", "45.00"), ("Regular visits, weeks 3 to 11", "5", "165.00"), ("Inside the oven, first visit", "1", "40.00"), ("Inside the fridge, first visit", "1", "30.00"), ("Inside of windows, panes", "14", "5.00"), ("Change the sheets on two beds, each visit", "5", "12.00")],
+            notes=[("Getting in, pets and alarm", "Client is home for the first one. After that, a key in the lockbox. Two friendly dogs. We take door and alarm codes by phone, never on this page."), ("Skip or be careful with", "Skip the office. No vinegar or bleach on the stone counters. Leave the nursery door closed."), ("After 12 weeks, and if you need to move a visit", "$165 a visit plus tax, and $12 if we change the beds. Tell us by noon the day before and there's no charge.")],
+            sign=["Client signature and date", "Estimate by, signature and date"],
+            foot="If the first clean needs more hours than this, we call before we go past them.")),
+    body=[
+        ("table", dict(
+            h="Three homes, three different checklists",
+            lede="“Clean the kitchen” means something else in each of these. Agree on the list while you're standing in the room.",
+            cols=["Couple in a condo", "Two kids and a dog", "Weekend rental"],
+            rows=[
+                ["What they notice first", "Water spots on the shower glass", "Floors, and the fingerprints at kid height", "Hair. One hair is a bad review"],
+                ["Every visit", "Kitchen, bath, dust, floors", "The same, plus the couch and under the table", "Beds, towels, trash, restock the paper goods"],
+                ["Once a month", "Baseboards and the inside of the microwave", "Fridge shelves and door frames", "Under the beds, behind the couch"],
+                ["Leave alone", "Papers on the desk", "The Lego city", "Anything a guest left. Photograph it"],
+                ["How the team gets in", "Front desk has a key", "Garage code, and the dog knows Nela", "Door code that changes with each guest"],
+                ["Price it by", "The visit", "The visit, after a longer first clean", "The turnover, with laundry on its own line"],
+            ])),
+        ("answer", dict(
+            h="How do you write an estimate for house cleaning?",
+            ps=[
+                "Work out the hours, then turn them into one price per visit. Josie's home takes two people two hours. That's four hours of labor, and at a little over $41 an hour it comes to $165. She sees the $165, and the hours stay with you.",
+                "The first clean is a different job. Months of soap and dust take longer than two weeks of it, so it has its own line: six hours of labor at $45, or $270. All of it, extras and 8.25% tax included, is $1,401.84 for twelve weeks.",
+                "## How many hours for a 3,000 square foot house?",
+                "At Josie's pace, about six hours of labor. Her 2,000 square feet takes four, which is 500 square feet for each person each hour, so two people would be in the bigger house for three hours. Clutter, pets and bathrooms move that more than size does. Clock your own team in three homes and use that number.",
+                "## Tax",
+                "Whether house cleaning is taxed depends on the state. Ask your tax person, then type your rate in the box. Zero is fine if that's the answer.",
+            ],
+            box=dict(h="Ask on the walkthrough", li=["What did the last cleaner miss?", "Which rooms do we skip?", "Who's home, and who barks?", "Are the counters stone?", "Do you have products you want used?", "What day does the trash go out?"]))),
+        ("story", dict(
+            h="Colette's door code isn't in a group chat",
+            lede="Bright Corner is a pretend company with three teams of two. Here's where the lines on that estimate live once somebody says yes.",
+            biz="cleaning",
+            steps=[
+                ("She called after hours", "Josie wanted every other week and mentioned two dogs. The AI receptionist wrote it down. Pam answered in the morning with a team and a time.", "Inbox"),
+                ("Your bids, in one place", "Desmond's first clean, Lindy's move-out and an insurance office that wants three nights a week. Those three add up to $2,186.65.", "Estimates", "Waiting on customers"),
+                ("Codes, pets and rooms to skip", "Colette's record has the door code, the alarm, and a cat, so the study stays shut. Skip the office desk and the upstairs bath. The team reads it at the curb.", "Customers", "open"),
+                ("Put a team on the visit", "Nela works with Joyce, Odessa with Karina. Assign both people to a visit and both see it. If Joyce is out sick, swap her on the calendar.", "Schedule"),
+            ])),
+        ("rows", dict(
+            h="Settle these before the second visit",
+            rows=[
+                ("Who's coming", "People hire a cleaner and then get used to a person. If you can send the same two, say so on the estimate. If you can't, say that instead."),
+                ("What a skipped visit does", "Four weeks of dirt isn't a two-week price. Decide what you charge after a skip and write it down while everybody still likes each other."),
+                ("What “extra” means", "Oven, fridge, blinds, laundry, inside cabinets. Give each one a price now, and “could you just” turns into a yes with a number on it."),
+                ("When the price goes up", "Pick a month and tell every client the same thing. A small raise each year is easier to hear than a big one after three."),
+            ])),
+        ("texts", dict(
+            h="The day before, she remembers something", who="Bright Corner Cleaning",
+            lede="Reminders go out on their own the day before. What comes back is usually about the house, and your team needs it before they knock.",
+            msgs=[("wh", "Wednesday, 9:00 AM"), ("us", "Hi Josie, Bright Corner Cleaning here. Your visit is tomorrow, Thursday, between 1:00 and 3:00. Reply here if you need to change it."), ("me", "All good! My parents are staying over, so please skip the guest room. And could they do the oven again?"), ("us", "Guest room is off the list. The oven is $40, same as last time. OK to add it?"), ("me", "Yes please. The key's in the box"), ("us", "Added. Nela and Joyce will see you tomorrow.")],
+            list=["The new note goes on the visit, where the team will see it.", "You can send the bill by text that afternoon."])),
+        ("calc", dict(h="Six cleaners and you, one flat price", lede="It's $99 with one team or three. We set it up around your homes, your list and your extras before you start.", people=7, bg="slate")),
+    ],
+    faqh="Cleaning prices, hours and rules of thumb",
+    faq=[
+        ("How much should I charge to clean a 2,000 sq ft house?", "Start with your hours. In the sample, 2,000 square feet takes four hours of labor and goes for $165 a visit before tax. Swap in what you pay people, your supplies, the drive and your profit. If that lands far from what others near you charge, check the hours first."),
+        ("What is the 5-5-5 rule for cleaning?", "There isn't one official version. People mostly use the name for a quick tidy done in short five-minute rounds. It's handy at home and no help at all for pricing a job. Time a real clean for that."),
+        ("Should I quote by the hour or a flat price?", "Flat for regular visits, so nobody watches the clock. Hourly for first cleans, move-outs and anything you haven't seen, with a limit you'll call about before you pass it."),
+        ("Can I use this for an office?", "Yes. Put the nights per month in the middle box and your price per night on the right, then add supplies as a line. Bigger buildings often want a separate contract and proof of insurance."),
+        ("Should I put the door code on the estimate?", "No. Estimates get emailed, printed and left on the counter. Keep codes with the address in your CRM, where the people on that visit can read them."),
+        ("Will the CRM book every other Thursday for me?", "No. Each visit gets put on the calendar by a person. A cleaning plan can bill on its own every month if you turn plans on. If you need repeat visits that create themselves, ask for that by name when you compare. [[/software/cleaning-business-software|Our cleaning software page]] covers both sides."),
+        ("Does it keep a different checklist for each home?", "One checklist, yours, lands on every job. What's different about a home goes in the notes on that address, which is where “skip the office” belongs."),
+        ("Where do new cleaning clients come from?", "Mostly from people near the ones you've got. We wrote that up in [[/guides/how-to-get-cleaning-leads|how to get cleaning leads]]."),
+    ],
+    more=["/software/cleaning-business-software", "/guides/how-to-get-cleaning-leads", "/software/carpet-cleaning-software", "/software/janitorial-software", "/features/crm-with-scheduling", "/templates/job-estimate-template"],
+    dig="More for cleaning companies",
+    close=dict(h="Tell us about your pickiest client", p="The codes, the cat, the room nobody's allowed in. We'll set up a CRM that remembers all of it and call you with a demo."),
+)

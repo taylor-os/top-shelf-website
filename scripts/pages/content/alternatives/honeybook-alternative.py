@@ -26,7 +26,7 @@ P = dict(
          ["Pricing the work", "Projects and invoices in a pipeline you can change", "Projects and invoices, unlimited", "Estimates with up to three options"],
          ["Signing", "Contracts with eSignatures", "Contracts with e-signatures", "Estimates approved with a typed name. Documents signed on a job"],
          ["Taking money", "2.9% + 25¢ by card, 1.5% by bank", "2.9% + 30¢ on US cards, 0.8% by bank, $5 at most", "By card through Helcim, rates on request"],
-         ["Clients choose a time", "Yes", "Yes, on Premier", "Salon and spa accounts, yes. For field work they ask and you set it"],
+         ["Clients choose a time", "Yes", "Yes, on Premier", "Yes, from a simple link, one length for each calendar. Salons and spas get full booking. For field work they ask and you set it"],
          ["Texting clients", "Reminders included. A number with 300 texts is $8 more", "Not on the pages we read", "Phone line, $99 more, with 2,000 texts"],
          ["Sending a crew", "Not on the pages we read", "Not on the pages we read", "A schedule by person, with photos and checklists"],
          ["Trial", "30 days", "21 days", "None. The sample here is open to anyone"]],

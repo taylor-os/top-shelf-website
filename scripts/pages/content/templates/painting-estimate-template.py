@@ -1,0 +1,81 @@
+P = dict(
+    nav="Free painting estimate template",
+    hub="Three bedrooms priced by the wall, with the colors, the deposit and a gallon count.",
+    title="Painting Estimate Template, Room by Room: Free | Top Shelf",
+    desc="Free painting estimate template with three bedrooms filled in: wall square feet, primer, patching, color notes and a deposit. Edit it here, or get PDF, Word, Excel.",
+    want="crm", acc="226 150 178", trade="home",
+    hero=dict(
+        kind="sheet", h1="A painting estimate template that goes room by room",
+        lede="One line per room, so the customer can add the hallway or drop the guest room without you starting over. Three bedrooms are filled in. Type yours over them.",
+        price="Send it from the driveway and get a signature back: $99 a month, up to 10 people",
+        sheet=dict(
+            file="painting-estimate-template", doc="Painting estimate", biz="Foxglove Painting", no="0418", tax="0",
+            fields=[("Homeowner", "Winifred Oakley"), ("Date", "March 9"), ("Address", "219 Tanglewood Court, Grapevine"), ("Price good until", "April 8"), ("Rooms", "Three bedrooms, walls only, 9 foot ceilings"), ("Crew and time", "Two painters, two days, start at 8")],
+            cols=("Room and work", "Sq ft or count", "Price each"),
+            rows=[("Primary bedroom walls, two coats", "522", "1.25"), ("Blue bedroom walls, two coats", "432", "1.25"), ("Green bedroom walls, two coats", "414", "1.25"), ("Primer over the dark blue", "432", "0.50"), ("Fill nail holes, fix the crack by the window", "1", "185.00"), ("Move and cover furniture, per room", "3", "45.00"), ("Take down and rehang blinds, per window", "4", "23.50")],
+            notes=[("Color, sheen and paint line for each room", "Primary: pale green, eggshell. Both small rooms: warm white, eggshell. Brand and color codes go here once the samples have been up overnight: ________"), ("Not included", "Ceilings, trim, doors, closets. Any of them can be added before we start."), ("Deposit and photos", "$702 to buy paint and hold the dates, $1,638 after we walk the rooms together. 9 photos taken today, with the marks already on the floor.")],
+            sign=["Homeowner signature and date", "Painter signature and date"],
+            foot="Color changes after we buy paint, and damage behind furniture, are priced in writing first.")),
+    body=[
+        ("answer", dict(
+            h="How do you calculate a painting estimate?",
+            ps=[
+                "Measure walls, not floors. Add up the four sides of the room and multiply by the ceiling height. Winifred's primary bedroom is 15 by 14, so it's 58 feet around, times 9 feet, or 522 square feet of wall. At $1.25 that's $652.50.",
+                "Leave the doors and windows in. Cutting around a window takes longer than rolling the wall it replaced. Then add the work that isn't rolling: primer, patching, furniture, blinds. On this job it comes to $630.00 of the $2,340.00.",
+                "## What does a 2,200 square foot house cost to paint?",
+                "Nobody can tell you from the floor size, and this job shows why. These bedrooms have 486 square feet of floor. Walls only, they're $2,340.00. Add the ceilings at $1.10 a foot and 152 feet of baseboard at $2.25, and the same rooms are $3,216.60.",
+                "Take your last five interiors and divide each price by the floor size. Keep walls-only jobs apart from full repaints. Now you have a range to say on the phone for a 1,000 or a 2,200 square foot house, followed by “let me come measure it.”",
+            ],
+            box=dict(h="Look before you write a number", li=["Shine a light sideways along the wall", "Touch the trim: is it oil or latex?", "Open the closets and ask if they count", "Ask what color is under this one", "Check for water stains near windows", "Find out who's moving the piano"]))),
+        ("table", dict(
+            h="Gallons for those three bedrooms",
+            lede="We used 350 square feet to a gallon. Your can has its own number printed on it, and fresh drywall drinks more than any can admits.",
+            cols=["Square feet to cover", "The math", "Buy"],
+            rows=[
+                ["Primary, two coats", "1,044", "2.98 gallons", "3"],
+                ["Blue room, two coats", "864", "2.47 gallons", "3"],
+                ["Blue room, primer", "432", "1.23 gallons", "2, or 1 and a quart"],
+                ["Green room, two coats", "828", "2.37 gallons", "3"],
+            ],
+            note="The two small rooms share a color, so buy for both together: 1,692 square feet is 4.83 gallons. That's 5, not 6.")),
+        ("rows", dict(
+            h="The color line decides who pays for the repaint",
+            lede="Most paint arguments aren't about the paint job. They're about what somebody remembers saying in the kitchen.",
+            rows=[
+                ("Write the code, not the nickname", "“The gray we talked about” is four different grays. Brand, name, number and sheen, one line for each room."),
+                ("Put sheen beside every color", "The right color in the wrong sheen is still a do-over. Eggshell on walls and satin on trim takes two seconds to write."),
+                ("Charge for dark to light", "Navy under white needs primer or a third coat. Give it a line, like the blue bedroom up top, and nobody thinks you padded the job."),
+                ("Set a day for the final answer", "Samples on the wall overnight, colors confirmed two days before you start. After that, a change costs what the paint costs."),
+            ])),
+        ("story", dict(
+            h="Where the color codes go after the estimate",
+            lede="Foxglove Painting is made up. Winifred's estimate is in there with the others, so you can see what paper can't do for you.",
+            biz="painting",
+            steps=[
+                ("Who hasn't answered yet", "Winifred's $2,340.00 went out Monday. Geoffrey's exterior is priced two ways and has had its follow-up. One goes out by itself, three days after you send.", "Estimates", "Waiting on customers"),
+                ("Colors stay on the customer", "Claudia's cabinets are Alabaster in satin and the island is Naval. In two years, when she wants a touch-up, you won't be scraping a chip to match it.", "Customers", "open"),
+                ("Everybody knows which room", "Ramon is on Beatrice's second coat. Tilda has Claudia's cabinets, day 3 of 5. The painter on site opens the job and sees the photos and the notes.", "Schedule"),
+                ("Deposit first, then the balance", "Judith's two bedrooms have $1,092.00 left, due today. Corinne paid her $3,360.00 cabinet balance from a text.", "Invoices"),
+            ])),
+        ("texts", dict(
+            h="“Can you do the baseboards too?”", who="Foxglove Painting", flip=True,
+            lede="When each room has its own price, that question takes one text to answer.",
+            msgs=[("wh", "Monday, 3:20 PM"), ("us", "Hi Winifred, here are the three bedrooms, one price for each. **View and approve**"), ("me", "Thank you! My sister says I should do the baseboards too. How much is that?"), ("us", "152 feet, so $342.00. That makes it $2,682.00. Want me to add it?"), ("me", "Yes, before I talk myself out of it"), ("us", "Done, same link. Deposit is $804.60 once you've signed.")],
+            list=["She types her name to approve. The office sends the deposit link after that.", "You can change an estimate until it's answered."])),
+        ("calc", dict(h="One price for the painters and whoever quotes", lede="We fit it to painting before you start: your rooms, your rates per foot, your color fields. That part is free.", people=6, bg="slate")),
+    ],
+    faqh="Questions painters and homeowners ask",
+    faq=[
+        ("How do I write up a paint estimate?", "Rooms down the left, wall footage in the middle, price on the right. Under that: colors with sheen, what's left out, how many coats, the deposit and the date the price ends. The form above has a place for each."),
+        ("How much would a painter charge for a 1,000 sq ft house?", "Ask three painters to price the same list. Walls only, or ceilings and trim too? One coat or two? Until those match, the cheapest quote is usually the one that left something out."),
+        ("Should I price by the hour or by the square foot?", "By the foot for open walls, by the piece for doors, windows and cabinets, and by the hour for repairs you can't see the end of. Time yourself on a few jobs first. A price per foot copied from another town won't cover your crew."),
+        ("Should the paint be in the price?", "Most homeowners like one number, and you control what's in the can. If they want to buy it, write that down along with who drives back to the store when it runs short."),
+        ("How much deposit is fair?", "Enough to cover the paint and the days you're holding. The sample asks for 30%. Some states cap deposits on home work, so look yours up."),
+        ("Does this template work for exteriors and cabinets?", "Yes. For exteriors, use one line for each side of the house, since the sunny side needs more scraping. For cabinets, count doors and drawers and put the count in the middle box."),
+        ("Can your CRM figure the wall footage for me?", "No. It holds your price per foot, does the adding and sends the estimate. You still bring the tape. [[/software/painting-estimating-software|The estimating page]] goes through a full one."),
+        ("Is there a version already set up for painters?", "We start from our home service setup and fit it to painting with you, at the same $99. [[/software/painting-contractor-software|See what that looks like for a painting company]]."),
+    ],
+    more=["/software/painting-contractor-software", "/software/painting-estimating-software", "/templates/contractor-estimate-template", "/features/quoting-software", "/features/price-book-software", "/software/remodeling-crm"],
+    dig="More for painters",
+    close=dict(h="Send us the last house you measured", p="Rooms, footage and what you charged. We'll put your rates and color fields in the CRM, then call you with a demo built on that job."),
+)

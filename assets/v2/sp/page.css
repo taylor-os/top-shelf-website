@@ -175,3 +175,4 @@ html.sjs .s-take.play .s-tr li:not(.on){display:none}
 /* a whole website chat, never trimmed */
 .s-thread.web{height:auto;min-height:0;width:min(88vw,370px)}
 @media (max-width:389px){.s-hero .s-ctas .btn{padding-left:11px;padding-right:11px;font-size:14.5px}}
+@media print{.s-main .s-sheet.np{display:none!important}}

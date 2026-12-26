@@ -27,9 +27,9 @@ P = dict(
     "**RingCentral**, if callers need sorting. Its Core plan is $30 a person and includes phone menus, which OpenPhone keeps for its $33 plan. You give up texting: Core has 25 texts a person.",
     "**Nextiva**, if you want every call recorded and a toll-free number. Business is $35 a person by the month and has 500 texts each.",
     "**Top Shelf**, ours, if you're also paying for scheduling or invoicing software, or doing it on paper. $198 covers the phone and that software for up to 10 people.",
-    "If none of those sounds like your problem, stay. Of the ones we've read, nothing's cheaper for two people who text. The [[/alternatives/openphone-alternative|OpenPhone alternative]] page covers how moving works.",
+    "If none of those sounds like your problem, stay. Of the ones we've read, nothing's cheaper for two people who text all day. The [[/alternatives/openphone-alternative|OpenPhone alternative]] page covers how moving works.",
     "## What is the average monthly cost of VoIP?",
-    "We can't give you a true average, but we read nine plans from Quo, RingCentral and Nextiva. Paid by the month they run from $15 to $100 a person, the middle one is $35, and all but one are under $50. AI answering is extra on every one."],
+    "We can't give you a true average, but we read nine plans from Quo, RingCentral and Nextiva. Paid by the month they run from $15 to $100 a person, the middle one is $35, and all but one are under $50. AI answering costs extra with all three once any free calls run out."],
    box=dict(h="Pay OpenPhone's price if", no=True, li=["You have one to four people", "Your customer list already lives in a CRM you like", "Nobody needs a schedule or invoices from it", "You'd use well over 1,000 talk minutes", "You want several cheap numbers"]))),
   ("rows", dict(h="Six lines under the plan price.", bg="brown", lede="All from Quo's own pages. Some won't touch you. Look for the ones that will.", rows=[
     ("More AI calls than you bought", "The $49 tier is about 100 calls. Past it the AI stops, unless you've switched on overages. Those cost from $1.00 a call with no paid tier down to 45¢ on the $199 tier."),

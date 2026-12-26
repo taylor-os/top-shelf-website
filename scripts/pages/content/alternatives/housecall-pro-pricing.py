@@ -58,7 +58,7 @@ P = dict(
  ],
  faqh="Housecall Pro billing questions",
  faq=[
-  ("Does Housecall Pro report to the IRS?", "We didn't see it covered on the pages we read. Card processors in general send a 1099-K when your payments pass the IRS limit, and the form shows the total before fees. That's normal with any of them. Ask Housecall Pro for the form's date and your accountant for the rest."),
+  ("Does Housecall Pro report to the IRS?", "We didn't see it covered on the pages we read. Companies that process cards may have to send a tax form, the 1099-K, on what you took in. Ask Housecall Pro if you'll get one and when, and ask your accountant what to do with it."),
   ("What are the common complaints about Housecall Pro?", "We didn't gather reviews of it, so we won't invent a list. What we can show you is the price step at six people. It also says itself that it may not suit deep inventory or complex commercial projects."),
   ("What do two people pay?", "$189 a month, or $149 paid yearly, because Basic stops at one user. You'd have five seats and use two. Ours is $99 for two, or $198 with the phone line, so with texting they're $9 cheaper."),
   ("Is there a contract?", "Housecall Pro says it doesn't require long-term contracts. Its terms say plans renew by themselves and fees aren't prorated, so cancel before the date, not after. Ours is month to month with 30 days' notice."),

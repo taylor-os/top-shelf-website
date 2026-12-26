@@ -31,7 +31,7 @@ P = dict(
     ("The office, first thing", "Derrick Owens says his water heater is leaking. Priya Raman wants to know if 9:30 is still good. AI can draft an answer to each, and a person reads both before they go. The drafts need the phone line, $99 more.", "Today", "Needs attention + Follow up"),
     ("The office again, without any AI", "Derrick needs a plumber and Marcus is the only one. He has jobs at 7:00, 9:30 and 12:00. Somebody has to decide who gets bumped, and that takes knowing the customers.", "Schedule"),
     ("Tia, in a driveway", "She has Andre Mitchell's heat pump at 7:30 and Rachel Stein's airflow at 10:00. In between she talks her notes into the phone and pastes the clean version on the job.", "Jobs"),
-    ("Ray, who owns it", "There's $1,284.50 unpaid on three invoices. The overdue reminder is a plain rule that runs once. AI could help Ray word it, and he'd only need to do that one time.", "Invoices")])),
+    ("Ray, who owns it", "There's $1,284.50 unpaid on three invoices. The overdue reminder is a plain rule that runs once, in set words. If Ray sends another by hand, AI could help him word that one.", "Invoices")])),
   ("table", dict(h="Six companies that sell AI phone answering, and us.", lede="It's what most people mean by AI for home service companies. The big difference is whether it books the job or writes down the message.",
    cols=["What its own pages say", "Price on those pages"],
    rows=[["Jobber Receptionist", "Answers calls and texts, and can book jobs within rules", "Paid add-on, no price given"],

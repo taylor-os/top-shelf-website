@@ -23,7 +23,7 @@ P = dict(
          ["Contacts", "Unlimited", "1,000 on the free plan", "No charge by the contact"],
          ["Texting", "$0.00747 a segment, plus carrier fees", "$75 a month add-on with 1,000 segments. Needs Sales Hub Professional or Enterprise", "With a phone line, $99 a month, 2,000 texts included"],
          ["Phone", "On every plan. $0.0166 a minute out, $0.01165 in", "One number and 500 calling minutes on Starter", "Same $99 line, 1,000 talk minutes"],
-         ["Online booking", "Yes", "Yes, with meeting links", "A request form. You set the time"],
+         ["Online booking", "Yes", "Yes, with meeting links", "Crews get a request form, and you set the time. Offices get a simple link to an open time. Salons get full booking"],
          ["Quotes and invoices", "Both", "Both", "Both, by email, or by text with the phone line"],
          ["Jobs and dispatch", "Field Services, on the $497 plan, tagged Beta", "Not on the pages we read", "Included"],
          ["Required setup fee", "None that we saw", "$1,500 once on Sales Hub Professional", "None"],

@@ -1,0 +1,91 @@
+P = dict(
+    nav="Free electrical invoice template",
+    hub="A 200 amp panel billed with its permit and inspection, plus a $189 service call on the same form.",
+    title="Free Electrical Invoice Template for Panels and Repairs | Top Shelf",
+    desc="An electrical invoice template with a 200 amp panel filled in: parts, breakers, grounding, permit, inspection result and labor. Edit it here or download it blank.",
+    want="crm", acc="142 200 236", trade="electrical",
+    hero=dict(
+        kind="sheet", h1="An electrical invoice template with room for the permit",
+        lede="This one bills a panel upgrade that passed inspection. The notes say which circuits moved and what you found but didn't fix. Type over it and the numbers follow.",
+        price="Send it with a pay link from the job: $99 a month for up to 10 people",
+        sheet=dict(
+            file="electrical-invoice-template", doc="Electrical invoice", biz="Brightpath Electric", no="4471", tax="0",
+            fields=[("Bill to", "The Whitman residence, McKinney"), ("Date finished", "October 14"), ("Permit and inspection", "City permit, passed October 16"), ("Payment due", "October 23"), ("Panel", "Garage, 200 amp, 40 space, 8 open"), ("Electrician and license no.", "Diego Marsh, number goes here")],
+            cols=("Work and materials", "Qty or hours", "Price each"),
+            rows=[("200 amp main panel, 40 space", "1", "1980.00"), ("Meter hub and service entrance cable", "1", "485.00"), ("Ground rods, clamps and copper", "1", "165.00"), ("Dual-function breakers, bedrooms", "5", "62.00"), ("City permit", "1", "250.00"), ("Labor, changeover, labels and test", "1", "960.00")],
+            notes=[("What was done", "Replaced the 100 amp panel. Moved 32 circuits and labeled every one. Power off 8 AM to 1 PM. 9 photos, cover off and cover on."), ("Inspection", "Passed first visit. Green tag is on the panel door."), ("Found, not fixed", "Two bathroom outlets have no GFCI protection. Price sent separately.")],
+            sign=["Customer signature and date", "Electrician signature and date"],
+            foot="Contractor license no. and state notice, where required: ______________________________")),
+    body=[
+        ("answer", dict(
+            h="What does an electrician's invoice look like?",
+            ps=[
+                "One page. Who did the work and under what license, whose house, the date, then the work with a price beside each part, the total and the day it's due. What makes it an electrician's bill is the rest: the permit, whether it passed, what's in the panel now, and anything unsafe you pointed out.",
+                "## The panel, added up",
+                "The panel is $1,980.00. The meter hub and cable are $485.00, the grounding is $165.00 and five breakers at $62.00 are $310.00. With the $250.00 permit and $960.00 of labor, it's $4,150.00.",
+                "The tax box is at 0. Some states tax parts, some tax the job and some tax neither, and a panel in a house may be treated differently from one in a store. Ask your tax person before you set it.",
+                "## Why the “found, not fixed” box matters",
+                "You saw two unprotected bathroom outlets. If you only mention it on the way out, nobody remembers. On the bill it's dated and the customer has a copy. It's also your next job.",
+            ],
+            box=dict(h="Copy these off the job before you leave", li=["Permit number and the city", "Panel brand, amps and open spaces", "Breaker types, not only how many", "Which circuits you moved", "Inspection date and result", "Anything you warned them about"]))),
+        ("table", dict(
+            h="The license lines Texas wants on paper",
+            lede="We're in the Dallas area, so this is the state we can point to. The rules treat an estimate and an invoice a little differently.",
+            cols=["On a proposal", "On an invoice or contract"],
+            rows=[
+                ["Business name, address and phone", "Yes", "Yes"],
+                ["Contractor license number", "Yes", "Yes"],
+                ["The words “Regulated by The Texas Department of Licensing and Regulation”", "Not listed for proposals", "Yes"],
+                ["The department's contact details", "Not listed for proposals", "Yes"],
+            ],
+            note="From the state's compliance guide, read December 26, 2026. Copy the contact details from that page into the top of the Word file, so every bill has them. Working somewhere else? Your own licensing board will have its own list.",
+            src=[("TDLR compliance guide for electrical contractors", "https://www.tdlr.texas.gov/electricians/compliance-guide.htm")])),
+        ("steps", dict(
+            h="Bill it when it's done, or when it passes?",
+            steps=[
+                ("Small repair: before you leave", "No permit, nothing to wait for. The customer is standing there, the lights work, and you'll never be more popular."),
+                ("Permit job: agree on it up front", "Lots of customers want to hold something until the green tag. Fine. Say on the estimate how much, and bill the rest the day the power's back on."),
+                ("Then put the result on the page", "“Passed October 16” turns the invoice into the paper they'll look for when they sell the house. If it didn't pass, write the date of the second visit."),
+            ])),
+        ("table", dict(
+            h="A dead outlet, on the same form",
+            lede="Service calls need fewer lines and better words. This is Nina's bill from our sample company. She paid from the text.", bg="brown",
+            cols=["Quantity", "Amount", "What the line heads off"],
+            rows=[
+                ["Service call", "1", "$95.00", "“You were only here half an hour”"],
+                ["Traced dead outlet to a loose splice in the hall box, hours", "0.5 at $120", "$60.00", "“You just changed a plug”"],
+                ["GFCI outlet, white", "1", "$34.00", "“It's $20 at the store”"],
+                ["Total", "", "**$189.00**", ""],
+            ],
+            note="Sample prices. Write where the fault was. It's the line you'll search for when the same hallway acts up again.")),
+        ("story", dict(
+            h="Four hours into the Whitman panel",
+            lede="Our sample shop, on changeover day. The bill at the top of the page is this job once it's over.",
+            biz="electrical",
+            steps=[
+                ("The work is under way", "Diego is on the 200 amp upgrade. Marcus has eight recessed lights in Prosper. Notes and photos go on each job from the phone, while the cover's still off.", "Jobs"),
+                ("The approved price is the bill", "The Whitmans said yes to $4,150, and Leah to $1,275 for her charger circuit. The invoice is made from the job, so it starts with those lines.", "Estimates", "Recently approved"),
+                ("Old bills chase themselves once", "Priya's dimmer and outlets, $286, went past due and the reminder is sent. The HOA's $742 is due today.", "Invoices"),
+            ])),
+        ("texts", dict(
+            h="The HOA needs a PO number on it", who="Brightpath Electric", flip=True,
+            lede="Commercial customers don't argue with the price. They send the bill back because a box is empty. Ask what they need before you make it.",
+            msgs=[("wh", "Thursday, 1:20 PM"), ("us", "Hi Joyce, Neil at Brightpath. The clubhouse exit lights are done. Anything the board needs on the invoice?"), ("me", "Yes please. PO 2217, and a photo of each light with the test button lit"), ("us", "Got it. Photos are coming, and here's the invoice for $742.00. **View and pay**"), ("me", "That's the first one this month I haven't had to send back"), ("us", "Happy to hear it. Diego's at the pool pump breaker now. That'll be its own bill.")],
+            list=["On our form, the PO can go in the “Bill to” box after the name.", "For a property manager, keep one invoice for each address or building."])),
+        ("calc", dict(h="Swap the form for a bill made from the job", lede="One price for the electricians, the helpers and whoever does the billing. You still press send.", people=4)),
+    ],
+    faqh="Electrical billing questions",
+    faq=[
+        ("Where can I download a free invoice template?", "Right above the form on this page: PDF, Word or Excel. The PDF is for printing a stack, Word is for adding your logo and license lines, and Excel does the math."),
+        ("Can ChatGPT make an invoice for me?", "Yes, a decent-looking one. Give it the exact license wording your state wants, because it will guess and sound sure about it. Read breaker types and quantities back against the job. It wasn't in the garage."),
+        ("Where can I get a free invoice template that isn't for electricians?", "Our [[/templates/work-order-template|work order template]] is plain enough for almost anything and totals itself the same way."),
+        ("Should the permit be its own line?", "Yes. It's a fee you paid for them, and a customer can check it with the city. If you add something for filing it and meeting the inspector, put that in labor, or name it."),
+        ("Hourly or flat rate?", "Flat for work you know, like a panel or a dryer circuit. Hourly for hunting a fault, with a number you'll stop at and call. This form takes both: 1 and a price, or hours and a rate."),
+        ("Do I list every breaker?", "List the kinds and how many. “Five dual-function breakers, bedrooms” explains $310. The part numbers can live in your own notes."),
+        ("How do I bill a deposit on a panel?", "Put the full job on the lines, then add “Deposit paid” with the date and a minus in front of the amount. The total drops to what's left."),
+        ("Can the customer pay from this invoice?", "Not from the file. In the CRM the invoice has a card link that goes by email, or by text with the phone line at $99 more. How it runs from job to payment is on the [[/software/electrician-software|electrician software]] page."),
+    ],
+    more=["/templates/electrical-estimate-template", "/software/electrician-software", "/software/crm-for-electrician", "/software/contractor-invoice-software", "/answering/electrician-answering-service", "/guides/ai-for-electricians"],
+    dig="From the panel to the payment",
+    close=dict(h="Is there a panel you finished and haven't billed?", p="Start with that one. Tell us what you'd put on the invoice, license lines and all. We'll set it up in the CRM at no charge and call you with a demo."),
+)

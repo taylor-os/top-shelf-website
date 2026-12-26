@@ -1,0 +1,55 @@
+P = dict(
+ trade="dealer", acc="224 176 92", want="website", nav="Car dealer web design",
+ hub="What every car needs beside it, three ways to keep the listings current, and where each lead goes next.",
+ title="Car Dealer Web Design for Independent Lots, $499 | Top Shelf",
+ desc="Car dealer web design for used-car lots: $499, one time. Click a sample lot, see what belongs beside every car, and follow a website lead to a name and a task.",
+ hero=dict(kind="site", site="dealer",
+  h1="Car dealer web design that starts with the cars.",
+  lede="He's on his lunch break with $1,500 saved and a Malibu that needs a transmission. He wants a price, the miles and a photo of the back seat. If your site opens with “Welcome to our dealership,” he's gone back to scrolling Marketplace.",
+  price="**$499, one time.** You own it, and there's no monthly website fee to us. Made for independent lots."),
+ body=[
+  ("story", dict(site="dealer", h="Shop Bramlett Motor Co. on a lunch break.", lede="It's a lot we invented in Garland. The cars, prices and people are samples. The order they come in is what you'd be buying.", steps=[
+    ("Two sentences, no slogan", "“Good used cars. Financing here at the lot.” Someone with rough credit reads the second one twice. If you don't carry your own notes, yours will say something else, and it should be just as short.", ".hero"),
+    ("Cars before anything about you", "A 2017 Rogue SV, 96,210 miles, stock number 26-0198, $12,850. The price is on it. Leave it off and he figures you want him on the phone so you can work him.", ".cars"),
+    ("How do you want to pay?", "Cash, a loan from the lot, or your own bank. He taps his and reads one paragraph instead of three.", ".pay"),
+    ("What the visit is like", "Pick a car, drive it, go over the numbers, take it home. It says to bring a mechanic if he wants, which is a good thing to hear from a car lot.", ".how"),
+    ("The owner's name on a promise", "Curtis says to ask him again if something doesn't make sense. Use your own face and your own words. People buy a used car from a person.", ".owner")])),
+  ("answer", dict(h="Where do the cars on your website come from?", ps=[
+    "**Somebody has to put them there and take them down, so settle that before you talk about colors.** A sold car that's still online costs you a wasted drive and a bad review. There are three ways to do it.",
+    "## By hand",
+    "Fine for a small lot that turns slowly. Someone adds the car, the photos and the price, and pulls it when it sells. Who does that after launch, and what it costs, is a question for the first call.",
+    "## From our CRM",
+    "If you run your lot on it, you type the VIN and the car's details fill in from the free government database. You add the miles, the price and up to 60 photos. Your cars show on an inventory page we host, with a form to ask about each one, and your website links to it. There's also a live feed for showing them on your own site. Tell us which you'd want, because it changes the build. The [[/software/crm-for-car-dealership|CRM is $99 a month]] and you don't have to buy it to get a website.",
+    "## From the tool you have now",
+    "If you already pay for an inventory program that gives you a page of your own, we link to that and leave it alone."],
+   box=dict(h="Beside every car", li=["The price, and what it leaves out", "Miles and stock number", "Ten or more photos, the dash included", "What you fixed since you bought it", "What's still wrong with it", "A button that names that car"]))),
+  ("story", dict(biz="car-lots", h="A lead by vehicle, and who's on it.", lede="Here's the other side of the button, in the same made-up lot's CRM. It's a separate product from the website. This is what it does with a lead.", steps=[
+    ("Trey comes in with a car attached", "“Website, 2014 Honda Accord LX,” marked new. You know what he wants before you say hello.", "Customers"),
+    ("Everyone can see he's waiting", "He's under New lead with a red “Nobody yet.” The other columns are Test drive, Working and Sold, so the whole lot fits on one board.", "Pipeline"),
+    ("Tasks add up by salesperson", "Andre has 4 due, Leon has 3 and Yolanda has 6. One call and one text are tagged overdue, and you can see whose customers they are without asking around.", "Tasks", "By person + Due today"),
+    ("A trade that carries through to the numbers", "Another buyer's 2009 Impala comes off as $1,000 on his deal, right between the price and the tax. You decide what it's worth and type that in.", "Deals", "Figures")])),
+  ("rows", dict(h="Four buttons, and what each should ask.", bg="slate", lede="Skip the box that says “How can we help you?” Each of these is a different person.", rows=[
+    ("“Is it still here?”", "Name and phone. The car's already filled in. This is most of your messages, and the reply that wins is the one he gets while he's still looking."),
+    ("“I want to drive it”", "A day, and morning, afternoon or evening. You confirm the time. Remind him to bring his license."),
+    ("“What's mine worth?”", "Year, make, model, miles, and if he still owes on it. Say you'll give a number after you see it. A form that spits out a price online starts the visit with an argument."),
+    ("“Can I get financed?”", "A plain contact form is the wrong place for a Social Security number. Link to your lender's application. If you're on our CRM, its credit application goes on the customer's record and that number is stored encrypted.")])),
+  ("pick", dict(h="What is the best website builder for car dealerships?", pick=[
+    dict(h="A regular builder", price="Wix from $17 a month, paid yearly", p="Good for a lot with a dozen cars and an owner who likes computers. You build the car pages and keep them current. Price read December 26, 2026."),
+    dict(us=True, h="Top Shelf builds it", price="$499 one time", p="A custom site, no monthly fee to us. Good for an independent lot that wants to look like itself. Our CRM can feed the cars, and that's a separate $99 a month."),
+    dict(h="A dealer website company", price="Ask for the monthly total", p="Better than us for a franchise store, or a big lot that needs feeds to a lot of listing sites. Ask what it costs to leave and if the web address is yours.")])),
+  ("story", dict(site="arlington", bg="brown", h="Got a service bay? Give it a page.", lede="Six Lug is a made-up tire shop, and our second sample here. Fixing cars for people who didn't buy from you brings in money on a slow sales week, but it's a different customer.", steps=[
+    ("A headline for the car they already own", "Tires, alignment, brakes, and “walk in, or tell us your size first.” Nothing about inventory. Mix the two and a driver with a bad brake thinks you only sell cars.", "[data-sec=hero]"),
+    ("Help with the thing they don't know", "Take a photo of the sidewall, and three prices come back. For a lot it could be “not sure what that noise is?”", "[data-sec=strip]"),
+    ("Bay hours, if they're different", "Sales stays open until seven and the bay closes at six. Print both, or your sales guy spends the last hour saying sorry.", "[data-sec=area]")])),
+ ],
+ faqh="Dealers also ask",
+ faq=[
+  ("How much does a car dealer website cost?", "$499 from us, once. You pay the hosting company and the web address yourself. If you want the CRM feeding it, add $99 a month for up to 10 people. The [[/guides/how-much-does-a-website-cost|website cost guide]] has the do-it-yourself prices."),
+  ("What is a red flag in a car dealership?", "The ones most buyers would name: no price online, a fee nobody mentioned until the desk, “you're approved” before anyone asked a question, and a car that sold “ten minutes ago.” Go through your own site and make sure none of those are on it."),
+  ("How much does a car salesman make on a $30,000 car sale?", "It depends on the pay plan more than the price. On 20% of the front-end profit, a car that cleared $1,800 pays $360. A flat $200 a car pays the same on an $8,000 Civic. Some stores add a monthly bonus for the number sold."),
+  ("Are car dealerships struggling in 2026?", "We don't have a figure we'd put our name on. Your own numbers will tell you more: how many days a car sits, how many leads came from the site, and how many of those got a call the same day. Fix that last one first. It's free."),
+  ("Will my cars go to Facebook Marketplace or CarGurus?", "Not from the website, and our CRM doesn't post to either one. Keep doing it the way you do now, and put your web address in every listing so people can see the rest of the lot."),
+  ("Can I put monthly payments on the site?", "Have whoever checks your ads look at it first. Advertising a payment or a down payment brings its own rules about what else you have to print beside it. “Ask us about financing” is simpler."),
+  ("Do you do sites for franchise stores?", "It's not our thing. There's no factory program or manufacturer feed in what we build. We're a fit for [[/software/used-car-dealer-software|independent used-car lots]].")],
+ more=["/software/crm-for-car-dealership", "/software/used-car-dealer-software", "/software/buy-here-pay-here-software", "/web-design/auto-repair-website-design", "/web-design/website-design-packages", "/business-phone/ai-receptionist-for-small-business"],
+ close=dict(h="How many cars do you have, and who adds them?", p="Those are our first two questions. Fill out the short form and we'll call. If you have a site now, send the link and we'll shop it like a buyer."))

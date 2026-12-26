@@ -10,7 +10,7 @@ P = dict(
         price="Or let the job write the bill: $99 a month for up to 10 people",
         sheet=dict(
             file="plumber-invoice-template", doc="Plumbing invoice", biz="Copperline Plumbing", no="3316", tax="0",
-            fields=[("Bill to", "Frank Odom, (469) 555-0156"), ("Date and arrival", "Saturday, 9:15 PM"), ("Job address", "1212 Pecan Bend, Allen"), ("Plumber", "Terrell Banks"), ("Called about", "Kitchen sink backed up, leak in the cabinet"), ("Payment due", "On receipt")],
+            fields=[("Bill to", "Frank Odom, (469) 555-0156"), ("Date and arrival", "Saturday, 9:15 PM"), ("Job address", "1212 Pecan Bend, Allen"), ("Plumber and license", "Terrell Banks, license M-00000"), ("Called about", "Kitchen sink backed up, leak in the cabinet"), ("Payment due", "On receipt")],
             cols=("Work and parts", "Qty or hours", "Price each"),
             rows=[("After-hours service call, Saturday night", "1", "149.00"), ("Cable kitchen drain, from the cleanout", "1", "225.00"), ("P-trap and tailpiece, 1-1/2 inch", "1", "40.00"), ("Quarter-turn shut-off valve, 3/8 inch", "2", "24.00"), ("Braided supply line, 20 inch", "2", "16.00"), ("Labor, trap, valves and supply lines", "1.5", "120.00"), ("Sales tax on parts, 8.25% of $120.00", "1", "9.90")],
             notes=[("What we found", "Grease packed about 30 feet out. Trap cracked at the nut. Neither shut-off under the sink would close."), ("What we did", "Cabled to the main and ran hot water for ten minutes. Dry under the sink when we left at 11 PM. 6 photos, before and after."), ("Worth knowing", "Water heater is a 50 gallon gas from 2013. No leak tonight, but start planning for the next one.")],
@@ -37,7 +37,7 @@ P = dict(
                 "## Why the tax box says 0",
                 "The box under the lines taxes everything above it. This sample only taxes parts, so the tax got a line of its own. If you tax the whole job, delete that line and type your rate in the box. The rules depend on your state and the kind of job: ask your tax person.",
             ],
-            box=dict(h="Before you hand over the sheet", li=["Your license number, if your state wants it on bills", "The house you worked at, not only the billing address", "Parts named by size and type", "The photos mentioned, so they ask to see them", "Anything they turned down", "How to pay you"]))),
+            box=dict(h="Before you hand over the sheet", li=["Your license number and your state's notice. Texas wants both on page one", "The house you worked at, not only the billing address", "Parts named by size and type", "The photos mentioned, so they ask to see them", "Anything they turned down", "How to pay you"]))),
         ("rows", dict(
             h="Billing a leak that couldn't wait for Monday",
             lede="Leaks and clogs like weekends. The bill for one gets looked at harder than a weekday bill, so build it while you're there.",
@@ -66,7 +66,7 @@ P = dict(
     faqh="Plumbers ask about invoices",
     faq=[
         ("Where can I get a free invoice template?", "You're on one. Fill it in at the top of this page and print it, or take the blank PDF, Word or Excel file. We don't ask for an email and there's no logo of ours on it."),
-        ("Can I make an invoice myself?", "Yes. An invoice needs your business name, the customer, the date, what you did, what it costs and when it's due. It doesn't have to come out of a program. Your state may want your license number or certain wording on it."),
+        ("Can I make an invoice myself?", "Yes. An invoice needs your business name, the customer, the date, what you did, what it costs and when it's due. It doesn't have to come out of a program. Your state may want certain wording too. In Texas, page one needs the plumber's name, the license number and the plumbing board's notice."),
         ("Can ChatGPT make an invoice for me?", "It can lay one out and tidy up your wording. Check its adding, and don't let it fill gaps: it may invent a part number or a warranty you never offered. It also can't tell you who has paid."),
         ("Do I bill the call-out fee if they say no to the repair?", "Bill it if you told them about it before you drove over. Send a one-line invoice for the visit, and write what you found and what you quoted in the notes. Plenty of those people call back when the drip gets worse."),
         ("How do I show the service fee coming off the repair?", "Add a line called “Service call, credited to this job” and put a minus sign in front of the price. The total drops by that much, on this page and in the Excel file."),

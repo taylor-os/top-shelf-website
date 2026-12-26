@@ -1,0 +1,45 @@
+P = dict(
+ area="Richardson, Texas", acc="128 196 190", want="website", nav="Richardson web design",
+ hub="For Richardson offices and shops whose customers check every detail before they call.",
+ title="Richardson Web Design That Answers Everything | Top Shelf",
+ desc="Richardson web design for offices and small shops, $499 one time. See a sample eye doctor's site, what to spell out for careful readers, and notes by train stop.",
+ hero=dict(kind="site", site="richardson",
+  h1="Richardson web design for people who read the fine print.",
+  lede="This is the Telecom Corridor, with UT Dallas up the road. A lot of your customers check details for a living, and they'll read your whole page before they ring you. We build sites that hold up to that.",
+  price="**$499 one time** for an office or shop of any kind. You own it outright."),
+ body=[
+  ("story", dict(site="richardson", h="First week of school, and the board's a blur.", lede="Clearwater Eye Care is a sample office. We made up the name, the hours and the phone number. The visitor is a parent with a note from the teacher.", steps=[
+    ("The note from school, answered", "“See the board from the back row.” Under it, kids and grown-ups are both mentioned, so a parent knows this isn't the wrong kind of office.", "[data-sec=hero]"),
+    ("When will the glasses be ready?", "Most lenses take five to seven days. It says “most,” which a careful reader will notice and trust.", "[data-sec=strip]"),
+    ("What happens in the room", "About 40 minutes for an exam. For kids, no reading required. That one line gets a shy five-year-old through the door.", "[data-sec=services]"),
+    ("A list to pack the night before", "Current glasses, the contact lens box, the vision plan card and any questions. The visit goes quicker for everyone.", "[data-sec=area]"),
+    ("The form keeps its nose out", "Name, phone, adult or child, and good days to come in. Anything about their eyes waits for the exam room.", "[data-sec=form]")])),
+  ("answer", dict(h="What should a Richardson office put in writing?", ps=[
+    "Whatever makes somebody close the page and say “I'll call later.” Usually that's the plans you take, what a visit costs without one, how long it lasts and where to park.",
+    "“We accept most insurance” is the line we'd cut first. List the plans, put the month you last checked beside them, and give a number for the rest. It's more work, and it's the reason a careful person picks you.",
+    "## Say which languages you speak",
+    "Between Chinatown on Greenville Avenue and the families who came for the tech jobs and the university, plenty of homes here run on two languages. If somebody at your front desk speaks Mandarin, Vietnamese, Spanish or Hindi, say so near the top, and write that line in the language itself.",
+    "## The price of ours",
+    "**$499, one time.** Hosting and the web address are separate and you pay those companies directly. We don't sell a monthly plan for the site."],
+   box=dict(h="Look for these gaps on your own page", li=["A plan list with no date on it", "“Convenient location” and no suite number", "Hours that skip lunch", "A price that says “varies” and stops", "Staff who left last year", "“Contact us” with no hint of when you'll reply"]))),
+  ("rows", dict(h="Four Red Line stops, four different visitors.", lede="Not everybody drives here. The nearest station tells you a lot about who's looking you up, and what to put on the page for them.", rows=[
+    ("Spring Valley", "The south end, with the older houses of Richardson Heights on the other side of Central. Long-time owners and first-time buyers live on the same street. Say how long you've been here and what you charge."),
+    ("Arapaho Center", "Offices, workshops and small manufacturers. People have forty minutes and need to be back. Lead with how quickly you can see them."),
+    ("Galatyn Park", "The Eisemann Center is next door, so evenings follow the show schedule. Food and drink places should say when the kitchen closes."),
+    ("CityLine/Bush", "Apartments over restaurants, with big offices all around. These customers come on foot and look you up on the way. Your building's entrance matters more than your street number.")])),
+  ("steps", dict(h="Get the answers out of your receptionist's head.", bg="slate", steps=[
+    ("Keep a tally for one Monday", "Each time the phone rings, write down the question. Don't tidy it up. You want the words people really use."),
+    ("Answer each one with a fact in it", "A number, a name or a day. “We're open late” becomes “until seven on Tuesdays.” If you can't put a fact in it, leave the question off."),
+    ("Hand it to a stranger who's picky", "Richardson has no shortage of them. Whatever they circle gets fixed before the draft goes live.")])),
+ ],
+ faqh="Fine print, answered",
+ faq=[
+  ("What does web design cost in Richardson?", "Ours costs $499 and you pay it once. Other companies' prices depend on what's bundled in, so ask for a list of what you'd get and what it costs in the second year. [[/web-design/website-design-packages|Here's how to read a package]]."),
+  ("Can people book an appointment on the site?", "They can ask for one. The form sends their name, number and good days, and your office calls to set the time. If you already use an online scheduler, we link the button to it."),
+  ("We sell to other companies, not to walk-ins. Is $499 enough?", "For a consultant, a repair lab or a parts supplier, it often is: what you do, who you do it for, one worked example and a way to reach an engineer. If you need a customer login or a searchable catalog, that's a software project and we'd tell you so."),
+  ("Could the whole site be in two languages?", "Ask us on the call, before you pay. Somebody fluent has to write and check the second version, and we'd want to agree on who that is. One well-written line in each language is a good start."),
+  ("Should a kids' practice mention the school district?", "Yes, and both of them. Richardson ISD covers much of the city, and part of the north side is in Plano ISD. Their calendars don't always match, which matters if you fill up during school breaks."),
+  ("Why do people named Richardson show up when I search?", "Because it's a common last name, and Google can't always tell the person from the place. Write “Richardson, Texas” in your first line and your page title, not only in the footer."),
+  ("Is there a sample for a doctor or dentist?", "Yes, one of each: [[/web-design/medical-web-design|medical]] and [[/web-design/dental-web-design|dental]]. The forms on both ask for contact details and good times, and leave treatment to your own record system.")],
+ more=["/web-design/medical-web-design", "/web-design/dental-web-design", "/software/medical-practice-crm", "/business-phone/auto-attendant", "/web-design/dallas-web-design", "/web-design/website-design-packages"],
+ close=dict(h="Send us the question you're sick of.", p="The one your front desk answers ten times a day. We'll call, and it'll be the first thing your new page takes care of."))

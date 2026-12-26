@@ -41,7 +41,7 @@ P = dict(
     "Put a tech in two places, on a day off or outside their working hours, and it says so by name before it saves. You can still press Book anyway. It won't check skills or drive time. That's you.",
     "## Who should buy something bigger",
     "If you want locations on a map, Jobber and FieldPulse both say they show where technicians are. ServiceTitan says it's for four trucks and up. (We read their pages December 26, 2026.) If the plan is fine and it's the day that keeps breaking, read about [[/features/dispatch-software|dispatching]] instead."],
-   box=dict(h="Set these once per tech", li=["Working hours, by weekday", "Vacation and other days off", "Whether they take visits at all", "Technician or apprentice login", "If they can send estimates", "If they can take a card"]))),
+   box=dict(h="Set these once per tech", li=["Working hours, by weekday", "Vacation and other days off", "Whether they take visits at all", "Technician login, which can send estimates, or apprentice, which can't", "If they can take a card"]))),
   ("calc", dict(h="Put every tech on the board.", lede="Part-timers and the summer helper count the same as everyone else, and the price holds until the eleventh login.", people=7)),
  ],
  faqh="Asked by people who book techs",
@@ -52,7 +52,7 @@ P = dict(
   ("What is the most used scheduling software?", "Nobody publishes a count we'd trust. Ask three owners your size what they use and what they'd change. You'll learn more than any list can tell you."),
   ("Can one visit have two technicians?", "Yes. Put both on it and it shows in both rows. You can't save them as a named crew, so you add each person."),
   ("Can a weekly stop repeat by itself?", "No. You book each visit. You can sell a monthly, quarterly or yearly plan that bills on its own, but its visits still go on the calendar by hand."),
-  ("Do techs get told when I change their day?", "Yes. They get an alert when a visit is added, moved or taken off. With the phone line they can also have the day's stops texted to them."),
+  ("Do techs get told when I change their day?", "They get an alert when you put them on a visit or take them off one. If you only change the time, their list updates but no alert goes out, so tell them. With the phone line they can also have the day's stops texted to them."),
   ("Is it made for my trade?", "Garage doors, HVAC, plumbing, electrical and general contracting each have a starting setup. For pools, appliances or anything else, we set it up with you for the same $99. Plumbers and electricians can go straight to [[/software/plumber-scheduling-software|plumber scheduling]] or [[/software/electrical-scheduling-software|electrical scheduling]].")],
  more=["/features/dispatch-software", "/software/plumber-scheduling-software", "/software/electrical-scheduling-software", "/features/job-management-software", "/features/appointment-reminder-software", "/software/hvac-dispatch-software"],
  close=dict(h="Who's the only one who can do it?", p="Tell us which jobs only one of your techs can take, and who's off next week. We'll call, then send a demo board with your team on it."))

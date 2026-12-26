@@ -37,10 +37,10 @@ P = dict(
     list=["Put three people on one visit. If a big removal runs into a second day, add another visit to the same job.", "The calendar schedules people, not machines. Write “lift” or “stump grinder” in the job notes, where the crew looks before leaving the yard.", "That sticky gate goes in the notes for the address, so the next crew knows."])),
   ("story", dict(site="roofing", h="Who else gets called after the wind?", lede="Roofers do, from the same street on the same morning. Highline Roofing, another sample, has a few things worth borrowing for storm work.", steps=[
     ("Say what they'll get back", "It offers a check, then promises pictures of every slope the same day. Yours could promise a look at the tree and a photo of whatever's cracked.", "[data-sec=strip]"),
-    ("A picture from the air", "The gallery opens with a roof seen from above. If someone on your crew flies a drone, a canopy from up there shows the dead wood nobody can see from the lawn.", "[data-sec=work]"),
+    ("A picture from the air", "The gallery opens with a roof seen from above. If someone on your crew is certified to fly a drone for work, a canopy from up there shows the dead wood nobody can see from the lawn.", "[data-sec=work]"),
     ("Towns typed out, eight of them", "A person in Aubrey with a tree across the drive shouldn't have to wonder.", "[data-sec=area]")])),
   ("rows", dict(h="What careful people ask before they let you climb.", lede="They've heard about the guy with a ladder and a chainsaw. Put the answers in writing.", rows=[
-    ("Are you insured?", "Say what you carry and that you'll send the certificate. Texas doesn't license tree trimmers, so this is the paper people want to see."),
+    ("Are you insured?", "Say what you carry and that you'll send the certificate. Tree work isn't on the Texas licensing department's list, so this is the paper people want to see."),
     ("Is anyone certified?", "If you have an ISA Certified Arborist, print the name and the number so it can be looked up. If you don't, leave the word arborist alone."),
     ("Where does the wood go?", "Hauled off, chipped, or cut and stacked for the fireplace. Say which one is in the price."),
     ("Does the city have to say yes?", "Some Texas cities want a permit before a big tree comes out. Tell them which of your towns do, and who files it.")])),

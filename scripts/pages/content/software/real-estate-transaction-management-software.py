@@ -28,7 +28,7 @@ P = dict(
     ("It turns up again in the morning", "Deadlines join the Today list with your new leads and callbacks. If you've got one open deal or nine, you read the same page.")])),
   ("answer", dict(h="Which kind of transaction tool do you need?", bg="paper", ps=[
     "**Real estate transaction management software tracks a sale from signed contract to closing: the dates, the tasks, the people and the money terms.** The name gets used for three different products, and buying the wrong one is an expensive way to learn that.",
-    "**A transaction coordinator's tool** runs long checklists for many agents at once. Trackxi describes itself that way, and Open to Close and Jointly sell transaction management too. We haven't priced any of them.",
+    "**A transaction coordinator's tool** is made for someone who runs files for many agents at once. Trackxi calls itself coordinator software, and Open to Close and Jointly sell transaction management too. We haven't priced any of them.",
     "**A broker's compliance file** collects signed forms and has somebody review them. Your brokerage has probably picked one, and you'll keep using it.",
     "**A CRM with contract dates** is what we make. It's for the agent or small team that wants the lead, the client and the closing on the same screen. If you do nothing but coordinate files for thirty agents, look at the first kind."],
    box=dict(h="Ask any of them", li=["Which contract forms does it know?", "Do I pay per file, per person or per month?", "Can my assistant see all of my deals?", "Where do the signed forms live?", "What happens to old deals if I cancel?"]))),

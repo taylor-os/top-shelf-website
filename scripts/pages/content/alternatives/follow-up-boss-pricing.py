@@ -21,7 +21,7 @@ P = dict(
          ["**Top Shelf CRM**", "$99", "$99", "$199"],
          ["**Top Shelf CRM and phone line**", "$198", "$198", "$298"]],
    note="Pro at 20 is $499 plus 10 extra people at $49, or $416 plus 10 at $41 on yearly billing. Platform covers 30 people. We make Top Shelf, and we have no yearly deal.",
-   src=[("Follow Up Boss plans and pricing", "https://www.followupboss.com/pricing")])),
+   src=[("Follow Up Boss plans and pricing", "https://www.followupboss.com/pricing"), ("Follow Up Boss terms", "https://www.followupboss.com/legal-pages/terms-of-service")])),
   ("answer", dict(h="How much is Follow Up Boss for a five-agent team?", ps=[
     "**Between $345 and $540 a month, paid monthly.** $345 is five people on Grow with no calling. $540 is the same five with calling. Pro is $499 and has calling and texting for all five, so a team that phones its leads should skip Grow.",
     "Paying yearly brings those to $290, $455 and $416 a month. The page calls that two months free. The terms say you don't get money back if you cancel early, so try a month first.",
@@ -52,11 +52,11 @@ P = dict(
  ],
  faqh="More about Follow Up Boss prices",
  faq=[
-  ("How much did Zillow pay for Follow Up Boss?", "Zillow did buy it, and the service terms you accept today are with Zillow. For the amount, go to Zillow's own announcement. We haven't checked the figure, so we won't repeat one."),
+  ("How much did Zillow pay for Follow Up Boss?", "The pages we read don't give an amount, so we won't repeat one. What they do show is that the service terms you accept today are with Zillow. For the figure, go to Zillow's own announcement."),
   ("Is there a free version of Follow Up Boss?", "We didn't see a free plan. There's a 14-day trial, and no card is needed to start it."),
   ("What's better than Follow Up Boss?", "For a team with a flood of paid leads, maybe nothing we'd name. For an agent who works by referral, something simpler and cheaper. Compare it with [[/software/crm-for-real-estate-agent|our CRM for real estate agents]] and with whatever your brokerage includes."),
   ("Does Follow Up Boss have a contract?", "Its page says no contract and cancel any time. What you've already paid isn't refunded, and your price is fixed only for the first term."),
-  ("What if I'm a solo agent?", "Grow for one is $69 a month, or $108 with calling. Ours is $99, or $198 with a phone line, so theirs is cheaper for one. Follow Up Boss also has a page for solo agents that we didn't read, so look there."),
+  ("What if I'm a solo agent?", "Grow for one is $69 a month, or $108 with calling. Ours is $99, or $198 with a phone line, so theirs is cheaper for one."),
   ("Can I take my contacts out of Follow Up Boss?", "Yes. It says the data is yours and you can export all of it. Send us the file and we'll load your contacts for free."),
   ("Do you track deals after the contract?", "Yes, for Texas resales. That's covered under [[/software/real-estate-transaction-management-software|transaction management]], with what we leave to your broker.")],
  more=["/software/crm-for-real-estate-agent", "/software/real-estate-transaction-management-software", "/business-phone/crm-with-calling", "/alternatives/hubspot-vs-pipedrive", "/answering/real-estate-answering-service", "/business-phone/crm-with-texting"],

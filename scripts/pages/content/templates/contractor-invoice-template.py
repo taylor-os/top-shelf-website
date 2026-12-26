@@ -1,0 +1,90 @@
+P = dict(
+    nav="Free contractor invoice template",
+    hub="The last bill on an $18,900 bathroom, with one change and two payments taken off.",
+    title="Contractor Invoice Template: Free PDF, Word and Excel | Top Shelf",
+    desc="Free contractor invoice template with a bathroom remodel filled in: contract price, one change order, deposit and progress payment taken off, balance due.",
+    want="crm", acc="222 178 122", trade="contractor",
+    hero=dict(
+        kind="sheet", h1="A contractor invoice template that shows what's already paid",
+        lede="It's filled in as the final bill on a bathroom. The work and the change order go in as plus lines, the payments as minus lines, and the total is what the client still owes. Type your job over it.",
+        price="Or bill it from the job, with a link to pay: $99 a month, up to 10 people",
+        sheet=dict(
+            file="contractor-invoice-template", doc="Invoice", biz="Ridgeway Builders", no="2093", tax="0",
+            fields=[("Bill to", "The Quinn family, (469) 555-0139"), ("Invoice date", "March 9"), ("Job site", "2207 Alder Creek Lane, Frisco"), ("Payment due", "March 16"), ("Contract", "Bath remodel, $18,900, January 26"), ("Approved changes", "One, for $420, signed February 12")],
+            cols=("Work done and payments received", "Quantity", "Price each"),
+            rows=[("Demo, framing and drywall", "1", "4300.00"), ("Plumbing and electrical, licensed subs", "1", "5150.00"), ("Shower and floor tile, square feet", "148", "36.50"), ("Vanity, top, glass door and trim", "1", "4048.00"), ("Change order 1: second shower niche", "1", "420.00"), ("Paid: deposit, January 26", "1", "-5670.00"), ("Paid: progress payment, February 20", "1", "-7500.00")],
+            notes=[("Finished since the last bill", "Vanity, glass door, trim and paint. Walked through together on March 6. 31 photos of the job are on file."), ("Still open", "One cabinet pull is on back order. We'll put it on when it comes, no charge."), ("How to pay", "Check to Ridgeway Builders, or ask the office for a card link.")],
+            sign=["Client signature and date", "Contractor signature and date"],
+            foot="Every line above comes from the signed contract or a signed change order.")),
+    body=[
+        ("table", dict(
+            h="Three invoices for one bathroom",
+            lede="Most remodels get billed more than once. Use the same form each time and change what goes on the lines.",
+            cols=["What you type", "This bill"],
+            rows=[
+                ["The deposit, on signing", "One line: “Deposit, 30% of $18,900 contract.” In the notes, say what it buys", "$5,670.00"],
+                ["The progress payment", "One line: “Progress payment, shower tile set.” In the notes, the contract price and what's been paid so far", "$7,500.00"],
+                ["The final bill", "Every part of the contract, the change order, then both payments with a minus sign", "$6,150.00"],
+                ["All three", "The contract plus the change", "**$19,320.00**"],
+            ],
+            note="Give each one its own number. If the client asks where they stand, the final bill answers it on one page.")),
+        ("answer", dict(
+            h="How do I create an invoice as a contractor?",
+            ps=[
+                "Start from the signed estimate. Copy its main parts onto the lines with the same words and the same prices, add any change the client signed, then subtract each payment with its date. What's left is the bill. Put the job site, the due date and how to pay on it, and send it the day you finish.",
+                "## The bathroom, added up",
+                "The four parts of the contract are $4,300.00, $5,150.00, $5,402.00 for 148 square feet of tile, and $4,048.00. That's the $18,900.00 she signed. The niche makes it $19,320.00. Take off $13,170.00 in payments and $6,150.00 is due.",
+                "## Watch the tax box on a final bill",
+                "The box taxes the number above it, and on this bill that number already has the payments out. If you charge tax, put it on a line of its own above the payments and leave the box at 0. Whether you charge it at all depends on your state and how the contract is written, so ask your tax person.",
+            ],
+            box=dict(h="Have these open while you write it", li=["The signed estimate", "Each signed change order", "Payments, with the dates", "Your punch list from the walkthrough", "Photos of anything that's behind a wall now", "The client's billing address, if they don't live there yet"]))),
+        ("rows", dict(
+            h="Where a final payment gets stuck",
+            lede="The client has lived with your crew for weeks. By now they're tired and reading closely.",
+            rows=[
+                ("An extra nobody wrote down", "She remembers asking about a niche. She doesn't remember $420. Put the signing date next to the change on the bill and there's nothing to discuss."),
+                ("Work they can't see anymore", "Waterproofing and new pipe are behind tile. Send two photos from that day with the invoice. Keep pictures by job, not by whose phone took them."),
+                ("One little thing left to do", "Say it on the bill before they do. If the open item is worth something, agree on an amount to hold back and show it as a minus line."),
+                ("Days your crew was there", "If any part of the job is billed by the hour, list the dates and who was on site. Your crew schedule is the proof, so don't erase last week."),
+            ])),
+        ("table", dict(
+            h="Not a remodeler? Change these lines",
+            lede="“Contractor” covers a lot of people. The form stays the same.", bg="slate",
+            cols=["Lines that fit", "Put this at the top"],
+            rows=[
+                ["Subcontractor billing a builder", "Your scope, the percent finished this month, what you billed before", "The builder's job name and PO number. Ask if they want it on their own form"],
+                ["Time and materials", "“Carpenter, hours” 22 at $65.00 is $1,430.00. Materials next, with receipts attached", "The dates worked, and the limit you agreed on"],
+                ["One-day repair", "One price for the repair, one line for anything extra", "“Due today”"],
+                ["Working on your own by the hour", "One line for each week or each task, with the hours", "Your legal name. They may also ask you for a W-9"],
+            ])),
+        ("story", dict(
+            h="The Quinn bath, back when the tile was going in",
+            lede="Ridgeway is made up, and so are the Quinns. These screens are the same job a few weeks before the bill at the top of this page.",
+            biz="contractor",
+            steps=[
+                ("The price they said yes to", "Quinn Bath, primary bath, $18,900, approved. The work on the invoice starts from here, so nobody retypes it.", "Estimates", "Recently approved"),
+                ("Tile day, with a name on it", "Beth sets shower tile at the Quinns' at 7:30, then she's at the Moreno bath at 11 to grout and seal. Luis and Omar have their own rows.", "Schedule"),
+                ("What's paid sits next to what isn't", "The Quinns' $5,670 deposit came in by card. Above it, the Cole kitchen owes $9,050 today and the Hale patio cover has had its reminder.", "Invoices"),
+            ])),
+        ("texts", dict(
+            h="“What's the $420 for?”", who="Ridgeway Builders",
+            lede="In the CRM the final bill goes out with a link. The question still comes, and this time the answer takes one text.",
+            msgs=[("wh", "Monday, 4:15 PM"), ("us", "Hi Erin, here's the final invoice for the bath. $6,150.00 is due, with both of your payments already taken off. **View and pay**"), ("me", "What's the $420 for?"), ("us", "The second niche by the bench. You approved it February 12. Here's the photo from the day it was framed."), ("me", "Oh right, the shampoo shelf! Paid"), ("us", "Thank you. The cabinet pull should land next week. I'll text before I come by.")],
+            list=["The extra was an add-on estimate, approved from her phone, so its price was already on the job.", "The link takes the full balance. If you agree to split it, your office can take part of it by card."])),
+        ("calc", dict(h="What it costs to stop subtracting deposits by hand", lede="Estimates, schedule, photos and [[/software/contractor-invoice-software|contractor invoices]] in one place. Slide it to the size of your crew.", people=6, bg="blue")),
+    ],
+    faqh="Contractors ask about invoices",
+    faq=[
+        ("Where can I find free invoice templates for contractors?", "Here's one. Fill it in at the top of the page and print it, or download it blank for Word, Excel or as a PDF. We don't ask for an email, and our name isn't on it."),
+        ("What should an invoice from a contractor include?", "Your business name and number, the client, the job site, an invoice number, the work with a price for each part, approved changes, payments so far, the balance and the due date. Some states want a license number too. If you haven't priced the job yet, start with the [[/templates/contractor-estimate-template|contractor estimate template]]."),
+        ("Can ChatGPT make an invoice for me?", "It'll write one from your notes, and the wording is usually fine. The risk on a job like this is the subtraction. It doesn't know a check bounced or that the client paid you twice in February, so check every payment against your bank before you send it."),
+        ("How do I show money the client is holding back?", "Add a line called “Held until the punch list is done” and put a minus in front of the amount. On a $19,320 job, 10% would be $1,932. Send a short second invoice for that amount once you've finished."),
+        ("When should a contractor's invoice be due?", "Whatever the contract says. If it doesn't say, agree on it before the first bill. A week is easy to remember for a homeowner. Builders and property companies usually have a pay date of their own, so ask what day your bill has to be in."),
+        ("How should I number them?", "Pick a number and count up. If a job gets several bills, some builders add a letter, like 2093A and 2093B, so they sort together. Don't reuse a number, even for a bill you canceled."),
+        ("Do I need the client to sign the invoice?", "Usually not, since they signed the contract. On this form the signature is for the walkthrough: it says you both looked at the finished job. A lawyer can tell you what a final payment or a lien release should say in your state."),
+        ("Does your CRM send a separate invoice for each stage?", "No. It keeps one invoice for the job and counts every payment against it. The deposit has its own link. If your bank or architect needs stage billing, we're the wrong fit, and [[/alternatives/buildertrend-alternatives|these builder platforms]] are a better place to look."),
+    ],
+    more=["/software/contractor-invoice-software", "/templates/contractor-estimate-template", "/software/contractor-crm", "/software/contractor-estimating-software", "/templates/work-order-template", "/answering/answering-service-for-contractors"],
+    dig="More for contractors",
+    close=dict(h="Which job still owes you its last check?", p="Tell us about that one. We'll load your clients and set up your usual stages of work at no charge, then call and show you how its final bill would have gone out."),
+)

@@ -1,0 +1,85 @@
+P = dict(
+    nav="Free pressure washing estimate template",
+    hub="A two-story house, driveway, patio and fence priced by the foot, and why floor size fools people.",
+    title="Pressure Washing Estimate Template by the Foot | Top Shelf",
+    desc="Free pressure washing estimate template with a house wash, driveway, patio, fence and rust stain priced out. Fill it in on this page or download PDF, Word, Excel.",
+    want="crm", acc="104 182 240", trade="home",
+    hero=dict(
+        kind="sheet", h1="Pressure washing estimate template, priced by the square foot",
+        lede="Siding, concrete, fence and glass each get their own rate. A whole two-story house is filled in as the example. Put your footage over it and the total follows.",
+        price="Price it, send it and keep the photos: $99 a month for up to 10 people",
+        sheet=dict(
+            file="pressure-washing-estimate-template", doc="Washing estimate", biz="Clear Creek Exterior", no="0655", tax="8.25",
+            fields=[("Customer", "Hollis Grainger"), ("Date", "April 12"), ("Address", "3305 Pebble Ford Drive, Arlington"), ("Price good until", "May 12"), ("House", "Two story, 2,500 sq ft, 150 ft around"), ("Water and power", "Spigot on the left side, good pressure")],
+            cols=("Surface", "Sq ft or count", "Price each"),
+            rows=[("House wash, low pressure, square feet of wall", "2700", "0.15"), ("Driveway and front walk, square feet", "900", "0.20"), ("Back patio, square feet", "320", "0.25"), ("Cedar fence, street side, feet long", "120", "2.00"), ("Rust stain by the sprinkler head", "1", "55.00"), ("Front windows, outside, panes", "12", "6.00")],
+            notes=[("Already there before we washed", "Oil spot by the garage, two loose fence pickets, a cracked pane upstairs. 8 photos taken today."), ("Please do before we come", "Close the windows, move the cars and cushions, bring the dog in. We wet the plants down first and rinse them after."), ("What washing won't fix", "Oil and rust get lighter and may not go away. Old paint that's already loose can come off.")],
+            sign=["Customer signature and date", "Estimate by, signature and date"],
+            foot="Payment is due once you've walked it with us. If weather moves the day, the price stays the same.")),
+    body=[
+        ("table", dict(
+            h="The same floor size can be half again the wall",
+            lede="People ask for a price by the size of the house. You wash the outside. Here's what the siding comes to at the sample rate of 15¢, with 9 feet of wall for each story.",
+            cols=["Distance around", "Wall to wash", "House wash"],
+            rows=[
+                ["1,500 sq ft, one story, 30 x 50", "160 ft", "1,440 sq ft", "$216.00"],
+                ["2,500 sq ft, one story, 50 x 50", "200 ft", "1,800 sq ft", "$270.00"],
+                ["2,500 sq ft, two story, 25 x 50", "150 ft", "2,700 sq ft", "**$405.00**"],
+                ["3,000 sq ft, one story, 50 x 60", "220 ft", "1,980 sq ft", "$297.00"],
+                ["3,000 sq ft, two story, 30 x 50", "160 ft", "2,880 sq ft", "$432.00"],
+            ],
+            note="15¢ is a made-up rate for the example. Houses with bump-outs, gables and dormers have more wall than a plain box, so walk around them with a wheel.")),
+        ("answer", dict(
+            h="How do you price a pressure washing job?",
+            ps=[
+                "Measure each surface and give it a rate of its own. Flat concrete is quick and forgiving. Siding needs soap, a ladder now and then, and care around outlets. A fence soaks up time on both sides of every picket.",
+                "On the estimate above, the house is $405.00, the driveway $180.00, the patio $80.00 and the fence $240.00. A rust stain and a dozen panes make it $1,032.00, or $1,117.14 with 8.25% tax. Ask your tax person if washing is taxed where you work.",
+                "## Finding your rate",
+                "Decide what an hour of your truck has to bring in. Time yourself on a driveway from unloading to coiling the hose. If you need $120 an hour and you finish 600 square feet in one, that's 20¢ a foot. Do it again for siding and for fence.",
+                "## How long does a 2,500 square foot house take?",
+                "Use your own pace, and count wall. If you soap and rinse 1,000 square feet of siding an hour, 1,800 is a bit under two hours and 2,700 is closer to three. Then add setup, plants and pack-up, which don't shrink on a small house.",
+            ],
+            box=dict(h="Don't quote below", li=["A minimum that pays for the drive", "The soap and stain remover you'll use", "Time to cover outlets and wet the plants", "A second trip when the wind is wrong", "A helper for the second story", "Card fees, if you take cards"]))),
+        ("rows", dict(
+            h="Before and after photos that hold up",
+            lede="The after picture sells the next house. The before picture settles the argument about this one.",
+            rows=[
+                ("Stand in the same spot twice", "Pick something to line up with, a mailbox or a downspout. Two photos from two angles don't prove much."),
+                ("Shoot the damage first", "Loose pickets, cracked glass, oil, peeling trim. Take those before you unroll a hose, and point them out to the customer."),
+                ("Leave a stripe, take a picture", "Half a driveway clean and half not is the best ad you'll ever own. It takes ten seconds."),
+                ("Wait for dry", "Wet concrete looks clean whether it is or not. If you can't stay, ask the customer to send you one tomorrow."),
+            ])),
+        ("story", dict(
+            h="A driveway you washed last December",
+            lede="Clear Creek Exterior is our invention, down to the roses. This is what it looks like when last year's job is still there to look at.",
+            biz="wash",
+            steps=[
+                ("Gail's whole history", "900 square feet, oil by the garage, spigot on the right, rinse the roses first. She paid $194.85 for it a year ago and there are four photos.", "Customers", "open"),
+                ("Today's washing, by person", "Ezra has Roberta's house wash. Shea is on the way to Gail's. Nico has three storefronts before lunch.", "Jobs", "Today"),
+                ("Bids by the foot and the pane", "The HOA wants walks, the clubhouse and 32 windows for $1,632.41. Rex wants a driveway and pool deck. Nobody has to dig for what was measured.", "Estimates", "Waiting on customers"),
+                ("Small bills still get paid", "Bluebell Boutique's glass is $43.30 a visit. Two visits went on one bill, paid by card. When a bill runs late, one reminder goes out without you.", "Invoices"),
+            ])),
+        ("steps", dict(
+            h="Getting back to that house next spring",
+            bg="brown",
+            steps=[
+                ("Tag it while you're there", "Finish the job, add a tag like “spring wash” or “leaves by October.” It takes a few seconds, and you won't do it later."),
+                ("Write to the tag, not the whole list", "When the pollen's down, send everyone with that tag one message, up to 1,000 people. By email it's in the $99. By text it takes the phone line, $99 more."),
+                ("Offer the same price for the same work", "Their footage and last year's total are on the record. “Same as last April, $405 plus tax, want a week?” is the easiest quote you'll write all year."),
+            ])),
+        ("calc", dict(h="What it costs in July, and in January", lede="Washing has a slow season. The price is flat and there's no contract, so you aren't locked in through the winter.", people=4)),
+    ],
+    faqh="What people ask about washing prices",
+    faq=[
+        ("How much should I charge to pressure wash a 3,000 sq ft house?", "At the sample rate, $297.00 if it's one story and $432.00 if it's two, before tax and before the driveway. Your rate will be different. The gap between those two is why you should ask “how many stories” first."),
+        ("How much is it to power wash a 1,500 sq ft house?", "One story and 30 by 50 has about 1,440 square feet of wall. At 15¢ that's $216.00. On a house that small, your minimum charge may matter more than your rate."),
+        ("Should I show the price per square foot?", "Showing it helps when a customer is comparing you to someone who guessed. If you'd rather not, put 1 in the middle box and the full price on the right. The math still works."),
+        ("Can I use this for window cleaning or gutters?", "Yes. Count panes for glass and feet for gutters. If windows are most of your work, look at our [[/software/window-cleaning-crm|window cleaning CRM]] page."),
+        ("What about roofs and soft washing?", "Give a roof its own line and write “low pressure” on it, so the customer knows you won't be blasting shingles. Same for stucco and old brick."),
+        ("Do I need to say where the water goes?", "Ask your city before you wash a parking lot or anything with oil on it. Some have rules about wash water and storm drains, and it's better on your estimate than on a fine."),
+        ("Will the CRM remind customers when a year's gone by?", "Not by itself. It doesn't count the months since a visit. You tag the job, then message that tag when the season comes. More on what it does for the trade is under [[/software/pressure-washing-software|pressure washing software]]."),
+    ],
+    more=["/software/pressure-washing-software", "/software/window-cleaning-crm", "/templates/cleaning-estimate-template", "/templates/landscaping-estimate-template", "/features/quoting-software", "/web-design/home-service-web-design"],
+    dig="More for washing and exterior crews",
+    close=dict(h="Show us a before and after you're proud of", p="Send the photos and what you charged. We'll set the CRM up with your surfaces and rates, load your customers and call you with a demo."),
+)

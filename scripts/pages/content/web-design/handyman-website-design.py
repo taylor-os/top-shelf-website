@@ -25,7 +25,7 @@ P = dict(
     "**Start with one page: your name and face, the towns you'll drive to, five or six jobs you like doing, a price, a few photos and a way to send a list.** You can build that yourself on a low-cost plan over a weekend. You can also have us do it for $499 and spend the weekend working.",
     "Take the photos first. A gate that closes, a patched wall you can't find the patch in, a tidy row of shelves. Shoot the before, even when it's ugly, because small jobs don't look like much without it.",
     "## Know where handyman work stops",
-    "Texas doesn't hand out a handyman license, but it does license plumbers, electricians and air conditioning contractors. Some small repairs fall on their side of the line. Before you list faucets, outlets or fixtures, check with the state board for that trade, and in other states check the dollar limits too. Then say on the page who you call for the rest."],
+    "Handyman work isn't on the Texas licensing department's list, but the state does license plumbers, electricians and air conditioning contractors. Some small repairs fall on their side of the line. Before you list faucets, outlets or fixtures, check with the state board for that trade, and in other states check the dollar limits too. Then say on the page who you call for the rest."],
    box=dict(h="Turn these down in print", no=True, li=["Trades you'd need a license for", "Roofs, if you don't do heights", "Jobs under your minimum", "“Can you match this price?”", "Finishing what somebody else tore up", "Towns past the river"]))),
   ("table", dict(bg="brown", h="Hourly and flat on the same bill.", lede="This is the part a website can't do. Frank's Saturday, written up the way he'd send it from the CRM.",
    cols=["How it's priced", "Amount"],

@@ -14,7 +14,7 @@ P = dict(
     ("Where they are next to everyone else", "They're under Showing homes with Priya and Marcus. The Hendersons are waiting on an offer. If a name hasn't moved in two weeks, call it.", "Pipeline"),
     ("Tomorrow's version of this list", "14 people to call, starting with the ones who have a deadline. Birthdays and home anniversaries turn up here too. With the phone line, $99 a month more, you can text them from the same list.", "Today")])),
   ("texts", dict(who="Elena Marsh Real Estate", flip=True, h="Grace asked at night. Answer before she asks someone else.", lede="Once your website's form is connected, a question goes straight into Buyers, under New lead, with a reply you can send in one tap. You send it. No robot writes to her first.", msgs=[
-    ("wh", "Tuesday, 7:40 AM"), ("us", "Hi Grace, it's Elena Marsh. The flex room at Mesquite Hollow is 11 by 13, so a desk and a bookcase fit. Want to walk it?"), ("wh", "8:02 AM"), ("me", "Can we see it this week?"),
+    ("wh", "Tuesday, 8:00 AM"), ("us", "Hi Grace, it's Elena Marsh. The flex room at Mesquite Hollow is 11 by 13, so a desk and a bookcase fit. Want to walk it?"), ("wh", "8:02 AM"), ("me", "Can we see it this week?"),
     ("us", "I have Thursday at 1:00. I'll bring the buyer agreement and we can go over it before we go in."), ("me", "Thursday works. Is there an HOA?"), ("us", "There is. I'll have the dues for you when we meet.")],
     list=["She stays in New lead until you move her, so a busy day can't make her vanish.", "The showing goes on your calendar. You book it, not the website."])),
   ("answer", dict(h="What is the best CRM for real estate agents?", ps=[
@@ -47,7 +47,7 @@ P = dict(
   ("What CRM does Keller Williams use for agents?", "It gives agents its own, named Command. If you're there and it works for you, stay with it. Some agents keep a separate list of their own so it moves with them."),
   ("What is the best CRM for estate agents in the UK?", "Not ours. Our contract dates follow a Texas form, and everything else is set up for US agents. Look for one made for your market."),
   ("Does it connect to the MLS?", "No. There's no MLS or IDX feed. You type in your own listings with photos, and they can show on a homes for sale page or feed [[/web-design/realtor-website-builder|your own site]]."),
-  ("Can other agents on my team see my clients?", "Agents see only their own. The owner of the account can see everyone's."),
+  ("Can other agents on my team see my clients?", "Not to start with. Each agent sees only their own. The owner and a manager see everyone's, and so does an assistant unless you turn that off."),
   ("Can I bring my contacts from my phone or old CRM?", "Yes. Export them to a spreadsheet and load it, or send it to us and we'll do it free. If you ever leave, ask and your list goes with you at no charge.")],
  more=["/software/real-estate-transaction-management-software", "/alternatives/follow-up-boss-pricing", "/answering/real-estate-answering-service", "/web-design/realtor-website-builder", "/business-phone/crm-with-calling", "/features/custom-crm"],
  close=dict(h="Who did you forget to call back this week?", p="Bring that name. We'll call you, and your demo will show where that person would have been sitting on Tuesday morning."))

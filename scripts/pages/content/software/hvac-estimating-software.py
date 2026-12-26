@@ -40,7 +40,7 @@ P = dict(
   ("texts", dict(who="Northpoint Air", h="Kevin takes the one in the middle.", lede="Texting takes our phone line, $99 a month more. Without it, the estimate goes by email with the same link.", msgs=[
     ("wh", "Monday"), ("us", "Hi Kevin, Northpoint Air here. Your AC estimate has three options. **View your estimate**"),
     ("wh", "Thursday"), ("us", "Hi Kevin, checking in on your estimate from Northpoint Air. Any questions?"), ("me", "Is the two stage really quieter?"), ("us", "It is. It runs on low most of the day, so you'll hear it less from the back bedroom."), ("me", "Ok, signed the middle one"),
-    ("wh", "Install day, 6:40 AM"), ("us", "Cole from Northpoint Air is on the way and will be there soon.")],
+    ("wh", "Install day, 8:05 AM"), ("us", "Cole from Northpoint Air is on the way and will be there soon.")],
     list=["He signs by typing his name and checking a box.", "Show the deposit on the estimate, then send a link to pay it.", "The on-my-way text is one tap from the truck."])),
   ("steps", dict(h="Three times a year estimates write themselves.", lede="The best system leads are already in your customer list.", steps=[
     ("Tune-up season", "A tech finds a 15-year-old heat pump with a weak compressor. He notes it, takes a photo, and leaves an estimate while the homeowner's still thinking about July."),
@@ -53,7 +53,7 @@ P = dict(
   ("What software do most HVAC companies use?", "We don't have a count we'd trust. The names you'll hear are ServiceTitan, Housecall Pro and Jobber for running the shop. Our [[/software/hvac-software|HVAC software page]] puts prices beside three of them."),
   ("Which software is most commonly used for estimating?", "For small jobs, honestly, it's a spreadsheet or a pad. That's fine until you need to know which of last month's bids are still open. Ours keeps the open ones in a list with a total on top."),
   ("Is there any free HVAC software available?", "Free trials are easy to find. Free software that runs a crew isn't, that we've seen. If you want paper, our [[/templates/hvac-invoice-template|HVAC invoice template]] costs nothing, and you can click through the sample CRM without giving a name."),
-  ("Can my techs write estimates, or only the office?", "Either. You decide what each person can do. A tech can build one on the phone, and the customer can sign on that same phone. If you'd rather approve replacements yourself, have the tech start it and call you."),
+  ("Can my techs write estimates, or only the office?", "Either. A technician login can build one on the phone, and an apprentice login can't. The office can do it too, and the customer can sign on that same phone. If you'd rather approve replacements yourself, have the tech start it and call you."),
   ("Can AI write the estimate?", "We can turn on AI that drafts an estimate from photos. It's an extra setup, so ask us on the call. Somebody who knows equipment should check every line before it goes out."),
   ("Can I offer monthly payments on a new system?", "Not through us. You can take a deposit and part payments, but we don't do financing or installment plans. If you use a lender, put their link or phone number in your message with the estimate."),
   ("What happens after they approve?", "The estimate becomes a job, the job goes on the [[/software/hvac-dispatch-software|dispatch board]], and the same lines become the [[/software/hvac-invoice-software|invoice]]. If you find a cracked drain pan on install day, send an add-on estimate for just that.")],

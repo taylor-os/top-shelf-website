@@ -23,7 +23,7 @@ P = dict(
     ("us", "For the first year, yes. Cedar goes gray and the halves even out. I can bring a weathered board to show you."), ("me", "Let me talk to my husband"),
     ("wh", "Sunday, 4:15 PM"), ("us", "Hi Carol, this is Tom's Fence Co. checking in on the estimate we sent. You can look it over, then approve it or ask for changes here: **View estimate**"), ("me", "Oh good, I'd lost the link. We picked the whole fence. Signed it!"),
     ("us", "Great choice. The deposit to get on the calendar is $900.00: **Pay deposit**")],
-    list=["Sunday's message was the automatic one. The rest were typed.", "She can also decline or ask for a change from the same page.", "The deposit goes as its own link after she signs."])),
+    list=["Sunday's message was the automatic one. The rest were typed.", "She can also decline or ask for a change from the same page.", "Once she signs, the quote page has a button to pay the deposit by card. Tom sent the link too."])),
   ("story", dict(biz="hvac", h="From three prices to a truck in the driveway.", lede="The live sample is a heating and air company, where a quote can be five figures. Click along.", steps=[
     ("What's still out", "Kevin has three options for his AC, listed at $8,150. Lorraine has two. Four quotes are waiting, with the amount on each.", "Estimates", "Waiting on customers"),
     ("Open one up", "Lorraine can take the $9,480 system or the $12,350 one. Hauling the old one off is listed as included, so she isn't left wondering.", "Estimates", "open"),
@@ -42,8 +42,8 @@ P = dict(
     "It should pull from a saved list so that two people quote the same number. Ours uses your [[/features/price-book-software|price book]], and you can type in a line that isn't there.",
     "## When you want a different kind of quote software",
     "Long sales proposals with cover pages, legal terms and five signatures belong in proposal software. Configured products with thousands of part numbers belong in a sales quoting system tied to your suppliers. Bids counted off a blueprint need a takeoff program. We do none of those.",
-    "## One thing ours can't tell you",
-    "It won't show when the customer opened the quote. If your sales process depends on that, put it at the top of your list and choose a tool that has it."],
+    "## What ours tells you after you send it",
+    "It shows when the customer first opened the quote, or that they haven't yet. It doesn't count how many times they looked or for how long. If your sales process depends on that, choose a tool that has it."],
    box=dict(h="On every quote", li=["Up to three options, each with its own total", "Quantity, price and tax by line", "A discount, on a line or the whole thing", "A note to the customer and one only you see", "The deposit you'll want", "Approve, decline or ask for a change"]))),
   ("pick", dict(h="Estimate software, by how you sell.", pick=[
     dict(h="You alone, a few quotes a week", price="Joist Pro, $17 a month", p="Unlimited estimates and invoices, QuickBooks sync, no calendar on that plan. It's enough for a lot of people."),
@@ -59,7 +59,7 @@ P = dict(
   ("Is a typed name a real signature?", "The customer types their name and ticks a box that says they agree, and that version of the quote is kept. If a contract needs a certain form or wording in your state, ask your lawyer about it."),
   ("Can I change a quote after I send it?", "Yes, until it's answered. The customer sees the updated one. If they had the old page open, they're asked to look again before they sign. Once it's signed, extra work goes on an add-on quote."),
   ("Do I need the phone line to send quotes?", "No. They go by email without it. Sending them by text takes the phone line, which is $99 a month more."),
-  ("Can my techs write quotes?", "Yes, if you let them. You decide who can. They pick from your price list and see what you charge, not what you paid."),
+  ("Can my techs write quotes?", "Yes. A technician login can write and send them, and an apprentice login can't. They pick from your price list and see what you charge, not what you paid."),
   ("Is there a page for my trade?", "Electricians have one on [[/software/electrical-estimating-software|electrical estimating]], with a panel priced three ways. For contractors, start with [[/software/contractor-software|contractor software]].")],
  more=["/features/price-book-software", "/software/electrical-estimating-software", "/features/job-management-software", "/alternatives/joist-alternative", "/software/contractor-invoice-software", "/features/crm-for-service-business"],
  close=dict(h="Which quote is still sitting out there?", p="Tell us what it was for and the price you gave. We'll call, then send you a demo with that same job quoted three ways."))

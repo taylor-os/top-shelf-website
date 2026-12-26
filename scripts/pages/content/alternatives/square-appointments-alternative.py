@@ -43,10 +43,10 @@ P = dict(
     ("A colorist's day has a shape", "Olivia's balayage at 9:00, then Natalie's bridal trial at 12:30. Two names for Harper, and the morning is full. Every service has its own length and its own gap for processing.", "Calendar"),
     ("The part Square leaves to your notes app", "Jade's regular likes cool tones and won't have bangs. The gloss was 9N and 9V for 20 minutes. It's on the client, where the next stylist will look.", "Clients", "open"),
     ("Two names on one bill", "Harper gets credit for $250 of that ticket and Tess for the $40 finish. At the end of the week each one's commission is already added up.", "Checkout")])),
-  ("rows", dict(h="What Square users complain about, one at a time.", lede="Square's app has plenty of happy users too. These are single reviews, linked under the $90 table, with what we'd check.", rows=[
+  ("rows", dict(h="What Square users complain about, one at a time.", lede="Square's app has plenty of happy users too. These are single reviews except where we say several, linked under the $90 table, with what we'd check. For the App Store ones we have the month but not the year.", rows=[
     ("Prices and bundles", "An App Store reviewer wrote in November that Square had raised prices and moved features out of bundles. Pull up what you paid a year ago and compare."),
     ("A slower update", "Another, in July, said the new version was much less efficient. If your front desk feels that, time a rebooking before and after any switch."),
-    ("Dark mode", "A third found it hard to tell appointments apart with it on. See if your phone's light setting fixes that before you change software."),
+    ("Dark mode", "Several, in August and September, found the calendar hard to read with it on. See if your phone's light setting fixes that before you change software."),
     ("Money on hold", "On PissedConsumer in September 2026, a merchant said Square was holding a client's payment. That's about Square payments in general. Helcim can review accounts as well, so ask how.")])),
   ("pick", dict(h="Which one of us would you be buying?", pick=[
     dict(us=True, h="You cut, color or treat", price="$99 a month", p="The salon, barber or spa setup: online booking by person, client history, deposits, tickets, tips and rent."),

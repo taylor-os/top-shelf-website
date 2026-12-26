@@ -3,7 +3,7 @@ P = dict(
  hub="Four door calls from 7:20 AM to the last payment, a 15-point door inspection, and prices for four other shop sizes.",
  title="Garage Door Software for Springs, Doors and Openers | Top Shelf",
  desc="Garage door software with a spring and opener price list and a door inspection ready to use. See four calls in one day, and what it costs for 1, 3, 8 or 12 people.",
- hero=dict(kind="app", biz="home-services", tab="Schedule",
+ hero=dict(kind="app", biz="garage", tab="Schedule",
   h1="Garage door software for the car that's stuck inside.",
   lede="A spring snaps at 7:15 and she has to be at work by nine. You need to know who's close to free, what size spring she has, and whether it's on his truck. Then you need to get paid before he backs out of the driveway.",
   price="**$99 a month** for up to 10 people. The garage door setup is ready made."),
@@ -27,11 +27,11 @@ P = dict(
          ["3:30, Oak Street rental", "“Tenant says it won't close.”", "Sensor knocked sideways. Landlord's name, tenant's gate code", "$95 service call, sent to the landlord"],
          ["5:00", "", "Four jobs, photos on each", "$1,285 billed, $1,190 in. The landlord has until Friday"]],
    note="Door size, spring size and opener model are fields we add to the customer's record for you during setup. Photos stay on the job.")),
-  ("story", dict(biz="home-services", h="The board behind a day like that.", lede="Our clickable sample does heating and plumbing, because we haven't made a door one yet. The screens are the ones a door company gets. Only the words on the jobs change.", steps=[
-    ("A row for each tech", "Kyle, Marcus and Tia have three visits apiece. Put your door techs there. When a spring call comes in at 7:20, you're looking for a visit you can push, and you can see all of them.", "Schedule"),
-    ("Where everybody is", "Owen's job says Working. Andre's says On the way. That's how you tell a caller an honest window without ringing two techs.", "Jobs", "Today:5 + Waiting on payment"),
-    ("What a tech can touch", "Tia sees her own jobs, sends estimates and takes a card. She can't change the settings.", "Team"),
-    ("What's still owed", "$1,284.50 on three bills. One is due today and the other two have had a reminder.", "Invoices")])),
+  ("story", dict(biz="garage", h="The board behind a day like that.", lede="Oak & Iron Garage Doors is a sample company we made up, with ten stops on a Tuesday. Click any of it.", steps=[
+    ("A row for each tech", "Dusty is on a broken spring in Rowlett until 9:00. Mateo has four short calls and Grady has two new doors. When the next spring call comes in, you can see that Dusty's 11:30 tune-up is the one to push.", "Schedule"),
+    ("Where everybody is", "Angela Tran's job says Working. Joyce Pettit's says On the way. That's how you give a caller an honest window without ringing two techs.", "Jobs", "Today:5 + Waiting on payment"),
+    ("The door is on the record", "A 16x7 steel door from 2009, a belt-drive opener and the spring size, typed in at the last visit. Mateo can check his truck before he drives to Wylie.", "Customers", "open"),
+    ("What's still owed", "$988.00 on three bills. The storage place is due today and the other two have had their reminder.", "Invoices")])),
   ("rows", dict(h="A fifteen-point door inspection, already written.", bg="slate", lede="It's switched on from day one for garage door accounts. The tech rates each item, adds photos, and you can send the customer the report.", rows=[
     ("Springs, drums and cables", "Rust, wear, fraying and cracks in the grooves. The three things that decide if today's visit is the last one for a while."),
     ("Rollers, hinges and track", "Do the wheels turn freely, are the hinges shedding metal, is the door scraping."),

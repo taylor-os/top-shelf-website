@@ -20,7 +20,7 @@ P = dict(
          ["Texts, each person", "25", "100", "200", "2,000 shared, then 1.5¢"],
          ["Recording", "When you press record", "Automatic", "Automatic", "Automatic, when you turn it on"],
          ["Phone menu", "Yes", "Yes", "Yes", "Yes"],
-         ["Schedule, estimates, invoices", "No", "No", "No", "Yes"]],
+         ["Schedule, estimates, invoices", "Not on the pages we read", "Not on the pages we read", "Not on the pages we read", "Yes"]],
    note="Read December 26, 2026. We make Top Shelf. If five people need a phone and no AI, RingCentral Core costs $48 a month less than ours, or $98 less on a yearly plan.",
    src=[("RingCentral plans", "https://www.ringcentral.com/pricing/business-phone"), ("RingCentral terms", "https://www.ringcentral.com/legal/eulatos.html"), ("RingCentral texting registration", "https://support.ringcentral.com/sms-registration.html"), ("RingCentral on ComplaintsBoard", "https://www.complaintsboard.com/ringcentral-b124885"), ("Quo plans", "https://www.quo.com/pricing"), ("Nextiva plans", "https://www.nextiva.com/nextiva-pricing")])),
   ("table", dict(h="Now with the AI answering 80 calls.", bg="blue", us=2, lede="Three minutes a call is 240 minutes. RingCentral charges $39 for the first 100 and 50¢ for each one after, so 140 extra minutes add $70.",

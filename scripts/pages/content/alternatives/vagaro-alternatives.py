@@ -44,7 +44,7 @@ P = dict(
     ("Export before you cancel", "In Vagaro the owner can save the whole customer list to Excel or PDF. Take the Excel. If you cancel first and need it later, you have to reactivate, and the charges start again."),
     ("Look for the two fine-print lines", "Took the free card reader? Stop processing inside 12 months and there's a $150 fee. And a few add-ons still bill at the end of the cycle after you switch them off."),
     ("Send the file, keep both open", "We load your clients, menu, staff and hours at no charge. Run both calendars for a week. New bookings go in the new one, and what's already booked finishes in the old one.")])),
-  ("story", dict(biz="salon-spa", bg="slate", h="What Monday looks like on ours.", lede="Lumen Wellness is invented, down to the birthdays. It's the same screens you'd get.", steps=[
+  ("story", dict(biz="salon-spa", bg="slate", h="What a Friday looks like on ours.", lede="Lumen Wellness is invented, down to the birthdays. It's the same screens you'd get.", steps=[
     ("Names on day one, habits after", "Ava's in tomorrow at 10:00 with Lena. Mei has a birthday. Tina's four weeks out from a gel manicure and marked due. We load the names, and the visits build up from there.", "Clients"),
     ("Everybody's chair in one look", "Mila's first with Tess at 9:30, Claire is Lena's color at 10:00, Jordan's cut is at 10:45. A renter goes on it too, and her client list stays hers.", "Calendar"),
     ("Three gaps, by name", "Jade, Camila and Rafael each have an opening. You know who to nudge, and clients looking online see the same openings.", "Today")])),

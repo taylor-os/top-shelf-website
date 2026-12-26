@@ -30,7 +30,7 @@ P = dict(
                 ["Capacitor", "Off the circuit, discharged, on a meter", "The label prints the rating and how far it may drift. If it's near the edge in April, it won't like August"],
                 ["Compressor and fan amps", "Clamp on the wire, unit running", "Compare with the nameplate, then with last year. The climb matters more than the number"],
                 ["Superheat or subcooling", "Gauges and a pipe clamp", "Subcooling for an expansion valve, superheat for a fixed orifice. Use the maker's chart, not a feel"],
-                ["Gas pressure", "At the valve, burners lit", "Off the rating plate means sooty burners or a heat exchanger that runs too hot"],
+                ["Gas pressure", "At the valve, burners lit", "Off the rating plate can mean sooty burners or a heat exchanger that runs too hot"],
                 ["Carbon monoxide", "In the flue, then in the room", "If it shows up in the room, the furnace stays off until you know why"],
             ])),
         ("answer", dict(

@@ -35,7 +35,7 @@ P = dict(
     "## If you see people one at a time",
     "Then you've been paying for a class machine to run an appointment book. Hair, nails, facials and massage are what our [[/software/spa-software|spa]] and [[/software/hair-salon-software|hair salon]] setups are for."],
    box=dict(no=True, h="You'd miss these with us", li=["Being found in the Mindbody app", "Rooms and equipment you can book", "Marketing email and texts on autopilot, from Ultimate", "An AI that turns missed calls into bookings", "Support at 3 AM", "A published price for each extra location"]))),
-  ("rows", dict(h="Four gripes, and whose they are.", bg="slate", lede="We read these in December. Each comes from one or two people, and the links are under the price table.", rows=[
+  ("rows", dict(h="Four gripes, and whose they are.", bg="slate", lede="We read these in December. Each comes from one or two people, and the links are under the price table. Where there's no year, we only have the month.", rows=[
     ("Renewed for another year", "Two App Store reviewers, one in November 2024 and one in September 2026, said trying to cancel got them 12 more months. Hence the 60-day reminder above."),
     ("No early way out", "A third, in October, said Mindbody asked for the whole rest of the contract. That matches its terms, so read yours before you sign with anybody."),
     ("Too much of it", "One October review called it complex and clunky. It's a big system. If you use a tenth of it, you're the one who should move."),

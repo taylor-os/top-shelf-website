@@ -1,0 +1,102 @@
+P = dict(
+    nav="Appointment reminder texts to copy",
+    hub="15 texts for booked, tomorrow, moving it, running late and no-show, for shops, house calls and offices.",
+    title="Appointment Reminder Text: 15 to Copy, by Trade | Top Shelf",
+    desc="Copy 15 appointment reminder texts for salons, house calls and offices: confirm, day before, reschedule, running late and no-show. Your name fills in. No sign-up.",
+    want="crm,phone", acc="176 222 128",
+    hero=dict(
+        kind="scripts", h1="An appointment reminder text you can send in a minute",
+        lede="Pick your kind of business, type your name and the visit once, and copy the one you need. There's one for each awkward moment, including the customer who never came.",
+        price="Have the day-before text send itself: CRM and phone line, $198 a month",
+        note="The texts are free and there's no form. Automatic reminders work for salons, spas, barbers and home service companies.",
+        scripts=dict(
+            fill=[("name", "Your business", "Oak Street"), ("first", "Customer's first name", "Denise"), ("person", "Who they're seeing", "Tess"), ("day", "Day", "Friday"), ("time", "Time", "11:00 AM"), ("window", "Arrival window, for house calls", "8 and 10 AM"), ("phone", "Your number", "(469) 555-0100")],
+            groups=[
+                ("Salon or barber", [
+                    ("They just booked", "You're booked, {first}! {person} at {name}, {day} at {time}. If that stops working for you, reply here and we'll move it."),
+                    ("The day before", "Hi {first}, it's {name}. {person} has you down for {day} at {time}. Reply YES to keep it, or tell us if you need another time."),
+                    ("They want to move it", "No problem, {first}. {person} has Thursday at 2 or Saturday at 10. Which should I hold for you? {name}"),
+                    ("You're running behind", "Hi {first}, {person} is running 15 minutes behind today. Come at {time} and relax, or come a bit later. Your call. {name}"),
+                    ("They didn't show", "Hi {first}, we had you down for {time} today and missed you. Everything OK? Reply and we'll find a new time. {name}"),
+                ]),
+                ("House call", [
+                    ("They just booked", "Hi {first}, {name} is coming {day} between {window}. Is there a gate code or a dog we should know about?"),
+                    ("The day before", "Hi {first}, {name} here. {person} will be there tomorrow between {window}. Will someone be home? If not, reply and we'll move it."),
+                    ("They want to move it", "Sure, {first}. We can come Monday between 8 and 10 or Tuesday between 1 and 3. Tell us which one and it's yours. {name}"),
+                    ("You're running behind", "{first}, it's {name}. The job before yours is running long, so {person} will be later than we said. Still OK, or is another day easier?"),
+                    ("Nobody answered the door", "Hi {first}, it's {person} from {name}. I knocked and called but missed you. Reply here and we'll set another day."),
+                ]),
+                ("Clinic or office", [
+                    ("They just booked", "{name}: {first}, you're on the calendar for {day} at {time}. Questions before then? Call {phone}."),
+                    ("The day before", "{name}: {first}, we'll see you {day} at {time}. Reply YES if you'll be here. To change it, call {phone}."),
+                    ("They want to move it", "{name}: we can move you, {first}. Wednesday at 9 or Thursday at 3 are open. Reply with one, or call {phone}."),
+                    ("You're running behind", "{name}: we're 20 minutes behind today, {first}. You're welcome to come that much later. Questions? {phone}"),
+                    ("They didn't show", "{name}: sorry we missed you today, {first}. Call {phone} when you're ready and we'll find another time."),
+                ]),
+            ])),
+    body=[
+        ("answer", dict(
+            h="How do you write a reminder text for an appointment?",
+            ps=[
+                "Your business name first, then who, what day and what time, then the one thing you want them to do. Ask for a YES, or tell them how to move it. Don't ask for both in a paragraph.",
+                "## What's the shortest one that works?",
+                "“Oak Street: Fri 11 AM with Tess. YES to keep it, or reply to move.” It has a name, a time and an answer to give. Anything shorter and they'll write back “who's this?”",
+                "## Keep it to one text",
+                "A plain text holds 160 characters. All 15 up top fit with the sample names in. One emoji or a curly apostrophe can cut that limit to 70, and then you're sending two or three texts and paying for each.",
+                "## Leave the reason out",
+                "Phones light up on kitchen tables. For a clinic, a lawyer or a counselor, write “your visit” and nothing about why. That's why the office versions don't have a blank for it.",
+            ],
+            box=dict(h="Cut these words", no=True, li=["“This is a friendly reminder”", "“Do not reply to this message”", "“Your appt is scheduled for tmrw”", "A coupon tacked on the end", "Your street address, if they've been before", "Any reason for the visit they'd rather keep private"]))),
+        ("table", dict(
+            h="Don't write “reply CANCEL to cancel”",
+            lede="In the federal rule, “cancel” is one of the words that means stop texting me. Somebody trying to skip Friday could be asking you never to text again. Say “reply to move it” instead. Four more things to know:",
+            cols=["The short version", "What to do"],
+            rows=[
+                ["Permission", "Reminders need the customer's clear OK. If they text you first and you only answer, you don't need more", "Put a line about texts on your booking form and keep a record of who agreed"],
+                ["Promotions", "Those need permission in writing, like a ticked box", "Keep “20% off color this week” out of the reminder"],
+                ["Someone says stop", "Stop, quit, end, cancel and unsubscribe all count. The rule gives you 10 business days at most", "Take them off the same day, and call them about Friday instead"],
+                ["Registering", "A business texting from a regular 10-digit number has to register, even with no marketing. Your texting company files it, and review can take 1 to 4 weeks", "Start before you need it. We do the filing with you"],
+            ],
+            note="General information, not legal advice. Read December 26, 2026.",
+            src=[("The FCC's order on opting out", "https://docs.fcc.gov/public/attachments/FCC-24-24A1.txt"), ("Federal rule 64.1200", "https://www.law.cornell.edu/cfr/text/47/64.1200"), ("CTIA messaging principles", "https://api.ctia.org/wp-content/uploads/2023/05/230523-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf"), ("The Campaign Registry", "https://www.campaignregistry.com/wp-content/uploads/TCR-Intro-2026-v4_comp.pdf")])),
+        ("texts", dict(
+            h="The same reminder, sent badly and then sent well", who="Oak Street",
+            lede="Nothing's wrong with the first one except that a real person has to read it.",
+            msgs=[("wh", "Thursday, 11:00 AM"), ("us", "REMINDER: appt tmrw 11. Do not reply."), ("me", "Who is this?"), ("wh", "What we'd send"), ("us", "Hi Denise, it's Oak Street. Tess has you down for Friday at 11:00 AM. Reply YES to keep it, or tell us if you need another time."), ("me", "Oh thank you, I had it as Saturday!! Yes, see you then"), ("us", "Glad we asked. See you Friday.")],
+            list=["Send it early enough to refill the slot. The day before works for most shops.", "Send the bad news by text and the apology by phone. If you're an hour late, call."])),
+        ("rows", dict(
+            h="Five more trades, and one you'd call instead",
+            rows=[
+                ("Auto shop, drop-off", "“Hi Marcus, Oak Street has your truck down for Tuesday at 8. Leave the key in the slot if you're early. Anything new we should look at?”"),
+                ("Dog groomer", "“Biscuit's spa day is Friday at 9! Please walk him first. If he can't make it, reply and we'll find him another day. Oak Street”"),
+                ("House cleaner", "“Hi Priya, Oak Street is coming tomorrow at 1. Is the key in the same place? Anything you'd like us to skip?”"),
+                ("Real estate showing", "“Hi Sam, we're on for 14 Birch Lane at 4:30 today. Park on the street, not the drive. I'll be out front.”"),
+                ("Photographer", "“Hi Lena, we shoot Saturday at 6 PM by the pond. If the sky looks bad by noon, I'll text you a backup time.”"),
+                ("The third no-show", "Don't text that one. Call, be kind, and ask for a deposit to book again. You're not being mean, you're holding a chair somebody else wanted."),
+            ])),
+        ("story", dict(
+            h="Copying these works until you're busy",
+            lede="Lumen Wellness is our sample salon: eight people, fifty visits today. Nobody at the desk is pasting anything.",
+            biz="salon-spa",
+            steps=[
+                ("It sends without you", "“Confirm your appointment, the day before.” 48 went out. You choose the hours and the words, once.", "Automations"),
+                ("The list is who didn't answer", "Kayla has 9:30 tomorrow and hasn't said yes. Neither has Denise at 11:00. Two calls, instead of fifty.", "Today", "Waiting on you + Due back"),
+                ("Replies land where you can read them", "Kayla's running it by her boss. That's a maybe, and it's nice to know on the day before.", "Texts", "list"),
+                ("A gap you can still fill", "Jade is open from 1:30 to 2:30. Clients can book an open time from your link, up to 14 days out.", "Calendar"),
+            ])),
+        ("calc", dict(h="Add up your reminders for a month", lede="Two texts a visit, 20 visits a day, 22 days is 880 texts. The line includes 2,000 a month, and it's 1.5¢ for each one after that.", people=4, on=["phone"], bg="slate")),
+    ],
+    faqh="Texting people about their appointments",
+    faq=[
+        ("Can appointment reminders be sent via text?", "Yes, once the customer has agreed to get them and your number is registered for business texting. From your own cell to one person you know, just send it. Past a handful a day, use a business line so the replies don't end up on one employee's phone."),
+        ("What is a good text messaging service for appointment reminders?", "The one attached to the calendar you book from, because it knows when a visit moves. Square Appointments lists reminders on its Free plan, which suits one person with one chair. We compared that with ours on the [[/features/appointment-reminder-software|appointment reminder software]] page."),
+        ("What is the difference between a confirmation and a reminder?", "A confirmation goes out the minute they book and says what you both agreed to. A reminder goes out later, for the person who forgot. Every tab above has an appointment confirmation text template first and a reminder second."),
+        ("When should I send the reminder?", "The day before, while there's still time to fill the slot. Add a short one two hours ahead if your visits are quick and people run late. Keep them inside normal hours. Nobody confirms anything at 6 in the morning."),
+        ("What do I say when they cancel late?", "Say thanks for telling you, then offer the next time. If you charge for late changes, that belongs in the booking message, not in a surprise afterward."),
+        ("Can Top Shelf send reminders for a dental or law office?", "Not automatically. That works for salons, spas, barbers and home services. An office can use the line to text by hand with the messages up top, and that may be plenty for ten visits a day."),
+        ("Do the replies come to me?", "On our line, yes. They land in one thread for each customer that your whole team can see. [[/business-phone/two-way-texting|Here's how two-way texting works]]."),
+    ],
+    more=["/features/appointment-reminder-software", "/business-phone/two-way-texting", "/business-phone/business-text-messaging", "/templates/business-voicemail-greeting", "/software/hair-salon-software", "/features/crm-with-scheduling"],
+    dig="Fewer empty slots",
+    close=dict(h="Which slot sat empty this week?", p="Tell us how you book now and what you send. We'll put your words in and show you tomorrow's reminders going out on their own."),
+)

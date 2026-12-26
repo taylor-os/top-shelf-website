@@ -50,7 +50,7 @@ P = dict(
     ("Tonya's message is waiting", "Unit, building and entry note, with every text you send her after that.", "Inbox"),
     ("It joins today's work orders", "Water heater in 204, a jammed disposal in unit 11, a dead outlet in 118. Each one shows who has it.", "Work orders"),
     ("The unit has a history", "Tenant's name, when the lease ends, whether there's a cat inside, and what got fixed in October. Those fields get added when we set you up.", "Customers", "open"),
-    ("Big repairs go to the owner first", "The building B roof is a $3,750 estimate. The owner approves it from a link, and one follow-up goes out if he sits on it for three days.", "Estimates"),
+    ("Big repairs go to the owner first", "The building B roof is a $3,750 estimate. The owner approves it from a link. If he's sitting on it, it stays on this list where your office can see who to call.", "Estimates"),
     ("Then he gets the bill", "November's repairs at Elm Court, sent by text or email with a link to pay by card.", "Invoices")])),
   ("texts", dict(who="Larkfield Property Management", h="Get them off the phone and onto a text thread.", flip=True, lede="Everyone at the desk sees the same thread, so it doesn't stop when Miles goes on vacation.", msgs=[
     ("wh", "Tuesday, 9:05 AM"), ("us", "Hi Tonya, it's Miles at Larkfield. Hector will check your ceiling and the unit above you today at 4:15."), ("me", "Thank you. It's a little bigger this morning"),

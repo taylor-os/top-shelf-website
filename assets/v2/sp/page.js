@@ -60,7 +60,7 @@ $$('.s-sheet').forEach(S=>{const F=$('.pg',S),ol=$('ol',F),num=v=>parseFloat(Str
   F.addEventListener('input',sum);F.addEventListener('submit',e=>e.preventDefault());
   F.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.tagName==='INPUT'||e.target.className==='d'))e.preventDefault()});
   if(ol)$('.add',F).addEventListener('click',()=>{$('.d',line()).focus();sum()});
-  $('[data-do=print]',S).addEventListener('click',()=>print());
+  $('[data-do=print]',S).addEventListener('click',()=>{document.querySelectorAll('.s-sheet').forEach(x=>x.classList.toggle('np',x!==S));print()});
   $('[data-do=blank]',S).addEventListener('click',e=>{const b=e.currentTarget,w=b.textContent;blank=!blank;$$('input:not([type=checkbox]),textarea',F).forEach(i=>i.value=blank?'':i.dataset.v);$$('[type=checkbox]',F).forEach(i=>i.checked=false);
     // a blank one prints with at least seven empty lines
     if(ol){while(blank&&ol.children.length<7)line();$$('li',ol).forEach(l=>{if(!blank&&!$$('input',l).some(i=>i.value))l.remove();else l.classList.toggle('k',blank)})}

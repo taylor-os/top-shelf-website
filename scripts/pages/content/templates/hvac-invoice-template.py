@@ -48,7 +48,7 @@ P = dict(
                 "The visit is $129.00. The motor, capacitor and contactor are $540.00 together. Four filters are $56.00 and three hours at $125.00 are $375.00. That's $1,100.00. Tax at 8.25% is $90.75, and the total is $1,190.75.",
                 "Here the tax is on everything. Your state may treat a store and a house differently, or tax parts and not labor. The rules depend on your state and the kind of job: ask your tax person, then set the rate or type the tax as a line and leave the box at 0.",
             ],
-            box=dict(h="Type these once, then save the Word file", li=["Business name, phone and email", "Contractor license number", "Your diagnostic price", "Payment terms, home and commercial", "How long you cover labor", "Where to send a check"]))),
+            box=dict(h="Type these once, then save the Word file", li=["Business name, phone and email", "Contractor license number, and in Texas the TDLR notice", "Your diagnostic price", "Payment terms, home and commercial", "How long you cover labor", "Where to send a check"]))),
         ("story", dict(
             h="Lakeview Dental, on the day it breaks",
             lede="Find the noon job in our sample company. The invoice at the top of this page starts there.",

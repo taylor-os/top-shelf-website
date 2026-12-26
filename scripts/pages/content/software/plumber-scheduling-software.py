@@ -32,7 +32,7 @@ P = dict(
   ("texts", dict(who="Copperline Plumbing", h="Saturday, 8:40 PM, water on the floor.", lede="After-hours visits cost more. Get that agreed before anyone starts the van, then put them on the calendar.", msgs=[
     ("wh", "Saturday, 8:40 PM"), ("us", "Hi Marcus, it's Kelsey at Copperline. I got your message about the washing machine valve. Is the water off?"), ("me", "Off at the wall now. Floor is soaked. Can someone come tonight?"),
     ("us", "I can be there between 9:30 and 10:30. The after-hours visit is $149, and the repair is on top of that. If it'll hold, Monday morning is $89."), ("me", "It's holding. Monday please, I'm not paying extra to look at a dry pipe"),
-    ("us", "Smart. You're down for Monday, 8:00 to 10:00. Take a photo of the floor tonight, for your insurance."), ("wh", "Monday, 7:52 AM"), ("us", "Hi Marcus, Terrell from Copperline Plumbing is on the way and will be there soon.")],
+    ("us", "Smart. You're down for Monday, 8:00 to 10:00. Take a photo of the floor tonight, for your insurance."), ("wh", "Monday, 8:05 AM"), ("us", "Hi Marcus, Terrell from Copperline Plumbing is on the way and will be there soon.")],
     list=["Kelsey typed the first ones. The on-the-way text came from one tap.", "Both visit prices sit on the price list, so nobody makes one up at 9 PM.", "If you'd rather not answer at night, see [[/answering/answering-service-for-plumbers|what an AI message sounds like]]."])),
   ("table", dict(h="What Terrell sees at 7:45.", lede="His own list on his own phone. He doesn't get Ruben's jobs, and he doesn't have to call Maria.", bg="slate",
    cols=["On the visit", "So he brings"],

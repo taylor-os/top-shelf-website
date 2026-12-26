@@ -29,7 +29,7 @@ P = dict(
          ["Five people, or ten", "The page prices by location. Ask if logins change it", "Same question", "Same question"],
          ["**Top Shelf for two years, 5 or 10 people**", "$2,376", "$2,376", "$2,376"],
          ["**The same with the phone line, for texting**", "$4,752", "$4,752", "$4,752"]],
-   note="Rounded to the dollar where there are cents in a year. The $299 and $399 are from a September 2024 Reddit post quoted by CostBench, a review site, and the poster warned it could be higher by now. Top Shelf is ours.",
+   note="Rounded to the dollar where there are cents in a year. The $350 is from a December 2024 App Store review. The $299 and $399 are from a September 2024 Reddit post quoted by CostBench, a review site, and the poster warned it could be higher by now. Top Shelf is ours.",
    src=[("CostBench on Birdeye", "https://costbench.com/software/review-management/birdeye/hidden-costs/"), ("Birdeye app reviews", "https://apps.apple.com/us/app/birdeye/id1000915473"), ("Birdeye terms", "https://birdeye.com/terms/"), ("Birdeye cancellation policy", "https://birdeye.com/cancellation-policy/")])),
   ("answer", dict(h="What are the pros and cons of using Birdeye?", ps=[
     "**For it:** reviews, listings, social posts and surveys come from one company, and it's built for running them across many addresses. Birdeye says its customers often have 100 locations or more. If that's you, buy it before you'd buy ours. We're priced for one.",
@@ -51,7 +51,7 @@ P = dict(
  faqh="What else people ask about Birdeye",
  faq=[
   ("How does Birdeye work?", "It's sold as separate products you add to each location. One handles reviews, listings and social posts, one answers calls, and one runs surveys and reports. What you can do in it depends on which are in your quote."),
-  ("What is Birdeye used for at a small shop?", "Mostly asking for Google reviews. If that's the only reason you'd buy it, [[/guides/how-to-get-more-google-reviews|do it by hand with these scripts]] for a month and see how far you get."),
+  ("What is Birdeye used for at a small shop?", "Its marketing product covers reviews, business listings, social posts and website chat. If asking for Google reviews is the only reason you'd buy it, [[/guides/how-to-get-more-google-reviews|do it by hand with these scripts]] for a month and see how far you get."),
   ("Does Birdeye charge for each user?", "Its price page counts by location. We didn't find a per-person charge there, so get “unlimited logins” or a number written into the quote."),
   ("Can I pause Birdeye when it's slow?", "Only if your contract has a pause clause. An early exit needs an opt-out clause. Both come from its cancellation policy, and both are easier to get before you sign."),
   ("Is Birdeye cheaper than Podium?", "Nobody can say without your quote. Podium does print a number, $399 a month for Core, and we total it on [[/alternatives/podium-pricing|this page]]. Use that when you negotiate."),
