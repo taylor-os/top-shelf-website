@@ -252,6 +252,9 @@ def dig(p, bg_from):
     i = same.index(p["u"])
     grp(HUBS[p["folder"]][5], same[i + 1:] + same[:i], 6)
     hub = HUBS[p["folder"]][4]
+    near = {"guides": "web-design", "features": "software"}.get(p["folder"])  # small folders borrow a big neighbour's pages
+    if near:
+        grp(HUBS[near][5], [q["u"] for q in PAGES.values() if q["folder"] == near], 6)
     grp("Prices and products", [hub, "/pricing.html"] + [m for m in ("/crm.html", "/websites.html", "/phone.html", "/ledgerpro.html", "/industries.html") if m != hub], 6)
     return f'<section class="h-sec s-pad s-dig" data-bg="#0B0906" style="--from:{bg_from};background:linear-gradient({bg_from},#0B0906 24vh)"><div class="s-in"><div class="h-rv"><h2 class="h-h2">{t(p.get("dig", "Keep looking around"))}</h2></div><div class="g h-rv">{"".join(groups)}</div></div></section>'
 

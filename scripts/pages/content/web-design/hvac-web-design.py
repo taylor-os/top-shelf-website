@@ -1,0 +1,48 @@
+P = dict(
+ trade="hvac", acc="255 138 91", want="website", nav="HVAC web design",
+ hub="Three visitors, three paths: no heat tonight, a tune-up next month, or a new system this year.",
+ title="HVAC Web Design for July and January, $499 | Top Shelf",
+ desc="HVAC web design that splits the no-heat call from the tune-up and the new system quote. $499 one time, you own it. Scroll a sample on a phone.",
+ hero=dict(kind="site", site="hvac",
+  h1="HVAC web design that's ready for the first hot week.",
+  lede="In May nobody thinks about their air conditioner. Then it hits 98 and every one of them is on a phone, in a hot house, calling down a list. Get the site sorted before that week.",
+  price="**$499 one time.** No monthly fee to us, and the site is yours."),
+ body=[
+  ("table", dict(h="Three people land on the same page.", lede="Most HVAC sites talk to one of them. Yours should give each a place to go.",
+   cols=["What they want to see", "What the form should ask", "What sends them away"],
+   rows=[["**No heat or no cool**", "A phone number, your towns, and what it costs to come out", "Symptom, how long it's been out, anyone in the house who can't take the heat or cold", "A slideshow about company values"],
+         ["**Tune-up**", "The price, what you check, and which months you do them", "Number of systems and which weeks work", "“Call for pricing” on a job you do every day"],
+         ["**New system**", "Brands you install, a range of options, photos of finished installs", "Age of the unit, size of the house, gas or electric", "A form that asks for a credit check before a conversation"]],
+   note="Brands are worth a line of their own. Someone with a Trane wants to know you work on Trane. List what you service separately from what you sell.")),
+  ("story", dict(site="hvac", h="Where each one goes on the sample.", lede="Northpoint Air is a company we made up. Watch how the page sorts people.", steps=[
+    ("Hot house, right now", "The headline promises comfort by dinner, with a phone number next to it. Put your real response time there, or leave it off.", "[data-sec=hero]"),
+    ("Planning ahead", "A seasonal strip near the top. Run the fall tune-up now and swap it for the spring one when the weather turns.", "[data-sec=strip]"),
+    ("Not sure what's wrong", "Repairs, tune-ups and new systems, each with a line in the words a homeowner uses. “Blowing warm air” beats “refrigerant diagnostics.”", "[data-sec=services]"),
+    ("Shopping for a replacement", "A straight condenser pad, clean line set, new thermostat on the wall. They want to see how you leave a job.", "[data-sec=work]"),
+    ("Sending it in from work", "Name, phone, and the system and symptom. A no-heat form at lunch can be a visit that evening if you've got the room.", "[data-sec=form]")])),
+  ("answer", dict(h="What is the best website design for HVAC companies?", ps=[
+    "The best HVAC website puts repair first in July and January and tune-ups first in spring and fall. It loads quickly on a phone, shows a price for something, names the towns and brands you cover, and has a number you can tap from any part of the page.",
+    "Google uses the phone version of your site to rank it, so design that one first. Give AC repair, heating repair, maintenance and new systems a page each. A person typing “furnace blowing cold air” needs a page about furnaces.",
+    "## Say what a visit is like",
+    "Who's coming, whether they wear boot covers, and that you'll show the bad part before you replace it. Homeowners worry about being sold a new unit they didn't need. A paragraph on how you decide between repair and replacement will hold them longer than any badge."],
+   box=dict(h="Gather these first", li=["Service call price and tune-up price", "Brands you service and brands you sell", "Your license number", "Towns, in the order you like driving to them", "Photos: condenser, furnace, thermostat, your truck", "What members get on your service plan"]))),
+  ("story", dict(site="home", bg="brown", h="Give the service plan its own spot.", lede="Everline is another made-up company, one that runs three trades. Its plan section is worth borrowing.", steps=[
+    ("Spell out the plan", "Two tune-ups a year, who gets scheduled first and what comes off a repair. Put it in a list so people can compare it to paying each time.", "#membership"),
+    ("Keep heating and cooling together", "If you do plumbing or electric as well, HVAC still gets a card with its own list: AC, furnace, heat pump, mini-split.", "#services")])),
+  ("texts", dict(who="Northpoint Air", flip=True, h="After they hit send.", lede="The site sends you the request as a message. Pair it with the [[/software/crm-for-hvac|HVAC CRM]] and it shows up as a customer with a request, so your office can answer from the same screen that holds the schedule.", msgs=[
+    ("wh", "Wednesday, 12:18 PM"), ("us", "Hi Paul, this is Dana at Northpoint Air. You wrote that the furnace runs but blows cold. Andre has room today between 4 and 6."), ("me", "Take it. Unit is from 2009 I think"),
+    ("us", "Thanks, that helps. He'll check the model when he's there."), ("wh", "4:31 PM"), ("us", "Andre is on the way and will be there soon."),
+    ("wh", "6:05 PM"), ("us", "Here are your two options, repair or replace. **View and approve**"), ("me", "Repair for now please")],
+    list=["Equipment age and model go in fields we add for you at setup.", "Sell the plan monthly, quarterly or yearly, and the CRM sends the bill on schedule.", "Busy week coming? See the [[/software/hvac-dispatch-software|dispatch board]]."])),
+ ],
+ faqh="HVAC owners ask us",
+ faq=[
+  ("How much does a HVAC website cost?", "Ours costs $499 once, for a custom design and a contact form. Hosting and your web address are paid directly to those companies. If an agency quotes you a monthly number, ask how much of it is the website and how much is advertising. Our [[/guides/how-much-does-a-website-cost|cost guide]] helps with that."),
+  ("Can I change the site when the season changes?", "Plan for it. We can write the spring and fall versions of your tune-up offer when we build, so the switch is quick. Ask us on the call how changes work after launch."),
+  ("Can customers schedule a tune-up on the website?", "They send a request with the weeks that suit them, and your office picks the day. That keeps a tune-up from landing on the first 100-degree afternoon."),
+  ("Should I list my tune-up price?", "Yes, if it's a flat price. It's the easiest thing on your list to compare, and the shops that hide it lose the people who only wanted to know. Say what's included, and whether a second system costs less."),
+  ("What if I sell only one brand?", "Say that proudly, then add the brands you'll repair. A visitor with some other name on the unit shouldn't have to guess if you'll come out."),
+  ("Do you do web design for HVAC companies that also do commercial?", "Yes. Rooftop units and property managers should get a page apart from homeowners. They ask about maintenance contracts, insurance certificates and roof access."),
+  ("Will I rank first for AC repair?", "Nobody can promise you that. We build each page so Google can read what it's about, and reviews on your free Google Business Profile count for a lot too. The $499 doesn't include an ongoing SEO service.")],
+ more=["/software/crm-for-hvac", "/software/hvac-dispatch-software", "/software/hvac-software", "/web-design/plumber-web-design", "/software/hvac-invoice-software", "/answering/hvac-answering-service"],
+ close=dict(h="Get it built before the weather turns.", p="Give us your tune-up price, your brands and your towns on the short form. We call you, and you can text us install photos from the truck."))

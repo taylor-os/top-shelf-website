@@ -1,0 +1,66 @@
+P = dict(
+ trade="pool", acc="79 214 201", want="crm,phone", phone=True, nav="Pool service answering service",
+ hub="Friday, 3:40 PM, green pool, party tomorrow, and everyone's on a route. Read that call.",
+ title="Pool Service Answering Service for Route Days | Top Shelf",
+ desc="Your techs are on routes and a customer's pool just turned green. An AI takes the call, and the message lands on that pool's record. $198 a month with the CRM.",
+ hero=dict(kind="call", biz="Clearwater Pool Co.",
+  h1="A pool service answering service for green Fridays.",
+  lede="Your techs have their arms in skimmers and nobody's at the desk. An AI receptionist gets it, lets the caller know it's AI, and puts what they said next to that pool's gallons and gate code.",
+  price="**$198 a month** for the CRM and the phone line, with every route tech on it.",
+  takes=[
+   dict(tab="Green on a Friday", when="Friday, 3:40 PM", title="Quinn pool turned green, party tomorrow", lines=[
+     ("ai", "You're talking with Clearwater Pool Co.'s AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "This is Mark Quinn. You were here Tuesday and it was fine, and now I can't see the bottom. It's green."),
+     ("ai", "Thanks, Mark. Can you tell me a little more?"), ("cl", "We had that big rain Wednesday, and I don't think the pump's been coming on. I've got fourteen kids here tomorrow at two."),
+     ("ai", "Tomorrow at two, I'll write that down. Is this the best number?"), ("cl", "Yeah. Call me tonight, any time."), ("ai", "Thank you, Mark. Someone will call you back.")],
+    msg=[("Caller", "Mark Quinn, weekly customer, Allen"), ("Needs", "Pool turned green since Tuesday's clean"), ("Said", "Heavy rain Wednesday. Pump may not be running. Party Saturday at 2"), ("Call back", "Tonight, any time")],
+    next="Dale sees it between stops. It says pump, so he sends Ty with a meter instead of a tech with more chlorine."),
+   dict(tab="Just bought the house", when="12:05 PM", title="New owner, never had a pool", lines=[
+     ("ai", "You're talking with Clearwater Pool Co.'s AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "We closed on a house last week and it came with a pool. I have no idea what I'm doing."),
+     ("ai", "Congratulations on the house. What's your first and last name?"), ("cl", "Joy Kessler, in Celina."),
+     ("ai", "Thanks, Joy. Can you tell me a little more?"), ("cl", "It's got a hot tub, and there's a box in the garage that says salt on it. Somebody should probably just take this over."),
+     ("ai", "I'll pass that on. Is this the best number, and what time is good?"), ("cl", "Yes, lunchtime."), ("ai", "Got it. Someone will call you back.")],
+    msg=[("Caller", "Joy Kessler, new, Celina"), ("Needs", "Weekly service for a house they just bought"), ("Said", "Pool with a hot tub, salt system. Never owned one"), ("Call back", "Lunchtime")],
+    next="That's a weekly customer for as long as she owns the house, and she called while everyone was out."),
+   dict(tab="Gate left open", when="5:20 PM", title="The gate was open and the dog got out", lines=[
+     ("ai", "You're talking with Clearwater Pool Co.'s AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "Your guy left my side gate open and my dog was two streets over when I got home."),
+     ("ai", "I'm sorry that happened. What's your first and last name?"), ("cl", "Paula Avery. The dog's okay. I'm not."),
+     ("ai", "I understand. I'll get this to the team. Is this the best number for you?"), ("cl", "It is, and I'd like the owner to call me."), ("ai", "I'll write that down. When is a good time?"), ("cl", "Tonight."), ("ai", "Thank you, Paula. Someone will call you back.")],
+    msg=[("Caller", "Paula Avery, weekly customer"), ("Needs", "Side gate left open today, dog got out"), ("Said", "Dog is safe. Wants the owner to call"), ("Call back", "Tonight")],
+    next="The AI doesn't argue or promise anything. Dale calls her himself before dinner.")]),
+ body=[
+  ("rows", dict(h="A pool company's phone has its own calendar.", bg="brown", lede="The calls bunch up, and they do it on the days your techs are busiest.", rows=[
+    ("The first warm weekend", "Everybody takes the cover off at once and wants an opening by Saturday. A list with names and water color beats a full voicemail box."),
+    ("The day after a storm", "Leaves, runoff and a tripped timer. Half of it is one-visit work and some of it turns into weekly service."),
+    ("Friday afternoon", "People look at the water because company's coming. If you're going to text one tech one extra stop, you want to know which yard has the party."),
+    ("The first freeze", "Pumps, pipes and a lot of worried questions. The AI won't tell them what to do about it. You can record your own freeze message to play before it answers.")])),
+  ("story", dict(biz="pool", h="How a green pool becomes a weekly customer.", lede="Sherry Vance wasn't a customer. She called at 8:15 in the morning, when the route trucks had already left.", steps=[
+    ("Her pool, in her words", "Green after the storm, in the ground, about 15,000 gallons, salt, gate on the left. Kim answers her by text.", "Inbox"),
+    ("Ty has room after the heater", "Jesse and Amber are on their routes. Ty's on repairs, and he's clear once the Jennings heater is done at one.", "Schedule"),
+    ("One estimate for both", "The cleanup and weekly service go out together, $465. She approves it from her phone.", "Estimates"),
+    ("Now she has a record", "Gallons, salt or chlorine, which side the gate's on, the code, and when the dog's inside. Setup includes adding those fields, and whoever drives there next has them.", "Customers")])),
+  ("texts", dict(who="Clearwater Pool Co.", h="Quinn's pool, Friday night to Saturday noon.", lede="Dale calls Mark first. The texts after that stay on the Quinn record.", flip=True, msgs=[
+    ("wh", "Friday, 5:55 PM"), ("us", "Mark, Dale at Clearwater. Good talking to you. Ty will be there at 7:30 tomorrow to look at that pump and treat the water. Can the dog stay inside?"), ("me", "Sure. Is it going to be ready by 2?"),
+    ("us", "I can't promise you clear water by then. We'll know more once the pump's running and he's tested it."), ("wh", "Saturday, 7:21 AM"), ("us", "Ty is on the way and will be there soon."),
+    ("wh", "Saturday, 8:40 AM"), ("us", "It was the timer, not the pump. It's running now and he's treated it. Please keep the kids out until I text you a good reading."), ("me", "Will do. Thank you for coming on a Saturday")])),
+  ("answer", dict(h="Is an AI receptionist a good fit for pool service?", ps=[
+    "It's a good fit for a company where the owner still runs a route. You can't answer with wet hands, and the people calling are mostly fine with a call back that evening.",
+    "It's a poor fit if you sell remodels and new builds, where one caller could be your whole spring and should hear a person. For those, put your salesperson's cell on the first key of the phone menu and let the AI have the rest.",
+    "## What it won't say",
+    "It won't tell someone how much shock to add or if the water's safe to swim in. It also won't promise that a tech can come today."],
+   box=dict(h="Where the message goes", li=["On the pool's record, if they're a customer", "On a new record, if they aren't", "Into your requests, for the office", "Onto the call-back list", "To the phones of the people you chose"]))),
+  ("calc", dict(k="calls", calls=70, mins=3, people=5, bg="slate", h="Try July, then try January.", lede="Your calls aren't even through the year. The $198 stays put, and only the minutes past 250 move.")),
+ ],
+ faqh="Pool company questions",
+ faq=[
+  ("How much is an answering service for pool service?", "$198 a month for up to 10 people, for the CRM and the line. You get 250 AI minutes, which covers something like 80 short calls, and it's 10¢ a minute past that. There's no contract to carry through the winter."),
+  ("Does it know which pool is calling?", "If the number's already on a customer, the call goes on that customer's record with the gate code and past visits. If it's a new number, it starts a new record."),
+  ("Do you have a version made for pool companies?", "We set the CRM up for pool service at the same $99, with fields for gallons, salt, gate side and the dog. The sample on this page shows how it could look."),
+  ("Will it build my weekly routes?", "No. It doesn't plan routes or map them, and weekly stops don't add themselves to the schedule. If you have routing software you like, keep it."),
+  ("Can it bill for weekly service?", "Yes. Turn on plans and the monthly bill goes out on schedule, or their saved card gets charged. Repairs go on their own invoice."),
+  ("Can my techs see messages on their phones?", "Techs open it in their phone's browser and see their own stops. Alerts go to the people you name."),
+  ("What if I'd rather have voicemail?", "Then turn the AI off. Voicemails come with a written copy you can read between stops, and you can [[/business-phone/missed-call-text-back|text back the callers you miss]]. The line's the same $99, with 2,000 talk minutes.")],
+ more=["/business-phone/missed-call-text-back", "/software/home-service-crm", "/business-phone/ai-receptionist-for-small-business", "/business-phone/answering-service-cost", "/answering/answering-service-for-plumbers", "/business-phone/business-phone-line"],
+ close=dict(h="Be the pool company that picked up.", p="Tell us how many routes you run. We'll load your customers, [[/phone.html|set up the line]] and send you a demo before pool season."))

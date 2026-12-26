@@ -9,18 +9,18 @@ P = dict(
   price="**$198 a month**: the $99 CRM plus a $99 phone line for the whole team.",
   takes=[
    dict(tab="No heat, 9:47 PM", when="9:47 PM", title="No heat upstairs, two kids at home", lines=[
-     ("ai", "You're talking with Northpoint Air's AI assistant. I can take your details so someone can call you back. How can I help?"), ("cl", "My heat pump's blowing cold air upstairs and it's thirty out. Been that way since six, and I've got two kids here."),
+     ("ai", "You're talking with Northpoint Air's AI assistant. Tell me what's going on and I'll get it to the team."), ("cl", "My heat pump's blowing cold air upstairs and it's thirty out. Been that way since six, and I've got two kids here."),
      ("ai", "I'm sorry, that's a cold night. Can I get your first and last name?"), ("cl", "Denise Rowland. It's a Trane, maybe nine years old, if that helps."),
      ("ai", "It does, I'll pass that on. Is this the best number to call you back?"), ("cl", "Yes."), ("ai", "And when is a good time?"), ("cl", "Tonight, or first thing in the morning."), ("ai", "Thank you, Denise. Someone will call you back.")],
     msg=[("Caller", "Denise Rowland, (469) 555-0163"), ("Needs", "Heat pump blowing cold air upstairs since 6 PM"), ("Said", "Trane, about 9 years old. Two kids at home"), ("Call back", "Tonight or first thing")],
     next="The on-call tech gets an alert by text at 9:49 PM, and a call-back task is waiting for the office."),
    dict(tab="Tune-up", when="12:20 PM", title="Fall tune-up, two systems", lines=[
-     ("ai", "You're talking with Northpoint Air's AI assistant. I can take your details so someone can call you back. How can I help?"), ("cl", "It's time for my yearly tune-up. I've got two units, and the upstairs one's gotten loud."), ("ai", "Got it, two systems, and the upstairs one is loud. What's your name?"), ("cl", "Sam Okafor. You were out here in the spring."),
+     ("ai", "You're talking with Northpoint Air's AI assistant. Tell me what's going on and I'll get it to the team."), ("cl", "It's time for my yearly tune-up. I've got two units, and the upstairs one's gotten loud."), ("ai", "Got it, two systems, and the upstairs one is loud. What's your name?"), ("cl", "Sam Okafor. You were out here in the spring."),
      ("ai", "Thanks, Sam. Is this the best number for you?"), ("cl", "Yep."), ("ai", "What's a good time to call back?"), ("cl", "Mornings. Tuesday or Thursday's best for the visit too."), ("ai", "I'll pass that along. Someone will call you back.")],
     msg=[("Caller", "Sam Okafor, already a customer"), ("Needs", "Fall tune-up on two systems"), ("Said", "Upstairs unit has gotten loud"), ("Call back", "Mornings. Tuesday or Thursday for the visit")],
     next="It's on Sam's record, under last spring's visit. Dana picks a slot and calls him."),
    dict(tab="Replacement quote", when="5:15 PM", title="Wants a price on a new system", lines=[
-     ("ai", "You're talking with Northpoint Air's AI assistant. I can take your details so someone can call you back. How can I help?"), ("cl", "How much for a new AC?"), ("ai", "Someone will go over that with you on the call back. Can you tell me a little about the house and the unit?"), ("cl", "About 2,100 square feet. The unit's from 2008 and it's barely running."),
+     ("ai", "You're talking with Northpoint Air's AI assistant. Tell me what's going on and I'll get it to the team."), ("cl", "How much for a new AC?"), ("ai", "Someone will go over that with you on the call back. Can you tell me a little about the house and the unit?"), ("cl", "About 2,100 square feet. The unit's from 2008 and it's barely running."),
      ("ai", "Thanks. What's your first and last name?"), ("cl", "Kevin Park."), ("ai", "And a good time to reach you, at this number?"), ("cl", "This number, after five."), ("ai", "Thank you, Kevin. Someone will call you back.")],
     msg=[("Caller", "Kevin Park, new"), ("Needs", "Price on a replacement AC"), ("Said", "2,100 sq ft, unit from 2008, barely running"), ("Call back", "After 5 PM")],
     next="Kevin is now a customer record with a request on it, so tomorrow's rush doesn't bury him.")]),

@@ -1,0 +1,71 @@
+P = dict(
+ trade="restaurant", acc="236 128 88", want="crm,phone", phone=True, nav="Restaurant answering service",
+ hub="It can't book a table or take an order. Here's who should buy it anyway, with three sample calls.",
+ title="Restaurant Answering Service: Good for Catering, Not Tables | Top Shelf",
+ desc="Our AI answers the restaurant phone and takes messages. It doesn't book tables or take orders. See which restaurants it suits, and which should buy something else.",
+ hero=dict(kind="call", biz="Ember & Oak",
+  h1="A restaurant answering service that owns up to its limits.",
+  lede="While you're plating, an AI receptionist answers, tells callers what it is and takes the message. It can't reserve a table or ring up an order. It's for catering, private parties and the regular who needs the owner.",
+  price="**$198 a month** with the CRM, for up to 10 people.",
+  takes=[
+   dict(tab="Catering", when="11:50 AM", title="Office lunch for 40", lines=[
+     ("ai", "You're talking with Ember & Oak's AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "Do you cater? I need lunch for forty on the fourteenth. It's a training day at our office."),
+     ("ai", "I'll get that to the right person. What's your first and last name?"), ("cl", "Monica Dufresne, with Lakeview Dental."),
+     ("ai", "Thanks, Monica. Can you tell me a little more?"), ("cl", "Six vegetarians and one shellfish allergy. We'd need it dropped off by eleven thirty."),
+     ("ai", "I've got that. Is this the best number, and when should someone call?"), ("cl", "Yes, before three. I have to turn in a number today."), ("ai", "Before three. Someone will call you back.")],
+    msg=[("Caller", "Monica Dufresne, Lakeview Dental"), ("Needs", "Catered lunch for 40 on the 14th"), ("Said", "6 vegetarian, 1 shellfish allergy. Drop off by 11:30"), ("Call back", "Before 3 PM today")],
+    next="It came in at the top of lunch. Elena sees it at 2:15 with the headcount and the deadline, and she has 45 minutes."),
+   dict(tab="Table tonight", when="Friday, 6:50 PM", title="Six people, tonight", lines=[
+     ("ai", "You're talking with Ember & Oak's AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "Hi, can I get a table for six at eight?"),
+     ("ai", "I can't book a table on this call, but I can get a message to the team. What's your name?"), ("cl", "Owen Tate. So you don't know if there's room?"),
+     ("ai", "I don't. Someone at the restaurant will. Is this the best number?"), ("cl", "It is. I need to know pretty quick, though."), ("ai", "I'll tell them. Someone will call you back.")],
+    msg=[("Caller", "Owen Tate"), ("Needs", "Table for 6 at 8:00 tonight"), ("Said", "Needs to know quickly"), ("Call back", "Right away")],
+    next="If the host can call him in five minutes, fine. If most of your calls sound like Owen's, buy a reservation system."),
+   dict(tab="A regular", when="10:15 AM", title="Thursday regular, bad night", lines=[
+     ("ai", "You're talking with Ember & Oak's AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "It's Bill Sorensen. We're in there nearly every Thursday. Last night my ribeye came out cold and nobody came back to the table."),
+     ("ai", "I'm sorry to hear that, Bill. I'll make sure the team gets this."), ("cl", "I'm not after a free dinner. I just figured Elena would want to know before I say anything online."),
+     ("ai", "I'll write that down. Is this the best number for you?"), ("cl", "Yep. I'm around all morning."), ("ai", "Thank you, Bill. Someone will call you back.")],
+    msg=[("Caller", "Bill Sorensen, regular"), ("Needs", "Wants Elena to know about last night"), ("Said", "Cold ribeye, no one came back. Not asking for a refund"), ("Call back", "This morning")],
+    next="Elena calls him at 10:30. He's told her, and he still hasn't told Google.")]),
+ body=[
+  ("pick", dict(h="Three kinds of restaurant phone AI. Buy the right one.", bg="slate", pick=[
+    dict(h="Get a reservation AI if", price="Look for one that works with your booking system", p="Most of your calls are about tables. Those tools can see the book and fill a seat while the caller's on the line. Ours can't."),
+    dict(h="Get an ordering AI if", price="Look for one that talks to your register", p="You live on takeout and Friday night is a line of phone orders. You need the ticket in the kitchen, and a message won't do that."),
+    dict(us=True, h="Look at ours if", price="$198 a month, CRM included", p="Tables and orders already happen online, and your phone is for catering, private parties, vendors and people who want the owner.")])),
+  ("answer", dict(h="Can the AI take a reservation?", ps=[
+    "No. It takes a name, what they want, a number and a time to call. Then a person has to call back.",
+    "You can soften this. Put your online booking link on your website and in your Google listing, and say in the greeting that tables are booked there.",
+    "Give it your hours too, so it has them when somebody asks if you're open Sunday.",
+    "## What is the best AI answering service for restaurants?",
+    "For a dining room that fills by phone, one built for reservations. For takeout, one that takes orders and sends them to the kitchen. We make neither one."],
+   box=dict(h="Calls it handles fine", li=["Catering for an office or a wedding", "Asking about the private room", "\"Did I leave my glasses there?\"", "The linen company running late", "Someone asking if you're hiring", "A regular who wants to talk to the owner"]))),
+  ("rows", dict(h="One catering order can be worth more than a dinner rush.", bg="brown", lede="It always seems to come at 12:10, when no one can take it. We set the CRM up for restaurants at the same $99, so the order has somewhere to go.", rows=[
+    ("Price it", "Send an estimate with a drop-off version and a staffed version. She picks one from her phone."),
+    ("Hold the date", "Text a link for the deposit. You know the fourteenth is real before you order the brisket."),
+    ("Put it on the schedule", "Prep, load and drop-off can be separate visits on the same job, each with a name on it."),
+    ("Bill the office", "Send the invoice by email or text with a link to pay by card. If it goes overdue, one reminder goes out."),
+    ("Remember what they ate", "Allergies, headcount and what came back untouched go in the notes."),
+    ("Ask for the review", "Monica gets your review link with one tap, while the office is still talking about lunch.")])),
+  ("texts", dict(who="Ember & Oak", h="From 11:50 to booked, by text.", lede="Elena called Monica at 2:20. The rest took five messages.", msgs=[
+    ("wh", "Tuesday, 2:41 PM"), ("us", "Hi Monica, Elena at Ember & Oak. Here's lunch for 40, with six vegetarian and nothing near shellfish. **View and approve**"), ("me", "This is great. Can we add iced tea?"),
+    ("us", "Added. To hold the 14th, the deposit is here. **Pay deposit**"), ("me", "Paid!"), ("wh", "The 13th, 6:00 PM"), ("us", "A reminder that we're bringing lunch tomorrow at 11:30. Reply here if anything has changed."), ("me", "Make it 42 please")])),
+  ("story", dict(site="restaurant", h="Stop the calls you never needed.", bg="blue", lede="People call about hours they couldn't find. This is a sample site. Ours are $499, one time, and you own it.", steps=[
+    ("Hours where they land", "Dinner nights and the bar's late hours are on the first screen. Nobody has to call to ask about Sunday.", ".hero__hours"),
+    ("The menu, with prices", "It's real text on the page, so nobody pinches at a blurry PDF.", ".dish"),
+    ("Private events get their own spot", "A party of thirty shouldn't have to hunt. The form comes to you as a request, and you call them.", "main > section:nth-of-type(7)")])),
+  ("calc", dict(k="calls", calls=130, mins=2, people=7, h="Restaurants get a lot of short calls.", lede="A part of a minute counts as a whole one, so we started this at two.")),
+ ],
+ faqh="Owners and managers ask",
+ faq=[
+  ("How much does it cost to have an answering service at a restaurant?", "Ours is $198 a month: $99 for the CRM and $99 for the phone line, with 250 AI minutes. Extra AI time is 10¢ a minute. Reservation and ordering tools set their own prices."),
+  ("Is restaurant AI phone answering any good on a loud Friday?", "Your dining room noise doesn't matter, since the AI picks up in place of your host. The caller's own noise can trip it up, so check the messages after your first weekend."),
+  ("What is the 30/30/30 rule for restaurants?", "It's a budgeting rule of thumb. About equal shares of sales go to food, labor and overhead, and what's left is profit. A phone bill goes in overhead."),
+  ("Do answering services still exist for restaurants?", "Yes, with people or with AI, and some are made only for restaurants. If you need tables booked at midnight, start with those."),
+  ("Can callers press a key for the host stand?", "Yes. Set up a menu, like 1 for the host and 2 for catering. The AI can take the calls nobody gets to."),
+  ("Do I have to use the CRM?", "Yes, the phone line only comes with it. If you'd only use it for messages, it's probably not worth $198. If you cater, [[/crm.html|look at the CRM]] first."),
+  ("Can I just buy the website?", "Yes. It's $499 on its own. Start on the [[/web-design/restaurant-web-design|restaurant website page]].")],
+ more=["/web-design/restaurant-web-design", "/business-phone/ai-answering-service", "/business-phone/missed-call-text-back", "/business-phone/answering-service-for-small-business", "/business-phone/ai-receptionist-cost", "/web-design/affordable-website-design"],
+ close=dict(h="Tell us what your phone rings about.", p="If it's mostly tables, we'll say so and save you the money. If it's catering and private parties, we'll set it up and send you a demo."))

@@ -12,7 +12,7 @@ only = [a.strip("/").split("/")[-1] for a in sys.argv[1:]]
 bad = []
 BAN = {
     r"[–—]": "dash", r"(?i)\b(911|emergency|emergencies)\b": "emergency calls are never mentioned", r"(?i)coming soon": "coming soon",
-    r"(?i)\b(seamless|robust|leverage|elevate|unlock|empower|streamline|game.?chang|cutting.edge|effortless|supercharge|revolutioni[sz]e|landscape|delve|hassle|peace of mind|one.stop)": "sales word",
+    r"(?i)\b(seamless|robust|leverage|elevate|unlock(?!ed)|empower|streamline|game.?chang|cutting.edge|effortless|supercharge|revolutioni[sz]e|landscape|delve|hassle|peace of mind|one.stop)": "sales word",
     r"(?i)not just [^.]{3,60}(but|it's)": "not just X but Y", r"(?i)\bmissed? (the|a) leak\b": "say gap", r"(?i)signature plan": "signature plan",
     r"(?i)(guarantee|guaranteed) (rank|first|#1|result)": "promise", r"(?i)\bour (customers|clients) (say|love|save|report)": "customer result",
     r"(?i)AI (receptionist )?(books|booked|schedules) (the|your|a|an|jobs|appointments)": "the phone AI takes messages, it doesn't book",

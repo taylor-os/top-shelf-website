@@ -1,0 +1,51 @@
+P = dict(
+ trade="plumbing", acc="222 146 98", want="crm", nav="Plumbing CRM",
+ hub="Tank age, shut-off location and old photos on the record, and a leak call followed until it's booked.",
+ title="Plumbing CRM That Knows How Old the Water Heater Is | Top Shelf",
+ desc="A plumbing CRM with tank age, shut-offs, photos and every past visit on one record, plus follow-up on new callers until they book. $99 a month, up to 10 people.",
+ hero=dict(kind="app", biz="plumbing", tab="Customers",
+  h1="A plumbing CRM that knows where the shut-off is.",
+  lede="Pull up Pat Sullivan and you'll see a 40 gallon gas heater from 2014, the valve on the left side of the garage, and four photos from August. Your plumber sees the same thing in the truck.",
+  price="**$99 a month** for up to 10 people, apprentices and office included."),
+ body=[
+  ("answer", dict(h="What does a plumbing company need a CRM for?", ps=[
+    "Two things. Remembering houses, and not losing the people who called. A plumbing CRM keeps one record per customer with their addresses, their fixtures, the photos, what you quoted and what they paid. New callers go on a list that stays put until somebody deals with them.",
+    "Water doesn't wait. If you don't call back, the next plumber on the search page does. The customers you already have are quieter. They'll forget who put in the disposal unless you remind them.",
+    "## Do you really need one in 2026?",
+    "If you're one truck and you know every house by heart, a notebook still works. You need a CRM when a second plumber starts showing up at houses he's never seen, or when you find a sticky note with a phone number on it from three weeks ago."],
+   box=dict(h="Worth writing down at every house", li=["Water heater size, fuel and year", "Where the main shut-off is, and whether it turns", "Pipe material you ran into", "Cleanout location", "Gate code and which door", "Photos from before and after"]))),
+  ("story", dict(biz="plumbing", h="A 10:52 PM leak and the workday after it.", lede="Copperline is made up. The way a lead slips away at night isn't.", steps=[
+    ("Teresa has water under the sink", "She shut the valve and it slowed to a drip. Her message has the street, what she's done so far, and that she wants a call before 8. Maria answers by text at 7:32 with a time.", "Inbox"),
+    ("Kelsey checks the next house", "She's going to Pat Sullivan's for a toilet that runs all night. The record says the tank in his garage is from 2014, so she'll have a look at that while she's there.", "Customers"),
+    ("Brenda is still thinking it over", "Her 50 gallon replacement was quoted at $2,180 on Friday. No answer by Monday, so a follow-up went out on its own.", "Estimates"),
+    ("The good ones say so in public", "Alan wrote that Ruben walked him through two options before touching anything. Asking for a review takes one tap from the finished job.", "Reviews")])),
+  ("steps", dict(h="How a new caller gets followed until they book.", bg="slate", steps=[
+    ("It lands on one list", "A form on your website, a call you type in, or a message from the phone line all become a request. They sit together until someone books them or closes them out."),
+    ("Somebody owns the call back", "Give it to a person as a task with a time. It shows on their Today screen, and it's still there tomorrow if they skip it."),
+    ("The quote gets chased", "Three days with no answer and one follow-up goes out with the link. Reports show how many estimates you win, and which source the callers came from.")])),
+  ("texts", dict(who="Copperline Plumbing", flip=True, h="Your slow week is sitting in your old tanks.", lede="Tag every customer whose water heater is past ten years. When the calendar thins out, text the whole tag at once.", msgs=[
+    ("wh", "A quiet Monday"), ("us", "Hi Pat, it's Copperline Plumbing. Your water heater is over ten years old. Want us to look it over before it lets go? Reply and we'll set a time."), ("me", "It's been popping lately. Should I worry?"),
+    ("us", "Usually that's sediment in the bottom. Ruben can check it Thursday between 10:00 and 12:00."), ("me", "Do it"),
+    ("wh", "Wednesday"), ("us", "Hi Pat, Copperline Plumbing here. Your visit is tomorrow, Thursday, between 10:00 and 12:00. Reply here if you need to change it."),
+    ("wh", "Thursday"), ("us", "Hi Pat, Ruben from Copperline Plumbing is on the way and will be there soon.")],
+    list=["Up to 1,000 customers in one send, or only the ones with a tag.", "Every reply opens in that customer's thread, so the person answering can see the tank's age."])),
+  ("rows", dict(h="Built around the way plumbers get called.", lede="We start you with a plumbing price list, checklist and inspection form, then change what doesn't fit.", rows=[
+    ("The call-out fee, said once", "Put it on your price list so the office and the plumber quote the same number. How it shows on the bill is on our [[/software/plumbing-invoice-software|plumbing invoice]] page."),
+    ("Photos that settle arguments", "Before and after shots stay with the job. When someone says the cabinet was dry before you came, you can look."),
+    ("Landlords with nine addresses", "One customer, many houses, each with its own notes. The tenant's gate code doesn't get mixed up with the owner's."),
+    ("Calls at 11 PM", "A phone line in the same app can take the message for you. See [[/answering/answering-service-for-plumbers|how those calls sound]]."),
+    ("Drain cleaning next to repipes", "A repipe can hold several visits under one job while the drain truck runs five short ones."),
+    ("The van's parts", "Keep a stock list for each truck, with a low-stock list for wax rings, flappers and supply lines.")])),
+  ("calc", dict(h="Two plumbers or ten, one price.", lede="Nobody has to share a login to save money.", people=4)),
+ ],
+ faq=[
+  ("What CRM do plumbers use?", "Usually one that's part of field service software, like Housecall Pro, Jobber or ServiceTitan. A plain sales CRM has no truck schedule in it. Top Shelf is our own, made for shops of 1 to 25 people. We put two of the others [[/alternatives/housecall-pro-vs-jobber|next to ours, with prices]]."),
+  ("What are the top 3 CRM tools for a plumber?", "We sell one, so take this with that in mind. Look at ServiceTitan if you're big and growing, Housecall Pro if you want van GPS or QuickBooks sync, and Top Shelf if you want one flat price and somebody to set it up for you."),
+  ("How much does plumbing CRM software cost?", "Ours is $99 a month for 1 to 10 people and $199 for 11 to 25. Setup is free and there's no contract. When you compare, price it for your whole crew, since some companies charge more as you add users."),
+  ("Can ChatGPT build me a CRM?", "It can help you make a decent spreadsheet, or even a small app. Then you're the one keeping it running, backing it up, locking down your customers' addresses and gate codes, and getting a number approved for business texting. Most plumbers would rather be plumbing."),
+  ("Can it store water heater age and model?", "Yes. During setup we add the fields you want to the customer's record, like tank size, fuel, year, serial number and shut-off location. Your crew fills them in as they go."),
+  ("Can I bring in my old customer list?", "Yes. Send a spreadsheet or whatever your current software will export. We load it free. If you ever leave, your data goes with you at no charge."),
+  ("Can it text customers when we're coming?", "Yes. They get a reminder the day before, and an on-my-way text when the plumber taps the button. They can text you back in the same thread."),
+  ("Will it follow up on estimates for me?", "Yes. If a customer hasn't answered in three days, one follow-up goes out with the estimate link. After that it's on your list of open estimates, and a phone call usually does more.")],
+ more=["/software/plumbing-invoice-software", "/answering/answering-service-for-plumbers", "/web-design/plumber-web-design", "/software/home-service-crm", "/alternatives/housecall-pro-vs-jobber", "/business-phone/missed-call-text-back"],
+ close=dict(h="Start with the last ten houses you worked.", p="Tell us what you wish you'd written down at each one. We'll call, then send a demo with those spots on the record."))

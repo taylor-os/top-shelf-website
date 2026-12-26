@@ -44,7 +44,7 @@ def test_page(f):
     kinds = {x["@type"]: x for x in ld["@graph"]}
     assert "BreadcrumbList" in kinds
     if f.stem != "index":
-        assert len(kinds["FAQPage"]["mainEntity"]) == s.count('class="h-qa') >= 6
+        assert len(kinds["FAQPage"]["mainEntity"]) == len(re.findall(r'class="h-qa[ "]', s)) >= 6
         inner = set(re.findall(r'href="(/(?:%s)/[a-z0-9-]+)"' % "|".join(FOLDERS), s.split("<main")[1].split("</main>")[0]))
         assert len(inner) >= 8, f"only {len(inner)} links to other search pages"
     assert "**" not in s and "[[" not in s.split("<main")[1].split("</main>")[0]

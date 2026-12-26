@@ -1,0 +1,57 @@
+P = dict(
+ acc="110 200 225", want="crm,phone", phone=True, nav="AI receptionist cost",
+ hub="Three calls with their minutes counted, four monthly totals, and three other companies' AI prices.",
+ title="AI Receptionist Cost: $198 a Month, Every Minute Counted | Top Shelf",
+ desc="See what each call costs. 250 AI minutes are in the $99 phone line, then 10¢ a minute. Totals at 40 to 300 calls, plus what Quo, Nextiva and RingCentral charge.",
+ hero=dict(kind="call", biz="Northpoint Air",
+  h1="AI receptionist cost, one phone call at a time.",
+  lede="AI is sold by the minute, so look at real call lengths. Read these three, then check what each one takes from your 250 included minutes.",
+  price="**$198 a month to start**: $99 CRM, $99 line, 250 AI minutes in it.",
+  takes=[
+   dict(tab="Short: 2 minutes", when="10:20 AM", title="Moving a visit", lines=[
+     ("ai", "You're talking with Northpoint Air's AI assistant. I can take your details so someone can call you back. How can I help?"), ("cl", "Hey, this is Hal Jennings. I need to move my tune-up. Something came up at work."), ("ai", "Thanks, Hal. I'll let the office know. Is this number good for a call back?"), ("cl", "Yeah."), ("ai", "When would you like them to call?"), ("cl", "After lunch is fine."), ("ai", "I'll pass that along. Someone will call you back.")],
+    msg=[("Caller", "Hal Jennings, customer"), ("Needs", "Move his tune-up"), ("Length", "1 min 20 sec"), ("Counts as", "2 AI minutes")], next="2 of your 250. If you'd already used them all, this call would cost 20¢."),
+   dict(tab="Typical: 3 minutes", when="6:15 PM", title="AC quit on a new customer", lines=[
+     ("ai", "You're talking with Northpoint Air's AI assistant. I can take your details so someone can call you back. How can I help?"), ("cl", "Our AC died about an hour ago. The fan outside isn't spinning."), ("ai", "I'm sorry to hear that. What's your first and last name?"), ("cl", "Bethany Cruz. C, R, U, Z."), ("ai", "Thanks, Bethany. Is there anything else they should know?"),
+     ("cl", "It hums. The unit's behind a locked gate, so somebody has to be here."), ("ai", "I have that. Is this the best number?"), ("cl", "Yes, and call any time tonight."), ("ai", "Thank you. Someone will call you back.")],
+    msg=[("Caller", "Bethany Cruz, new"), ("Needs", "AC out, outdoor fan not spinning, humming"), ("Length", "2 min 45 sec"), ("Counts as", "3 AI minutes")], next="3 of your 250, for a new customer who'd have called the next company."),
+   dict(tab="Chatty: 5 minutes", when="1:50 PM", title="The whole history of a thermostat", lines=[
+     ("ai", "You're talking with Northpoint Air's AI assistant. I can take your details so someone can call you back. How can I help?"), ("cl", "Well, it started when my son put in one of those smart thermostats."), ("ai", "Okay. What is it doing now?"), ("cl", "It says 72, but it's never 72. My husband says it's the ducts. I say it's the thermostat. We've had this fight since October."),
+     ("ai", "I'll write down both. What's your name?"), ("cl", "Lorna Pike. P, I, K, E. My husband's Ed, but don't ask for Ed."), ("ai", "I'll note that. Is this the right number, Lorna?"), ("cl", "It is. Mornings, before I go to water aerobics at ten."), ("ai", "Thank you, Lorna. Someone will call you back.")],
+    msg=[("Caller", "Lorna Pike. Ask for Lorna"), ("Needs", "House never matches the thermostat"), ("Length", "4 min 30 sec"), ("Counts as", "5 AI minutes")], next="5 of your 250. Past your included minutes, all of Lorna's story would cost 50¢.")]),
+ body=[
+  ("calc", dict(k="calls", calls=110, mins=3, people=3, h="Set your calls and watch the total.", lede="Start with the calls you miss, since those are the ones the AI would take.")),
+  ("answer", dict(h="How much does an AI receptionist cost?", ps=[
+    "Ours is $198 a month for a team of up to 10. That's a $99 phone line with 250 AI minutes in it, and the $99 CRM the messages land in. Past 250, each AI minute is 10¢. There's no setup fee.",
+    "Our example of a busy month: 1,200 talk minutes, 2,300 texts and 300 AI minutes. The line comes to $113.50. That's $99, plus $5 for the calls, $4.50 for the texts and $5 for the AI. Add the CRM and you'd pay $212.50.",
+    "## Is an AI receptionist worth it?",
+    "Take the profit on one average job. If it's over $198, one saved call a month covers everything, CRM included. If you can't name a call you lost last month, wait. Read [[/business-phone/ai-receptionist-for-small-business|a few whole calls]] first and see if you'd be happy to have it speak for you."],
+   box=dict(h="What $198 covers", li=["250 AI minutes, about 80 three-minute calls", "1,000 talk minutes for your team", "2,000 texts", "The CRM for up to 10 people", "Setup, number move and texting registration", "Summary, call-back task and alerts on every AI call"]))),
+  ("table", dict(h="Four months, split into parts.", lede="All at three minutes a call, for up to 10 people.", us=4,
+   cols=["AI minutes", "CRM", "Line", "Extra AI", "Total"],
+   rows=[["40 AI calls", "120", "$99", "$99", "$0", "$198"], ["80 AI calls", "240", "$99", "$99", "$0", "$198"], ["150 AI calls", "450", "$99", "$99", "$20", "$218"], ["300 AI calls", "900", "$99", "$99", "$65", "$263"]],
+   note="You pass the included time on your 84th three-minute call. After that, each three-minute call adds 30¢.")),
+  ("rows", dict(h="Small print that moves the number.", rows=[
+    ("Minutes round up", "61 seconds counts as two minutes. Lots of quick calls use up time faster than you'd guess."),
+    ("Nothing rolls over", "A quiet April doesn't give you a bigger May."),
+    ("Unused AI time isn't wasted", "Each AI minute you don't use covers 4 more talk minutes for your team that month."),
+    ("You can turn it off", "Without the AI, the $99 line includes 2,000 talk minutes. You could switch it on only for the busy season.")])),
+  ("table", dict(h="What three phone companies charge for AI.", lede="This is for 80 AI calls of about three minutes, on top of their per-person phone plan. Prices read December 25, 2026.", us=3, bg="blue",
+   cols=["Quo", "Nextiva", "RingCentral", "Top Shelf"],
+   rows=[["AI you buy", "100 calls for $49", "100 calls for $100", "100 minutes for $39", "250 minutes, in the $99 line"],
+         ["Past that", "65¢ a call", "99¢ a call", "50¢ a minute", "10¢ a minute"],
+         ["AI cost for these 80 calls", "$49", "$100", "$109", "$0 extra"],
+         ["What else you'd need", "A phone plan for each person", "A phone plan for each person", "A phone plan for each person", "Our CRM, $99 a month"]],
+   note="Top Shelf is our own product. RingCentral's $109 is the $39 pack plus 140 minutes at 50¢. We compared the bundle sizes shown here, so check their sites for others. The phone plans are priced on [[/alternatives/ringcentral-alternatives|RingCentral alternatives]].",
+   src=[("Quo pricing", "https://www.quo.com/pricing"), ("Nextiva pricing", "https://www.nextiva.com/products/pricing.html"), ("RingCentral AI Receptionist pricing", "https://www.ringcentral.com/pricing/ai-receptionist")])),
+ ],
+ faq=[
+  ("What is the cheapest AI receptionist?", "There are cheaper ones than ours if you only want the AI. Before you pick by price, look at how many minutes or calls you get, and what the next one costs. A low monthly fee with a small bundle can pass us in a busy week."),
+  ("Is there a setup fee?", "No. We set up the greeting with you, move your number and load your customer list at no charge."),
+  ("Do I pay per person?", "Not for the line. The CRM is $99 for 1 to 10 people and $199 for 11 to 25, so a team of 12 with 80 AI calls pays $298."),
+  ("What if calls run longer than three minutes?", "80 calls at five minutes is 400 AI minutes. That's 150 over, or $15, for $213 in all."),
+  ("Can I cap what I spend?", "You can see your usage on a page in the app. If a month gets away from you, set the AI to nights only or turn it off."),
+  ("Is an AI receptionist cheaper than a live answering service?", "It can be, and it's also a different thing for your customer to talk to. [[/business-phone/answering-service-cost|Answering service cost]] shows how to line the two bills up."),
+  ("Why do I need the CRM?", "That's where the message goes: on the customer's record, with a task to call back. We don't sell the line separately. [[/pricing.html|All our prices]] are on one page.")],
+ more=["/business-phone/answering-service-cost", "/business-phone/ai-receptionist-for-small-business", "/alternatives/ringcentral-alternatives", "/business-phone/ai-answering-service", "/business-phone/small-business-phone-system", "/answering/hvac-answering-service"],
+ close=dict(h="Get a number for your shop.", p="Tell us how many calls you miss and how many people you have. You'll get one total, with the extra minutes figured in, before you agree to anything."))

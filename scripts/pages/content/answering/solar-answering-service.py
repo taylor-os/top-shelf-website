@@ -1,0 +1,68 @@
+P = dict(
+ trade="solar", acc="255 194 74", want="crm,phone", phone=True, nav="Solar answering service",
+ hub="Own or rent, roof age and power bill, in the caller's words. Plus how to work out what a lead costs you.",
+ title="Solar Answering Service: Tell Buyers From Browsers | Top Shelf",
+ desc="Someone finally calls about solar at 7:20 PM. An AI answers and writes down the roof, the power bill and whether they own the home. See the lead it leaves you.",
+ hero=dict(kind="call", biz="Sunfield Solar",
+  h1="A solar answering service for calls you already paid for.",
+  lede="Homeowners look at the electric bill after dinner, and that's when they call. An AI receptionist picks up, says that it's one, and leaves you a lead you can size up before you dial.",
+  price="**$198 a month**, CRM and phone line together. Surveyors, sales and installers all included, up to 10.",
+  takes=[
+   dict(tab="Ready homeowner", when="7:20 PM", title="Owns the home, $410 summer bill", lines=[
+     ("ai", "You're talking with Sunfield Solar's AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "I want a quote on solar. My electric bill was four hundred and ten dollars in August and I'm done with it."),
+     ("ai", "I can see why you called. What's your first and last name?"), ("cl", "Howard Lin."),
+     ("ai", "Thanks, Howard. Can you tell me a little more?"), ("cl", "It's ours, in Prosper. Regular shingles, roof's six years old. I'd want to know about a battery too."),
+     ("ai", "I've got all that. Is this the best number, and when's a good time?"), ("cl", "Yes, after five."), ("ai", "After five. Someone will call you back.")],
+    msg=[("Caller", "Howard Lin, new"), ("Needs", "Solar quote, asked about a battery"), ("Said", "Owns in Prosper. Shingle roof, 6 years old. $410 August bill"), ("Call back", "After 5 PM")],
+    next="Own, roof and bill in one line. Theo skips the qualifying and calls to set the survey."),
+   dict(tab="Just curious", when="1:05 PM", title="Heard panels were free", lines=[
+     ("ai", "You're talking with Sunfield Solar's AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "I saw a thing online about getting panels for free. Is that you guys?"),
+     ("ai", "Someone can talk through how it works with you. What's your first and last name?"), ("cl", "Trish Nolan."),
+     ("ai", "Thanks, Trish. Can you tell me a little more?"), ("cl", "It's a duplex. We rent, but I could ask my landlord."),
+     ("ai", "Okay. Is this a good number for you?"), ("cl", "Sure. No rush, whenever."), ("ai", "I'll pass it along. Someone will call you back.")],
+    msg=[("Caller", "Trish Nolan, new"), ("Needs", "Asked about free panels"), ("Said", "Rents half of a duplex. Would ask the landlord"), ("Call back", "No rush")],
+    next="Send a kind text, and keep Janelle's evening for Howard."),
+   dict(tab="Panels off", when="9:30 AM", title="New roof, panels have to come down", lines=[
+     ("ai", "You're talking with Sunfield Solar's AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "We got hail, and the roofer says the panels have to come off before he'll start. Is that something you do?"),
+     ("ai", "I'll have someone go over that with you. What's your first and last name?"), ("cl", "Walt Hendry. It's twenty panels. You didn't put them in, that company's gone."),
+     ("ai", "Thank you, Walt. Can you tell me a little more?"), ("cl", "The roofer wants to start on the ninth."), ("ai", "And the best time to call you at this number?"), ("cl", "Any time today."), ("ai", "Got it. Someone will call you back.")],
+    msg=[("Caller", "Walt Hendry, new"), ("Needs", "20 panels taken down and put back for a new roof"), ("Said", "Hail. Roofer starts the 9th. First installer is gone"), ("Call back", "Any time today")],
+    next="There's a date attached, so it goes ahead of the quotes.")]),
+ body=[
+  ("answer", dict(h="What does a solar lead really cost?", ps=[
+    "More than the price per name. Take what you paid, then divide it by the people you got on the phone.",
+    "Here's the math with round numbers we made up. You buy 20 names for $1,000, or $50 a name. You reach five of them. Each conversation cost $200, and you haven't been on a roof yet.",
+    "Prices depend on your area, the season, and whether the same name went to three other installers. Use your own invoices and do that division for each place you buy from.",
+    "## The ones who call you",
+    "Someone who phones off a yard sign, a neighbor's roof or your website isn't on anybody else's list. If that call goes to voicemail, you've lost your best kind of lead. A four-minute call with the AI uses four of your 250 included minutes, or costs 40¢ once you're past them."],
+   box=dict(h="Worth writing down for every lead", li=["Own or rent", "Roof type and age", "The last power bill, or a summer one", "Who else decides", "How they found you", "When they'll pick up"]))),
+  ("rows", dict(h="How do you get the roof and the bill without a script?", lede="You can't write the AI's questions. It asks for a name, what they need, a number and a time, and it may ask them to say a little more. Here's how installers can get the rest.", rows=[
+    ("Ask in your greeting", "The greeting is yours to change. \"If you know your roof's age or your last electric bill, tell me those too\" is enough."),
+    ("Let people talk", "Callers with a $400 bill bring it up themselves. If nobody mentions a house, that tells you something too."),
+    ("Finish it on the call back", "Whatever's missing is a short list, and Theo can fill it in while they're looking for the bill."),
+    ("Ask on your website", "Say above the form what helps, like the bill and the roof. Whatever they type drops into the CRM next to your calls.")])),
+  ("story", dict(biz="solar", h="A sale that takes two months, on one record.", lede="We don't have a ready-made solar version. We set the CRM up for installers at the same $99, with fields for the roof and the bill. Here's a sample.", steps=[
+    ("Howard's call", "What he told the AI is saved with his number, and Theo's text about Thursday's survey is right under it.", "Inbox"),
+    ("Surveys on the board", "Wade has roofs, Janelle has proposal calls and Rob's crew has an install. One screen shows all three.", "Schedule"),
+    ("What you know about the house", "The Hollis record has it owned, composition from 2019 and a summer bill near $380.", "Customers"),
+    ("The proposal", "Pete Lawson has two options on a 9.2 kW system, total and line items showing. He approves from the link when he's ready.", "Estimates")])),
+  ("texts", dict(who="Sunfield Solar", h="Most people aren't ready the week they call.", flip=True, lede="They want to ask a brother-in-law, wait on a roof, or see what the next bill does. The CRM sends one follow-up three days after the proposal. After that, tag them and text everyone in the same boat at once.", msgs=[
+    ("wh", "March"), ("us", "Hi Pete, it's Janelle at Sunfield. Your proposal is ready, with and without the battery. **View your options**"), ("me", "Thanks. We want to see a summer bill first"),
+    ("us", "Makes sense. I'll check back when it's hot."), ("wh", "July"), ("us", "Hi Pete, Janelle again. How did the June bill look?"), ("me", "Ugly. $430"), ("me", "Can you send the one with the battery again?")],
+    list=["\"Waiting on summer bill\" is a tag, and one message goes to everybody who has it.", "Pete's whole history is above the July text, so Janelle remembers the battery."])),
+  ("calc", dict(k="calls", calls=40, mins=4, people=6, bg="slate", h="Next to what you spend on leads.", lede="Solar callers talk longer, so we started this at four minutes. Try your own numbers.")),
+ ],
+ faqh="Installers ask us",
+ faq=[
+  ("Does the AI ask if they own the home?", "It doesn't have that as a set question. Many homeowners say it on their own when asked to tell a little more, and you can request it in your greeting. If it isn't in the message, it's the first thing to ask when you call."),
+  ("Can an AI receptionist for solar set the site survey?", "No. It takes the time they'd like to be called. Your office sets the survey, and the homeowner gets a reminder text the day before."),
+  ("Will it talk about tax credits or savings?", "No, and you wouldn't want it to. Rules change and every roof is different. It says someone will go over that."),
+  ("Can it call the leads I buy?", "No, it only answers. Load bought names from a spreadsheet and your team calls or texts them from the same app. Make sure you have permission to contact them."),
+  ("What does an answering service for solar cost?", "With us it's $99 for the CRM and $99 for the phone line. That's up to 10 people and 250 AI minutes, then 10¢ a minute. See [[/pricing.html|every price]]."),
+  ("Do callers hang up when they hear AI?", "Some do. Check your call list after two weeks. You can also have it answer only [[/business-phone/after-hours-answering-service|after hours]], and take the daytime calls yourselves."),
+  ("What if we don't get many calls yet?", "Then start with [[/business-phone/missed-call-text-back|a text back to missed callers]] and a better website.")],
+ more=["/business-phone/ai-receptionist-for-small-business", "/business-phone/missed-call-text-back", "/business-phone/ai-receptionist-cost", "/software/home-service-crm", "/business-phone/after-hours-answering-service", "/answering/electrician-answering-service"],
+ close=dict(h="Answer the next one at 7:20 PM.", p="Tell us where you install and who does your surveys. We'll set up the line and the fields you need, then send you a demo."))

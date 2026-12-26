@@ -1,0 +1,45 @@
+P = dict(
+ trade="contractor", acc="232 178 96", want="crm", nav="Contractor CRM",
+ hub="Leads, walkthroughs and open bids on one record, with a follow-up that goes out three days after you send the price.",
+ title="Contractor CRM That Follows Up on Your Bids | Top Shelf",
+ desc="A CRM for general contractors: every lead, walkthrough and estimate on one record, and a follow-up on quiet bids. $99 a month for up to 10 people. Try a sample.",
+ hero=dict(kind="app", biz="contractor", tab="Estimates",
+  h1="The contractor CRM that follows up on every open bid.",
+  lede="You spend two evenings pricing a kitchen, send it, and hear nothing. Three days later this sends the nudge for you, while you're setting cabinets for somebody else.",
+  price="**$99 a month** for up to 10 people: you, the office and your leads in the field."),
+ body=[
+  ("story", dict(biz="contractor", h="One kitchen lead, from voicemail to walkthrough to bid.", lede="Carla Whitfield is a made-up homeowner in Allen. Press a step to see where she is.", steps=[
+    ("She calls after the crew has gone home", "It's 5:51 PM. With the phone line on, the message is already written down: about 180 square feet, one wall moving, hoping for March. Joy texts her at 7:32 the next morning and offers Thursday at 5:30.", "Inbox"),
+    ("Nate prices it two ways", "The bid is $48,600, broken into demo, cabinets and tops, electrical and plumbing, and finish. Carla opens it from a text, with the second option right beside it.", "Estimates"),
+    ("The weekend goes by with no answer", "It went out Friday. The follow-up went out Monday without anyone writing it, and her name is on Nate's first screen so he can call too.", "Today"),
+    ("Sold clients keep the same record", "Look at the Moreno bath. The contract amount, the deposit, the next inspection and the address are together, with the approval and the site photos under them.", "Customers")])),
+  ("answer", dict(h="What is a CRM for contractors?", ps=[
+    "It's the place where every person who has asked you for a price lives, along with what they asked for, what you quoted and what happened next. CRM stands for customer relationship management. On a remodeling job that means knowing who's waiting on you and who you're waiting on.",
+    "A general contractor has fewer customers than a plumber and a lot more riding on each one. The gap between the first call and a signed estimate can be weeks. A walkthrough, a trip to the tile store and a talk with a spouse all happen in there, and any one of them is where a lead gets forgotten.",
+    "## Contact list or CRM?",
+    "Your phone already holds names and numbers. It can't tell you which four people have a bid from you right now and what those bids add up to. That one screen is the reason to buy a construction CRM. If you also need to run the build itself, read [[/software/contractor-software|contractor software]] next."],
+   box=dict(h="Kept with each client", li=["How they found you", "Calls and texts, in order", "Every estimate, with the options you gave", "Job site addresses and gate codes", "Photos, notes and signed documents by job", "Deposit paid and balance owed"]))),
+  ("texts", dict(who="Ridgeway Builders", bg="slate", h="Your bid, on the client's side of the phone.", lede="Homeowners ask a few builders for prices and lose track of them in their email. Yours is in their texts, with a name on it.", msgs=[
+    ("wh", "Friday, 4:40 PM"), ("us", "Hi Carla, Nate from Ridgeway. Here's the kitchen, priced two ways. **View your estimate**"), ("wh", "Monday"), ("us", "Hi Carla, checking in on your kitchen estimate. Any questions for us?"),
+    ("me", "Sorry, busy weekend! What does option 2 change?"), ("us", "It keeps the wall where it is. Want me to call tonight?"), ("me", "Yes, after 7"), ("wh", "Tuesday"), ("me", "We're going with option 1. Just signed it")],
+    list=["The follow-up goes out once. After that it's a phone call, and you can see who needs one.", "They sign by typing their name and checking a box, from the same link.", "The approved estimate turns into the job, so nobody retypes the scope."])),
+  ("rows", dict(h="Between the first call and the first day on site.", lede="The parts a general contractor leans on most.", rows=[
+    ("Know which leads are worth it", "Mark how each person found you. A report shows whether the yard signs or the referrals are bringing the work."),
+    ("Good, better and best on one page", "Put up to three options in a single estimate, so the budget talk happens before you've lost the job over it."),
+    ("Walkthroughs on the same calendar as crews", "Send someone to measure on Thursday without double booking your lead carpenter."),
+    ("Extra work, priced before it's done", "The client wants the pantry opened up. Send an add-on estimate from the job. Once they approve it, it goes on the open job. Here's [[/software/contractor-invoice-software|how that reaches the invoice]]."),
+    ("Website requests in the same list", "The form on your site makes a customer and a request. If your site is a dead end now, see [[/web-design/construction-web-design|construction web design]]."),
+    ("A phone that takes the message", "Add a line and an AI receptionist picks up while you're on a ladder. Read [[/answering/answering-service-for-contractors|sample contractor calls]].")])),
+  ("calc", dict(h="Priced by headcount, not by lead.", lede="Send five bids a month or fifty. The bill only moves when you go past 10 people.", people=4)),
+ ],
+ faqh="What contractors ask about a CRM",
+ faq=[
+  ("What is the best CRM for contractors?", "It depends on what you lose now. If bids go quiet and leads slip, you want fast estimates, follow-up and one history per client, which is what ours does for $99 a month. If you lose track of subs, selections and a six-month schedule, you want a construction platform such as Buildertrend. We compare it on [[/alternatives/buildertrend-alternatives|Buildertrend alternatives]]."),
+  ("What are the top 3 CRM platforms?", "There's no official top three, and the big names are mostly built for office sales teams. For a contractor it makes more sense to line up one construction platform, one field service app and one simple CRM, then price your real crew on all three."),
+  ("Can ChatGPT build me a CRM?", "It can help you make a decent spreadsheet or a rough app. You'd still need somewhere safe to keep client addresses, a way to send texts, card payments, and time to fix it on the morning it breaks. If you price kitchens for a living, that's a lot of evenings."),
+  ("Will it follow up more than once?", "The automatic estimate follow-up goes out one time, three days after sending, if there's no answer. After that your open estimates stay in their own list until you win or lose them."),
+  ("Can my leads in the field see what we charge?", "Only if you let them. You choose what each person sees, so a lead carpenter can have the address, the scope and the photos without the contract amount."),
+  ("We keep clients in a spreadsheet. Is that a problem?", "No, that's the easy case. Send it to us and we load it for free as part of setup."),
+  ("Do I have to sign for a year?", "No. It's month to month with 30 days' notice, and your data goes with you at no charge if you leave.")],
+ more=["/software/contractor-software", "/software/contractor-invoice-software", "/alternatives/buildertrend-alternatives", "/answering/answering-service-for-contractors", "/web-design/construction-web-design", "/software/home-service-crm"],
+ close=dict(h="Count the bids you're waiting on.", p="Tell us about how many you send in a month. We call you, walk through the follow-up, and send a demo set up for a contractor."))

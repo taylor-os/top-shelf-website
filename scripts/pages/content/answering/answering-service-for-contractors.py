@@ -1,0 +1,68 @@
+P = dict(
+ trade="contractor", acc="233 161 91", want="crm,phone", phone=True, nav="Answering service for contractors",
+ hub="A kitchen bid, a change on a job in progress and a delivery at a locked gate, all while you're on a ladder.",
+ title="Answering Service for Contractors on a Ladder | Top Shelf",
+ desc="Stay on the ladder. An AI answers your contractor line, takes down the job, the size and the start date, and saves it for tonight. $198 a month with the CRM.",
+ hero=dict(kind="call", biz="Ridgeway Builders",
+  h1="An answering service for contractors who are up a ladder.",
+  lede="You can't stop a saw every time the phone buzzes. An AI receptionist answers, tells people it's an AI, and has the whole message ready when you climb down.",
+  price="**$198 a month** for the CRM and the phone line. Up to 10 people, office and crew.",
+  takes=[
+   dict(tab="Kitchen bid", when="5:51 PM", title="Kitchen remodel in Allen", lines=[
+     ("ai", "You're talking with Ridgeway Builders' AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "We're looking for bids on a kitchen. It's about a hundred and eighty square feet, and we want one wall moved."),
+     ("ai", "Got it, a kitchen with a wall to move. What's your first and last name?"), ("cl", "Carla Whitfield. We're in Allen."),
+     ("ai", "Thanks, Carla. Can you tell me a little more?"), ("cl", "We'd like to start in March. We've got two other people coming to look."),
+     ("ai", "Is this number the best one, and when should someone call?"), ("cl", "Yes. Evenings are best."), ("ai", "Evenings it is. Someone will call you back.")],
+    msg=[("Caller", "Carla Whitfield, new"), ("Needs", "Bid on a kitchen remodel, one wall moving"), ("Said", "About 180 sq ft, Allen. March start. Two other bids"), ("Call back", "Evenings")],
+    next="Nate reads it in the truck at six and calls her before the other two do."),
+   dict(tab="Change on a job", when="11:20 AM", title="Delgado wants the pendants moved", lines=[
+     ("ai", "You're talking with Ridgeway Builders' AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "Hey, it's Ana Delgado, you're doing our kitchen. Can the pendant lights move over six inches? I'm standing here and they're not over the island."),
+     ("ai", "Thanks, Ana. I'll get that to the team. Is this the best number?"), ("cl", "Yes. Will it cost extra?"),
+     ("ai", "Someone will go over that with you. When is a good time to call?"), ("cl", "Before they close up the ceiling. So today."), ("ai", "Today. Someone will call you back.")],
+    msg=[("Caller", "Ana Delgado, customer"), ("Needs", "Move the kitchen pendants 6 inches"), ("Said", "Before the ceiling is closed up. Asked if it costs extra"), ("Call back", "Today")],
+    next="It's in writing with a time on it. Luis holds the drywall, and Joy sends a price before anybody moves a box."),
+   dict(tab="Delivery", when="7:05 AM", title="Lumber truck at a locked gate", lines=[
+     ("ai", "You're talking with Ridgeway Builders' AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "Yeah, I've got your trusses. I'm at the Whitman job and the gate's locked."),
+     ("ai", "Okay, you're at the Whitman job with a delivery. What's your name?"), ("cl", "Ray, with the lumber yard. I can give it fifteen minutes and then I've got another drop."),
+     ("ai", "Fifteen minutes. Is this the best number, Ray?"), ("cl", "Yep, call this one."), ("ai", "I'll pass that on now. Someone will call you back.")],
+    msg=[("Caller", "Ray, lumber yard driver"), ("Needs", "Whitman gate is locked, has the trusses"), ("Said", "Leaves in 15 minutes for his next drop"), ("Call back", "Right away")],
+    next="The alert goes to three phones. Omar's already on that job, so he walks over and opens it.")]),
+ body=[
+  ("story", dict(biz="contractor", h="Carla's kitchen, from the message to the deposit.", lede="Remodels take weeks to land. Keep the whole thing in one place while they make up their mind.", steps=[
+    ("The message is your first set of notes", "Size, the wall, the March start and the best time to call. Joy texts her back to set the walkthrough.", "Inbox"),
+    ("The bid goes out as a link", "Demo, cabinets, electrical and finish on their own lines, $48,600 in all. Give her two or three options if you want. One follow-up goes out by itself after three days.", "Estimates"),
+    ("Then find the days", "Luis, Beth and Omar each have a row. Book as many visits as the job needs under one job, and slide one over when the tile's late.", "Schedule"),
+    ("Everybody sees the job", "Contract amount, inspection time and the site photos from this week, on the customer's record.", "Customers")])),
+  ("texts", dict(who="Ridgeway Builders", h="The six inches that used to cost you an argument.", lede="She calls, the AI writes it down, and your office prices it as an add-on estimate from the job. Nothing moves until she says yes.", msgs=[
+    ("wh", "Today, 11:34 AM"), ("us", "Hi Ana, Joy at Ridgeway. Yes, we can move both pendants. It's an extra trip for the electrician plus a patch. The price is here. **View and approve**"),
+    ("me", "That's fair. Approved"), ("us", "Thanks! Luis will leave that section open until it's done."), ("wh", "Thursday"), ("us", "New photo of the island lights is on the job. Centered now."), ("me", "Perfect")],
+    list=["Once it's approved, the extra goes on the open job and onto the bill.", "Her approval is saved on the job."])),
+  ("rows", dict(h="What a message is worth on a job site.", lede="What it connects to in the [[/software/contractor-crm|contractor CRM]].", rows=[
+    ("Deposits", "Show the deposit on the estimate, then text a link to pay it. You see it's paid before you order cabinets."),
+    ("Payments as the work goes", "Take as many payments as you like against the job's invoice, for any amount up to what's owed."),
+    ("Photos on the job", "The crew adds before and after shots from their phones. When a homeowner calls about a crack, you can look at the wall from last week."),
+    ("Subs who call your number", "Give your lead carpenter an extension. The plumber presses it and gets him, and you stay out of it."),
+    ("Inspection moved again", "The city calls at 7:40. The new time's in the message, and you drag the visit over."),
+    ("The folks who are just looking", "They still get a polite answer. You decide if it's worth a drive.")])),
+  ("answer", dict(h="A contractor answering service, or just voicemail?", ps=[
+    "Voicemail works if your jobs come from people who already know you. They'll leave a message and wait. If they found you online and have two other names on the list, they often won't.",
+    "The other test is what you do at six o'clock. If you sit in the truck and return every call, a message with the job already described makes that a shorter hour. If you don't call people back, a construction answering service won't fix it. The AI tells everybody someone will call.",
+    "## When a person is worth paying for",
+    "If you run enough jobs that somebody has to quote dates, juggle subs and soothe homeowners all day, hire an office manager. The AI can still cover lunch, evenings and the days they're out."],
+   box=dict(h="What you hand it at setup", li=["The work you take and the work you don't", "Towns you'll drive to", "Your hours, and what happens after them", "Who gets the alerts", "A greeting in your own words"]))),
+  ("calc", dict(h="One price for the crew.", lede="You pay for the team, so your framers can see the schedule without adding to the bill. The phone line's already checked.", people=8, on=["phone"])),
+ ],
+ faqh="Asked by contractors, and about them",
+ faq=[
+  ("What is the average cost for an answering service?", "It swings a lot, because many charge by the minute and contractor calls run long. Ours is $198 a month with the CRM, with 250 AI minutes in it and 10¢ a minute after that. There's more on [[/business-phone/answering-service-cost|this cost page]]."),
+  ("Will it give out a price or a start date?", "No. If somebody asks what a deck costs, it says someone will go over that and keeps taking the message."),
+  ("What do contractors usually charge per hour?", "It depends on the trade and the town, and a lot of remodelers price by the job. If callers ask, the AI leaves that conversation to you."),
+  ("What should you not say to a contractor?", "\"Whatever you think\" tends to be the expensive one. Give your budget, the date you need it and what you won't bend on. Tell the AI and it's in the message."),
+  ("How do you get a contractor to respond?", "Say where the job is, what it is, roughly how big, and when you can talk. If you're the contractor, that's the message you want waiting for you."),
+  ("Can it answer only when I don't?", "Yes. Your phone rings first and the AI takes it if you don't. You can also have it take every call on a day you're pouring concrete."),
+  ("Does my crew need another app?", "No. Calls, texts, jobs and photos are in the same place, in the browser on any phone. They add it to their home screen.")],
+ more=["/software/contractor-crm", "/software/contractor-software", "/software/contractor-invoice-software", "/business-phone/missed-call-text-back", "/web-design/construction-web-design", "/alternatives/buildertrend-alternatives"],
+ close=dict(h="Leave the phone in the truck.", p="Tell us what you build and how big the crew is. We'll load your customers, set up the line and send you a demo."))

@@ -1,0 +1,70 @@
+P = dict(
+ trade="plumbing", acc="92 200 232", want="crm,phone", phone=True, nav="Answering service for plumbers",
+ hub="A leak at 10:52 PM, a backed-up main line, and the caller who only wants your call-out fee.",
+ title="Answering Service for Plumbers, $198 a Month With CRM | Top Shelf",
+ desc="An AI answers your plumbing line when you can't, writes down the leak, the shut-off and the address, and alerts whoever's on call. Read three sample plumbing calls.",
+ hero=dict(kind="call", biz="Copperline Plumbing",
+  h1="An answering service for plumbers with wet hands.",
+  lede="You're under a slab or asleep, and somebody's kitchen is filling up. An AI receptionist answers, tells them it's an AI, and alerts the plumber you've put on call.",
+  price="**$198 a month** covers the $99 CRM and a $99 phone line your whole shop shares.",
+  takes=[
+   dict(tab="Leak at 10:52 PM", when="10:52 PM", title="Water under the kitchen sink", lines=[
+     ("ai", "You're talking with Copperline Plumbing's AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "There's water all over my kitchen floor. It's coming from under the sink. I found a valve and shut it, and now it's just dripping."),
+     ("ai", "I'm glad it slowed down. What's your first and last name?"), ("cl", "Teresa Adkins. We're on Mapleleaf, in Plano."),
+     ("ai", "Thanks, Teresa. Is the number you're calling from the best one?"), ("cl", "It is. I leave for work at eight, so before that."),
+     ("ai", "Before eight. I've got that down. Someone will call you back.")],
+    msg=[("Caller", "Teresa Adkins, (469) 555-0144"), ("Needs", "Water coming from under the kitchen sink"), ("Said", "Shut the valve and it slowed to a drip. Mapleleaf, Plano"), ("Call back", "Before 8 AM")],
+    next="The valve held, so whoever's on call reads the text and goes back to sleep. Maria has a call-back task at 7."),
+   dict(tab="Main line, Saturday", when="4:25 PM", title="Tub and toilet both backing up", lines=[
+     ("ai", "You're talking with Copperline Plumbing's AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "When I run the washer, it comes up in the bathtub. Now the toilet's gurgling too, and I've got nine people here for a birthday."),
+     ("ai", "That's rough timing. Can I get your first and last name?"), ("cl", "Hector Salas."),
+     ("ai", "Thank you, Hector. Can you tell me a little more about it?"), ("cl", "House is from the seventies. There's a cleanout by the driveway, and we had it snaked two years ago."),
+     ("ai", "Got it. Is this a good number, and when should someone call?"), ("cl", "This one. Right now, if you can.")
+     , ("ai", "I'll pass that on. Someone will call you back.")],
+    msg=[("Caller", "Hector Salas, new"), ("Needs", "Main line backing up into the tub and toilet"), ("Said", "1970s house, cleanout by the driveway, snaked two years ago"), ("Call back", "Right now")],
+    next="Your drain tech knows it's the main and knows where the cleanout is before he calls."),
+   dict(tab="Call-out fee", when="11:40 AM", title="What do you charge to come look?", lines=[
+     ("ai", "You're talking with Copperline Plumbing's AI assistant. I can take your details so someone can call you back. How can I help?"),
+     ("cl", "What's your trip charge? I've already called two other places."),
+     ("ai", "Someone will go over the charge with you when they call. What do you need done?"), ("cl", "Water heater's popping and there's rust in the hot water. It's from 2011."),
+     ("ai", "Thanks. What's your name?"), ("cl", "Bev Lindqvist."), ("ai", "And a good time to reach you at this number, Bev?"), ("cl", "Next half hour. I'm deciding today."),
+     ("ai", "Thank you, Bev. Someone will call you back.")],
+    msg=[("Caller", "Bev Lindqvist, new"), ("Needs", "Trip charge. Water heater popping, rusty hot water"), ("Said", "Heater is from 2011. Has called two other shops"), ("Call back", "Within 30 minutes")],
+    next="The trip charge question turned out to be a water heater from 2011, and she's deciding today.")]),
+ body=[
+  ("steps", dict(h="Tell them where the shut-off is before the AI picks up.", bg="blue",
+   lede="The AI won't tell a caller how to stop the water. It takes messages and gives no advice. Your own recording can, and it plays first.", steps=[
+    ("Your message plays", "Record it yourself or type it and let a voice read it. \"If water's running, close the main valve at the meter or where the pipe comes in the house. Then stay on the line.\""),
+    ("The AI takes the details", "It asks for a name, what's going on, the number and a good time to talk."),
+    ("Your on-call plumber gets a text", "The alert goes to the people you pick, by app, email and text. He reads what the caller said and decides if he's putting his boots on.")])),
+  ("story", dict(biz="plumbing", h="Teresa's leak, the next morning.", bg="slate", lede="The message is sitting in the same app you use to book and bill, so nobody retypes it off a notepad.", steps=[
+    ("Maria reads it with her coffee", "Teresa's name is up top in the Inbox, with the note about the valve. Maria texts back from there.", "Inbox"),
+    ("She looks for a gap", "Ruben, Kelsey and Terrell each have a row, so she can see who gets to Plano first.", "Schedule"),
+    ("The old jobs are there too", "Open Pat Sullivan and you'll see a 40 gallon gas heater from 2014, the shut-off on the left side of the garage, and four before and after photos from August. We add fields like heater age when we set you up.", "Customers"),
+    ("The trip charge goes on the bill", "Keep it in your price book as its own item. It goes on the invoice, and they pay by card from a text.", "Invoices")])),
+  ("answer", dict(h="AI or a live answering service for a plumbing company?", ps=[
+    "Go live if you want somebody to calm people down, quote your trip charge and put the call on your board at 2 AM. Those services usually charge for the time or the calls you use.",
+    "Go with ours if you'd call the customer back yourself anyway and you just need the call caught. Two people can call at once and both get answered.",
+    "## What does an answering service cost a plumber?",
+    "Ours is $198 a month with the CRM, for up to 10 people. That includes 250 AI minutes, around 80 calls at three minutes each, then 10¢ a minute. For how the others charge, see [[/business-phone/answering-service-cost|what an answering service costs]]."],
+   box=dict(h="It won't do these", no=True, li=["Quote your call-out fee or an hourly rate", "Walk someone through a shut-off", "Promise a plumber by a certain time", "Put the job on your schedule", "Speak anything but English"]))),
+  ("rows", dict(h="Calls only a plumbing shop gets.", lede="Written down, each one tells you what to do next.", rows=[
+    ("The cafe with a slow grease line", "They open at 11. The message says so, and that decides where your drain tech goes first."),
+    ("The agent with an inspection report", "Eleven small plumbing items and a closing date. She gives the list and the date, and you call back with a price for all of it."),
+    ("The landlord two states away", "His tenant says there's no hot water. You get his number and the address, so you're not calling the wrong person."),
+    ("The one you finished on Tuesday", "The new faucet's dripping. It lands on her record, next to the photos your guy took when he left.")])),
+  ("calc", dict(k="calls", calls=60, mins=3, people=4, h="Count the calls you can't get to.", lede="Nights, weekends and the hours you're in a crawl space. Slide it to about what you miss in a month.")),
+ ],
+ faqh="What plumbers want to know",
+ faq=[
+  ("Is there an AI receptionist for plumbers that knows plumbing?", "You tell it what you do, like drains, water heaters and repipes, along with your hours and the towns you cover. It isn't a plumber and it won't guess at the problem. It writes down what the caller says."),
+  ("What is a normal call out charge for a plumber?", "It depends on your town, the hour and whether you credit it toward the repair. The AI never gives a number. It takes the caller's name and tells them someone will go over it, so the price comes from you."),
+  ("How much is a plumber service call per hour?", "Some shops charge by the hour and plenty have gone to flat prices by the job. Whichever you do, keep it in the price book in the [[/software/plumbing-crm|plumbing CRM]] so everybody on the crew quotes the same thing."),
+  ("Do answering services still exist?", "Yes, with people and now with AI. What's changed is where the message goes. Ours goes on the customer's record and makes a call-back task."),
+  ("Can it cover nights only?", "Yes. Set your hours, and calls take a different path after you close. During the day your phones ring first. There's more on the [[/business-phone/after-hours-answering-service|after hours page]]."),
+  ("Can a caller get past it to a real plumber?", "If you give them an extension. Pressing it rings that person's phone. Asking the AI to transfer them won't work."),
+  ("Do we have to change the number on our trucks?", "No. We move your number to the new line and handle the texting registration.")],
+ more=["/software/plumbing-crm", "/business-phone/after-hours-answering-service", "/software/plumbing-invoice-software", "/business-phone/missed-call-text-back", "/business-phone/answering-service-cost", "/web-design/plumber-web-design"],
+ close=dict(h="Get your nights covered before the next hard freeze.", p="Tell us who takes nights and what towns you run. We'll set up the line, load your customers and send you a demo to call."))
