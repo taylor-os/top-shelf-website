@@ -492,7 +492,7 @@ if (typeof document !== 'undefined') {
   function submit() {
     if (sending) return; // a second send while the POST is in flight does nothing
     sending = true; lead.step = 0; window.__tsChatSetQuick([]);
-    var payload = chatLeadPayload(lead, location.href), again = !!saved, more = lead.phones.length > 1;
+    var payload = chatLeadPayload(lead, location.href), again = captured, more = lead.phones.length > 1;
 
     fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(chatReadReply)

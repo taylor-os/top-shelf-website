@@ -17,8 +17,8 @@ performance is measured in **leads, not pageviews**. GA4 property is **`G-4QCCJ3
 | `click_to_call` | any phone number is tapped, including ones the chat writes in | someone chose to call or text |
 | `cta_click` | a link to the contact or booking page is tapped | someone headed for a form |
 
-Only the page and its `trade` are sent, never what a visitor typed. Previews, localhost and tests are switched off in the
-page head, so they never count. Before 2026-12-26, `generate_lead` was counted on `thank-you.html` and `book_call` was a
+Only the page and its `trade` are sent, never what a visitor typed. Previews and localhost are switched off in the page
+head, so they never count. Before this change went live (add the date here when it does), `generate_lead` was counted on `thank-you.html` and `book_call` was a
 tap on the booking link, so don't compare those two across that date.
 
 **Every new page needs** the Google tag block from any main page's `<head>` and `assets/events.js?v=2` before `</body>`.
@@ -43,7 +43,7 @@ as Key Events:
    the first time it fires; click each once on the live site to seed them.)
 
 Search Console needs nothing new: `robots.txt` already points Google to `sitemap.xml`
-(124 URLs). Optionally, in GSC → **Sitemaps**, submit `sitemap.xml` to speed discovery.
+(see the file for the current count). Optionally, in GSC → **Sitemaps**, submit `sitemap.xml` to speed discovery.
 
 ---
 
