@@ -159,7 +159,7 @@ def sheet(c):
     money = ""
     if c.get("rows"):
         w, q, pr = c["cols"]
-        li = "".join(f'<li><input class="d" aria-label="{a(w)}" value="{a(d)}" data-v="{a(d)}"><input class="q" aria-label="{a(q)}" inputmode="decimal" value="{n}" data-v="{n}"><input class="p" aria-label="{a(pr)}" inputmode="decimal" value="{m}" data-v="{m}"><b></b></li>' for d, n, m in c["rows"])
+        li = "".join(f'<li><textarea class="d" rows="1" aria-label="{a(w)}" data-v="{a(d)}">{t(d)}</textarea><input class="q" aria-label="{a(q)}" inputmode="decimal" value="{n}" data-v="{n}"><input class="p" aria-label="{a(pr)}" inputmode="decimal" value="{m}" data-v="{m}"><b></b></li>' for d, n, m in c["rows"])
         money = f'<div class="ln"><p class="lh"><span>{t(w)}</span><span>{t(q)}</span><span>{t(pr)}</span><span>Amount</span></p><ol>{li}</ol><button type="button" class="add">Add a line</button></div><div class="tt"><p><span>Subtotal</span><b data-t="sub"></b></p><p><label><span>Tax %</span><input class="x" inputmode="decimal" value="{c.get("tax", "8.25")}" data-v="{c.get("tax", "8.25")}"></label><b data-t="tax"></b></p><p class="g"><span>Total</span><b data-t="tot"></b></p></div>'
     ck = "".join(f'<fieldset><legend>{t(g)}</legend>' + "".join(f'<label class="c"><input type="checkbox"><span>{t(x)}</span></label>' for x in xs) + "</fieldset>" for g, xs in c.get("checks", []))
     f = f"/assets/v2/sp/files/{c['file']}"

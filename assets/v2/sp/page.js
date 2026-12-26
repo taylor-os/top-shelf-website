@@ -56,9 +56,9 @@ $$('.s-calc').forEach(C=>{const g=n=>$(`[name=${n}]`,C),v=n=>g(n)?+g(n).value:0,
 /* forms to fill in: they add themselves up, print, and go blank */
 $$('.s-sheet').forEach(S=>{const F=$('.pg',S),ol=$('ol',F),num=v=>parseFloat(String(v).replace(/[^0-9.-]/g,''))||0,m=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});let blank=false;
   const sum=()=>{if(!ol)return;let s=0;$$('li',ol).forEach(l=>{const d=$('.d',l).value,q=$('.q',l).value,p=$('.p',l).value,x=(q.trim()===''?1:num(q))*num(p);s+=x;$('b',l).textContent=p.trim()===''?'':m(x);l.classList.toggle('e',!(d+q+p).trim())});const x=s*num($('.x',F).value)/100,put=(k,v)=>$(`[data-t=${k}]`,F).textContent=blank&&!s?'':m(v);put('sub',s);put('tax',x);put('tot',s+x)};
-  const line=()=>{const l=ol.lastElementChild.cloneNode(true);$$('input',l).forEach(i=>{i.value='';i.dataset.v=''});l.classList.remove('k');ol.append(l);return l};
+  const line=()=>{const l=ol.lastElementChild.cloneNode(true);$$('input,textarea',l).forEach(i=>{i.value='';i.dataset.v=''});l.classList.remove('k');ol.append(l);return l};
   F.addEventListener('input',sum);F.addEventListener('submit',e=>e.preventDefault());
-  F.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault()});
+  F.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.tagName==='INPUT'||e.target.className==='d'))e.preventDefault()});
   if(ol)$('.add',F).addEventListener('click',()=>{$('.d',line()).focus();sum()});
   $('[data-do=print]',S).addEventListener('click',()=>print());
   $('[data-do=blank]',S).addEventListener('click',e=>{const b=e.currentTarget,w=b.textContent;blank=!blank;$$('input:not([type=checkbox]),textarea',F).forEach(i=>i.value=blank?'':i.dataset.v);$$('[type=checkbox]',F).forEach(i=>i.checked=false);
