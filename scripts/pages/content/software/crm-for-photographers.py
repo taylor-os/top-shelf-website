@@ -31,7 +31,7 @@ P = dict(
     ("Next", "A task in September: fall family session. That's $5,700 so far, and nobody spent a dollar on ads for the last three.")])),
   ("story", dict(biz="studio", h="Borrow a venue's desk for a minute.", lede="Saffron & Slate books weddings the way you do: ask, hold, deposit, details, day. Read “tour” as “first call.”", steps=[
     ("Who needs you before the shoot", "Jocelyn Weir called about an October wedding. Corinne has a question. Everett Langley's $19,470 is still open. Three names, and you could get to all of them before you pack the car.", "Today", "Needs attention + Follow up"),
-    ("The card behind the couple", "Naomi's shows the date, 112 guests and what's due when, with her $3,500 deposit underneath. On yours, menu becomes locations and head count becomes the family list.", "Customers", "open"),
+    ("The card behind the couple", "Naomi's shows the date, 112 guests and what's due when, with her $3,500 deposit underneath. On yours, add the locations, the timeline and the family list.", "Customers", "open"),
     ("The small question at 7:10", "Corinne wants to know if her mom can come too. It's in an inbox the whole office shares, so your associate could answer it while you're on a shoot.", "Inbox", "list"),
     ("Whose deposit is in", "Malik Easton's $4,500 is due today. Corinne's $5,000 came in from a text. On a studio's bill, give hours, second shooter, album and travel a line each, and people argue less about the total.", "Invoices")])),
   ("texts", dict(who="Your studio", flip=True, h="One lead, eight days, booked.", lede="Nobody here is pushy. Somebody just kept the next step moving.", msgs=[

@@ -53,7 +53,7 @@ P = dict(
     dict(h="Keep one outside when", price="It does something special", p="A trade program your whole shop depends on can stay. Run the customers, the calendar and the bills here, and leave that one where it is.")])),
   ("rows", dict(h="If you don't send trucks.", bg="blue", lede="Your yes and no list is different. Ask us for it by kind of business.", rows=[
     ("Salons, spas and barbers", "Clients choose their own open time, and there's a checkout with tips. See the [[/software/spa-software|spa version]]."),
-    ("Used-car lots", "Inventory, VIN fill-in and deal sheets take the place of the estimate and dispatch screens. That's on [[/software/crm-for-car-dealership|the dealer page]]."),
+    ("Used-car lots", "Inventory, VIN fill-in and deal sheets take the place of the estimate and dispatch screens. {?That's on [[/software/crm-for-car-dealership|the dealer page]].?}"),
     ("Real estate agents", "Buyers, sellers, your own listings and contract dates. No MLS feed."),
     ("Offices and practices", "Contacts, a pipeline, tasks and a booking link. We set it up for you, at the same $99.")])),
   ("calc", dict(h="Turn on the add-ons you'd really use.", lede="Texting and bookkeeping are the two most owners ask about. Uncheck either one.", people=4, on=["phone", "books"])),

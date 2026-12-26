@@ -47,6 +47,6 @@ P = dict(
   ("How do deposits work?", "Set one on the estimate. Once the customer approves, the same page has a button to pay it by card, or you can send a link. The payment stays with the job, and the final bill shows it."),
   ("What does it cost to take a card?", "Card payments run through Helcim. We go over the rates with you on the call, for your kind of business. How cards work in the field is on [[/features/crm-with-payment-processing|the payment processing page]]."),
   ("Does this work for an office, not a crew?", "Partly. For law, accounting, clinics and shops we set up the CRM at the same $99. You make the invoice, copy its pay link and send it yourself. The job, deposit and reminder steps above are for home services."),
-  ("Do I have to text my invoices?", "No. The $99 plan emails them. Texts like the ones above need the phone line, $99 more. See [[/features/text-to-pay|text to pay]] for that part.")],
+  ("Do I have to text my invoices?", "No. The $99 plan emails them. Texts like the ones above need the phone line, $99 more. {?See [[/features/text-to-pay|text to pay]] for that part.?}")],
  more=["/features/crm-with-payment-processing", "/features/text-to-pay", "/software/contractor-invoice-software", "/features/quoting-software", "/software/roofing-crm", "/alternatives/quickbooks-alternative"],
  close=dict(h="Pick a job you haven't billed yet.", p="Tell us the price and the deposit when we call. We'll run it from approval to balance so you can see how much typing is left."))

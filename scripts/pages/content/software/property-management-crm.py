@@ -48,7 +48,7 @@ P = dict(
     ("Lease ends in August", "Put the date in the unit's notes, then make yourself a task for June: ask the tenant, tell the owner. It won't remind you unless you set the task."),
     ("An owner with three LLCs", "It points out records that share a name, a phone or an email. You decide whether they're the same person before you merge them, because a merge can't be undone."),
     ("Owners who find you online", "A form for owners on [[/web-design/small-business-website-design|your website]] drops them into the CRM, and the home screen shows how long each one has waited."),
-    ("A tenant at 8:44 at night", "With the phone line, an AI receptionist takes the unit and the problem down. [[/answering/property-management-answering-service|Read three of those calls]]."),
+    ("A tenant at 8:44 at night", "With the phone line, an AI receptionist takes the unit and the problem down. {?[[/answering/property-management-answering-service|Read three of those calls]].?}"),
     ("A repair with four visits", "Leak, dry out, patch, paint. Keep all four visits on one job, so nobody sends the painter in while it's wet. Here's more on [[/features/work-order-software|work orders]].")])),
   ("calc", dict(h="Count your people, not your units.", lede="Sign forty more doors this spring and the price is the same, unless you hire past ten.", people=5)),
  ],

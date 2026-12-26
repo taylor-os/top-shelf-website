@@ -36,8 +36,14 @@ def strings(x):
 
 
 words = {}
+HELD = {u for u, p in P.items() if p.get("phone") or p.get("hold")}
 for u, p in P.items():
-    text = [re.sub(r"\[\[[^|\]]+\||\]\]|\*\*", "", s) for s in strings(p)]
+    if not (p.get("phone") or p.get("hold")):  # a sentence that sends the reader to a held page has to leave with it
+        for s in strings(p):
+            for sen in re.split(r"(?<=[.!?”])\s+", re.sub(r"\{\?.*?\?\}", "", s)):
+                if any(l.split("#")[0] in HELD for l in re.findall(r"\[\[([^|\]]+)\|", sen)) and re.search(r"(?i)\b(see|read|hear|here's|listen|more (on|at)|page|look at|compare that)\b", sen):
+                    bad.append((u, "points at a held page: wrap it in {? ?}", sen))
+    text = [re.sub(r"\[\[[^|\]]+\||\]\]|\*\*|\{\?|\?\}", "", s) for s in strings(p)]
     words[u] = text
     for s in text:
         for rx, why in BAN.items():

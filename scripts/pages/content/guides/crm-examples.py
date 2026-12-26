@@ -37,7 +37,7 @@ P = dict(
     ("Then the roof itself", "Raul Mendez is picking his shingle color today. His record says 27 squares, one story, about 2013. The dog's inside and the gate's on the right. We add fields like these when we set up a [[/software/roofing-crm|roofing CRM]].", "Customers", "open")])),
   ("story", dict(id="cars", biz="car-lots", bg="night", h="4. Car lot: what each sale really made.", lede="Counting cars sold feels good. Curtis at Bramlett Motor Co. looks at the number beside it.", steps=[
     ("What he checks: average gross", "38 sold this month for $142,880, which is $3,760 a car. If the count goes up and that slides, somebody's giving too much for trades.", "Sales"),
-    ("Then the leads nobody took", "Trey wants the Accord. Tasha wants a truck under $15,000. Both say “Nobody yet.” More on the [[/software/crm-for-car-dealership|dealer CRM]].", "Pipeline")])),
+    ("Then the leads nobody took", "Trey wants the Accord. Tasha wants a truck under $15,000. Both say “Nobody yet.” {?More on the [[/software/crm-for-car-dealership|dealer CRM]].?}", "Pipeline")])),
   ("story", dict(id="plumbing", biz="plumbing", h="5. Plumbing: who's still waiting on us.", lede="Water gives people no patience. Gus at Copperline Plumbing wants this list empty by nine.", steps=[
     ("What he checks: needs attention", "Teresa has water under her sink. Priya wants to know if 8:00 is still on. Under them, Brenda's water heater quote for $2,180 needs a nudge.", "Today", "Needs attention + Follow up"),
     ("Then the whole conversation", "Teresa's call, what she'd already tried and Maria's answer are in one thread. Whoever's nearest can pick it up. More in [[/software/plumbing-crm|plumbing CRM]].", "Inbox")])),

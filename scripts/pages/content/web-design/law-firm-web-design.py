@@ -39,7 +39,7 @@ P = dict(
     ("wh", "Tuesday, 9:20 AM"), ("us", "Hi Karen, this is Halcourt & Vale returning your message. Is now a good time for a call?"), ("me", "I'm at work. After 12?"),
     ("us", "We'll call at 12:15. Please hold the details until we talk."), ("me", "Thank you"),
     ("wh", "After the call"), ("us", "You're set for Thursday at 3:00 at our office. Please bring the papers you received."), ("me", "I'll be there")],
-    list=["Keep the matter out of the text. Other people see phones.", "Each person sees only what you let them see.", "Calls coming in during court? See [[/answering/law-firm-answering-service|how our AI receptionist takes a message for a law firm]]."])),
+    list=["Keep the matter out of the text. Other people see phones.", "Each person sees only what you let them see.", "Calls coming in during court? With the phone line, an [[/answering/law-firm-answering-service|AI receptionist takes the message]]."])),
  ],
  faqh="What firms ask us about websites",
  faq=[

@@ -33,7 +33,7 @@ P = dict(
     ("The call-out fee, said once", "Put it on your price list so the office and the plumber quote the same number. How it shows on the bill is on our [[/software/plumbing-invoice-software|plumbing invoice]] page."),
     ("Photos that settle arguments", "Before and after shots stay with the job. When someone says the cabinet was dry before you came, you can look."),
     ("Landlords with nine addresses", "One customer, many houses, each with its own notes. The tenant's gate code doesn't get mixed up with the owner's."),
-    ("Calls at 11 PM", "A phone line in the same app can take the message for you. See [[/answering/answering-service-for-plumbers|how those calls sound]]."),
+    ("Calls at 11 PM", "A phone line in the same app can take the message for you. {?See [[/answering/answering-service-for-plumbers|how those calls sound]].?}"),
     ("Drain cleaning next to repipes", "A repipe can hold several visits under one job while the drain truck runs five short ones."),
     ("The van's parts", "Keep a stock list for each truck, with a low-stock list for wax rings, flappers and supply lines.")])),
   ("calc", dict(h="Two plumbers or ten, one price.", lede="Nobody has to share a login to save money.", people=4)),

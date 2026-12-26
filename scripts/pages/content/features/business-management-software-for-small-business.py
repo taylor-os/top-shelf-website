@@ -49,7 +49,7 @@ P = dict(
   ("What are the top 10 most commonly used software in businesses?", "The names change, and the jobs don't: email, calendar, documents, customer list, invoices, card payments, bookkeeping, payroll, phone and website. This covers the calendar, customers, invoices and card payments. Phone, website and bookkeeping are add-ons. Email, documents and payroll stay where they are."),
   ("Is it too much software for three people?", "Use four screens and ignore the rest: Today, the calendar, customers and invoices. It's $99 either way, and nobody will push you to turn things on."),
   ("Can it handle more than one location?", "Yes, but call us for a price. The $99 and $199 plans are for one location."),
-  ("Does it have a phone system?", "You can add one for $99 a month for the whole team. Calls, texts and voicemails then land on the customer's record. See the [[/business-phone/small-business-phone-system|small business phone system]]."),
+  ("Does it have a phone system?", "You can add one for $99 a month for the whole team. Calls, texts and voicemails then land on the customer's record. {?See the [[/business-phone/small-business-phone-system|small business phone system]].?}"),
   ("Who owns the data?", "You do. If you leave, give us 30 days' notice and it goes with you at no charge.")],
  more=["/software/home-service-crm", "/features/work-order-software", "/alternatives/quickbooks-alternative", "/business-phone/small-business-phone-system", "/alternatives/gohighlevel-vs-hubspot", "/software/contractor-software"],
  close=dict(h="List the apps you pay for now.", p="Send us the names and what each one costs. We'll go down the list with you, show you which ones this replaces, and add up what's left."))

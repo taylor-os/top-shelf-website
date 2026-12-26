@@ -29,7 +29,7 @@ P = dict(
     ("wh", "7:05 AM"), ("us", "Morning Teresa, this is Gus at Copperline. Got your note about the water heater. Is the valve on top shut off?"), ("me", "Yes, my son did it last night"),
     ("us", "Good. We can be there between 9 and 11. It's $89 to come out, and it comes off the bill if we do the work."), ("me", "Perfect"), ("wh", "9:20 AM"), ("us", "Gus is on the way and will be there soon."),
     ("wh", "Noon"), ("us", "Your new heater is in. Here's the invoice. **View and pay**")],
-    list=["Before and after photos stay with the job.", "We can add a field for water heater age, so it's there the next time they call.", "Would you rather have something pick up at 10 PM? Read about [[/answering/answering-service-for-plumbers|answering for plumbers]]."])),
+    list=["Before and after photos stay with the job.", "We can add a field for water heater age, so it's there the next time they call.", "Would you rather have something pick up at 10 PM? With the phone line, an [[/answering/answering-service-for-plumbers|AI takes the message]]."])),
   ("story", dict(site="home", bg="slate", h="Plumbing plus two other trades.", lede="If you also run HVAC or electric, look at Everline, another company we made up. One phone number covers all three.", steps=[
     ("Give each trade a card", "Plumbing gets its own list: leaks, water heaters, drains, repipes. A customer with a clog never has to read about furnaces.", "#services", "plumbing"),
     ("Sell the yearly plan", "A water heater flush and a look at every shutoff, once a year. A plan like that needs a real explanation, so it gets a section to itself.", "#membership")])),

@@ -38,7 +38,7 @@ P = dict(
     list=["Maria can have AI write a first draft of a reply. She reads it, fixes it and sends it.", "The $89 is also on the price list, so Terrell bills the number she quoted.", "Four ways to charge that fee are on our [[/software/plumbing-invoice-software|plumbing invoice]] page."])),
   ("answer", dict(h="What's the best plumbing software for a small shop?", ps=[
     "**One the office and every van can see at the same time.** The second you have two trucks, somebody's asking where the other one is. Ours puts the call, the board, the photos and the bill in one place, for $99 with up to ten people.",
-    "Then ask what happens at 11 PM. Plumbing gets more calls at bad hours than most trades. Know who picks up, where the message goes, and whether it's sitting next to that customer's old jobs in the morning. We cover what callers hear on [[/answering/answering-service-for-plumbers|answering for plumbers]].",
+    "Then ask what happens at 11 PM. Plumbing gets more calls at bad hours than most trades. Know who picks up, where the message goes, and whether it's sitting next to that customer's old jobs in the morning. {?We cover what callers hear on [[/answering/answering-service-for-plumbers|answering for plumbers]].?}",
     "## Will it run the plumbing business?",
     "The customer side of it, yes: calls, schedule, estimates, photos, invoices, reviews, van stock and hours. It won't file your taxes or renew your license. For the books, add LedgerPro at $50 a month or keep what your accountant uses."],
    box=dict(h="What it doesn't do", no=True, li=["Vans on a live map", "Payroll", "Customers choosing their own time online", "Financing for a big repipe", "Working where there's no signal"]))),

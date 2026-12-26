@@ -52,7 +52,7 @@ P = dict(
   ("steps", dict(h="Give it four weeks and one notebook.", steps=[
     ("Week one, change nothing", "Write down each call you missed and each thing you typed twice. Do it for the office and for one technician."),
     ("Weeks two and three, use what's free", "Hand every person one prompt from above. If they've stopped using it by the second Friday, it wasn't a real problem."),
-    ("Week four, pay for one thing", "Still missing calls? [[/answering/home-services-answering-service|Read the sample calls]]. Notes still lost in people's phones? That calls for a [[/software/home-service-crm|home service CRM]], with or without AI.")])),
+    ("Week four, pay for one thing", "Still missing calls? That's a [[/answering/home-services-answering-service|phone line whose AI takes the message]]. Notes still lost in people's phones? That calls for a [[/software/home-service-crm|home service CRM]], with or without AI.")])),
   ("calc", dict(h="What the office part costs.", lede="Untick the phone line and you have the CRM with no AI in it. Plenty of companies should start there.", people=5, on=["phone"])),
  ],
  faqh="AI questions from owners",
@@ -64,6 +64,6 @@ P = dict(
   ("What happens after the AI takes a call?", "The caller has been told it's an AI and that someone will call back. The summary goes on the customer's record and the people you picked get an alert. One of them calls and books the visit."),
   ("Can AI write estimates for my crew?", "We can turn on AI that drafts an estimate from photos. It's an extra setup. A person still checks every line and sets the price before the customer sees it."),
   ("Do I need my technicians to learn it?", "No. The schedule, photos and invoices work the same with every AI feature off. If one technician likes dictating notes, let that one show the others."),
-  ("Is there a guide for my trade?", "We wrote longer ones for [[/guides/ai-for-electricians|electricians]] and [[/guides/ai-for-plumbers|plumbers]], with prompts for panels and pipes. For heating and air, start with [[/answering/hvac-answering-service|how the phone handles a no-heat call]].")],
+  ("Is there a guide for my trade?", "We wrote longer ones for [[/guides/ai-for-electricians|electricians]] and [[/guides/ai-for-plumbers|plumbers]], with prompts for panels and pipes. {?For heating and air, start with [[/answering/hvac-answering-service|how the phone handles a no-heat call]].?}")],
  more=["/guides/ai-for-plumbers", "/guides/ai-for-electricians", "/answering/home-services-answering-service", "/software/home-service-crm", "/features/ai-crm-for-small-business", "/business-phone/ai-receptionist-cost"],
  close=dict(h="Which of the three seats is behind?", p="Tell us whether it's you, the office or the trucks. We'll call, then send a demo that opens on that person's day."))

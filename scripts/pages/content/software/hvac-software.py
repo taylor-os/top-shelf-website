@@ -29,7 +29,7 @@ P = dict(
     ("The schedule blows up daily", "See how a rush call goes onto a full board, and who gets told, on the [[/software/hvac-dispatch-software|HVAC dispatch]] page."),
     ("Finished jobs aren't getting billed", "A sample bill from fan motor to final payment is on the [[/software/hvac-invoice-software|HVAC invoice]] page."),
     ("Nobody remembers the equipment", "System age, model, filter size and every past visit are covered under [[/software/crm-for-hvac|CRM for HVAC]]."),
-    ("Calls go to voicemail at night", "Read three written-out calls on the [[/answering/hvac-answering-service|HVAC answering service]] page. The phone line is $99 a month more."),
+    ("Calls go to voicemail at night", "{?Read three written-out calls on the [[/answering/hvac-answering-service|HVAC answering service]] page.?} The phone line is $99 a month more."),
     ("The website doesn't bring in work", "We build [[/web-design/hvac-web-design|HVAC websites]] for $499 one time. The request form feeds the same software."),
     ("The books are a shoebox", "[[/ledgerpro.html|LedgerPro]] adds bookkeeping for $50 a month and picks up payments from the CRM.")])),
   ("answer", dict(h="What is HVAC software, and how do you choose?", ps=[

@@ -46,7 +46,7 @@ P = dict(
     ("What's still owed", "The balance, and whether anyone's allowed to bring it up tonight.")])),
   ("answer", dict(h="What is the best booking software for venues?", ps=[
     "**The one that doesn't let a good tour go cold.** Tours nobody called back, holds nobody ended, deposits nobody asked for: that's where a venue loses a Saturday, and it's what ours is arranged around.",
-    "It fits one or two spaces and a small team that knows its couples by name. If you run four rooms on the same night and staff each one off a diagram, software made only for venues will suit you better.",
+    "It fits one or two spaces and a small team that knows its couples by name. If you run four rooms on the same night, tell us on the call and we'll walk through that night with you.",
     "## How a tour gets on the calendar",
     "Put our request form on your website. A couple sends the date they want and what they're planning, and it's waiting when you sit down. You offer a time, put Celeste or Pilar on it, and a reminder goes out by itself the day before, by email, or by text with the phone line.",
     "Tours, tastings and event days all sit on one calendar. If yours and your client list are two different programs today, read about [[/features/crm-with-scheduling|a CRM with scheduling]]."],

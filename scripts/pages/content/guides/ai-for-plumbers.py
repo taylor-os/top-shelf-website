@@ -47,7 +47,7 @@ P = dict(
   ("steps", dict(h="What we'd do first in a small shop.", bg="brown", steps=[
     ("This week, for free", "Use one prompt above on a real estimate. If the customer asks fewer questions, keep doing it."),
     ("This month, count the calls", "Look at your missed calls after five and on weekends. Mark the strangers and put your usual ticket beside each one. That's the number the phone line has to beat."),
-    ("Then pay for the one that hurts", "Missing calls? Hear how [[/answering/answering-service-for-plumbers|the AI sounds with plumbing callers]]. Losing track of customers? Start with a [[/software/plumbing-crm|plumbing CRM]] and leave the AI off.")])),
+    ("Then pay for the one that hurts", "Missing calls? That's a [[/answering/answering-service-for-plumbers|phone line whose AI takes the message]]. Losing track of customers? Start with a [[/software/plumbing-crm|plumbing CRM]] and leave the AI off.")])),
   ("calc", dict(h="If you want ours, here's the bill.", lede="The phone line is checked because three of the five uses need it. Uncheck it for the CRM alone.", people=4, on=["phone"], bg="night")),
  ],
  faqh="What plumbers ask about AI",

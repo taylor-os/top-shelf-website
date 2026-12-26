@@ -39,7 +39,7 @@ P = dict(
     ("Next week is a mess", "Two-visit panel changes, inspectors and the power company: [[/software/electrical-scheduling-software|electrical scheduling]]."),
     ("Today is a mess", "One urgent call, eight booked jobs, somebody has to move: [[/software/electrical-dispatch-software|electrical dispatch]]."),
     ("Nobody remembers the house", "Panel, permit and gate code on every customer: [[/software/crm-for-electrician|CRM for electricians]]."),
-    ("The phone rings when you're in an attic", "Three sample calls and what gets written down: [[/answering/electrician-answering-service|electrician answering]]."),
+    ("The phone rings when you're in an attic", "Add the phone line, $99 a month, and an AI takes the name, the number and what's wrong. {?Three sample calls and what gets written down: [[/answering/electrician-answering-service|electrician answering]].?}"),
     ("You're curious about AI", "What to hand it and what to keep: [[/guides/ai-for-electricians|AI for electricians]]."),
     ("No website, or a bad one", "A sample electrician's site, $499 once: [[/web-design/electrician-web-design|electrician web design]].")])),
   ("answer", dict(h="What is the best software for electricians?", ps=[

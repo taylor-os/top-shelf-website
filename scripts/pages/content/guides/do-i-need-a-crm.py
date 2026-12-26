@@ -46,7 +46,7 @@ P = dict(
  faqh="Still on the fence?",
  faq=[
   ("Do you really need a CRM in 2026?", "You do once your customers depend on more memory than one person has. That's often the first hire. Sometimes it's the first callback you forgot that was worth more than a year of software."),
-  ("Is AI replacing CRM?", "No. AI is good at writing the text and bad at knowing that Leah's gate code is 4410 unless it's stored somewhere. That somewhere is the CRM. We've listed [[/features/ai-crm-for-small-business|what the AI in ours does and doesn't do]]."),
+  ("Is AI replacing CRM?", "No. AI is good at writing the text and bad at knowing that Leah's gate code is 4410 unless it's stored somewhere. That somewhere is the CRM. {?We've listed [[/features/ai-crm-for-small-business|what the AI in ours does and doesn't do]].?}"),
   ("What's the difference between a CRM and my phone's contacts?", "Your phone knows Leah's number. The CRM knows her gate code, the panel photos, the price you gave her in October and that nobody's called her since. And everyone in the office can open the same page."),
   ("What does a CRM cost for one person?", "Ours is $99 a month, with the schedule, estimates and invoices included and room for nine more people. If contacts are all you'll ever need, HubSpot's free plan covered two users and 1,000 of them when we read its page on December 26, 2026. We compare them on [[/features/best-simple-crm|the simple CRM page]]."),
   ("How long does it take to switch from a spreadsheet?", "Send us the file and we load it for free. Then plan on a slow week, since everyone has to learn where things are. See [[/features/crm-migration|how moving your list works]]."),

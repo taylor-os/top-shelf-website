@@ -24,7 +24,7 @@ P = dict(
     ("wh", "Sunday, 9:40 PM"), ("us", "Hi Greg, it's Maria at Copperline. The water heater at your Oak Street rental is leaking. An after-hours call is $149. OK to send Ruben?"), ("me", "Yes, please stop the water"),
     ("wh", "10:55 PM"), ("us", "It's off and drained, and the floor's dry. The label says 2009, so I'd replace it. That $149 comes off if you do. Prices in the morning."),
     ("wh", "Monday, 8:05 AM"), ("us", "Morning, Greg. Two choices, 40 gallon at $1,890 or 50 gallon at $2,180. **View your estimate**"), ("me", "I'm in Tulsa till Friday. Do I have to print this?"), ("us", "No. Pick one, type your name and check the box."), ("me", "Done, the 40. There's only one bathroom")],
-    list=["If nobody answered your phone at 9:40, this story ends at the next plumber. The [[/answering/answering-service-for-plumbers|answering service page]] covers that half.", "Before and after photos stay on the job, so Greg can ask what he paid for.", "The 40 gallon goes on the record with its install year."])),
+    list=["If nobody answered your phone at 9:40, this story ends at the next plumber. A phone line with an AI on it, $99 a month, takes the message. {?The [[/answering/answering-service-for-plumbers|answering service page]] covers that half.?}", "Before and after photos stay on the job, so Greg can ask what he paid for.", "The 40 gallon goes on the record with its install year."])),
   ("table", dict(h="What's inside a $236.50 toilet reset.", lede="Copperline's sample bill to Nina Castillo is $236.50, one flat price. Here's one way a shop could land on it.", bg="brown",
    cols=["What Nina pays", "What it costs the shop"],
    rows=[["Labor", "1.5 hours at $145 = $217.50", "2 hours at $62 = $124.00, with the drive"],

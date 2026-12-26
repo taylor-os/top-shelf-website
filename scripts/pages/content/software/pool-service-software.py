@@ -50,7 +50,7 @@ P = dict(
     ("One price for a green pool", "Put your cleanup levels in the [[/features/price-book-software|price book]]: light, dark, can't see the bottom. Everyone quotes the same number."),
     ("Filter cleans nobody remembers to sell", "Tag the pools with cartridge filters. In a slow week, email everybody with that tag, or text them if you have the phone line."),
     ("Paid without a drive back", "They pay by card from a link, or you key one in. If a bill goes past due, one reminder goes out by itself."),
-    ("Calls while everyone's on a route", "An AI receptionist can take the message. Hear [[/answering/pool-service-answering-service|a green pool call on a Friday]].")])),
+    ("Calls while everyone's on a route", "An AI receptionist can take the message. {?Hear [[/answering/pool-service-answering-service|a green pool call on a Friday]].?}")])),
   ("calc", dict(h="Add a tech for the summer. Drop one in October.", lede="Slide it to your July headcount, then your January one. Tick the phone line to see it with texts and calls.", people=5)),
  ],
  faqh="Pool company owners ask",

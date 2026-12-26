@@ -29,7 +29,7 @@ P = dict(
     ("Walkthroughs on the same calendar as crews", "Send someone to measure on Thursday without double booking your lead carpenter."),
     ("Extra work, priced before it's done", "The client wants the pantry opened up. Send an add-on estimate from the job. Once they approve it, it goes on the open job. Here's [[/software/contractor-invoice-software|how that reaches the invoice]]."),
     ("Website requests in the same list", "The form on your site makes a customer and a request. If your site is a dead end now, see [[/web-design/construction-web-design|construction web design]]."),
-    ("A phone that takes the message", "Add a line and an AI receptionist picks up while you're on a ladder. Read [[/answering/answering-service-for-contractors|sample contractor calls]].")])),
+    ("A phone that takes the message", "Add a line and an AI receptionist picks up while you're on a ladder. {?Read [[/answering/answering-service-for-contractors|sample contractor calls]].?}")])),
   ("calc", dict(h="Priced by headcount, not by lead.", lede="Send five bids a month or fifty. The bill only moves when you go past 10 people.", people=4)),
  ],
  faqh="What contractors ask about a CRM",

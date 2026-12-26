@@ -6,6 +6,7 @@
                                          and every link to them, and writes them into sitemap.xml and llms.txt
 
 Text rules inside content: **bold** and [[/address|words]] for a link. Everything else is escaped.
+{?A sentence that points at [[/address|a page]].?} is left out while that page is held, and comes back when it goes live.
 """
 import datetime
 import html
@@ -35,15 +36,28 @@ COL = {"night": "#0B0906", "blue": "#0d2a3f", "slate": "#121a22", "brown": "#2a1
 TRADES = {"hvac": "HVAC", "plumbing": "Plumbing", "electrical": "Electricians", "contractor": "Contractors", "roofing": "Roofing", "solar": "Solar", "pool": "Pool service", "property": "Property managers", "law": "Law firms", "restaurant": "Restaurants", "auto": "Auto repair", "realestate": "Real estate", "home": "Home services", "landscaping": "Landscaping", "salon": "Salons and spas", "dealer": "Car dealers", "clinic": "Clinics and practices", "fitness": "Trainers and gyms"}
 
 
+def ready(x, off):
+    """Drop each {?sentence?} that links to a page in `off`, and take the marks off the rest."""
+    if isinstance(x, str):
+        s = re.sub(r"\s*\{\?(.*?)\?\}", lambda m: "" if any(u.split("#")[0] in off for u in re.findall(r"\[\[([^|\]]+)\|", m[1])) else m[0].replace("{?", "").replace("?}", ""), x)
+        assert s.strip() or not x.strip(), f"nothing left of: {x}"
+        return s
+    if isinstance(x, dict):
+        return {k: ready(v, off) for k, v in x.items()}
+    return type(x)(ready(v, off) for v in x) if isinstance(x, (list, tuple)) else x
+
+
 def load():
-    pages, order = {}, (HERE / "order.txt").read_text().split()  # most searched first: lists and links follow it
+    off, pages, order = set(), {}, (HERE / "order.txt").read_text().split()  # most searched first: lists and links follow it
     for f in sorted((HERE / "content").rglob("*.py"), key=lambda f: order.index(f"/{f.parent.name}/{f.stem}") if f"/{f.parent.name}/{f.stem}" in order else 999):
         p = runpy.run_path(str(f))["P"]
         p["u"] = f"/{f.parent.name}/{f.stem}"
         p["folder"] = f.parent.name
         if not (LIVE and (p.get("phone") or p.get("hold"))):
             pages[p["u"]] = p
-    return pages
+        else:
+            off.add(p["u"])
+    return {u: ready(p, off) for u, p in pages.items()}
 
 
 PAGES = load()
