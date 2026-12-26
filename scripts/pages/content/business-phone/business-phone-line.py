@@ -17,7 +17,7 @@ P = dict(
   ("rows", dict(h="Where it rings.", lede="It's one line, on whatever each person already carries.", rows=[
     ("The office computer", "The call pops up with the customer's name and their next appointment or open job. Answer with the headset you've got."),
     ("Your own cell", "Take the call on your cell, or call out from it with the business number. Customers don't get your personal one."),
-    ("A desk phone", "If you like a handset, a desk phone can ring along with the rest. You set that up by hand, with a guide."),
+    ("A desk phone", "If you'd like a handset on the counter, ask us about the model before you buy it."),
     ("Three phones, in order", "Ring everyone at once, one after another, or take turns so the same person isn't stuck with every call.")])),
   ("texts", dict(who="Brightpath Electric", h="Two people, one text thread.", lede="Neil started it. Hannah finished it from a driveway. The customer saw one number.", msgs=[
     ("wh", "9:12 AM, Neil in the office"), ("us", "Hi Leah, Neil at Brightpath. Hannah has your EV charger today. Anything she should know about getting in?"), ("me", "Gate code is 4410 for the charger. Dog's friendly"),

@@ -1,0 +1,51 @@
+P = dict(
+ trade="roofing", acc="236 152 72", want="crm", nav="Roofing CRM",
+ hub="Storm calls, inspection photos, claims that drag on and big estimates, all kept by address.",
+ title="Roofing CRM for Storm Weeks and Slow Claims | Top Shelf",
+ desc="A roofing CRM that keeps the call, the roof photos, the claim number and the estimate under one address. $99 a month for up to 10 people. Click through a sample roofer.",
+ hero=dict(kind="app", biz="roofing", tab="Schedule",
+  h1="A roofing CRM for the week after the hail.",
+  lede="The phone won't quit, three people are on ladders, and your camera roll is full of shingles nobody can match to a house. Here each address gets its own record: the call, the photos, the estimate and who owes them a call back.",
+  price="**$99 a month** for up to 10 people. We set it up for roofing at that same price."),
+ body=[
+  ("story", dict(biz="roofing", h="Shingles in Glenn's back yard.", lede="Glenn Avery and Highline Roofing are made up. The night the wind came through isn't hard to picture.", steps=[
+    ("8:18 PM, he calls and it gets picked up", "With the phone line on, the AI receptionist takes it down: two stories, roof about 12 years old, no leak he can see, home after 3. Trish texts him in the morning and offers 3:30.", "Inbox"),
+    ("Trish finds him a ladder", "Brent does inspections, and his last stop is over by 1:30. The tear-off in Allen stays where it is, with Eli on it all day.", "Schedule"),
+    ("Tomorrow already has the paperwork on it", "“Write up the inspection,” 10:00 AM, with Glenn's name. It sits right under day two of the Marlow roof.", "Jobs", "Tomorrow"),
+    ("Then he joins the people deciding", "Three estimates are open, $41,690 between them. The oldest one has already had its follow-up, and nobody at Highline had to remember it.", "Estimates")])),
+  ("answer", dict(h="What does CRM mean in roofing?", ps=[
+    "**Customer relationship management, which is a long way to say every roof has a file and somebody follows up.** Good roofing software starts that file with the first call and keeps it through the inspection, the claim, the tear-off and the call three years on about a pipe boot.",
+    "Roofing needs it more than most trades. The price is big, the homeowner is often waiting on somebody else's decision, and you may talk to forty of them in one week and none the next.",
+    "## What to look for",
+    "Can an inspector add photos from the driveway and have them land on the right house? Can you see every estimate that's still out, with the amount? Does the price jump when you bring on two more people for storm season? Check those before you look at anything with a chart in it."],
+   box=dict(h="On every address", li=["Photos, before and after", "Roof type, layers, pitch and age, in fields we add", "Carrier, claim number and adjuster, same way", "Gate codes and the dog", "Estimates, with up to three options", "What they've paid and what's left", "Every call and text, with the phone line"]))),
+  ("rows", dict(h="Insurance jobs test your memory.", lede="You can do everything right in April and still be waiting in July. This is how to keep hold of those.", rows=[
+    ("Tag it “waiting on adjuster”", "Every other Friday, send one text or email to everyone with that tag: have you heard anything yet? The replies come back to each address."),
+    ("Put the adjuster on the record", "Name, number and the day they're coming out. If Brent ought to be there, book it like any other visit."),
+    ("Photos that hold up later", "Each slope, the vents, the soft metal, a wide shot with the house number. They stay on the job, so June's pictures are there in October."),
+    ("Found more under the shingles?", "Send an add-on estimate from the job with the photo of the bad decking. It joins the job when the homeowner approves it."),
+    ("Deposit first, balance after the magnet sweep", "Text a link for each. If the balance runs late, one reminder goes out by itself."),
+    ("Write the estimate once", "Keep your prices per square in the price book. If you're still on paper, our [[/templates/roofing-estimate-template|free roofing estimate]] shows which lines to have.")])),
+  ("texts", dict(who="Highline Roofing", h="Ten weeks from hail to tear-off.", lede="One follow-up goes out by itself three days after the estimate, and so does the day-before reminder. The weeks in between are Trish, working from the list of open estimates.", msgs=[
+    ("wh", "Week 1"), ("us", "Hi, it's Trish at Highline. Your roof estimate has both options and all 14 photos. **View your estimate**"), ("me", "Got it. Filing with insurance first"),
+    ("wh", "Week 4"), ("us", "Any word on when the adjuster is coming? Brent can meet them there."), ("me", "Thursday at 2!"), ("us", "He'll be there."),
+    ("wh", "Week 8"), ("me", "They approved it. Took long enough"), ("us", "Glad to hear it. Here's the estimate again. Pick your option and we'll order shingles."), ("wh", "Week 10"), ("us", "Tear-off is tomorrow, between 7:00 and 8:00. Please move cars out of the driveway tonight.")],
+    list=["Two options on one link, so nobody asks for a second estimate.", "Every message is on the address, so whoever picks up the phone knows the story."])),
+  ("pick", dict(h="Roofing-only software, or this?", bg="slate", pick=[
+    dict(us=True, h="Ours makes sense if", price="$99 a month", p="You're a crew or three, you do repairs next to full replacements, and calls and estimates slip when it gets busy. It stays $99 through 10 people."),
+    dict(h="Buy roofing-only software if", price="Ask them for a quote", p="You want roofs measured from aerial pictures, material orders sent to your supplier, or a map for door knockers. We do none of those."),
+    dict(h="Use both if", price="$99, plus reports as you need them", p="You like buying a measurement report for the big ones. Price from the report, send the estimate from here.")])),
+  ("calc", dict(h="Storm crew in, storm crew out.", lede="Bring on two more people in April and take them off in July. Under 11 logins, the bill doesn't move.", people=8)),
+ ],
+ faqh="Roofers want to know",
+ faq=[
+  ("What CRM do roofers use?", "Some buy software made only for roofers, some run a general field service app, and a lot of good small outfits use a notebook and a shared photo album. The best CRM for roofing is the one that fixes what you lose now. If it's calls and follow-up, this does that. If it's measuring and ordering, get a roofing-only tool."),
+  ("How much does a CRM usually cost?", "Many charge by the person, so a price that looks small gets multiplied by your whole crew. Ours is $99 a month for 1 to 10 people and $199 for 11 to 25. Setup is free. All of it is on the [[/pricing.html|price page]]."),
+  ("What are the top 3 CRM platforms?", "The biggest names sell to office sales teams, and you'd spend a month teaching one what a square is. For a roofer, compare one roofing-only product, one field service app and one simple CRM, using the same storm week on all three."),
+  ("Will the AI receptionist set the inspection?", "No. It takes the name, the number, what happened and a good time to call. Your office sets the time. You can read [[/answering/answering-service-for-contractors|sample calls]] before you add it."),
+  ("Can my inspectors use it on a roof?", "On the ladder, no. Hold on with both hands. Back at the truck it opens in the browser on any phone, and they can add it to the home screen."),
+  ("Can it write the estimate from the photos?", "We can turn on AI that drafts one from photos, as an extra setup. Somebody who has stood on that roof still has to check the squares and the price."),
+  ("What about commercial and flat roofs?", "Fine for repairs, coatings and one-building jobs. The sample has a flat roof quote for a bookstore. There's one invoice per job with part payments, so a contract that bills by stage needs construction software."),
+  ("We get most of our work from the website. Does it connect?", "Yes. The form lands as a customer and a request. If the site needs work first, look at [[/web-design/roofing-web-design|a roofing site for $499]].")],
+ more=["/templates/roofing-estimate-template", "/web-design/roofing-web-design", "/software/contractor-software", "/answering/answering-service-for-contractors", "/features/job-management-software", "/software/contractor-invoice-software"],
+ close=dict(h="Get it set up while the sky's clear.", p="Tell us how many inspectors and crews you run and how you handle claims. We call you, add your roof and insurance fields, and send a demo before the next storm does."))

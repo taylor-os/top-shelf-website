@@ -160,8 +160,8 @@ mk('roofing',{label:'Roofing',biz:'Highline Roofing',who:'Wade Sorrell',office:'
  lines:['Tear-off and haul-off|$3,520.00','Shingles, 32 squares|$10,880.00','Underlayment and flashing|$2,360.00','Ridge vent and cleanup|$1,080.00','Option 1|$17,840.00|total','Option 2, impact rated|$21,300.00|total'],
  inv:['Marlow Residence|Deposit|g:Paid by card|$5,000.00','Whitman Residence|Full roof, balance|a:Reminder sent|$8,400.00','Janet Ellis|Ridge cap repair|a:Due today|$640.00','Terrence Hall|Gutter guards|a:Reminder sent|$1,120.00','Oakmont HOA|Mail kiosk roof|g:Paid by card|$1,875.00','Nina Castillo|Chimney flashing|g:Paid by text|$780.00'],
  tomorrow:['|Marlow Residence|Shingles, day 2||7:00 AM','|Glenn Avery|Write up the inspection||10:00 AM'],
- record:['Roof|Architectural, about 2013','Size|24 squares, one story','Access|Gate on the right, dog inside','Address|409 Birch Hollow, McKinney'],
- history:['#photo|9 roof photos added|Brent, October','#document-text|Estimate sent by text|October'],
+ record:['Roof|Architectural, about 2013','Size|27 squares, one story','Access|Gate on the right, dog inside','Address|409 Birch Hollow, Prosper'],
+ history:['#photo|9 roof photos added|Brent, last week','#document-text|Estimate sent by text|Mon'],
  rev:['Nina Castillo|5|Mon|Brent sent photos of the flashing before he quoted it, so I could see what I was paying for.','Terrence Hall|5|Sat|They walked the yard for nails twice. My dog and I noticed.'],
  auto:AU('an inspection','inspector','Review request|When the bill is paid|5 this week')});
 

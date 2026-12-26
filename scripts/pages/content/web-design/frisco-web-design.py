@@ -1,0 +1,53 @@
+P = dict(
+ area="Frisco, Texas", acc="206 158 184", want="website", nav="Frisco web design",
+ hub="For Frisco shops, offices and service companies whose next customer may have just unpacked.",
+ title="Frisco Web Design for Shops and Services, $499 | Top Shelf",
+ desc="Frisco web design by a DFW company: $499 one time for a custom site that speaks to new neighbors, weekend visitors and regulars. See a made-up Main Street shop.",
+ hero=dict(kind="site", site="frisco",
+  h1="Frisco web design for people who just moved in.",
+  lede="Your next regular might still have boxes in the garage. They haven't picked a dentist, a plumber or a place to buy a birthday present, and they're choosing all three from the couch. We're a DFW company, and we'll build the site they find.",
+  price="**$499 one time** for a Frisco business of any kind. You own the site when it's finished."),
+ body=[
+  ("table", dict(h="Four people looking you up in Frisco.", lede="Most sites are written for someone who already knows the town. A lot of the people searching here don't.",
+   cols=["What they want to know", "What your site should say"],
+   rows=[["**They moved here last month**", "Is this place any good, and is it near me?", "A cross street, a landmark and a few honest reviews. Directions by what used to be there don't help them yet"],
+         ["**They're in town for a game or a tournament**", "Are you open right now, and can we park?", "Today's hours and where the parking is, on the first screen"],
+         ["**They work near the Tollway**", "Can I do this at lunch or on the way home?", "How long a visit takes, and whether they can call ahead"],
+         ["**They've been here since it was a small town**", "Are you the same people?", "Your name, your face and how long you've been at it"]],
+   note="Pick the two you see most. A page that tries to talk to all four at once doesn't reach any of them.")),
+  ("story", dict(site="frisco", h="A sample shop on Main Street.", lede="Fernway sells clothes, ceramics and gifts in old downtown Frisco. We made it up, and it isn't a client. We built it to show what a small shop there could say.", steps=[
+    ("Where it is comes first", "Main Street, old downtown. If you're new here, that's a neighborhood you've heard of and not walked yet. Now you've got a reason.", "[data-sec=hero]"),
+    ("An offer a big store can't match", "Tell them who it's for and what you want to spend, and they'll pick three things and send photos. That's a small shop's whole advantage, in one strip.", "[data-sec=strip]"),
+    ("What's in this week", "Three things worth the trip. Not a catalog, and not a store you have to keep in stock online.", "[data-sec=services]"),
+    ("Hours and the lot out back", "Late Saturday, open Sunday, parking behind the shop. Three facts that decide whether somebody turns the car around.", "[data-sec=area]"),
+    ("“Hold something for me”", "The form lets them ask before they drive over. A shop in another line of work would ask its own version.", "[data-sec=form]")])),
+  ("answer", dict(h="Do you need a web designer in Frisco?", ps=[
+    "You need one who'll ask about Frisco. The work gets done over the phone and by text wherever anyone sits. What matters is whether the finished page could belong to a business in any other city. If it could, it was the wrong designer.",
+    "We're in Dallas-Fort Worth, and we charge **$499 once** for a custom site. You pay for hosting and the web address on your own accounts. If you'd like someone across a table every week, or a team to run your ads, hire a local agency and expect a monthly bill.",
+    "## One city, two counties",
+    "Frisco is partly in Collin County and partly in Denton County. If you deliver, repair or build, say you cover both. And if you'll go to Prosper, Little Elm or The Colony, name them. Someone there is likely to type their own town, not yours."],
+   box=dict(h="We'll ask you about", li=["The nearest road a newcomer would know", "Which neighborhoods your customers come from", "Whether you deal with a lot of HOAs", "What weekends do to your business", "Where people park, and where they shouldn't", "What you'd tell a neighbor about your shop"]))),
+  ("story", dict(site="plumber", bg="brown", h="No storefront? The van is your storefront.", lede="Copperline is a made-up plumber that works in Frisco and the towns around it. Service companies here get found by street and subdivision, not by a sign.", steps=[
+    ("Frisco is in the first line", "It names four cities and stops. A visitor doesn't have to wonder, and neither does Google.", "[data-sec=hero]"),
+    ("The price to come out", "New owners don't know what a visit costs around here. Tell them and you've passed the first test.", "[data-sec=strip]"),
+    ("The list of towns you'll drive to", "Each can become its own page once you've got a job there to write about. New-build punch lists and older repairs are different stories.", "[data-sec=area]")])),
+  ("pick", dict(h="Three ways to get a site up in Frisco.", pick=[
+    dict(h="A weekend with a builder", price="$348 a year for Wix Core or Squarespace Core", p="Fine for a side business or a pop-up. You write it, you size the photos, you fix it on the phone version. Prices read December 26, 2026 at wix.com/plans and squarespace.com/pricing."),
+    dict(us=True, h="One call with us", price="$499, one time", p="You talk, we design. You get a site made around your corner of town, with a form, and a logo if you're new enough to need one."),
+    dict(h="A Frisco agency", price="Quoted by the project", p="Better if you want photo shoots, ad campaigns or meetings in person. Ask what's one-time, what's monthly and who owns the site if you part ways.")])),
+  ("steps", dict(bg="slate", h="From the first call to your own address.", steps=[
+    ("Tell us who walks in", "Newcomers, office crowds, families with cleats in the car. We ask what they buy and what they get wrong about you."),
+    ("Walk your own block with a phone", "The front door from the street, the parking, the counter, one happy regular if they'll let you. Text us what you get."),
+    ("Read the draft as a stranger", "Pretend you moved here on Friday. If you can't tell what you sell and how to get there, we fix it before it goes live.")])),
+ ],
+ faqh="From Frisco owners",
+ faq=[
+  ("How much does web design cost in Frisco?", "With us it's $499 for the site, whatever you do. Agencies here will quote you after a meeting. To see what the national platforms charge, use the [[/guides/how-much-does-a-website-cost|cost guide]]."),
+  ("Have you built sites for other Frisco businesses?", "We don't have one to show you on this page. Both sites here are samples for invented companies, and we label every sample that way. Ask us about our work on the call, before you pay for anything."),
+  ("Can new residents find me on Google?", "The site gives Google the words: what you do, where, and when you're open. Claim your free Google Business Profile as well, since that's what fills the map. We can't promise a position on either."),
+  ("Should I make a page for Frisco and another for Plano?", "If you do real work in both and have something separate to say. We wrote our [[/web-design/plano-web-design|Plano page]] from scratch for the same reason."),
+  ("I'm opening in a few months. Is that too early for Frisco web design?", "It's a good time. A page with the location, an opening month and a way to leave a phone number gives curious neighbors somewhere to go when they see the sign."),
+  ("Do you work with medical and dental offices in Frisco?", "Yes, at the same price. The site holds names, numbers and appointment requests, nothing about treatment. See the [[/web-design/dental-web-design|dental sample]]."),
+  ("I sell things. Can the site have a store?", "The $499 build is a site with a form, like Fernway's. If you need carts, stock and shipping, one of the big store platforms will serve you better, and we'll tell you so.")],
+ more=["/web-design/plano-web-design", "/web-design/affordable-website-design", "/web-design/dental-web-design", "/web-design/home-service-web-design", "/web-design/website-redesign-services", "/features/crm-for-small-business"],
+ close=dict(h="How would you give directions?", p="Start the form with that: the road, the landmark, the turn people miss. We'll call and build the page for someone who's never been."))

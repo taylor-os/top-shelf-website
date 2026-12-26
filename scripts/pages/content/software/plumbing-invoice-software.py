@@ -31,8 +31,8 @@ P = dict(
   ("texts", dict(who="Copperline Plumbing", h="Day seven, and the disposal isn't paid.", lede="Say your bills are due in seven days. The day after that, one reminder goes out by itself. Nobody has to make the awkward call.", msgs=[
     ("wh", "Monday, 3:40 PM"), ("us", "Hi Terrence, here's your invoice from Copperline Plumbing for $412.00. You can look it over and pay here: **View and pay**"), ("me", "Got it, will do tonight"),
     ("wh", "Tuesday of the next week"), ("us", "Hi Terrence, this is Copperline Plumbing. Your invoice is past due, with $412.00 still open. You can look it over and pay here: **View and pay**"),
-    ("me", "Totally forgot. Can I do half now?"), ("us", "Sure. Put in $206 now and the rest by Friday."), ("us", "Hi Terrence, Copperline Plumbing got your payment of $206.00 (card). $206.00 left. Your invoice: **View**")],
-    list=["A customer can pay part now and the rest later. The invoice keeps track of what's left.", "If they'd rather pay by check, mark it paid and the reminder won't go."])),
+    ("me", "Totally forgot. Can I do half now?"), ("us", "Sure. Call the office and we'll take $206 on your card now, and the rest by Friday."), ("us", "Hi Terrence, Copperline Plumbing got your payment of $206.00 (card). $206.00 left. Your invoice: **View**")],
+    list=["Your office can take part now and the rest later. The invoice keeps track of what's left.", "If they'd rather pay by check, mark it paid and the reminder won't go."])),
   ("answer", dict(h="Do you need invoicing or accounting software?", ps=[
     "Probably both, and they do different jobs. Invoice software for plumbers gets the customer to pay: parts, labor, photos, a link. Accounting software for plumbers tells you and your tax person whether you made money. It handles the bank account, the supply house receipts and the year-end numbers.",
     "Trouble starts when one is stretched to cover the other. Books kept in an invoicing app are hard to match to the bank. Jobs run out of accounting software leave the plumber calling the office for an address.",

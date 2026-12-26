@@ -14,7 +14,7 @@ P = dict(
   ("table", dict(h="The bill for five people.", lede="Each one with 80 AI-answered calls a month, about three minutes long.", us=3,
    cols=["RingCentral Core", "Quo Business", "Nextiva Business", "Top Shelf"],
    rows=[["Phone", "5 at $30, $150", "5 at $33, $165", "5 at $25 paid yearly, $125", "$99 for the line, plus $99 for the CRM"],
-         ["AI answering", "$39 for 100 minutes, then 50¢. Here, $109", "$49 for 100 calls, then 65¢ a call", "$100 for 100 calls, then 99¢ a call", "250 minutes included, then 10¢"],
+         ["AI answering", "$39 for 100 minutes, then 50¢. Here, $109", "$49 for about 100 calls. Past that, only if you turn extra calls on", "$100 for 100 calls, then 99¢ a call", "250 minutes included, then 10¢"],
          ["Total a month", "$259", "$214", "$225", "$198"],
          ["Lowest we could get it", "$209, paid yearly", "$124 on Starter, paid yearly", "$150 on Go, paid yearly", "$198. We have no yearly price"],
          ["Calls your team makes and takes", "Unlimited", "Unlimited", "Unlimited", "1,000 minutes, then 2.5¢"],

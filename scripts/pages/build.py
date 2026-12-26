@@ -240,11 +240,11 @@ def shot(b, p):
 
 def thread(b, p):
     li = "".join(f'<li class="{ {"us": "", "me": "me", "wh": "wh"}[w] }">{t(x)}</li>' for w, x in b["msgs"])
-    ph_ = f'<figure class="h-ph s-thread" aria-label="Sample text messages"><div class="h-pscr"><div class="s-th"><header>{t(b["who"])}<small>Text messages</small></header><ol>{li}</ol></div></div></figure>'
+    ph_ = f'<figure class="h-ph s-thread{" web" if b.get("web") else ""}" aria-label="Sample {"website chat" if b.get("web") else "text messages"}"><div class="h-pscr"><div class="s-th"><header>{t(b["who"])}<small>{"Website chat" if b.get("web") else "Text messages"}</small></header><ol>{li}</ol></div></div></figure>'
     ls = "".join(f"<li>{t(x)}</li>" for x in b.get("list", []))
     copy = top(b) + (f'<ul class="s-rows h-rv" style="grid-template-columns:1fr;margin-top:30px">{ls}</ul>' if ls else "")
     if not p.get("phone"):  # no text leaves an account without a phone line
-        copy += '<p class="s-note">' + ("Texting customers takes the CRM and the phone line, $99 a month each." if p.get("want") == "website" else "Shown with the phone line on, $99 a month more. Without it, invoices, reminders and follow-ups go by email.") + "</p>"
+        copy += '<p class="s-note">' + ("Texting customers takes the CRM and the phone line, $99 a month each." if p.get("want") == "website" else "Shown with the phone line on, $99 a month more." + ("" if p.get("trade") in INDUSTRY else " Without it, invoices, reminders and follow-ups go by email.")) + "</p>"
     return f'<div class="s-txt{" fl" if b.get("flip") else ""}" style="margin:0 auto"><div>{copy}</div>{ph_}</div>'
 
 
@@ -275,6 +275,8 @@ def calc(b, p):
         li = '<li data-l="crm"><span>Top Shelf CRM</span><b></b></li><li data-l="phone"><span>Phone line</span><b></b></li><li data-l="books"><span>LedgerPro</span><b></b></li><li data-l="site"><span>Website</span><b></b></li>'
         base, unit = 99 + 99 * ("phone" in c) + 50 * ("books" in c), "a month" + (", plus $499 once" if "site" in c else "")
     fine = {"calls": "The line also includes 1,000 talk minutes and 2,000 texts a month. Past that it's 2.5¢ a talk minute and 1.5¢ a text. 26 or more people, call for pricing.", "site": "We go over hosting with you before you buy. The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25.", "crew": "Only people who log in count. 26 or more, or more than one location: call for pricing. Any text to a customer, automatic or typed, uses the phone line. Without it, invoices, reminders and follow-ups go by email. A phone line includes 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes a month, then 2.5¢, 1.5¢ and 10¢."}[k]
+    if p.get("trade") in INDUSTRY:  # only home services accounts send those by email
+        fine = fine.replace(" Without it, invoices, reminders and follow-ups go by email.", "")
     return f'<div class="s-calc" data-k="{k}"><div>{left}</div><div class="s-tot"><p>Your price</p><p class="n" aria-live="polite">${base}</p><p class="u">{unit}</p><ul>{li}</ul><a class="btn" href="/contact.html?want={p.get("want", "crm")}{ind(p)}#c-move">{"Get a website" if p.get("want") == "website" else "Get my demo"} <span aria-hidden="true">→</span></a></div></div><p class="s-note">{fine}</p>'
 
 
@@ -372,7 +374,7 @@ def shell(title, desc, url, body, ld, trade=""):
 {body}
 </main>
 {fix(ftr)}
-<script src="/assets/v2/sp/page.js"></script>{"<script src=/assets/v2/sp/review.js></script>" if p["hero"]["kind"] == "review" else ""}<script src="/assets/v2/site/menu.js"></script>
+<script src="/assets/v2/sp/page.js"></script>{"<script src=/assets/v2/sp/review.js></script>" if 'class="s-rev"' in body else ""}<script src="/assets/v2/site/menu.js"></script>
 <script src="/assets/site/concierge.js?v=1233" defer></script>
 <script src="/assets/events.js?v=2" defer></script>
 <script src="/assets/v2/site/chat-dodge.js" defer></script>

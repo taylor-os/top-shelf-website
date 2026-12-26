@@ -1,0 +1,53 @@
+P = dict(
+ acc="164 172 255", want="crm,phone", phone=True, nav="AI CRM for small business",
+ hub="Five things the AI does today, what each one needs, and a longer list of what it can't do.",
+ title="AI CRM for Small Business: What the AI Really Does | Top Shelf",
+ desc="Our AI answers calls, writes up the message, drafts texts, chats on your site and drafts estimates from photos. It doesn't book or quote. See each job, and the price.",
+ hero=dict(kind="app", biz="hvac", tab="Inbox",
+  h1="An AI CRM for small business, minus the big talk.",
+  lede="At 9:47 PM the AI took a call about a cold bedroom and wrote what you see here. Then a person called Denise back. That's the whole arrangement: it handles the writing down and the first draft, and your people do the deciding.",
+  price="**$99 a month** for the CRM, up to 10 people. **$198** with the phone line, which most of the AI needs."),
+ body=[
+  ("table", dict(h="Five jobs the AI has today.", lede="Before you buy any AI CRM, ask for a list like this. Ours fits on one screen.",
+   cols=["What the AI does", "What a person still does", "What it takes"],
+   rows=[["[[/business-phone/ai-receptionist-for-small-business|Answers calls]]", "Says it's an AI, then takes down who's calling, why, and when to call back", "Calls back, prices it, sets the day", "The phone line. Any kind of business"],
+         ["Writes the message", "Turns that call into a few lines on the customer's record, with a task to call back", "Reads it", "Comes with the calls it answers. Calls your team takes don't get a summary"],
+         ["Drafts text replies", "Reads the thread and writes your next text", "Fixes it and presses send", "The phone line"],
+         ["[[/features/ai-chatbot-for-small-business|Chats on your website]]", "Takes the visitor's details and the day they'd like", "Confirms the time", "The phone line. Home service companies only"],
+         ["Drafts an estimate from photos", "Suggests the lines for a price you'd build anyway", "Checks every line, sets the price, sends it", "Extra setup by us. Home service companies only"]],
+   note="Voicemails are typed out for you as well. That's handy, but we wouldn't sell it to you as AI.")),
+  ("calls", dict(h="Job one: the call.", lede="It has a short script and it sticks to it. Watch what it does when Marcy asks for a price.", biz="Northpoint Air", bg="night", takes=[
+   dict(tab="Price question", when="5:40 PM", title="Noisy unit, wants a price", lines=[
+     ("ai", "You're talking with Northpoint Air's AI assistant. What's happening with your system?"),
+     ("cl", "The outside unit sounds like a coffee grinder. What do you charge to come look?"),
+     ("ai", "Someone will go over the cost with you when they call. What's your first and last name?"), ("cl", "Marcy Dolan."),
+     ("ai", "Thanks, Marcy. Can you tell me a little more about the noise?"), ("cl", "It's only at startup, maybe ten seconds. It started after the hail."),
+     ("ai", "After the hail, I'll add that. Is this the best number to call?"), ("cl", "Yes. Tomorrow before noon is good."), ("ai", "Thank you. Someone will call you back.")],
+    msg=[("Caller", "Marcy Dolan, new"), ("Needs", "Outside unit grinding at startup"), ("Said", "About ten seconds each time, since the hail. Asked what a visit costs"), ("Call back", "Tomorrow before noon")],
+    next="Dana calls at 8:10 with the visit fee. The AI had the fee in its notes too, and it still won't say it. Quoting is a person's job here.")])),
+  ("texts", dict(who="Northpoint Air", h="Job two: the text you'd have written.", lede="Sam asks something on a busy morning. Press a button and there's a draft in the box. Dana changed one line of this one, then sent it.", flip=True, bg="slate", msgs=[
+    ("wh", "7:10 AM"), ("me", "Can you bring two 20x25 filters?"), ("wh", "7:12 AM. The AI drafts it, Dana edits it"), ("us", "Morning Sam! Tess will bring two 20x25 filters. Do you want the 1 inch or the 4 inch? The slot in your attic looked like a 4."), ("me", "4 inch, good memory")],
+    list=["The draft asked which size. The part about the attic was Dana's.", "The AI works from the texts in that thread. It wasn't in the attic.", "Nothing goes to a customer from this button until a person sends it."])),
+  ("story", dict(biz="hvac", h="Then the part no AI does here.", lede="A message and a draft don't fix anybody's heat. These next steps are yours, on the same record.", steps=[
+    ("Decide who's first", "Denise has no heat and two kids. Sam wants filters. Both are under Needs attention, and a person puts them in order.", "Today", "Needs attention + Next up"),
+    ("Give it a name and an hour", "Andre and Tess have three visits each. Only somebody who knows Andre knows he'll finish the blower job early.", "Schedule"),
+    ("Stand behind the number", "Lorraine Beck's system is priced two ways, $9,480 and $12,350. With photo estimates turned on, AI can draft lines like these. Your name goes at the top, so you check them.", "Estimates", "open")])),
+  ("answer", dict(h="Is AI replacing the CRM?", ps=[
+    "No. An AI is only as good as what it can read. If your customers live in six phones and a notebook, there's nothing for it to work with. The CRM is the memory, and the AI is something that reads it and writes to it.",
+    "The best AI CRM for a small business is the one where the AI takes a chore you actually have. If you miss calls, that's answering. If you hate typing, that's drafts. A company with one salesperson doesn't need a forecast.",
+    "## Can AI create a CRM for my business?",
+    "It can build you a customer list with a few buttons, and for one person that may do. It gets hard once texts have to arrive, cards have to clear, and a new hire shouldn't see everything. Then somebody has to look after it every week, and that somebody is you. If you want one shaped to your trade, see [[/features/custom-crm|custom CRM]]."],
+   box=dict(h="Not today, from our AI", no=True, li=["Book, move or cancel a visit", "Quote a price, even one you gave it", "Call people for you", "Score leads or predict sales", "Write or answer your email", "Sum up calls your team took", "Speak anything but English on the phone"]))),
+  ("calc", dict(k="calls", calls=60, mins=3, people=4, bg="blue", h="What the AI adds to the bill.", lede="Drafts don't have a meter. Answered calls do, after the first 250 minutes. Slide it to your own month.")),
+ ],
+ faqh="AI for CRM, asked straight",
+ faq=[
+  ("Do I have to pay for AI I won't use?", "No. The CRM is $99 without the phone line. Schedule, estimates, invoices and customer records all work with no AI in sight."),
+  ("Can ChatGPT build me a CRM?", "It can write one, and you'd be the person who fixes it. Try it if you like to tinker. If you'd rather be handed one with your customer list already inside, that's what we do, and setup is free."),
+  ("Do you really need a CRM in 2026?", "If two or more people answer your customers, yes. If it's only you and you never lose track of anybody, keep your money."),
+  ("Will customers know they're talking to an AI?", "Yes. On the phone it's in the first sentence, and the website chat says so if asked. The texts it drafts go out only after somebody on your team sends them."),
+  ("What happens when the AI gets something wrong?", "It can mishear a name or a street. That's why it confirms the number and why a person calls back before anything is booked or priced. Drafts can be off too, so read them."),
+  ("Which parts work for a business that isn't home services?", "Calls, call messages and text drafts work for any business with the phone line. Website chat and photo estimates don't. Look at [[/answering/salon-answering-service|a salon's calls]] or [[/answering/veterinary-answering-service|a vet clinic's]] to see it outside the trades."),
+  ("How does it compare with AI from the big CRMs?", "Theirs is mostly for sales teams: lead scores, forecasts, email. If you have salespeople working a list, look at those first, and start with [[/alternatives/hubspot-vs-pipedrive|HubSpot vs Pipedrive]]. Ours is for a business whose phone rings while everyone's working.")],
+ more=["/features/ai-chatbot-for-small-business", "/business-phone/ai-receptionist-for-small-business", "/features/crm-for-small-business", "/business-phone/ai-answering-service", "/features/all-in-one-crm", "/guides/ai-for-plumbers"],
+ close=dict(h="Ask us what it can't do.", p="We'll start the call there. If that list doesn't scare you off, we set up a demo with your business name and you can talk to the AI yourself."))
