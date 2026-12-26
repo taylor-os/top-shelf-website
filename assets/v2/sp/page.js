@@ -15,7 +15,10 @@ const ro=new ResizeObserver(E=>E.forEach(e=>fit($('iframe',e.target))));fr.forEa
 near(fr,f=>{f.src=f.dataset.src;f.addEventListener('load',()=>say(f))},'500px 0px');
 const say=f=>{if(!f.contentWindow)return;const g=f.closest('[data-demo]');if(!g)return;const st=g.dataset;
   if(st.demo==='app')f.contentWindow.postMessage({tsTry:{biz:st.biz,tab:st.tab||'Today'}},'*');
-  else{try{const d=f.contentDocument,e=st.sel&&d.querySelector(st.sel);f.contentWindow.scrollTo({top:e?Math.max(0,e.getBoundingClientRect().top+f.contentWindow.scrollY-(st.sel==='.hero'||/hero/.test(st.sel)?999:0)):0,behavior:RM?'instant':'smooth'})}catch(_){}}};
+  else{try{const w=f.contentWindow,d=f.contentDocument,e=st.sel&&d.querySelector(st.sel),T=x=>x.getBoundingClientRect().top+w.scrollY;let y=0;
+   if(e&&!/hero/.test(st.sel)){const c=e.closest('section')||e;let bar=0;d.querySelectorAll('header,nav').forEach(x=>{const p=w.getComputedStyle(x).position,h=x.offsetHeight;if(/fixed|sticky/.test(p)&&h<140&&x.offsetWidth>300)bar=Math.max(bar,h)}); // start at the section's heading, clear of the sample's own menu
+    y=Math.max(0,(T(e)-T(c)<w.innerHeight*.5?T(c):T(e)-24)-bar)}
+   w.scrollTo({top:y,behavior:RM?'instant':'smooth'})}catch(_){}}};
 addEventListener('message',e=>{const f=fr.find(x=>x.contentWindow===e.source),d=e.data||{};if(!f)return;const g=f.closest('[data-demo]');if(d.tsTryReady)say(f);
   if(d.tsTryPick&&g){g.dataset.tab=d.tsTryPick;$$('iframe[src]',g).forEach(x=>x!==f&&say(x))}if(d.tsTryTouch&&g&&g._stop)g._stop()});
 

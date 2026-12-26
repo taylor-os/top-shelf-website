@@ -53,4 +53,4 @@ P = dict(
   ("What if someone calls and I'd rather text?", "Turn on [[/business-phone/missed-call-text-back|missed call text back]]. Callers you miss get a text from the same number, and their answer lands in the thread."),
   ("Can I just use my cell for this?", "With ten customers, sure. It falls apart when you're sick, or when a second person needs to know the gate code. More on that at [[/business-phone/business-phone-app|using your own cell for work]].")],
  more=["/business-phone/missed-call-text-back", "/features/text-to-pay", "/features/appointment-reminder-software", "/business-phone/business-phone-number", "/business-phone/business-phone-app", "/answering/pool-service-answering-service"],
- close=dict(h="Text us at (469) 833-3033.", p="That's our own business number. Ask us anything this page left out, or fill out the form and we'll call you."))
+ close=dict(h="Text us at (469) 833⁠-⁠3033.", p="That's our own business number. Ask us anything this page left out, or fill out the form and we'll call you."))

@@ -59,4 +59,4 @@ P = dict(
   ("Does Top Shelf have a retail register?", "No product stock, no gift cards, and no tap to pay on your phone. It rings up services and tips, and takes cards with a Helcim reader. If you sell a wall of shampoo, Square is the better register."),
   ("Can your phone line answer while we're with clients?", "Yes. The AI takes a name, number and what they want, and your team calls or texts back. It doesn't put them on the calendar. Hear one on [[/answering/salon-answering-service|salon call answering]].")],
  more=["/alternatives/vagaro-vs-glossgenius", "/software/barber-shop-software", "/software/spa-software", "/answering/salon-answering-service", "/software/massage-booking-software", "/features/appointment-reminder-software"],
- close=dict(h="How much do no-shows cost you?", p="Count last month's empty hours. If it's close to nothing, stay on Square Free. If it isn't, we'll show you deposits and a one-tap no-show fee on a call."))
+ close=dict(h="How much do no⁠-⁠shows cost you?", p="Count last month's empty hours. If it's close to nothing, stay on Square Free. If it isn't, we'll show you deposits and a one-tap no-show fee on a call."))
