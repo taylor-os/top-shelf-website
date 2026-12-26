@@ -18,7 +18,7 @@ from pathlib import Path
 HERE, ROOT, SITE = Path(__file__).parent, Path(__file__).resolve().parents[2], "https://www.topshelfsolutions.io"
 LIVE = "--live" in sys.argv
 TODAY = datetime.date.today().isoformat()
-TEL = '<a class="btn ghost" href="tel:+14698333033">Call or text (469) 833-3033</a>'
+TEL = '<a class="btn ghost" href="tel:+14698333033">Call or text <span class="s-num">(469) 833-3033</span></a>'
 HUBS = {  # folder: name in the breadcrumb, title, headline, first lines, product page, what the group links say
     "software": ("Software", "CRM and scheduling software by trade | Top Shelf", "One CRM, set up for your trade.", "Pick your trade or the job you need done. Every page has a working sample you can click through, with no form to fill out.", "/crm.html", "Software for other trades"),
     "answering": ("Answering", "Call answering by trade | Top Shelf", "Hear what your callers would hear.", "Pick your trade to see sample calls and the message your team gets after each one.", "/phone.html", "Call answering for other trades"),
