@@ -27,10 +27,12 @@ HUBS = {  # folder: name in the breadcrumb, title, headline, first lines, produc
     "business-phone": ("Business phone", "Business phone, texting and AI answering | Top Shelf", "One phone line, inside your CRM.", "What a line costs, what the AI receptionist says, and what happens to a call you miss.", "/phone.html", "More about the phone line"),
     "features": ("Features", "What the CRM does, one job at a time | Top Shelf", "Look at one part of the CRM at a time.", "Each page takes one job the CRM does and shows it working.", "/crm.html", "More of what the CRM does"),
     "guides": ("Guides", "Cost guides for small businesses | Top Shelf", "What it costs, in plain numbers.", "Straight answers on what a website, a phone line and a CRM cost a small business.", "/pricing.html", "More cost guides"),
+    "templates": ("Templates", "Free templates for service businesses | Top Shelf", "Free templates. No form to fill out.", "Work orders, estimates and phone scripts you can fill in here, print, or download for Word and Excel.", "/crm.html", "More free templates"),
+    "bookkeeping": ("Bookkeeping", "Bookkeeping for small businesses | Top Shelf", "Books that keep up with the work.", "How to keep the books current in a few minutes a week, and what LedgerPro does for you.", "/ledgerpro.html", "More about bookkeeping"),
 }
 MAIN = {"/crm.html": "The CRM: click through it", "/phone.html": "Top Shelf Phone", "/websites.html": "Websites, $499", "/ledgerpro.html": "LedgerPro bookkeeping", "/pricing.html": "All prices on one page", "/industries.html": "See your industry", "/compare.html": "Next to the big phone services", "/faq.html": "Common questions", "/contact.html": "Talk to us"}
 COL = {"night": "#0B0906", "blue": "#0d2a3f", "slate": "#121a22", "brown": "#2a1c12", "paper": "#ece2cf"}
-TRADES = {"hvac": "HVAC", "plumbing": "Plumbing", "electrical": "Electricians", "contractor": "Contractors", "roofing": "Roofing", "solar": "Solar", "pool": "Pool service", "property": "Property managers", "law": "Law firms", "restaurant": "Restaurants", "auto": "Auto repair", "realestate": "Real estate", "home": "Home services"}
+TRADES = {"hvac": "HVAC", "plumbing": "Plumbing", "electrical": "Electricians", "contractor": "Contractors", "roofing": "Roofing", "solar": "Solar", "pool": "Pool service", "property": "Property managers", "law": "Law firms", "restaurant": "Restaurants", "auto": "Auto repair", "realestate": "Real estate", "home": "Home services", "landscaping": "Landscaping", "salon": "Salons and spas", "dealer": "Car dealers", "clinic": "Clinics and practices", "fitness": "Trainers and gyms"}
 
 
 def load():
@@ -62,7 +64,7 @@ def t(s):
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
 
 
-BAD, NOPIC, ALL = [], [], {}
+BAD, NOPIC, NOFILE, ALL = [], [], [], {}
 for _f in (HERE / "content").rglob("*.py"):
     ALL[f"/{_f.parent.name}/{_f.stem}"] = runpy.run_path(str(_f))["P"]
 plain = lambda s: re.sub(r"\*\*|\[\[[^|\]]+\||\]\]", "", s)
@@ -112,16 +114,16 @@ def stories(p):
     return [b for kind, b in p["body"] if kind == "story"]
 
 
-SAMPLES = {"law": ("/websites/halcourt-vale/index.html", "Halcourt & Vale"), "restaurant": ("/websites/ember-and-oak/index.html", "Ember & Oak"), "realestate": ("/websites/elena-marsh-realty/index.html", "Elena Marsh Real Estate"), "auto": ("/websites/apex-auto-werks/index.html", "Apex Auto Werks"), "home": ("/websites/everline-home-services/index.html", "Everline Home Services")}
-SAMPLES |= {k: (f"/assets/v2/sp/site.html#{k}", n) for k, n in {"roofing": "Highline Roofing", "plumber": "Copperline Plumbing", "hvac": "Northpoint Air", "construction": "Ridgeway Builders", "plano": "Juniper & Twine", "affordable": "Sunday Crust"}.items()}
-INDUSTRY = {"law": "legal", "restaurant": "restaurants", "auto": "auto-repair", "realestate": "real-estate"}  # the rest of TRADES are home services on the contact form
+SAMPLES = {"law": ("/websites/halcourt-vale/index.html", "Halcourt & Vale"), "restaurant": ("/websites/ember-and-oak/index.html", "Ember & Oak"), "realestate": ("/websites/elena-marsh-realty/index.html", "Elena Marsh Real Estate"), "auto": ("/websites/apex-auto-werks/index.html", "Apex Auto Werks"), "home": ("/websites/everline-home-services/index.html", "Everline Home Services"), "dental": ("/websites/brightwater-dental/index.html", "Brightwater Dental"), "spa": ("/websites/lumen-wellness/index.html", "Lumen Wellness"), "gym": ("/websites/larkspur-strength-club/index.html", "Larkspur Strength Club"), "vet": ("/websites/wellspring-animal-hospital/index.html", "Wellspring Animal Hospital"), "dealer": ("/websites/bramlett-motor-co/index.html", "Bramlett Motor Co."), "detail": ("/websites/kestrel-lane-detail/index.html", "Kestrel Lane Detail"), "shop": ("/websites/field-and-fawn/index.html", "Field & Fawn")}
+SAMPLES |= {k: (f"/assets/v2/sp/site.html#{k}", n) for k, n in {"roofing": "Highline Roofing", "plumber": "Copperline Plumbing", "hvac": "Northpoint Air", "construction": "Ridgeway Builders", "plano": "Juniper & Twine", "affordable": "Sunday Crust", "landscaping": "Cedar & Sod", "landscapingold": "Cedar & Sod, before", "electrician": "Brightpath Electric", "therapist": "Quiet Harbor Counseling", "chiropractor": "Straightline Chiropractic", "medical": "Prairie Oak Family Medicine", "accountant": "Hadley & Moss", "trainer": "Groundwork Training", "contractor": "Tillery Home Works", "frisco": "Fernway"}.items()}
+INDUSTRY = {"law": "legal", "restaurant": "restaurants", "auto": "auto-repair", "realestate": "real-estate", "salon": "salon-spa", "dealer": "car-lots", "clinic": "medical-dental", "fitness": "fitness"}  # the rest of TRADES are home services on the contact form
 
 
 def ind(p):
     return f'&industry={INDUSTRY.get(p["trade"], "home-services")}' if p.get("trade") else ""
 
 
-BIZ = {"hvac": "Northpoint Air", "plumbing": "Copperline Plumbing", "electrical": "Brightpath Electric", "contractor": "Ridgeway Builders", "solar": "Sunfield Solar", "pool": "Clearwater Pool Co.", "property": "Larkfield Property Management", "maintenance": "Tri-County Facility Services", "home-services": "Everline Home Services", "legal": "Halcourt & Vale", "restaurants": "Ember & Oak", "auto-repair": "Apex Auto Werks", "real-estate": "Elena Marsh Real Estate", "salon-spa": "Lumen Wellness"}
+BIZ = {"hvac": "Northpoint Air", "plumbing": "Copperline Plumbing", "electrical": "Brightpath Electric", "contractor": "Ridgeway Builders", "solar": "Sunfield Solar", "pool": "Clearwater Pool Co.", "property": "Larkfield Property Management", "maintenance": "Tri-County Facility Services", "home-services": "Everline Home Services", "legal": "Halcourt & Vale", "restaurants": "Ember & Oak", "auto-repair": "Apex Auto Werks", "real-estate": "Elena Marsh Real Estate", "salon-spa": "Lumen Wellness", "roofing": "Highline Roofing", "landscaping": "Cedar & Sod", "car-lots": "Bramlett Motor Co.", "medical-dental": "Brightwater Dental", "vet": "Wellspring Animal Hospital", "auto-detailing": "Kestrel Lane Detail", "retail": "Field & Fawn", "fitness": "Larkspur Strength Club"}
 
 
 def app(biz):
@@ -150,6 +152,35 @@ def pick(c):
     return f'<div class="s-pick{" two" if len(c) == 2 else ""}">' + "".join(f'<div class="{"us" if x.get("us") else ""}"><h2>{t(x["h"])}</h2><p class="pp">{t(x["price"])}</p><p>{t(x["p"])}</p></div>' for x in c) + "</div>"
 
 
+def sheet(c):
+    """A form people fill in on the page, print, or take as a file. sheets.py makes the files from the same dict.
+    c = dict(file, doc, biz, no, fields=[(label, sample)], cols=(work, qty, price), rows=[(work, qty, price)], tax, checks=[(group, [line])], notes=[(label, sample)], sign=[who], foot)"""
+    fld = lambda lab, v, area=False: f'<label><span>{t(lab)}</span>' + (f'<textarea rows="2" data-v="{a(v)}">{t(v)}</textarea>' if area else f'<input value="{a(v)}" data-v="{a(v)}">') + "</label>"
+    money = ""
+    if c.get("rows"):
+        w, q, pr = c["cols"]
+        li = "".join(f'<li><input class="d" aria-label="{a(w)}" value="{a(d)}" data-v="{a(d)}"><input class="q" aria-label="{a(q)}" inputmode="decimal" value="{n}" data-v="{n}"><input class="p" aria-label="{a(pr)}" inputmode="decimal" value="{m}" data-v="{m}"><b></b></li>' for d, n, m in c["rows"])
+        money = f'<div class="ln"><p class="lh"><span>{t(w)}</span><span>{t(q)}</span><span>{t(pr)}</span><span>Amount</span></p><ol>{li}</ol><button type="button" class="add">Add a line</button></div><div class="tt"><p><span>Subtotal</span><b data-t="sub"></b></p><p><label><span>Tax %</span><input class="x" inputmode="decimal" value="{c.get("tax", "8.25")}" data-v="{c.get("tax", "8.25")}"></label><b data-t="tax"></b></p><p class="g"><span>Total</span><b data-t="tot"></b></p></div>'
+    ck = "".join(f'<fieldset><legend>{t(g)}</legend>' + "".join(f'<label class="c"><input type="checkbox"><span>{t(x)}</span></label>' for x in xs) + "</fieldset>" for g, xs in c.get("checks", []))
+    f = f"/assets/v2/sp/files/{c['file']}"
+    for x in ("pdf", "docx", "xlsx"):
+        if not (ROOT / f"{f[1:]}.{x}").is_file():
+            NOFILE.append(c["file"])
+    return f'''<div class="s-sheet"><div class="bar"><button type="button" class="btn" data-do="print">Print or save as PDF</button><button type="button" class="lk" data-do="blank" data-back="Bring back the sample">Start with a blank one</button><p>Download it blank: <a href="{f}.pdf" download>PDF</a> <a href="{f}.docx" download>Word</a> <a href="{f}.xlsx" download>Excel</a></p></div>
+<form class="pg" autocomplete="off"><div class="top"><label class="bz"><span>Your business</span><input value="{a(c["biz"])}" data-v="{a(c["biz"])}"></label><p class="dc">{t(c["doc"])}<label><span>No.</span><input value="{a(c["no"])}" data-v="{a(c["no"])}"></label></p></div>
+<div class="fs">{"".join(fld(*x) for x in c["fields"])}</div>{f'<div class="ck">{ck}</div>' if ck else ""}{money}<div class="nt">{"".join(fld(*x, True) for x in c.get("notes", []))}</div><div class="sg">{"".join(f"<p><i></i>{t(x)}</p>" for x in c.get("sign", []))}</div>{f'<p class="ft">{t(c["foot"])}</p>' if c.get("foot") else ""}</form><p class="s-note">What you type stays on this page. We never see it, and it clears when you leave.</p></div>'''
+
+
+def scripts(c):
+    """c = dict(fill=[(key, label, sample)], groups=[(tab, [(title, text)])]); {key} in a text becomes what they typed."""
+    inp = "".join(f'<label><span>{t(lab)}</span><input data-k="{k}" value="{a(v)}"></label>' for k, lab, v in c["fill"])
+    val = {k: v for k, _, v in c["fill"]}
+    sub = lambda x: re.sub(r"\{(\w+)\}", lambda m: f'<mark data-k="{m[1]}">{t(val[m[1]])}</mark>', t(x))
+    chips = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{t(g)}</button>' for i, (g, _) in enumerate(c["groups"]))
+    gs = "".join(f'<div class="gp"{" hidden" if i else ""}>' + "".join(f'<article><h3>{t(h)}</h3><p class="tx">{sub(x)}</p><p class="ac"><button type="button" data-do="copy">Copy</button><button type="button" data-do="say">Hear it</button></p></article>' for h, x in xs) + "</div>" for i, (_, xs) in enumerate(c["groups"]))
+    return f'<div class="s-scr"><div class="fl">{inp}</div><div class="s-chips" role="group" aria-label="Pick a situation">{chips}</div>{gs}</div>'
+
+
 # --- hero --------------------------------------------------------------------
 def hero(p):
     h = p["hero"]
@@ -167,6 +198,9 @@ def hero(p):
     elif k == "site":
         inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div><div><div class="s-site">{site(h["site"])}</div><p class="s-cap"><span class="s-big">Scroll either screen. </span>{t(SAMPLES[h["site"]][1])} is a sample we made up. <a href="{SAMPLES[h["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a></p></div></div>'
         attr = ' data-demo="site"'
+    elif k in ("sheet", "scripts"):
+        inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div>{sheet(h["sheet"]) if k == "sheet" else scripts(h["scripts"])}</div>'
+        attr = ""
     else:  # pick
         inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div>{pick(h["pick"])}<div class="s-dev" style="margin-top:44px">{app(h["biz"])}</div><p class="s-cap">Top Shelf, the one we make. Use its menu to look around. {t(BIZ[h["biz"]])} is a made-up company with made-up numbers.</p></div>'
         attr = f' data-demo="app" data-biz="{h["biz"]}" data-tab="{a(h.get("tab", "Today"))}"'
@@ -237,6 +271,14 @@ def calc(b, p):
     return f'<div class="s-calc" data-k="{k}"><div>{left}</div><div class="s-tot"><p>Your price</p><p class="n" aria-live="polite">${base}</p><p class="u">{unit}</p><ul>{li}</ul><a class="btn" href="/contact.html?want={p.get("want", "crm")}{ind(p)}#c-move">{"Get a website" if p.get("want") == "website" else "Get my demo"} <span aria-hidden="true">→</span></a></div></div><p class="s-note">{fine}</p>'
 
 
+def compare(b, p):
+    """Two samples side by side, as still pictures: b = dict(h, lede, before=site, after=site, bcap, acap)"""
+    def one(k, name, cap):
+        im = still(still_name(k, "top") + "-d", f"{name}: sample website for {SAMPLES[k][1].split(',')[0]}", True)
+        return f'<div><p class="tg">{name}</p><figure class="h-lap s-lap"><div class="h-bez"><div class="h-scr">{im}</div></div><div class="h-base"></div></figure><p class="cp">{t(cap)}</p></div>'
+    return top(b) + f'<div class="s-two h-rv">{one(b["before"], "Before", b["bcap"])}{one(b["after"], "After", b["acap"])}</div>'
+
+
 def table(b, p):
     us = b.get("us")  # index of our column, counted from 0 after the row label
     hd = "".join(f'<th scope="col"{" class=us" if i == us else ""}>{t(x)}</th>' for i, x in enumerate(b["cols"]))
@@ -255,7 +297,7 @@ def steps(b, p):
     return top(b) + '<ol class="s-123 h-rv">' + "".join(f"<li><h3>{t(x)}</h3><p>{t(y)}</p></li>" for x, y in b["steps"]) + "</ol>"
 
 
-BLOCK = {"shot": (shot, "blue"), "story": (story, "blue"), "texts": (thread, "night"), "rows": (rows, "brown"), "answer": (answer, "paper"), "calc": (lambda b, p: top(b) + calc(b, p), "night"), "table": (table, "slate"), "steps": (steps, "blue"), "calls": (lambda b, p: top(b) + '<div style="height:34px"></div>' + takes(b), "night"), "pick": (lambda b, p: top(b) + pick(b["pick"]), "night")}
+BLOCK = {"shot": (shot, "blue"), "story": (story, "blue"), "texts": (thread, "night"), "rows": (rows, "brown"), "answer": (answer, "paper"), "calc": (lambda b, p: top(b) + calc(b, p), "night"), "table": (table, "slate"), "steps": (steps, "blue"), "calls": (lambda b, p: top(b) + '<div style="height:34px"></div>' + takes(b), "night"), "pick": (lambda b, p: top(b) + pick(b["pick"]), "night"), "compare": (compare, "slate"), "sheet": (lambda b, p: top(b) + sheet(b["sheet"]), "slate"), "scripts": (lambda b, p: top(b) + scripts(b["scripts"]), "slate")}
 
 
 # --- links -------------------------------------------------------------------
@@ -288,7 +330,7 @@ def dig(p, bg_from):
     i = same.index(p["u"])
     grp(HUBS[p["folder"]][5], same[i + 1:] + same[:i], 6)
     hub = HUBS[p["folder"]][4]
-    near = {"guides": "web-design", "features": "software"}.get(p["folder"])  # small folders borrow a big neighbour's pages
+    near = {"guides": "web-design", "features": "software", "templates": "features", "bookkeeping": "features"}.get(p["folder"])  # small folders borrow a big neighbour's pages
     if near:
         grp(HUBS[near][5], [q["u"] for q in PAGES.values() if q["folder"] == near], 6)
     grp("Prices and products", [hub, "/pricing.html"] + [m for m in ("/crm.html", "/websites.html", "/phone.html", "/ledgerpro.html", "/industries.html") if m != hub], 6)
@@ -378,7 +420,7 @@ def hub(f):
         key = "home" if f == "web-design" else "affordable"
         top_ = f'<section class="s-hero s-h-site" data-bg="#0B0906" data-demo="site"><div class="s-in s-split"><div>{trail}<p class="s-hl">{lede}</p>{cta(p)}</div><div><div class="s-site">{site(key)}</div><p class="s-cap"><span class="s-big">Scroll either screen. </span>{SAMPLES[key][1].replace("&", "&amp;")} is a sample we made up.</p></div></div></section>'
     else:
-        tab = {"answering": "Inbox", "business-phone": "Inbox", "features": "Automations"}.get(f, "Today")
+        tab = {"answering": "Inbox", "business-phone": "Inbox", "features": "Automations", "templates": "Estimates", "bookkeeping": "Invoices"}.get(f, "Today")
         biz = "hvac" if tab == "Inbox" else "home-services"  # Everline's inbox shows a call the AI booked, which it doesn't do
         top_ = f'<section class="s-hero s-h-app" data-bg="#0B0906" data-demo="app" data-biz="{biz}" data-tab="{tab}"><div class="s-in"><div class="s-top"><div>{trail}</div><div class="s-r"><p class="s-hl">{lede}</p>{cta(p)}</div></div><div class="s-dev">{app(biz)}</div><p class="s-cap">Go ahead, click around. {BIZ[biz]} is a made-up company with made-up numbers.</p></div></section>'
     body = f'''{top_}
@@ -425,6 +467,8 @@ def main():
         print("files here that are not part of this build, so do not publish this folder as it is:", left)
     if NOPIC:
         sys.exit(f"no picture for {sorted(set(NOPIC))}: run scripts/pages/stills.py")
+    if NOFILE:
+        sys.exit(f"no download files for {sorted(set(NOFILE))}: run scripts/pages/sheets.py")
     if BAD:
         sys.exit(f"links to pages that don't exist: {sorted(set(BAD))}")
     if LIVE:

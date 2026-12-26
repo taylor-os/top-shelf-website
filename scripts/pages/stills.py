@@ -82,7 +82,7 @@ def main():
     only = sys.argv[1:] if sys.argv[1:] and not sys.argv[1].isdigit() else None
     part, parts = (int(x) for x in sys.argv[1:3]) if len(sys.argv) > 2 and not only else (1, 1)
     OUT.mkdir(parents=True, exist_ok=True)
-    todo = [x for i, k in enumerate(dict.fromkeys(v[:2] for v in wanted().values())) if i % parts == part - 1 and (not only or k[0] == "site" and k[1] in only) for x in wanted().items() if x[1][:2] == k]
+    todo = [x for i, k in enumerate(dict.fromkeys(v[:2] for v in wanted().values())) if i % parts == part - 1 and (not only or k[1] in only) for x in wanted().items() if x[1][:2] == k]
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         opt = dict(reduced_motion="reduce")

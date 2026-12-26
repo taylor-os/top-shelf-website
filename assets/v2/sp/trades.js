@@ -149,4 +149,34 @@ mk('maintenance',{label:'Work orders',biz:'Tri-County Facility Services',who:'Le
  history:['#clipboard-document-check|Work order closed|Last week','#photo|2 photos added|Today'],
  rev:['Maple Dental|5|Mon|We send a text, a person shows up, and the paperwork is done when they leave.','Pecan Row Offices|5|Fri|Every job comes with a photo. Our accountant is happy.'],
  auto:AU('a work order','tech','Review request|When the bill is paid|5 this week')});
+
+mk('roofing',{label:'Roofing',biz:'Highline Roofing',who:'Wade Sorrell',office:'Trish Lomax',mark:'home-modern',week:21,hours:'Mon to Sat, 7 AM to 6 PM',num:'(469) 555-0141',
+ staff:['Eli Navarro|Crew lead','Brent Oakes|Roof inspections','Carla Dunn|Sales'],
+ jobs:['0|7|6|Marlow Residence|Tear-off and shingles, day 1|a|Allen','0|13.5|1.5|Paula Greer|Two pipe boots|b|Plano','1|8|1.5|Henry Voss|Hail inspection, 14 photos|a|Frisco','1|10|1.5|Janet Pruett|Leak over the garage|v|McKinney','1|12|1.5|Oakmont HOA|Clubhouse roof check|b|Allen','2|9|1.5|Raul Mendez|Pick shingle color|b|Prosper','2|11|1.5|Beth Conrad|Go over the estimate|b|Frisco','2|13|1.5|Second Street Books|Flat roof quote|b|McKinney'],
+ call:{name:'Glenn Avery',num:'(469) 555-0166',when:'8:18 PM',short:'Shingles in the yard after the wind',note:'Shingles in the back yard after last night’s wind. No leak he can see. Two-story house in Prosper, roof about 12 years old. Home after 3.',reply:'Hi Glenn, Trish at Highline. Brent can look at the roof at 3:30 today. Does that work?'},
+ text:{name:'Marlow Residence',in:'Can the crew keep the driveway clear?'},
+ est:['Henry Voss|Full roof, 32 squares, two options · followed up Mon|b:Sent|$17,840.00','Raul Mendez|Full roof, 27 squares · sent Mon|b:Sent|$14,650.00','Second Street Books|Flat roof coating · sent Sun|b:Sent|$9,200.00'],
+ won:['Marlow Residence|Tear-off and 29 squares|g:Approved|$15,980.00','Paula Greer|Pipe boots, two|g:Approved|$465.00'],
+ lines:['Tear-off and haul-off|$3,520.00','Shingles, 32 squares|$10,880.00','Underlayment and flashing|$2,360.00','Ridge vent and cleanup|$1,080.00','Option 1|$17,840.00|total','Option 2, impact rated|$21,300.00|total'],
+ inv:['Marlow Residence|Deposit|g:Paid by card|$5,000.00','Whitman Residence|Full roof, balance|a:Reminder sent|$8,400.00','Janet Ellis|Ridge cap repair|a:Due today|$640.00','Terrence Hall|Gutter guards|a:Reminder sent|$1,120.00','Oakmont HOA|Mail kiosk roof|g:Paid by card|$1,875.00','Nina Castillo|Chimney flashing|g:Paid by text|$780.00'],
+ tomorrow:['|Marlow Residence|Shingles, day 2||7:00 AM','|Glenn Avery|Write up the inspection||10:00 AM'],
+ record:['Roof|Architectural, about 2013','Size|24 squares, one story','Access|Gate on the right, dog inside','Address|409 Birch Hollow, McKinney'],
+ history:['#photo|9 roof photos added|Brent, October','#document-text|Estimate sent by text|October'],
+ rev:['Nina Castillo|5|Mon|Brent sent photos of the flashing before he quoted it, so I could see what I was paying for.','Terrence Hall|5|Sat|They walked the yard for nails twice. My dog and I noticed.'],
+ auto:AU('an inspection','inspector','Review request|When the bill is paid|5 this week')});
+
+mk('landscaping',{label:'Landscaping',biz:'Cedar & Sod',who:'Ruth Halloran',office:'Ben Tate',mark:'map-pin',week:64,hours:'Mon to Fri, 7 AM to 5 PM',num:'(469) 555-0133',
+ staff:['Marco Diaz|Mowing crew 1','Shawna Pike|Mowing crew 2','Ty Mercer|Beds and stone'],
+ jobs:['0|7|1.5|Hollis Residence|Mow, edge, trim|a|Allen','0|9|1.5|Quinn Residence|Mow, edge, trim|b|Allen','0|11|2|Oakmont HOA|Clubhouse grounds|b|Allen','1|7.5|1.5|Beck Residence|Mow and leaf cleanup|v|Fairview','1|9.5|1.5|Janet Pruett|Mow, edge, trim|b|Fairview','2|7|4|Avery Residence|Flagstone path, day 2 of 3|a|McKinney','2|11.5|2.5|Paul Whitman|Mulch, 6 yards|b|Lucas'],
+ call:{name:'Karen Sholes',num:'(469) 555-0178',when:'6:44 PM',short:'Wants weekly mowing and new beds',note:'Corner lot in Fairview, about a third of an acre. Wants weekly mowing and the front beds redone before spring. Back gate is 36 inches wide.',reply:'Hi Karen, Ben at Cedar & Sod. Ruth can walk the yard Thursday at 4. Would that work?'},
+ text:{name:'Hollis Residence',in:'Please skip the back yard today'},
+ est:['Raul Mendez|Sod, 2,400 sq ft · followed up Mon|b:Sent|$3,360.00','Oakmont HOA|Spring color, four beds · sent Mon|b:Sent|$1,940.00','Sofia Alvarez|Retaining wall, 30 ft · sent Sun|b:Sent|$6,750.00'],
+ won:['Avery Residence|Flagstone path|g:Approved|$7,200.00','Paul Whitman|Mulch and edging|g:Approved|$690.00'],
+ lines:['Remove old grass|$720.00','Grade and soil|$540.00','Sod, 2,400 sq ft|$1,680.00','Labor|$420.00','Total|$3,360.00|total'],
+ inv:['Beck Residence|December mowing|a:Reminder sent|$220.00','Janet Pruett|December mowing|a:Due today|$220.00','Grant Avery|Sprinkler heads, four|a:Reminder sent|$186.00','Hollis Residence|December mowing|g:Paid by card|$220.00','Nina Castillo|Leaf cleanup|g:Paid by text|$165.00','Oakmont HOA|December grounds|g:Paid by card|$980.00'],
+ tomorrow:['|Moreno Residence|Mow, edge, trim||7:00 AM','|Avery Residence|Flagstone path, day 3||7:00 AM'],
+ record:['Lot|Quarter acre, one gate','Gate|Left side, code 1184','Dog|Inside on Tuesdays','Address|16 Fox Glen, Fairview'],
+ history:['#photo|Photo of the finished beds|October','#banknotes|Paid $220.00 by card|November'],
+ rev:['Nina Castillo|5|Mon|They bagged every leaf and closed the gate behind them.','Paul Whitman|5|Sat|Ruth drew the beds on paper first and the price matched the paper.'],
+ auto:AU('a visit','crew lead','Review request|When the bill is paid|5 this week')});
 })();

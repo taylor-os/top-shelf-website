@@ -49,4 +49,24 @@ $$('.s-calc').forEach(C=>{const g=n=>$(`[name=${n}]`,C),v=n=>g(n)?+g(n).value:0,
     if(ck('books'))tot+=50;set('books','$50',ck('books'));if(ck('site')||C.dataset.k==='site')one=499;set('site','$499 one time',one>0);
     $('.n',C).textContent=usd(S&&!has?499:tot);const u=$('.u',C);if(u)u.textContent=S&&!has?'one time':'a month'+(one?', plus $499 once':'')};
   C.addEventListener('input',e=>{const t=e.target;if(C.dataset.k==='site'){if(t.name==='phone'&&t.checked)g('crm').checked=true;if(t.name==='crm'&&!t.checked)g('phone').checked=false}f()});f()});
+
+/* forms to fill in: they add themselves up, print, and go blank */
+$$('.s-sheet').forEach(S=>{const F=$('.pg',S),ol=$('ol',F),num=v=>parseFloat(String(v).replace(/[^0-9.-]/g,''))||0,m=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});let blank=false;
+  const sum=()=>{if(!ol)return;let s=0;$$('li',ol).forEach(l=>{const d=$('.d',l).value,q=$('.q',l).value,p=$('.p',l).value,x=(q.trim()===''?1:num(q))*num(p);s+=x;$('b',l).textContent=p.trim()===''?'':m(x);l.classList.toggle('e',!(d+q+p).trim())});const x=s*num($('.x',F).value)/100,put=(k,v)=>$(`[data-t=${k}]`,F).textContent=blank&&!s?'':m(v);put('sub',s);put('tax',x);put('tot',s+x)};
+  const line=()=>{const l=ol.lastElementChild.cloneNode(true);$$('input',l).forEach(i=>{i.value='';i.dataset.v=''});l.classList.remove('k');ol.append(l);return l};
+  F.addEventListener('input',sum);F.addEventListener('submit',e=>e.preventDefault());
+  F.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault()});
+  if(ol)$('.add',F).addEventListener('click',()=>{$('.d',line()).focus();sum()});
+  $('[data-do=print]',S).addEventListener('click',()=>print());
+  $('[data-do=blank]',S).addEventListener('click',e=>{const b=e.currentTarget,w=b.textContent;blank=!blank;$$('input:not([type=checkbox]),textarea',F).forEach(i=>i.value=blank?'':i.dataset.v);$$('[type=checkbox]',F).forEach(i=>i.checked=false);
+    // a blank one prints with at least seven empty lines
+    if(ol){while(blank&&ol.children.length<7)line();$$('li',ol).forEach(l=>{if(!blank&&!$$('input',l).some(i=>i.value))l.remove();else l.classList.toggle('k',blank)})}
+    b.textContent=b.dataset.back;b.dataset.back=w;sum()});sum()});
+/* scripts: type the name once, copy or hear any of them */
+$$('.s-scr').forEach(S=>{const B=$$('.s-chips button',S),G=$$('.gp',S),sy=window.speechSynthesis;
+  $$('.fl input',S).forEach(i=>{const v=i.value,f=()=>$$(`mark[data-k="${i.dataset.k}"]`,S).forEach(x=>x.textContent=i.value.trim()||v);i.addEventListener('input',f)});
+  B.forEach((b,k)=>b.addEventListener('click',()=>{B.forEach((x,n)=>x.setAttribute('aria-pressed',n===k));G.forEach((g,n)=>g.hidden=n!==k);sy&&sy.cancel()}));
+  $$('article',S).forEach(A=>{const tx=()=>$('.tx',A).textContent,c=$('[data-do=copy]',A),h=$('[data-do=say]',A),flash=(b,w,o)=>{b.textContent=w;setTimeout(()=>b.textContent=o,1800)};
+    c.addEventListener('click',()=>navigator.clipboard.writeText(tx()).then(()=>flash(c,'Copied','Copy'),()=>{const r=document.createRange();r.selectNodeContents($('.tx',A));const s=getSelection();s.removeAllRanges();s.addRange(r);flash(c,'Selected, now copy','Copy')}));
+    if(!sy)h.remove();else h.addEventListener('click',()=>{const on=sy.speaking&&h.textContent==='Stop';sy.cancel();if(on)return;const u=new SpeechSynthesisUtterance(tx());u.lang='en-US';h.textContent='Stop';u.onend=u.onerror=()=>h.textContent='Hear it';sy.speak(u)})})});
 })();

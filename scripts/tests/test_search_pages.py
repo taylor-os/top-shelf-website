@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-FOLDERS = ("software", "answering", "web-design", "alternatives", "business-phone", "features", "guides")
+FOLDERS = ("software", "answering", "web-design", "alternatives", "business-phone", "features", "guides", "templates", "bookkeeping")
 PAGES = [f for d in FOLDERS for f in sorted((ROOT / d).glob("*.html"))]
 MAIN = [f for f in ROOT.glob("*.html") if '<footer class="foot">' in f.read_text(encoding="utf-8")]
 

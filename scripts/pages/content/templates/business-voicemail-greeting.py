@@ -1,0 +1,95 @@
+P = dict(
+    nav="Business voicemail greetings",
+    hub="20 scripts that fill in your name. Copy one or hear it read.",
+    title="Business Voicemail Greeting: 20 Scripts to Copy | Top Shelf",
+    desc="Type your business name once and copy any of 20 voicemail greetings for closed, busy, holiday and on the job. Press play to hear how each one sounds out loud.",
+    want="crm", acc="92 200 232",
+    hero=dict(
+        kind="scripts", h1="A business voicemail greeting you can record today",
+        lede="Type your name and hours once. All 20 greetings change to match. Press “Hear it” to check how one sounds before you read it yourself.",
+        price="Fewer callers reaching voicemail at all: CRM and phone line, $198 a month",
+        note="The scripts are free and there's no form. The button is for a demo of the phone line.",
+        scripts=dict(
+            fill=[("name", "Your business", "Copperline Plumbing"), ("person", "Your first name", "Gus"), ("hours", "Your hours", "7 to 5, Monday through Friday"), ("back", "When you call back", "within two hours")],
+            groups=[
+                ("Closed", [
+                    ("Plain and short", "You've reached {name}. We're closed right now. Our hours are {hours}. Leave your name, your number and what's going on, and we'll call you first thing."),
+                    ("Asks for the address", "Hi, this is {name}. We've gone home for the day. Tell us your name, your address and what you need done, and you'll be on our list when we open. Our hours are {hours}."),
+                    ("Tells them to text", "Thanks for calling {name}. We're closed, and a text gets read before a voicemail does. Text this same number with your name and what you need. If you'd rather talk, leave a message after the tone."),
+                    ("From the owner", "Hey, it's {person} at {name}. I'm off the clock, but I do listen to these. Leave your number twice, nice and slow, and I'll call you when we open."),
+                    ("Weekend", "You've reached {name} on the weekend. We're back Monday. Leave your name, number and a good time to reach you, and we'll call before lunch."),
+                ]),
+                ("Busy", [
+                    ("On the other line", "You've reached {name}. We're here, we're just on the other line. Leave your name and number and we'll call you back {back}."),
+                    ("Busy season", "Thanks for calling {name}. The phones are full today, and we're calling everyone back in order. Leave your name, your number and the problem, and expect us {back}."),
+                    ("New customer or not", "This is {name}, and we can't pick up this second. If you're new, tell us your name, number and town. If we've been out before, just say your name and what's happening now."),
+                    ("One question", "Hi, it's {person} with {name}. Before you hang up, tell me one thing: what do you need, and how soon? Add your number and I'll call {back}."),
+                    ("Front desk", "Thank you for calling {name}. We're helping someone in person. Leave your name and number, and we'll call you back {back}."),
+                ]),
+                ("On the job", [
+                    ("Hands full", "This is {person} at {name}. I'm on a job and can't get to the phone. Leave your name and address, and I'll call you {back}."),
+                    ("Driving", "Hey, you've got {person} from {name}. I'm driving between jobs, so I let this one ring. Leave a message and I'll call when I'm parked."),
+                    ("With a customer", "You've reached {person} with {name}. I'm with a customer and I don't take calls in their home. You'll get the same treatment when I'm at yours. Leave your name and number."),
+                    ("Asks for a photo", "It's {person} at {name}. I'm working right now. Leave your name and number, and if you can, text me a picture of the problem. It helps me bring the right parts."),
+                    ("One-person shop", "Hi, this is {person}. I run {name}, and I'm also the one doing the work, so I'm probably on a ladder. Leave your number and I'll call you {back}."),
+                ]),
+                ("Holiday", [
+                    ("Closed for the day", "Happy holidays from {name}. We're closed today and open again tomorrow. Leave your name, number and what you need, and we'll call in the morning."),
+                    ("Closed for the week", "You've reached {name}. We're closed this week so our crew can be home with their families. We'll be back on Monday and we'll return every message that day."),
+                    ("Short hours", "Thanks for calling {name}. We're on short holiday hours this week and may be out. Leave a message, and someone will call you back by the next working day."),
+                    ("New Year", "Happy New Year from {name}. We're out today. If you'd like to be near the top of the list when we open, leave your name, address and what you need."),
+                    ("Vacation, one-person shop", "Hi, it's {person} at {name}. I'm away until Monday and I'm not checking messages. Leave your number and I'll call Monday, or text me so I see it first when I'm back."),
+                ]),
+            ])),
+    body=[
+        ("answer", dict(
+            h="What should a business voicemail say?",
+            ps=[
+                "Four things, in this order: who they reached, why nobody picked up, what to leave, and when you'll call. Say it in under 20 seconds. Then stop, because every extra second is a chance to hang up and dial the next company.",
+                "Skip “your call is important to us.” Skip the menu of options, your website address and the story of your company. The caller has a leak, or a sick dog, or a question about a price.",
+                "## The part people get wrong",
+                "“We'll get back to you as soon as possible” tells nobody anything. “We'll call before lunch” does. Pick a time you'll really meet, even if it's tomorrow.",
+                "## Recording it",
+                "Stand up. Sit in the truck with the engine off, since it's the quietest room you own. Read it once to yourself, then talk it instead of reading it. Smile at the name of your business and nowhere else.",
+            ],
+            box=dict(h="Leave these out", no=True, li=["“Your call is important to us”", "“As soon as possible”", "Last month's holiday hours", "Music under your voice", "A list of everything you do", "An apology longer than the greeting"]))),
+        ("rows", dict(
+            h="The greeting is the backup plan",
+            lede="A good recording gets you more messages. It doesn't get you the people who hang up when they hear one. These do more:",
+            rows=[
+                ("Ring more than one phone", "On a [[/business-phone/business-phone-line|Top Shelf line]] a call can ring the office, then you, then whoever's next, before anything records."),
+                ("Text back the hang-ups", "Turn on [[/business-phone/missed-call-text-back|missed-call text back]] and someone who left no message still gets a text from your number."),
+                ("Let the AI take the message", "It answers, asks what they need and the best number, and puts a written summary on the customer's record. You decide when it picks up."),
+                ("Read voicemail instead of dialing in", "Messages land in the same inbox as your texts, so whoever is free can call back."),
+            ])),
+        ("calls", dict(
+            h="What your caller gets when nobody has to leave a voicemail",
+            lede="The [[/business-phone/ai-receptionist-for-small-business|AI receptionist]] says it's an AI, takes the details and tells them someone will call. This is the same plumbing company as the scripts above.",
+            biz="Copperline Plumbing",
+            takes=[dict(tab="After closing", when="9:26 PM", title="Water heater, wants a call by 8",
+                lines=[("ai", "You're talking with Copperline Plumbing's AI assistant. I can take your details so someone can call you back. How can I help?"), ("cl", "Yeah, my water heater's dripping into the pan. It's not terrible yet."), ("ai", "Got it. Can I get your first and last name?"), ("cl", "Owen Fischer."), ("ai", "Is the number you're calling from the best one to reach you?"), ("cl", "It is. Before 8 is good, I leave for work."), ("ai", "Thank you, Owen. Someone will call you back.")],
+                msg=[("Caller", "Owen Fischer"), ("Needs", "Water heater dripping into the pan"), ("Said", "Not terrible yet"), ("Call back", "Before 8 AM, same number")],
+                next="Gus gets an alert on his phone. Maria sees a call-back task when she opens the office.")])),
+        ("steps", dict(
+            h="Change it in ten minutes, then forget it",
+            bg="brown",
+            steps=[
+                ("Pick two", "One for when you're closed and one for when you're working. The holiday ones can wait for the holiday."),
+                ("Say it, don't read it", "Copy the script, change any word you'd never use, and record it standing up."),
+                ("Call yourself", "Use a different phone. Check that your name is clear and the beep comes when you expect it."),
+            ])),
+    ],
+    faqh="Voicemail greeting questions",
+    faq=[
+        ("What is a good greeting for a business voicemail?", "One that names the business, says when you'll call and asks for what you need to help. “You've reached Copperline Plumbing. We're on the other line. Leave your name and number and we'll call you back within two hours” is plenty."),
+        ("How long should a voicemail greeting be?", "Under 20 seconds, which is about 45 to 50 words. Most of the scripts here come in under that."),
+        ("Is “Hear it” a real recording?", "It's your own phone or computer reading the words out loud, so the voice depends on the device. It's there to check the length and catch anything clumsy. Record the real one yourself, because people like hearing who they'll be talking to."),
+        ("Should I use a professional voice?", "For a shop with a front desk, it can fit. For a small crew, the owner's voice does better work than a stranger's, as long as it's clear and there's no compressor running behind you."),
+        ("Can I use these for a personal cell I also use for work?", "Yes. Use one of the “On the job” scripts with your name in it. If work calls have taken over the phone, a separate [[/business-phone/small-business-phone-system|business phone line]] keeps the two apart."),
+        ("Do voicemail services cost extra with Top Shelf?", "No. Voicemail is part of the phone line, which is $99 a month for the whole team and needs the CRM, also $99 for up to 10 people. The scripts on this page are free either way."),
+        ("How often should I change my greeting?", "When your hours change and around each holiday. An old greeting that still says “closed for Thanksgiving” in January tells callers nobody's minding the place."),
+    ],
+    more=["/business-phone/missed-call-text-back", "/business-phone/after-hours-answering-service", "/business-phone/small-business-phone-system", "/business-phone/ai-receptionist-for-small-business", "/templates/work-order-template", "/business-phone/answering-service-cost"],
+    dig="After the beep",
+    close=dict(h="Want fewer people to hear it at all?", p="Tell us how your calls go now: who answers, who doesn't, and what happens after 5. We'll show you the phone line with your own hours on it."),
+)

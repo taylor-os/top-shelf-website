@@ -1,7 +1,7 @@
 /* Sample websites shown inside the web design pages: site.html#roofing and so on. Made-up businesses.
    Each part carries data-sec so the page around it can scroll to it. Links and buttons do nothing here. */
 (()=>{
-const L='/assets/img/library/home_services/',W='/websites/everline-home-services/assets/img/';
+const L='/assets/img/library/home_services/',W='/websites/everline-home-services/assets/img/',P='/assets/img/library/';
 const D={
 roofing:{n:'Highline Roofing',ph:'(469) 555-0141',nav:['Roof repair','Replacement','Storm damage','Our work'],
  h:'A roof you stop thinking about.',l:'Repairs, full replacements and storm checks for homes in Collin and Denton counties.',c:'Book a free roof check',img:L+'roofing/roofing-03-standing-seam-metal-roof.webp',
@@ -38,10 +38,67 @@ affordable:{n:'Sunday Crust',ph:'(469) 555-0104',nav:['Bread','Pastry','Cakes','
  strip:['Preorder for Saturday','Tell us by Thursday night and we’ll have it boxed with your name on it.','Preorder'],
  st:'On the shelf',s:[['Sourdough','Country, seeded and rye. Baked overnight.','/assets/v2/sp/img/bread-case.webp'],['Coffee','Espresso, drip and a very good latte.','/assets/img/library/food_retail/food_retail-02-latte-rosetta-art-ceramic.webp'],['Catering','Trays for offices and showers, two days’ notice.','/assets/v2/sp/img/catering.webp']],
  wt:'Inside the shop',w:['/assets/v2/sp/img/cafe.webp','/assets/img/library/food_retail/food_retail-02-latte-rosetta-art-ceramic.webp','/assets/v2/sp/img/catering.webp'],
- at:'Pickup and delivery',a:['Main Street shop','Saturday market','Office trays'],ft:'What are we baking?',f:['Name','Phone','Date and how many people']}};
+ at:'Pickup and delivery',a:['Main Street shop','Saturday market','Office trays'],ft:'What are we baking?',f:['Name','Phone','Date and how many people']},
+landscaping:{n:'Cedar & Sod',ph:'(469) 555-0133',nav:['Lawn care','Beds and stone','Sprinklers','Our yards'],
+ h:'The yard everyone slows down for.',l:'Weekly mowing, planting beds, sod and stone in Allen, Fairview and McKinney.',c:'Get a yard quote',img:L+'landscaping/landscaping-01-beautifully-maintained-suburban-front.webp',
+ strip:['Mowing from $55 a visit','Send the address and a photo of the back gate. We’ll text you a price.','Price my yard'],
+ st:'Pick what the yard needs',s:[['Weekly mowing','Mow, edge, trim and blow, same day every week.','landscaping/landscaping-03-commercial-zero-turn-mower.webp'],['Beds and mulch','Dark mulch, clean edges and plants that take the heat.','landscaping/landscaping-05-freshly-installed-dark-mulch.webp'],['Sod and sprinklers','New grass, and the water to keep it alive in August.','landscaping/landscaping-04-sprinklers-arcing-water-lush.webp']],
+ wt:'Yards we look after',w:['landscaping/landscaping-08-landscaped-backyard-paver-walkway.webp','landscaping/landscaping-02-newly-laid-flagstone-patio.webp','landscaping/landscaping-10-seasonal-flower-beds-full.webp'],
+ at:'Mowing days by town',a:['Allen, Monday','Fairview, Tuesday','McKinney, Wednesday','Lucas, Thursday','Plano, Friday'],ft:'Tell us about the yard',f:['Name','Phone','Address, and what you want done']},
+landscapingold:{old:1,n:'Cedar & Sod Lawn Service LLC',ph:'(469) 555-0133'},
+electrician:{n:'Brightpath Electric',ph:'(469) 555-0136',nav:['Panels','EV chargers','Lighting','Generators'],
+ h:'Power that stays on.',l:'Panel upgrades, EV chargers, lighting and repairs in McKinney, Frisco and Allen.',c:'Ask for an electrician',img:L+'electrician/electrician-06-warm-landscape-facade-lighting.webp',
+ strip:['Breaker keeps tripping?','Send a photo of the panel with the door open. We’ll tell you what we see before we drive out.','Send a photo'],
+ st:'Wired by a master electrician',s:[['Panel upgrades','More room for the charger, the hot tub and the new kitchen.','electrician/electrician-01-open-residential-electrical-panel.webp'],['EV chargers','A dedicated circuit, the permit and the wall mount.','electrician/electrician-04-wall-mounted-electric-vehicle.webp'],['Generators','Whole-home standby, sized to what you want running.','electrician/electrician-07-standby-whole-home-generator.webp']],
+ wt:'Recent jobs',w:['electrician/electrician-03-newly-installed-recessed-led.webp','electrician/electrician-09-ceiling-fan-integrated-light.webp','electrician/electrician-10-junction-box-interior-neatly.webp'],
+ at:'Permits pulled in',a:['McKinney','Frisco','Allen','Plano','Prosper','Melissa'],ft:'What’s going on?',f:['Name','Phone','What you’d like wired or fixed']},
+therapist:{n:'Quiet Harbor Counseling',ph:'(469) 555-0107',nav:['How it works','What we help with','Fees','Our therapists'],
+ h:'A calm place to say it out loud.',l:'Counseling for adults and couples in Richardson, in person or by video.',c:'Ask about a first visit',img:'/assets/v2/sp/img/therapy-lounge.webp',
+ strip:['Fees, up front','50 minutes, $160. We give you a receipt you can send to your insurance.','See all fees'],
+ st:'What people come in for',s:[['Anxiety and stress','When your mind won’t stop running at 2 AM.','/assets/v2/sp/img/therapy-lounge.webp|12% 60%/240%'],['Couples','For the same argument you keep having.','/assets/v2/sp/img/staged-living.webp'],['Big changes','A move, a loss, a new baby, a job that ended.','/assets/v2/sp/img/quiet-room.webp']],
+ wt:'The office',w:['/assets/v2/sp/img/quiet-room.webp','/assets/v2/sp/img/therapy-lounge.webp|85% 50%/200%','/assets/v2/sp/img/staged-living.webp|80% 60%/220%'],
+ at:'Where to find us',a:['Richardson office','Video visits across Texas','Free parking behind the building'],ft:'Ask us to call you',f:['First name','Phone or email','Best time to reach you']},
+chiropractor:{n:'Straightline Chiropractic',ph:'(469) 555-0129',nav:['New patients','What we treat','Prices','Hours'],
+ h:'Stand up straight. Feel the difference.',l:'Chiropractic care in Wylie. Same-week first visits, evenings on Tuesday and Thursday.',c:'Request a first visit',img:P+'health_dental/health_dental-06-chiropractic-adjustment-table-calm.webp',
+ strip:['First visit, $75','A talk, an exam and a plan you can take home. Allow 45 minutes.','What to expect'],
+ st:'What brings people in',s:[['Neck and shoulders','Desk days, long drives and bad pillows.',P+'health_dental/health_dental-06-chiropractic-adjustment-table-calm.webp|80% 60%/220%'],['Lower back','The one that catches when you tie your shoes.',P+'health_dental/health_dental-07-physical-therapy-treatment-room.webp'],['Sports and training','For runners, lifters and weekend teams.',P+'fitness/fitness-02-free-weight-area-racked.webp']],
+ wt:'Inside the office',w:[P+'health_dental/health_dental-06-chiropractic-adjustment-table-calm.webp|20% 30%/190%',P+'health_dental/health_dental-07-physical-therapy-treatment-room.webp|30% 40%/200%','/assets/v2/sp/img/waiting-room.webp'],
+ at:'When we’re open',a:['Mon 8 to 5','Tue 10 to 7','Wed 8 to 5','Thu 10 to 7','Fri 8 to noon'],ft:'Ask for a first visit',f:['Name','Phone','Days that work for you']},
+medical:{n:'Prairie Oak Family Medicine',ph:'(469) 555-0149',nav:['New patients','Services','Insurance','Our team'],
+ h:'A doctor who knows your name.',l:'Family medicine in Sachse for kids, parents and grandparents. New patients welcome.',c:'Become a patient',img:P+'health_dental/health_dental-04-dermatology-treatment-room-exam.webp',
+ strip:['Do you take my plan?','The full list of insurance plans is on one page, with the date we last checked it.','Check my plan'],
+ st:'What we see you for',s:[['Yearly checkups','Physicals, school and sports forms, and vaccines.','/assets/v2/sp/img/exam-room.webp'],['Sick visits','Call before 10 and ask about today.',P+'health_dental/health_dental-04-dermatology-treatment-room-exam.webp|70% 60%/220%'],['Ongoing care','Blood pressure, diabetes and thyroid.','/assets/v2/sp/img/waiting-room.webp']],
+ wt:'The clinic',w:['/assets/v2/sp/img/waiting-room.webp','/assets/v2/sp/img/exam-room.webp|80% 60%/190%',P+'health_dental/health_dental-04-dermatology-treatment-room-exam.webp|30% 40%/200%'],
+ at:'Before you come in',a:['New patient forms','Insurance list','Parking and entrance','Patient portal','Refill requests'],ft:'New here? Ask us to call',f:['Name','Phone','Who needs a doctor?']},
+accountant:{n:'Hadley & Moss',ph:'(469) 555-0162',nav:['Taxes','Bookkeeping','Business owners','Who we are'],
+ h:'Taxes done. Questions answered.',l:'A two-partner CPA firm in downtown McKinney for families and small businesses.',c:'Ask for a call',img:P+'professional/professional-02-accountant-desk-organised-ledgers.webp',
+ strip:['Dates that matter','March 16 for S corps and partnerships. April 15 for everyone else. Send documents three weeks before.','See the checklist'],
+ st:'What we take off your desk',s:[['Personal returns','W-2s, rentals, stock sales and that side business.',P+'professional/professional-02-accountant-desk-organised-ledgers.webp|20% 60%/210%'],['Business returns','S corps, partnerships and LLCs, with a plan for next year.',P+'professional/professional-05-financial-advisory-office-uncluttered.webp'],['Monthly books','Reconciled by the 10th, in words you understand.',P+'professional/professional-04-mortgage-lender-meeting-room.webp|30% 70%/170%']],
+ wt:'Come sit down with us',w:[P+'professional/professional-05-financial-advisory-office-uncluttered.webp|75% 60%/150%',P+'professional/professional-08-staffing-agency-interview-room.webp',P+'professional/professional-10-notary-desk-brass-embossing.webp'],
+ at:'Bring these',a:['Last year’s return','W-2s and 1099s','Mortgage interest','Business bank statements','Mileage'],ft:'What do you need done?',f:['Name','Phone','Personal, business or both?']},
+trainer:{n:'Groundwork Training',ph:'(469) 555-0110',nav:['How it works','Prices','Results','Schedule'],
+ h:'Get strong enough for your life.',l:'One-on-one and small group training in Garland with coach Dee Lawson.',c:'Ask for a first session',img:'/assets/v2/sp/img/training-floor.webp',
+ strip:['First session, $40','We talk, you move, and you leave with a plan. It counts toward your first month.','What happens first'],
+ st:'Ways to train',s:[['One on one','An hour, twice a week, built around your knees and your calendar.',P+'fitness/fitness-02-free-weight-area-racked.webp'],['Small group','Up to four people. Same coach, lower price.','/assets/v2/sp/img/barbells.webp'],['Outdoors','Saturday mornings on the rig, all levels.',P+'fitness/fitness-10-functional-training-rig-resistance.webp']],
+ wt:'Where you’ll train',w:['/assets/v2/sp/img/barbells.webp|30% 60%/150%','/assets/v2/sp/img/training-floor.webp|20% 70%/180%',P+'fitness/fitness-09-gym-locker-room-wooden.webp'],
+ at:'Open times this week',a:['Mon 6 AM','Tue noon','Wed 6 PM','Thu 6 AM','Sat 9 AM'],ft:'Tell Dee what you’re after',f:['Name','Phone','What do you want to be able to do?']},
+contractor:{n:'Tillery Home Works',ph:'(469) 555-0175',nav:['Interiors','Exteriors','Repairs','Past jobs'],
+ h:'One crew. The whole list.',l:'Floors, paint, siding and repairs in Rowlett, Rockwall and Garland.',c:'Send us your list',img:L+'painting/painting-02-suburban-house-exterior-beautifully.webp',
+ strip:['Have a list?','Type it, or snap a photo of it. You get a written price for each line.','Send my list'],
+ st:'What’s on most lists',s:[['Floors','Oak, vinyl plank and tile, trim included.','flooring/flooring-03-luxury-vinyl-plank-flooring.webp'],['Cabinets and paint','Sprayed doors, straight lines, no drips.','painting/painting-06-freshly-painted-kitchen-cabinets.webp'],['Doors and trim','Hung square, sealed and painted to match.','painting/painting-07-newly-painted-front-door.webp']],
+ wt:'Crossed off lately',w:['flooring/flooring-01-wide-expanse-newly-installed.webp','painting/painting-08-empty-room-prepared-painting.webp','flooring/flooring-06-samples-flooring-materials-fanned.webp'],
+ at:'Towns we drive to',a:['Rowlett','Rockwall','Garland','Sachse','Wylie','Heath'],ft:'What’s on the list?',f:['Name','Phone','One line per job']},
+frisco:{n:'Fernway',ph:'(469) 555-0128',nav:['New in','Gifts','Home','Visit'],
+ h:'Small shop. Good things.',l:'Clothing, ceramics and gifts on Main Street in old downtown Frisco.',c:'See what’s new',img:P+'food_retail/food_retail-05-boutique-clothing-rack-curated.webp',
+ strip:['Gift wrap is on us','Tell us who it’s for and what you want to spend. We’ll pick three and send photos.','Help me choose'],
+ st:'On the floor this week',s:[['Clothing','Linen, cotton and one very good coat.',P+'food_retail/food_retail-05-boutique-clothing-rack-curated.webp|75% 60%/220%'],['Ceramics','Made by hand, by people whose names we know.',P+'food_retail/food_retail-06-gift-shop-shelf-styled.webp'],['Jewelry','Rings and small gold things, cleaned while you wait.',P+'food_retail/food_retail-08-jewelry-display-case-rings.webp|50% 85%/170%']],
+ wt:'Around the shop',w:[P+'food_retail/food_retail-06-gift-shop-shelf-styled.webp|40% 80%/140%',P+'food_retail/food_retail-09-furniture-showroom-vignette-linen.webp',P+'food_retail/food_retail-05-boutique-clothing-rack-curated.webp|10% 80%/230%'],
+ at:'Come by',a:['Tue to Fri, 10 to 6','Saturday, 10 to 7','Sunday, noon to 5','Parking behind the shop'],ft:'Ask us to hold something',f:['Name','Phone','What caught your eye?']}};
 const u=s=>s[0]==='/'?s:L+s,bg=s=>{const[p,z]=s.split('|');return`background-image:url(${u(p)})`+(z?`;background-position:${z.split('/')[0]};background-size:${z.split('/')[1]}`:'')};
+// what a lot of ten year old sites look like: the 'before' on the redesign pages
+const OLD=d=>`<div class="ow" data-sec="hero"><div class="ot"><b>${d.n}</b><span>Serving The Metroplex Since We Started!!</span></div><div class="on">${['HOME','ABOUT US','OUR SERVICES','GALLERY','TESTIMONIALS','LINKS','CONTACT US'].map(x=>`<a>${x}</a>`).join('')}</div><div class="oc"><div class="os"><h4>Quick Links</h4><p>Lawn Mowing<br>Landscape Design<br>Sod Installation<br>Irrigation Repair</p><h4>Hours</h4><p>Please call for current hours.</p></div><div class="om"><h2>Welcome To Our Website!</h2><img src="${L}landscaping/landscaping-03-commercial-zero-turn-mower.webp" alt=""><p>Thank you for visiting our website. We are a full service lawn and landscape company committed to providing quality service and customer satisfaction to all of our valued residential and commercial customers in the area.</p><p>Our experienced team takes pride in every job, large or small. Please take a moment to browse our site to learn more about the many services that we have to offer. For more information please see our Contact Us page.</p><p><u>Click here</u> to download our service brochure (PDF).</p></div></div><div class="of">Copyright 2013. Best viewed on a desktop computer.</div></div>`;
 function draw(){const k=location.hash.slice(1)in D?location.hash.slice(1):'plumber',d=D[k],b=`<a class="b">${d.c}</a>`,tel=`<a class="tel">${d.ph}</a>`;
-document.body.className='x-'+k;document.body.innerHTML=
+document.body.className='x-'+k;if(d.old){document.body.innerHTML=OLD(d);return}document.body.innerHTML=
 `<header><b class="lg">${d.n}</b><nav>${d.nav.map(x=>`<a>${x}</a>`).join('')}</nav>${tel}${b}<i class="mn"></i></header>
 <section class="hero" data-sec="hero"><div class="pic" style="background-image:url(${d.img})"></div><div class="tx"><h1>${d.h}</h1><p>${d.l}</p><div class="cta">${b}<a class="b o">${d.ph}</a></div></div></section>
 <section class="strip" data-sec="strip"><b>${d.strip[0]}</b><p>${d.strip[1]}</p><a>${d.strip[2]}</a></section>

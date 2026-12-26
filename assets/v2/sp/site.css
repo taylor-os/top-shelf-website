@@ -1,4 +1,4 @@
-/* Six sample websites. Shared bones, a different look and hero layout for each. */
+/* The short sample websites. Shared bones, a different look and hero layout for each. */
 @font-face{font-family:Sora;src:url(../app/fonts/sora-latin.woff2);font-weight:100 800}
 @font-face{font-family:Figtree;src:url(../app/fonts/figtree-latin.woff2);font-weight:300 900}
 @font-face{font-family:Grotesk;src:url(../app/fonts/spacegrotesk-latin.woff2);font-weight:300 700}
@@ -52,3 +52,37 @@ footer{display:flex;justify-content:space-between;padding:28px 48px;border-top:1
  .x-affordable .pic{inset:58% 18px 0}.x-affordable .tx{padding-top:88px!important}}
 /* the florist shows its photos before its services, so it doesn't share the bakery's order */
 .x-plano{display:flex;flex-direction:column}.x-plano .svc{order:1}.x-plano .ar{order:2}.x-plano .fm{order:3}.x-plano footer{order:4}.x-plano .wk{padding-top:72px;padding-bottom:0}
+/* landscaping: full photo under a cream card */
+.x-landscaping{--bg:#F6F4EA;--ink:#1f2f1c;--ac:#2F5A2A;--on:#F6F4EA;--f:Figtree;--h:Sora;--r:99px;--ir:20px;--sb:#DCE6C3;--si:#1f2f1c;--sb2:#1f2f1c;--si2:#F6F4EA;--fi:#fff}
+.x-landscaping .hero{padding:96px 48px 48px;align-items:end}.x-landscaping .pic{inset:88px 48px 48px;border-radius:28px;background-position:50% 60%}.x-landscaping .tx{background:var(--bg);padding:34px 40px 36px;margin:0 0 -48px 36px;max-width:640px;border-radius:28px 28px 0 0}.x-landscaping .tx h1{font-size:64px}
+/* electrician: night, the house lit up */
+.x-electrician{--bg:#101318;--ink:#F3F1EA;--ac:#FFD23F;--on:#171300;--f:Figtree;--h:Grotesk;--r:6px;--ir:8px;--sb:#FFD23F;--si:#171300;--sb2:#1b2028;--si2:#F3F1EA;--fi:#fff}.x-electrician .f span{color:#101318}
+.x-electrician .pic{background-position:50% 40%}.x-electrician .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,19,24,.7),transparent 26%,rgba(16,19,24,.15) 45%,#101318 96%)}.x-electrician .tx{max-width:none;display:grid;grid-template-columns:1.5fr 1fr;gap:0 56px;align-items:end;width:100%}.x-electrician .tx h1{font-size:104px;grid-row:1/3;line-height:.92}.x-electrician .tx p{margin:0 0 18px;font-size:19px}
+/* therapist: soft green, arch photo on the right */
+.x-therapist{--bg:#EEF0E9;--ink:#2c3a34;--ac:#4B6B5D;--on:#fff;--f:Jost;--h:Cormorant;--hw:600;--ls:-.01em;--r:99px;--ir:18px;--sb:#D7DECF;--si:#2c3a34;--sb2:#4B6B5D;--si2:#fff;--fi:#fff}
+.x-therapist .hero{align-items:center}.x-therapist .pic{inset:104px 72px 0 54%;border-radius:400px 400px 0 0;background-position:62% 70%}.x-therapist .tx{max-width:54%;padding-bottom:0}.x-therapist .tx h1{font-size:88px;line-height:.95}.x-therapist h2{font-size:60px}.x-therapist .svc h3{font-size:30px}
+/* chiropractor: warm white, a tall orange bar */
+.x-chiropractor{--bg:#FBF8F3;--ink:#2a2320;--ac:#E1592A;--on:#fff;--f:Figtree;--h:Figtree;--hw:800;--r:10px;--ir:10px;--sb:#2a2320;--si:#FBF8F3;--sb2:#F1E4D6;--si2:#2a2320;--fi:#fff}
+.x-chiropractor header{background:var(--bg)}.x-chiropractor .hero{border-left:18px solid var(--ac)}.x-chiropractor .pic{inset:0 0 0 42%;background-position:40% 60%}.x-chiropractor .tx{max-width:62%}.x-chiropractor .tx h1{font-size:82px;background:linear-gradient(var(--bg),var(--bg));line-height:1.06;width:max-content;max-width:100%;padding:10px 24px 12px 0}.x-chiropractor .tx p{max-width:36%;min-width:330px}
+/* medical: clear blue and white, photo in a wide band on top */
+.x-medical{--bg:#fff;--ink:#12304a;--ac:#1668A8;--on:#fff;--f:Figtree;--h:Figtree;--hw:700;--r:12px;--ir:16px;--sb:#E5F1FA;--si:#12304a;--sb2:#12304a;--si2:#fff;--fi:#E5F1FA}
+.x-medical .hero{padding-top:88px;align-items:end}.x-medical .pic{inset:88px 48px 300px;border-radius:20px;background-position:50% 70%}.x-medical .tx{max-width:none;width:100%;display:grid;grid-template-columns:1.4fr 1fr;gap:0 48px;align-items:center;padding-top:470px;padding-bottom:44px}.x-medical .tx h1{font-size:70px;grid-row:1/3}.x-medical .tx p{margin:0 0 16px;font-size:18px}
+/* accountant: ledger green, thin rules */
+.x-accountant{--bg:#F5F1E6;--ink:#1c2b26;--ac:#1c2b26;--on:#F5F1E6;--f:Figtree;--h:Cormorant;--hw:600;--ls:-.015em;--r:0;--ir:0px;--sb:#C9B37A;--si:#1c2b26;--sb2:#1c2b26;--si2:#F5F1E6;--fi:#fff}
+.x-accountant header{border-bottom:1px solid rgba(28,43,38,.25)}.x-accountant .hero{align-items:center}.x-accountant .pic{inset:88px 50% 0 0}.x-accountant .tx{margin-left:50%;max-width:none;padding:88px 48px 0 64px}.x-accountant .tx h1{font-size:84px;line-height:.95}.x-accountant h2{font-size:62px}.x-accountant .svc h3{font-size:31px}.x-accountant .svc article{border-top:1px solid rgba(28,43,38,.3);padding-top:20px}
+/* trainer: black, lime, very big type */
+.x-trainer{--bg:#0d0f0d;--ink:#F2F5EC;--ac:#C6F24A;--on:#10140a;--f:Figtree;--h:Sora;--hw:800;--ls:-.055em;--r:4px;--ir:4px;--sb:#C6F24A;--si:#10140a;--sb2:#191d18;--si2:#F2F5EC;--fi:#fff}.x-trainer .f span{color:#0d0f0d}
+.x-trainer .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,13,.9),rgba(13,15,13,.35) 60%,rgba(13,15,13,.1)),linear-gradient(transparent 60%,#0d0f0d)}.x-trainer .tx{max-width:1000px}.x-trainer .tx h1{font-size:100px;line-height:.92}
+/* contractor with a list: photo right, a paper list of work */
+.x-contractor{--bg:#F4F2EE;--ink:#22262B;--ac:#1F4E79;--on:#fff;--f:Figtree;--h:Sora;--hw:800;--r:4px;--ir:6px;--sb:#1F4E79;--si:#fff;--sb2:#E3DED4;--si2:#22262B;--fi:#fff}
+.x-contractor .hero{align-items:center}.x-contractor .pic{inset:88px 0 0 46%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}.x-contractor .tx{max-width:52%;padding-bottom:0;padding-top:70px}.x-contractor .tx h1{font-size:90px}
+/* frisco shop: airy, small type, a framed photo in the middle */
+.x-frisco{--bg:#FAF7F2;--ink:#2b2623;--ac:#2b2623;--on:#FAF7F2;--f:Jost;--h:Jost;--hw:500;--ls:-.035em;--r:0;--ir:2px;--sb:#E8DCCB;--si:#2b2623;--sb2:#E8DCCB;--si2:#2b2623;--fi:#fff}
+.x-frisco .hero{min-height:760px;align-items:end}.x-frisco .pic{inset:96px 48px 190px;background-position:50% 65%}.x-frisco .tx{max-width:none;width:100%;display:grid;grid-template-columns:1.2fr 1fr auto;gap:40px;align-items:center;padding-bottom:42px}.x-frisco .tx h1{font-size:62px}.x-frisco .tx p{margin:0;font-size:18px}
+/* the old site */
+.x-landscapingold{--bg:#7d9a6a;--ink:#222;font:13px/1.45 Arial,Helvetica,sans-serif}.x-landscapingold *{font-family:Arial,Helvetica,sans-serif;letter-spacing:0}.ow{width:860px;margin:18px auto;background:#fff;border:3px solid #3b5a28}.ot{background:linear-gradient(#5b8a3a,#2f5418);color:#ffef9e;padding:18px 20px;text-align:center}.ot b{display:block;font:italic bold 34px/1.2 Georgia,serif!important;text-shadow:2px 2px 2px #000}.ot span{color:#fff;font-size:13px}.on{background:#2b2b2b;display:flex;justify-content:center}.on a{color:#fff;font-size:11.5px;font-weight:bold;padding:9px 13px;border-right:1px solid #666}.oc{display:grid;grid-template-columns:180px 1fr}.os{background:#e6eddc;padding:14px;border-right:1px solid #9bb387}.os h4{margin:0 0 6px;color:#2f5418;border-bottom:1px dotted #2f5418;font-size:14px}.os p{color:#1a3fbf;text-decoration:underline;margin:0 0 18px}.om{padding:16px 20px;text-align:center}.om h2{font-size:22px;color:#8a1f11;margin:0 0 12px}.om img{width:330px;border:4px ridge #aaa}.om p{text-align:justify;margin:10px 0}.of{background:#2b2b2b;color:#bbb;text-align:center;padding:8px;font-size:11px}
+@media (max-width:760px){.x-landscaping .hero{padding:0}.x-landscaping .pic{inset:64px 14px 40%;border-radius:20px}.x-landscaping .tx{margin:0;padding:0 18px 28px!important}
+ .x-electrician .pic{bottom:30%}.x-therapist .pic{inset:74px 44px 50%}.x-chiropractor .hero{border-left-width:10px}.x-chiropractor .pic{inset:0 0 46% 0}.x-chiropractor .tx p{min-width:0}.x-medical .pic{inset:70px 14px 46%}.x-accountant .pic{inset:62px 0 57% 0}.x-accountant .tx{margin-left:0}.x-contractor .pic{inset:62px 0 54% 0;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}.x-frisco .pic{inset:66px 18px 48%}.x-trainer .pic::after{background:linear-gradient(rgba(13,15,13,.35),transparent 30%,#0d0f0d 88%)}
+ .x-landscaping .tx h1,.x-accountant .tx h1,.x-therapist .tx h1{font-size:54px!important}.x-therapist .hero,.x-accountant .hero,.x-contractor .hero{align-items:end}.x-therapist .tx,.x-accountant .tx,.x-contractor .tx{padding-top:0;padding-bottom:26px;max-width:none}
+ .x-medical .pic{bottom:56%}.x-medical .tx{padding-top:0}.x-chiropractor .tx h1{font-size:46px!important;padding:0 10px 4px 0}.x-chiropractor .lg{background:var(--bg);padding:4px 10px;margin-left:-8px}.x-chiropractor .tx p{max-width:none}
+ html:has(.x-landscapingold){overflow:hidden}.x-landscapingold{overflow:hidden}.ow{width:860px;margin:4px;zoom:.44}}
