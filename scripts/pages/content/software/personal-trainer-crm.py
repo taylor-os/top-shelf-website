@@ -1,4 +1,4 @@
-P = dict(
+P = dict(hold=True,
  trade="fitness", acc="214 148 104", want="crm", nav="Personal trainer CRM",
  hub="Leads, session packs and clients who book their own hour. Read what it can't do about monthly dues first.",
  title="Personal Trainer CRM: Leads, Packs, Bookings | Top Shelf",

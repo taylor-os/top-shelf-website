@@ -308,11 +308,18 @@ BLOCK = {"shot": (shot, "blue"), "story": (story, "blue"), "texts": (thread, "ni
 
 
 # --- links -------------------------------------------------------------------
+def kin_of(p):
+    """The other pages for the same trade: the ones it names itself first, then its neighbours in the plan, so links spread over all of them."""
+    kin = [q for q in PAGES.values() if p.get("trade") and q.get("trade") == p["trade"]]
+    i = kin.index(p) if p in kin else 0
+    return sorted(kin[i + 1:] + kin[:i], key=lambda q: q["u"] not in p.get("more", []))
+
+
 def switch(p):
-    tr = p.get("trade")
-    kin = [q for q in PAGES.values() if q.get("trade") == tr] if tr else []
-    if len(kin) < 2:
+    tr, kin = p.get("trade"), kin_of(p)[:13]
+    if not kin:
         return ""
+    kin.append(p)
     kin.sort(key=lambda q: list(HUBS).index(q["folder"]))
     return f'<div class="s-sw"><nav aria-label="More for {a(TRADES[tr])}"><b>{TRADES[tr]}</b>' + "".join(f'<a href="{q["u"]}"{" aria-current=page" if q is p else ""}>{t(q["nav"])}</a>' for q in kin) + "</nav></div>"
 
@@ -332,7 +339,7 @@ def dig(p, bg_from):
     tr = p.get("trade")
     grp("People looking at this also open", p.get("more", []), 6)
     if tr:
-        grp(f"For {TRADES[tr].lower() if tr != 'hvac' else 'HVAC'}", [q["u"] for q in PAGES.values() if q.get("trade") == tr], 6)
+        grp(f"For {TRADES[tr].lower() if tr != 'hvac' else 'HVAC'}", [q["u"] for q in kin_of(p)], 6)
     same = [q["u"] for q in PAGES.values() if q["folder"] == p["folder"]]
     i = same.index(p["u"])
     grp(HUBS[p["folder"]][5], same[i + 1:] + same[:i], 6)
