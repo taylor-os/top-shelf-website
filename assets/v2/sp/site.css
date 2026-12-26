@@ -1,0 +1,52 @@
+/* Six sample websites. Shared bones, a different look and hero layout for each. */
+@font-face{font-family:Sora;src:url(../app/fonts/sora-latin.woff2);font-weight:100 800}
+@font-face{font-family:Figtree;src:url(../app/fonts/figtree-latin.woff2);font-weight:300 900}
+@font-face{font-family:Grotesk;src:url(../app/fonts/spacegrotesk-latin.woff2);font-weight:300 700}
+@font-face{font-family:Cormorant;src:url(../crm/fonts/lumen-cormorant-600.woff2);font-weight:600}
+@font-face{font-family:Jost;src:url(../crm/fonts/lumen-jost-400.woff2);font-weight:400}
+@font-face{font-family:Jost;src:url(../crm/fonts/lumen-jost-500.woff2);font-weight:500 700}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--f)}
+h1,h2,h3,p{margin:0}h1,h2,h3,.lg{font-family:var(--h);font-weight:var(--hw,700);letter-spacing:var(--ls,-.03em);text-wrap:balance}
+i{display:block;background-size:cover;background-position:center}
+header{position:absolute;z-index:3;left:0;right:0;display:flex;align-items:center;gap:26px;padding:22px 48px}
+.lg{font-size:23px;margin-right:auto}nav{display:flex;gap:24px;font-size:15.5px}.tel{font-weight:600;font-size:15.5px}.mn{display:none}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:var(--r);background:var(--ac);color:var(--on);font-weight:700;font-size:16.5px;white-space:nowrap}
+.b.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+header .b{min-height:42px;padding:0 18px;font-size:15px}
+.hero{position:relative;min-height:720px;display:grid;align-items:end}.pic{position:absolute;inset:0;background-size:cover;background-position:center}
+.tx{position:relative;padding:0 48px 64px;max-width:820px}.tx h1{font-size:92px;line-height:.98}.tx p{font-size:21px;margin:20px 0 28px;max-width:520px}.cta{display:flex;gap:12px}
+.strip{display:flex;align-items:center;gap:28px;padding:26px 48px;background:var(--sb);color:var(--si)}.strip b{font:700 21px/1.2 var(--h);white-space:nowrap}.strip p{flex:1}.strip a{font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.svc,.wk,.ar,.fm{padding:92px 48px}h2{font-size:52px;line-height:1.04;margin-bottom:36px}
+.svc .g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.svc i{height:250px;border-radius:var(--ir)}.svc h3{font-size:24px;margin:20px 0 6px}.svc p{opacity:.78}
+.wk{padding-top:0}.wk .g{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:240px 240px;gap:16px}.wk i{border-radius:var(--ir)}.wk i:first-child{grid-row:1/3}
+.ar{background:var(--sb2);color:var(--si2)}.ar h2{margin-bottom:22px}.ar p{display:flex;flex-wrap:wrap;gap:6px 34px;font:var(--hw,700) 34px/1.35 var(--h);letter-spacing:-.02em}
+.fm{display:grid;grid-template-columns:1fr 1.1fr;gap:60px}.fm h2{margin-bottom:12px}.f{display:grid;gap:12px}.f span{padding:17px 18px;border-radius:var(--ir);background:var(--fi);color:var(--ink);opacity:.8}.f .t{min-height:120px}.f .b{justify-self:start}
+footer{display:flex;justify-content:space-between;padding:28px 48px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}footer b{font-family:var(--h)}
+/* roofing: full photo, words low on the left */
+.x-roofing{--bg:#f3f1ec;--ink:#14202b;--ac:#F2A33A;--on:#1b1204;--f:Figtree;--h:Sora;--r:6px;--ir:4px;--sb:#14202b;--si:#fff;--sb2:#14202b;--si2:#f3f1ec;--fi:#fff;--hw:700}
+.x-roofing .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,18,27,.86) 12%,rgba(9,18,27,.42) 52%,rgba(9,18,27,.05)),linear-gradient(rgba(9,18,27,.55),transparent 24%)}.x-roofing .hero,.x-roofing header{color:#fff}.x-roofing .tx h1{font-size:84px}
+/* plumber: colour panel beside the photo */
+.x-plumber{--bg:#fff;--ink:#08303c;--ac:#D9662B;--on:#fff;--f:Figtree;--h:Figtree;--hw:800;--r:99px;--ir:22px;--sb:#CFEAF0;--si:#08303c;--sb2:#EAF6F8;--si2:#08303c;--fi:#EAF6F8}
+.x-plumber .hero{background:#0A5266;align-items:center}.x-plumber .hero,.x-plumber header .lg,.x-plumber header nav{color:#fff}.x-plumber .pic{left:55%;top:86px;border-radius:0 0 0 120px}.x-plumber .tx{max-width:56%;padding-bottom:0;padding-top:60px}.x-plumber .tx h1{font-size:78px}.x-plumber .tel{color:#fff}
+/* hvac: night blue, giant temperature */
+.x-hvac{--bg:#0B1622;--ink:#EAF1F7;--ac:#FF8A5B;--on:#1d0d05;--f:Figtree;--h:Grotesk;--r:12px;--ir:14px;--sb:#FF8A5B;--si:#1d0d05;--sb2:#101F2F;--si2:#EAF1F7;--fi:#fff}
+.x-hvac .f span{color:#0B1622}.x-hvac .pic{left:42%;background-position:70% 30%}.x-hvac .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0B1622,rgba(11,22,34,.2) 45%,transparent),linear-gradient(rgba(11,22,34,.75),transparent 22%)}.x-hvac .tx h1{font-size:92px;max-width:640px}.x-hvac .tx::before{content:"72°";position:absolute;right:-320px;bottom:46px;font:700 210px/.8 Grotesk;color:#FF8A5B;letter-spacing:-.06em}
+/* construction: paper, drawn grid, photo inset */
+.x-construction{--bg:#EDEAE3;--ink:#1d1b18;--ac:#1d1b18;--on:#EDEAE3;--f:Figtree;--h:Grotesk;--hw:600;--r:0;--ir:0px;--sb:#C6512B;--si:#fff;--sb2:#1d1b18;--si2:#EDEAE3;--fi:#fff}
+.x-construction .hero{min-height:760px;background:linear-gradient(rgba(29,27,24,.07) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(29,27,24,.07) 1px,transparent 1px) 0 0/64px 64px}.x-construction .pic{inset:96px 48px 64px 40%}.x-construction .tx{max-width:900px}.x-construction .tx h1{font-size:118px;line-height:.9}.x-construction .tx p{max-width:330px}
+/* plano florist: blush, serif */
+.x-plano{--bg:#FBF3EF;--ink:#3c2430;--ac:#3c2430;--on:#FBF3EF;--f:Jost;--h:Cormorant;--hw:600;--ls:-.01em;--r:99px;--ir:160px 160px 8px 8px;--sb:#E9C9C4;--si:#3c2430;--sb2:#3F5145;--si2:#FBF3EF;--fi:#fff}
+.x-plano .pic{inset:0 0 0 48%;border-radius:0 0 0 260px}.x-plano .hero{align-items:center}.x-plano .tx{max-width:50%;padding-bottom:0}.x-plano .tx h1{font-size:112px;line-height:.88}.x-plano .f span{border-radius:12px}.x-plano .wk i{border-radius:8px}.x-plano h2{font-size:66px}.x-plano .svc h3{font-size:32px}.x-plano .svc i{height:330px}.x-plano .svc article:first-child i{background-size:260%;background-position:88% 62%}.x-plano .wk i:first-child{background-position:20% 60%}
+/* bakery: ink on flour, photo under the headline */
+.x-affordable{--bg:#FFF8EA;--ink:#2B1A10;--ac:#C8371E;--on:#fff;--f:Figtree;--h:Sora;--hw:800;--ls:-.05em;--r:8px;--ir:10px;--sb:#F4C64F;--si:#2B1A10;--sb2:#2B1A10;--si2:#FFF8EA;--fi:#fff}
+.x-affordable .hero{min-height:780px;align-items:start}.x-affordable .pic{inset:50% 48px 0;border-radius:14px 14px 0 0;background-position:50% 72%}.x-affordable .tx{max-width:none;padding-top:104px;display:grid;grid-template-columns:1.7fr 1fr;gap:12px 48px;align-items:end}.x-affordable .tx h1{font-size:88px;grid-row:1/3}.x-affordable .tx p{margin:0;font-size:18px}
+@media (max-width:760px){header{padding:16px 18px;gap:10px}header nav,header .tel,header .b{display:none!important}.mn{display:block;width:24px;height:12px;border-top:2px solid;border-bottom:2px solid}.lg{font-size:19px}
+ .hero{min-height:720px!important}.tx{padding:0 18px 28px!important;max-width:none!important;display:block!important}.tx h1{font-size:52px!important;line-height:1!important}.tx p{font-size:18px!important;margin:14px 0 20px!important;max-width:none!important}.cta{flex-direction:column}.cta .b{justify-content:center;min-height:54px}
+ .strip{display:block;padding:22px 18px}.strip p{margin:6px 0 10px}.svc,.wk,.ar,.fm{padding:52px 18px}.wk{padding-top:0}h2{font-size:36px;margin-bottom:22px}.svc .g{grid-template-columns:1fr}.svc i{height:200px!important}.wk .g{grid-template-rows:200px 130px;grid-template-columns:1fr 1fr}.wk i:first-child{grid-row:auto;grid-column:1/3}.ar p{font-size:24px}.fm{grid-template-columns:1fr;gap:20px}footer{padding:22px 18px}
+ .x-roofing .pic::after{background:linear-gradient(rgba(9,18,27,.55),rgba(9,18,27,.1) 35%,rgba(9,18,27,.92) 80%)}
+ .x-plumber .hero{align-items:end}.x-plumber .pic{inset:58px 0 54% 0;border-radius:0 0 0 70px}.x-plumber .mn{color:#fff}.x-plumber header{background:#0A5266}
+ .x-hvac .pic{left:0;bottom:36%}.x-hvac .pic::after{background:linear-gradient(rgba(11,22,34,.7),transparent 30%,#0B1622)}.x-hvac .tx::before{display:none}
+ .x-construction .pic{inset:70px 18px 50% 18px}.x-construction .tx h1{font-size:58px!important}
+ .x-plano .hero{align-items:end}.x-plano .pic{inset:0 0 54% 20%;border-radius:0 0 0 130px}.x-plano .tx h1{font-size:62px!important}
+ .x-affordable .pic{inset:58% 18px 0}.x-affordable .tx{padding-top:88px!important}}

@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""Builds the standalone search pages from scripts/pages/content/<folder>/<slug>.py (each holds one dict, P).
+
+  python scripts/pages/build.py          every page, for a private preview
+  python scripts/pages/build.py --live   leaves out pages marked phone=True (held until a real call and text are tested)
+                                         and every link to them, and writes them into sitemap.xml and llms.txt
+
+Text rules inside content: **bold** and [[/address|words]] for a link. Everything else is escaped.
+"""
+import datetime
+import html
+import json
+import re
+import runpy
+import sys
+from pathlib import Path
+
+HERE, ROOT, SITE = Path(__file__).parent, Path(__file__).resolve().parents[2], "https://www.topshelfsolutions.io"
+LIVE = "--live" in sys.argv
+TODAY = datetime.date.today().isoformat()
+TEL = '<a class="btn ghost" href="tel:+14698333033">Call or text (469) 833-3033</a>'
+HUBS = {  # folder: name in the breadcrumb, title, headline, first lines, product page, what the group links say
+    "software": ("Software", "CRM and scheduling software by trade | Top Shelf", "One CRM, set up for your trade.", "Pick your trade or the job you need done. Every page has a working sample you can click through, with no form to fill out.", "/crm.html", "Software for other trades"),
+    "answering": ("Answering", "Call answering by trade | Top Shelf", "Hear what your callers would hear.", "Pick your trade to see sample calls and the message your team gets after each one.", "/phone.html", "Call answering for other trades"),
+    "web-design": ("Web design", "Web design by trade and city | Top Shelf", "A website built for what you do, $499.", "Pick your trade or city. Each page shows a sample site you can scroll through.", "/websites.html", "Websites for other businesses"),
+    "alternatives": ("Alternatives", "Software comparisons and alternatives | Top Shelf", "Side by side, with the prices.", "Prices come from each company's own site, with the date we read them. We also say when the other one is the better buy.", "/compare.html", "More comparisons"),
+    "business-phone": ("Business phone", "Business phone, texting and AI answering | Top Shelf", "One phone line, inside your CRM.", "What a line costs, what the AI receptionist says, and what happens to a call you miss.", "/phone.html", "More about the phone line"),
+    "features": ("Features", "What the CRM does, one job at a time | Top Shelf", "Look at one part of the CRM at a time.", "Each page takes one job the CRM does and shows it working.", "/crm.html", "More of what the CRM does"),
+    "guides": ("Guides", "Cost guides for small businesses | Top Shelf", "What it costs, in plain numbers.", "Straight answers on what a website, a phone line and a CRM cost a small business.", "/pricing.html", "More cost guides"),
+}
+MAIN = {"/crm.html": "The CRM: click through it", "/phone.html": "Top Shelf Phone", "/websites.html": "Websites, $499", "/ledgerpro.html": "LedgerPro bookkeeping", "/pricing.html": "All prices on one page", "/industries.html": "See your industry", "/compare.html": "Next to the big phone services", "/faq.html": "Common questions", "/contact.html": "Talk to us"}
+COL = {"night": "#0B0906", "blue": "#0d2a3f", "slate": "#121a22", "brown": "#2a1c12", "paper": "#ece2cf"}
+TRADES = {"hvac": "HVAC", "plumbing": "Plumbing", "electrical": "Electricians", "contractor": "Contractors", "roofing": "Roofing", "solar": "Solar", "pool": "Pool service", "property": "Property managers", "law": "Law firms", "restaurant": "Restaurants", "auto": "Auto repair", "realestate": "Real estate", "home": "Home services"}
+
+
+def load():
+    pages = {}
+    for f in sorted((HERE / "content").rglob("*.py")):
+        p = runpy.run_path(str(f))["P"]
+        p["u"] = f"/{f.parent.name}/{f.stem}"
+        p["folder"] = f.parent.name
+        if not (LIVE and p.get("phone")):
+            pages[p["u"]] = p
+    return pages
+
+
+PAGES = load()
+
+
+def t(s):
+    """Escape, then **bold** and [[/address|words]]. A link to a page that is not in this build keeps its words only."""
+    s = html.escape(s, quote=False)
+
+    def link(m):
+        u, w = m[1], m[2]
+        if u.split("#")[0].split("?")[0] in MAIN or u in PAGES or u.strip("/") in HUBS or u.startswith("tel:"):
+            return f'<a class="t" href="{u}">{w}</a>'
+        if not (ALL.get(u) or {}).get("phone"):
+            BAD.append(u)
+        return w
+    s = re.sub(r"\[\[([^|\]]+)\|([^\]]+)\]\]", link, s)
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+
+
+BAD, ALL = [], {}
+for _f in (HERE / "content").rglob("*.py"):
+    ALL[f"/{_f.parent.name}/{_f.stem}"] = runpy.run_path(str(_f))["P"]
+plain = lambda s: re.sub(r"\*\*|\[\[[^|\]]+\||\]\]", "", s)
+a = lambda s: html.escape(s, quote=True)
+
+
+def cta(p, words=None):
+    w = p.get("want", "crm")
+    label = words or {"website": "Get a website, $499"}.get(w, "Get my demo")
+    return f'<div class="s-ctas"><a class="btn" href="/contact.html?want={w}#c-move">{label} <span aria-hidden="true">→</span></a>{TEL}</div>'
+
+
+def crumb(p):
+    f = p["folder"]
+    return f'<ol class="s-crumb" aria-label="Where you are"><li><a href="/">Top Shelf</a></li><li><a href="/{f}/">{HUBS[f][0]}</a></li><li aria-current="page">{t(p["nav"])}</li></ol>'
+
+
+# --- devices -----------------------------------------------------------------
+def frame(src, w, h, title):
+    return f'<iframe data-src="{src}" data-w="{w}" data-h="{h}" title="{a(title)}"></iframe>'
+
+
+def lap(src, w=960, h=540, title=""):
+    return f'<figure class="h-lap s-lap"><div class="h-bez"><div class="h-scr">{frame(src, w, h, title)}</div></div><div class="h-base"></div></figure>'
+
+
+def ph(src, title=""):
+    return f'<figure class="h-ph s-ph"><div class="h-pscr">{frame(src, 390, 844, title)}</div></figure>'
+
+
+SAMPLES = {"law": ("/websites/halcourt-vale/index.html", "Halcourt & Vale"), "restaurant": ("/websites/ember-and-oak/index.html", "Ember & Oak"), "realestate": ("/websites/elena-marsh-realty/index.html", "Elena Marsh Real Estate"), "auto": ("/websites/apex-auto-werks/index.html", "Apex Auto Werks"), "home": ("/websites/everline-home-services/index.html", "Everline Home Services")}
+SAMPLES |= {k: (f"/assets/v2/sp/site.html#{k}", n) for k, n in {"roofing": "Highline Roofing", "plumber": "Copperline Plumbing", "hvac": "Northpoint Air", "construction": "Ridgeway Builders", "plano": "Juniper & Twine", "affordable": "Sunday Crust"}.items()}
+BIZ = {"hvac": "Northpoint Air", "plumbing": "Copperline Plumbing", "electrical": "Brightpath Electric", "contractor": "Ridgeway Builders", "solar": "Sunfield Solar", "pool": "Clearwater Pool Co.", "property": "Larkfield Property Management", "maintenance": "Tri-County Facility Services", "home-services": "Everline Home Services", "legal": "Halcourt & Vale", "restaurants": "Ember & Oak", "auto-repair": "Apex Auto Werks", "real-estate": "Elena Marsh Real Estate", "salon-spa": "Lumen Wellness"}
+
+
+def app(biz):
+    return lap("/assets/v2/sp/app.html#d", 960, 540, f"Sample CRM for {BIZ[biz]} on a computer. Use its menu to look around.") + ph("/assets/v2/sp/app.html#m", f"Sample CRM for {BIZ[biz]} on a phone. Use the tabs along the bottom to look around.")
+
+
+def site(key):
+    src, n = SAMPLES[key]
+    return lap(src, 1280, 720, f"Sample website for {n} on a computer. Scroll it.") + ph(src, f"Sample website for {n} on a phone. Scroll it.")
+
+
+def takes(c):
+    """c = dict(biz, takes=[dict(tab, lines=[('ai'|'cl', text)], title, sub, msg=[(k, v)], next)])"""
+    ini = c["biz"][0]
+    chips = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{t(k["tab"])}</button>' for i, k in enumerate(c["takes"]))
+    out = []
+    for i, k in enumerate(c["takes"]):
+        li = "".join(f'<li class="{w}">{t(x)}</li>' for w, x in k["lines"])
+        dl = "".join(f"<div><dt>{t(x)}</dt><dd>{t(y)}</dd></div>" for x, y in k["msg"])
+        out.append(f'<div class="s-take"{" hidden" if i else ""}><figure class="h-ph" aria-label="Sample call, written out"><div class="h-pscr"><div class="s-cs"><div class="s-ct"><i aria-hidden="true">{ini}</i><b>{t(c["biz"])}</b><span>AI receptionist, {t(k["when"])}</span></div><ol class="s-tr">{li}</ol><div class="s-end"><span class="a">Call ended, message saved</span><span class="b">On the call now</span></div></div></div></figure>'
+                   f'<div class="s-msg"><h3>{t(k["title"])}</h3><p>{t(k.get("sub", "What your team sees in the app"))}</p><dl>{dl}</dl><p class="s-nx">{t(k["next"])}</p></div></div>')
+    return f'<div class="s-call">{f"""<div class="s-chips" role="group" aria-label="Pick a sample call">{chips}</div>""" if len(c["takes"]) > 1 else ""}{"".join(out)}<p class="s-note">Sample {"calls" if len(c["takes"]) > 1 else "call"} for a made-up company.</p></div>'
+
+
+def pick(c):
+    return f'<div class="s-pick{" two" if len(c) == 2 else ""}">' + "".join(f'<div class="{"us" if x.get("us") else ""}"><h2>{t(x["h"])}</h2><p class="pp">{t(x["price"])}</p><p>{t(x["p"])}</p></div>' for x in c) + "</div>"
+
+
+# --- hero --------------------------------------------------------------------
+def hero(p):
+    h = p["hero"]
+    k = h["kind"]
+    head, lede = f'<h1 class="s-h1">{t(h["h1"])}</h1>', f'<p class="s-hl">{t(h["lede"])}</p>'
+    price = f'<p class="s-hp">{t(h["price"])}</p>'
+    note = f'<p class="s-cn">{t(h.get("note", "Fill out a short form. We call you to talk it through." if p.get("want") == "website" else "Free setup. No contract. We call you, then send a demo."))}</p>'
+    act = price + cta(p) + note
+    if k == "app":
+        inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div><div class="s-dev">{app(h["biz"])}</div><p class="s-cap">Go ahead, click around. {t(BIZ[h["biz"]])} is a made-up company with made-up numbers.</p></div>'
+        attr = f' data-demo="app" data-biz="{h["biz"]}" data-tab="{a(h.get("tab", "Today"))}"'
+    elif k == "call":
+        inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div>{takes(h)}</div>'
+        attr = ""
+    elif k == "site":
+        inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div><div><div class="s-site">{site(h["site"])}</div><p class="s-cap">Scroll either screen. {t(SAMPLES[h["site"]][1])} is a sample we made up.</p></div></div>'
+        attr = ' data-demo="site"'
+    elif k == "pick":
+        inner = f'<div class="s-in">{crumb(p)}{head}{lede}{pick(h["pick"])}<div style="margin-top:10px">{act}</div></div>'
+        attr = ""
+    else:  # calc
+        inner = f'<div class="s-in">{crumb(p)}{head}{lede}{calc(h["calc"], p)}</div>'
+        attr = ""
+    return f'<section class="s-hero s-h-{k}" data-bg="#0B0906"{attr}>{inner}</section>'
+
+
+# --- blocks ------------------------------------------------------------------
+def top(b):
+    eb = f'<p class="h-eb">{t(b["eb"])}</p>' if b.get("eb") else ""
+    ld = f'<p class="s-lede">{t(b["lede"])}</p>' if b.get("lede") else ""
+    return f'<div class="h-rv">{eb}<h2 class="h-h2">{t(b["h"])}</h2>{ld}</div>'
+
+
+def story(b, p):
+    demo = "site" if b.get("site") else "app"
+    li = "".join(f'<li data-{"sel" if demo == "site" else "tab"}="{a(s[2])}"><button type="button" aria-expanded="false">{t(s[0])}</button><div><p>{t(s[1])}</p></div><i aria-hidden="true"></i></li>' for s in b["steps"])
+    dev = site(b["site"]) if demo == "site" else app(b["biz"])
+    attr = 'data-demo="site"' if demo == "site" else f'data-demo="app" data-biz="{b["biz"]}" data-tab="{a(b["steps"][0][2])}"'
+    name = SAMPLES[b["site"]][1] if demo == "site" else BIZ[b["biz"]]
+    return f'<div class="s-story" {attr}>{top(b)}<div class="s-g"><ol class="s-steps">{li}</ol><div class="s-stage">{dev}<p class="s-cap">Sample {"website" if demo == "site" else "CRM"}, {t(name)}</p></div></div></div>'
+
+
+def thread(b, p):
+    li = "".join(f'<li class="{ {"us": "", "me": "me", "wh": "wh"}[w] }">{t(x)}</li>' for w, x in b["msgs"])
+    ph_ = f'<figure class="h-ph s-thread" aria-label="Sample text messages"><div class="h-pscr"><div class="s-th"><header>{t(b["who"])}<small>Text messages</small></header><ol>{li}</ol></div></div></figure>'
+    ls = "".join(f"<li>{t(x)}</li>" for x in b.get("list", []))
+    copy = top(b) + (f'<ul class="s-rows h-rv" style="grid-template-columns:1fr;margin-top:30px">{ls}</ul>' if ls else "")
+    return f'<div class="s-txt{" fl" if b.get("flip") else ""}" style="margin:0 auto"><div>{copy}</div>{ph_}</div>'
+
+
+def rows(b, p):
+    return top(b) + '<ul class="s-rows h-rv">' + "".join(f"<li><h3>{t(x)}</h3><p>{t(y)}</p></li>" for x, y in b["rows"]) + "</ul>"
+
+
+def answer(b, p):
+    ps = "".join(f"<h3>{t(x[3:])}</h3>" if x.startswith("## ") else f"<p>{t(x)}</p>" for x in b["ps"])
+    bx = b["box"]
+    return f'<div class="s-ans"><div class="c h-rv"><h2 class="h-h2">{t(b["h"])}</h2>{ps}</div><aside class="s-box{" no" if bx.get("no") else ""} h-rv"><h3>{t(bx["h"])}</h3><ul>{"".join(f"<li>{t(x)}</li>" for x in bx["li"])}</ul></aside></div>'
+
+
+def calc(b, p):
+    k = b.get("k", "crew")
+    if k == "calls":
+        left = f'<label>Calls the AI answers in a month<output></output><input type="range" name="calls" min="10" max="400" step="10" value="{b.get("calls", 80)}"></label><label>Minutes a call<output></output><input type="range" name="mins" min="1" max="8" step="1" value="{b.get("mins", 3)}"></label><label>People on your team<output></output><input type="range" name="people" min="1" max="25" value="{b.get("people", 4)}"></label>'
+        li = '<li data-l="crm"><span>Top Shelf CRM</span><b></b></li><li data-l="phone"><span>Phone line</span><b></b></li><li data-l="min"><span>AI minutes used, 250 included</span><b></b></li><li data-l="over"><span>Extra AI minutes at 10¢</span><b></b></li>'
+        base, unit = 198, "a month"
+    elif k == "site":
+        left = f'<label>People on your team<output></output><input type="range" name="people" min="1" max="25" value="{b.get("people", 3)}"></label><label class="k"><input type="checkbox" name="crm"><span>Add the CRM, so website requests land in it</span></label><label class="k"><input type="checkbox" name="phone"><span>Add a phone line, $99 a month (needs the CRM)</span></label>'
+        li = '<li data-l="site"><span>Website</span><b></b></li><li><span>Monthly fee to Top Shelf for the site</span><b>$0</b></li><li><span>Hosting and your web address</span><b>You pay direct</b></li>'
+        base, unit = 499, "one time"
+    else:
+        c = b.get("on", [])
+        ck = lambda n: " checked" if n in c else ""
+        left = f'<label>People on your team<output></output><input type="range" name="people" min="1" max="25" value="{b.get("people", 5)}"></label><label class="k"><input type="checkbox" name="phone"{ck("phone")}><span>Add a phone line for the whole team, $99 a month</span></label><label class="k"><input type="checkbox" name="books"{ck("books")}><span>Add LedgerPro bookkeeping, $50 a month</span></label><label class="k"><input type="checkbox" name="site"{ck("site")}><span>Add a website, $499 one time</span></label>'
+        li = '<li data-l="crm"><span>Top Shelf CRM</span><b></b></li><li data-l="phone"><span>Phone line</span><b></b></li><li data-l="books"><span>LedgerPro</span><b></b></li><li data-l="site"><span>Website</span><b></b></li>'
+        base, unit = 99 + 99 * ("phone" in c) + 50 * ("books" in c), "a month" + (", plus $499 once" if "site" in c else "")
+    fine = {"calls": "The line also includes 1,000 talk minutes and 2,000 texts a month. Past that it's 2.5¢ a talk minute and 1.5¢ a text. 26 or more people, call for pricing.", "site": "We go over hosting with you before you buy. The CRM is $99 a month for 1 to 10 people and $199 for 11 to 25.", "crew": "26 or more people, or more than one location: call for pricing. A phone line includes 1,000 talk minutes, 2,000 texts and 250 AI receptionist minutes a month, then 2.5¢, 1.5¢ and 10¢."}[k]
+    return f'<div class="s-calc" data-k="{k}"><div>{left}</div><div class="s-tot"><p>Your price</p><p class="n" aria-live="polite">${base}</p><p class="u">{unit}</p><ul>{li}</ul><a class="btn" href="/contact.html?want={p.get("want", "crm")}#c-move">{"Get a website" if p.get("want") == "website" else "Get my demo"} <span aria-hidden="true">→</span></a></div></div><p class="s-note">{fine}</p>'
+
+
+def table(b, p):
+    us = b.get("us")  # index of our column, counted from 0 after the row label
+    hd = "".join(f'<th scope="col"{" class=us" if i == us else ""}>{t(x)}</th>' for i, x in enumerate(b["cols"]))
+    tr = "".join(f'<tr><th scope="row">{t(r[0])}</th>' + "".join(f'<td data-l="{a(plain(b["cols"][i]))}"{" class=us" if i == us else ""}>{t(x)}</td>' for i, x in enumerate(r[1:])) + "</tr>" for r in b["rows"])
+    cap = f'<caption>{t(b["cap"])}</caption>' if b.get("cap") else ""
+    src = f'<p class="s-src">{b_src(b["src"])}</p>' if b.get("src") else ""
+    nt = f'<p class="s-note">{t(b["note"])}</p>' if b.get("note") else ""
+    return top(b) + f'<div class="s-tw h-rv"><table>{cap}<thead><tr><td></td>{hd}</tr></thead><tbody>{tr}</tbody></table></div>{nt}{src}'
+
+
+def b_src(s):
+    return "Sources: " + ", ".join(f'<a href="{a(u)}" rel="nofollow noopener">{html.escape(n)}</a>' for n, u in s) + "."
+
+
+def steps(b, p):
+    return top(b) + '<ol class="s-123 h-rv">' + "".join(f"<li><h3>{t(x)}</h3><p>{t(y)}</p></li>" for x, y in b["steps"]) + "</ol>"
+
+
+BLOCK = {"story": (story, "blue"), "texts": (thread, "night"), "rows": (rows, "brown"), "answer": (answer, "paper"), "calc": (lambda b, p: top(b) + calc(b, p), "night"), "table": (table, "slate"), "steps": (steps, "blue"), "calls": (lambda b, p: top(b) + '<div style="height:34px"></div>' + takes(b), "night"), "pick": (lambda b, p: top(b) + pick(b["pick"]), "night")}
+
+
+# --- links -------------------------------------------------------------------
+def switch(p):
+    tr = p.get("trade")
+    kin = [q for q in PAGES.values() if q.get("trade") == tr] if tr else []
+    if len(kin) < 2:
+        return ""
+    kin.sort(key=lambda q: list(HUBS).index(q["folder"]))
+    return f'<div class="s-sw"><nav aria-label="More for {a(TRADES[tr])}"><b>{TRADES[tr]}</b>' + "".join(f'<a href="{q["u"]}"{" aria-current=page" if q is p else ""}>{t(q["nav"])}</a>' for q in kin) + "</nav></div>"
+
+
+def dig(p, bg_from):
+    seen, groups = {p["u"]}, []
+
+    def grp(name, us, n):
+        li = []
+        for u in us:
+            if u in seen or (u not in PAGES and u not in MAIN) or len(li) >= n:
+                continue
+            seen.add(u)
+            li.append(f'<li><a href="{u}">{t(PAGES[u]["nav"]) if u in PAGES else MAIN[u]}</a></li>')
+        if li:
+            groups.append(f"<div><h3>{name}</h3><ul>{''.join(li)}</ul></div>")
+    tr = p.get("trade")
+    grp("People looking at this also open", p.get("more", []), 6)
+    if tr:
+        grp(f"For {TRADES[tr].lower() if tr != 'hvac' else 'HVAC'}", [q["u"] for q in PAGES.values() if q.get("trade") == tr], 6)
+    same = [q["u"] for q in PAGES.values() if q["folder"] == p["folder"]]
+    i = same.index(p["u"])
+    grp(HUBS[p["folder"]][5], same[i + 1:] + same[:i], 6)
+    hub = HUBS[p["folder"]][4]
+    grp("Prices and products", [hub, "/pricing.html"] + [m for m in ("/crm.html", "/websites.html", "/phone.html", "/ledgerpro.html", "/industries.html") if m != hub], 6)
+    return f'<section class="h-sec s-pad s-dig" data-bg="#0B0906" style="--from:{bg_from};background:linear-gradient({bg_from},#0B0906 24vh)"><div class="s-in"><div class="h-rv"><h2 class="h-h2">{t(p.get("dig", "Keep looking around"))}</h2></div><div class="g h-rv">{"".join(groups)}</div></div></section>'
+
+
+# --- page --------------------------------------------------------------------
+def shell(title, desc, url, body, ld, trade=""):
+    src = (ROOT / "faq.html").read_text(encoding="utf-8")
+    hdr = re.search(r'<header class="hd">.*?</header>', src, re.S)[0].replace(' aria-current="page"', "")
+    ftr = re.search(r'<footer class="foot">.*?</footer>', src, re.S)[0]
+    fix = lambda s: re.sub(r'(href|src|srcset)="(?!https?:|/|#|tel:|mailto:)([^"]*)"', lambda m: f'{m[1]}="' + ", ".join("/" + x.strip() for x in m[2].split(",")) + '"', s).replace('"/index.html"', '"/"')
+    tag = re.search(r'<script async src="https://www.googletagmanager.*?</script>\s*<script>.*?</script>', src, re.S)[0]
+    v = lambda n: int((ROOT / n).stat().st_mtime) % 1000000
+    return f'''<!doctype html><html lang="en" class="hpast"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>{a(title)}</title>
+<meta name="description" content="{a(desc)}">
+<link rel="canonical" href="{SITE}{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Top Shelf Business Solutions">
+<meta property="og:title" content="{a(title)}">
+<meta property="og:description" content="{a(desc)}">
+<meta property="og:url" content="{SITE}{url}">
+<meta property="og:image" content="{SITE}/assets/logo-full.png">
+<link rel="icon" href="/assets/logo-mark.png">
+{tag}
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
+<link rel="preload" href="/assets/v2/a/dmsans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/v2/engine.css"><link rel="stylesheet" href="/assets/v2/home/home.css"><link rel="stylesheet" href="/assets/v2/site/menu.css"><link rel="stylesheet" href="/assets/v2/sp/page.css"><link rel="stylesheet" href="/assets/v2/site/chat.css"><link rel="stylesheet" href="/assets/v2/site/quiz.css"></head><body{f' data-trade="{trade}"' if trade else ""}>
+{fix(hdr)}
+<main class="h-main s-main" id="main">
+{body}
+</main>
+{fix(ftr)}
+<script src="/assets/v2/sp/page.js"></script><script src="/assets/v2/site/menu.js"></script>
+<script src="/assets/site/concierge.js?v=1233" defer></script>
+<script src="/assets/events.js?v=2" defer></script>
+<script src="/assets/v2/site/chat-dodge.js" defer></script>
+<script src="/assets/v2/site/quiz.js" defer></script>
+</body></html>
+'''
+
+
+OFFERS = {"crm": ("Top Shelf CRM", "99.00", "BusinessApplication"), "website": ("Website design", "499.00", None), "crm,phone": ("Top Shelf CRM with a phone line", "198.00", "BusinessApplication"), "crm,ledgerpro": ("Top Shelf CRM with LedgerPro", "149.00", "BusinessApplication")}
+ORG = {"@type": "Organization", "name": "Top Shelf Business Solutions", "url": SITE + "/", "telephone": "+1-469-833-3033", "email": "contact@topshelfsolutions.io"}
+
+
+def ld(p):
+    f, n = p["folder"], OFFERS[p.get("want", "crm")]
+    offer = {"@type": "Offer", "price": n[1], "priceCurrency": "USD", "url": SITE + p["u"]}
+    thing = {"@type": "SoftwareApplication", "name": n[0], "applicationCategory": n[2], "operatingSystem": "Web, iOS, Android", "offers": offer, "provider": ORG} if n[2] else {"@type": "Service", "name": plain(p["nav"]), "serviceType": n[0], "areaServed": p.get("area", "United States"), "provider": ORG, "offers": offer}
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x, "item": SITE + y} for i, (x, y) in enumerate([("Home", "/"), (HUBS[f][0], f"/{f}/"), (plain(p["nav"]), p["u"])])]},
+        {"@type": "WebPage", "name": p["title"], "url": SITE + p["u"], "description": p["desc"], "dateModified": TODAY, "publisher": ORG},
+        thing,
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(x)}} for q, x in p["faq"]]}]}
+
+
+def page(p):
+    acc = p.get("acc", "201 168 106")
+    out, prev = [hero(p), switch(p)], COL["night"]
+    for kind, b in p["body"]:
+        fn, bg = BLOCK[kind]
+        bg = b.get("bg", bg)
+        c = COL[bg]
+        out.append(f'<section class="h-sec s-pad s-{bg}" data-bg="{c}"{" data-light=1" if bg == "paper" else ""} style="--from:{prev}"{f""" id="{b["id"]}" """ if b.get("id") else ""}><div class="s-in">{fn(b, p)}</div></section>')
+        prev = c
+    qa = "".join(f'<details class="h-qa h-rv"{" open" if i == 0 else ""}><summary>{t(q)}</summary><p>{t(x)}</p></details>' for i, (q, x) in enumerate(p["faq"]))
+    out.append(f'<section class="h-sec h-flow h-faq" id="faq" data-bg="#121a22" style="--from:{prev}"><div class="h-wrap h-narrow"><div class="h-rv"><h2 class="h-h2">{t(p.get("faqh", "Questions people ask first"))}</h2></div><div class="h-qas">{qa}</div></div></section>')
+    out.append(dig(p, COL["slate"]))
+    c = p["close"]
+    out.append(f'<section class="h-sec h-close" id="start" data-bg="#C9A86A" data-light="1" style="--from:#0B0906"><div class="h-wrap" style="padding-top:clamp(120px,15vh,170px);padding-bottom:clamp(90px,12vh,130px)"><div class="s-end-in h-rv"><h2 class="h-h2">{t(c["h"])}</h2><p class="s-lede">{t(c["p"])}</p>{cta(p)}</div></div></section>')
+    body = "\n".join(x for x in out if x)
+    return shell(p["title"], p["desc"], p["u"], f'<div style="--ac:{acc}">{body}</div>', ld(p), p.get("trade", ""))
+
+
+def hub(f):
+    n, title, h1, lede, prod, _ = HUBS[f]
+    ps = [q for q in PAGES.values() if q["folder"] == f]
+    li = "".join(f'<li><a href="{q["u"]}"><span>{t(q["nav"])}<small>{t(q["hub"])}</small></span></a></li>' for q in ps)
+    half = (len(ps) + 1) // 2
+    items = re.findall(r"<li>.*?</li>", li, re.S)
+    others = "".join(f'<li><a href="/{x}/">{HUBS[x][0]}</a></li>' for x in HUBS if x != f and any(q["folder"] == x for q in PAGES.values()))
+    p = {"want": "website" if f in ("web-design", "guides") else "crm,phone" if f in ("answering", "business-phone") else "crm"}
+    body = f'''<section class="s-hero" data-bg="#0B0906"><div class="s-in"><ol class="s-crumb" aria-label="Where you are"><li><a href="/">Top Shelf</a></li><li aria-current="page">{n}</li></ol><h1 class="s-h1">{h1}</h1><p class="s-hl">{lede}</p>{cta(p)}</div></section>
+<section class="h-sec s-dig hub" data-bg="#0B0906" style="padding:20px 0 90px"><div class="s-in"><div class="g" style="margin-top:0"><ul>{"".join(items[:half])}</ul><ul>{"".join(items[half:])}</ul></div></div></section>
+<section class="h-sec s-pad s-dig s-slate" data-bg="#121a22"><div class="s-in"><h2 class="h-h2">Or start somewhere else</h2><div class="g"><div><h3>By subject</h3><ul>{others}</ul></div><div><h3>Products</h3><ul>{"".join(f'<li><a href="{m}">{MAIN[m]}</a></li>' for m in ("/crm.html", "/websites.html", "/phone.html", "/ledgerpro.html"))}</ul></div><div><h3>Before you decide</h3><ul>{"".join(f'<li><a href="{m}">{MAIN[m]}</a></li>' for m in ("/pricing.html", "/industries.html", "/faq.html", "/contact.html"))}</ul></div></div></div></section>'''
+    data = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": n, "item": f"{SITE}/{f}/"}]},
+            {"@type": "CollectionPage", "name": title, "url": f"{SITE}/{f}/", "publisher": ORG, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + q["u"], "name": plain(q["nav"])} for i, q in enumerate(ps)]}}]}
+    return shell(title, lede, f"/{f}/", body, data)
+
+
+def main():
+    done = []
+    for f in HUBS:
+        d = ROOT / f
+        if not any(q["folder"] == f for q in PAGES.values()):
+            continue
+        d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(hub(f), encoding="utf-8", newline="\n")
+        done.append(f"/{f}/")
+    for u, p in PAGES.items():
+        (ROOT / (u[1:] + ".html")).write_text(page(p), encoding="utf-8", newline="\n")
+        done.append(u)
+    left = [f"/{f}/{x.stem}" for f in HUBS for x in sorted((ROOT / f).glob("*.html")) if x.stem != "index" and f"/{f}/{x.stem}" not in PAGES]
+    if left:
+        print("files here that are not part of this build, so do not publish this folder as it is:", left)
+    if BAD:
+        sys.exit(f"links to pages that don't exist: {sorted(set(BAD))}")
+    if LIVE:
+        sm = ROOT / "sitemap.xml"
+        s = re.sub(r"  <!-- search pages -->.*?<!-- /search pages -->\n", "", sm.read_text(encoding="utf-8"), flags=re.S)
+        rows_ = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n" for u in done)
+        sm.write_text(s.replace("</urlset>", f"  <!-- search pages -->\n{rows_}  <!-- /search pages -->\n</urlset>"), encoding="utf-8")
+        lt = ROOT / "llms.txt"
+        s = re.sub(r"\n## Search pages\n.*", "", lt.read_text(encoding="utf-8"), flags=re.S).rstrip("\n")
+        lt.write_text(s + "\n\n## Search pages\n\n" + "".join(f"- [{plain(PAGES[u]['title'])}]({SITE}{u}): {PAGES[u]['desc']}\n" for u in PAGES), encoding="utf-8")
+    print(f"{len(PAGES)} pages and {len(done) - len(PAGES)} hubs" + (" for go-live" if LIVE else " for preview"))
+
+
+if __name__ == "__main__":
+    main()

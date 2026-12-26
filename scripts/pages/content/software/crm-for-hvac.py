@@ -1,0 +1,46 @@
+P = dict(
+ trade="hvac", acc="255 138 91", want="crm", nav="CRM for HVAC",
+ hub="Every system, visit and call for a customer on one screen, plus tune-up reminders that send themselves.",
+ title="CRM for HVAC Companies, $99 a Month | Top Shelf",
+ desc="An HVAC CRM that keeps the system, the filter size and every visit on the customer's record. $99 a month for up to 10 people. Click through a working sample.",
+ hero=dict(kind="app", biz="hvac", tab="Today",
+  h1="The HVAC CRM that remembers every system you've touched.",
+  lede="Open a customer and see what they have, when you were last there and what you quoted. Tune-up reminders and estimate follow-ups go out without anyone in the office sending them.",
+  price="**$99 a month** for up to 10 people. That covers the office and every tech."),
+ body=[
+  ("story", dict(biz="hvac", h="Follow one no-heat call through the CRM.", lede="Pick a step and the sample moves with you.", steps=[
+    ("The call comes in overnight", "A homeowner calls at 9:47 PM because the heat pump is blowing cold air. The message is in the Inbox with the brand, the age and how long it's been out.", "Inbox"),
+    ("Dana finds an opening", "The schedule shows each tech in a column. Andre has room after his noon call, so the visit goes there and he sees it on his phone.", "Schedule"),
+    ("Andre reads the history in the driveway", "The record shows the system, the filter size and the last visit. He knows what he's walking up to before he knocks.", "Customers"),
+    ("She gets two prices by text", "Repair or replace, each with its own total. She approves one from her phone, and if she waits, the follow-up goes out two days later.", "Estimates"),
+    ("The invoice is paid by the time he leaves", "It goes out by text and she pays by card. Anything unpaid gets a reminder on its own.", "Invoices")])),
+  ("answer", dict(h="What does a CRM do for an HVAC company?", ps=[
+    "It keeps one record per customer and ties everything to it: the equipment, the visits, the calls and texts, the estimates and the money. When the phone rings in July, whoever answers can see it's a 2017 heat pump that got a capacitor last August.",
+    "Without one, that history lives in a tech's memory, a paper folder and somebody's text messages. It works until that person is on a roof.",
+    "## The part that pays for it",
+    "HVAC has two rushes and two slow stretches a year. A CRM helps most in the slow ones. Everyone you've worked for is on a list you can text in March and September, before the first hot week and the first freeze, when you want the calendar full."],
+   box=dict(h="On each customer's record", li=["System type, brand and install year", "Filter size and thermostat", "Every visit, with who went", "Estimates sent, and which option they picked", "Calls, texts and voicemails", "What they've paid and what they owe"]))),
+  ("texts", dict(who="Northpoint Air", h="What your customer sees on their phone.", lede="You write the wording once. The CRM fills in the name, the tech and the time.", msgs=[
+    ("wh", "Tuesday, 6:00 PM"), ("us", "Hi Joan, this is Northpoint Air. Andre will be there tomorrow between 7:30 and 9:00 for the furnace. Reply C to confirm."), ("me", "C"),
+    ("wh", "Wednesday"), ("us", "Andre is on the way, about 20 minutes out."), ("us", "Your estimate has two options. **View and approve**"), ("me", "Went with the repair, thank you"),
+    ("us", "All done. **View and pay your invoice**"), ("wh", "October"), ("us", "Hi Joan, it's time for your fall tune-up. **Pick a day**")],
+    list=["Reminders cut down on nobody-home trips, which hurt most when you drive 40 minutes between calls.", "The on-my-way text goes out when the tech taps one button.", "The tune-up text can go out six months after the last visit, or any date you choose."])),
+  ("rows", dict(h="Set up around how HVAC shops work.", lede="We change the layout and screens to fit you. It's still $99 a month.", rows=[
+    ("Tune-up lists that rebuild themselves", "Pull everyone whose last visit was over five months ago and text them all at once, or let the reminder run year round."),
+    ("Repair or replace, side by side", "Put both options in one estimate. The customer picks, and you can see when they opened it."),
+    ("Two-day installs next to 40-minute calls", "A change-out can fill a crew's column while your service techs keep moving through theirs. More on that on the [[/software/hvac-dispatch-software|dispatch page]]."),
+    ("Techs see their own jobs", "You choose who sees prices, who can take a card and who can change the schedule."),
+    ("Calls in the same app", "Add a [[/answering/hvac-answering-service|phone line that answers when you can't]] and every call lands on the customer's record."),
+    ("Your list comes over with you", "Send us the spreadsheet or an export from what you use now. We load it for free.")])),
+  ("calc", dict(h="What it costs for your shop.", lede="You pay by team size, so adding a tech in May doesn't change the bill until you pass 10 people.", people=6)),
+ ],
+ faq=[
+  ("How much does an HVAC CRM cost?", "Top Shelf is $99 a month for 1 to 10 people and $199 a month for 11 to 25. There's no setup fee and no contract. Many other CRMs charge for each user, so ask for the total for your whole crew before you compare."),
+  ("Is it too much for a two-truck shop?", "Two trucks is where it helps early, because the owner is usually the one doing the office work at night. You can run just the customer list, the schedule and texted invoices, and turn on the rest later."),
+  ("Can it track equipment and filter sizes?", "Yes. We set up fields on the customer's record for the system, the brand, the install year, the filter size and anything else your techs ask for."),
+  ("Will it send tune-up reminders by itself?", "Yes. You choose when they go out, such as six months after the last visit, and what they say."),
+  ("Does it work with QuickBooks?", "No, there's no QuickBooks sync. If you want the books handled next to the CRM, [[/ledgerpro.html|LedgerPro]] is $50 a month extra."),
+  ("What happens to our customer list if we leave?", "You export it for free and take it with you. We ask for 30 days' notice."),
+  ("Can my techs use it on their phones?", "Yes. It works on a phone, a tablet or a computer, and the sample at the top of this page shows both.")],
+ more=["/software/hvac-software", "/software/hvac-dispatch-software", "/software/hvac-invoice-software", "/answering/hvac-answering-service", "/web-design/hvac-web-design", "/alternatives/housecall-pro-vs-servicetitan"],
+ close=dict(h="See it with your own trucks on the schedule.", p="Tell us how many techs you run. We call you, walk through it, and send you a demo set up for HVAC."))
