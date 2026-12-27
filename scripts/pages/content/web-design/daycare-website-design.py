@@ -32,7 +32,7 @@ P = dict(
     ("The tour", "Send her the plan the day before: who she'll meet, how long it takes and that nap is at 12:30. Print the same thing on the site for the ones who just show up."),
     ("Enrollment", "Afterward she gets one link, to your enrollment packet or the child care software you use. Forms with health details and pickup lists belong there. The website only points to them.")])),
   ("story", dict(site="daycare", h="How do you reassure someone at the door?", bg="brown", lede="“We love children” is on every daycare page. How you settle a crying two-year-old at 8 AM isn't, so write that down. Then show her the rest.", steps=[
-    ("Show the room with nobody posing", "The yard, the reading corner, the coat hooks at knee height. Kneel down and take yours from a toddler's height. You won't see one child's face on this sample, and that's on purpose.", "[data-sec=work]"),
+    ("Show the room with nobody posing", "The yard, the reading corner, the coat hooks at a child's height. Kneel down and take yours from a toddler's height. No child is facing the camera on this sample, and that's on purpose.", "[data-sec=work]"),
     ("Tell the new ones what to bring", "Shot records, a labeled cup, extra clothes and where to pull in at 7:40. It saves you the same phone call every August.", "[data-sec=area]"),
     ("A form that asks one good thing", "Her name, her phone, how old the child is and when care would start. That's enough to call her back and offer two tour times.", "[data-sec=form]")])),
   ("answer", dict(h="What should a daycare keep off its website?", ps=[
