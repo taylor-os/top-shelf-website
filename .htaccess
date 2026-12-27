@@ -46,6 +46,9 @@ RedirectMatch 301 ^/.+-review\.html$ /
   # Clean URL for the booking page: /booking serves booking.html.
   RewriteRule ^booking/?$ booking.html [L]
 
+  # Main pages typed without the ending: /contact goes to /contact.html.
+  RewriteRule ^(compare|contact|crm|faq|industries|ledgerpro|phone|pricing|privacy|terms|websites)/?$ /$1.html [R=301,L]
+
   # Search pages: /software/crm-for-hvac serves software/crm-for-hvac.html.
   RewriteRule ^(software|answering|web-design|alternatives|business-phone|features|guides|templates|bookkeeping)/([a-z0-9-]+)/?$ $1/$2.html [L]
 </IfModule>
