@@ -471,3 +471,4 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
 @media (max-width:1024px){.hero__scroll{display:none}}
 .quote__who .quote__avatar{color:var(--amber-300);font-size:1rem}
 @media (max-width:1080px){.nav,.header__phone{display:none}.nav-toggle{display:flex}.quotes{grid-template-columns:1fr}}
+@media (max-height:900px){.hero__scroll{display:none}} /* it sat on the hours */

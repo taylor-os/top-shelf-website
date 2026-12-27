@@ -352,3 +352,7 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 
 /* Designer review, December 26 */
 .hero__rating{padding:.5rem .85rem;border-radius:14px;background:rgba(255,253,249,.9);color:#2b2226}
+/* price lists: one column until there is room for two, and nothing stays put over them */
+@media (min-width:1025px){[data-stick]{position:sticky;top:7rem}}
+@media (max-width:1024px){.split:has(>.menu){grid-template-columns:1fr}}
+.drawer:not(.open){box-shadow:none} /* its shadow showed along the right edge while closed */

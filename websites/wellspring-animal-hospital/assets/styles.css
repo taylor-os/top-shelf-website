@@ -333,3 +333,4 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 /* phones: the photo first, with the dog in it, then the words on plain cream */
 @media (max-width:760px){.hero{min-height:0;padding-block:calc(72px + 74vw) 2.2rem;align-items:flex-start}.hero__media{top:72px;bottom:auto;height:70vw;overflow:hidden}.hero__media img{height:100%;object-position:58% 50%;transform:none!important}.hero__media::after{background:linear-gradient(180deg,transparent 82%,var(--cream,#FBF8F3) 100%)}.hero__ey{margin-bottom:.9rem}.hero p{margin-top:.9rem}.hero__actions{margin-top:1.4rem}}
 .drawer:not(.open){box-shadow:none} /* its shadow showed along the right edge while closed */
+@media (max-width:760px){.hero__scroll{display:none}.pagehero::before{background:linear-gradient(180deg,rgba(251,248,243,.86),rgba(251,248,243,.8))}.pagehero p,.pagehero .breadcrumb{color:#3a3438}}

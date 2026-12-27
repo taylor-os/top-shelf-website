@@ -350,3 +350,5 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 
 /* Designer review, December 26 */
 @media (max-width:1024px){.hero__scroll{display:none}}
+.gallery figure{margin:0}
+.drawer:not(.open){box-shadow:none} /* its shadow showed along the right edge while closed */
