@@ -1,5 +1,5 @@
 P = dict(
- acc="246 190 112", want="website", nav="Daycare website design",
+ acc="246 190 112", want="website", nav="Daycare website design", hold=True,  # no child care picture yet
  hub="The six things parents check before a tour, what Texas already shows them about you, and what to leave off.",
  title="Daycare Website Design Built Around the Tour, $499 | Top Shelf",
  desc="Daycare website design for $499, one time. What parents check before they visit, how your Texas inspection record fits in, and what a tour request form should ask.",

@@ -37,7 +37,7 @@ P = dict(
  ],
  faqh="HVAC owners ask us",
  faq=[
-  ("How much does a HVAC website cost?", "Ours costs $499 once, for a custom design and a contact form. Hosting and your web address are paid directly to those companies. If an agency quotes you a monthly number, ask how much of it is the website and how much is advertising. Our [[/guides/how-much-does-a-website-cost|cost guide]] helps with that."),
+  ("How much does an HVAC website cost?", "Ours costs $499 once, for a custom design and a contact form. Hosting and your web address are paid directly to those companies. If an agency quotes you a monthly number, ask how much of it is the website and how much is advertising. Our [[/guides/how-much-does-a-website-cost|cost guide]] helps with that."),
   ("Can I change the site when the season changes?", "Plan for it. Tell us about your spring and fall offers on the call, and we'll go over how to switch them. Ask us on the call how changes work after launch."),
   ("Can customers schedule a tune-up on the website?", "They send a request with the weeks that suit them, and your office picks the day. That keeps a tune-up from landing on the first 100-degree afternoon."),
   ("Should I list my tune-up price?", "Yes, if it's a flat price. It's the easiest thing on your list to compare, and the shops that hide it lose the people who only wanted to know. Say what's included, and whether a second system costs less."),

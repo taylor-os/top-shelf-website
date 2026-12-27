@@ -250,7 +250,7 @@ def story(b, p):
     li = "".join(f'<li data-{"sel" if demo == "site" else "tab"}="{a(s[2])}"{f' data-dy="{LOWER[b["site"], s[2]]}"' if (b.get("site"), s[2]) in LOWER else ""}><button type="button" aria-expanded="false">{t(s[0])}</button><div><div class="s-sb"><p>{t(s[1])}</p>{pic(s)}</div></div><i aria-hidden="true"></i></li>' for s in b["steps"])
     dev = site(b["site"]) if demo == "site" else app(b["biz"])
     attr = 'data-demo="site"' if demo == "site" else f'data-demo="app" data-biz="{b["biz"]}" data-tab="{a(b["steps"][0][2])}"'
-    full = f'. <a href="{SAMPLES[b["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a>' if demo == "site" else ""
+    full = f'{"" if name.endswith(".") else "."} <a href="{SAMPLES[b["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a>' if demo == "site" else ""
     line = '<p class="s-note">Calls and texts in this sample use the phone line, $99 a month more.</p>' if demo == "app" and not p.get("phone") and any(s[2] in ("Inbox", "Automations") for s in b["steps"]) else ""
     return f'<div class="s-story" {attr}>{top(b)}<div class="s-g"><ol class="s-steps">{li}</ol><div class="s-stage">{dev}<p class="s-cap">Sample {"website" if demo == "site" else "CRM"}, {t(name)}{full}</p></div></div>{line}</div>'
 

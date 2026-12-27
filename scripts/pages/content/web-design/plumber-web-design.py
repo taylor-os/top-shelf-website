@@ -4,7 +4,7 @@ P = dict(
  title="Plumber Web Design With Your Prices on It | Top Shelf",
  desc="Plumber web design for $499, one time. Show your call-out fee, your water heater work and real job photos, with a leak form that works at 10 PM.",
  hero=dict(kind="site", site="plumber",
-  h1="Plumber web design for the wet-sock phone call.",
+  h1="Plumber web design for the wet-sock phone call.",
   lede="There's water on the kitchen floor and somebody is holding a towel in one hand and a phone in the other. Your number has to be the easiest thing on the screen to hit.",
   price="**$499 one time.** You own the site and pay no monthly fee to us. Hosting goes on your own account."),
  body=[

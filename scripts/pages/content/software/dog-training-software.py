@@ -19,7 +19,7 @@ P = dict(
          ["Pick it if", "People book and pay by the visit", "You sell programs with paperwork", "You want calls, texts and follow-up in one place, set up for you"]],
    note="Read December 26, 2026, at monthly prices before card fees. Our phone line is $99 more. Top Shelf is our product.",
    src=[("Square Appointments pricing", "https://squareup.com/us/en/appointments/pricing"), ("Dubsado pricing", "https://www.dubsado.com/pricing"), ("Dubsado plan facts", "https://www.dubsado.com/llm-info")])),
-  ("story", dict(biz="pets", h="Gia's Tuesday: Scout, Juno, Gus.", lede="Maple & Mutt is made up. Follow the trainer's column and ignore the haircuts.", steps=[
+  ("story", dict(biz="pets", h="Gia's Tuesday: Scout, Juno, Gus.", lede="Maple & Mutt is made up. Follow Gia's lessons and ignore the haircuts.", steps=[
     ("Two houses, then the shop", "Scout's puppy lesson at home is 8:30. Juno works on the leash at 10:30. Gus comes to the shop at 1:00. The empty space between Juno and Gus is driving and lunch.", "Schedule"),
     ("Who she's about to meet at the door", "Scout is a 5-month-old Mini Aussie, sweet and shy with men. If Dad answers, Gia already knows to have him sit down and look away.", "Customers", "open"),
     ("Kofi hasn't said yes to six", "Juno's owner has a price for 6 lessons at home, $480. That's $80 a lesson. It went out Monday, and he can approve it from a link. Gia can ask him at the door today. If he hasn't said yes by the third day, one follow-up goes out by itself.", "Estimates", "Waiting on customers"),

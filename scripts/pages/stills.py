@@ -104,7 +104,7 @@ def main():
                 g.evaluate(VIEW, [key, sel, "".join(view)])
             elif sel:
                 if name in PART:
-                    g.evaluate("s=>{document.querySelector(s).previousElementSibling.style.visibility='hidden'}", PART[name])
+                    g.evaluate("s=>{const e=document.querySelector(s);e.style.visibility='';e.previousElementSibling.style.visibility='hidden'}", PART[name])
                 if "/sp/" in src and not g.evaluate("!!window._bar"):
                     g.add_style_tag(content=BAR)
                     g.evaluate("window._bar=1")

@@ -13,7 +13,7 @@ P = dict(
     dict(us=True, h="The board, the clients and the bills", price="$99 a month", p="Every inquiry with a date, a next step and a name on it. Past clients you can look up by family. Invoices with a pay link. One price for one shooter or ten people."),
     dict(us=True, h="With a phone that gets answered", price="$198 a month", p="Adds texting from the studio's number and an AI receptionist. A bride's mother calls during the ceremony, and you come out to a name, a number and what she wanted."),
     dict(us=True, h="Setup, done for you", price="$0", p="We build your six stages in your words, add the fields for date, location and family list, and load the people you've already photographed.")])),
-  ("table", dict(h="From “are you free June 12?” to a booked shoot.", lede="Six stages on a board. We build it with your words, and a task goes with each one so the card doesn't sit there.", bg="slate",
+  ("table", dict(h="From “are you free June 12?” to a booked shoot.", lede="Six stages on a board. We build it with your words, and a task goes with each one so the card doesn't sit there.", bg="slate",
    cols=["What you're waiting for", "What to do about it"],
    rows=[["New inquiry", "You", "Answer today. If you're shooting, a text we set up with you can go out when the form comes in"],
          ["Date checked", "You", "Yes, no, or “I have an associate free”"],

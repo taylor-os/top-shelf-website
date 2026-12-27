@@ -29,7 +29,7 @@ P = dict(
          ["Reviews Manager", "$99", "$767"],
          ["CRM Essentials, for follow-up", "$349", "$1,116"],
          ["Card reader", "$10", "$1,126"],
-         ["Once, at the start", "$500 for data, $299 for the reader", "$799"]],
+         ["Once, at the start", "$500 for data, $299 for the reader", "$799, once"]],
    note="Read December 26, 2026. You may not need any of these. Texting and email are already in the plan, so try those for a month before you add CRM Essentials.",
    src=[("Shopmonkey add-ons", "https://www.shopmonkey.io/pricing"), ("Concierge", "https://www.shopmonkey.io/product/automotive-marketing/concierge")])),
   ("answer", dict(h="What are some alternatives to Shopmonkey?", ps=[

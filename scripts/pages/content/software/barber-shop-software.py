@@ -24,7 +24,7 @@ P = dict(
     ("He doesn't have to stand there", "The line is in order and everyone can stop asking you “how long?” with clippers running. He goes for tacos."),
     ("His phone tells him to come back", "“You're almost up.” That text needs the phone line. Without it, the line still works and you call the name out like always.")])),
   ("story", dict(biz="salon-spa", h="Picture your chairs in these columns.", lede="Lumen Wellness is a made-up salon, so there's a lot of highlights. The barbershop setup adds the walk-in line, and we'll show you that one on your demo.", steps=[
-    ("One column, one chair", "Jade has an hour open at 1:30. In your shop a regular could take it from the booking page tonight, or you could keep it back for the line.", "Calendar"),
+    ("One column, one chair", "On a computer you'd see Jade has an hour open at 1:30. In your shop a regular could take it from the booking page tonight, or you could keep it back for the line.", "Calendar"),
     ("The tip happens at the register", "The buttons say 18%, 20% and 25%, or he types his own. Card reader, saved card or cash, and the tip goes down under the right barber.", "Checkout"),
     ("Who's overdue for a cleanup", "Two people on this list say due back. For you that's the guy who comes every three weeks and hasn't since last month.", "Clients")])),
   ("answer", dict(h="Appointments or walk-ins?", ps=[
