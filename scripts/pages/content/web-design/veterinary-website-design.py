@@ -12,7 +12,7 @@ P = dict(
     "**“We're closed. This animal hospital is open now,”** followed by its name, its address and a phone number that dials when it's tapped. Put it at the top of every page. On a lot of clinic sites it's in the last paragraph of Contact, if it's there at all.",
     "Under that, say when you open and how to leave a message. Leave out advice about symptoms unless one of your doctors wrote it and signed off on it. A web page can't look at a dog, and neither can the people who built the page.",
     "## They'll call you anyway",
-    "You're the number they know. A recording can send them to the night hospital. If you'd also like a message taken, our [[/answering/veterinary-answering-service|veterinary answering service]] is an AI that says it's an AI, writes down who called and why, and alerts the person you picked. It won't give advice about an animal."],
+    "You're the number they know. A recording can send them to the night hospital. If you'd also like a message taken, our [[/answering/veterinary-answering-service|phone line]] has an AI that says it's an AI, writes down who called and why, and alerts the person you picked. It won't give advice about an animal."],
    box=dict(h="Top of the page, every page", li=["Open or closed, with today's hours", "The night hospital, one tap to call", "A pet poison line, if your doctors want one there", "Your own number", "“Yes, we're taking new clients” (or not)"]))),
   ("story", dict(site="vet", h="Meet Wellspring, a clinic we invented.", lede="The ratings and family quotes on it are made up as well. On yours, only real ones go in.", steps=[
     ("The pet comes before the building", "A dog, a calm pair of hands and “Gentle care.” Your sign and your parking lot can wait until they've decided to come.", ".hero"),
@@ -36,7 +36,7 @@ P = dict(
     ("wh", "Monday, 10:15 AM"), ("us", "Hi Joanna, it's Callie at Wellspring. Hazel's dental is next Thursday and I see Tofu is due for a yearly visit. Want to bring both?"), ("me", "Can Tofu come at drop-off? He hates the car, once is plenty"),
     ("us", "Yes. Bring them both at 7:45. Tofu can wait in the cat room."), ("me", "You're the best. Does he need anything first?"), ("us", "I'll ask Dr. Cho and text you back this afternoon."),
     ("wh", "Thursday, 3:40 PM"), ("us", "Both are ready to go home. Would you leave us an honest review? **Review us on Google**")],
-    list=["Callie typed that first text herself, from the clinic's own number.", "The medical question went to a doctor. The CRM holds names, pets, times and messages.", "There's no ready-made vet version. We'd [[/features/custom-crm|set the CRM up around your clinic]] at the regular $99 a month."])),
+    list=["Callie typed that first text herself, from the clinic's own number.", "The medical question went to a doctor. The CRM holds names, pets, times and messages.", "There's no ready-made vet version, so we set one up around your clinic at the regular $99 a month. [[/software/veterinary-crm|Click through a sample]]."])),
   ("rows", dict(h="A new client's questions, before the first visit.", lede="Give these a page called “New here?” and your front desk will answer them less often.", rows=[
     ("Do I have to bring records?", "Say you'll ask the last clinic for them, and what you need from the owner to do it."),
     ("How do I get the cat in the box?", "Two sentences and a photo. It's the most shared thing a clinic can write."),
@@ -52,5 +52,5 @@ P = dict(
   ("Are there rules about what a Texas vet can advertise?", "Yes, the state veterinary board has them. Be careful with the word specialist in particular, and check with the board before you list a credential."),
   ("Should boarding and grooming be on the same site?", "Same site, own page. Say which shots you require to board, because that's the question that brings those people to you."),
   ("Will the site connect to our practice software?", "It can link to the pages your software gives clients, like forms, refills or bill pay. It doesn't read or write anything inside it.")],
- more=["/answering/veterinary-answering-service", "/web-design/medical-web-design", "/web-design/dental-web-design", "/business-phone/after-hours-answering-service", "/features/custom-crm", "/business-phone/two-way-texting"],
+ more=["/answering/veterinary-answering-service", "/web-design/medical-web-design", "/web-design/dental-web-design", "/business-phone/after-hours-answering-service", "/software/veterinary-crm", "/features/custom-crm", "/business-phone/two-way-texting"],
  close=dict(h="Where do you send people at night?", p="Bring that hospital's name and number to the call. It's the first thing we'll put on the page."))

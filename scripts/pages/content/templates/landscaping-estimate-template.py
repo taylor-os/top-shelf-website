@@ -77,7 +77,7 @@ P = dict(
         ("Should I show how many yards of mulch I'm bringing?", "Yes. It lets them compare you fairly with a cheaper bid that's an inch deep. Give the depth as well, since yards mean nothing to most homeowners."),
         ("How much deposit should I ask for?", "Enough to cover plants and stone you can't return. Some states limit deposits on home projects, so check yours. The sample asks for half, and half is only our example."),
         ("Does the CRM schedule weekly mowing for me?", "It bills a mowing plan every month on its own. Your office books the visits and puts the stops in order, because visits don't repeat by themselves and there's no route map. That works well for a few dozen lawns plus bed and stone work. See [[/features/job-management-software|how jobs and visits work]]."),
-        ("Who answers while I'm on the mower?", "That's the other half of losing bids. The [[/answering/landscaping-answering-service|landscaping answering service]] takes the message, gate width and all, and it's $198 a month with the CRM included."),
+        ("Who answers while I'm on the mower?", "That's the other half of losing bids. The AI on [[/answering/landscaping-answering-service|our phone line]] takes the message, gate width and all, and it's $198 a month with the CRM included."),
     ],
     more=["/answering/landscaping-answering-service", "/web-design/landscaping-web-design", "/features/job-management-software", "/features/quoting-software", "/templates/contractor-estimate-template", "/features/crm-with-invoicing"],
     dig="More for yard crews",

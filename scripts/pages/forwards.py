@@ -7,6 +7,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 W, A, S = "web-design/", "answering/", "software/"
 TRADE = {  # words in the old address: (software pages, answering pages, website pages), best first; the first one that is live wins
+    r"immigration": ([S + "immigration-crm", S + "law-firm-crm"], [A + "law-firm-answering-service"], [W + "law-firm-web-design"]),
+    r"nail-salon": ([S + "nail-salon-software"], [A + "salon-answering-service"], [W + "salon-website-design"]),
+    r"-movers|mover-|moving-company": ([S + "moving-company-crm"], [], []),
+    r"painter|painting": ([S + "painting-contractor-software"], [], []),
+    r"flooring": ([S + "flooring-software"], [], []),
+    r"mobile-mechanic": ([S + "mobile-mechanic-software"], [], []),
+    r"junk-removal": ([S + "junk-removal-software"], [], [W + "junk-removal-website-design"]),
+    r"pressure-washing": ([S + "pressure-washing-software"], [], []),
+    r"window-cleaning": ([S + "window-cleaning-crm"], [], []),
+    r"house-cleaning|cleaning-business": ([S + "cleaning-business-software"], [], []),
     r"hvac": ([S + "crm-for-hvac"], [A + "hvac-answering-service"], [W + "hvac-web-design"]),
     r"plumb": ([S + "plumbing-crm"], [A + "answering-service-for-plumbers"], [W + "plumber-web-design"]),
     r"electrici": ([S + "crm-for-electrician"], [A + "electrician-answering-service"], [W + "electrician-web-design"]),
@@ -46,7 +56,7 @@ TRADE = {  # words in the old address: (software pages, answering pages, website
     r"therapist": ([], [], [W + "web-design-for-therapists"]),
 }
 V = "alternatives/"
-ONE = {"/gohighlevel-alternative.html": [V + "gohighlevel-alternative"], "/housecall-pro-alternative.html": [V + "housecall-pro-alternative", V + "housecall-pro-vs-jobber"], "/jobber-alternative.html": [V + "jobber-alternative", V + "housecall-pro-vs-jobber"], "/servicetitan-alternative.html": [V + "servicetitan-alternative"], "/birdeye-alternative.html": [V + "birdeye-alternative"], "/podium-alternative.html": [V + "podium-alternative"], "/vagaro-alternative.html": [V + "vagaro-alternatives", V + "vagaro-vs-glossgenius"], "/how-do-property-managers-get-more-doors.html": ["guides/how-to-get-more-property-management-doors"]}
+ONE = {"/auto-repair-shop-website-cost.html": ["guides/auto-repair-shop-website-cost"], "/gohighlevel-alternative.html": [V + "gohighlevel-alternative"], "/housecall-pro-alternative.html": [V + "housecall-pro-alternative", V + "housecall-pro-vs-jobber"], "/jobber-alternative.html": [V + "jobber-alternative", V + "housecall-pro-vs-jobber"], "/servicetitan-alternative.html": [V + "servicetitan-alternative"], "/birdeye-alternative.html": [V + "birdeye-alternative"], "/podium-alternative.html": [V + "podium-alternative"], "/vagaro-alternative.html": [V + "vagaro-alternatives", V + "vagaro-vs-glossgenius"], "/how-do-property-managers-get-more-doors.html": ["guides/how-to-get-more-property-management-doors"]}
 
 
 def targets(old):
