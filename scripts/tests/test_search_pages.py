@@ -60,3 +60,12 @@ def test_every_page_is_linked_from_three_others():
             inb.setdefault(u, set()).add(f)
     few = [str(f.relative_to(ROOT)) for f in PAGES if f.stem != "index" and len(inb.get("/" + str(f.relative_to(ROOT)).replace("\\", "/")[:-5], ())) < 4]
     assert not few
+
+
+def test_home_headline_is_in_the_page():
+    """The hero is drawn by a script; the same words must also be in the html, once."""
+    s = (ROOT / "index.html").read_text(encoding="utf-8")
+    intro = json.JSONDecoder().raw_decode(s[s.index("window.HERO=") + 12:])[0]["intro"]
+    said = s[s.index('class="vt-said"'):].split("</section>")[0]
+    assert s.count("<h1") == 1
+    assert all(intro[k] in said for k in ("h1", "price", "lede"))

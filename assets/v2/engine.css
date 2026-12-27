@@ -10,6 +10,8 @@ a{color:inherit}
 .hd .call{font-size:15px;text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:9px 16px;opacity:.9}
 
 .vt{position:relative;min-height:100svh;background:#0B0906}
+/* the headline in plain words, for search engines and browsers without scripts; engine.js swaps it for the stage */
+.vt-said{padding:30svh 6vw 0;max-width:900px;color:#F3EDE1;font:400 19px/1.5 "DM Sans",system-ui,sans-serif}.vt-said h1{font-size:clamp(36px,5vw,56px);line-height:1.05;margin:0}@media not (scripting:none){.vt-said{opacity:0}}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 /* phones: when the address bar slides away the screen gets taller than the stage, so the backdrop runs on under it; .vt trims it at the end */
 @supports (height:100lvh) and (overflow:clip){@media (pointer:coarse){.vt{overflow:clip}.stage{overflow:visible}.stage>.bg,.stage>.bgs,.stage>.grain{bottom:calc(100svh - 100lvh - 60px)}}}

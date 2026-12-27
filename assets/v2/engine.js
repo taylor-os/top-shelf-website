@@ -2,7 +2,7 @@
 (function(){
 const C=window.HERO, N=C.chapters.length, mob=()=>innerWidth<=760;
 const $=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
-const vt=document.querySelector('.vt'), st=$('div','stage');vt.appendChild(st);
+const vt=document.querySelector('.vt'), st=$('div','stage');vt.replaceChildren(st); // the plain words in the page (.vt-said) give way to the same words on the stage
 // SC: how much page scroll one chapter takes, in screens (1 = a full screen each)
 const SC=C.sc||1;vt.style.height=`calc(${(N+(C.rv?1.55:1.2))*SC+1}*100svh)`;
 // backgrounds
