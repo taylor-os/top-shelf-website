@@ -1,11 +1,11 @@
 P = dict(
- acc="246 190 112", want="website", nav="Daycare website design", hold=True,  # no child care picture yet
+ acc="246 190 112", want="website", nav="Daycare website design",
  hub="The six things parents check before a tour, what Texas already shows them about you, and what to leave off.",
  title="Daycare Website Design Built Around the Tour, $499 | Top Shelf",
  desc="Daycare website design for $499, one time. What parents check before they visit, how your Texas inspection record fits in, and what a tour request form should ask.",
- hero=dict(kind="site", site="medical",
+ hero=dict(kind="site", site="daycare",
   h1="Daycare website design for a parent touring three places.",
-  lede="She goes back to work in seven weeks. She's looking at your site at 11 PM with a baby asleep on her, and she'll visit three places at most. (The sample up here is a family clinic, written for the same worried parent.)",
+  lede="She goes back to work in seven weeks. She's looking at your site at 11 PM with a baby asleep on her, and she'll visit three places at most.",
   price="**$499, one time.** You own it. Hosting is paid to the host, and nothing goes to us monthly for the site."),
  body=[
   ("rows", dict(h="Six things she checks before booking a tour.", bg="blue", lede="Miss one and she'll guess, or call the place that answered it.", rows=[
@@ -23,20 +23,18 @@ P = dict(
          ["**The parent board**", "A licensed center has to post its license, latest inspection, activity plans, daily menu and staff list where parents can see them", "This week's menu and a sample activity plan. You've written them already"]],
    note="Read December 26, 2026. This is about licensed centers in Texas and it isn't legal advice. A home has its own standards, so check with Child Care Regulation.",
    src=[("Texas HHS: child care search guide", "https://www.hhs.texas.gov/sites/default/files/documents/tx-child-care-website-search-guide.pdf"), ("Texas HHS: exploring day care", "https://www.hhs.texas.gov/services/safety/child-care/exploring-day-care"), ("Texas HHS: center standards", "https://www.hhs.texas.gov/sites/default/files/documents/doing-business-with-hhs/provider-portal/protective-services/ccl/min-standards/chapter-746-centers.pdf"), ("Texas law on advertising without a license", "https://tcss.legis.texas.gov/resources/HR/htm/HR.42.htm")])),
-  ("story", dict(site="medical", bg="slate", h="Turn this clinic page into a center's.", lede="Prairie Oak Family Medicine is a made-up doctor's office, not a daycare. Each part has a twin on yours.", steps=[
-    ("The headline is about being known", "“A doctor who knows your name.” Yours could be about the first morning, or the teacher at the door. Say the town and the ages right under it.", "[data-sec=hero]"),
-    ("One worry gets its own strip", "Here it's “Do you take my plan?” Swap in “Do you have a spot?” with the date you last updated it. If you accept state child care assistance, that's the other one to consider.", "[data-sec=strip]"),
-    ("Three doors to choose from", "Checkups, sick visits, ongoing care. Yours are infants, toddlers and preschool, each with its ratio, its teacher and its price.", "[data-sec=services]"),
-    ("“Before you come in”", "Forms, parking, which entrance. For you: shot records, a labeled cup, extra clothes and where to pull in at 7:40.", "[data-sec=area]"),
-    ("A form that asks one good thing", "They ask who needs a doctor. You ask how old the child is and when care would start.", "[data-sec=form]")])),
+  ("story", dict(site="daycare", bg="slate", h="What a tour-booking page looks like.", lede="Mitten Street is a made-up center, so its prices, openings and photos are samples. Yours have to be real.", steps=[
+    ("The headline is about drop-off", "“Drop-off gets easier here.” Every parent reading has pictured that first morning. The town, the ages and the hours sit right under it, before she has to look.", "[data-sec=hero]"),
+    ("“Do you have a spot?” gets its own strip", "Room by room, with the day it was last updated. If you accept state child care assistance, that's the other question worth a strip.", "[data-sec=strip]"),
+    ("Three rooms, three prices", "Infants, toddlers and preschool, each with its ages, how many children per teacher and a weekly rate. She finds her child's room and skips the rest.", "[data-sec=services]")])),
   ("steps", dict(bg="night", h="From “can we visit?” to the first day.", steps=[
     ("The request", "Parent's name, phone, the child's age, a start date and two times that suit her. She sends it at 11 PM and you pick one in the morning. Leave the child's name and birthday for paper."),
     ("The tour", "Send her the plan the day before: who she'll meet, how long it takes and that nap is at 12:30. Print the same thing on the site for the ones who just show up."),
     ("Enrollment", "Afterward she gets one link, to your enrollment packet or the child care software you use. Forms with health details and pickup lists belong there. The website only points to them.")])),
-  ("story", dict(site="vet", h="How do you reassure someone at the door?", bg="brown", lede="Wellspring is a sample animal hospital, and yes, that's a strange pick. But a dog can't say how its day went, and neither can a one-year-old. (Its ratings and quotes are made up. Yours have to be real.)", steps=[
-    ("Describe how you do it", "It talks about slow handling, plain answers and clear prices, with a line on each. “We love children” is on every daycare page. How you settle a crying two-year-old at 8 AM isn't.", ".section--mist"),
-    ("Show the room with nobody posing", "Warm light, a bit of furniture, and what's kept apart from what. Kneel down and take yours from a toddler's height.", ".split"),
-    ("Tell the new ones what happens first", "“New to Wellspring? Welcome.” Your version covers the first week: a short day, a longer one, and when you'll send her a picture.", ".split--rev")])),
+  ("story", dict(site="daycare", h="How do you reassure someone at the door?", bg="brown", lede="“We love children” is on every daycare page. How you settle a crying two-year-old at 8 AM isn't, so write that down. Then show her the rest.", steps=[
+    ("Show the room with nobody posing", "The yard, the reading corner, the coat hooks at knee height. Kneel down and take yours from a toddler's height. You won't see one child's face on this sample, and that's on purpose.", "[data-sec=work]"),
+    ("Tell the new ones what to bring", "Shot records, a labeled cup, extra clothes and where to pull in at 7:40. It saves you the same phone call every August.", "[data-sec=area]"),
+    ("A form that asks one good thing", "Her name, her phone, how old the child is and when care would start. That's enough to call her back and offer two tour times.", "[data-sec=form]")])),
   ("answer", dict(h="What should a daycare keep off its website?", ps=[
     "**Anything that tells a stranger which child is there, and when.** No names under photos, no tagged birthdays, no class list, and no field trip with a date and a place on it.",
     "Ask every family in writing before a child's face goes online, and keep the ones who said no in a list by the camera. Hands in finger paint, the backs of heads and an empty reading corner tell the story too.",
@@ -50,7 +48,7 @@ P = dict(
  faq=[
   ("How much does a daycare website cost?", "$499 one time from us, for a center or a home. Hosting and your web address are extra, and you pay those companies yourself. The [[/web-design/affordable-website-design|affordable website page]] has the whole list of what that covers."),
   ("Should I post tuition?", "We would. Parents compare it whether you post it or not, and a tour with someone who can't afford you takes forty minutes from both of you. If rates change every fall, say when."),
-  ("Do you have a daycare sample I can click?", "Not a daycare one, so yours would be drawn from scratch around your rooms and your teachers. To see how we write for parents, scroll the clinic and the animal hospital here, or the [[/web-design/dental-web-design|dental sample]], made for a mom with two kids in the car."),
+  ("Do you have a daycare sample I can click?", "Yes, Mitten Street, on this page. It's a short one, and the center is made up. Yours would be drawn around your rooms and your teachers, with your own photos. For a full site to click through, open the [[/web-design/dental-web-design|dental sample]], made for a mom with two kids in the car."),
   ("Can parents pay tuition or enroll on it?", "The site gets a button to the payment or enrollment system you already use. We don't take tuition on the page. The button can say “Pay tuition” so nobody has to hunt for it."),
   ("Can it keep a waitlist?", "It can take the request, and you keep the list. Ask for the child's age, the start date and which days, then tell them honestly how long it usually takes. If the list is getting away from you, a [[/features/customer-database-software|customer database]] is easier to sort than a stack of emails."),
   ("I'm just starting. Can I put the site up before I'm licensed?", "Talk to Texas Child Care Regulation first. State law makes it a misdemeanor to advertise an unlicensed facility, and there can be daily fines. Ask them which permit your setup needs and what you can say while you wait. We can work on the design in the meantime."),
