@@ -24,7 +24,7 @@ P = dict(
             steps=[
                 ("The call turns into a work order", "The address, the contact and what they said are typed once. After that, nobody rewrites them on a clipboard.", "Work orders"),
                 ("The tech sees it on a phone", "Each person gets their own list for the day, in order, with the address and the notes.", "Schedule"),
-                ("Photos go on the job", "The torn gasket before, the new one after. They stay with that customer for next time.", "Customers"),
+                ("Photos go on the job", "The torn gasket before, the new one after. They stay with that customer for next time.", "Customers", "open"),
                 ("The bill goes out from the job", "The parts and labor you already entered become the invoice. The customer can pay it by card.", "Invoices"),
             ])),
         ("rows", dict(

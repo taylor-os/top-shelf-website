@@ -52,7 +52,7 @@ P = dict(
     "## Estimates from photos",
     "We can turn on AI that drafts an estimate from photos. It's an extra setup. The same six checks apply, because a photo doesn't show what's under the tile."],
    box=dict(h="Worth trying this week", li=["Clean up one scope you've already priced", "Compare it line by line with your version", "Write your next change order from the truck", "Turn your closeout habits into a checklist", "Skip it for anything a permit office will read"]))),
-  ("calc", dict(k="calls", calls=50, mins=3, people=6, bg="brown", h="Price the phone part.", lede="The writing tools cost from nothing to about $20 a month. Answering calls takes our phone line, and that's the bill on the right.")),
+  ("calc", dict(k="calls", calls=50, mins=3, people=6, bg="brown", h="Price the phone part.", lede="The writing tools cost from nothing to about $20 a month. Answering calls takes our phone line, and that's the bill you see here.")),
  ],
  faqh="AI on the job, plainly",
  faq=[

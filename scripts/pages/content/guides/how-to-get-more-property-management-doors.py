@@ -10,7 +10,7 @@ P = dict(
   note="No form to read this. The scripts are below, ready to copy.",
   pick=[dict(h="You have an afternoon", price="$0", p="Call three owners you already work for. Ask what else they own and who they know. Then fill in your Google listing."),
         dict(h="You have a month", price="Printing and stamps", p="Pick two streets of small rentals. Look up the owners, write to them, and write again."),
-        dict(us=True, h="You have a pile of “maybes”", price="$99 a month", p="Put every owner in one list with a next call on it. That's our part. Click around a sample management company below.")]),
+        dict(us=True, h="You have a pile of “maybes”", price="$99 a month", p="Put every owner in one list with a next call on it. That's our part. Click around a sample management company on this page.")]),
  body=[
   ("table", dict(h="Eight ways, cheapest first.", lede="Where the price is up to your printer or your market, we say so. We won't make up a cost per lead.",
    cols=["What it costs", "Do this first", "Where it goes wrong"],

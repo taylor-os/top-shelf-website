@@ -441,3 +441,9 @@ p{margin:0 0 1em}
   .header .brand__name{font-size:1rem;min-width:0}
   .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
 }
+
+/* Designer review, December 26 */
+@media (hover:none),(max-width:1024px){.board__hint{display:none}}
+
+/* a last card left alone fills its row when two sit side by side */
+@media (min-width:561px) and (max-width:1100px){.svc>:last-child:nth-child(odd),.reviews>:last-child:nth-child(odd){grid-column:1/-1}}

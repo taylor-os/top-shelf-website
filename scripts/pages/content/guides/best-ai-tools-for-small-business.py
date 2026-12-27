@@ -11,7 +11,7 @@ P = dict(
         dict(h="You hate notes and copying", price="$0, then $17 to $30 a month", p="Otter or Fireflies writes up your calls and meetings. Zapier moves a name from one app to the next so you don't."),
         dict(us=True, h="You can't get to the phone", price="$198 a month", p="Ours. The CRM is $99 and the phone line is $99. An AI answers, takes a message and saves it on the customer.")]),
  body=[
-  ("table", dict(h="Ten AI tools, what they cost and where they fall down.", lede="The last column is the reason to read this. Most of it comes from the maker's own help pages.",
+  ("table", dict(h="Ten AI tools, what they cost and where they fall down.", lede="The catch is the reason to read this. Most of it comes from the maker's own help pages.",
    cols=["Good for", "Regular price", "Bad at"],
    rows=[["ChatGPT", "Drafts, ideas, explaining a letter from the city", "Free. Go $8, Plus $20 a month. Business $25 a person", "It can be wrong and sound certain. OpenAI tells you to check what matters. Go may show ads"],
          ["Claude", "The same writing jobs, and reading a long document for you", "Free. Pro $20 a month, or $17 paid yearly. Team $25 a seat", "Every paid plan has a usage limit, and long chats use it up faster"],

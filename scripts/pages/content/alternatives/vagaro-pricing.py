@@ -55,7 +55,7 @@ P = dict(
          ["Deposits", "$10 cart add-on", "Not called out. No-show fees are", "Not on the page we read", "Included. Needs Helcim connected"],
          ["Cards in person", "2.29% + 19¢, plus $10", "2.5% + 15¢", "2.29% + 20¢", "Rates on request"],
          ["A client from its marketplace", "Listed there. We read no commission", "No marketplace that we read", "20% of the first visit, at least $6", "We have no marketplace"]],
-   note="Read December 26, 2026, before tax. We make the one on the right.",
+   note="Read December 26, 2026, before tax. Top Shelf is ours.",
    src=[("Square Appointments pricing", "https://squareup.com/us/en/appointments/pricing"), ("Fresha pricing", "https://www.fresha.com/pricing"), ("GlossGenius plans", "https://glossgenius.help/articles/glossgenius-pricing-and-subscription-plans"), ("Booksy pricing", "https://biz.booksy.com/pricing"), ("Vagaro review on Software Finder", "https://softwarefinder.com/emr-software/vagaro/reviews")])),
   ("story", dict(biz="salon-spa", h="What the $29 buys, and what the $68 buys.", lede="The $29 is five people on both base plans, no texting from us. It covers deposits, renters, commission and setup, which you can see on this invented salon. The $68 is the bill above, with our phone line on: text reminders, 2,000 texts, and an AI that takes a message when nobody can pick up. Vagaro's reminders are in its base plan, so if you need those, $68 is your number.", steps=[
     ("Olivia's deposit is already off", "She put down $55 online. The desk sees $235.00 left, two stylists on one ticket, and a tip row. Deposits aren't a separate purchase here.", "Checkout"),

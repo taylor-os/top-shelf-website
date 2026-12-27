@@ -11,7 +11,7 @@ P = dict(
         dict(h="HubSpot", price="Free for 2, then $20 a seat", p="Emails to a list, a sales desk, a website and its leads. Starter carries five people for $100."),
         dict(h="Pipedrive, a lighter sales tool", price="$14 to $79 a seat, billed yearly", p="The deal board, with less around it.")]),
  body=[
-  ("rows", dict(h="The three steps in a HubSpot bill.", bg="slate", lede="Each step has a reason behind it. Know which one you're about to climb.", rows=[
+  ("rows", dict(h="Three steps up in a HubSpot bill, and one way down.", bg="slate", lede="Each step has a reason behind it. Know which one you're about to climb.", rows=[
     ("The third person", "Free stops at two users and 1,000 contacts. Starter is $20 a seat at the regular price, so five people are $100 and ten are $200."),
     ("The first text message", "Texting is a $75 add-on, and it needs Sales Hub Professional or Enterprise. That's $100 a seat on a yearly commitment, plus onboarding you have to buy, $1,500 once."),
     ("The big platform", "Professional for the whole platform is $1,450 a month with 6 seats. Ten people come to $1,650. This is where marketing teams end up, and it can earn that if you have one."),

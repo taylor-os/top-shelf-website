@@ -14,7 +14,7 @@ P = dict(
     "## What if I can't answer at night?",
     "The free fix is a voicemail that asks for the street and whether the valve is off. Some callers will talk to it, and [[/templates/business-voicemail-greeting|the wording is here]]. The rest hang up, and a stranger who hangs up is hard to win back. An AI receptionist on our phone line picks up when you can't, so you wake to a name, a problem and a number. The same line can send [[/business-phone/missed-call-text-back|a text after a missed call]], but only to customers you already have and new callers who leave a voicemail."],
    box=dict(h="Work down this list", li=["Call back every missed number the same day", "Say your call-out fee without mumbling", "Photograph before and after, every job", "Write down the water heater's age", "Get to know three landlords", "Fix your Google listing and website", "Then try paid leads, one source at a time"]))),
-  ("table", dict(h="Every small call has a bigger one behind it.", lede="Give this to whoever answers. The last column is work you'd never hear about if nobody wrote it down.",
+  ("table", dict(h="Every small call has a bigger one behind it.", lede="Give this to whoever answers. The last line of each is work you'd never hear about if nobody wrote it down.",
    cols=["Ask or say", "Put on their record", "What it can lead to"],
    rows=[["“There's water under my sink”", "Did you find the valve, and did it hold?", "Where the main shut-off is, and if it turns", "New stops, supply lines, a main valve"],
          ["“My drain's backing up”", "Is it one drain or the whole house?", "Cleanout spot and pipe material", "A camera look, then the line itself"],

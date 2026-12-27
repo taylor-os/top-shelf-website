@@ -8,7 +8,7 @@ P = dict(
   lede="Calls, schedule, estimates, invoices and customer history in one place. Marisol, the made-up owner below, opens this screen before her coffee's done.",
   price="**$99 a month** for up to 10 people. $199 for 11 to 25."),
  body=[
-  ("table", dict(h="What HVAC software costs by crew size.", lede="Regular month-to-month prices, read December 26, 2026. We make the one on the right, so check our homework.", us=3,
+  ("table", dict(h="What HVAC software costs by crew size.", lede="Regular month-to-month prices, read December 26, 2026. Top Shelf is ours, so check our homework.", us=3,
    cols=["Housecall Pro", "Jobber", "ServiceTitan", "Top Shelf"],
    rows=[["Just you", "$79 a month (Basic, 1 user)", "We couldn't open its pricing page", "Not published, you ask for a price", "$99 a month"],
          ["4 people", "$189 a month (Essentials, 5 users)", "Goes by team size, see getjobber.com", "Not published", "$99 a month"],

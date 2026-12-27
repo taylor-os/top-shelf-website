@@ -96,10 +96,10 @@ function mode(){const m=wantHM();if(m!==HM){HM=m;R.classList.toggle('hm',m);P.do
   layout();tick()}
 
 /* scroll-linked pieces that run in every layout ---------------------------------- */
-const bars=$$('.h-bar'),fills=bars.map(b=>b.firstElementChild),cdev=$('.h-closedev'),hd=$('.hd'),hs=$$('.h-bridge,.h-sec');
+const bars=$$('.h-bar'),fills=bars.map(b=>b.firstElementChild),cdev=$('.h-closedev'),hd=$('.hd'),hs=$$('.h-bridge,.h-sec,.foot');
 function header(){let s=null,r;for(const e of hs){r=e.getBoundingClientRect();if(r.top<=70&&r.bottom>70){s=e;break}}
   if(!s){R.classList.remove('hpast','hlight');hd.style.removeProperty('--hdbg');hd.style.removeProperty('--ink');return}
-  let bg=s.dataset.cur||s.dataset.bg,light=!!s.dataset.light;
+  let bg=s.dataset.cur||s.dataset.bg||'#0B0906',light=!!s.dataset.light;
   if(s.classList.contains('h-bridge')&&(70-r.top)/r.height>=.5){bg='#0B0906'}
   R.classList.add('hpast');R.classList.toggle('hlight',light);hd.style.setProperty('--hdbg',bg);hd.style.setProperty('--ink',light?'#16100a':'#f4f0e8')}
 function tick(){const H=innerHeight;

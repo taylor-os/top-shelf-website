@@ -14,7 +14,7 @@ P = dict(
     ("Three ways to train", "One on one, small group, outdoors. Each has a line on how it works, which is what he's trying to picture.", "[data-sec=services]"),
     ("This week's open times", "Monday at 6, Tuesday at noon, Wednesday evening. Five openings look more real than “flexible scheduling.” Put this up only if you'll keep it current.", "[data-sec=area]"),
     ("The only question worth asking", "“What do you want to be able to do?” He can answer that. A box asking for weight and injuries makes him close the tab.", "[data-sec=form]")])),
-  ("table", dict(h="Put your session packs in a table.", lede="These numbers are invented to show the layout. The column that sells is the last one.", bg="brown",
+  ("table", dict(h="Put your session packs in a table.", lede="These numbers are invented to show the layout. The line that sells is the last one.", bg="brown",
    cols=["Price", "Each session", "Good for"],
    rows=[["First session", "$40", "$40", "Finding out if you like training together"],
          ["Single session", "$75", "$75", "Traveling, or fitting one in"],

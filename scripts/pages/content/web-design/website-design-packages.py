@@ -18,7 +18,7 @@ P = dict(
          ["**Writing**", "Yours to do", "A copywriter", "Settled on the call. Ask us before you pay"],
          ["**Online store**", "No", "Yes", "Not in the $499"],
          ["**After launch**", "You're on your own, or a monthly plan", "A monthly plan", "No monthly fee to us. We agree on how changes get made before you buy"]],
-   us=2, note="The first two columns describe the usual pattern, not any one company. The last column is ours, so read it with that in mind.")),
+   us=2, note="The first two describe the usual pattern, not any one company. The last one is ours, so read it with that in mind.")),
   ("story", dict(site="dallas", h="Things that get sold as upgrades.", lede="Alder & Pine is a tailor we made up, and a tailor is a good way to think about it. You don't buy a medium suit and pay more for sleeves.", steps=[
     ("A look of your own", "Its own colors, its own type, a headline only a tailor would write. Custom design is where the price jumps on a lot of package pages.", "[data-sec=hero]"),
     ("A spot for your most urgent customer", "“Wedding this month?” gets a line of its own near the top. Every business has a version of that person.", "[data-sec=strip]"),

@@ -34,7 +34,7 @@ P = dict(
    note="Steps from Google's own help page, read December 26, 2026. Use the first link to start a report.",
    src=[("Google: report a review", "https://support.google.com/business/answer/4596773?hl=en"), ("Google: what happens to fake reviews", "https://support.google.com/business/answer/14114287?hl=en")])),
   ("story", dict(biz="landscaping", bg="brown", h="“They skipped my back yard.”", lede="Say that turns up on Google tonight. Cedar & Sod is made up, but any mowing company will know this one. Here's how Ben checks it in a minute.", steps=[
-    ("What did they tell us?", "Hollis, 7:10 this morning: “Please skip the back yard today.” So that's what the crew did.", "Inbox", "list"),
+    ("What did they tell us?", "Hollis is on the list, 7:10 this morning: “Please skip the back yard today.” So that's what the crew did.", "Inbox", "list"),
     ("Who was there?", "Marco's crew, at 7:00. Ben can ask him if a gate was locked or a dog was out.", "Jobs"),
     ("Have we worked for them before?", "They paid $220 for December mowing. This is a real customer with a mix-up, so he phones instead of reporting it.", "Invoices")])),
   ("answer", dict(h="How do you fix a bad business reputation?", ps=[

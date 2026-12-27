@@ -21,7 +21,7 @@ P = dict(
          ["A website for the shop", "Ask", "Ask", "$499 one time, and you own it"]],
    note="Read December 26, 2026. Tekmetric is Start, then Scale for texting. Shopmonkey is Basic with extra users at $20. Top Shelf is our own product, and it goes beside a shop system.",
    src=[("Tekmetric pricing", "https://www.tekmetric.com/pricing"), ("Shopmonkey pricing", "https://www.shopmonkey.io/pricing"), ("Tekmetric terms", "https://www.tekmetric.com/legal/site-product-terms")])),
-  ("table", dict(h="A repair day, first call to last payment.", bg="brown", lede="The left side is shop software. The right side is a CRM like ours. If a column is mostly empty at your place, you've found what to buy.", us=1,
+  ("table", dict(h="A repair day, first call to last payment.", bg="brown", lede="Shop software does one half. A CRM like ours does the other. If one half is mostly empty at your place, you've found what to buy.", us=1,
    cols=["Shop software does this", "Our CRM does this"],
    rows=[["7:40 AM, nobody's at the counter", "", "AI takes the message, with the phone line. Someone gets a task to call back"],
          ["8:15 AM, car dropped off", "Opens the repair order, looks up the VIN", "Finds the customer and their last conversation"],
@@ -31,7 +31,7 @@ P = dict(
          ["3:45 PM, finished", "Closes the order and makes the invoice", "“It's ready” text, with the phone line"],
          ["5:10 PM, paid", "Takes the card", "Asks for the review by text or email"],
          ["Three weeks later", "Has the record if they come in", "Reminds you to call them before they need to"]],
-   note="Shop systems sell add-ons that fill some of the right side. Put their price next to our $99: Shopmonkey's follow-up add-on by itself is $349 a month.")),
+   note="Shop systems sell add-ons that fill some of the CRM half. Put their price next to our $99: Shopmonkey's follow-up add-on by itself is $349 a month.")),
   ("answer", dict(h="What is the best shop management software?", ps=[
     "**One your techs will fill in with dirty hands, with a CRM beside it for the people who own the cars.** We make the second half. For the first, between the two we've read closely, Tekmetric suits a shop with a lot of people, since it doesn't charge by the user. Shopmonkey suits a smaller crew that wants to text customers without buying the top plan. We put them [[/alternatives/tekmetric-vs-shopmonkey|side by side for a four-bay shop]]. Neither pick changes what goes on our side of the table.",
     "**A one-bay shop can start with the CRM.** You may still write repair orders on paper, and that's fine. What paper won't do is remind you that Gary put off his struts. Mechanic shop software is built around the car on the lift. An auto repair CRM is built around the people who left with something undone.",
@@ -40,7 +40,7 @@ P = dict(
     "For auto repair accounting software, we have LedgerPro at $50 a month with the CRM. It handles the bank account, bills and reports. It doesn't count parts on your shelf, and nothing we sell syncs with QuickBooks."],
    box=dict(h="Leave these to the shop system", no=True, li=["Repair orders and labor guides", "VIN lookup", "Digital inspection reports", "Ordering parts"]))),
   ("story", dict(biz="auto-repair", h="Our half of the day, at Apex Auto Werks.", lede="Apex is invented. You'd get the same plain board of cars, with steps you name.", steps=[
-    ("10:22 AM, Brenda answers", "“Do the brakes, skip the flush.” It's in writing, next to her name, before Caleb orders a thing.", "Texts"),
+    ("10:22 AM, Brenda answers", "“Do the brakes, skip the flush.” It's the second name on the list, in writing, before Caleb orders a thing.", "Texts", "list"),
     ("Her car's page", "2018 BMW 330i, 61,280 miles, $615 approved, brake fluid declined. The next person to pick up the phone can read it.", "Customers", "Brenda Ormsby + Estimate"),
     ("Four things due today", "Two of them are due right now. One is Gary, who put off front struts last month. Nobody had to remember him.", "Tasks"),
     ("Who's paid and who hasn't", "Luis paid $1,240 by card. Ed still owes $212.40 on the Jetta. Copy his pay link, send it with a line from you, and the balance is one tap away for him.", "Payments")])),

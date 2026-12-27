@@ -309,3 +309,4 @@ html:not(.hm) .rp-tight .h-prow .h-duo{width:min(100%,400px,(var(--rpf,310px) - 
 html:not(.hm) .rp-tight .h-tp .h-tdm{margin-bottom:38px}
 html:not(.hm) .rp-tight .h-tp .h-tdm.h-ph{height:var(--rpf,300px)}
 html:not(.hm) .rp-tight .h-tp .h-tdm.h-lap{--tw:min(100%,460px,(var(--rpf,300px) - 24px)*2.02);width:var(--tw);margin-top:calc(var(--rpf,300px) - 20px - var(--tw)*.495)}
+@media (min-width:761px) and (orientation:portrait){html.swap-ph .dev.swap~.intro.haslogo{top:auto;bottom:66px;transform:none}}

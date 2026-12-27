@@ -6,7 +6,7 @@ P = dict(
  hero=dict(kind="pick", biz="home-services", tab="Today",
   h1="Housecall Pro vs Jobber, for a crew of five.",
   lede="Both will run your schedule, estimates and invoices. The difference is what's in the plan you'd buy, and what you pay for on top. We make a third one with a flat price and the setup done for you, so it's in the table too.",
-  price="**Ours is $99 a month** for up to 10 people.", note="Prices read December 26, 2026, from each company's own site.",
+  price="**Ours is $99 a month** for up to 10 people.", note="Housecall Pro's prices were read on its site December 26, 2026. Jobber's price page wouldn't open for us.",
   pick=[dict(h="Pick Housecall Pro if", price="$189 a month for 5 people, or $149 paid yearly", p="You want vehicle GPS, dashcams, payroll or postcard marketing from the same company, or you need QuickBooks sync. A sixth person moves you to the $329 plan."),
         dict(h="Pick Jobber if", price="Priced by team size at getjobber.com", p="You want the field app to work without a signal. On Plus, its top plan, job costing also pulls in expenses on its own."),
         dict(us=True, h="Look at Top Shelf if", price="$99 a month for 1 to 10 people", p="You want one flat price for the crew, someone else to set it up, and the screens arranged for your trade.")]),

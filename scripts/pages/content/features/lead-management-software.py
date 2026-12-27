@@ -5,7 +5,7 @@ P = dict(
  desc="Lead management software that puts web, phone and chat leads in one list, shows how long each has waited, and helps you follow up. $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="solar", tab="Today",
   h1="Lead management software that tells you who to call first.",
-  lede="Howard called at 7:20 last night about solar. Pete has a $24,600 proposal and a new question. They're both on the right side of this screen, because the longer they wait, the more likely they are to call someone else.",
+  lede="Howard called at 7:20 last night about solar. Pete has a $24,600 proposal and a new question. They're both on this screen, because the longer they wait, the more likely they are to call someone else.",
   price="**$99 a month** for up to 10 people. Phone and website chat leads take the phone line, $99 more."),
  body=[
   ("rows", dict(h="One list, however they found you.", bg="slate", lede="Each new request has a time on it, like “Waiting 2h 3m.” The oldest is at the top.", rows=[

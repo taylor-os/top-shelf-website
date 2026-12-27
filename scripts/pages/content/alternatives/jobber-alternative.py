@@ -11,7 +11,7 @@ P = dict(
         dict(h="Jobber", price="Priced by plan and team size", p="Route planning, an app that works out of signal, and a QuickBooks Online sync."),
         dict(h="Housecall Pro", price="$189 a month for 5 people", p="Close to Jobber, with the price posted, customers booking themselves, and phone support on every plan.")]),
  body=[
-  ("table", dict(h="What goes, what stays, what costs less.", bg="blue", lede="Same crew of five, before and after. The left side comes from Jobber's own product summary.", us=1,
+  ("table", dict(h="What goes, what stays, what costs less.", bg="blue", lede="Same crew of five, before and after. The Jobber half comes from its own product summary.", us=1,
    cols=["With Jobber", "With Top Shelf"],
    rows=[["Price for five", "Plan and team size decide it. A review site, Contractor ToolStack, lists $199 on Connect", "$99, and still $99 at ten"],
          ["Dispatch", "Drag-and-drop calendars, team locations, route planning", "A board you can drag, one row a person. No map or routes"],

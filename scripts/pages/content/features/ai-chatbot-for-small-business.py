@@ -32,7 +32,7 @@ P = dict(
     "## How do I turn it off?",
     "Ask us and we take it off your site. The website and the CRM keep working. While you have it, you can read every saved chat on the request and change the notes it answers from. If the chat can't reply for some reason, it gives your phone number instead."],
    box=dict(no=True, h="What it leaves to your team", li=["Naming a price, a range or a ballpark", "Working out what's broken", "Talking live. Nobody can step in mid-chat, so you call or text after"]))),
-  ("table", dict(h="What a few other chatbots charge.", lede="They aren't the same product, so read the second column too.", us=3, bg="slate",
+  ("table", dict(h="What a few other chatbots charge.", lede="They aren't the same product, so read both answers.", us=3, bg="slate",
    cols=["HubSpot customer agent", "Pipedrive LeadBooster", "Housecall Pro CSR AI", "Top Shelf"],
    rows=[["Price", "50 credits for each conversation, which is 50¢ at the extra-credit rate", "From $32.50 a month per company, on top of Lite or Growth", "Its page gives no price. Ask", "$198 a month with the CRM and phone line"],
          ["Good fit for", "Teams on HubSpot with lots of support questions", "Sales teams that already use Pipedrive", "Home service shops on Housecall Pro", "Home service shops that want one app"],

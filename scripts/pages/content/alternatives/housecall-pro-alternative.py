@@ -11,7 +11,7 @@ P = dict(
         dict(h="Housecall Pro", price="$189 a month for up to 5", p="Online booking, QuickBooks sync and payroll. Van GPS is $20 a van on top. Person six moves you to the $329 plan."),
         dict(h="Jobber", price="Priced by plan and team size", p="An app that works offline, and a website included. Its price page wouldn't open for us, so the numbers we have are secondhand.")]),
  body=[
-  ("table", dict(h="The price at every size up to ten.", lede="Find your row. If you text customers from the software, use our last column, because texting takes our phone line.", us=2,
+  ("table", dict(h="The price at every size up to ten.", lede="Find your row. If you text customers from the software, use the price with the phone line, because texting takes one.", us=2,
    cols=["Housecall Pro, by the month", "Housecall Pro, paid yearly", "Top Shelf", "Top Shelf with phone line"],
    rows=[["1 person", "$79 (Basic)", "$59", "$99", "$198"],
          ["3 people", "$189 (Essentials)", "$149", "$99", "$198"],

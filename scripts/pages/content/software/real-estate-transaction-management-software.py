@@ -4,7 +4,7 @@ P = dict(
  title="Real Estate Transaction Management Software, $99 | Top Shelf",
  desc="Real estate transaction management software that works out the dates on a Texas resale contract and shows who has each one. $99 a month for up to 10 people.",
  hero=dict(kind="app", biz="real-estate", tab="Deals",
-  h1="Real estate transaction management software, date by date.",
+  h1="Real estate transaction management software, date by date.",
   lede="The option period ends tomorrow at 5:00. The survey is Dana's. Loan approval is still out. Open a deal and you can see what's done, what's next and whose job it is, before the title company has to ask.",
   price="**$99 a month** for up to 10 people. Nothing extra per closing."),
  body=[

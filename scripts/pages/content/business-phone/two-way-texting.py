@@ -5,7 +5,7 @@ P = dict(
  desc="Two way texting your team shares: one number, one thread per customer, photos both ways. How registration works and what 2,000 texts cost next to other plans.",
  hero=dict(kind="app", biz="pool", tab="Inbox",
   h1="Two way texting that isn't stuck on one person's phone.",
-  lede="A customer texts your business number. Kim answers from the office, Ty answers from a backyard, and the customer sees one conversation. Tap any name on the left to see how it looks.",
+  lede="A customer texts your business number. Kim answers from the office, Ty answers from a backyard, and the customer sees one conversation. Here's how it looks on both ends.",
   price="**2,000 texts a month are in the $99 phone line**, which goes with the $99 CRM."),
  body=[
   ("texts", dict(who="Clearwater Pool Co.", h="One green pool, three people typing.", lede="Mrs. Beck only ever texted one number. Read who answered.", msgs=[
@@ -36,7 +36,7 @@ P = dict(
          ["Price for five", "$165", "$150", "$175", "$198, CRM included"],
          ["Registering to text", "$19.50 once, plus $1.50 to $3 a month", "May cost extra. We found no amount", "Not on the pages we read", "We file it, no charge"],
          ["Texts next to the job and the bill", "In another program", "In another program", "In another program", "Yes"]],
-   note="We make the last column. Quo includes more texts, and ours includes the CRM. A picture on our line counts as three texts and a long text counts by the part, so 2,000 goes further with short ones.",
+   note="Top Shelf is ours. Quo includes more texts, and ours includes the CRM. A picture on our line counts as three texts and a long text counts by the part, so 2,000 goes further with short ones.",
    src=[("Quo", "https://www.quo.com/pricing"), ("RingCentral", "https://www.ringcentral.com/pricing/business-phone"), ("RingCentral texting registration", "https://support.ringcentral.com/sms-registration.html"), ("Nextiva", "https://www.nextiva.com/nextiva-pricing")])),
   ("rows", dict(h="House rules for a shared inbox.", bg="brown", lede="The software shares the thread. These keep two people from promising two different times.", rows=[
     ("Read up before you type", "Ten seconds of scrolling saves the customer from telling it again."),

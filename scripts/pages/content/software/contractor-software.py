@@ -8,7 +8,7 @@ P = dict(
   lede="Estimates, crews, site photos, client texts and payments in one app. It's made for remodelers and builders with a handful of jobs open at once and one person in the office, if that.",
   price="**$99 a month** for 1 to 10 people. $199 for 11 to 25."),
  body=[
-  ("table", dict(h="The prices, before anything else.", lede="A crew of eight, paying month to month. The first column is ours.", us=0, bg="slate",
+  ("table", dict(h="The prices, before anything else.", lede="A crew of eight, paying month to month. Top Shelf is ours.", us=0, bg="slate",
    cols=["Top Shelf", "Housecall Pro", "Jobber", "Buildertrend"],
    rows=[["Eight people", "$99 a month", "$329 a month (Max, 8 users)", "No price on the pages we read", "No price on the pages we read"],
          ["Who it says it's for", "Small service and contracting crews, 1 to 25 people", "Home service businesses", "Home and commercial service businesses", "Residential construction"],

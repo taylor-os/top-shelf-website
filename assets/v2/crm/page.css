@@ -338,3 +338,4 @@ html.hm .c-same .c-stabs{gap:4px}html.hm .c-same .c-stabs button{flex:0 0 auto;p
 html:not(.hm) .c-same{background:linear-gradient(#0B0906,var(--b-sec) 26vh,var(--b-sec) calc(100% - 20vh),#0B0906)}
 @media (min-width:761px) and (max-width:1199px){.c-trycta .btn{justify-content:center}}
 .c-plan{background:linear-gradient(#0d2a3f,#2a1c12 30vh)}.c-plan+.h-price,#pricing.h-price{background:linear-gradient(#2a1c12,#0B0906 26vh)}
+@media (min-width:761px) and (max-width:1199px){.c-trycta{justify-content:flex-start;padding-top:26px}}

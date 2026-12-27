@@ -13,7 +13,7 @@ P = dict(
     ("Every class, with a size on it", "HIIT 45 has 16 spots. Barbell Club has 12. Saying how many people will be in the room answers the question he was embarrassed to ask.", ".board"),
     ("Both plans, all the numbers", "Open gym is $59 with a $25 sign-up fee. Unlimited classes is $119 with none. He's done the math before he scrolls again.", ".plans-band"),
     ("The smallest possible yes", "It doesn't say “join now.” It says to start with an intro, eight people at most, and ask for a spot.", ".band")])),
-  ("table", dict(h="Print the whole membership deal.", lede="People expect a catch, so show them there isn't one. The prices are Larkspur's, which are made up. The left column is the part to copy.",
+  ("table", dict(h="Print the whole membership deal.", lede="People expect a catch, so show them there isn't one. The prices are Larkspur's, which are made up. The layout is the part to copy.",
    cols=["Open gym", "Unlimited classes"],
    rows=[["**Each month**", "$59", "$119"],
          ["**To sign up**", "$25", "Nothing"],

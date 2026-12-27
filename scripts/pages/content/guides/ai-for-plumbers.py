@@ -8,7 +8,7 @@ P = dict(
   lede="It can write down a call while you're under a house, turn your rough notes into something a customer understands, and draft a checklist for a new hire. Five uses are below, with a free way to do each.",
   price="**$99 a month** for our CRM, and $99 more for the phone line that the AI call answering runs on. The prompts cost nothing."),
  body=[
-  ("table", dict(h="Five uses, two ways to do each.", lede="The middle column is yours to do by hand, every time. The right one is what we set up for you, and it still happens on the day you're in a crawlspace.", us=1, bg="slate",
+  ("table", dict(h="Five uses, two ways to do each.", lede="Some of this is yours to do by hand, every time. The rest is what we set up for you, and it still happens on the day you're in a crawlspace.", us=1, bg="slate",
    cols=["The free way", "Ours, Top Shelf"],
    rows=[["1. Catch the call you can't take", "Record a better voicemail that asks for the address and the problem. No AI needed. [[/templates/business-voicemail-greeting|Scripts here]]", "**AI receptionist.** Takes the name, the problem and the number. Needs the phone line"],
          ["2. Explain work in plain English", "Paste your notes into the free version of ChatGPT and ask for four sentences a homeowner would follow", "**Text drafts.** AI writes a reply, you read it and send. Needs the phone line"],

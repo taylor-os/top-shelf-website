@@ -19,7 +19,7 @@ P = dict(
          ["8 from the marketplace", "$171.80", "$262.99", "$99"],
          ["15 from the marketplace", "$269.80", "$409.99", "$99"],
          ["When they come back", "No fee", "No fee, it's one time", "No fee"]],
-   note="Read December 26, 2026, before tax and card fees. Fresha takes 20% of the first visit, never less than $6. Booksy takes 30%, never more than $100, and only if you turn Boost on. Fifteen new clients at $70 is $1,050 for a $210 fee, so while your chairs are empty Fresha earns it. Once they're full, the third column is the one to read, and it's ours.",
+   note="Read December 26, 2026, before tax and card fees. Fresha takes 20% of the first visit, never less than $6. Booksy takes 30%, never more than $100, and only if you turn Boost on. Fifteen new clients at $70 is $1,050 for a $210 fee, so while your chairs are empty Fresha earns it. Once they're full, the third price is the one to read, and it's ours.",
    src=[("Fresha pricing", "https://www.fresha.com/pricing"), ("Fresha on the new client fee", "https://www.fresha.com/help-center/knowledge-base/billing-and-fees/101357-about-the-marketplace-new-client-fee"), ("Booksy pricing", "https://biz.booksy.com/pricing")])),
   ("answer", dict(h="Who are Fresha's main competitors?", ps=[
     "**Booksy, Vagaro, GlossGenius, Square Appointments and Mindbody.** Booksy and Vagaro also list you where strangers look. GlossGenius and Square are closer to a calendar with a card reader. Mindbody is the big one, and it leans toward classes.",

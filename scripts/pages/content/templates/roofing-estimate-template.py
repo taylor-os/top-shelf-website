@@ -25,7 +25,7 @@ P = dict(
                 ("Two options on one estimate", "Standard shingles or impact rated, side by side, so the talk is about which one and not whether.", "Estimates"),
                 ("A nudge three days later", "If nobody has approved it, one follow-up goes out by itself, in words you can change.", "Automations"),
                 ("Storm week, in one list", "Every inspection, callback and tear-off for the day, by crew.", "Schedule"),
-                ("Photos stay with the house", "When the adjuster calls in March, the October photos are on that customer's record.", "Customers"),
+                ("Photos stay with the house", "When the adjuster calls in March, the October photos are on that customer's record.", "Customers", "open"),
                 ("The approved one becomes the bill", "Take the deposit by card, then send the balance when the yard is clean.", "Invoices"),
             ])),
         ("answer", dict(

@@ -40,7 +40,7 @@ P = dict(
          ["Talk time", "Your cell plan", "Included in the US and Canada, under a fair use policy", "1,000 minutes for the team, then 2.5¢"],
          ["Jobs, estimates and invoices", "Somewhere else", "Another program", "Same screen as the call"],
          ["Add a fourth person", "Nothing", "$33 more a month", "Nothing"]],
-   note="We make the last column. If you'd be paying for a phone and a CRM, add the two up before you compare. [[/business-phone/crm-with-calling|CRM with calling]] does that math.",
+   note="Top Shelf is ours. If you'd be paying for a phone and a CRM, add the two up before you compare. [[/business-phone/crm-with-calling|CRM with calling]] does that math.",
    src=[("Quo prices", "https://www.quo.com/pricing"), ("Quo's iPhone app", "https://apps.apple.com/us/app/quo-formerly-openphone/id1241817309")])),
  ],
  faq=[

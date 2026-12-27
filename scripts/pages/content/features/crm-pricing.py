@@ -11,7 +11,7 @@ P = dict(
         dict(h="Priced by the bundle", price="$189 to $1,000 a month", p="Housecall Pro and the bigger Follow Up Boss plans. A set number of users is in the price, then you pay for extras."),
         dict(us=True, h="One flat price", price="$99 a month, up to 10 people", p="HighLevel and ours. You can add a part-timer in July without asking what it does to the bill.")]),
  body=[
-  ("table", dict(h="Monthly CRM cost by the number of logins.", lede="Regular prices, before tax. Sale prices are left out. The last column is where budgets go wrong.",
+  ("table", dict(h="Monthly CRM cost by the number of logins.", lede="Regular prices, before tax. Sale prices are left out. The last line for each is where budgets go wrong.",
    cols=["3 people", "10 people", "25 people", "Not in that number"],
    rows=[["HubSpot Starter, $20 a seat", "$60", "$200", "$500", "Texting. It's an add-on that needs a Professional or Enterprise plan"],
          ["HubSpot Sales Hub Professional, $100 a seat", "$300", "$1,000", "$2,500", "$1,500 onboarding, once. Yearly commitment"],

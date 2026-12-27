@@ -17,7 +17,7 @@ P = dict(
    note="With 11 to 25 people the CRM is $199, so add $100 to each month. Per-call and per-minute figures are rounded, and they count the whole bill, CRM included.")),
   ("answer", dict(h="How much does an answering service cost a month?", ps=[
     "Take the monthly fee, add the minutes past what's included, then add the extras. Ours starts at $99 for the line and $99 for the CRM, and the table above has the total at four sizes. Services with live operators usually bill by the minute or by the call, so ask each one for the total at your own number of calls.",
-    "Then use the last column of our table. If you get 80 calls and a live service quotes you more than 83¢ a minute all in, you're paying extra for a human voice. That can be money well spent. Now you know how much of it there is.",
+    "Then use the cost per call in our table. If you get 80 calls and a live service quotes you more than 83¢ a minute all in, you're paying extra for a human voice. That can be money well spent. Now you know how much of it there is.",
     "## Virtual receptionist cost",
     "\"Virtual receptionist\" usually means the same kind of service with more on the list, such as booking or transferring calls. Compare those with a person at your desk, since they're closer to that job. If what you need is a clean message, you'd be paying for things you won't use."],
    box=dict(h="Get these numbers first", li=["How many calls you get in a normal month", "How many in your busiest one", "How long they last, from your call log", "How many come after closing", "How many are wrong numbers and sales pitches"]))),

@@ -21,7 +21,7 @@ P = dict(
          ["10:00", "Beck, **Frisco**", "Hollis, **Prosper**"],
          ["11:30", "Avery, Celina", "Avery, Celina"],
          ["Drives between towns", "Three", "Two"],
-         ["Customers to tell", "", "Hollis and Beck. Tell them the day before and nobody minds"]],
+         ["Customers to tell", "Nobody", "Hollis and Beck. Tell them the day before and nobody minds"]],
    note="You spot the swap and drag it. The board doesn't measure the drive or plan a route for you, and there's no map on it.")),
   ("steps", dict(h="Ty's day, from the driver's seat.", steps=[
     ("He opens his own list", "Pump motor in McKinney, then a heater in Allen. Tap one for the address, the gate code, the notes and photos from last time. Another tap opens directions."),

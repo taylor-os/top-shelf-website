@@ -32,7 +32,7 @@ P = dict(
          ["4. Quiet street", "Turn around before the barking, not after", "$320", "2"],
          ["5. Past another dog", "Across the road first. Write down how far", "$400", "1"],
          ["6. The walk they wanted", "Ask what's next: recall, or a class?", "$480", "0"]],
-   note="The CRM won't take a lesson off the pack by itself, and packs don't expire on their own. If they quit after three, the middle column shows what's been used, $240, and what your refund policy has to deal with.")),
+   note="The CRM won't take a lesson off the pack by itself, and packs don't expire on their own. If they quit after three, the table shows what's been used, $240, and what your refund policy has to deal with.")),
   ("texts", dict(who="Maple & Mutt", flip=True, h="The text that saves lesson four.", lede="You learn more from a shaky phone video on Thursday than from asking “how'd it go?” the next week.", msgs=[
     ("wh", "Thursday, 6:15 PM"), ("us", "Hi Elaine, it's Gia. How's Scout doing with sit at the door? If you filmed it, send me the link, even if it's bad"), ("me", "It's bad lol"), ("me", "1 video link"),
     ("us", "This is good! You're saying it three times, though. Say it once, then wait. He'll do it"), ("me", "He did it!!! Took like 8 seconds"), ("us", "Eight's great. Do five of those before dinner. We'll do it with your brother-in-law at the door next time")],

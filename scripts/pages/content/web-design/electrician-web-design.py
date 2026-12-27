@@ -41,7 +41,7 @@ P = dict(
     ("wh", "Tuesday, 7:20 AM"), ("us", "Hannah is on the way and will be there soon."), ("me", "Gate code is 4410 for the charger")],
     list=["Panel size, permit status and gate code sit on the customer's record, in fields we add for you.", "Materials and labor come from your own price list.", "Photos of the finished panel stay with the job, ready for the website."])),
   ("story", dict(site="home", bg="slate", h="When electrical is one of three trades.", lede="Everline is a sample company that also does plumbing and air. If that's you, borrow from this one.", steps=[
-    ("Electrical keeps its own card", "Panels, rewiring, lighting, chargers and generators are listed under it. The AC customers never have to see the word amp.", "#services"),
+    ("Electrical keeps its own card", "Panels, rewiring, lighting, chargers and generators are listed under it. The AC customers never have to see the word amp.", "#services", "electrical"),
     ("How you behave in the house", "Price before work, a call if you're late, people who explain. It's worth a section, since a stranger is about to shut off their power.", "#why")])),
  ],
  faqh="What electricians want to know",

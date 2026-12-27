@@ -17,8 +17,8 @@ import build  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/v2/sp/st"
 # px to start above (-) or below the top of the section, when lining it up under the sample's own header isn't best
-NUDGE = {f"{k}-work": -22 for k in ("affordable", "construction", "hvac", "plumber", "roofing")} | {"restaurant-hero-hours": -9999, "restaurant-dish": -16, "restaurant-grid-3": -16, "realestate-statement": -34, "realestate-homes": -14, "law-cta-band": -22, "law-main-section-nth-of-type-7": -14, "law-steps": -14, "home-services": 113, "home-membership": 12, "home-services-plumbing": -14}
-PART = {"home-services-plumbing": "#services .svc:nth-child(2)"}  # one card of the section, with the card before it hidden
+NUDGE = {f"{k}-work": -22 for k in ("affordable", "construction", "hvac", "plumber", "roofing")} | {"restaurant-hero-hours": -9999, "restaurant-dish": -16, "restaurant-grid-3": -16, "realestate-statement": -34, "realestate-homes": -14, "law-cta-band": -22, "law-main-section-nth-of-type-7": -14, "law-steps": -14, "home-services": 113, "home-membership": 12, "home-services-plumbing": -14, "home-services-electrical": -14, "vet-section-mist": 120, "spa-section-oat": 262}
+PART = {"home-services-plumbing": "#services .svc:nth-child(2)", "home-services-electrical": "#services .svc:nth-child(3)"}  # one card of the section, with the card before it hidden
 # the six short samples have no header that stays put while you scroll. These pictures give them one.
 BAR = "header{position:fixed!important;background:var(--bg)!important;color:var(--ink)!important}.x-plumber header{background:#0A5266!important;color:#fff!important}header .lg,header .mn{color:inherit!important}"
 
@@ -63,7 +63,7 @@ VIEW = """([biz, tab, view]) => {
     const s = structuredClone(keep), all = [...s.l || [], ...s.r || []];
     if (view === 'list') s.b = null, s.l = [{rows: keep.b[0].chat.list.map(x => { const [n, w, t, u] = x.split('|'); return `@|${n}|${t}|${u ? 'b:New' : ''}|${w}` })}];
     else if (view === 'open') s.l = [...s.r, ...s.l.map(c => ({t: `All ${tab.toLowerCase()}`, ...c}))];
-    else s.l = view.split(' + ').map(x => { const [t, n] = x.split(':'), c = all.find(c => c.t === t); if (!c) throw Error(`${biz} ${tab} has no ${t}`); return n ? {...c, n: `${n} of ${c.n}`, rows: c.rows.slice(0, +n)} : c });
+    else s.l = view.split(' + ').map(x => { const [t, n] = x.split(':'), c = all.find(c => c.t === t); if (!c) throw Error(`${biz} ${tab} has no ${t}`); return n ? {...c, n: `${n} of ${c.n}`, rows: c.rows.slice(0, +n)} : c }).concat(all.filter(c => !view.split(' + ').some(x => x.split(':')[0] === c.t)));  // then the rest of that screen, so the phone is never half empty
     s.r = [];
     T[tab] = s;
   }

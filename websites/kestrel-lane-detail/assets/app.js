@@ -69,7 +69,7 @@
         if (el.hasAttribute("data-reveal-stagger")) Array.prototype.forEach.call(el.children, function (c, i) { c.style.transitionDelay = (i * 0.07) + "s"; });
         el.classList.add("in"); io.unobserve(el);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px -6% 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
   }
 

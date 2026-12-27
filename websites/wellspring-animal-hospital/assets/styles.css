@@ -324,3 +324,9 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 }
 @media (max-width:480px){.hero__scroll{display:none}} /* it ran into the phone number */
 .drawer a svg{width:19px;height:19px;flex:none} /* had no size, so it filled the menu */
+/* phones: the dog in the picture, and the words on something calm */
+@media (max-width:760px){.hero__media img{object-position:66% 50%}.hero__media::after{background:linear-gradient(180deg,rgba(251,248,243,.94) 0%,rgba(251,248,243,.9) 52%,rgba(251,248,243,.35) 74%,rgba(251,248,243,.1) 100%)}.hero__rating{padding:6px 10px;border-radius:12px;background:rgba(251,248,243,.88)}}
+
+/* Designer review, December 26 */
+.hero__rating{padding:.5rem .85rem;border-radius:14px;background:rgba(255,253,249,.9);color:#2b2226}
+.hero .btn--ghost{background:rgba(255,253,249,.82);box-shadow:inset 0 0 0 1.5px rgba(30,107,82,.45)}

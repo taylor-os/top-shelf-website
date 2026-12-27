@@ -21,7 +21,7 @@ P = dict(
          ["Registration, first month only", "$19.50", "$19.50", "$19.50", "$0"],
          ["Twelve months, paid monthly", "$1,783.50", "$2,623.50", "$4,603.50", "$2,376"],
          ["Twelve months, plan paid yearly", "$1,543.50", "$2,023.50", "$3,403.50", "$2,376. We bill monthly"]],
-   note="Read December 26, 2026. Ours is the last column. Taxes aren't in any of them. Our pages that compare phone systems leave out registration, so there you'll see Quo at $144, $214 and $379. On a yearly Quo plan, five people pay less than they would here, and that's for the phone without a schedule, estimates or invoices.",
+   note="Read December 26, 2026. Top Shelf is ours. Taxes aren't in any of them. Our pages that compare phone systems leave out registration, so there you'll see Quo at $144, $214 and $379. On a yearly Quo plan, five people pay less than they would here, and that's for the phone without a schedule, estimates or invoices.",
    src=[("Quo plans", "https://www.quo.com/pricing"), ("Quo AI pricing", "https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing.md"), ("Quo registration", "https://support.quo.com/getting-started/carrier-registration/carrier-registration"), ("Quo auto attendant", "https://www.quo.com/product/auto-attendant")])),
   ("answer", dict(h="What are some good alternatives to OpenPhone?", ps=[
     "**Top Shelf**, ours, if you're also paying for scheduling or invoicing software, or doing it on paper. One price covers the phone and that software for up to 10 people.",

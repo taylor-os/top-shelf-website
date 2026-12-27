@@ -20,7 +20,7 @@ P = dict(
          ["Booth rent", "Not on the page we read", "Not on the page we read", "Not on the page we read", "Weekly or monthly, with a private login"],
          ["Calling from the business number", "The number starts on Plus", "Clients can text it or leave a voicemail. No calls out", "Same as Plus", "Both ways, with the $99 phone line"],
          ["Phone support", "Weekdays, first 90 days", "Ask", "Day and night", "Yes, a real number"]],
-   note="Read December 26, 2026, on squareup.com. Square Pro is a custom price for shops running over $250,000 a year. The last column is our own product.",
+   note="Read December 26, 2026, on squareup.com. Square Pro is a custom price for shops running over $250,000 a year. Top Shelf is our own product.",
    src=[("Square Appointments pricing", "https://squareup.com/us/en/appointments/pricing"), ("Square Appointments", "https://squareup.com/us/en/appointments")])),
   ("table", dict(h="One $90 cut and gloss, everywhere we checked.", lede="Look at the saved-card column if you charge deposits, no-shows or regulars who never carry a wallet.", bg="brown",
    cols=["Four people, a month", "$90 at the desk", "$90 on a saved or typed card", "If its marketplace sent her"],

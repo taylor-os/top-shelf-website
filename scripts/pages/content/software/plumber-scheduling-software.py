@@ -8,7 +8,7 @@ P = dict(
   lede="Book the heaters and the shower valves. Leave a hole for whatever bursts. When it does, you can see that Terrell's free at noon, and he can see the address, the shut-off and the photos from last time.",
   price="**$99 a month** for up to 10 people, whoever answers the phone included."),
  body=[
-  ("table", dict(h="A plumbing week, with the holes drawn in.", lede="Three plumbers at our sample shop, Copperline. The middle column is the one most calendars forget.",
+  ("table", dict(h="A plumbing week, with the holes drawn in.", lede="Three plumbers at our sample shop, Copperline. “Held open” is the part most calendars forget.",
    cols=["Booked ahead", "Held open", "Off"],
    rows=[["Monday", "One water heater. Nothing else before noon", "Two slots. Weekend leaks call first thing", ""],
          ["Tuesday", "Tankless flush, shower valve, gas line, camera job", "Terrell, after noon", ""],

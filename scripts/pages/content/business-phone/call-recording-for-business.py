@@ -5,7 +5,7 @@ P = dict(
  desc="Record business calls and find them on the customer's record. You choose who listens and if calls are kept 30, 90 or 365 days. Plus what the recording laws say.",
  hero=dict(kind="app", biz="maintenance", tab="Team",
   h1="Call recording for business, with a say in who listens.",
-  lede="A customer says you agreed to do the doors for free. Open their record, find the call, press play. Look at the right side of this sample: “Hear every call” is off for the field tech, and that's your switch to flip.",
+  lede="A customer says you agreed to do the doors for free. Open their record, find the call, press play. Look at the field tech's switches in this sample: “Hear every call” is off, and that's your switch to flip.",
   price="**Included in the $99 phone line**, which goes with the $99 CRM. Off until you turn it on."),
  body=[
   ("answer", dict(h="Is it legal to record business calls?", ps=[

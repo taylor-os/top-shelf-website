@@ -326,3 +326,9 @@ ul{margin:0;padding:0;list-style:none}button{font-family:inherit;cursor:pointer;
   .header .brand__name{font-size:1rem;min-width:0}
   .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
 }
+
+/* Designer review, December 26 */
+.quote{margin:0}
+@media (max-width:560px){.footer__grid>:first-child,.footer__grid>:last-child{grid-column:1/-1}}
+.section--teal:has(.cta-band){background:linear-gradient(20deg,var(--teal-700),var(--teal-600))}
+@media (min-width:561px) and (max-width:1024px){.grid-3:has(>.pillar)>:last-child:nth-child(odd),.quotes>:last-child:nth-child(odd){grid-column:1/-1}}

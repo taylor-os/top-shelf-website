@@ -8,7 +8,7 @@ P = dict(
   lede="This one was arranged for a property manager. Jobs became work orders, and a customer became a unit with a tenant, a lease date and a note about the cat. We do that part for you.",
   price="**$99 a month** for 1 to 10 people. The setup and the changes for your business are in that price."),
  body=[
-  ("table", dict(h="Two screens, before we touch them and after.", lede="The left column is where everybody starts. The other two are sample companies we made up, and you can click both of them on this page.", bg="slate",
+  ("table", dict(h="Two screens, before we touch them and after.", lede="The first one is where everybody starts. The other two are sample companies we made up, and you can click both of them on this page.", bg="slate",
    cols=["Before", "After, for a property manager", "After, for a solar installer"],
    rows=[["**Customer record**", "Name, phone, address, notes", "Tenant, lease end, whether it's OK to enter, which owner pays", "Owns or rents, roof type and year, summer electric bill"],
          ["**Work screen**", "“Jobs,” with a customer on each", "“Work orders,” with a unit and a building on each", "Site surveys first, then installs that run for days"],

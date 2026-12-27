@@ -62,7 +62,7 @@
 .pl .bk-field input:focus-visible{outline:2px solid var(--acc-hi);outline-offset:2px}
 .pl .bk-consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:var(--muted);margin:14px 0}
 .pl .bk-consent input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:#C9A86A}
-.pl .bk-submit{width:100%;justify-content:center;margin-top:6px}.pl .bk-msg{min-height:1.1rem;font-size:14.5px;margin:8px 0 0}.pl .bk-msg.err{color:#E5A3A3}
+.pl .bk-submit{width:100%;border:0;justify-content:center;margin-top:6px}.pl .bk-msg{min-height:1.1rem;font-size:14.5px;margin:8px 0 0}.pl .bk-msg.err{color:#E5A3A3}
 .pl .bk-state{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:32px 12px}.pl .bk-state svg{color:var(--acc-hi)}.pl .bk-state h3{margin:0}.pl .bk-state p{color:var(--muted);max-width:22rem}
 .pl .bk-spin{width:26px;height:26px;border:2px solid var(--line2);border-top-color:var(--acc-hi);border-radius:50%;animation:bk-rot .7s linear infinite}
 @keyframes bk-rot{to{transform:rotate(360deg)}}

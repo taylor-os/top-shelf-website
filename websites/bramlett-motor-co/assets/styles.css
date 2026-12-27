@@ -499,3 +499,6 @@ input[type=date]{color-scheme:dark}
   .header .brand__name{font-size:1rem;min-width:0}
   .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
 }
+
+/* Designer review, December 26 */
+.thread .bub{margin:0;font-size:.9rem}.thread .bub--out{color:#111113}.thread .bub--in{color:var(--ink)}

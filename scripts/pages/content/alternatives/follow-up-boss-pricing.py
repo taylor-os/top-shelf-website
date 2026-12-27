@@ -28,7 +28,7 @@ P = dict(
     "## Is Follow Up Boss worth it?",
     "If you buy leads and a few slip away every week, it can be. Lead sources and connections are unlimited on every plan, and Action Plans keep following up without anyone remembering to. Its own site says it isn't meant for someone with fewer than 30 leads a month. Below that, you'd be paying for a machine with nothing to feed it."],
    box=dict(h="Where the cheaper plan flips", li=["Grow with calling: Pro costs less from 5 people up", "Grow without calling: Pro costs less from 8 people up", "Pro: Platform costs less from 21 people up", "The flips are at the same sizes on yearly billing"]))),
-  ("table", dict(h="Five agents, and a lead at 9 PM.", bg="brown", lede="Price aside, this is what separates them. Ours is the right-hand column.", us=2,
+  ("table", dict(h="Five agents, and a lead at 9 PM.", bg="brown", lede="Price aside, this is what separates them. Ours is listed last.", us=2,
    cols=["Follow Up Boss Grow", "Follow Up Boss Pro", "Top Shelf, with the phone line"],
    rows=[["Lead sources", "Unlimited, and so are integrations", "The same", "Your website's form comes straight in. Others you add by hand or from a spreadsheet, so ask about yours"],
          ["First reply", "A first text can go by itself. Ask if Grow covers it", "A first text can go by itself", "Top of the morning list, with a one-tap reply. A person sends it"],

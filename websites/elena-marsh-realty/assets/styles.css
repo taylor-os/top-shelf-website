@@ -333,3 +333,7 @@ svg{display:block}
   .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
 }
 .drawer a svg{width:19px;height:19px;flex:none} /* had no size, so it filled the menu */
+
+/* Designer review, December 26 */
+svg:not(.brand__mark){fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.head__l{max-width:min(100%,56rem)}.invite{padding-block:5rem}.invite__in{max-width:44rem;margin-inline:auto}.footer__bottom{padding-bottom:1.6rem}

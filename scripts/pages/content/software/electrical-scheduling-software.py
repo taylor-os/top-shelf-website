@@ -11,7 +11,7 @@ P = dict(
   ("table", dict(h="A week that has room in it.", lede="Next week at Brightpath Electric, our sample shop. One panel going in, one generator, one person off, and Diego's Friday held open on purpose.",
    cols=["Diego, master", "Hannah, journeyman", "Marcus, apprentice crew"],
    rows=[["Monday", "Whitman panel, **inspection visit** 8 to 10. Then two service calls", "Three service calls. The 2:00 slot stays open", "Under-cabinet lights, Prosper"],
-         ["Tuesday", "Quinn panel, **first visit**. Power off 8 to 4", "Service calls", "With Diego at Quinn's"],
+         ["Tuesday", "Quinn panel, first visit. Power off 8 to 4", "Service calls", "With Diego at Quinn's"],
          ["Wednesday", "Generator pad, meet the gas plumber at 9", "Charger circuit, Frisco", "Outlets and two fans"],
          ["Thursday", "Quinn panel, **inspection visit** 10 to 12", "**Off**", "Attic fan, then smoke detectors"],
          ["Friday", "Held for anything that failed inspection", "Hot tub circuit", "Small jobs from the waiting list"]],

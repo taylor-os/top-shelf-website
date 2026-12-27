@@ -464,3 +464,10 @@ button{font-family:inherit;cursor:pointer;border:0;background:none}
   .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
 }
 @media (max-width:480px){.hero__scroll{display:none}} /* it ran into the phone number */
+
+/* Designer review, December 26 */
+.quote{margin:0}
+@media (max-width:560px){.footer__grid>:first-child,.footer__grid>:last-child{grid-column:1/-1}}
+@media (max-width:1024px){.hero__scroll{display:none}}
+.quote__who .quote__avatar{color:var(--amber-300);font-size:1rem}
+@media (max-width:1080px){.nav,.header__phone{display:none}.nav-toggle{display:flex}.quotes{grid-template-columns:1fr}}

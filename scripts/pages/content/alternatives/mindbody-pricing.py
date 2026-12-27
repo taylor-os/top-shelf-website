@@ -55,7 +55,7 @@ P = dict(
          ["Card at the counter", "Unposted percent, plus 10¢ to 30¢", "2.29% + 19¢ and $10 a month", "2.29% + 20¢", "Helcim's rate, on request"],
          ["New client it finds you", "20%, $30 at most", "We read no commission", "20%, $6 at least", "No marketplace, so no cut"],
          ["Way out", "End of term, 30 days' notice", "Anytime", "Anytime", "Any month, 30 days' notice"]],
-   note="Read December 26, 2026. Vagaro's rate is for shops over $4,000 a month in cards. We own the last column.",
+   note="Read December 26, 2026. Vagaro's rate is for shops over $4,000 a month in cards. Top Shelf is ours.",
    src=[("Mindbody on contracts and data", "https://www.mindbodyonline.com/business/education/blog/mindbody-contracts-cancellation-data"), ("Mindbody terms", "https://www.mindbodyonline.com/company/legal/terms-of-service"), ("Vagaro pricing", "https://www.vagaro.com/pro/pricing"), ("Vagaro card rates", "https://support.vagaro.com/hc/en-us/articles/115000595607-United-States-Credit-Card-Processing-Rates-and-Fees"), ("Fresha pricing", "https://www.fresha.com/pricing"), ("GlossGenius plans", "https://glossgenius.help/articles/glossgenius-pricing-and-subscription-plans"), ("Square Appointments pricing", "https://squareup.com/us/en/appointments/pricing"), ("Mindbody reviews", "https://apps.apple.com/us/app/mindbody-business/id599125654?see-all=reviews&platform=iphone")])),
   ("story", dict(biz="salon-spa", h="What $99 looks like at one front desk.", lede="Harper and her salon are made up. If you've seen the inside of a class schedule, notice how little is on these.", steps=[
     ("Who's here at 10:50", "Olivia is processing, Claire and Tara are in chairs, Eli just checked in. That's the first screen, before anyone clicks.", "Today"),

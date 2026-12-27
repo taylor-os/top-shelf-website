@@ -34,7 +34,7 @@ P = dict(
          ["Outgoing and incoming talk", "Unlimited", "Unlimited", "Unlimited", "1,000 minutes, then 2.5¢"],
          ["Hire a sixth person", "$33 more", "$35 more", "$30 more", "$0"],
          ["Where your jobs and customers live", "Another program", "Another program", "Another program", "Same app"]],
-   note="We make the last column. All three of the others have a cheaper plan or a yearly discount, taxes and carrier fees are left out, and the lowest prices we found are on [[/alternatives/ringcentral-alternatives|RingCentral alternatives]].",
+   note="Top Shelf is ours. All three of the others have a cheaper plan or a yearly discount, taxes and carrier fees are left out, and the lowest prices we found are on [[/alternatives/ringcentral-alternatives|RingCentral alternatives]].",
    src=[("Quo", "https://www.quo.com/pricing"), ("Nextiva", "https://www.nextiva.com/nextiva-pricing"), ("RingCentral phone", "https://www.ringcentral.com/pricing/business-phone"), ("RingCentral AI", "https://www.ringcentral.com/pricing/ai-receptionist")])),
   ("texts", dict(who="Northpoint Air", h="Texting from the office number.", lede="Tess is on a roof. Dana isn't. The customer doesn't need to know who typed it.", msgs=[
     ("wh", "Monday, 1:15 PM"), ("me", "Is it normal for the new thermostat to say wait?"), ("us", "Hi Renee, it's Dana at Northpoint. Yes, it holds off a few minutes after you change it. Is it still doing it?"), ("me", "It stopped! Thank you"),

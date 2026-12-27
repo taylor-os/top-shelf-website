@@ -320,3 +320,6 @@ body.hero-dark .header:not(.scrolled) .nav-toggle{color:var(--d-head)}
   .header .brand__name{font-size:1rem;min-width:0}
   .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
 }
+
+/* Designer review, December 26 */
+@media (max-width:560px){.footer__grid>:first-child,.footer__grid>:last-child{grid-column:1/-1}}

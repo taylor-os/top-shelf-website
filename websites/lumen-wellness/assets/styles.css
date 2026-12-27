@@ -349,3 +349,6 @@ body:has(.drawer.open)::before{content:"";position:fixed;inset:0;background:rgba
 }
 @media (max-width:480px){.hero__scroll{display:none}} /* it ran into the phone number */
 .drawer a svg{width:19px;height:19px;flex:none} /* had no size, so it filled the menu */
+
+/* Designer review, December 26 */
+.hero__rating{padding:.5rem .85rem;border-radius:14px;background:rgba(255,253,249,.9);color:#2b2226}

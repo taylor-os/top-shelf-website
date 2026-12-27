@@ -315,3 +315,9 @@ em,.italic{font-style:italic}
   .header .brand__name small{font-size:.44rem;letter-spacing:.1em}
 }
 .drawer a svg{width:19px;height:19px;flex:none} /* had no size, so it filled the menu */
+
+/* Designer review, December 26 */
+.quote{margin:0}
+@media (max-width:560px){.footer__grid>:first-child,.footer__grid>:last-child{grid-column:1/-1}}
+.footer .brand__name small{color:var(--terra-300)}.btn--on-sage{color:#3f4b34}
+@media (max-width:1024px){.hero{padding-bottom:2.5rem}}

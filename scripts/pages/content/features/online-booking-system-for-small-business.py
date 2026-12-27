@@ -12,7 +12,7 @@ P = dict(
     dict(us=True, h="Salon, spa, barber, car detailing", price="Full booking", p="Salon clients book by service and by person. Both kinds see 14 days ahead, and you can ask for a deposit. Detailing customers choose the vehicle size and the work, see the price, then the times long enough to fit it."),
     dict(h="Law, accounting, therapy, photos", price="A simple link to an open time", p="One visit length for each calendar and the same hours each day you're open. No service menu, prices, deposits or choice of person. The confirmation shows on the screen, and no reminder texts go out by themselves."),
     dict(h="Cleaning, plumbing, HVAC, garage doors", price="A request, and you set the time", p="Name, address, what they need and which day suits them. A repair or a first cleaning could take an hour or all afternoon, so your office sets the time.")])),
-  ("table", dict(h="The booking page, screen by screen.", bg="slate", lede="This is full booking, the first kind. A hair client is on her phone at 10 at night. The right side is what the page is doing while she taps.",
+  ("table", dict(h="The booking page, screen by screen.", bg="slate", lede="This is full booking, the first kind. A hair client is on her phone at 10 at night. Under each tap is what the page is doing.",
    cols=["What she sees", "What it's checking"],
    rows=[["1. Services", "Your menu with prices and lengths. She adds a cut and a gloss", "The two lengths added together"],
          ["2. Who", "The people who do both, or “anyone”", "Each person's own price and speed for that service"],

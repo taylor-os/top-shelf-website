@@ -21,7 +21,7 @@ P = dict(
     ("No-shows, handled by a person", "Turn on a no-show fee and charge the saved card in one tap. It never charges anybody by itself, so you can let the sick kid slide."),
     ("Your senior therapist costs more", "Give each person their own hours, sessions and lengths, and set prices by level.")])),
   ("story", dict(biz="salon-spa", bg="slate", h="Reading a salon sample as a massage therapist.", lede="Lumen Wellness is a made-up salon and spa. The screens are the ones you'd use. Here's where your work would sit.", steps=[
-    ("Each column is a therapist", "Tess has nothing from 11:45 to 2:00. On your calendar, that could be lunch and a walk around the block, outside her hours so nobody can book it.", "Calendar"),
+    ("One person, one day", "Tess has nothing from 11:45 to 2:00. On your calendar, that could be lunch and a walk around the block, outside her hours so nobody can book it.", "Calendar"),
     ("The client card holds what matters", "Tara's card says who she sees and what she likes. Yours would say how much pressure and which side to leave alone.", "Clients", "open"),
     ("Checkout is quick and quiet", "The deposit has already come off the ticket. She taps a tip, pays with a reader, a saved card or cash, and she's back in the parking lot still relaxed.", "Checkout")])),
   ("answer", dict(h="What is the best massage scheduling software?", ps=[

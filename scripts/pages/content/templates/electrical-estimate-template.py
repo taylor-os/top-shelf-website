@@ -55,7 +55,7 @@ P = dict(
                 "## The half hour everyone forgets",
                 "Somebody has to be there when the inspector comes, and inspectors come when they come. Thirty minutes of waiting is $60.00 at this rate. Put it in your labor hours, or add a line called “Meet the inspector.” Don't find out about it afterward.",
             ],
-            box=dict(h="Six ways an electrical price goes wrong", li=["Cable measured as the crow flies", "Copper priced from last month's receipt", "A breaker the panel doesn't take", "No spaces left, noticed on the day", "A permit nobody put on the page", "“Install outlets” with no number in front of it"]))),
+            box=dict(h="Six ways an electrical price goes wrong", no=True, li=["Cable measured as the crow flies", "Copper priced from last month's receipt", "A breaker the panel doesn't take", "No spaces left, noticed on the day", "A permit nobody put on the page", "“Install outlets” with no number in front of it"]))),
         ("rows", dict(
             h="Answer the permit questions before they're asked",
             lede="Most customers have never had an inspector in the building. Two lines in the notes save you the phone call.",

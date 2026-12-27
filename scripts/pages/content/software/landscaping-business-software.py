@@ -8,7 +8,7 @@ P = dict(
   lede="Two mowing crews and a stone guy leave at seven. The Hollis family wants the back yard skipped, Karen needs a call back, and Raul still hasn't answered about the sod. One screen has all of it before the trailers are hooked up.",
   price="**$99 a month** for up to 10 people. We fit it to yard work before you start, at no charge."),
  body=[
-  ("table", dict(h="What lawn care software costs at your size.", lede="Regular prices, paid by the month. Ours is the column that stays put while you go from one mower to ten people.", us=3,
+  ("table", dict(h="What lawn care software costs at your size.", lede="Regular prices, paid by the month. Ours is the price that stays put while you go from one mower to ten people.", us=3,
    cols=["Joist", "Housecall Pro", "Jobber, per a review site", "Top Shelf"],
    rows=[["Just you", "**$17** (Pro), with no calendar", "$79 (Basic)", "$49 (Core)", "$99"],
          ["Four people", "Ask. The page gives no user limit", "$189 (Essentials, up to 5)", "$199 (Connect, up to 5)", "**$99**"],

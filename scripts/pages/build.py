@@ -78,6 +78,11 @@ def t(s):
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
 
 
+def th(s):
+    """t() for headings: a word with a hyphen in it stays on one line."""
+    return re.sub(r"(?<![\w>/])[\w'’]+(?:-[\w'’]+)+[?.!,:]?(?![^<]*>)", r'<span class="nw">\g<0></span>', t(s))
+
+
 BAD, NOPIC, NOFILE, ALL = [], [], [], {}
 for _f in (HERE / "content").rglob("*.py"):
     ALL[f"/{_f.parent.name}/{_f.stem}"] = runpy.run_path(str(_f))["P"]
@@ -130,6 +135,9 @@ def stories(p):
 
 SAMPLES = {"law": ("/websites/halcourt-vale/index.html", "Halcourt & Vale"), "restaurant": ("/websites/ember-and-oak/index.html", "Ember & Oak"), "realestate": ("/websites/elena-marsh-realty/index.html", "Elena Marsh Real Estate"), "auto": ("/websites/apex-auto-werks/index.html", "Apex Auto Werks"), "home": ("/websites/everline-home-services/index.html", "Everline Home Services"), "dental": ("/websites/brightwater-dental/index.html", "Brightwater Dental"), "spa": ("/websites/lumen-wellness/index.html", "Lumen Wellness"), "gym": ("/websites/larkspur-strength-club/index.html", "Larkspur Strength Club"), "vet": ("/websites/wellspring-animal-hospital/index.html", "Wellspring Animal Hospital"), "dealer": ("/websites/bramlett-motor-co/index.html", "Bramlett Motor Co."), "detail": ("/websites/kestrel-lane-detail/index.html", "Kestrel Lane Detail"), "shop": ("/websites/field-and-fawn/index.html", "Field & Fawn")}
 SAMPLES |= {k: (f"/assets/v2/sp/site.html#{k}", n) for k, n in {"roofing": "Highline Roofing", "plumber": "Copperline Plumbing", "hvac": "Northpoint Air", "construction": "Ridgeway Builders", "plano": "Juniper & Twine", "affordable": "Sunday Crust", "landscaping": "Cedar & Sod", "landscapingold": "Cedar & Sod, before", "electrician": "Brightpath Electric", "therapist": "Quiet Harbor Counseling", "chiropractor": "Straightline Chiropractic", "medical": "Prairie Oak Family Medicine", "accountant": "Hadley & Moss", "trainer": "Groundwork Training", "contractor": "Tillery Home Works", "frisco": "Fernway", "tree": "Tall Timber Tree Care", "dayspa": "Fern & Flannel Day Spa", "salon": "Marlowe Hair", "handyman": "Fix-It Frank", "remodeling": "Halfway House Remodeling", "pest": "Doorstep Pest Control", "insurance": "Birchline Insurance", "mckinney": "Loft & Lumber", "fortworth": "Tin Lantern Taproom", "rockwall": "Harbor Row Tasting Room", "junk": "Gone By Noon", "dallas": "Alder & Pine Tailoring", "arlington": "Six Lug Tire & Alignment", "denton": "Porchlight Coffee", "richardson": "Clearwater Eye Care", "groomer": "Muddy Paws Grooming"}.items()}
+# px further down (or up) a sample to stop, when the start of the part hides what the step talks about
+LOWER = {("realestate", ".homes"): 360, ("restaurant", ".grid-3"): 250, ("gym", ".steps"): -190}
+RIGHT = {"salon", "insurance", "groomer", "accountant"}  # samples with their words on the right, so the phone stands on the left
 INDUSTRY = {"law": "legal", "restaurant": "restaurants", "auto": "auto-repair", "realestate": "real-estate", "salon": "salon-spa", "dealer": "car-lots", "clinic": "medical-dental", "fitness": "fitness"}  # the rest of TRADES are home services on the contact form
 
 
@@ -169,7 +177,7 @@ def pick(c):
 def sheet(c):
     """A form people fill in on the page, print, or take as a file. sheets.py makes the files from the same dict.
     c = dict(file, doc, biz, no, fields=[(label, sample)], cols=(work, qty, price), rows=[(work, qty, price)], tax, checks=[(group, [line])], notes=[(label, sample)], sign=[who], foot)"""
-    fld = lambda lab, v, area=False: f'<label><span>{t(lab)}</span>' + (f'<textarea rows="2" data-v="{a(v)}">{t(v)}</textarea>' if area else f'<input value="{a(v)}" data-v="{a(v)}">') + "</label>"
+    fld = lambda lab, v, area=False: f'<label><span>{t(lab)}</span>' + (f'<textarea rows="{2 if area else 1}" data-v="{a(v)}">{t(v)}</textarea>' if area or len(v) > 24 else f'<input value="{a(v)}" data-v="{a(v)}">') + "</label>"
     money = ""
     if c.get("rows"):
         w, q, pr = c["cols"]
@@ -187,7 +195,7 @@ def sheet(c):
 
 def scripts(c):
     """c = dict(fill=[(key, label, sample)], groups=[(tab, [(title, text)])]); {key} in a text becomes what they typed."""
-    inp = "".join(f'<label><span>{t(lab)}</span><input data-k="{k}" value="{a(v)}"></label>' for k, lab, v in c["fill"])
+    inp = "".join(f'<label><span>{t(lab)}</span><textarea rows="1" data-k="{k}">{t(v)}</textarea></label>' for k, lab, v in c["fill"])
     val = {k: v for k, _, v in c["fill"]}
     sub = lambda x: re.sub(r"\{(\w+)\}", lambda m: f'<mark data-k="{m[1]}">{t(val[m[1]])}</mark>', t(x))
     chips = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{t(g)}</button>' for i, (g, _) in enumerate(c["groups"]))
@@ -206,7 +214,7 @@ def review():
 def hero(p):
     h = p["hero"]
     k = h["kind"]
-    head, lede = f'<h1 class="s-h1">{t(h["h1"])}</h1>', f'<p class="s-hl">{t(h["lede"])}</p>'
+    head, lede = f'<h1 class="s-h1{" long" if len(h["h1"]) > 54 and re.search(r"\w{11}", h["h1"]) else ""}">{re.sub(r"^([^:<]+:) (.+)$", r"\1 <span>\2</span>", th(h["h1"]))}</h1>', f'<p class="s-hl">{t(h["lede"])}</p>'
     price = f'<p class="s-hp">{t(h["price"])}</p>'
     note = f'<p class="s-cn">{t(h.get("note", "Fill out a short form. We call you to talk it through." if p.get("want") == "website" else "Free setup. No contract. We call you, then send a demo." if p.get("phone") else "Free setup, no contract. Texting customers adds the phone line, $99 a month."))}</p>'
     act = price + cta(p) + note
@@ -217,7 +225,7 @@ def hero(p):
         inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div>{takes(h)}</div>'
         attr = ""
     elif k == "site":
-        inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div><div><div class="s-site">{site(h["site"])}</div><p class="s-cap"><span class="s-big">Scroll either screen. </span>{t(SAMPLES[h["site"]][1])} is a sample we made up. <a href="{SAMPLES[h["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a></p></div></div>'
+        inner = f'<div class="s-in s-split"><div>{crumb(p)}{head}{lede}{act}</div><div><div class="s-site{" l" if h["site"] in RIGHT else ""}">{site(h["site"])}</div><p class="s-cap"><span class="s-big">Scroll either screen. </span>{t(SAMPLES[h["site"]][1])} is a sample we made up. <a href="{SAMPLES[h["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a></p></div></div>'
         attr = ' data-demo="site"'
     elif k in ("sheet", "scripts", "review"):
         inner = f'<div class="s-in"><div class="s-top"><div>{crumb(p)}{head}</div><div class="s-r">{lede}{act}</div></div>{sheet(h["sheet"]) if k == "sheet" else scripts(h["scripts"]) if k == "scripts" else review()}</div>'
@@ -232,14 +240,14 @@ def hero(p):
 def top(b):
     eb = f'<p class="h-eb">{t(b["eb"])}</p>' if b.get("eb") else ""
     ld = f'<p class="s-lede">{t(b["lede"])}</p>' if b.get("lede") else ""
-    return f'<div class="h-rv">{eb}<h2 class="h-h2">{t(b["h"])}</h2>{ld}</div>'
+    return f'<div class="h-rv">{eb}<h2 class="h-h2">{th(b["h"])}</h2>{ld}</div>'
 
 
 def story(b, p):
     demo = "site" if b.get("site") else "app"
     key, name = (b["site"], SAMPLES[b["site"]][1]) if demo == "site" else (b["biz"], BIZ[b["biz"]])
     pic = lambda s: f'<figure class="h-ph s-sph"><div class="h-pscr">{still(still_name(key, *s[2:]), f"{name}, sample {'website' if demo == 'site' else 'CRM'} on a phone: {plain(s[0])}")}</div></figure>'
-    li = "".join(f'<li data-{"sel" if demo == "site" else "tab"}="{a(s[2])}"><button type="button" aria-expanded="false">{t(s[0])}</button><div><div class="s-sb"><p>{t(s[1])}</p>{pic(s)}</div></div><i aria-hidden="true"></i></li>' for s in b["steps"])
+    li = "".join(f'<li data-{"sel" if demo == "site" else "tab"}="{a(s[2])}"{f' data-dy="{LOWER[b["site"], s[2]]}"' if (b.get("site"), s[2]) in LOWER else ""}><button type="button" aria-expanded="false">{t(s[0])}</button><div><div class="s-sb"><p>{t(s[1])}</p>{pic(s)}</div></div><i aria-hidden="true"></i></li>' for s in b["steps"])
     dev = site(b["site"]) if demo == "site" else app(b["biz"])
     attr = 'data-demo="site"' if demo == "site" else f'data-demo="app" data-biz="{b["biz"]}" data-tab="{a(b["steps"][0][2])}"'
     full = f'. <a href="{SAMPLES[b["site"]][0]}" target="_blank" rel="noopener nofollow">Open the full sample</a>' if demo == "site" else ""
@@ -249,7 +257,7 @@ def story(b, p):
 
 def shot(b, p):
     w = "/assets/v2/ledgerpro/w/bank-2left-d-4k-"
-    return top(b) + f'<figure class="h-lap s-shot"><div class="h-bez"><div class="h-scr"><img src="{w}1600.webp" srcset="{w}1200.webp 1200w, {w}1600.webp 1600w" sizes="(min-width:1100px) 1000px, 92vw" width="1600" height="900" alt="{a(b["alt"])}" loading="lazy" decoding="async"></div></div><div class="h-base"></div></figure><p class="s-cap">{t(b["cap"])}</p>'
+    return top(b) + f'<figure class="h-lap s-shot"><div class="h-bez"><div class="h-scr"><picture><source media="(max-width:760px)" srcset="{w}phone.webp" width="1200" height="2469"><img src="{w}1600.webp" srcset="{w}1200.webp 1200w, {w}1600.webp 1600w" sizes="(min-width:1100px) 1000px, 92vw" width="1600" height="900" alt="{a(b["alt"])}" loading="lazy" decoding="async"></picture></div></div><div class="h-base"></div></figure><p class="s-cap">{t(b["cap"])}</p>'
 
 
 def thread(b, p):
@@ -269,7 +277,7 @@ def rows(b, p):
 def answer(b, p):
     ps = "".join(f"<h3>{t(x[3:])}</h3>" if x.startswith("## ") else f"<p>{t(x)}</p>" for x in b["ps"])
     bx = b["box"]
-    return f'<div class="s-ans"><div class="c h-rv"><h2 class="h-h2">{t(b["h"])}</h2>{ps}</div><aside class="s-box{" no" if bx.get("no") else ""} h-rv"><h3>{t(bx["h"])}</h3><ul>{"".join(f"<li>{t(x)}</li>" for x in bx["li"])}</ul></aside></div>'
+    return f'<div class="s-ans"><div class="c h-rv"><h2 class="h-h2">{th(b["h"])}</h2>{ps}</div><aside class="s-box{" no" if bx.get("no") else ""} h-rv"><h3>{t(bx["h"])}</h3><ul>{"".join(f"<li>{t(x)}</li>" for x in bx["li"])}</ul></aside></div>'
 
 
 def calc(b, p):
@@ -303,7 +311,7 @@ def compare(b, p):
 def table(b, p):
     us = b.get("us")  # index of our column, counted from 0 after the row label
     hd = "".join(f'<th scope="col"{" class=us" if i == us else ""}>{t(x)}</th>' for i, x in enumerate(b["cols"]))
-    tr = "".join(f'<tr><th scope="row">{t(r[0])}</th>' + "".join(f'<td data-l="{a(plain(b["cols"][i]))}"{" class=us" if i == us else ""}><span>{t(x)}</span></td>' for i, x in enumerate(r[1:])) + "</tr>" for r in b["rows"])
+    tr = "".join(f'<tr><th scope="row">{t(r[0])}</th>' + "".join(f'<td data-l="{a(plain(b["cols"][i]))}" class="{"us" * (i == us)}{" mt" * (not x.strip())}"><span>{t(x)}</span></td>' for i, x in enumerate(r[1:])) + "</tr>" for r in b["rows"])
     cap = f'<caption>{t(b["cap"])}</caption>' if b.get("cap") else ""
     src = f'<p class="s-src">{b_src(b["src"])}</p>' if b.get("src") else ""
     nt = f'<p class="s-note">{t(b["note"])}</p>' if b.get("note") else ""
@@ -334,8 +342,8 @@ def switch(p):
     if not kin:
         return ""
     kin.append(p)
-    kin.sort(key=lambda q: list(HUBS).index(q["folder"]))
-    return f'<div class="s-sw"><nav aria-label="More for {a(TRADES[tr])}"><b>{TRADES[tr]}</b>' + "".join(f'<a href="{q["u"]}"{" aria-current=page" if q is p else ""}>{t(q["nav"])}</a>' for q in kin) + "</nav></div>"
+    kin.sort(key=lambda q: (q is not p, list(HUBS).index(q["folder"])))
+    return f'<div class="s-sw"><nav aria-label="More for {a(TRADES[tr])}"><b>{TRADES[tr]}</b>' + "".join(f'<a href="{q["u"]}"{" aria-current=page" if q is p else ""}>{t(q["nav"])}</a>' for q in kin) + ('<a class="mr" href="#more">More</a>' if len(kin) > 6 else "") + "</nav></div>"
 
 
 def dig(p, bg_from):
@@ -362,7 +370,7 @@ def dig(p, bg_from):
     if near:
         grp(HUBS[near][5], [q["u"] for q in PAGES.values() if q["folder"] == near], 6)
     grp("Prices and products", [hub, "/pricing.html"] + [m for m in ("/crm.html", "/websites.html", "/phone.html", "/ledgerpro.html", "/industries.html") if m != hub], 6)
-    return f'<section class="h-sec s-pad s-dig" data-bg="#0B0906" style="--from:{bg_from};background:linear-gradient({bg_from},#0B0906 24vh)"><div class="s-in"><div class="h-rv"><h2 class="h-h2">{t(p.get("dig", "Keep looking around"))}</h2></div><div class="g h-rv">{"".join(groups)}</div></div></section>'
+    return f'<section class="h-sec s-pad s-dig" id="more" data-bg="#0B0906" style="--from:{bg_from};background:linear-gradient({bg_from},#0B0906 24vh)"><div class="s-in"><div class="h-rv"><h2 class="h-h2">{th(p.get("dig", "Keep looking around"))}</h2></div><div class="g n{len(groups)} h-rv">{"".join(groups)}</div></div></section>'
 
 
 # --- page --------------------------------------------------------------------
@@ -424,13 +432,13 @@ def page(p):
         fn, bg = BLOCK[kind]
         bg = b.get("bg", bg)
         c = COL[bg]
-        out.append(f'<section class="h-sec s-pad s-{bg}" data-bg="{c}"{" data-light=1" if bg == "paper" else ""} style="--from:{prev}"{f""" id="{b["id"]}" """ if b.get("id") else ""}><div class="s-in">{fn(b, p)}</div></section>')
+        out.append(f'<section class="h-sec s-pad s-{bg}{" s-ap" if prev == COL["paper"] else ""}" data-bg="{c}"{" data-light=1" if bg == "paper" else ""} style="--from:{prev}"{f""" id="{b["id"]}" """ if b.get("id") else ""}><div class="s-in">{fn(b, p)}</div></section>')
         prev = c
     qa = "".join(f'<details class="h-qa h-rv"{" open" if i == 0 else ""}><summary>{t(q)}</summary><p>{t(x)}</p></details>' for i, (q, x) in enumerate(p["faq"]))
-    out.append(f'<section class="h-sec h-flow h-faq" id="faq" data-bg="#121a22" style="--from:{prev}"><div class="h-wrap h-narrow"><div class="h-rv"><h2 class="h-h2">{t(p.get("faqh", "Questions people ask first"))}</h2></div><div class="h-qas">{qa}</div></div></section>')
+    out.append(f'<section class="h-sec h-flow h-faq{" s-ap" if prev == COL["paper"] else ""}" id="faq" data-bg="#121a22" style="--from:{prev}"><div class="h-wrap h-narrow"><div class="h-rv"><h2 class="h-h2">{th(p.get("faqh", "Questions people ask first"))}</h2></div><div class="h-qas">{qa}</div></div></section>')
     out.append(dig(p, COL["slate"]))
     c = p["close"]
-    out.append(f'<section class="h-sec h-close" id="start" data-bg="#C9A86A" data-light="1" style="--from:#0B0906"><div class="h-wrap" style="padding-top:clamp(120px,15vh,170px);padding-bottom:clamp(90px,12vh,130px)"><div class="s-end-in h-rv"><h2 class="h-h2">{t(c["h"])}</h2><p class="s-lede">{t(c["p"])}</p>{cta(p)}</div></div></section>')
+    out.append(f'<section class="h-sec h-close" id="start" data-bg="#C9A86A" data-light="1" style="--from:#0B0906"><div class="h-wrap" style="padding-top:clamp(120px,15vh,170px);padding-bottom:clamp(90px,12vh,130px)"><div class="s-end-in h-rv"><h2 class="h-h2">{th(c["h"])}</h2><p class="s-lede">{t(c["p"])}</p>{cta(p)}</div></div></section>')
     body = "\n".join(x for x in out if x)
     return shell(p["title"], p["desc"], p["u"], f'<div style="--ac:{acc}">{body}</div>', ld(p), p.get("trade", ""))
 
