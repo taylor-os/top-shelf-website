@@ -1,0 +1,208 @@
+/* The CRM's glass design (top-shelf-crm: skin-glass.css + look-glass.css) for the website's sample screens.
+   Load it LAST. It covers the live samples (try.html, *-d/-m.html, sp/app.html) and the pictures rendered from renders-src.
+   Staff screens only: a customer's page (body.cx) carries the business's own look, never this one.
+   A business type with its own CRM kit takes that kit's colors; the rest get glass in their own theme's colors. */
+
+/* ---------- colors: dark and light glass built from any theme ---------- */
+body:not(.cx) {
+  --g-page: linear-gradient(168deg, color-mix(in srgb, rgb(var(--b-500)) 26%, var(--canvas)), color-mix(in srgb, rgb(var(--b-500)) 7%, var(--canvas)) 34%, var(--sink) 82%);
+  --g-cut: color-mix(in srgb, rgb(var(--b-500)) 22%, var(--canvas));
+  --g-card: linear-gradient(180deg, color-mix(in srgb, #fff 11%, var(--panel)), color-mix(in srgb, #fff 2%, var(--panel)));
+  --g-edge: inset 0 1px 0 #ffffff3d, inset 0 0 0 1px #ffffff14, 0 6px 14px -8px #0009;
+  --g-menu: linear-gradient(180deg, color-mix(in srgb, rgb(var(--b-500)) 7%, var(--em)), color-mix(in srgb, #000 35%, var(--em)));
+  --g-menu-ink: #f5f7f9; --g-menu-ink-2: #c3cad1;
+  --g-cut-ink: #fff; --g-cut-icon: rgb(var(--b-600));
+  --g-lead: linear-gradient(105deg, var(--grad-1), var(--grad-3)); --g-lead-edge: #0009;
+  --g-pick: linear-gradient(105deg, #cfd5dc, #f5f7f9); --g-pick-ink: #15171b;
+  --g-chip: linear-gradient(180deg, #575c66, #3b3f48); --g-chip-ink: #fff;
+  --g-chip-edge: inset 0 1px 0 #ffffff3d, inset 0 0 0 1px #ffffff14, 0 2px 0 #0008;
+  --g-sunk: #0c0d10a6; --g-sunk-edge: inset 0 2px 5px #0006, inset 0 0 0 1px #ffffff33;
+  --g-bar: color-mix(in srgb, #fff 20%, var(--em)); --g-bar-b: var(--em);
+  --g-bar-ink: #d5dbe2; --g-bar-on: rgb(var(--b-600));
+  --g-round: linear-gradient(180deg, var(--grad-1), var(--grad-3)); --g-round-ink: var(--on-accent);
+  --g-fade: var(--sink);
+}
+/* small colored words sit on lighter cards now, so they are lighter too */
+body:is(.t-fitness, .t-restaurants, .t-auto-detailing, .tr-insurance, .tr-immigration, .tr-events, .tr-pets, .tr-property):not(.cx) {
+  --muted: color-mix(in srgb, var(--ink) 82%, var(--panel)); --muted-2: color-mix(in srgb, var(--ink) 76%, var(--panel)); --b-700: 235 240 244;
+  --violet: #ddd0ff; --blue: #b3d6ff; --blue-ink: #c5e0ff; --red: #ffc4ba; --green: #7ff0c4; --green-ink: #a3f0d0; --amber: #ffd45e; --amber-ink: #ffe29a; --rose-ink: #ffc2cc;
+}
+@media (min-width: 700px) { /* light from the side, so the lit menu row always stands out from the menu */
+  body:not(.cx) { --g-page: linear-gradient(100deg, color-mix(in srgb, rgb(var(--b-500)) 34%, var(--canvas)), color-mix(in srgb, rgb(var(--b-500)) 13%, var(--canvas)) 36%, var(--sink) 84%); --g-cut: color-mix(in srgb, rgb(var(--b-500)) 32%, var(--canvas)); }
+}
+body:is(.t-legal, .t-medical-dental, .t-retail, .t-vet):not(.cx) {
+  --g-page: linear-gradient(168deg, color-mix(in srgb, var(--em) 17%, #fff), color-mix(in srgb, var(--em) 3%, var(--canvas)) 34%, var(--canvas) 78%);
+  --g-cut: color-mix(in srgb, var(--em) 13%, #fff);
+  --g-card: linear-gradient(180deg, #fff, color-mix(in srgb, var(--canvas) 45%, #fff));
+  --g-edge: inset 0 1px 0 #fff, inset 0 0 0 1px color-mix(in srgb, var(--em) 13%, transparent), 0 1px 0 color-mix(in srgb, var(--em) 16%, transparent), 0 8px 16px -10px color-mix(in srgb, var(--em) 36%, transparent);
+  --g-menu: linear-gradient(180deg, color-mix(in srgb, #fff 11%, var(--em)), color-mix(in srgb, #000 20%, var(--em)));
+  --g-menu-ink: #fff; --g-menu-ink-2: #fff;
+  --g-cut-ink: color-mix(in srgb, #000 35%, var(--em)); --g-cut-icon: rgb(var(--b-700));
+  --g-lead-edge: color-mix(in srgb, #000 45%, var(--grad-3));
+  --g-pick: linear-gradient(105deg, color-mix(in srgb, rgb(var(--b-500)) 34%, #fff), color-mix(in srgb, rgb(var(--b-500)) 18%, #fff)); --g-pick-ink: color-mix(in srgb, #000 45%, var(--em));
+  --g-chip: linear-gradient(180deg, #fff, color-mix(in srgb, var(--em) 11%, #fff)); --g-chip-ink: color-mix(in srgb, #000 30%, var(--em));
+  --g-chip-edge: inset 0 1px 0 #fff, inset 0 0 0 1px color-mix(in srgb, var(--em) 20%, transparent), 0 2px 0 color-mix(in srgb, var(--em) 22%, transparent);
+  --g-sunk: #fffffd; --g-sunk-edge: inset 0 2px 4px color-mix(in srgb, var(--em) 14%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--em) 42%, #fff);
+  --g-bar: color-mix(in srgb, #fff 14%, var(--em)); --g-bar-b: color-mix(in srgb, #000 22%, var(--em));
+  --g-bar-ink: #ffffffe0; --g-bar-on: #ffe2a8; --g-fade: var(--canvas);
+}
+body.t-legal:not(.cx) { --g-bar-on: #e9c97c; --b-600: 122 93 42; }
+body.t-retail:not(.cx) { --b-600: 150 78 54; --b-700: 118 62 42; }
+body:is(.t-legal, .t-medical-dental, .t-retail, .t-vet, .t-salon-spa, .t-real-estate):not(.cx) { --violet: #6d28d9; }
+
+/* ---------- the kits' own colors ---------- */
+/* home services: mint menu, copper buttons */
+body:is(.t-everline, .t-home-services):not(.cx, .tr-insurance, .tr-immigration, .tr-events, .tr-pets, .tr-property, .tr-mechanic) {
+  color-scheme: dark;
+  --b-50: 48 66 71; --b-100: 56 78 82; --b-200: 70 98 101; --b-300: 92 139 137; --b-400: 92 179 162; --b-500: 134 207 189;
+  --b-600: 159 220 205; --b-700: 205 243 234; --b-800: 196 236 226; --b-900: 219 244 238; --b-950: 236 250 246; --glow: 134 207 189;
+  --grad-1: #f3bb88; --grad-2: #e5a172; --grad-3: #d8875d; --on-accent: #2b1409; --focus: #fff;
+  --canvas: #24353d; --sink: #1a2831; --well: #1d2b33; --panel: #38474f; --panel-edge: transparent; --panel-2: #ffffff0d; --head: #ffffff0d; --hatch: #ffffff1a;
+  --tint: #ffffff1a; --line: #ffffff24; --line-soft: #ffffff1f; --line-strong: #ffffff4d;
+  --ink: #f4f6f5; --ink-2: #e8efee; --muted: #d6e0df; --muted-2: #cbd7d6; --faint: #93a5a7;
+  --em: #1c272f; --bar: #46545c; --tabbar: #1c272f; --bubble-out: #5cb3a2; --bubble-out-ink: #05231e;
+  --green: #86e8c1; --green-ink: #a3f0d0; --green-soft: #86e8c12b; --amber: #ffd45e; --amber-ink: #ffdf86; --amber-soft: #ffd45e26;
+  --blue: #b3d6ff; --blue-ink: #cfe5ff; --blue-soft: #8cc2ff29; --violet: #e2d7ff; --violet-soft: #c9b3ff29;
+  --red: #ffc4ba; --red-soft: #ff8a7a2e; --rose: #ffa9b7; --rose-ink: #ffc2cc; --badge: #f5bd8b; --badge-ink: #2b1409;
+  --g-page: linear-gradient(168deg, #3f716c, #28474d 32%, #1a2831 78%); --g-cut: #33595a;
+  --g-card: linear-gradient(180deg, #43525a, #2c3a43); --g-edge: inset 0 1px 0 #ffffff3d, inset 0 0 0 1px #ffffff14, 0 6px 14px -8px #0008;
+  --g-menu: linear-gradient(180deg, #a5e6d6, #5fb3a1); --g-menu-ink: #0b2329; --g-menu-ink-2: #17434a; --g-cut-ink: #fff; --g-cut-icon: #f5bd8b;
+  --g-lead-edge: #7d452a; --g-pick: linear-gradient(105deg, #5cb3a2, #86cfbd); --g-pick-ink: #05231e;
+  --g-chip: linear-gradient(180deg, #5b6972, #434f58); --g-chip-edge: inset 0 1px 0 #ffffff3d, inset 0 0 0 1px #ffffff14, 0 2px 0 #11191e80;
+  --g-sunk: #0e181e8c; --g-bar: #46545c; --g-bar-b: #1c272f; --g-bar-ink: #ccd6d5; --g-bar-on: #f5bd8b;
+  --g-round: linear-gradient(180deg, #9adfcd, #86cfbd); --g-round-ink: #14232a; --g-fade: #1a2831;
+}
+/* realtor: evergreen and gold */
+body.t-real-estate:not(.cx) {
+  --b-500: 46 92 74; --b-600: 46 92 74; --b-700: 33 66 53; --glow: 46 92 74; --grad-1: #3f7862; --grad-2: #30604c; --grad-3: #22493a; --on-accent: #fff; --focus: #2e5c4a;
+  --canvas: #f7f5f0; --panel: #fffefb; --panel-edge: transparent; --ink: #211f1b; --ink-2: #3d3a33; --muted: #575249; --muted-2: #625d53; --line: #dfdcd3;
+  --em: #22493a; --tabbar: #193529; --badge: #e11d48; --badge-ink: #fff;
+  --g-page: linear-gradient(168deg, #e3ece4, #f5f2ea 34%, #f7f5f0 78%); --g-cut: #e9eee6;
+  --g-card: linear-gradient(180deg, #fff, #fbf8f1); --g-edge: inset 0 1px 0 #fff, inset 0 0 0 1px #2e5c4a1f, 0 1px 0 #2e5c4a26, 0 8px 16px -10px #22493a59;
+  --g-menu: linear-gradient(180deg, #3a6e59, #1b3b2f); --g-menu-ink: #fff; --g-menu-ink-2: #dce8e2; --g-cut-ink: #1c3a2e; --g-cut-icon: #85600f;
+  --g-lead-edge: #12291f; --g-pick: linear-gradient(105deg, #dcb35c, #f3dba4); --g-pick-ink: #1c3a2e;
+  --g-chip: linear-gradient(180deg, #fffffd, #e4ebe4); --g-chip-ink: #1f4032; --g-chip-edge: inset 0 1px 0 #fff, inset 0 0 0 1px #2e5c4a33, 0 2px 0 #2e5c4a38;
+  --g-sunk: #fffffd; --g-sunk-edge: inset 0 2px 4px #22493a24, inset 0 0 0 1px #85897c;
+  --g-bar: #37695a; --g-bar-b: #193529; --g-bar-ink: #dce8e2; --g-bar-on: #f0d496; --g-round: linear-gradient(180deg, #f5dfad, #dcb35c); --g-round-ink: #1c3a2e; --g-fade: #f7f5f0;
+}
+/* salon, spa and barber: plum and gold */
+body.t-salon-spa:not(.cx) {
+  --b-500: 91 59 94; --b-600: 91 59 94; --b-700: 66 42 68; --glow: 91 59 94; --grad-1: #7d5782; --grad-2: #664469; --grad-3: #4f3253; --on-accent: #fffaf2; --focus: #5b3b5e;
+  --canvas: #f4ede3; --panel: #fdf9f3; --panel-edge: transparent; --ink: #2a2129; --ink-2: #453843; --muted: #5a4c54; --muted-2: #65565f; --line: #dfd6d3;
+  --em: #5b3b5e; --tabbar: #3a233e; --badge: #e11d48; --badge-ink: #fff;
+  --g-page: linear-gradient(168deg, #efe0e4, #f6efe5 34%, #f4ede3 78%); --g-cut: #f2e6e4;
+  --g-card: linear-gradient(180deg, #fffefb, #faf4eb); --g-edge: inset 0 1px 0 #fff, inset 0 0 0 1px #5b3b5e1f, 0 1px 0 #5b3b5e26, 0 8px 16px -10px #4a2f4d59;
+  --g-menu: linear-gradient(180deg, #7b5780, #43294a); --g-menu-ink: #fff; --g-menu-ink-2: #e9dcea; --g-cut-ink: #3d2640; --g-cut-icon: #8a5b12;
+  --g-lead-edge: #2c1a2f; --g-pick: linear-gradient(105deg, #d9b56b, #eed49d); --g-pick-ink: #37213a;
+  --g-chip: linear-gradient(180deg, #fffdf9, #ece2e6); --g-chip-ink: #3d2640; --g-chip-edge: inset 0 1px 0 #fff, inset 0 0 0 1px #5b3b5e33, 0 2px 0 #5b3b5e38;
+  --g-sunk: #fffdf9; --g-sunk-edge: inset 0 2px 4px #4a2f4d24, inset 0 0 0 1px #94858d;
+  --g-bar: #6d4a72; --g-bar-b: #3a233e; --g-bar-ink: #eadfeb; --g-bar-on: #eecb86; --g-round: linear-gradient(180deg, #f0d8a5, #d9b56b); --g-round-ink: #37213a; --g-fade: #f4ede3;
+}
+/* car lots and repair shops: black and red */
+body:is(.t-car-lots, .t-auto-repair, .tr-mechanic):not(.cx) {
+  color-scheme: dark;
+  --b-50: 52 40 42; --b-100: 66 44 45; --b-200: 92 48 47; --b-300: 128 52 47; --b-400: 176 54 44; --b-500: 217 53 40; --b-600: 243 154 146; --b-700: 246 172 165;
+  --b-800: 249 196 191; --b-900: 252 221 218; --b-950: 254 238 236; --glow: 217 53 40; --grad-1: #d93528; --grad-2: #bf2d20; --grad-3: #a62518; --on-accent: #fff; --focus: #fff;
+  --canvas: #1b1d22; --sink: #15171b; --well: #121316; --panel: #2a2d34; --panel-edge: transparent; --panel-2: #ffffff0d; --head: #ffffff0d; --hatch: #ffffff17;
+  --tint: #ffffff1a; --line: #ffffff24; --line-soft: #ffffff1f; --line-strong: #ffffff47;
+  --ink: #f5f7f9; --ink-2: #dfe4e9; --muted: #c6ccd3; --muted-2: #b4bbc3; --faint: #8c949d;
+  --em: #0e0f12; --bar: #3a3e46; --tabbar: #0e0f12; --bubble-out: #bf2d20; --bubble-out-ink: #fff; --badge: #c42e22; --badge-ink: #fff;
+  --violet: #ddd0ff; --blue: #b3d6ff; --blue-ink: #c5e0ff; --red: #ffb9ae; --green: #7ff0c4; --green-ink: #a3f0d0; --amber: #ffd45e; --amber-ink: #ffe29a; --rose-ink: #ffc2cc;
+  --g-page: linear-gradient(168deg, #4a4046, #2a2c32 32%, #15171b 78%); --g-cut: #4b454b;
+  --g-card: linear-gradient(180deg, #373b43, #22252b); --g-edge: inset 0 1px 0 #ffffff3d, inset 0 0 0 1px #ffffff14, 0 6px 14px -8px #000a;
+  --g-menu: linear-gradient(180deg, #101114, #040405); --g-menu-ink: #f5f7f9; --g-menu-ink-2: #aeb6bf; --g-cut-ink: #fff; --g-cut-icon: #f0665a;
+  --g-lead-edge: #5e120a; --g-pick: linear-gradient(105deg, #cfd5dc, #f5f7f9); --g-pick-ink: #15171b;
+  --g-chip: linear-gradient(180deg, #575c66, #3b3f48); --g-bar: #3a3e46; --g-bar-b: #0e0f12; --g-bar-ink: #d5dbe2; --g-bar-on: #f0665a;
+  --g-round: linear-gradient(180deg, #ea4a3c, #b12a1e); --g-round-ink: #fff; --g-fade: #15171b;
+}
+
+@media (min-width: 700px) {
+  body:is(.t-car-lots, .t-auto-repair, .tr-mechanic):not(.cx) { --g-page: linear-gradient(100deg, #524a4f, #373a42 34%, #1d1f24 82%); --g-cut: #514a4f; }
+}
+
+/* ---------- the page and its words ---------- */
+body:not(.cx) { background: var(--g-page) fixed, var(--canvas); --r-card: 16px; }
+body:not(.cx) :is(.app, .phone) { background: none; }
+body:not(.cx) :is(.sec, .lab, .kicker, .lbl-up, h2, h3, th, .l, .hd, .band *, .side *) { text-transform: none !important; letter-spacing: 0; }
+
+/* ---------- glass cards ---------- */
+body:not(.cx) :is(.card, .tile, .list-card, .lcard, .qa a, .cal, .floor, .hero, .attn) { border-color: transparent; background: var(--g-card); box-shadow: var(--g-edge); }
+body:not(.cx) .tbd > div { background: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: inset 0 0 0 1px var(--line-soft); }
+
+/* ---------- menu: a solid slab, the page you are on cut out of it ---------- */
+body:not(.cx) .side { background: var(--g-menu); color: var(--g-menu-ink); box-shadow: 4px 0 14px #06121840, inset -1px 0 0 #ffffff14;
+  --on-em: var(--g-menu-ink); --on-em-dim: var(--g-menu-ink-2); --on-em-faint: var(--g-menu-ink-2); --em-line: transparent; }
+body:not(.cx) .side .nav :is(a, button), body:not(.cx) .side-foot a { color: var(--g-menu-ink); font-weight: 600; }
+body:not(.cx) .side .nav .sec { color: var(--g-menu-ink-2); font-weight: 600; }
+body:not(.cx) .side :is(.nav, .side-foot) :is(a, button).on { position: relative; margin-right: -8px; border-radius: 18px 0 0 18px; color: var(--g-cut-ink); background: var(--g-cut); }
+body:not(.cx) .side :is(.nav, .side-foot) :is(a, button).on > svg { color: var(--g-cut-icon); }
+body:not(.cx) .side .nav :is(a, button).on::before, body:not(.cx) .side .nav :is(a, button).on::after { content: ""; position: absolute; right: 0; width: 12px; height: 12px; background: var(--g-cut); pointer-events: none; }
+body:not(.cx) .side .nav :is(a, button).on::before { bottom: 100%; -webkit-mask: radial-gradient(circle at 0 0, #0000 11.5px, #000 12px); mask: radial-gradient(circle at 0 0, #0000 11.5px, #000 12px); }
+body:not(.cx) .side .nav :is(a, button).on::after { top: 100%; -webkit-mask: radial-gradient(circle at 0 100%, #0000 11.5px, #000 12px); mask: radial-gradient(circle at 0 100%, #0000 11.5px, #000 12px); }
+body:not(.cx) .side .nav button.on { width: calc(100% + 8px); } /* a button doesn't stretch into its margin */
+/* the cut shows the page behind it. Phones and tablets from Apple cannot pin a background, so they keep the flat color above */
+@supports not (-webkit-touch-callout: none) {
+  body:not(.cx) .side .nav :is(a, button).on, body:not(.cx) .side .nav :is(a, button).on::before, body:not(.cx) .side .nav :is(a, button).on::after { background: var(--g-page) fixed; }
+}
+body:not(.cx) .side .side-user .av { background: color-mix(in srgb, var(--g-menu-ink) 14%, transparent); color: var(--g-menu-ink); }
+body:not(.cx) .dock { background: none; border-left-color: transparent; }
+body:not(.cx) .dock .ph { border-color: transparent; color: var(--g-chip-ink); background: var(--g-chip); box-shadow: var(--g-chip-edge); }
+
+/* ---------- buttons, picks, inputs ---------- */
+body:not(.cx) .btn small { color: inherit !important; }
+body:not(.cx) .fig { background: var(--tint); }
+body:not(.cx) :is(.pick, .tips, .vseg, .lseg) .on small { color: inherit; }
+body:not(.cx) .toast { bottom: 112px; }
+body:not(.cx) .sw.on::after { background: var(--g-pick-ink); }
+body:not(.cx) .btn { border-radius: 13px; font-weight: 600; }
+body:not(.cx) :is(.btn, .band .btn):not(.primary, .danger, .go, .wait, .done), body:not(.cx) :is(.icon-btn, .band .round-ph, .mini:not(.go-btn)) { border-color: transparent; color: var(--g-chip-ink); background: var(--g-chip); box-shadow: var(--g-chip-edge); }
+body:not(.cx) :is(.btn.primary, .band .btn.primary, .kp:not(:has(.tile)), .mini.go-btn):not(.done) { border-color: transparent; color: var(--on-accent); background: var(--g-lead); box-shadow: inset 0 1px 0 #ffffff80, 0 2px 0 var(--g-lead-edge); }
+body:not(.cx) :is(.band .search, .search, .srch:not(:has(.field))) { border-color: transparent; color: var(--muted); background: var(--g-sunk) !important; box-shadow: var(--g-sunk-edge); }
+body:not(.cx) :is(.seg > div, .vseg, .lseg, .fl a:not(.on), .tips a:not(.on), .band .pill-tog, .band .seg-d, .band .seg-t) { border-color: transparent; background: var(--g-chip); box-shadow: var(--g-chip-edge); }
+body:not(.cx) :is(.seg a, .band .pill-tog a, .band .seg-d a, .band .seg-t a) { color: var(--g-chip-ink); }
+body:not(.cx) :is(.seg a.on, .band .pill-tog a.on, .band .seg-d a.on, .band .seg-t a.on, #app .pick .on, .vseg a.on, .lseg a.on, .fl a.on, .tips a.on) { border-color: transparent; color: var(--g-pick-ink); background: var(--g-pick); box-shadow: inset 0 1px 0 #ffffff80; }
+body:not(.cx) #app .pick span:not(.on) { border-color: transparent; color: var(--g-chip-ink); background: var(--g-chip); box-shadow: var(--g-chip-edge); }
+body:not(.cx) #app .pick .on small { color: inherit; }
+
+/* texts we sent are the pick color, as in the app; the button color stays for what to do next */
+body:not(.cx) :is(.msg.out, .m.o p) { color: var(--bubble-out-ink, var(--on-accent)); background: var(--bubble-out); }
+body:is(.t-everline, .t-home-services):not(.cx, .tr-insurance, .tr-immigration, .tr-events, .tr-pets, .tr-property, .tr-mechanic) :is(.msg.out, .m.o p) { background: var(--g-pick); }
+
+/* the page fades out under the bar, so no words show in its dip */
+.gfade { position: fixed; inset: auto 0 0; height: 96px; z-index: 9; pointer-events: none; background: linear-gradient(#0000, var(--g-fade) 52%); }
+
+body:is(.t-everline, .t-home-services, .t-car-lots, .t-auto-repair, .t-fitness, .t-restaurants, .t-auto-detailing):not(.cx) .av { color: var(--ink); }
+
+body:not(.cx) .rev .tst { color: #ffd45e; }
+body:is(.t-legal, .t-medical-dental, .t-retail, .t-vet, .t-salon-spa, .t-real-estate):not(.cx) .rev .tst { color: #a96b00; }
+
+/* ---------- phone bar with the raised round button (glass-bar.js draws its shape) ---------- */
+body:not(.cx) .tabs { height: 68px; padding: 0; border: 0; background: none; overflow: visible; filter: drop-shadow(0 -4px 9px #0b141a4d); }
+body:not(.cx) .tabs :is(a, button) { position: relative; color: var(--g-bar-ink); flex: 1 1 0; min-width: 0; }
+body:not(.cx) .tabs :is(a, button).on { color: var(--g-bar-on); font-weight: 600; }
+body:not(.cx) .tabs .on::before { content: none; }
+.gbs { position: absolute; inset: 0; display: flex; pointer-events: none; }
+.gbs > i { flex: 1; background: linear-gradient(180deg, var(--g-bar), var(--g-bar-b)); box-shadow: inset 0 1px 0 #ffffff33; }
+.gbs > i:first-child { border-top-left-radius: 26px; margin-right: -1px; }
+.gbs > i:last-child { border-top-right-radius: 26px; margin-left: -1px; }
+.gbs > svg { position: relative; flex: none; width: 106px; height: 68px; }
+body:not(.cx) .tabs :is(a, button).mid { flex: 0 0 100px; padding: 0; justify-content: flex-start; font-size: 0; color: var(--g-round-ink); }
+body:not(.cx) .tabs .mid .ic { position: static; height: auto; }
+.tabs .mid .gr { flex: none; display: grid; place-items: center; width: 66px; height: 66px; margin-top: -21px; border-radius: 50%; color: var(--g-round-ink); background: var(--g-round); box-shadow: inset 0 2px 1px -1px #ffffffb3, 0 5px 12px -3px #0009; }
+.tabs .mid .gr svg { width: 28px; height: 28px; stroke-width: 1.8; }
+body:not(.cx) .tabs .mid .badge { top: -24px; left: calc(50% + 14px); right: auto; height: 22px; min-width: 22px; line-height: 22px; font-size: 13px; }
+body:not(.cx) .tabs button.mid:focus-visible { outline: 0; }
+body:not(.cx) .tabs button.mid:focus-visible .gr { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* a full phone screen closes up a little, so no row is lost to the round button (--sq is set by try.js) */
+.phone .pg.sq { gap: calc(10px - var(--sq) * .7px); }
+.phone .pg.sq .lab { margin-bottom: calc(5px - var(--sq) * .4px); }
+.phone .pg.sq .rw { min-height: calc(58px - var(--sq) * 1px); padding-block: calc(9px - var(--sq) * .6px); }
+.phone .pg.sq.roomy .rw { min-height: calc(74px - var(--sq) * 2px); }
+.phone .pg.sq .tkv p { line-height: calc(28px - var(--sq) * .5px); }
+.phone .pg.sq .bars { height: calc(150px - var(--sq) * 3px); }
+.phone .pg.sq .tnote { padding-block: calc(9px - var(--sq) * .5px); }
+.phone .pg.sq .gd > .card { min-height: calc(76px - var(--sq) * 1px); padding-block: calc(8px - var(--sq) * .5px); }
+.phone .pg.sq .kp .tile { padding-block: calc(8px - var(--sq) * .6px); }
+.phone .chatwrap, .phone .cg { padding-bottom: 24px; } /* clear of the round button */
+.ts-tip.ts-up { margin-top: -15px; } /* above the round button */

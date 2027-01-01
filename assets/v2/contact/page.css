@@ -203,3 +203,8 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #C9
 /* full review, Dec 25 */
 @media (max-width:999px){.c-dcol{display:none}}
 .c-hsub{margin:12px 0 0;font-size:17px;opacity:.82}
+/* the Customers panel is the CRM, so it wears the CRM's glass look */
+.c-win{background:linear-gradient(168deg,#4a7f79,#2f5157 40%,#22343c);box-shadow:inset 0 1px 0 #ffffff66,0 0 0 1px #ffffff30,0 1.6cqw 4cqw rgba(0,0,0,.55)}
+.c-wbar{border-color:#ffffff2e}.c-count{color:#f5bd8b}
+.c-wrows li,.c-wrows li.in{background:linear-gradient(180deg,#ffffff24,#ffffff12);box-shadow:inset 0 1px 0 #ffffff33}.c-wrows i{opacity:.82}
+@keyframes cFlash{0%{box-shadow:inset 0 0 0 1px #f5bd8b,0 0 2.4cqw rgba(245,189,139,.5)}100%{box-shadow:inset 0 1px 0 #ffffff33}}

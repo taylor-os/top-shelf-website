@@ -46,6 +46,7 @@
   .jr .w { font-size: 16px; line-height: 22px; color: rgb(var(--b-600)); }
   .jr .a { font-size: 15px; line-height: 20px; color: var(--muted); }
 </style>
+<link rel="stylesheet" href="glass.css">
 </head>
 <body class="t-everline">
 <script src="icons.js"></script>
@@ -122,5 +123,6 @@ put();addEventListener("resize",put);setTimeout(function(){put();t.classList.add
 var done=function(){a.classList.remove("ts-hint");t.remove();document.removeEventListener("click",off,true)};
 var off=function(e){if(e.target.closest(".nav a[href],.tabs a[href]"))done()};document.addEventListener("click",off,true);
 t.addEventListener("click",function(){done();a.click()})})();</script>
+<script src="glass-bar.js"></script>
 </body>
 </html>

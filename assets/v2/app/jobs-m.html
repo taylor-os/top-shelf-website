@@ -37,6 +37,7 @@
   .jr.pick { background: rgb(var(--b-500) / .08); box-shadow: inset 3px 0 0 rgb(var(--b-500)); }
   .jr.done .tm b { color: var(--muted); }
 </style>
+<link rel="stylesheet" href="glass.css">
 </head>
 <body class="t-everline">
 <script src="icons.js"></script>
@@ -78,5 +79,6 @@
 <script>(function(){var go={"Today": "today-m", "Jobs": "jobs-m", "Phone": "phone-m", "Inbox": "inbox-m"};[].forEach.call(document.querySelectorAll(".nav a,.tabs a"),function(a){
 var l=(a.querySelector(".lbl")||a).textContent.trim();if(!go[l]||a.classList.contains("on"))return;a.href="#"+go[l];
 a.addEventListener("click",function(e){e.preventDefault();parent.postMessage({tsApp:go[l]},"*")})})})();</script>
+<script src="glass-bar.js"></script>
 </body>
 </html>

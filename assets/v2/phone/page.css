@@ -425,3 +425,12 @@ html.hrv .p-way li:nth-child(1){transition-delay:.15s}html.hrv .p-way li:nth-chi
 @media (max-width:999px){html.pm .p-sprog{display:none}}
 @media (max-width:760px){.p-scol .p-step,.p-scol .p-step+p{padding-right:60px}}
 @media (min-width:761px) and (max-width:999px){.p-close .h-closein{padding-bottom:72px}}
+/* "What your team sees" is the CRM, so the card wears the CRM's glass look in each business's colours */
+.p-tcard{--ti:#fff;--tl:#ffffff24;--tk:#8fdccb;--tkt:#0b2329;--tg:#7ff0c42e;--tgt:#a3f0d0;--tp:#ffffff1f;--tr:#5d707a99;border-color:#ffffff30;color:var(--ti);background:linear-gradient(168deg,#3f716c,#28474d 32%,#1a2831 78%);box-shadow:inset 0 1px 0 #ffffff59,0 40px 80px -40px #000c}
+.p-story[data-ind=re] .p-tcard{--ti:#1c3a2e;--tl:#1b3b2f24;--tk:#2e5c4a;--tkt:#fff;--tg:#d5e6dc;--tgt:#1d4a37;--tp:#1b3b2f14;--tr:#fff;border-color:#fff;background:linear-gradient(168deg,#e3ece4,#f5f2ea 34%,#f7f5f0 78%)}
+.p-story[data-ind=salon] .p-tcard{--ti:#33262f;--tl:#43294a24;--tk:#5b3b5e;--tkt:#fff;--tg:#dcebe2;--tgt:#1d5a41;--tp:#43294a14;--tr:#fff;border-color:#fff;background:linear-gradient(168deg,#efe0e4,#f6efe5 34%,#f4ede3 78%)}
+.p-story[data-ind=auto] .p-tcard{--tk:#e23b2e;--tkt:#fff;--tr:#50535c99;background:linear-gradient(168deg,#4a4046,#2a2c32 32%,#15171b 78%)}
+.p-tcard .p-av,.p-story .p-tcard .p-av{background:var(--tk);color:var(--tkt)}
+.p-tcard .p-row em,.p-tcard .p-new em,.p-story .p-tcard .p-new em{background:var(--tp);color:inherit}.p-tcard .p-row em.g,.p-story .p-tcard .p-row em.g{background:var(--tg);color:var(--tgt)}
+.p-tcard .p-row.live,.p-story .p-tcard .p-row.live,.p-tcard .p-new.hot,.p-story .p-tcard .p-new.hot{background:var(--tr);box-shadow:inset 0 0 0 1.5px var(--tk),0 8px 16px -8px #0006}
+.p-tcard .p-sched li{border-color:var(--tl)}.p-tcard :is(.p-th span,.p-row p>span,.p-sched li>b,.p-sched p){opacity:.86}
